@@ -8,5 +8,11 @@
     = stylesheet_link_tag 'application', media: 'all', 'data-turbolinks-track': 'reload'
     = javascript_pack_tag 'application', 'data-turbolinks-track': 'reload'
     = stylesheet_pack_tag 'application', 'data-turbolinks-track': 'reload'
-  %body
-    = yield
+    %link{href: "https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;700&display=swap", rel: "stylesheet"}
+  %body.bg-grey
+    %nav.bg-white.shadow.py-6
+      .container.mx-auto
+        %div.text-3xl.font-bold GEC
+
+    .container.mx-auto.mt-6
+      = yield
