@@ -12,9 +12,9 @@
     %link{href: "https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700&display=swap", rel: "stylesheet"}
   %body.bg-main-bg-grey
     %header.bg-white.shadow-header.py-6.px-4
-      .container.mx-auto.flex.justify-between
-        .flex-initial
-          %div.text-3xl.font-bold GEC
+      .container.flex.justify-between.align-middle
+        = link_to root_path do
+          = image_tag 'gec-logo', alt: 'GEC', class: 'w-24'
 
         %nav.top-nav
           %ul
