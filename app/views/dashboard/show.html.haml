@@ -8,12 +8,12 @@
       Membership options
 
   .card-container.blue
-    .grid.md:grid-cols-2.gap-1
+    .grid.md:grid-cols-2.gap-1.items-center
       %div
         %h2.title.text-2xl.md:w-48 Your GEC mark will appear here
         %p.text-sm Once your employees have completed and submitted their surveys you'll be awarded a mark.
-      %div.ml-6
-        = image_tag 'badges/official-member-badge', alt: 'GEC official member badge'
+      %div.md:ml-6.mx-auto
+        = image_tag 'badges/official-member-badge', alt: 'GEC official member badge', class: 'w-40 mt-3 sm:mt-0'
 
   .card-container.out-of-focus
     %h2.title.text-lg

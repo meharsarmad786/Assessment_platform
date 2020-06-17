@@ -14,7 +14,7 @@
 }
 
 .card-container {
-  @apply bg-white rounded-lg p-8 shadow-emboss text-gray-600;
+  @apply bg-white rounded-lg py-5 px-4 shadow-emboss text-gray-600;
   &.out-of-focus, &.out-of-focus .title {
     @apply text-opacity-50;
   }
@@ -22,6 +22,13 @@
     @apply bg-light-pastel-blue;
   }
 }
+
+@screen md {
+  .card-container {
+    @apply p-8;
+  }
+}
+
 
 .top-nav {
   ul {
