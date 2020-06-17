@@ -1,6 +1,15 @@
 module.exports = {
   theme: {
     extend: {
+      container: {
+        center: true,
+        padding: {
+          default: '1rem',
+          md: '2rem',
+          lg: '4rem',
+          xl: '5rem',
+        },
+      },
       colors: {
         'white': '#ffffff',
         'black': '#000000',
@@ -14,9 +23,11 @@ module.exports = {
         // Top navbar box shadow.
         header: '0px 10px 30px 20px rgba(0, 0, 0, 0.07)',
         // Emboss styles, e.g. for dashboard card sections
-        emboss: '0px 7px 7px 3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.03), 0 -8px 8px 2px rgba(255, 255, 255, 0.7)'
+        emboss: '0px 7px 7px 3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.03), 0 -8px 8px 2px rgba(255, 255, 255, 0.75)',
+        button: '0px 7px 7px 3px rgba(0, 0, 0, 0.15), 0 4px 6px -2px rgba(0, 0, 0, 0.05), 0 -8px 8px 2px rgba(255, 255, 255, 0.75)'
       },
       borderRadius: {
+        md: '0.5rem',
         lg: '1.25rem'
       }
     },

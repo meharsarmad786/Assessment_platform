@@ -3,12 +3,19 @@
 @tailwind utilities;
 
 .title {
-  @apply font-bold mb-2;
+  @apply text-black font-bold mb-2;
+}
+
+.button {
+  @apply inline-block px-4 py-3 rounded-md shadow-button capitalize font-semibold text-sm;
+  &.green {
+    @apply bg-green-500 text-white;
+  }
 }
 
 .card-container {
-  @apply bg-white rounded-lg px-6 py-8 text-black shadow-emboss;
-  &.out-of-focus {
+  @apply bg-white rounded-lg p-8 shadow-emboss text-gray-600;
+  &.out-of-focus, &.out-of-focus .title {
     @apply text-opacity-50;
   }
 }
@@ -18,6 +25,6 @@
     @apply bg-grey rounded-full px-2 shadow-inner;
   }
   li {
-    @apply capitalize inline-block font-bold text-xs w-24 leading-3 p-2;
+    @apply capitalize inline-block font-semibold text-xs w-24 leading-3 p-2;
   }
 }
