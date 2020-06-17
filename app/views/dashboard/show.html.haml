@@ -1,29 +1,39 @@
-%h1.title.text-3xl Welcome
+%div{data: {controller: "dashboard"}}
+  %h1.title.text-3xl Welcome
 
-.grid.md:grid-cols-2.gap-8.mt-6
-  .card-container
-    %h2.title.text-3xl Ready to jump in?
-    %p.mb-8 When you're ready you can become a member and start with a self-assessment
-    %a.button.green
-      Membership options
+  .grid.md:grid-cols-2.gap-8.mt-6
+    .card-container
+      %h2.title.text-3xl Ready to jump in?
+      %p.mb-8 When you're ready you can become a member and start with a self-assessment
+      %a.button.green.large
+        Membership options
 
-  .card-container.blue
-    .grid.md:grid-cols-2.gap-1.items-center
-      %div
-        %h2.title.text-2xl.md:w-48 Your GEC mark will appear here
-        %p.text-sm Once your employees have completed and submitted their surveys you'll be awarded a mark.
-      %div.md:ml-6.mx-auto
-        = image_tag 'badges/official-member-badge', alt: 'GEC official member badge', class: 'w-40 mt-3 sm:mt-0'
+    .card-container.blue
+      .grid.md:grid-cols-2.gap-1.items-center
+        %div
+          %h2.title.text-2xl.md:w-48 Your GEC mark will appear here
+          %p.text-sm Once your employees have completed and submitted their surveys you'll be awarded a mark.
+        %div.md:ml-6.mx-auto
+          = image_tag 'badges/official-member-badge', alt: 'GEC official member badge', class: 'w-40 mt-3 sm:mt-0'
 
-  .card-container.out-of-focus
-    %h2.title.text-lg
-      Your results will appear here once you have closed the assessments
-    %ol
-      %li Workplace Practices: External
-      %li Workplace Practices: Training
-      %li Workplace Practices: Staff Offerings
-      %li Equality in action: Practice & Policy
-      %li Equality in action
+    .card-container.out-of-focus
+      %h2.title.text-lg
+        Your results will appear here once you have closed the assessments
+      %ol
+        %li Workplace Practices: External
+        %li Workplace Practices: Training
+        %li Workplace Practices: Staff Offerings
+        %li Equality in action: Practice & Policy
+        %li Equality in action
 
-  .card-container.out-of-focus
-    %h2.title.text-lg Your resources will appear here
+    .card-container.out-of-focus
+      %h2.title.text-lg Your resources will appear here
+
+  .wizard.hidden{ data: { target: 'dashboard.wizard' } }
+    .modal-container
+      .modal.clearfix.mx-2.md:mx-auto{ data: { target: 'dashboard.step1' } }
+        %p.text-gray-400 1 of 6
+        %p.mt-4.mb-3.mr-3
+          Welcome to your dashboard, let us show you around to make you familiar with
+          what's going on here
+        %button.button.black.float-right{data: {action: 'click->dashboard#closeWizard'}} Next

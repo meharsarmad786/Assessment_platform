@@ -1,0 +1,29 @@
+.card-container {
+  @apply bg-white rounded-lg py-5 px-4 shadow-emboss text-gray-600;
+  &.out-of-focus, &.out-of-focus .title {
+    @apply text-opacity-50;
+  }
+  &.blue {
+    @apply bg-light-pastel-blue;
+  }
+}
+
+.wizard {
+  @apply fixed inset-0 bg-black bg-opacity-50;
+
+  .modal-container {
+    @apply fixed w-full;
+    top: 130px;
+  }
+
+  .modal {
+    max-width: 330px;
+    @apply font-bold bg-white rounded-lg py-5 px-4 shadow-lg;
+  }
+}
+
+@screen md {
+  .card-container {
+    @apply p-8;
+  }
+}

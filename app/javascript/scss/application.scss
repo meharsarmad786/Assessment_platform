@@ -7,28 +7,17 @@
 }
 
 .button {
-  @apply inline-block px-4 py-3 rounded-md shadow-button capitalize font-semibold text-sm;
+  @apply inline-block px-3 py-2 rounded-md shadow-button capitalize font-semibold text-sm;
   &.green {
     @apply bg-green-500 text-white;
   }
-}
-
-.card-container {
-  @apply bg-white rounded-lg py-5 px-4 shadow-emboss text-gray-600;
-  &.out-of-focus, &.out-of-focus .title {
-    @apply text-opacity-50;
+  &.black {
+    @apply bg-black text-white;
   }
-  &.blue {
-    @apply bg-light-pastel-blue;
+  &.large {
+    @apply px-4 py-3;
   }
 }
-
-@screen md {
-  .card-container {
-    @apply p-8;
-  }
-}
-
 
 .top-nav {
   ul {
