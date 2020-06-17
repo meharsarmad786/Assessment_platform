@@ -2,6 +2,22 @@
 @tailwind components;
 @tailwind utilities;
 
+.title {
+  @apply font-bold mb-2;
+}
+
 .card-container {
-  @apply bg-white rounded-md p-8
+  @apply bg-white rounded-lg px-6 py-8 text-black shadow-emboss;
+  &.out-of-focus {
+    @apply text-opacity-50;
+  }
+}
+
+.top-nav {
+  ul {
+    @apply bg-grey rounded-full px-2 shadow-inner;
+  }
+  li {
+    @apply capitalize inline-block font-bold text-xs w-24 leading-3 p-2;
+  }
 }

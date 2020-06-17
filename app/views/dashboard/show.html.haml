@@ -1,9 +1,22 @@
-%h1.text-3xl.font-bold.my-8 Welcome
+%h1.title.text-3xl Welcome
 
-.grid.grid-cols-2.gap-4
+.grid.md:grid-cols-2.gap-8.mt-6
   .card-container
-    %h2.text-3xl.font-bold Ready to jump in?
+    %h2.title.text-3xl Ready to jump in?
     %p When you're ready you can become a member and start with a self-assessment
 
   .card-container
-    .text-2xl.font-bold Your GEC mark will appear here
+    %h2.title.text-2xl Your GEC mark will appear here
+
+  .card-container.out-of-focus
+    %h2.title.text-lg
+      Your results will appear here once you have closed the assessments
+    %ol
+      %li Workplace Practices: External
+      %li Workplace Practices: Training
+      %li Workplace Practices: Staff Offerings
+      %li Equality in action: Practice & Policy
+      %li Equality in action
+
+  .card-container.out-of-focus
+    %h2.title.text-lg Your resources will appear here
