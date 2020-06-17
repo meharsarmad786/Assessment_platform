@@ -18,11 +18,14 @@
   &.out-of-focus, &.out-of-focus .title {
     @apply text-opacity-50;
   }
+  &.blue {
+    @apply bg-light-pastel-blue;
+  }
 }
 
 .top-nav {
   ul {
-    @apply bg-grey rounded-full px-2 shadow-inner;
+    @apply bg-nav-grey rounded-full px-2 shadow-inner;
   }
   li {
     @apply capitalize inline-block font-semibold text-xs w-24 leading-3 p-2;

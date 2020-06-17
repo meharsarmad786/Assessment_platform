@@ -13,8 +13,18 @@ module.exports = {
       colors: {
         'white': '#ffffff',
         'black': '#000000',
-        // Grey used for the main content background.
-        'grey': '#edf1f3'
+        'main-bg-grey': '#edf1f3',
+        'nav-grey': '#efefef',
+        'light-pastel-blue': '#a4dbe8',
+        'dark-pastel-blue': '#8bcddc',
+        'light-orange': '#fba54b',
+        'dark-orange': '#ff8301',
+        'light-yellow': '#fde85d',
+        'dark-yellow': '#fedd00',
+        'light-purple': '#9f74d9',
+        'dark-purple': '#9063cd',
+        'light-sky-blue': '#38b0ee',
+        'dark-sky-blue': '#0085ca'
       },
       fontFamily: {
         sans: ['Raleway', 'sans-serif'],
