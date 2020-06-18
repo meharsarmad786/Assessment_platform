@@ -9,7 +9,7 @@
 .button {
   @apply inline-block px-4 py-3 rounded-md shadow-button font-semibold text-sm;
   &.green {
-    @apply bg-green-500 text-white;
+    @apply bg-green text-white;
   }
   &.black {
     @apply bg-black text-white;

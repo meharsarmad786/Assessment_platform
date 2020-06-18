@@ -13,6 +13,7 @@ module.exports = {
       colors: {
         'white': '#ffffff',
         'black': '#000000',
+        'green': '#5BAF7F',
         'main-bg-grey': '#edf1f3',
         'nav-grey': '#efefef',
         'light-pastel-blue': '#a4dbe8',
