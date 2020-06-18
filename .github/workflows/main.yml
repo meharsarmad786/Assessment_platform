@@ -65,5 +65,9 @@ jobs:
         bundle install --jobs 4 --retry 3
         yarn install
 
+    - name: Set up test database	
+      run: |	
+        bundle exec rails db:create
+
     - name: Run tests
       run: bundle exec rspec
