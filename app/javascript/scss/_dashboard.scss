@@ -9,25 +9,6 @@
   &.blue {
     @apply bg-light-pastel-blue;
   }
-
-  ol {
-    li {
-      @apply mb-1 text-sm;
-
-      span.number {
-        @apply inline-block w-5 h-5 leading-5 mr-2 text-center rounded-full bg-gray-900 text-white font-semibold;
-      }
-
-      // Better name suggestions for this element welcome! :-)
-      span.empty-grades-box {
-        @apply flex float-right w-24 h-5 py-1 bg-gray-300 rounded-full shadow-inner;
-
-        span {
-          @apply inline-block w-1/3 border-r border-solid border-gray-500;
-        }
-      }
-    }
-  }
 }
 
 .wizard {
