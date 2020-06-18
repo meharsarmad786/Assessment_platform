@@ -4,7 +4,7 @@
   .grid.md:grid-cols-2.gap-8.mt-6
     .card-container
       %h2.title.text-3xl Ready to jump in?
-      %p.mb-8 When you're ready you can become a member and start with a self-assessment
+      %p.mb-8 When you're ready, become a member and we'll help you get started with a Self Assessment
       %a.button.green.large
         Membership options
 
@@ -12,13 +12,14 @@
       .grid.md:grid-cols-2.gap-1.items-center
         %div
           %h2.title.text-2xl.md:w-48 Your GEC mark will appear here
-          %p.text-sm Once your employees have completed and submitted their surveys you'll be awarded a mark.
+          %p.text-sm As soon as you've completed your Self Assessment you will be able to download your membership mark
         %div.md:ml-6.mx-auto
           = image_tag 'badges/official-member-badge', alt: 'GEC official member badge', class: 'w-40 mt-3 sm:mt-0'
 
     .card-container.out-of-focus
+      .overlay
       %h2.title.text-lg
-        Your results will appear here once you have closed the assessments
+        Your results will appear here once you have completed your assessments
       %ol
         %li Workplace Practices: External
         %li Workplace Practices: Training
@@ -27,7 +28,8 @@
         %li Equality in action
 
     .card-container.out-of-focus
-      %h2.title.text-lg Your resources will appear here
+      .overlay
+      %h2.title.text-lg Your eLearning modules will appear here
 
   .wizard.hidden{ data: { target: 'dashboard.wizard' } }
     .modal-container

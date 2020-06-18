@@ -18,4 +18,4 @@ require("channels")
 
 import 'controllers'
 import 'scss/application.scss'
-import 'scss/dashboard.scss'
+import 'scss/_dashboard.scss'
