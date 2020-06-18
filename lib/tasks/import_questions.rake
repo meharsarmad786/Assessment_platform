@@ -35,7 +35,6 @@ namespace :one_off do
           )
           current_section.questions.create! question_attributes
         end
-        p Section.all
         puts 'Self-assessment survey updated'
       rescue => e
         puts e
