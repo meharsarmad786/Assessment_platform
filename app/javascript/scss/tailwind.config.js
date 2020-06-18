@@ -35,6 +35,8 @@ module.exports = {
         header: '0px 10px 30px 20px rgba(0, 0, 0, 0.07)',
         // Emboss styles, e.g. for dashboard card sections
         emboss: '0px 7px 7px 3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.03), 0 -8px 8px 2px rgba(255, 255, 255, 0.75)',
+        // Embossed badge, appears on the dashboard on a blue-coloured background.
+        'emboss-badge': '2px 10px 8px 5px rgba(0, 0, 0, 0.1), 0px -5px 8px 5px rgba(255, 255, 255, 0.4)',
         button: '0px 7px 7px 3px rgba(0, 0, 0, 0.15), 0 4px 6px -2px rgba(0, 0, 0, 0.05), 0 -8px 8px 2px rgba(255, 255, 255, 0.75)'
       },
       borderRadius: {
