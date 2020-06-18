@@ -5,9 +5,9 @@ module.exports = {
         center: true,
         padding: {
           default: '1rem',
-          md: '2rem',
-          lg: '4rem',
-          xl: '5rem',
+          md: '1rem',
+          lg: '2rem',
+          xl: '3rem',
         },
       },
       colors: {
