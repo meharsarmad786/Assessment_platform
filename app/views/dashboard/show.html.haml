@@ -5,7 +5,7 @@
     .card-container
       %h2.title.text-3xl Ready to jump in?
       %p.mb-8 When you're ready, become a member and we'll help you get started with a Self Assessment
-      %a.button.green.large
+      %a.button.green.capitalize
         Membership options
 
     .card-container.blue
@@ -13,8 +13,9 @@
         %div
           %h2.title.text-2xl.md:w-48 Your GEC mark will appear here
           %p.text-sm As soon as you've completed your Self Assessment you will be able to download your membership mark
-        %div.md:ml-6.mx-auto.rounded-full.shadow-emboss-badge
-          = image_tag 'badges/official-member-badge.png', alt: 'GEC official member badge', class: 'w-40 mt-3 sm:mt-0'
+          %a.button.white.small.disabled.mt-6.text-xs Your mark explained
+        %div.md:ml-6.mx-auto.rounded-full.shadow-emboss-colour-bg
+          = image_tag 'badges/official-member-badge.png', alt: 'GEC official member badge', class: 'w-40 md:w-full mt-3 sm:mt-0'
 
     .card-container.out-of-focus
       .overlay
