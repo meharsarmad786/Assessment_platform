@@ -1,0 +1,28 @@
+{
+  "name": "The GEC Assessment platform",
+  "repository": "https://github.com/thegec/assessment_platform",
+  "env": {
+    "BALROG": {
+      "description": "Whether to enable Balrog or not",
+      "required": false
+    }
+  },
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "hobby"
+    }
+  },
+  "addons": [
+    {
+      "plan": "heroku-postgresql"
+    }
+  ],
+  "environemnts": {
+    "review": {
+      "env": {
+        "BALROG": "true"
+      }
+    }
+  }
+}
