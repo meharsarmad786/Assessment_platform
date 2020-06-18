@@ -30,3 +30,13 @@
     @apply capitalize inline-block font-semibold text-xs w-24 leading-3 p-2;
   }
 }
+
+form {
+  .field {
+    @apply mb-4 mx-4;
+  }
+
+  input:not(.button) {
+    @apply p-2 shadow-inner rounded-md w-full;
+  }
+}

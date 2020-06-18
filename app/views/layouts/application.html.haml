@@ -24,4 +24,9 @@
             %li View results &amp; actions
 
     %main.my-12.container
+      - if notice
+        %p= notice
+      - if alert
+        %p= alert
+
       = yield
