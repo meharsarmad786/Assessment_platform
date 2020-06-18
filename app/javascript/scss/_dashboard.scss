@@ -9,6 +9,16 @@
   &.blue {
     @apply bg-light-pastel-blue;
   }
+
+  ol {
+    li {
+      @apply mb-1 text-sm;
+
+      span.number {
+        @apply inline-block w-5 h-5 leading-5 mr-2 text-center rounded-full bg-gray-900 text-white font-semibold;
+      }
+    }
+  }
 }
 
 .wizard {
