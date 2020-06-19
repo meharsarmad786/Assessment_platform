@@ -13,7 +13,7 @@ namespace :one_off do
     file = Rails.root.join(file_path)
 
     unless File.exists?(file)
-      throw 'Add a .csv file called survey_questions.csv to repo'
+      throw 'Supply a FILE_PATH or add a .csv file called survey_questions.csv to repo'
     end
 
     ActiveRecord::Base.transaction do
