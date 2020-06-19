@@ -18,7 +18,7 @@ jobs:
         image: postgres:12.3
         env:
           POSTGRES_USER: root
-          POSTGRES_DB: assessment_platform_test
+          POSTGRES_DB: gec_assessment_platform_test
           POSTGRES_PASSWORD: postgres
         ports: ["5432:5432"]
         options: >-
@@ -64,10 +64,6 @@ jobs:
         bundle config path vendor/bundle
         bundle install --jobs 4 --retry 3
         yarn install
-
-    - name: Set up test database	
-      run: |	
-        bundle exec rails db:create
 
     - name: Run tests
       run: bundle exec rspec
