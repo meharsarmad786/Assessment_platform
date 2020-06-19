@@ -38,6 +38,7 @@ module.exports = {
         emboss: '0px 7px 7px 3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.03), 0 -8px 8px 2px rgba(255, 255, 255, 0.75)',
         // Emboss styles for coloured backgrounds. Slightly more transparent white, darker dark.
         'emboss-colour-bg': '2px 10px 8px 5px rgba(0, 0, 0, 0.1), 0px -5px 8px 5px rgba(255, 255, 255, 0.4)',
+        'emboss-slight-colour': '0px 7px 7px 3px rgba(0, 0, 0, 0.15), 0 4px 6px -2px rgba(0, 0, 0, 0.05), 0 -8px 8px 2px rgba(255, 255, 255, 0.15)',
         button: '0px 7px 7px 3px rgba(0, 0, 0, 0.15), 0 4px 6px -2px rgba(0, 0, 0, 0.05), 0 -8px 8px 2px rgba(255, 255, 255, 0.75)'
       },
       borderRadius: {

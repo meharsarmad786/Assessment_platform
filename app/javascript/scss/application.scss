@@ -27,4 +27,12 @@
   }
 }
 
+.radio-button {
+  @apply inline-block rounded-full h-8 w-8 bg-main-bg-grey shadow-button;
+}
+
+input[type="radio"]:checked + .radio-button {
+  @apply bg-dark-purple;
+}
+
 @tailwind utilities;

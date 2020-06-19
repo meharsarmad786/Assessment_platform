@@ -9,6 +9,10 @@
   &.blue {
     @apply bg-light-pastel-blue;
   }
+
+  &.dark-purple {
+    @apply bg-dark-purple;
+  }
 }
 
 .wizard {
