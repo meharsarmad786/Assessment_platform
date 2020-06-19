@@ -11,7 +11,7 @@ namespace :one_off do
     #
     file = Rails.root.join('survey_questions.csv')
 
-    unless file
+    unless File.exists?(file)
       throw 'Add a .csv file called survey_questions.csv to repo'
     end
 
