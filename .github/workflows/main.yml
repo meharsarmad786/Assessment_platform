@@ -6,6 +6,7 @@ env:
   RAILS_ENV: test
   PGHOST: 127.0.0.1
   PGUSER: root
+  PGPASSWORD: postgres
 
 
 jobs:
