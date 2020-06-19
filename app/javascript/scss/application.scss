@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+
+.title {
+  @apply text-black font-bold mb-5 leading-6;
+}
+
+.button {
+  @apply inline-block px-4 py-3 rounded-md shadow-button font-semibold text-sm;
+  &.green {
+    @apply bg-green text-white;
+  }
+  &.black {
+    @apply bg-black text-white;
+  }
+  &.white {
+    @apply bg-white shadow-emboss-colour-bg text-gray-500;
+  }
+  &.disabled {
+    @apply text-opacity-50;
+  }
+}
+
+@tailwind utilities;
