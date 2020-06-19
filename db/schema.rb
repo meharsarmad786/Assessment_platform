@@ -15,6 +15,27 @@ ActiveRecord::Schema.define(version: 2020_06_18_151525) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
+  create_table "questions", force: :cascade do |t|
+    t.string "title", null: false
+    t.integer "number", null: false
+    t.bigint "section_id", null: false
+    t.integer "response_type", null: false
+    t.text "help"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["section_id"], name: "index_questions_on_section_id"
+  end
+
+  create_table "sections", force: :cascade do |t|
+    t.integer "duration", null: false
+    t.integer "number", null: false
+    t.integer "survey", null: false
+    t.text "title", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["number"], name: "index_sections_on_number", unique: true
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "email", default: "", null: false
     t.string "encrypted_password", default: "", null: false
@@ -31,4 +52,5 @@ ActiveRecord::Schema.define(version: 2020_06_18_151525) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
+  add_foreign_key "questions", "sections"
 end

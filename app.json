@@ -22,6 +22,9 @@
     "review": {
       "env": {
         "BALROG": "true"
+      },
+      "scripts": {
+        "postdeploy": "bundle exec rake bootstrap"
       }
     }
   }
