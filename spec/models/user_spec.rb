@@ -1,5 +1,13 @@
 require 'rails_helper'
 
 RSpec.describe User, type: :model do
-  pending "add some examples to (or delete) #{__FILE__}"
+  it 'is valid' do
+    expect(FactoryBot.build :user).to be_valid
+  end
+
+  it 'requires an email' do
+    user = FactoryBot.build :user
+    user.email = nil
+    expect(user).to_not be_valid
+  end
 end
