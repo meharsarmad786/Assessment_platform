@@ -48,5 +48,15 @@ group :development do
   gem 'spring-watcher-listen', '~> 2.0.0'
 end
 
+group :test do
+  # For feature tests
+  gem 'capybara'
+  gem 'selenium-webdriver'
+  # Automatically open HTML saved with `save_and_open_page`
+  gem 'launchy'
+  # Code coverage reporting to codecov.io
+  gem 'codecov', require: false
+end
+
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem 'tzinfo-data', platforms: [:mingw, :mswin, :x64_mingw, :jruby]
