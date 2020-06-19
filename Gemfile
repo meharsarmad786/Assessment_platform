@@ -57,6 +57,8 @@ group :test do
   gem 'launchy'
   # Code coverage reporting to codecov.io
   gem 'codecov', require: false
+  gem 'factory_bot_rails'
+  gem 'ffaker'
 end
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
