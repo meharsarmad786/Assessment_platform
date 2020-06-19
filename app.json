@@ -18,7 +18,7 @@
       "plan": "heroku-postgresql"
     }
   ],
-  "environemnts": {
+  "environments": {
     "review": {
       "env": {
         "BALROG": "true"

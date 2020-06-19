@@ -9,19 +9,19 @@
     = stylesheet_link_tag 'application', media: 'all', 'data-turbolinks-track': 'reload'
     = javascript_pack_tag 'application', 'data-turbolinks-track': 'reload'
     = stylesheet_pack_tag 'application', 'data-turbolinks-track': 'reload'
-    %link{href: "https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700&display=swap", rel: "stylesheet"}
+
   %body.bg-main-bg-grey
     %header.bg-white.shadow-header.py-6.px-4
-      .container.mx-auto.flex.justify-between
-        .flex-initial
-          %div.text-3xl.font-bold GEC
+      .container.flex.justify-between.items-center
+        = link_to root_path do
+          = image_tag 'gec-logo.png', alt: 'GEC', class: 'w-32'
 
         %nav.top-nav
           %ul
             %li Create new assessment
             %li Employer assessments
             %li Employee assessments
-            %li View results & actions
+            %li View results &amp; actions
 
-    %main.my-8.container
+    %main.my-12.container
       = yield

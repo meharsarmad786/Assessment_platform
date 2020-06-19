@@ -5,14 +5,15 @@ module.exports = {
         center: true,
         padding: {
           default: '1rem',
-          md: '2rem',
-          lg: '4rem',
-          xl: '5rem',
+          md: '1rem',
+          lg: '2rem',
+          xl: '3rem',
         },
       },
       colors: {
         'white': '#ffffff',
         'black': '#000000',
+        'green': '#5BAF7F',
         'main-bg-grey': '#edf1f3',
         'nav-grey': '#efefef',
         'light-pastel-blue': '#a4dbe8',
@@ -30,10 +31,13 @@ module.exports = {
         sans: ['Raleway', 'sans-serif'],
       },
       boxShadow: {
+        inner: 'inset 0 1px 2px 0 rgba(0, 0, 0, 0.2)',
         // Top navbar box shadow.
         header: '0px 10px 30px 20px rgba(0, 0, 0, 0.07)',
         // Emboss styles, e.g. for dashboard card sections
         emboss: '0px 7px 7px 3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.03), 0 -8px 8px 2px rgba(255, 255, 255, 0.75)',
+        // Emboss styles for coloured backgrounds. Slightly more transparent white, darker dark.
+        'emboss-colour-bg': '2px 10px 8px 5px rgba(0, 0, 0, 0.1), 0px -5px 8px 5px rgba(255, 255, 255, 0.4)',
         button: '0px 7px 7px 3px rgba(0, 0, 0, 0.15), 0 4px 6px -2px rgba(0, 0, 0, 0.05), 0 -8px 8px 2px rgba(255, 255, 255, 0.75)'
       },
       borderRadius: {
