@@ -6,8 +6,6 @@ env:
   RAILS_ENV: test
   PGHOST: 127.0.0.1
   PGUSER: root
-  PGPASSWORD: postgres
-  DATABASE_URL: postgres://root:postgres@127.0.0.1:5432/gec_assessment_platform_test
 
 
 jobs:
