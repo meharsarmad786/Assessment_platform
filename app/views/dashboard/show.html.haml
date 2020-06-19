@@ -1,0 +1,47 @@
+%div{data: {controller: "dashboard"}}
+  %h1.title.text-3xl Welcome
+
+  .grid.md:grid-cols-2.gap-6.lg:gap-8.mt-6
+    .card-container
+      %h2.title.text-3xl Ready to jump in?
+      %p.mb-8 When you're ready, become a member and we'll help you get started with a Self Assessment
+      .text-center.md:text-left
+        %a.button.green.capitalize
+          Membership options
+
+    .card-container.blue
+      .grid.md:grid-cols-2.gap-1.items-center
+        %div
+          %h2.title.text-2xl.md:w-48 Your GEC mark will appear here
+          %p.text-xs As soon as you've completed your Self Assessment you will be able to download your membership mark
+          %div.text-center.md:hidden
+            .inline-block.mt-4.mx-auto.rounded-full.shadow-emboss-colour-bg
+              = image_tag 'badges/official-member-badge.png', alt: 'GEC official member badge', class: 'w-40 md:w-full'
+          .text-center.md:text-left
+            %a.button.white.small.disabled.mt-6.text-xs Your mark explained
+        .hidden.md:block.md:ml-6.mx-auto.rounded-full.shadow-emboss-colour-bg
+          = image_tag 'badges/official-member-badge.png', alt: 'GEC official member badge', class: 'w-40 md:w-full'
+
+    .card-container.out-of-focus
+      .overlay
+      %h2.title.text-lg
+        Your results will appear here once you have completed your assessments
+      %ol
+        = render 'result_sample', number: 1, title: 'Workplace Practices: External'
+        = render 'result_sample', number: 2, title: 'Workplace Practices: Training'
+        = render 'result_sample', number: 3, title: 'Workplace Practices: Staff Offerings'
+        = render 'result_sample', number: 4, title: 'Equality in action: Practice & Policy'
+        = render 'result_sample', number: 5, title: 'Equality in action'
+
+    .card-container.out-of-focus
+      .overlay
+      %h2.title.text-lg Your eLearning modules will appear here
+
+  .wizard.hidden{ data: { target: 'dashboard.wizard' } }
+    .modal-container
+      .modal.clearfix.mx-2.md:mx-auto{ data: { target: 'dashboard.step1' } }
+        %p.text-gray-400 1 of 6
+        %p.mt-4.mb-3.mr-3
+          Welcome to your dashboard, let us show you around to make you familiar with
+          what's going on here
+        %button.button.black.float-right{data: {action: 'click->dashboard#closeWizard'}} Next
