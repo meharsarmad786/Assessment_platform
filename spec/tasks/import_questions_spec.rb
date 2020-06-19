@@ -6,7 +6,7 @@ RSpec.describe "import_questions.rake" do
 
     ENV["FILE_PATH"] = 'spec/fixtures/sample_survey_questions.csv'
 
-    expect{ Rake::Task["one_off:import_questions"].invoke }
+    expect{ Rake::Task["setup:import_questions"].invoke }
       .to change{ Section.count }.from(0).to(2)
       .and change { Question.count }.from(0).to(3)
   end

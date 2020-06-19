@@ -1,6 +1,6 @@
 require 'csv'
 
-namespace :one_off do
+namespace :setup do
   desc "Load all the questions into the DB. Specify the file with ENV[FILE_PATH]."
   task :import_questions => :environment do
     # Load in the CSV
@@ -9,11 +9,11 @@ namespace :one_off do
     # Create a new section if needed.
     # Create new questions for that section
     #
-    file_path = ENV['FILE_PATH'] || 'survey_questions.csv'
+    file_path = ENV['FILE_PATH'] || 'spec/fixtures/sample_survey_questions.csv'
     file = Rails.root.join(file_path)
 
     unless File.exists?(file)
-      throw 'Supply a FILE_PATH or add a .csv file called survey_questions.csv to repo'
+      throw "#{file_path} not found. Supply an alternative FILE_PATH"
     end
 
     ActiveRecord::Base.transaction do
