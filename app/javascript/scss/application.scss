@@ -21,10 +21,4 @@
   }
 }
 
-.top-nav {
-  li {
-    @apply capitalize inline-block font-semibold text-xs w-24 leading-3 p-2;
-  }
-}
-
 @tailwind utilities;
