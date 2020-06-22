@@ -13,7 +13,7 @@ module.exports = {
       colors: {
         'white': '#ffffff',
         'black': '#000000',
-        'green': '#5BAF7F',
+        'green': '#5baf7f',
         'main-bg-grey': '#edf1f3',
         'nav-grey': '#efefef',
         'grey': '#bababa',
@@ -26,7 +26,9 @@ module.exports = {
         'light-purple': '#9f74d9',
         'dark-purple': '#9063cd',
         'light-sky-blue': '#38b0ee',
-        'dark-sky-blue': '#0085ca'
+        'dark-sky-blue': '#0085ca',
+        'warm-red': '#f9423a',
+        'pink': '#f8c7dd',
       },
       fontFamily: {
         sans: ['Raleway', 'sans-serif'],
