@@ -7,7 +7,7 @@ env:
   PGHOST: 127.0.0.1
   PGUSER: root
   PGPASSWORD: postgres
-
+  CODECOV_TOKEN: 6f1c2aaa-fb0d-44da-b61a-2573301e338b
 
 jobs:
   test:
