@@ -5,6 +5,14 @@
     "BALROG": {
       "description": "Whether to enable Balrog or not",
       "required": false
+    },
+    "POSTMARK_API_KEY": {
+      "description": "API key for sending emails via Postmark",
+      "required": true
+    },
+    "DEFAULT_URL_HOST": {
+      "description": "Hostname where the app is located. If blank, tries to infer from Heroku app name",
+      "required": false
     }
   },
   "formation": {

@@ -40,16 +40,19 @@ module.exports = {
           default: '#5baf7f',
           'score': '#5baf7f'
         },
-        purple: {
-          'light': '#9f74d9',
-          'dark': '#9063cd',
-        },
         blue: {
           'light-sky': '#38b0ee',
           'dark-sky': '#0085ca',
           'light-pastel': '#a4dbe8',
           'dark-pastel': '#8bcddc',
           'score': '#a4dbe8'
+        },
+        purple: {
+          'light': '#9f74d9',
+          'dark': '#9063cd',
+        },
+        pink: {
+          default: '#f8c7dd',
         }
       },
       fontFamily: {

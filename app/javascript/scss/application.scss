@@ -39,4 +39,14 @@
   }
 }
 
+.devise-form {
+  .field {
+    @apply mb-4 mx-4;
+  }
+
+  input:not(.button) {
+    @apply p-2 shadow-inner rounded-md w-full;
+  }
+}
+
 @tailwind utilities;
