@@ -6,6 +6,7 @@ env:
   RAILS_ENV: test
   PGHOST: 127.0.0.1
   PGUSER: root
+  PGPASSWORD: postgres
 
 
 jobs:
@@ -18,7 +19,7 @@ jobs:
         image: postgres:12.3
         env:
           POSTGRES_USER: root
-          POSTGRES_DB: assessment_platform_test
+          POSTGRES_DB: gec_assessment_platform_test
           POSTGRES_PASSWORD: postgres
         ports: ["5432:5432"]
         options: >-
