@@ -11,21 +11,44 @@ module.exports = {
         },
       },
       colors: {
-        'white': '#ffffff',
-        'black': '#000000',
-        'green': '#5BAF7F',
-        'main-bg-grey': '#edf1f3',
-        'nav-grey': '#efefef',
-        'light-pastel-blue': '#a4dbe8',
-        'dark-pastel-blue': '#8bcddc',
-        'light-orange': '#fba54b',
-        'dark-orange': '#ff8301',
-        'light-yellow': '#fde85d',
-        'dark-yellow': '#fedd00',
-        'light-purple': '#9f74d9',
-        'dark-purple': '#9063cd',
-        'light-sky-blue': '#38b0ee',
-        'dark-sky-blue': '#0085ca'
+        white: {
+          default: '#ffffff',
+        },
+        black: {
+          default: '#000000',
+        },
+        grey: {
+          'main-bg': '#edf1f3',
+          'nav': '#efefef',
+          'main': '#cecece',
+          'text': '#727070',
+        },
+        red: {
+          default: '#f9423a'
+        },
+        orange: {
+          'light': '#fba54b',
+          'dark': '#ff8301',
+          'score': '#ff8200'
+        },
+        yellow: {
+          'light': '#fde85d',
+          'dark': '#fedd00',
+        },
+        green: {
+          default: '#5baf7f'
+        },
+        purple: {
+          'light': '#9f74d9',
+          'dark': '#9063cd',
+        },
+        blue: {
+          'light-sky': '#38b0ee',
+          'dark-sky': '#0085ca',
+          'light-pastel': '#a4dbe8',
+          'dark-pastel': '#8bcddc',
+          'score': '#a4dbe8'
+        }
       },
       fontFamily: {
         sans: ['Raleway', 'sans-serif'],
@@ -36,9 +59,10 @@ module.exports = {
         header: '0px 10px 30px 20px rgba(0, 0, 0, 0.07)',
         // Emboss styles, e.g. for dashboard card sections
         emboss: '0px 7px 7px 3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.03), 0 -8px 8px 2px rgba(255, 255, 255, 0.75)',
-        // Emboss styles for coloured backgrounds. Slightly more transparent white, darker dark.
+        // Emboss styles for coloured backgrounds. Slightly more transparent white, & darker dark.
         'emboss-colour-bg': '2px 10px 8px 5px rgba(0, 0, 0, 0.1), 0px -5px 8px 5px rgba(255, 255, 255, 0.4)',
-        button: '0px 7px 7px 3px rgba(0, 0, 0, 0.15), 0 4px 6px -2px rgba(0, 0, 0, 0.05), 0 -8px 8px 2px rgba(255, 255, 255, 0.75)'
+        button: '0px 7px 7px 3px rgba(0, 0, 0, 0.15), 0 4px 6px -2px rgba(0, 0, 0, 0.05), 0 -8px 8px 2px rgba(255, 255, 255, 0.75)',
+        results: '0 4px 6px 0px rgba(0, 0, 0, 0.1), 0 -4px 6px 0 rgba(255, 255, 255, 0.5)'
       },
       borderRadius: {
         md: '0.5rem',
