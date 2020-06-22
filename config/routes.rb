@@ -1,5 +1,7 @@
 Rails.application.routes.draw do
-  get 'self_assessment/show'
+  resources :self_assessments, only: [:new, :create] do
+    resources :sections, only: [:show]
+  end
 
   devise_for :users, controllers: {
     confirmations: 'confirmations',
