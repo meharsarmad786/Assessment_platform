@@ -6,8 +6,7 @@
       %h2.title.text-3xl Ready to jump in?
       %p.mb-8 When you're ready, become a member and we'll help you get started with a Self Assessment
       .text-center.md:text-left
-        %a.button.green.capitalize
-          Membership options
+        = link_to 'Membership options', new_user_registration_path, class: 'button green capitalize'
 
     .card-container.blue
       .grid.md:grid-cols-2.gap-1.items-center

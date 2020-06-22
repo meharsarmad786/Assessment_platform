@@ -1,5 +1,5 @@
 !!!
-%html
+%html{lang: 'en'}
   %head
     %meta{:content => "text/html; charset=UTF-8", "http-equiv" => "Content-Type"}/
     %meta{content: "width=device-width,initial-scale=1", name: "viewport"}/
@@ -16,5 +16,12 @@
         = link_to root_path do
           = image_tag 'gec-logo.png', alt: 'GEC', class: 'w-32'
 
-    %main.my-12.container
+    %main.my-8.md:my-12.container
+      - if notice
+        %p.bg-green.text-white.p-3.-mt-4.md:-mt-6.mb-6.rounded-md.font-medium
+          = notice
+      - if alert
+        %p.bg-warm-red.text-white.p-3.-mt-4.md:-mt-6.mb-6.rounded-md.font-medium
+          = alert
+
       = yield
