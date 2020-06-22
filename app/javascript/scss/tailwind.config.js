@@ -24,7 +24,8 @@ module.exports = {
           'text': '#727070',
         },
         red: {
-          default: '#f9423a'
+          default: '#f9423a',
+          'score': '#f9423a'
         },
         orange: {
           'light': '#fba54b',
@@ -36,7 +37,8 @@ module.exports = {
           'dark': '#fedd00',
         },
         green: {
-          default: '#5baf7f'
+          default: '#5baf7f',
+          'score': '#5baf7f'
         },
         purple: {
           'light': '#9f74d9',
@@ -67,6 +69,9 @@ module.exports = {
       borderRadius: {
         md: '0.5rem',
         lg: '1.25rem'
+      },
+      spacing: {
+        '7': '1.75rem'
       }
     },
   },
