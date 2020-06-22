@@ -16,6 +16,7 @@ module.exports = {
         'green': '#5BAF7F',
         'main-bg-grey': '#edf1f3',
         'nav-grey': '#efefef',
+        'grey': '#bababa',
         'light-pastel-blue': '#a4dbe8',
         'dark-pastel-blue': '#8bcddc',
         'light-orange': '#fba54b',

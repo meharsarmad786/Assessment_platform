@@ -27,11 +27,7 @@
   }
 }
 
-.radio-button {
-  @apply inline-block rounded-full h-8 w-8 bg-main-bg-grey shadow-radio;
-}
-
-input[type="radio"]:checked + .radio-button {
+input[type="radio"]:checked + label {
   @apply bg-dark-purple shadow-inner-radio;
 }
 
