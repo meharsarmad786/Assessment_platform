@@ -1,33 +1,35 @@
 .rounded-lg.bg-dark-purple
   .py-8.px-10
-    .flex.justify-start
-      .rounded-full.h-12.w-12.mr-auto.flex.items-center.justify-center.shadow-emboss-slight-colour.bg-dark-orange
-        = image_tag("gec-three-bars-white.png", class: "object-scale-down h-5")
-      - @total_sections.times.each do |i|
-        .rounded-full.h-12.w-12.mr-auto.flex.items-center.justify-center.shadow-emboss-slight-colour
-          .text-2xl.text-white.text-opacity-25= i+1
+    .flex.justify-between
+      %div.flex
+        - @total_sections.times.each do |i|
+          - if i + 1 <= @section.number
+            .rounded-full.h-12.w-12.mr-10.flex.items-center.justify-center.shadow-emboss-slight-colour.bg-dark-orange
+              = image_tag("gec-three-bars-white.png", class: "object-scale-down h-5")
+          - else  
+            .rounded-full.h-12.w-12.mr-10.flex.items-center.justify-center.shadow-emboss-slight-colour
+              .text-2xl.text-white.text-opacity-25= i + 1
       %a.inline-block.px-6.py-3.rounded-xmd.capitalize.shadow-emboss-slight-colour.text-white.text-opacity-25
         Submit Assessment
   .bg-main-bg-grey.rounded-lg.pt-12.px-5.shadow-emboss-slight-colour
-    .flex.justify-between
-      %h2.title.text-3xl= @section.title
-      .flex.items-end.justify-end.text-sm.text-grey{ class: "w-1/4" }
-        .ml-auto= "Yes"
-        .ml-auto= "In progress"
-        .ml-auto= "No"
-        .ml-auto= "I don't know"
-    - @questions.each do |question|
-      .flex.items-center.bg-white.rounded-full.px-6.py-2.my-4.shadow-emboss
-        %p{:class => "w-3/4"}= question.title
-        .flex.items-center.justify-end{:class => "w-1/4"}
-          = render "radio_button", i: question.id, value: "Yes"
-          = render "radio_button", i: question.id, value: "In progress"
-          = render "radio_button", i: question.id, value: "No"
-          = render "radio_button", i: question.id, value: "Don't know"     
-    .flex.justify-between
-      %a.inline-block.px-12.py-5.mb-5.mt-5.rounded-xmd.bg-grey.capitalize.shadow-emboss.text-white.text-opacity-25.text-lg
-        = image_tag("icons/Arrow-Right-White.svg", class: "object-scale-down h-6 transform rotate-180 inline mr-2 opacity-25")
-        Back
-      %a.inline-block.px-12.py-5.mb-5.mt-5.rounded-xmd.bg-green.capitalize.shadow-emboss.text-white.text-lg
-        Next
-        = image_tag("icons/Arrow-Right-White.svg", class: "object-scale-down h-6 inline ml-2")
+    = form_with(url: self_assessment_answers_url, method: "post") do
+      = hidden_field_tag :section_number, @section.number
+      .flex.justify-between
+        %h2.title.text-3xl= @section.title
+        .flex.items-end.justify-end.text-sm.text-grey{ class: "w-1/4" }
+          - Answer.answer_values.keys.each do |option|
+            .ml-auto= option
+      - @questions.each do |question|
+        .flex.items-center.bg-white.rounded-full.px-6.py-2.my-4.shadow-emboss
+          %p{:class => "w-3/4"}= question[:title]
+          .flex.items-center.justify-end{:class => "w-1/4"}
+            - Answer.answer_values.keys.each do |option|
+              = render "radio_button", i: question[:id], value: option, selected: question[:answer_value] == option
+      .flex.justify-between.flex-row-reverse
+        = button_tag type: 'submit', class: " inline-block px-12 py-5 mb-5 mt-5 rounded-xmd bg-green capitalize shadow-emboss text-white text-lg" do
+          Next
+          = image_tag("icons/Arrow-Right-White.svg", class: "object-scale-down h-6 inline ml-2")
+        - if @section.number > 1
+          = link_to self_assessment_section_url(@self_assessment, @section.number - 1), class: "inline-block px-12 py-5 mb-5 mt-5 rounded-xmd bg-grey capitalize shadow-emboss text-white text-opacity-25 text-lg" do
+            = image_tag("icons/Arrow-Right-White.svg", class: "object-scale-down h-6 transform rotate-180 inline mr-2 opacity-25")
+            Back
