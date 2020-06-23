@@ -28,6 +28,6 @@
               - ['green', 'orange', 'red', 'blue'].each do |colour|
                 = render 'question_score', colour: colour, score: 1
 
-            %button.md:ml-10.rounded-full.border-2.border-grey.border-solid.w-8.h-8.text-center
-              .mx-auto
-                = render 'down_arrow', fill: '#D4D4D4', width: '1rem', height: '1rem'
+            <!-- Placeholder div so the spacing matches up with the section results
+            header, add the button back in when adding individual reps results -->
+            %div.md:ml-10.w-8
