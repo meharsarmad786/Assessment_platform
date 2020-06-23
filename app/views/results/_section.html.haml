@@ -1,9 +1,9 @@
 .bg-white.rounded-lg.shadow-results.my-4.text-grey-text{ data: { controller: 'results', target: 'results.section' }}
   .results-section-header.flex.justify-between.items-center.px-4.py-3.font-semibold
-    %div
-      .inline-block.w-10.text-right
-        %span.section-number.inline-block.w-6.h-6.leading-6.mr-2.text-center.rounded-full.bg-grey-main.text-white.font-semibold.text-sm= section.number
-      %p.inline-block= section.title
+    .flex
+      .w-8.text-right
+        %span.section-number.inline-block.w-6.h-6.p-px.text-center.rounded-full.bg-grey-main.text-white.font-semibold.text-sm= section.number
+      %p.ml-3.mr-8= section.title
 
     .flex
       .flex.justify-between.w-40
@@ -18,10 +18,10 @@
     - section.questions.each do |question|
       .border-t.border-grey.border-solid.px-4.py-3
         .flex.justify-between.items-center
-          %div
-            .inline-block.w-10.text-right
-              %span.inline-block.w-8.h-8.leading-7.mr-1.text-center.rounded-full.text-sm.border-1.border-grey.border.solid #{section.number}.#{question.number}
-            %p.inline-block= question.title
+          .flex.items-center
+            .w-8.text-right
+              %span.inline-block.w-8.h-8.leading-7.text-center.rounded-full.text-sm.border-1.border-grey.border.solid #{section.number}.#{question.number}
+            %p.ml-3.mr-8= question.title
 
           .flex
             .flex.justify-between.w-40.px-1
