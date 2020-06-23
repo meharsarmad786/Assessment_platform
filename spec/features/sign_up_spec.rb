@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe 'Signup' do
+RSpec.describe 'Signup', type: :feature do
   let(:email) { FFaker::Internet.email }
   let(:password) { FFaker::Internet.password }
 
