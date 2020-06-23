@@ -1,6 +1,6 @@
 Rails.application.routes.draw do
   resources :self_assessments, only: [:new, :create] do
-    resources :sections, only: [:show]
+    resources :sections, only: [:show], module: 'representatives'
   end
 
   devise_for :users, controllers: {

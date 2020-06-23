@@ -1,0 +1,5 @@
+section_number,section_title,duration,survey,number,title,response_type,help
+1,Workplace Practices: External Communication ,,representative,1,"This organisation supports staff attraction practices that are designed to achieve gender equality in its workforce (careful thought is put into how to attract staff and ensure that materials, job adverts and job descriptions are designed with gender equality in mind) ",boolean,
+1,Workplace Practices: External Communication ,,representative,2,All job advertisements and job descriptions produced by or for this organisation have had their language tested for gender bias,boolean,
+2,Workplace Practices: Training,,representative,1,This organisation incorporates gender equality training / gender bias training in to the induction of staff,boolean,
+2,Workplace Practices: Training,,representative,2,"This organisation uses training and coaching to help employees see, appreciate and understand one another as individuals (instead of members of a gender)",boolean,

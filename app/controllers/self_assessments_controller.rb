@@ -4,7 +4,7 @@ class SelfAssessmentsController < ApplicationController
   def new; end
 
   def create
-    self_assessment = current_user.create_self_assessment()
-    redirect_to self_assessment_section_path(Section.first, self_assessment)
+    self_assessment = current_user.self_assessments.create
+    redirect_to self_assessment_section_path(self_assessment, 1)
   end
 end
