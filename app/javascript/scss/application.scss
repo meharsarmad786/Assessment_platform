@@ -15,7 +15,7 @@
     @apply bg-black text-white;
   }
   &.white {
-    @apply bg-white shadow-emboss-colour-bg text-gray-500;
+    @apply bg-white shadow-emboss-light-bg text-gray-500;
   }
   &.disabled {
     @apply text-opacity-50;

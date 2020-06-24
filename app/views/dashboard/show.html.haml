@@ -21,11 +21,11 @@
           %h2.title.text-2xl.md:w-48 Your GEC mark will appear here
           %p.text-xs As soon as you've completed your Self Assessment you will be able to download your membership mark
           %div.text-center.md:hidden
-            .inline-block.mt-4.mx-auto.rounded-full.shadow-emboss-colour-bg
+            .inline-block.mt-4.mx-auto.rounded-full.shadow-emboss-light-bg
               = image_tag 'badges/official-member-badge.png', alt: 'GEC official member badge', class: 'w-40 md:w-full'
           .text-center.md:text-left
             = link_to 'Your mark explained', new_self_assessment_path, class: 'button white small disabled mt-6 text-xs'
-        .hidden.md:block.md:ml-6.mx-auto.rounded-full.shadow-emboss-colour-bg
+        .hidden.md:block.md:ml-6.mx-auto.rounded-full.shadow-emboss-light-bg
           = image_tag 'badges/official-member-badge.png', alt: 'GEC official member badge', class: 'w-40 md:w-full'
 
     .card-container.out-of-focus
