@@ -11,12 +11,12 @@ class Representatives::AnswersController < ApplicationController
 
     # Note; this isn't in a transaction because we actually want to save
     # answers even if they don't all save e.g. if they miss one.
-    (params[:answers] || {}).each do |question_id, answer|
+    (params[:answers] || {}).each do |question_id, answer_value|
       question = section.questions.find question_id
       current_answer = self_assessment.answers.find_or_initialize_by(
         question: question
       )
-      current_answer.answer_value = answer[:answer_value]
+      current_answer.answer_value = answer_value
       # TODO: One day we probably need to handle these errors properly, but
       # for now we'll just silently ignore it because you have to complete
       # all the questions anyway.
