@@ -8,3 +8,6 @@
 
 - content_for :questions_content do
   %h1.title.text-lg.md:text-xl.lg:text-2xl= @current_section.title
+
+  - @current_section.questions.each do |question|
+    .bg-white.rounded-lg.shadow-results.my-4.px-2.md:px-4.py-3.text-grey-text=question.title
