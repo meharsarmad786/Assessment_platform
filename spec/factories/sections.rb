@@ -1,7 +1,8 @@
 FactoryBot.define do
   factory :section do
-    sequence(:number)
+    sequence(:number, 1)
     title { "Section #{number}" }
+    duration { 5 }
 
     trait :representative do
       survey { :representative }

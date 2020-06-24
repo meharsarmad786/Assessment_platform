@@ -1,7 +1,7 @@
 FactoryBot.define do
   factory :question do
-    sequence(:number)
-    title { "Question title" }
+    title { FFaker::Lorem.phrase }
+    sequence(:number, 1)
     response_type { :lickert }
     association :section
   end

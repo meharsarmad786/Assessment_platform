@@ -1,6 +1,7 @@
 Rails.application.routes.draw do
   resources :self_assessments, only: [:new, :create] do
-    resources :sections, only: [:show], module: 'representatives'
+    resources :sections, only: [:show], param: :number, module: 'representatives'
+    resources :answers, only: [:create], module: 'representatives'
   end
 
   devise_for :users, controllers: {
@@ -15,4 +16,5 @@ Rails.application.routes.draw do
   end
 
   root to: 'dashboard#show'
+  get '/results', to: 'results#show'
 end

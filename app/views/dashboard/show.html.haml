@@ -4,9 +4,16 @@
   .grid.md:grid-cols-2.gap-6.lg:gap-8.mt-6
     .card-container
       %h2.title.text-3xl Ready to jump in?
-      %p.mb-8 When you're ready, become a member and we'll help you get started with a Self Assessment
-      .text-center.md:text-left
-        = link_to 'Membership options', new_user_registration_path, class: 'button green capitalize'
+      - if user_signed_in?
+        %p.mb-8
+          Hi tester! The full sign-up journey isn't quite there yet, so for now
+          you can just jump right in to doing a self assessment. 
+        .text-center.md:text-left
+          = button_to 'Start Self Assessment', self_assessments_path, class: 'button green capitalize'
+      - else
+        %p.mb-8 When you're ready, become a member and we'll help you get started with a Self Assessment
+        .text-center.md:text-left
+          = link_to 'Membership options', new_user_registration_path, class: 'button green capitalize'
 
     .card-container.blue
       .grid.md:grid-cols-2.gap-1.items-center
@@ -17,7 +24,7 @@
             .inline-block.mt-4.mx-auto.rounded-full.shadow-emboss-colour-bg
               = image_tag 'badges/official-member-badge.png', alt: 'GEC official member badge', class: 'w-40 md:w-full'
           .text-center.md:text-left
-            %a.button.white.small.disabled.mt-6.text-xs Your mark explained
+            = link_to 'Your mark explained', new_self_assessment_path, class: 'button white small disabled mt-6 text-xs'
         .hidden.md:block.md:ml-6.mx-auto.rounded-full.shadow-emboss-colour-bg
           = image_tag 'badges/official-member-badge.png', alt: 'GEC official member badge', class: 'w-40 md:w-full'
 

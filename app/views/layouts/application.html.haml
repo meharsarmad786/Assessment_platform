@@ -10,18 +10,18 @@
     = javascript_pack_tag 'application', 'data-turbolinks-track': 'reload'
     = stylesheet_pack_tag 'application', 'data-turbolinks-track': 'reload'
 
-  %body.bg-main-bg-grey
-    %header.bg-white.shadow-header.py-6.px-4
+  %body.bg-grey-main-bg
+    %header.bg-white.shadow-header.py-6.md:px-4
       .container.flex.justify-between.items-center
         = link_to root_path do
-          = image_tag 'gec-logo.png', alt: 'GEC', class: 'w-32'
+          = image_tag 'gec-logo.png', alt: 'GEC', class: 'w-24 md:w-32'
 
     %main.my-8.md:my-12.container
       - if notice
         %p.bg-green.text-white.p-3.-mt-4.md:-mt-6.mb-6.rounded-md.font-medium
           = notice
       - if alert
-        %p.bg-warm-red.text-white.p-3.-mt-4.md:-mt-6.mb-6.rounded-md.font-medium
+        %p.bg-red.text-white.p-3.-mt-4.md:-mt-6.mb-6.rounded-md.font-medium
           = alert
 
       = yield
