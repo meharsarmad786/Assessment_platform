@@ -10,10 +10,20 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_06_23_072218) do
+ActiveRecord::Schema.define(version: 2020_06_24_082129) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
+
+  create_table "organisations", force: :cascade do |t|
+    t.string "name"
+    t.string "industry"
+    t.text "reason_for_signup"
+    t.bigint "owner_id"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["owner_id"], name: "index_organisations_on_owner_id"
+  end
 
   create_table "questions", force: :cascade do |t|
     t.string "title", null: false
@@ -41,6 +51,10 @@ ActiveRecord::Schema.define(version: 2020_06_23_072218) do
     t.datetime "submitted_at"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.integer "gender_pay_gap", null: false
+    t.boolean "female_led", null: false
+    t.boolean "equal_leadership", null: false
+    t.boolean "equal_management", null: false
     t.index ["user_id"], name: "index_self_assessments_on_user_id"
   end
 
@@ -60,6 +74,7 @@ ActiveRecord::Schema.define(version: 2020_06_23_072218) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
+  add_foreign_key "organisations", "users", column: "owner_id"
   add_foreign_key "questions", "sections"
   add_foreign_key "self_assessments", "users"
 end

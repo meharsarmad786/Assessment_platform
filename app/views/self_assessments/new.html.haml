@@ -1,1 +1,41 @@
-= button_to "Launch self assessment", self_assessments_path, class: "button green"
+%h1 Before we start, we need to know a little about your organisation
+
+- if @self_assessment.errors.any? || @organisation.errors.any?
+  .bg-warm-red.text-white.p-3.rounded-md.font-medium
+    %ul
+    - @self_assessment.errors.full_messages.each do |error|
+      %li= error
+    - @organisation.errors.full_messages.each do |error|
+      %li= error
+
+= form_with model: @self_assessment, local: true do |self_assessment_form|
+  = fields_for :organisation, @organisation do |organisation_form|
+    = organisation_form.label :name, "Name of the organisation you are representing"
+    = organisation_form.text_field :name
+    %br
+
+    = organisation_form.label :industry, "What industry is the organisation in?"
+    = organisation_form.text_field :industry
+    %br
+
+    = self_assessment_form.label :gender_pay_gap, "What is your gender pay gap?"
+    = self_assessment_form.number_field :gender_pay_gap
+    %br
+
+    = organisation_form.label :reason_for_signup, "Why has this organisation signed up to the GEC?"
+    = organisation_form.text_field :reason_for_signup
+    %br
+
+    = self_assessment_form.label :female_led, "This organisation is female led i.e. it has female CEO(s) or female founder(s)"
+    = self_assessment_form.check_box :female_led
+    %br
+
+    = self_assessment_form.label :equal_leadership, "This organisation has equal leadership i.e. the executive leadership level of this business is 50:50 male/female"
+    = self_assessment_form.check_box :equal_leadership
+    %br
+
+    = self_assessment_form.label :equal_management, "This organisation has equal management i.e. the management level of this business is 50:50 male/female"
+    = self_assessment_form.check_box :equal_management
+    %br
+
+  = self_assessment_form.submit 'Next', class: 'button green'
