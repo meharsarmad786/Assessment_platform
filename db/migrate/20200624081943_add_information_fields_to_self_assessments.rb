@@ -9,6 +9,8 @@ class AddInformationFieldsToSelfAssessments < ActiveRecord::Migration[6.0]
     add_column :self_assessments, :equal_leadership, :boolean
     add_column :self_assessments, :equal_management, :boolean
 
+    # I want to make these fields compulsory in the DB but we might have
+    # some already.
     reversible do |dir|
       dir.up do
         SelfAssessment.update_all(
@@ -20,6 +22,9 @@ class AddInformationFieldsToSelfAssessments < ActiveRecord::Migration[6.0]
       end
     end
 
+    # This is re-iterated elsewhere, but for clarity, these might not be
+    # compulsory later when we have reps answering self-assessments too. Or
+    # maybe reps have a separate model, or maybe it's STI.
     change_column_null :self_assessments, :gender_pay_gap, false
     change_column_null :self_assessments, :female_led, false
     change_column_null :self_assessments, :equal_leadership, false

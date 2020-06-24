@@ -10,6 +10,11 @@ class SelfAssessmentsController < ApplicationController
     @self_assessment = current_user.self_assessments.new
   end
 
+  # Kick-off a self-assessment. All our self-assessments are for organisation
+  # owners right now, so this has lots of stuff about organisation modifying,
+  # and covers saving the answers to the questions only the owner will answer.
+  # Later we'll probably need to turn this into something a bit fancier when
+  # both reps & owners are coming through this process, as above.
   def create
     ActiveRecord::Base.transaction do
       @self_assessment = current_user.self_assessments.create self_assessment_params
