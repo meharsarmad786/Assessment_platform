@@ -12,13 +12,13 @@
           .rounded-full.h-12.w-12.mx-auto.flex.items-center.justify-center.shadow-emboss-slight-colour
             .text-2xl.text-white.text-opacity-25= i
   .bg-grey-main-bg.rounded-lg.pt-12.px-5.shadow-emboss-slight-colour
-    = form_with url: self_assessment_answers_url, method: "post" do
+    = form_with url: self_assessment_answers_url, method: "post", local: true do
       = hidden_field_tag :section_number, @section.number
       .flex.justify-between
         %h2.title.text-3xl.ml-4= @section.title
         .flex.items-end.justify-end.text-sm.text-grey{ class: "w-1/4" }
           - Answer.answer_values.keys.each do |option|
-            .ml-auto= option
+            .ml-auto= t("answer.answer_value.#{option}")
       - @questions.each do |question|
         .flex.items-center.bg-white.rounded-full.px-6.py-2.my-4.shadow-emboss
           %p{:class => "w-3/4"}= question.title
