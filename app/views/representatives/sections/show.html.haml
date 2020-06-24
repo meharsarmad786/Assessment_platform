@@ -7,7 +7,7 @@
             = image_tag("gec-three-bars-white.png", class: "object-scale-down h-5")
         - elsif i + 1 == @section.number
           .rounded-full.h-12.w-12.mx-auto.flex.items-center.justify-center.shadow-emboss-slight-colour.bg-orange-dark
-            .text-2xl.text-purple-dark= i + 1
+            .text-2xl= i + 1
         - else
           .rounded-full.h-12.w-12.mx-auto.flex.items-center.justify-center.shadow-emboss-slight-colour
             .text-2xl.text-white.text-opacity-25= i + 1
