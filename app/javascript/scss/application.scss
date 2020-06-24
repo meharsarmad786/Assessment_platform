@@ -1,6 +1,8 @@
 @tailwind base;
 @tailwind components;
 
+@import 'fonts';
+
 .title {
   @apply text-black font-bold mb-5 leading-6;
 }
