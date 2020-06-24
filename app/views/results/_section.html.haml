@@ -1,33 +1,40 @@
 .bg-white.rounded-lg.shadow-results.my-4.text-grey-text{ data: { controller: 'results', target: 'results.section' }}
-  .results-section-header.flex.justify-between.items-center.px-4.py-3.font-semibold
+  .results-section-header.flex.justify-between.items-center.px-2.md:px-4.py-3.font-semibold
     .flex
-      .w-8.text-right
+      .w-8.text-right.hidden.md:flex
         %span.section-number.inline-block.w-6.h-6.p-px.text-center.rounded-full.bg-grey-main.text-white.font-semibold.text-sm= section.number
-      %p.ml-3.mr-8= section.title
+      %p.mr-3.md:ml-3.md:mr-8.text-xs.md:text-base
+        %span.mr-1.md:hidden #{section.number}.
+        = section.title
 
-    .flex
-      .flex.justify-between.w-40
+    .flex.items-center
+      .hidden.md:flex.justify-between.items-center.w-20.md:w-40
         - ['green', 'orange', 'red', 'blue'].each do |colour|
           = render 'section_score', colour: colour
 
-      %button.md:ml-10.w-8{ data: {action: 'click->results#expandDetails' } }
-        = render 'down_arrow', fill: '#D4D4D4', width: '1.5rem', height: '1.5rem'
+      %button.md:ml-10.w-4.md:w-8{ data: {action: 'click->results#expandDetails' } }
+        .hidden.md:block
+          = render 'down_arrow', fill: '#D4D4D4', width: '1.5rem', height: '1.5rem'
+        .md:hidden
+          = render 'down_arrow', fill: '#D4D4D4', width: '1rem', height: '1rem'
 
 
   .hidden{ data: { target: 'results.details' }}
     - section.questions.each do |question|
-      .border-t.border-grey.border-solid.px-4.py-3
+      .border-t.border-grey.border-solid.px-2.md:px-4.py-3
         .flex.justify-between.items-center
           .flex.items-center
-            .w-8.text-right
+            .w-8.text-right.hidden.md:flex
               %span.inline-block.w-8.h-8.leading-7.text-center.rounded-full.text-sm.border-1.border-grey.border.solid #{section.number}.#{question.number}
-            %p.ml-3.mr-8= question.title
+            %p.mr-3.md:ml-3.md:mr-8.text-xs.md:text-base
+              %span.mr-1.md:hidden #{section.number}.#{question.number}
+              = question.title
 
           .flex
-            .flex.justify-between.w-40.px-1
+            .flex.justify-between.w-20.md:w-40.px-1
               - ['green', 'orange', 'red', 'blue'].each do |colour|
                 = render 'question_score', colour: colour, score: 1
 
             <!-- Placeholder div so the spacing matches up with the section results
             header, add the button back in when adding individual reps results -->
-            %div.md:ml-10.w-8
+            %div.md:ml-10.w-4.md:w-8

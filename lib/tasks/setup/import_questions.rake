@@ -9,7 +9,7 @@ namespace :setup do
     # Create a new section if needed.
     # Create new questions for that section
     #
-    file_path = ENV['FILE_PATH'] || 'spec/fixtures/sample_survey_questions.csv'
+    file_path = ENV['FILE_PATH'] || 'db/seeds/questions.csv'
     file = Rails.root.join(file_path)
 
     unless File.exists?(file)
