@@ -3,6 +3,12 @@ require 'csv'
 namespace :setup do
   desc "Load all the questions into the DB. Specify the file with ENV[FILE_PATH]."
   task :import_questions => :environment do
+    if ENV["CLEAN"]
+      warn "Removing existing sections if you press enter..."
+      STDIN.gets
+      Section.destroy_all
+    end
+
     # Load in the CSV
     #
     # Interate over each row
