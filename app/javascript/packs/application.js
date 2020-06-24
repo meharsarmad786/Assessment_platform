@@ -19,4 +19,5 @@ require("channels")
 import 'controllers'
 import 'scss/application.scss'
 import 'scss/_dashboard.scss'
+import 'scss/_results.scss'
 import 'scss/_self_assessment.scss'
