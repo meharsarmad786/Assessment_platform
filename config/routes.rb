@@ -13,4 +13,5 @@ Rails.application.routes.draw do
   end
 
   root to: 'dashboard#show'
+  get '/results', to: 'results#show'
 end

@@ -1,17 +1,17 @@
-.rounded-lg.bg-dark-purple
+.rounded-lg.bg-purple-dark
   .py-8.px-10
     .flex
       - (0..9).each do |i|
         .flex-1
           - if i == 0
-            .rounded-full.h-12.w-12.mr-auto.flex.items-center.justify-center.shadow-emboss-slight-colour.bg-dark-orange
+            .rounded-full.h-12.w-12.mr-auto.flex.items-center.justify-center.shadow-emboss-slight-colour.bg-orange-dark
               = image_tag("gec-three-bars-white.png", class: "object-scale-down h-5")
           - else
             .rounded-full.h-12.w-12.mr-auto.flex.items-center.justify-center.shadow-emboss-slight-colour
               .text-2xl.text-white.text-opacity-25= i
       %a.inline-block.px-6.py-3.rounded-xmd.capitalize.shadow-emboss-slight-colour.text-white.text-opacity-25
         Submit Assessment
-  .bg-main-bg-grey.rounded-lg.pt-12.px-5.shadow-emboss-slight-colour
+  .bg-grey-main-bg.rounded-lg.pt-12.px-5.shadow-emboss-slight-colour
     .flex.justify-between
       %h2.title.text-3xl Thinking about training at this organisation
       .flex.items-end.justify-end.text-sm.text-grey{ class: "w-1/4" }

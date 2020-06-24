@@ -5,5 +5,5 @@
 }
 
 input[type="radio"]:checked + label {
-  @apply bg-dark-purple shadow-inner-radio;
+  @apply bg-purple-dark shadow-inner-radio;
 }
