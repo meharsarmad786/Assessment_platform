@@ -83,6 +83,9 @@ module.exports = {
       }
     },
   },
+  // We added 'disabled' to the list of pseudo-class variants.
+  // TailwindCSS doesn't include any :disabled styles by default.
+  // https://tailwindcss.com/docs/pseudo-class-variants/
   variants: { 
     backgroundColor: ['responsive', 'hover', 'focus', 'disabled'],
     cursor: ['responsive', 'hover', 'focus', 'disabled']
