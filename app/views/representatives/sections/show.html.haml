@@ -1,21 +1,21 @@
-.rounded-lg.bg-dark-purple
+.rounded-lg.bg-purple-dark
   .py-8.px-10
     .flex.justify-between
       - @total_sections.times.each do |i|
         - if i + 1 < @section.number
-          .rounded-full.h-12.w-12.mx-auto.flex.items-center.justify-center.shadow-emboss-slight-colour.bg-dark-orange
+          .rounded-full.h-12.w-12.mx-auto.flex.items-center.justify-center.shadow-emboss-slight-colour.bg-orange-dark
             = image_tag("gec-three-bars-white.png", class: "object-scale-down h-5")
         - elsif i + 1 == @section.number
-          .rounded-full.h-12.w-12.mx-auto.flex.items-center.justify-center.shadow-emboss-slight-colour.bg-dark-orange
-            .text-2xl.text-dark-purple= i + 1
+          .rounded-full.h-12.w-12.mx-auto.flex.items-center.justify-center.shadow-emboss-slight-colour.bg-orange-dark
+            .text-2xl.text-purple-dark= i + 1
         - else
           .rounded-full.h-12.w-12.mx-auto.flex.items-center.justify-center.shadow-emboss-slight-colour
             .text-2xl.text-white.text-opacity-25= i + 1
-  .bg-main-bg-grey.rounded-lg.pt-12.px-5.shadow-emboss-slight-colour
+  .bg-grey-main-bg.rounded-lg.pt-12.px-5.shadow-emboss-slight-colour
     = form_with(url: self_assessment_answers_url, method: "post") do
       = hidden_field_tag :section_number, @section.number
       .flex.justify-between
-        %h2.title.text-3xl= @section.title
+        %h2.title.text-3xl.ml-4= @section.title
         .flex.items-end.justify-end.text-sm.text-grey{ class: "w-1/4" }
           - Answer.answer_values.keys.each do |option|
             .ml-auto= option
