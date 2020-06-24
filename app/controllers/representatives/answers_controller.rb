@@ -23,8 +23,6 @@ class Representatives::AnswersController < ApplicationController
       current_answer.save
     end
 
-    self_assessment.answers.reload
-
     unless self_assessment.has_completed(section)
       flash[:alert] = 'Please complete all the questions'
       redirect_to self_assessment_section_path(self_assessment, section.number)
