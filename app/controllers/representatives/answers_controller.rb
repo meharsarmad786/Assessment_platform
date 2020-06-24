@@ -1,7 +1,6 @@
 class Representatives::AnswersController < ApplicationController
 
   def create
-    puts params
     answers = answers_params[:answers]
     self_assessment = current_user.self_assessments.find answers_params[:self_assessment_id]
     section_number = answers_params[:section_number]
@@ -23,17 +22,15 @@ class Representatives::AnswersController < ApplicationController
       end
     end
 
-    current_section = Section.find_by(number: section_number)
-    number_of_questions = current_section.questions.count
-    number_of_answers = answers.to_hash.length
-    if number_of_answers != number_of_questions
+    unless self_assessment.has_completed_section(section_number, answers)
       flash[:alert] = 'Please complete all the questions'
       redirect_to self_assessment_section_path(self_assessment, section_number)
       return
     end
 
-    if Question.count == self_assessment.answers.count
+    if self_assessment.is_completed?
       self_assessment.update(submitted_at: Time.now)
+      flash[:notice] = 'Thank you for completing your self-assessment'
       redirect_to root_path
     else
       redirect_to self_assessment_section_path(self_assessment, section_number.to_i + 1) 

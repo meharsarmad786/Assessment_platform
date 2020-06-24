@@ -28,6 +28,9 @@ RSpec.feature 'UndertakeSelfAssessment', type: :feature do
     let!(:self_assessment) {FactoryBot.create(:self_assessment, user: user)}
     let!(:section) { FactoryBot.create(:section)}
     let!(:question) { FactoryBot.create(:question, section: section)}
+    let!(:question2) { FactoryBot.create(:question, section: section)}
+    let!(:section2) { FactoryBot.create(:section)}
+    let!(:question3) { FactoryBot.create(:question, section: section2)}
     
     context "if the user doesn't complete the form" do
       scenario 'the user is prompted to complete the form' do
@@ -38,15 +41,38 @@ RSpec.feature 'UndertakeSelfAssessment', type: :feature do
       end
     end
 
-    context 'if the user does complete the form' do
+    context "if the user partially completes the form" do
       scenario 'the user is prompted to complete the form' do
+        visit "/self_assessments/#{self_assessment.id}/sections/#{section.number}"
+        page.choose("answers_#{question.id}_Yes")
+        click_button 'Next'
+        expect(page).to have_current_path("/self_assessments/#{self_assessment.id}/sections/#{section.number}")
+        expect(page).to have_content 'Please complete all the questions'
+      end
+    end
+
+    context 'if the user completes the form' do
+      scenario 'they are taken to the next section' do
         visit '/self_assessments/new'
         click_button 'Launch self assessment'
-        page.all('label', value: "Yes").each do |el|
-          puts el.text
-        end
+        page.choose("answers_#{question.id}_Yes")
+        page.choose("answers_#{question2.id}_Yes")
         click_button 'Next'
-        expect(page).to have_current_path('/self_assessments/1/sections/2')
+        expect(page).to have_current_path("/self_assessments/#{self_assessment.id + 1}/sections/#{section2.number}")
+      end
+    end
+
+    context 'if the user completes the self-assessement' do
+      scenario 'they are taken to the dashboard and shown a thank you message' do
+        visit '/self_assessments/new'
+        click_button 'Launch self assessment'
+        page.choose("answers_#{question.id}_Yes")
+        page.choose("answers_#{question2.id}_Yes")
+        click_button 'Next'
+        page.choose("answers_#{question3.id}_Yes")
+        click_button 'Next'
+        expect(page).to have_content 'Thank you for completing your self-assessment'
+        expect(page).to have_current_path root_path
       end
     end
   end
