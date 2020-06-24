@@ -35,5 +35,8 @@
 yarn-debug.log*
 .yarn-integrity
 
+# mac OS info
+/.DS_Store
+
 # coverage
 /coverage
