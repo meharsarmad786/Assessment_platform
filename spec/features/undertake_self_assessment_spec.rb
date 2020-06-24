@@ -12,7 +12,7 @@ RSpec.feature 'UndertakeSelfAssessment', type: :feature do
   context 'if the user is signed in' do 
     let!(:user) { FactoryBot.create(:user) }
     before do
-      sign_in_user(user)
+      sign_in user
       # We reset FactoryBot before each test so that the section.number
       # always start from 1.
       FactoryBot.reload

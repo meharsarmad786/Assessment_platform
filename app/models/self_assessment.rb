@@ -3,7 +3,7 @@ class SelfAssessment < ApplicationRecord
   has_many :answers, dependent: :destroy
 
   def has_completed_section(section_number, answers)
-    # TODO: Passing in answers is not necessay here.
+    # TODO: Passing in answers is not necessary here.
     # We can get the answers by filtering this self-assessment's answers for
     # answers that belong to questions that belong to this section.
     current_section = Section.find_by(number: section_number)
@@ -13,6 +13,11 @@ class SelfAssessment < ApplicationRecord
   end
 
   def is_completed?
-    Question.count == self.answers.count
+    total_questions = Question.
+      joins(:section).
+      where(sections: {survey: :representative}).
+      count
+    
+    total_questions == self.answers.count
   end
 end

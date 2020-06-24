@@ -12,7 +12,7 @@
           .rounded-full.h-12.w-12.mx-auto.flex.items-center.justify-center.shadow-emboss-slight-colour
             .text-2xl.text-white.text-opacity-25= i
   .bg-grey-main-bg.rounded-lg.pt-12.px-5.shadow-emboss-slight-colour
-    = form_with(url: self_assessment_answers_url, method: "post") do
+    = form_with url: self_assessment_answers_url, method: "post" do
       = hidden_field_tag :section_number, @section.number
       .flex.justify-between
         %h2.title.text-3xl.ml-4= @section.title
@@ -21,10 +21,10 @@
             .ml-auto= option
       - @questions.each do |question|
         .flex.items-center.bg-white.rounded-full.px-6.py-2.my-4.shadow-emboss
-          %p{:class => "w-3/4"}= question[:title]
+          %p{:class => "w-3/4"}= question.title
           .flex.items-center.justify-end{:class => "w-1/4"}
-            - Answer.answer_values.keys.each do |option|
-              = render "radio_button", i: question[:id], value: option, selected: question[:answer_value] == option
+            - Answer.answer_values.each do |option, value|
+              = render "radio_button", i: question.id, value: option, selected: question.answer_value == value
       .flex.justify-between.flex-row-reverse
         - if @section.number == @total_sections
           = button_tag type: 'submit', class: " inline-block px-12 py-5 mb-5 mt-5 rounded-xmd bg-purple-dark capitalize shadow-emboss text-white text-lg" do

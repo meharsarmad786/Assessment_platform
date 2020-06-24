@@ -29,7 +29,7 @@ class Representatives::AnswersController < ApplicationController
     end
 
     if self_assessment.is_completed?
-      self_assessment.update(submitted_at: Time.now)
+      self_assessment.update!(submitted_at: Time.now)
       flash[:notice] = 'Thank you for completing your self-assessment'
       redirect_to root_path
     else
