@@ -1,0 +1,36 @@
+.rounded-lg.bg-dark-purple
+  .py-8.px-10
+    .flex
+      - (0..9).each do |i|
+        .flex-1
+          - if i == 0
+            .rounded-full.h-12.w-12.mr-auto.flex.items-center.justify-center.shadow-emboss-slight-colour.bg-dark-orange
+              = image_tag("gec-three-bars-white.png", class: "object-scale-down h-5")
+          - else
+            .rounded-full.h-12.w-12.mr-auto.flex.items-center.justify-center.shadow-emboss-slight-colour
+              .text-2xl.text-white.text-opacity-25= i
+      %a.inline-block.px-6.py-3.rounded-xmd.capitalize.shadow-emboss-slight-colour.text-white.text-opacity-25
+        Submit Assessment
+  .bg-main-bg-grey.rounded-lg.pt-12.px-5.shadow-emboss-slight-colour
+    .flex.justify-between
+      %h2.title.text-3xl Thinking about training at this organisation
+      .flex.items-end.justify-end.text-sm.text-grey{ class: "w-1/4" }
+        .ml-auto= "Yes"
+        .ml-auto= "In progress"
+        .ml-auto= "No"
+        .ml-auto= "I don't know"
+    - (0..8).each do |i|
+      .flex.items-center.bg-white.rounded-full.px-6.py-2.my-4.shadow-emboss
+        %p{:class => "w-3/4"} Gender equality/ gender bias training is part of staff induction at this organisation
+        .flex.items-center.justify-end{:class => "w-1/4"}
+          = render partial: "radio_button.haml", locals: { i: i, value: "Yes" }
+          = render partial: "radio_button.haml", locals: { i: i, value: "In progress" }
+          = render partial: "radio_button.haml", locals: { i: i, value: "No" }
+          = render partial: "radio_button.haml", locals: { i: i, value: "Don't know" }      
+    .flex.justify-between
+      %a.inline-block.px-12.py-5.mb-5.mt-5.rounded-xmd.bg-grey.capitalize.shadow-emboss.text-white.text-opacity-25.text-lg
+        = image_tag("icons/Arrow-Right-White.svg", class: "object-scale-down h-6 transform rotate-180 inline mr-2 opacity-25")
+        Back
+      %a.inline-block.px-12.py-5.mb-5.mt-5.rounded-xmd.bg-green.capitalize.shadow-emboss.text-white.text-lg
+        Next
+        = image_tag("icons/Arrow-Right-White.svg", class: "object-scale-down h-6 inline ml-2")
