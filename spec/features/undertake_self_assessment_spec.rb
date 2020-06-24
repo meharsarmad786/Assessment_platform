@@ -13,6 +13,9 @@ RSpec.feature 'UndertakeSelfAssessment', type: :feature do
     let!(:user) { FactoryBot.create(:user) }
     before do
       sign_in_user(user)
+      # We reset FactoryBot before each test so that the section.number
+      # always start from 1.
+      FactoryBot.reload
     end
     
     scenario 'can launch a self assessment' do
@@ -70,7 +73,7 @@ RSpec.feature 'UndertakeSelfAssessment', type: :feature do
         page.choose("answers_#{question2.id}_Yes")
         click_button 'Next'
         page.choose("answers_#{question3.id}_Yes")
-        click_button 'Next'
+        click_button 'Submit Assessment'
         expect(page).to have_content 'Thank you for completing your self-assessment'
         expect(page).to have_current_path root_path
       end

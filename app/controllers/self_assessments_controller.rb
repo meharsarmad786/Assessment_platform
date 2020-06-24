@@ -5,7 +5,6 @@ class SelfAssessmentsController < ApplicationController
 
   def create
     self_assessment = current_user.self_assessments.create
-    first_section_number = Section.first.number
-    redirect_to self_assessment_section_path(self_assessment, first_section_number)
+    redirect_to self_assessment_section_path(self_assessment, 1)
   end
 end
