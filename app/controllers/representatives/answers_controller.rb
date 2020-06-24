@@ -11,7 +11,7 @@ class Representatives::AnswersController < ApplicationController
 
     # Note; this isn't in a transaction because we actually want to save
     # answers even if they don't all save e.g. if they miss one.
-    answers_params.each do |_, answer|
+    (params[:answers] || {}).each do |_, answer|
       current_answer = Answer.find_or_create_by(
         self_assessment_id: self_assessment.id,
         question_id: answer[:question_id]
@@ -37,14 +37,6 @@ class Representatives::AnswersController < ApplicationController
       redirect_to root_path
     else
       redirect_to self_assessment_section_path(self_assessment, section.number + 1) 
-    end
-  end
-
-  def answers_params
-    params.require(:answers).tap do |answers|
-      answers.each do |key, answer|
-        answer.permit([:question_id, :answer_value])
-      end
     end
   end
 
