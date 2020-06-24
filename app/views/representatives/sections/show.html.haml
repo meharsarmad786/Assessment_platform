@@ -1,16 +1,4 @@
-.rounded-lg.bg-purple-dark
-  .py-8.px-10
-    .flex.justify-between
-      - (1..@total_sections).each do |i|
-        - if i < @section.number
-          .rounded-full.h-12.w-12.mx-auto.flex.items-center.justify-center.shadow-emboss-slight-colour.bg-orange-dark
-            = image_tag("gec-three-bars-white.png", class: "object-scale-down h-5")
-        - elsif i == @section.number
-          .rounded-full.h-12.w-12.mx-auto.flex.items-center.justify-center.shadow-emboss-slight-colour.bg-orange-dark
-            .text-2xl= i
-        - else
-          .rounded-full.h-12.w-12.mx-auto.flex.items-center.justify-center.shadow-emboss-slight-colour
-            .text-2xl.text-white.text-opacity-25= i
+= render "progress_header" do
   .bg-grey-main-bg.rounded-lg.pt-12.px-5.shadow-emboss-slight-colour
     = form_with url: self_assessment_answers_url, method: "post" do
       = hidden_field_tag :section_number, @section.number
@@ -27,10 +15,10 @@
               = render "radio_button", i: question.id, value: option, selected: question.answer_value == value
       .flex.justify-between.flex-row-reverse
         - if @section.number == @total_sections
-          = button_tag type: 'submit', class: " inline-block px-12 py-5 mb-5 mt-5 rounded-xmd bg-purple-dark capitalize shadow-emboss text-white text-lg" do
+          = button_tag type: 'submit', class: "inline-block px-12 py-5 mb-5 mt-5 rounded-xmd bg-purple-dark capitalize shadow-emboss text-white text-lg" do
             Submit Assessment
         - else
-          = button_tag type: 'submit', class: " inline-block px-12 py-5 mb-5 mt-5 rounded-xmd bg-green capitalize shadow-emboss text-white text-lg" do
+          = button_tag type: 'submit', class: "inline-block px-12 py-5 mb-5 mt-5 rounded-xmd bg-green capitalize shadow-emboss text-white text-lg" do
             Next
             = image_tag("icons/arrow-right-white.svg", class: "object-scale-down h-6 inline ml-2")
         - if @section.number > 1
