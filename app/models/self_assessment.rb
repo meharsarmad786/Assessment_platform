@@ -13,6 +13,11 @@ class SelfAssessment < ApplicationRecord
   end
 
   def is_completed?
-    Question.count == self.answers.count
+    total_questions = Question.
+      joins(:section).
+      where(sections: {survey: :representative}).
+      count
+    
+    total_questions == self.answers.count
   end
 end
