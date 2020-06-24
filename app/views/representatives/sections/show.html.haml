@@ -1,23 +1,21 @@
 - content_for :header_content do
-  .flex.justify-between
+  .mb-3.lg:mb-6.flex.justify-between
     - (1..@total_sections).each do |i|
       - if i < @section.number
-        = render 'section_number', colour: 'orange-dark' do
+        = render 'section_number', classes: 'bg-orange-dark' do
           = image_tag("gec-three-bars-white.png", class: "object-scale-down h-4 lg:h-5")
 
       - elsif i == @section.number
-        = render 'section_number', colour: 'orange-dark' do
-          = i
+        = render 'section_number', classes: 'bg-orange-dark', number: i
 
       - else
-        = render 'section_number', colour: nil do
-          .text-white.text-opacity-25= i
+        = render 'section_number', number: i
 
 - content_for :questions_content do
   = form_with url: self_assessment_answers_url, method: "post", local: true do
     = hidden_field_tag :section_number, @section.number
     .flex.justify-between
-      %h2.title.text-3xl.ml-4= @section.title
+      %h1.title.text-lg.md:text-xl.lg:text-2xl= @section.title
       .flex.items-end.justify-end.text-sm.text-grey{ class: "w-1/4" }
         - Answer.answer_values.keys.each do |option|
           .ml-auto= t("answer.answer_value.#{option}")
