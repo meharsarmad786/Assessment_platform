@@ -7,3 +7,9 @@
 input[type="radio"]:checked + label {
   @apply bg-purple-dark shadow-inner-radio;
 }
+
+input[type="radio"]:checked + label {
+  .selector {
+    @apply flex;
+  }
+}
