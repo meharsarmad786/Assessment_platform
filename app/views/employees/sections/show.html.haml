@@ -1,0 +1,14 @@
+- content_for :header_content do
+  .flex.justify-between.mb-1.lg:mb-3
+    - @sections.each do |section|
+      %div
+        = render 'representatives/sections/section_number' do
+          = section.number
+        .text-xs.text-white.pt-2.text-center.capitalize= pluralize(section.duration, 'min')
+
+
+- content_for :questions_content do
+  %h1.title.text-lg.md:text-xl.lg:text-2xl.md:mt-6= @current_section.title
+
+  - @current_section.questions.each do |question|
+    .bg-white.rounded-lg.shadow-results.my-4.px-2.md:px-4.py-3.text-grey-text=question.title

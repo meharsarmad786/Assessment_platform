@@ -24,4 +24,7 @@
         %p.bg-red.text-white.p-3.-mt-4.md:-mt-6.mb-6.rounded-md.font-medium
           = alert
 
-      = yield
+      - if content_for?(:content)
+        = yield(:content)
+      - else
+        = yield

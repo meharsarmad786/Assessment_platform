@@ -6,14 +6,12 @@ class SelfAssessment < ApplicationRecord
   validates :female_led, :equal_leadership, :equal_management,
     inclusion: {in: [true, false]}
 
-  def has_completed_section(section_number, answers)
-    # TODO: Passing in answers is not necessary here.
-    # We can get the answers by filtering this self-assessment's answers for
-    # answers that belong to questions that belong to this section.
-    current_section = Section.find_by(number: section_number)
-    number_of_questions = current_section.questions.count
-    number_of_answers = answers.to_hash.length
-    number_of_answers == number_of_questions
+  def has_completed(section)
+    relevant_answers = answers.
+      joins(question: :section).
+      where(sections: {id: section})
+
+    relevant_answers.count == section.questions.count
   end
 
   def is_completed?

@@ -37,7 +37,7 @@ RSpec.feature 'UndertakeSelfAssessment', type: :feature do
     context "if the user partially completes the form" do
       scenario 'the user is prompted to complete the form' do
         visit "/self_assessments/#{self_assessment.id}/sections/#{section.number}"
-        page.choose("answers_#{question.id}_Yes")
+        page.choose("answers_#{question.id}_yes")
         click_button 'Next'
         expect(page).to have_current_path("/self_assessments/#{self_assessment.id}/sections/#{section.number}")
         expect(page).to have_content 'Please complete all the questions'
@@ -60,7 +60,7 @@ RSpec.feature 'UndertakeSelfAssessment', type: :feature do
         page.choose("answers_#{question.id}_Yes")
         page.choose("answers_#{question2.id}_Yes")
         click_button 'Next'
-        page.choose("answers_#{question3.id}_Yes")
+        page.choose("answers_#{question3.id}_yes")
         click_button 'Submit Assessment'
         expect(page).to have_content 'Thank you for completing your self-assessment'
         expect(page).to have_current_path root_path

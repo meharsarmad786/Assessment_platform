@@ -1,4 +1,5 @@
-= render "representatives/sections/progress_header" do
+- content_for :header_content do
+  = render "representatives/sections/progress_header"
   .px-6
     %h2.font-medium.text-3xl.ml-2.text-white Let's begin with some information about your organisation
 
@@ -54,7 +55,9 @@
             .text-purple-dark.inline.font-bold.text-3xl.align-text-bottom{class: 'leading-1'}*
           .flex-1.rounded-r-full
             = self_assessment_form.check_box :equal_management, class: "bg-grey-main-bg h-8 w-full rounded-r-full mt-1"
-        .bg-grey-main-bg.rounded-lg.shadow-emboss-slight-colour.text-right.-mx-6
-          = button_tag type: 'submit', class: "inline-block px-12 py-5 m-5 m-5 rounded-xmd bg-green capitalize shadow-emboss text-white text-lg" do
-            Next
-            = image_tag("icons/arrow-right-white.svg", class: "object-scale-down h-6 inline ml-2")
+
+- content_for :questions_content do
+  .bg-grey-main-bg.rounded-lg.shadow-emboss-slight-colour.text-right
+    = button_tag type: 'submit', class: "inline-block px-12 py-5 rounded-xmd bg-green capitalize shadow-emboss text-white text-lg" do
+      Next
+      = image_tag("icons/arrow-right-white.svg", class: "object-scale-down h-6 inline ml-2")

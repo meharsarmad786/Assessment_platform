@@ -1,17 +1,14 @@
-.rounded-lg.bg-purple-dark
-  .py-8.px-10
-    .flex.justify-between
-      - (0..@total_sections).each do |i|
-        - if i == 0
-          .rounded-full.h-12.w-12.mx-auto.flex.items-center.justify-center.shadow-emboss-slight-colour.bg-white
-            = inline_svg_tag "icons/gec-mark.svg", class: "object-scale-down h-5 fill-current text-black"
-        - elsif @section && i < @section.number
-          .rounded-full.h-12.w-12.mx-auto.flex.items-center.justify-center.shadow-emboss-slight-colour{class: "bg-#{colours[i][:background]}"}
-            = inline_svg_tag "icons/gec-mark.svg", class: "object-scale-down h-5 fill-current text-#{colours[i][:icon]}"
-        - elsif @section && i == @section.number
-          .rounded-full.h-12.w-12.mx-auto.flex.items-center.justify-center.shadow-emboss-slight-colour{class: "bg-#{colours[i][:background]}"}
-            .text-2xl.text-black= i
-        - else
-          .rounded-full.h-12.w-12.mx-auto.flex.items-inline_svg_tagcenter.justify-center.shadow-emboss-slight-colour
-            .text-2xl.text-white.text-opacity-25= i
-  = yield 
+.mb-3.lg:mb-6.flex.justify-between
+  - (0..@total_sections).each do |i|
+    - if i == 0
+      = render 'representatives/sections/section_number', classes: 'bg-white' do
+        = inline_svg_tag "icons/gec-mark.svg", class: "object-scale-down h-4 lg:h-5 fill-current text-black"
+    - elsif @section && i < @section.number
+      = render 'representatives/sections/section_number', classes: "bg-#{colours[i][:background]}" do
+        = inline_svg_tag "icons/gec-mark.svg", class: "object-scale-down h-4 lg:h-5 fill-current text-#{colours[i][:icon]}"
+    - elsif @section && i == @section.number
+      = render 'representatives/sections/section_number', classes: "bg-#{colours[i][:background]}" do
+        .text-2xl.text-black= i
+    - else
+      = render 'representatives/sections/section_number' do
+        = i

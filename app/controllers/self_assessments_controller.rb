@@ -1,4 +1,6 @@
 class SelfAssessmentsController < ApplicationController
+  layout 'assessments'
+
   before_action :authenticate_user!
   before_action :find_or_initialize_organisation
 
