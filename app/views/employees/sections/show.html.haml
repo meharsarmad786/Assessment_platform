@@ -17,13 +17,16 @@
 - content_for :questions_content do
   %h2.title.text-lg.md:text-lg.lg:text-xl.mb-6= @current_section.title
 
-  - @current_section.questions.each do |question|
-    .bg-white.rounded-lg.shadow-results.my-4.px-2.md:px-4.py-3{ class: question.number == 1 ? '' : 'opacity-25' }
-      .flex.justify-between
-        %p.mr-3.md:mr-5.lg:mr-24= question.title
-        = render 'likert_inputs'
+  = form_with url: employee_assessment_answers_url, method: "post", local: true do
+    = hidden_field_tag :section_number, @current_section.number
 
-  .flex.justify-between.flex-row-reverse
-    = button_tag type: 'submit', class: "inline-block font-semibold px-12 py-5 mb-5 mt-5 rounded-xmd bg-green capitalize shadow-button text-white text-lg" do
-      Continue
-      = image_tag("icons/arrow-right-white.svg", class: "object-scale-down h-6 inline ml-2")
+    - @current_section.questions.each do |question|
+      .bg-white.rounded-lg.shadow-results.my-4.px-2.md:px-4.py-3{ class: question.number == 1 ? '' : 'opacity-25' }
+        .flex.justify-between
+          %p.mr-3.md:mr-5.lg:mr-24= question.title
+          = render 'likert_inputs'
+
+    .flex.justify-between.flex-row-reverse
+      = button_tag type: 'submit', class: "inline-block font-semibold px-12 py-5 mb-5 mt-5 rounded-xmd bg-green capitalize shadow-button text-white text-lg" do
+        Continue
+        = image_tag("icons/arrow-right-white.svg", class: "object-scale-down h-6 inline ml-2")
