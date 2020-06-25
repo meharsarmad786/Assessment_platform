@@ -19,7 +19,7 @@
 
   - @current_section.questions.each do |question|
     .bg-white.rounded-lg.shadow-results.my-4.px-2.md:px-4.py-3{ class: question.number == 1 ? '' : 'opacity-25' }
-      .flex
+      .flex.justify-between
         %p.mr-3.md:mr-5.lg:mr-24= question.title
         = render 'lickert_inputs'
 
