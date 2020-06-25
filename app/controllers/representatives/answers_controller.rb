@@ -17,6 +17,7 @@ class Representatives::AnswersController < ApplicationController
         question: question
       )
       current_answer.answer_value = answer_value
+      current_answer.answer_value_type = 'yes_no'
       # TODO: One day we probably need to handle these errors properly, but
       # for now we'll just silently ignore it because you have to complete
       # all the questions anyway.
