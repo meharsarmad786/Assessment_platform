@@ -1,6 +1,6 @@
 = render "representatives/sections/progress_header" do
   .px-6
-    %h2.font-medium.text-3xl.ml-2.text-white Before we start, we need to know a little about your organisation
+    %h2.font-medium.text-3xl.ml-2.text-white Let's begin with some information about your organisation
 
     - if @self_assessment.errors.any? || @organisation.errors.any?
       .bg-warm-red.text-white.p-3.rounded-md.font-medium
@@ -13,33 +13,47 @@
     = form_with model: @self_assessment, local: true do |self_assessment_form|
       = fields_for :organisation, @organisation do |organisation_form|
         .flex.bg-white.rounded-full.pl-6.my-4
-          = organisation_form.label :name, "Name of the organisation you are representing", class: "py-2 flex-grow"
-          .bg-grey-main-bg.flex-grow.rounded-r-full
-            = organisation_form.text_field :name, class: "bg-grey-main-bg w-full text-purple-dark font=medium py-2 text-center rounded-r-full shadow-inner-field-left"
+          .flex-none.py-2{class: 'w-2/3'}
+            = organisation_form.label :name, "Name of the organisation you are representing", class: "inline"
+            .text-purple-dark.inline.font-bold.text-3xl.align-text-bottom{class: 'leading-1'}*
+          .flex-1.bg-grey-main-bg.rounded-r-full
+            = organisation_form.text_field :name, class: "bg-grey-main-bg w-full text-purple-dark font-medium py-2 text-center rounded-r-full shadow-inner-field-left"
         .flex.bg-white.rounded-full.pl-6.my-4
-          = organisation_form.label :industry, "What industry is the organisation in?", class: "py-2 flex-grow"
-          .bg-grey-main-bg.flex-grow.rounded-r-full
-            = organisation_form.text_field :industry, class: "bg-grey-main-bg w-full text-purple-dark font=medium py-2 text-center rounded-r-full shadow-inner-field-left"
+          .flex-none.py-2{class: 'w-2/3'}
+            = organisation_form.label :industry, "What industry is the organisation in?"
+            .text-purple-dark.inline.font-bold.text-3xl.align-text-bottom{class: 'leading-1'}*
+          .flex-1.bg-grey-main-bg.rounded-r-full
+            = organisation_form.text_field :industry, class: "bg-grey-main-bg w-full text-purple-dark font-medium py-2 text-center rounded-r-full shadow-inner-field-left"
         .flex.bg-white.rounded-full.pl-6.my-4
-          = self_assessment_form.label :gender_pay_gap, "What is your gender pay gap?", class: "py-2 flex-grow"
-          .bg-grey-main-bg.flex-grow.rounded-r-full
-            = self_assessment_form.number_field :gender_pay_gap, class: "bg-grey-main-bg w-full text-purple-dark font=medium py-2 text-center rounded-r-full shadow-inner-field-left"
+          .flex-none.py-2{class: 'w-2/3'}
+            = self_assessment_form.label :gender_pay_gap, "What is your gender pay gap?"
+            .text-purple-dark.inline.font-bold.text-3xl.align-text-bottom{class: 'leading-1'}*
+          .flex-1.bg-grey-main-bg.rounded-r-full
+            = self_assessment_form.number_field :gender_pay_gap, class: "bg-grey-main-bg w-full text-purple-dark font-medium py-2 text-center rounded-r-full shadow-inner-field-left"
         .flex.bg-white.rounded-full.pl-6.my-4
-          = organisation_form.label :reason_for_signup, "Why has this organisation signed up to the GEC?", class: "py-2 flex-grow"
-          .bg-grey-main-bg.flex-grow.rounded-r-full
-            = organisation_form.text_field :reason_for_signup, class: "bg-grey-main-bg w-full text-purple-dark font=medium py-2 text-center rounded-r-full shadow-inner-field-left"
-
-        = self_assessment_form.label :female_led, "This organisation is female led i.e. it has female CEO(s) or female founder(s)"
-        = self_assessment_form.check_box :female_led
-        %br
-
-        = self_assessment_form.label :equal_leadership, "This organisation has equal leadership i.e. the executive leadership level of this business is 50:50 male/female"
-        = self_assessment_form.check_box :equal_leadership
-        %br
-
-        = self_assessment_form.label :equal_management, "This organisation has equal management i.e. the management level of this business is 50:50 male/female"
-        = self_assessment_form.check_box :equal_management
-        %br
+          .flex-none.py-2{class: 'w-2/3'}
+            = organisation_form.label :reason_for_signup, "Why has this organisation signed up to the GEC?"
+            .text-purple-dark.inline.font-bold.text-3xl.align-text-bottom{class: 'leading-1'}*
+          .flex-1.bg-grey-main-bg.rounded-r-full
+            = organisation_form.text_field :reason_for_signup, class: "bg-grey-main-bg w-full text-purple-dark font-medium py-2 text-center rounded-r-full shadow-inner-field-left"
+        .flex.bg-white.rounded-full.pl-6.my-4
+          .flex-none.py-2{class: 'w-4/5'}
+            = self_assessment_form.label :female_led, "This organisation is female led i.e. it has female CEO(s) or female founder(s)"
+            .text-purple-dark.inline.font-bold.text-3xl.align-text-bottom{class: 'leading-1'}*
+          .flex-1.rounded-r-full
+            = self_assessment_form.check_box :female_led, class: "bg-grey-main-bg h-8 w-full rounded-r-full mt-1"
+        .flex.bg-white.rounded-full.pl-6.my-4
+          .flex-none.py-2{class: 'w-4/5'}
+            = self_assessment_form.label :equal_leadership, "This organisation has equal leadership i.e. the executive leadership level of this business is 50:50 male/female"
+            .text-purple-dark.inline.font-bold.text-3xl.align-text-bottom{class: 'leading-1'}*
+          .flex-1.rounded-r-full
+            = self_assessment_form.check_box :equal_leadership, class: "bg-grey-main-bg h-8 w-full rounded-r-full mt-1"
+        .flex.bg-white.rounded-full.pl-6.my-4
+          .flex-none.py-2{class: 'w-4/5'}
+            = self_assessment_form.label :equal_management, "This organisation has equal management i.e. the management level of this business is 50:50 male/female"
+            .text-purple-dark.inline.font-bold.text-3xl.align-text-bottom{class: 'leading-1'}*
+          .flex-1.rounded-r-full
+            = self_assessment_form.check_box :equal_management, class: "bg-grey-main-bg h-8 w-full rounded-r-full mt-1"
         .bg-grey-main-bg.rounded-lg.shadow-emboss-slight-colour.text-right.-mx-6
           = button_tag type: 'submit', class: "inline-block px-12 py-5 m-5 m-5 rounded-xmd bg-green capitalize shadow-emboss text-white text-lg" do
             Next
