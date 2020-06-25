@@ -18,43 +18,43 @@
             = organisation_form.label :name, "Name of the organisation you are representing", class: "inline"
             .text-purple-dark.inline.font-bold.text-3xl.align-text-bottom{class: 'leading-1'}*
           .flex-1.bg-grey-main-bg.rounded-r-full
-            = organisation_form.text_field :name, class: "bg-grey-main-bg w-full text-purple-dark font-medium py-2 text-center rounded-r-full shadow-inner-field-left"
+            = organisation_form.text_field :name, required: true, class: "bg-grey-main-bg w-full text-purple-dark font-medium py-2 text-center rounded-r-full shadow-inner-field-left"
         .flex.bg-white.rounded-full.pl-6.my-4
           .flex-none.py-2{class: 'w-2/3'}
             = organisation_form.label :industry, "What industry is the organisation in?"
             .text-purple-dark.inline.font-bold.text-3xl.align-text-bottom{class: 'leading-1'}*
           .flex-1.bg-grey-main-bg.rounded-r-full
-            = organisation_form.text_field :industry, class: "bg-grey-main-bg w-full text-purple-dark font-medium py-2 text-center rounded-r-full shadow-inner-field-left"
+            = organisation_form.text_field :industry, required: true, class: "bg-grey-main-bg w-full text-purple-dark font-medium py-2 text-center rounded-r-full shadow-inner-field-left"
         .flex.bg-white.rounded-full.pl-6.my-4
           .flex-none.py-2{class: 'w-2/3'}
             = self_assessment_form.label :gender_pay_gap, "What is your gender pay gap?"
             .text-purple-dark.inline.font-bold.text-3xl.align-text-bottom{class: 'leading-1'}*
           .flex-1.bg-grey-main-bg.rounded-r-full
-            = self_assessment_form.number_field :gender_pay_gap, class: "bg-grey-main-bg w-full text-purple-dark font-medium py-2 text-center rounded-r-full shadow-inner-field-left"
+            = self_assessment_form.number_field :gender_pay_gap, required: true, class: "bg-grey-main-bg w-full text-purple-dark font-medium py-2 text-center rounded-r-full shadow-inner-field-left"
         .flex.bg-white.rounded-full.pl-6.my-4
           .flex-none.py-2{class: 'w-2/3'}
             = organisation_form.label :reason_for_signup, "Why has this organisation signed up to the GEC?"
             .text-purple-dark.inline.font-bold.text-3xl.align-text-bottom{class: 'leading-1'}*
           .flex-1.bg-grey-main-bg.rounded-r-full
-            = organisation_form.text_field :reason_for_signup, class: "bg-grey-main-bg w-full text-purple-dark font-medium py-2 text-center rounded-r-full shadow-inner-field-left"
+            = organisation_form.text_field :reason_for_signup, required: true, class: "bg-grey-main-bg w-full text-purple-dark font-medium py-2 text-center rounded-r-full shadow-inner-field-left"
         .flex.bg-white.rounded-full.pl-6.my-4
           .flex-none.py-2{class: 'w-4/5'}
             = self_assessment_form.label :female_led, "This organisation is female led i.e. it has female CEO(s) or female founder(s)"
             .text-purple-dark.inline.font-bold.text-3xl.align-text-bottom{class: 'leading-1'}*
           .flex-1.rounded-r-full
-            = self_assessment_form.check_box :female_led, class: "bg-grey-main-bg h-8 w-full rounded-r-full mt-1"
+            = self_assessment_form.check_box :female_led, required: true, class: "bg-grey-main-bg h-8 w-full rounded-r-full mt-1"
         .flex.bg-white.rounded-full.pl-6.my-4
           .flex-none.py-2{class: 'w-4/5'}
             = self_assessment_form.label :equal_leadership, "This organisation has equal leadership i.e. the executive leadership level of this business is 50:50 male/female"
             .text-purple-dark.inline.font-bold.text-3xl.align-text-bottom{class: 'leading-1'}*
           .flex-1.rounded-r-full
-            = self_assessment_form.check_box :equal_leadership, class: "bg-grey-main-bg h-8 w-full rounded-r-full mt-1"
+            = self_assessment_form.check_box :equal_leadership, required: true, class: "bg-grey-main-bg h-8 w-full rounded-r-full mt-1"
         .flex.bg-white.rounded-full.pl-6.my-4
           .flex-none.py-2{class: 'w-4/5'}
             = self_assessment_form.label :equal_management, "This organisation has equal management i.e. the management level of this business is 50:50 male/female"
             .text-purple-dark.inline.font-bold.text-3xl.align-text-bottom{class: 'leading-1'}*
           .flex-1.rounded-r-full
-            = self_assessment_form.check_box :equal_management, class: "bg-grey-main-bg h-8 w-full rounded-r-full mt-1"
+            = self_assessment_form.check_box :equal_management, required: true, class: "bg-grey-main-bg h-8 w-full rounded-r-full mt-1"
         .bg-grey-main-bg.rounded-lg.shadow-emboss-slight-colour.text-right.-mx-16
           = button_tag type: 'submit', class: "inline-block px-12 py-5 m-5 rounded-xmd bg-green capitalize shadow-emboss text-white text-lg" do
             Next
