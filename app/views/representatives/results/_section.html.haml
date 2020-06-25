@@ -9,8 +9,10 @@
 
     .flex.items-center
       .hidden.md:flex.justify-between.items-center.w-20.md:w-40
-        - ['green', 'orange', 'red', 'blue'].each do |colour|
-          = render 'section_score', colour: colour
+        - Answer.answer_values.keys.each do |answer|
+          = render 'section_score',
+                   colour: colour_for(answer),
+                   score: section.answers.where(answer_value: answer).count
 
       %button.md:ml-10.w-4.md:w-8{ data: {action: 'click->results#expandDetails' } }
         .hidden.md:block
