@@ -47,8 +47,8 @@ RSpec.feature 'UndertakeSelfAssessment', type: :feature do
     context 'if the user completes the form' do
       scenario 'they are taken to the next section' do
         visit "/self_assessments/#{self_assessment.id}/sections/#{section.number}"
-        page.choose("answers_#{question.id}_Yes")
-        page.choose("answers_#{question2.id}_Yes")
+        page.choose("answers_#{question.id}_yes")
+        page.choose("answers_#{question2.id}_yes")
         click_button 'Next'
         expect(page).to have_current_path("/self_assessments/#{self_assessment.id}/sections/#{section2.number}")
       end
@@ -57,8 +57,8 @@ RSpec.feature 'UndertakeSelfAssessment', type: :feature do
     context 'if the user completes the self-assessement' do
       scenario 'they are taken to the dashboard and shown a thank you message' do
         visit "/self_assessments/#{self_assessment.id}/sections/#{section.number}"
-        page.choose("answers_#{question.id}_Yes")
-        page.choose("answers_#{question2.id}_Yes")
+        page.choose("answers_#{question.id}_yes")
+        page.choose("answers_#{question2.id}_yes")
         click_button 'Next'
         page.choose("answers_#{question3.id}_yes")
         click_button 'Submit Assessment'

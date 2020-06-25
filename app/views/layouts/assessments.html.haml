@@ -3,7 +3,6 @@
     .px-5.lg:px-10.pt-3.lg:pt-6
       = yield :header_content
 
-    .bg-grey-main-bg.rounded-lg.py-6.px-3.md:px-5.lg:px-7.shadow-section-questions
-      = yield :questions_content
+    = yield :questions_content
 
 = render template: "layouts/application"

@@ -27,7 +27,7 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
       fill_in 'organisation[reason_for_signup]', with: reason_for_signup
       click_button 'Next'
 
-      expect(page).to have_content 'Submit Assessment'
+      expect(page).to have_content section.title
     end
   end
 
