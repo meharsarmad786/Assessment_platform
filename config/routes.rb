@@ -4,6 +4,8 @@ Rails.application.routes.draw do
     resources :answers, only: [:create], module: 'representatives'
   end
 
+  resources :results, only: [:index], module: 'representatives'
+
   devise_for :users, controllers: {
     confirmations: 'confirmations',
     registrations: 'registrations'
@@ -16,5 +18,4 @@ Rails.application.routes.draw do
   end
 
   root to: 'dashboard#show'
-  get '/results', to: 'results#show'
 end

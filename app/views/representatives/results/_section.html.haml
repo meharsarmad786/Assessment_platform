@@ -32,8 +32,10 @@
 
           .flex
             .flex.justify-between.w-20.md:w-40.px-1
-              - ['green', 'orange', 'red', 'blue'].each do |colour|
-                = render 'question_score', colour: colour, score: 1
+              - Answer.answer_values.keys.each do |answer|
+                = render 'question_score',
+                         colour: colour_for(answer),
+                         score: question.answers.where(answer_value: answer).count
 
             <!-- Placeholder div so the spacing matches up with the section results
             header, add the button back in when adding individual reps results -->
