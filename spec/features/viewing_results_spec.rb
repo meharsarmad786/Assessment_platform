@@ -8,4 +8,38 @@ RSpec.describe 'Viewing results', type: :feature do
     expect(page).to have_content 'Take a detailed look at your employer results'
   end
 
+  context 'with some results in the DB' do
+    before do
+      FactoryBot.create_list :section, 3, :with_answered_questions
+    end
+
+    it 'shows those answers' do
+      visit '/results'
+      # Pick a random question
+      test_question = Question.order('RANDOM()').first
+      expect(page).to have_text(test_question.title)
+
+      # Get one of the scores
+      answer_count = test_question.
+        answers.
+        group_by(&:answer_value).
+        values.
+        first.size
+
+      # Find the score area for this question
+      question_area = page.find(
+        :css,
+        "#test-question-#{test_question.id} .test-scores"
+      )
+
+      # And look for that score. Open to improvement; I'm not sure looking for
+      # a number is a particularly strong test. I've tried to narrow the search
+      # to a small area to avoid false positives with question numbers etc.
+      within(question_area) do
+        expect(page).to have_text(answer_count)
+      end
+    end
+      
+  end
+
 end

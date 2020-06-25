@@ -21,7 +21,7 @@
 
   .hidden{ data: { target: 'results.details' }}
     - section.questions.each do |question|
-      .border-t.border-grey.border-solid.px-2.md:px-4.py-3
+      .border-t.border-grey.border-solid.px-2.md:px-4.py-3{id: "test-question-#{question.id}"}
         .flex.justify-between.items-center
           .flex.items-center
             .w-8.text-right.hidden.md:flex
@@ -31,7 +31,7 @@
               = question.title
 
           .flex
-            .flex.justify-between.w-20.md:w-40.px-1
+            .test-scores.flex.justify-between.w-20.md:w-40.px-1
               - Answer.answer_values.keys.each do |answer|
                 = render 'question_score',
                          colour: colour_for(answer),
