@@ -1,13 +1,18 @@
+- content_for :page_title do
+  Employee assessment
+
 - content_for :page_header do
-  %h1.text-md.md:text-xl.lg:text-2xl.font-bold.leading-6.capitalize.w-40 Employee assessment
+  .flex-grow.self-end.text-right
+    .button.black Save progress
 
 - content_for :header_content do
-  .flex.justify-between.mb-1.lg:mb-3
-    - @sections.each do |section|
-      %div
-        = render 'representatives/sections/section_number', number: section.number
-        .text-xs.text-white.pt-2.text-center.capitalize= pluralize(section.duration, 'min')
-
+  .flex.mb-1.lg:mb-3.items-end
+    %span.text-xs.leading-3.text-white.text-opacity-50.w-12.flex-shrink.-ml-6.mr-1 Usually takes:
+    .flex-grow.flex.justify-between
+      - @sections.each do |section|
+        %div
+          = render 'representatives/sections/section_number', number: section.number
+          .text-xs.text-white.pt-2.text-center.capitalize= pluralize(section.duration, 'min')
 
 - content_for :questions_content do
   %h2.title.text-lg.md:text-lg.lg:text-xl.mb-6= @current_section.title
