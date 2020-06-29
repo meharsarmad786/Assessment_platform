@@ -5,6 +5,8 @@ module SectionsHelper
     text-shadow flex items-center justify-center font-mono
   CLASSES
 
+  # Returns all the classes for a score circle on the representatives page,
+  # for an entire section (the summed up number circle)
   def section_score_classes_for(score, colour)
     classes = BASE_SECTION_SCORE_CLASSES
     classes += " border-#{colour}-score"
