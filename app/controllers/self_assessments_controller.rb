@@ -11,6 +11,7 @@ class SelfAssessmentsController < ApplicationController
   def new
     @self_assessment = current_user.self_assessments.new
     @total_sections = Section.where(survey: :representative).count
+    @industries = Industry.names
   end
 
   # Kick-off a self-assessment. All our self-assessments are for organisation

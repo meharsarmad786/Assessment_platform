@@ -15,14 +15,14 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
 
     it 'lets me submit organisation information' do
       organisation_name = FFaker::Company.name
-      industry = FFaker::Company.bs
+      industry = Industry.names.sample
       gender_pay_gap = 0
       reason_for_signup = FFaker::Company.catch_phrase
 
       visit '/self_assessments/new'
       fill_in 'organisation[name]', with: organisation_name
       # This'll be picking from a dropdown eventually
-      fill_in 'organisation[industry]', with: industry
+      select industry, from: 'organisation_industry'
       fill_in 'self_assessment[gender_pay_gap]', with: gender_pay_gap
       fill_in 'organisation[reason_for_signup]', with: reason_for_signup
       choose 'self_assessment_female_led_yes'
