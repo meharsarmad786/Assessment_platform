@@ -4,6 +4,7 @@ class Answer < ApplicationRecord
 
   validates :question, uniqueness: { scope: :submission }
 
-  validates :answer_value, presence: true
+  # TODO: Polymorphic association plz
+  validates :answer_value_id, presence: true
   validates :answer_value_type, presence: true, inclusion: {in: ['YesNoValue', 'LikertValue']}
 end

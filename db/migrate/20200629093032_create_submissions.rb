@@ -23,7 +23,7 @@ class CreateSubmissions < ActiveRecord::Migration[6.0]
 
         Answer.find_each do |answer|
           self_assessment = SelfAssessment.find(answer.self_assessment_id)
-          answer.update!(submission: self_assessment.submission)
+          answer.update_column(:submission_id, self_assessment.submission.id)
         end
 
         change_column_null :answers, :submission_id, false

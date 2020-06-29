@@ -17,10 +17,10 @@ ActiveRecord::Schema.define(version: 2020_06_29_093032) do
 
   create_table "answers", force: :cascade do |t|
     t.bigint "question_id", null: false
-    t.integer "answer_value"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.string "answer_value_type"
+    t.integer "answer_value_id"
     t.bigint "submission_id", null: false
     t.index ["question_id"], name: "index_answers_on_question_id"
     t.index ["submission_id"], name: "index_answers_on_submission_id"
@@ -34,7 +34,13 @@ ActiveRecord::Schema.define(version: 2020_06_29_093032) do
   end
 
   create_table "likert_values", force: :cascade do |t|
-    t.integer "value"
+    t.integer "chosen_option"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+  end
+
+  create_table "progress_values", force: :cascade do |t|
+    t.integer "chosen_option"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
   end
@@ -90,12 +96,6 @@ ActiveRecord::Schema.define(version: 2020_06_29_093032) do
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
-  end
-
-  create_table "yes_no_values", force: :cascade do |t|
-    t.integer "value"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
   end
 
   add_foreign_key "answers", "questions"
