@@ -4,7 +4,10 @@ class Answer < ApplicationRecord
 
   validates :question, uniqueness: { scope: :submission }
 
-  # TODO: Polymorphic association plz
-  validates :answer_value_id, presence: true
-  validates :answer_value_type, presence: true, inclusion: {in: ['YesNoValue', 'LikertValue']}
+  # Answer value is where the actual response is stored.
+  belongs_to :answer_value, polymorphic: true, dependent: :destroy
+  validates :answer_value_type, inclusion: {in: ['LikertValue', 'ProgressValue']}
+
+  delegate :chosen_option, to: :answer_value
+  
 end

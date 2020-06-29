@@ -1,6 +1,6 @@
 en:
-  answer:
-    answer_value:
+  progress_value:
+    chosen_option:
       yes: Yes
       in_progress: In progress
       no: No

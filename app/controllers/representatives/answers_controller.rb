@@ -17,8 +17,10 @@ class Representatives::AnswersController < ApplicationController
       current_answer = submission.answers.find_or_initialize_by(
         question: question
       )
-      current_answer.answer_value = answer_value
-      current_answer.answer_value_type = 'yes_no'
+
+      current_answer.answer_value&.destroy
+      current_answer.answer_value = ProgressValue.create(chosen_option: answer_value)
+
       # TODO: One day we probably need to handle these errors properly, but
       # for now we'll just silently ignore it because you have to complete
       # all the questions anyway.

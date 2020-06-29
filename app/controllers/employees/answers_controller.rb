@@ -15,9 +15,9 @@ class Employees::AnswersController < ApplicationController
       current_answer = assessment.answers.find_or_initialize_by(
         question: question
       )
-      puts current_answer.inspect
-      current_answer.answer_value = answer_value
-      current_answer.answer_value_type = 'likert'
+      current_answer.answer_value&.destroy
+      current_answer.answer_value = LikertValue.create(chosen_option: answer_value)
+
       # TODO: One day we probably need to handle these errors properly, but
       # for now we'll just silently ignore it because you have to complete
       # all the questions anyway.

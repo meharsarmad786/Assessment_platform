@@ -13,8 +13,9 @@ class Employees::SectionsController < ApplicationController
       id, title, number,
       (
         SELECT
-          answer_value
+          chosen_option
         FROM answers
+        JOIN likert_values ON answers.answer_value_id = likert_values.id
         WHERE
           question_id = questions.id AND
           submission_id = #{@employee_assessment.submission.id}
