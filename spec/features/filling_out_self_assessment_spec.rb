@@ -25,6 +25,10 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
       fill_in 'organisation[industry]', with: industry
       fill_in 'self_assessment[gender_pay_gap]', with: gender_pay_gap
       fill_in 'organisation[reason_for_signup]', with: reason_for_signup
+      choose 'self_assessment_female_led_yes'
+      choose 'self_assessment_equal_leadership_yes'
+      choose 'self_assessment_equal_management_yes'
+
       click_button 'Next'
 
       expect(page).to have_content section.title

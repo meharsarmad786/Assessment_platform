@@ -84,12 +84,6 @@ module.exports = {
       },
       spacing: {
         '7': '1.75rem'
-      },
-      lineHeight: {
-        // `leading-1` should behave like `leading-none` but the behaviour is
-        // different. `leading-none` changes something in addition to line
-        // height, but I not know what it is...   ¯\_(ツ)_/¯
-        '1': '1rem'
       }
     },
   },
