@@ -4,5 +4,9 @@ FactoryBot.define do
     sequence(:number)
     duration { 5 }
     survey { :representative }
+
+    trait :employee do
+      survey { :employee }
+    end
   end
 end
