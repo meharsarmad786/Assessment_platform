@@ -4,21 +4,12 @@
   .grid.md:grid-cols-2.gap-6.lg:gap-8.mt-6
     = render 'card_container' do
       - if user_signed_in?
-        - if @self_assessment
-          %h2.title.text-xl.xl:text-2xl Here are your Self-Assessment results
-          %p.mb-8.leading-5 Whilst your employees are completing their assessment take a look at your organisation results
-          - @sections.each do |section|
-            .border-dotted.border-b-2
-              %p.font-semibold #{section.number}. #{section.title}
-              = render 'representatives/results/section_score', score: 0
-
-        - else
-          %h2.title.text-3xl Ready to jump in?
-          %p.mb-8
-            Hi tester! The full sign-up journey isn't quite there yet, so for now
-            you can just jump right in to doing a self assessment. 
-          .text-center.md:text-left
-            = button_to 'Start Self Assessment', self_assessments_path, class: 'button green capitalize'
+        %h2.title.text-3xl Ready to jump in?
+        %p.mb-8
+          Hi tester! The full sign-up journey isn't quite there yet, so for now
+          you can just jump right in to doing a self assessment. 
+        .text-center.md:text-left
+          = button_to 'Start Self Assessment', self_assessments_path, class: 'button green capitalize'
       - else
         %h2.title.text-3xl Ready to jump in?
         %p.mb-8 When you're ready, become a member and we'll help you get started with a Self Assessment
@@ -37,6 +28,16 @@
             = link_to 'Your mark explained', new_self_assessment_path, class: 'button white small disabled mt-6 text-xs'
         .hidden.md:block.md:ml-6.mx-auto.rounded-full.shadow-emboss-colour-bg
           = image_tag 'badges/official-member-badge.png', alt: 'GEC official member badge', class: 'w-40 md:w-full'
+
+
+    = render 'card_container' do
+      - if @self_assessment
+        %h2.title.text-xl.xl:text-2xl Here are your Self-Assessment results
+        %p.mb-8.leading-5 Whilst your employees are completing their assessment take a look at your organisation results
+        - @sections.each do |section|
+          .border-dotted.border-b-2.flex.justify-between
+            %p.font-semibold #{section.number}. #{section.title}
+            -# TODO: Just use the same 4 boxes as the results page.
 
     = render 'card_container', classes: 'out-of-focus' do
       %h2.title.text-lg
