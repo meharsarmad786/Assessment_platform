@@ -10,9 +10,16 @@ RSpec.feature 'UndertakeSelfAssessment', type: :feature do
   end
 
   context 'if the user is signed in' do 
-    let!(:user) { FactoryBot.create(:user) }
+    let!(:submission) {FactoryBot.create(:submission, :representative)}
+    let(:self_assessment) { submission.assessment }
+    let!(:section) { FactoryBot.create(:section)}
+    let!(:question) { FactoryBot.create(:question, section: section)}
+    let!(:question2) { FactoryBot.create(:question, section: section)}
+    let!(:section2) { FactoryBot.create(:section)}
+    let!(:question3) { FactoryBot.create(:question, section: section2)}
+ 
     before do
-      sign_in user
+      sign_in submission.assessment.user
       # We reset FactoryBot before each test so that the section.number
       # always start from 1.
       FactoryBot.reload
@@ -28,13 +35,6 @@ RSpec.feature 'UndertakeSelfAssessment', type: :feature do
       expect(page).to have_content("Don't know")
     end
 
-    let!(:self_assessment) {FactoryBot.create(:self_assessment, user: user)}
-    let!(:section) { FactoryBot.create(:section)}
-    let!(:question) { FactoryBot.create(:question, section: section)}
-    let!(:question2) { FactoryBot.create(:question, section: section)}
-    let!(:section2) { FactoryBot.create(:section)}
-    let!(:question3) { FactoryBot.create(:question, section: section2)}
-    
     context "if the user doesn't complete the form" do
       scenario 'the user is prompted to complete the form' do
         visit "/self_assessments/#{self_assessment.id}/sections/#{section.number}"

@@ -13,7 +13,7 @@ class Representatives::SectionsController < ApplicationController
         FROM answers
         WHERE
           question_id = questions.id AND
-          self_assessment_id = #{@self_assessment.id}
+          submission_id = #{@self_assessment.submission.id}
       ) AS answer_value
     SQL
   end

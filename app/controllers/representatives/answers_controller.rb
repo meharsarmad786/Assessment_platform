@@ -7,13 +7,14 @@ class Representatives::AnswersController < ApplicationController
   # a bit long...
   def create
     self_assessment = current_user.self_assessments.find params[:self_assessment_id]
+    submission = self_assessment.submission
     section = Section.representative.find_by(number: params[:section_number])
 
     # Note; this isn't in a transaction because we actually want to save
     # answers even if they don't all save e.g. if they miss one.
     (params[:answers] || {}).each do |question_id, answer_value|
       question = section.questions.find question_id
-      current_answer = self_assessment.answers.find_or_initialize_by(
+      current_answer = submission.answers.find_or_initialize_by(
         question: question
       )
       current_answer.answer_value = answer_value
@@ -24,14 +25,14 @@ class Representatives::AnswersController < ApplicationController
       current_answer.save
     end
 
-    unless self_assessment.has_completed(section)
+    unless submission.has_completed(section)
       flash[:alert] = 'Please complete all the questions'
       redirect_to self_assessment_section_path(self_assessment, section.number)
       return
     end
 
-    if self_assessment.is_completed?
-      self_assessment.update!(submitted_at: Time.now)
+    if submission.is_completed?
+      submission.update!(submitted_at: Time.now)
       flash[:notice] = 'Thank you for completing your self-assessment'
       redirect_to root_path
     else

@@ -1,5 +1,5 @@
 class AddAnswerTypes < ActiveRecord::Migration[6.0]
-  def up
+  def change
     create_table :yes_no_value do |t|
       t.integer :value
 
