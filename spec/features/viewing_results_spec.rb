@@ -22,9 +22,8 @@ RSpec.describe 'Viewing results', type: :feature do
       # Get one of the scores
       answer_count = test_question.
         answers.
-        group_by(&:answer_value).
-        values.
-        first.size
+        where(answer_value: 'yes').
+        size
 
       # Find the score area for this question
       question_area = page.find(
@@ -36,10 +35,10 @@ RSpec.describe 'Viewing results', type: :feature do
       # a number is a particularly strong test. I've tried to narrow the search
       # to a small area to avoid false positives with question numbers etc.
       within(question_area) do
-        expect(page).to have_text(answer_count)
+        section_score = find(:css, ".border-green-score")
+        expect(section_score).to have_text(answer_count)
       end
     end
-      
   end
 
 end
