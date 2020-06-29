@@ -1,6 +1,10 @@
 class Submission < ApplicationRecord
   belongs_to :assessment, polymorphic: true
+  validates :assessment_type, inclusion: {in: ['SelfAssessment', 'EmployeeAssessment']}
+
   has_many :answers, dependent: :destroy
+
+  delegate :survey_type, to: :assessment
 
   def has_completed(section)
     relevant_answers = answers.
@@ -13,7 +17,7 @@ class Submission < ApplicationRecord
   def is_completed?
     total_questions = Question.
       joins(:section).
-      where(sections: {survey: :representative}).
+      where(sections: {survey: survey_type}).
       count
     
     total_questions == self.answers.count

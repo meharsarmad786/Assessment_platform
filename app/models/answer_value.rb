@@ -2,5 +2,5 @@
 class AnswerValue < ApplicationRecord
   self.abstract_class = true
 
-  has_one :answer, dependent: :destroy
+  has_one :answer, as: :answer_value
 end

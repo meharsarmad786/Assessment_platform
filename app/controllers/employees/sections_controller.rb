@@ -6,9 +6,10 @@ class Employees::SectionsController < ApplicationController
 
   def show
     @employee_assessment = current_user.employee_assessments.find params[:employee_assessment_id]
-    @sections = Section.where(survey: :employee)
-    # Initialize with the first section.
-    @current_section = @sections.first
+    @sections = Section.employee
+
+    @current_section = @sections.find_by!(number: params[:number])
+
     @questions = @current_section.questions.select <<~SQL.squish
       id, title, number,
       (

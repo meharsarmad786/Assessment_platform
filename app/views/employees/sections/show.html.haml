@@ -21,7 +21,7 @@
     = hidden_field_tag :section_number, @current_section.number
 
     - @questions.each do |question|
-      .bg-white.rounded-lg.shadow-results.my-4.px-2.md:px-4.py-3{ class: question.number == 1 ? '' : 'opacity-25' }
+      .bg-white.rounded-lg.shadow-results.my-4.px-2.md:px-4.py-3
         .flex.justify-between
           %p.mr-3.md:mr-5.lg:mr-24= question.title
           = render 'likert_inputs', question_id: question.id, answer_value: question.answer_value

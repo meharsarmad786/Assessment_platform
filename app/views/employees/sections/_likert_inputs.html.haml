@@ -1,8 +1,15 @@
 .flex.items-center.justify-between
   = render 'likert_label', text: 'Strongly disagree'
-  - LikertValue.options.each do |option, value|
-    = label_tag "answer_#{question_id}_#{value}", '', class: 'w-4 h-4 md:w-6 md:h-6 lg:w-8 lg:h-8 rounded-full bg-purple-dark shadow-inner-radio mx-1 cursor-pointer' do
+  -# TODO: Not used yet; was getting tricky to get 'em in
+    - LikertValue.chosen_options.each do |option, value|
       = radio_button_tag "answers[#{question_id}]", value, value == answer_value, class: 'w-0 h-0 absolute'
-      .items-center.h-full.hidden.selector
-        .w-2.h-2.md:w-4.md:h-4.lg:w-5.lg:h-5.bg-white.rounded-full.mx-auto.shadow-radio
+      = label_tag "answer_#{question_id}_#{value}", '', class: 'w-4 h-4 md:w-6 md:h-6 lg:w-8 lg:h-8 rounded-full bg-purple-dark shadow-inner-radio mx-1 cursor-pointer selector' do
+        .items-center.h-full.hidden
+          .w-2.h-2.md:w-4.md:h-4.lg:w-5.lg:h-5.bg-white.rounded-full.mx-auto.shadow-radio
+
+  -# So we're just using the representative radio buttons for now
+  - LikertValue.chosen_options.each do |option, value|
+    .mx-1
+      = render 'representatives/sections/radio_button', i: question_id, value: option, selected: value == answer_value
+
   = render 'likert_label', text: 'Strongly agree'
