@@ -7,8 +7,8 @@
 
 - content_for :header_content do
   .flex.mb-1.lg:mb-3.items-end
-    %span.text-xs.leading-3.text-white.text-opacity-50.w-12.flex-shrink.-ml-6.mr-1 Usually takes:
-    .flex-grow.flex.justify-between
+    %span.text-xs.leading-3.text-white.text-opacity-50.w-12.flex-shrink.mr-1 Usually takes:
+    .flex-grow.flex.justify-around
       - @sections.each do |section|
         %div
           = render 'representatives/sections/section_number', number: section.number
@@ -21,10 +21,21 @@
     = hidden_field_tag :section_number, @current_section.number
 
     - @questions.each do |question|
+
       .bg-white.rounded-lg.shadow-results.my-4.px-2.md:px-4.py-3
-        .flex.justify-between
+        .md:flex.md:justify-between
           %p.mr-3.md:mr-5.lg:mr-24= question.title
-          = render 'likert_inputs', question_id: question.id, answer_value: question.answer_value
+          .flex.items-center.justify-between.mt-2.md:mt-0
+            = render 'likert_label', text: 'Strongly disagree'
+
+            - LikertValue.chosen_options.each do |option, value|
+              .mx-1
+                = render 'representatives/sections/radio_button',
+                         i: question.id,
+                         value: option,
+                         selected: value == question.answer_value
+
+            = render 'likert_label', text: 'Strongly agree'
 
     .flex.justify-between.flex-row-reverse
       = button_tag type: 'submit', class: "inline-block font-semibold px-12 py-5 mb-5 mt-5 rounded-xmd bg-green capitalize shadow-button text-white text-lg" do
