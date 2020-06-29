@@ -5,6 +5,7 @@ class EmployeeAssessmentsController < ApplicationController
 
   def create
     employee_assessment = current_user.employee_assessments.create!
+    Submission.create(assessment: employee_assessment)
     redirect_to employee_assessment_section_path(employee_assessment, 1)
   end
 end

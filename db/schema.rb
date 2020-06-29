@@ -33,7 +33,7 @@ ActiveRecord::Schema.define(version: 2020_06_29_093032) do
     t.index ["user_id"], name: "index_employee_assessments_on_user_id"
   end
 
-  create_table "likert_value", force: :cascade do |t|
+  create_table "likert_values", force: :cascade do |t|
     t.integer "value"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
@@ -92,7 +92,7 @@ ActiveRecord::Schema.define(version: 2020_06_29_093032) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
-  create_table "yes_no_value", force: :cascade do |t|
+  create_table "yes_no_values", force: :cascade do |t|
     t.integer "value"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false

@@ -23,7 +23,7 @@ class CreateSubmissions < ActiveRecord::Migration[6.0]
 
         Answer.find_each do |answer|
           self_assessment = SelfAssessment.find(answer.self_assessment_id)
-          answer.update(submission: self_assessment.submission)
+          answer.update!(submission: self_assessment.submission)
         end
 
         change_column_null :answers, :submission_id, false
@@ -33,7 +33,7 @@ class CreateSubmissions < ActiveRecord::Migration[6.0]
       dir.down do
         add_column :self_assessments, :submitted_at, :datetime
 
-        Submission.find_each do |submission|
+        Submission.where(assessment_type: 'SelfAssessment').find_each do |submission|
           submission.assessment.update(submitted_at: submission.submitted_at)
         end
 
@@ -41,7 +41,9 @@ class CreateSubmissions < ActiveRecord::Migration[6.0]
         add_reference :answers, :self_assessment, index: true
 
         Answer.find_each do |answer|
-          answer.update(self_assessment_id: answer.submission.assessment.id)
+          if answer.submission.assessment_type == 'SelfAssessment'
+            answer.update(self_assessment_id: answer.submission.assessment.id)
+          end
         end
 
         change_column_null :answers, :self_assessment_id, false
