@@ -1,7 +1,3 @@
-- classes ||= nil
-- number ||= nil
-
-.rounded-full.w-8.h-8.lg:w-12.lg:h-12.flex.items-center.justify-center.shadow-emboss-dark-bg.text-base.lg:text-2xl.leading-8.lg:leading-12.text-white{ class: classes ? classes : 'text-opacity-50' }
-  - if number
-    = number
+.rounded-full.w-8.h-8.lg:w-12.lg:h-12.flex.items-center.justify-center.shadow-emboss-dark-bg.text-base.lg:text-2xl.leading-8.lg:leading-12.text-white{ class: local_assigns[:classes].presence || 'text-opacity-50' }
+  = local_assigns[:number]
   = yield
