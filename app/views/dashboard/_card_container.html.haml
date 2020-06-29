@@ -1,0 +1,4 @@
+.card-container.relative.bg-white.rounded-lg.py-5.px-4.md:p-8.shadow-emboss.text-black{class: local_assigns[:classes]}
+  - if local_assigns[:classes]&.include? 'out-of-focus'
+    .overlay
+  = yield
