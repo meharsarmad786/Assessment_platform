@@ -70,10 +70,3 @@
           = button_tag type: 'submit', class: "inline-block px-12 py-5 m-5 rounded-xmd bg-green capitalize shadow-emboss text-white text-lg font-medium" do
             Next
             = image_tag("icons/arrow-right-white.svg", class: "object-scale-down h-6 inline ml-2")
-
-:javascript
-  console.log('fuck')
-  $('#reason').on('change keyup keydown paste cut', '#textarea-container', function (){
-    console.log('help')
-    $(this).height(0).height(this.scrollHeight);
-  }).find( 'textarea' ).change();
