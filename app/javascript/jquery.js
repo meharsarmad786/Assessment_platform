@@ -5,7 +5,7 @@ $(document).ready(function() {
   }).find( 'textarea' ).change();
 
   // Auto size the number input
-  $('#number-field-container').on('change keyup keydown paste cut', 'input', function (){
+  $('#number-field-container').on('change keyup keydown paste cut load', 'input', function (){
     let numberLength = $(this).val().length;
     const NUMS_WIDTH = 10;
     if (numberLength < 1) {
