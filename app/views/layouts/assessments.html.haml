@@ -1,0 +1,8 @@
+- content_for :content do
+  .rounded-lg.bg-purple-dark.shadow-emboss
+    .px-5.lg:px-10.pt-3.lg:pt-6
+      = yield :header_content
+
+    = yield :questions_content
+
+= render template: "layouts/application"

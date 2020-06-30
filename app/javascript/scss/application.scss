@@ -15,7 +15,7 @@
     @apply bg-black text-white;
   }
   &.white {
-    @apply bg-white shadow-emboss-colour-bg text-gray-500;
+    @apply bg-white shadow-emboss-light-bg text-gray-500;
   }
   &.disabled {
     @apply text-opacity-50;
@@ -48,6 +48,18 @@
   input:not(.button) {
     @apply p-2 shadow-inner rounded-md w-full;
   }
+}
+
+// Hiding the native increment/decrement arrows for number fields.
+// Chrome, Safari, Edge, Opera
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+// Firefox
+input[type=number] {
+  -moz-appearance: textfield;
 }
 
 @tailwind components;

@@ -1,4 +1,5 @@
 class Representatives::SectionsController < ApplicationController
+  layout 'assessments'
 
   def show
     @self_assessment = current_user.self_assessments.find params[:self_assessment_id]
