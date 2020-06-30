@@ -50,5 +50,21 @@
   }
 }
 
+.bg-gradient-green {
+  background-image: linear-gradient(#33f585, #5bae7e);
+}
+
+.bg-gradient-orange {
+  background-image: linear-gradient(#fad142, #ff7e00);
+}
+
+.bg-gradient-red {
+  background-image: linear-gradient(#f98b86, #f71c12);
+}
+
+.bg-gradient-blue {
+  background-image: linear-gradient(#a2dbe8, #50c2dc);
+}
+
 @tailwind components;
 @tailwind utilities;

@@ -40,11 +40,19 @@
         %p.mb-8.leading-5 Whilst your employees are completing their assessment take a look at your organisation results
         - @sections.each do |section|
           .border-dotted.border-b-2.flex.justify-between
-            %p.font-semibold.py-1 #{section.number}. #{section.title}
+            %p.font-semibold.py-1.flex-grow #{section.number}. #{section.title}
             -# TODO: Just use the same 4 boxes as the results page.
+            .w-24.md:w-32.flex-shrink
+              .flex.justify-between.items-center
+                - Answer.answer_values.keys.each do |answer|
+                  = render 'section_score',
+                      colour: colour_for(answer),
+                      score: section.answers.where(answer_value: answer).count
+
         = link_to results_path, class: 'button black mt-8 text-md' do
           View full results
           = image_tag("icons/arrow-right-white.svg", class: "object-scale-down h-4 inline ml-2")
+
       - else
         %h2.title.text-lg
           Your results will appear here once you have completed your assessments
