@@ -84,6 +84,9 @@ module.exports = {
       },
       spacing: {
         '7': '1.75rem'
+      },
+      backgroundOpacity: {
+        '5': '0.05'
       }
     },
   },

@@ -4,5 +4,11 @@ FactoryBot.define do
     sequence(:number, 1)
     response_type { :lickert }
     association :section
+
+    trait :with_answers do
+      after(:create) do |question, evaluator|
+        FactoryBot.create_list :answer, 5, question: question
+      end
+    end
   end
 end

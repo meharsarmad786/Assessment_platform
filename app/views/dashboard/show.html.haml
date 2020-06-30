@@ -39,9 +39,43 @@
         = render 'result_sample', number: 4, title: 'Equality in action: Practice & Policy'
         = render 'result_sample', number: 5, title: 'Equality in action'
 
-    .card-container.out-of-focus
-      .overlay
-      %h2.title.text-lg Your eLearning modules will appear here
+    - if @is_assessment_launched
+      .card-container.yellow
+        .flex
+          %div.pt-2
+            %h2.title.text-5xl.text-purple-dark Great!
+            %p.text-2xl.mb-5.font-bold.text-black
+              You have launched your employee assessments
+            .text-black.mb-2
+              Once your employees have started their assessments you will see the
+              engagement statistics here on your dashboard.
+            .font-bold.text-black
+              Share this link with your employees
+            .text-purple-dark.pb-5.-mb-5
+              = @new_magic_link_url
+          .rounded-full.shadow-inner.-my-2.ml-3
+            .rounded-full.bg-black.bg-opacity-5.h-full.w-full.flex
+              .rounded-full.h-16.w-16.bg-white.self-end
+    - elsif user_signed_in?
+      .card-container.grey
+        .overlay
+        %h2.title.text-3xl Launch Employee Assessment
+        %p.mb-8.text-black
+          You will be able to launch your Employee Assessment once you have
+          completed your Self Assessment.
+        .text-center.md:text-left
+          - if @is_self_assessment_complete
+            -# TODO: Once we have Assessment records, we can make a call to
+            -# AssessmentsController#create, until then...
+            = button_to "dashboard/launch_assessment" do
+              .button.bg-white.shadow-emboss-light-bg.text-black.capitalize= "Launch Assessment"
+          - else
+            %button.button.white.capitalize.opacity-50{disabled: true}= 'Launch Assessment'
+    - else
+      .card-container.out-of-focus
+        .overlay
+        %h2.title.text-lg Your eLearning modules will appear here
+    
 
   .wizard.hidden{ data: { target: 'dashboard.wizard' } }
     .modal-container

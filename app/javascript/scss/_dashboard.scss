@@ -9,6 +9,14 @@
   &.blue {
     @apply bg-blue-light-pastel;
   }
+
+  &.grey {
+    @apply bg-grey-main;
+  }
+
+  &.yellow {
+    background-image: linear-gradient(theme('colors.yellow.light'), theme('colors.yellow.dark'));
+  }
 }
 
 .wizard {

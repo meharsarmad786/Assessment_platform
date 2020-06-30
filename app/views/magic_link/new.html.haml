@@ -1,0 +1,6 @@
+= form_with url: magic_link_path do
+  .mb-4= "Enter your work email and the GEC will send you a link, so you can complete the assessment anonymously."
+  .mb-4
+    = label_tag(:employee_email, "Enter your work email:", class: 'mr-5')
+    = text_field_tag :employee_email
+  = submit_tag "Send me a link", class: 'button green'
