@@ -39,6 +39,16 @@ ActiveRecord::Schema.define(version: 2020_06_29_093032) do
     t.datetime "updated_at", precision: 6, null: false
   end
 
+  create_table "organisations", force: :cascade do |t|
+    t.string "name"
+    t.string "industry"
+    t.text "reason_for_signup"
+    t.bigint "owner_id"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["owner_id"], name: "index_organisations_on_owner_id"
+  end
+
   create_table "progress_values", force: :cascade do |t|
     t.integer "chosen_option"
     t.datetime "created_at", precision: 6, null: false
@@ -70,6 +80,10 @@ ActiveRecord::Schema.define(version: 2020_06_29_093032) do
     t.bigint "user_id", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.integer "gender_pay_gap", null: false
+    t.boolean "female_led", null: false
+    t.boolean "equal_leadership", null: false
+    t.boolean "equal_management", null: false
     t.index ["user_id"], name: "index_self_assessments_on_user_id"
   end
 
@@ -100,6 +114,7 @@ ActiveRecord::Schema.define(version: 2020_06_29_093032) do
 
   add_foreign_key "answers", "questions"
   add_foreign_key "employee_assessments", "users"
+  add_foreign_key "organisations", "users", column: "owner_id"
   add_foreign_key "questions", "sections"
   add_foreign_key "self_assessments", "users"
 end

@@ -6,7 +6,7 @@ RSpec.describe 'Completing the Employee Assessment' do
   let(:employee_assessment) { submission.assessment }
 
   context 'if the user is signed in' do 
-    let!(:user) { FactoryBot.create :user }
+    let!(:user) { FactoryBot.create :user, :confirmed }
     let!(:section) { FactoryBot.create(:section, :employee, number: 1)}
     let!(:question) { FactoryBot.create(:question, section: section)}
     let!(:question2) { FactoryBot.create(:question, section: section)}

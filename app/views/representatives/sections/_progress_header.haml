@@ -1,0 +1,14 @@
+.mb-3.lg:mb-6.flex.justify-between
+  - (0..@total_sections).each do |i|
+    - if i == 0
+      = render 'representatives/sections/section_number', classes: 'bg-white' do
+        = inline_svg_tag "icons/gec-mark.svg", class: "object-scale-down h-4 lg:h-5 fill-current text-black"
+    - elsif @section && i < @section.number
+      = render 'representatives/sections/section_number', classes: "bg-#{colours[i][:background]}" do
+        = inline_svg_tag "icons/gec-mark.svg", class: "object-scale-down h-4 lg:h-5 fill-current text-#{colours[i][:icon]}"
+    - elsif @section && i == @section.number
+      = render 'representatives/sections/section_number', classes: "bg-#{colours[i][:background]}" do
+        .text-2xl.text-black= i
+    - else
+      = render 'representatives/sections/section_number' do
+        = i

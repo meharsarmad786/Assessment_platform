@@ -22,6 +22,5 @@ class Employees::SectionsController < ApplicationController
           submission_id = #{@employee_assessment.submission.id}
       ) AS answer_value
     SQL
-
   end
 end
