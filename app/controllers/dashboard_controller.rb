@@ -1,7 +1,9 @@
 class DashboardController < ApplicationController
 
   def show
-    @self_assessment = SelfAssessment.where.not(submitted_at: nil)
-    @sections = Section.representative
+    if current_user
+      @self_assessment = current_user.self_assessment.where.not(submitted_at: nil)
+    end
+    @sections = Section.representative.order(number: :asc)
   end
 end
