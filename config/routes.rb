@@ -6,6 +6,8 @@ Rails.application.routes.draw do
 
   resources :results, only: [:index], module: 'representatives'
 
+  get '/employee_assessment', to: 'employees/sections#show'
+
   devise_for :users, controllers: {
     confirmations: 'confirmations',
     registrations: 'registrations'

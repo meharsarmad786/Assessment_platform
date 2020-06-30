@@ -10,7 +10,7 @@ RSpec.describe 'Viewing results', type: :feature do
 
   context 'with some results in the DB' do
     before do
-      FactoryBot.create_list :section, 3, :with_answered_questions
+      FactoryBot.create_list :section, 3, :with_answered_questions, :representative
     end
 
     it 'shows those answers' do

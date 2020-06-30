@@ -1,6 +1,10 @@
 class SelfAssessment < ApplicationRecord
   belongs_to :user
   has_many :answers, dependent: :destroy
+  
+  validates :gender_pay_gap, presence: true
+  validates :female_led, :equal_leadership, :equal_management,
+    inclusion: {in: [true, false]}
 
   def has_completed(section)
     relevant_answers = answers.

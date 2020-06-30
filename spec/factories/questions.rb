@@ -2,9 +2,16 @@ FactoryBot.define do
   factory :question do
     title { FFaker::Lorem.phrase }
     sequence(:number, 1)
-    response_type { :boolean }
 
     section
+
+    trait :lickert do
+      response_type { :lickert }
+    end
+
+    trait :boolean do
+      response_type { :boolean }
+    end
 
     trait :with_answers do
       after(:create) do |question, evaluator|
