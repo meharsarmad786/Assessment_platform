@@ -9,12 +9,16 @@
           Hi tester! The full sign-up journey isn't quite there yet, so for now
           you can just jump right in to doing a self assessment. 
         .text-center.md:text-left
-          = button_to 'Start Self Assessment', self_assessments_path, class: 'button green capitalize'
+          = link_to self_assessments_path, class: 'button green capitalize text-base' do
+            Start self assessment
+            = image_tag("icons/arrow-right-white.svg", class: "object-scale-down h-4 inline ml-2")
       - else
         %h2.title.text-3xl Ready to jump in?
         %p.mb-8 When you're ready, become a member and we'll help you get started with a Self Assessment
         .text-center.md:text-left
-          = link_to 'Membership options', new_user_registration_path, class: 'button green capitalize'
+          = link_to new_user_registration_path, class: 'button green capitalize text-base' do
+            Membership options
+            = image_tag("icons/arrow-right-white.svg", class: "object-scale-down h-4 inline ml-2")
 
     = render 'card_container', classes: 'bg-blue-light-pastel' do
       .grid.md:grid-cols-2.gap-1.items-center
