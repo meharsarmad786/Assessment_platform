@@ -3,7 +3,7 @@ Rails.application.routes.draw do
     resources :sections, only: [:show], param: :number, module: 'representatives'
     resources :answers, only: [:create], module: 'representatives'
   end
-  
+
   get '/employee_assessment', to: 'employees/sections#show'
   get '/start/1-pixielabs', to: 'magic_link#new'
   post 'magic_link', to: 'magic_link#create'
@@ -12,6 +12,11 @@ Rails.application.routes.draw do
   # made the Assessment db table. TODO: Delete this route once we can actually
   # make an assessment record.
   post 'dashboard/launch_assessment', to: 'dashboard#launch_assessment'
+
+  resources :employee_assessments, only: :create do
+    resources :sections, only: [:show], param: :number, module: 'employees'
+    resources :answers, only: [:create], module: 'employees'
+  end
 
   devise_for :users, controllers: {
     confirmations: 'confirmations',
