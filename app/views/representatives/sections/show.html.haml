@@ -17,13 +17,13 @@
     .flex.justify-between
       %h1.title.text-lg.md:text-xl.lg:text-2xl= @section.title
       .flex.items-end.justify-end.text-sm.text-grey{ class: "w-1/4" }
-        - Answer.answer_values.keys.each do |option|
-          .ml-auto= t("answer.answer_value.#{option}")
+        - ProgressValue.chosen_options.keys.each do |option|
+          .ml-auto= t("progress_value.chosen_option.#{option}")
     - @questions.each do |question|
       .flex.items-center.bg-white.rounded-lg.px-6.py-2.my-4.shadow-emboss
         %p{:class => "w-3/4"}= question.title
         .flex.items-center.justify-end{:class => "w-1/4"}
-          - Answer.answer_values.each do |option, value|
+          - ProgressValue.chosen_options.each do |option, value|
             = render "radio_button", i: question.id, value: option, selected: question.answer_value == value
     .flex.justify-between.flex-row-reverse
       - if @section.number == @total_sections

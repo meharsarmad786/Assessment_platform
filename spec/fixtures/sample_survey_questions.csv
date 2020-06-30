@@ -1,5 +1,5 @@
 section_number,section_title,duration,survey,number,title,response_type,help
 ,,,,,,,
-1,Equality in Action,12,representative,1,Gender equality...,lickert,Some help infomation
+1,Equality in Action,12,representative,1,Gender equality...,likert,Some help infomation
 2,Thinking about training at this organisation,5,employee,1,This organisation uses...,boolean,Some help infomation
 2,Thinking about training at this organisation,5,employee,2,This organisation has...,tick,Some help infomation

@@ -6,6 +6,11 @@ Rails.application.routes.draw do
 
   get '/employee_assessment', to: 'employees/sections#show'
 
+  resources :employee_assessments, only: :create do
+    resources :sections, only: [:show], param: :number, module: 'employees'
+    resources :answers, only: [:create], module: 'employees'
+  end
+
   devise_for :users, controllers: {
     confirmations: 'confirmations',
     registrations: 'registrations'
