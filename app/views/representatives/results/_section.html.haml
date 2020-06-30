@@ -9,10 +9,10 @@
 
     .flex.items-center
       .hidden.md:flex.justify-between.items-center.w-20.md:w-40
-        - Answer.answer_values.keys.each do |answer|
+        - ProgressValue.chosen_options.keys.each do |answer|
           = render 'section_score',
                    colour: colour_for(answer),
-                   score: section.answers.where(answer_value: answer).count
+                   score: section.answers.where(answer_value: {chosen_option: answer}).count
 
       %button.md:ml-10.w-4.md:w-8{ data: {action: 'click->results#expandDetails' } }
         .hidden.md:block
@@ -34,7 +34,7 @@
 
           .flex
             .test-scores.flex.justify-between.w-20.md:w-40.px-1
-              - Answer.answer_values.keys.each do |answer|
+              - ProgressValue.chosen_options.keys.each do |answer|
                 = render 'question_score',
                          colour: colour_for(answer),
                          score: question.answers.where(answer_value: answer).count

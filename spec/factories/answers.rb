@@ -1,7 +1,6 @@
 FactoryBot.define do
   factory :answer do
     question
-    self_assessment
-    answer_value { (0...3).to_a.sample }
+    submission
   end
 end

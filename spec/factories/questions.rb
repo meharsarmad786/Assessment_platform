@@ -5,8 +5,8 @@ FactoryBot.define do
 
     section
 
-    trait :lickert do
-      response_type { :lickert }
+    trait :likert do
+      response_type { :likert }
     end
 
     trait :boolean do

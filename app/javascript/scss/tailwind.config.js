@@ -19,6 +19,7 @@ module.exports = {
         },
         grey: {
           default: '#bababa',
+          'light-bg': '#f7f8fa',
           'main-bg': '#edf1f3',
           'nav': '#efefef',
           'main': '#cecece',
@@ -61,7 +62,7 @@ module.exports = {
       },
       boxShadow: {
         inner: 'inset 0 1px 2px 0 rgba(0, 0, 0, 0.2)',
-        'inner-radio': 'inset 0 4px 2px 0 rgba(0, 0, 0, 0.4)',
+        'inner-radio': 'inset 0 3px 4px 0 rgba(0, 0, 0, 0.4)',
         'inner-field-left': 'inset 4px 0px 15px 0px rgba(0, 0, 0, 0.2)',
         radio: '0 4px 2px 0 rgba(0, 0, 0, 0.4)',
         // Top navbar box shadow.
