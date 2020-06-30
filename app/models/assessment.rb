@@ -1,0 +1,11 @@
+# Base class for self/employee assessments
+class Assessment < ApplicationRecord
+  self.abstract_class = true
+
+  # TODO: For now; employee assessments will actually belong to employees.
+  belongs_to :user
+
+  has_one :submission, as: :assessment
+
+  has_many :answers, through: :submission, dependent: :destroy
+end
