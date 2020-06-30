@@ -6,7 +6,7 @@ class DashboardController < ApplicationController
     @is_assessment_launched = user_signed_in? && current_user.assessment_launched
 
     if user_signed_in?
-      @is_self_assessment_complete = !!current_user.self_assessments[0].submitted_at
+      @is_self_assessment_complete = !!current_user.self_assessments[0]&.submitted_at
 
       current_organisation = Organisation.find_by(owner_id: current_user)
       if current_organisation
