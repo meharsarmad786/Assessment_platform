@@ -9,13 +9,13 @@ FactoryBot.define do
       response_type { :likert }
     end
 
-    trait :boolean do
-      response_type { :boolean }
+    trait :progress do
+      response_type { :progress }
     end
 
     trait :with_answers do
       after(:create) do |question, evaluator|
-        FactoryBot.create_list :answer, 5, question: question
+        create_list :answer, 5, question.response_type, question: question
       end
     end
   end
