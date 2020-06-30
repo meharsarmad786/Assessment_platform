@@ -3,17 +3,18 @@ class Representatives::SectionsController < ApplicationController
 
   def show
     @self_assessment = current_user.self_assessments.find params[:self_assessment_id]
-    @total_sections = Section.where(survey: :representative).count
-    @section = Section.find_by(survey: :representative, number: params[:number])
+    @total_sections = Section.representative.count
+    @section = Section.representative.find_by!(number: params[:number])
     @questions = @section.questions.select <<~SQL.squish
       id, title,
       (
         SELECT
-          answer_value
+          chosen_option
         FROM answers
+        JOIN progress_values ON answers.answer_value_id = progress_values.id
         WHERE
           question_id = questions.id AND
-          self_assessment_id = #{@self_assessment.id}
+          submission_id = #{@self_assessment.submission.id}
       ) AS answer_value
     SQL
   end

@@ -1,11 +1,15 @@
 FactoryBot.define do
   factory :section do
     sequence(:number, 1)
-    title { "Section #{number}" }
+    title { FFaker::Lorem.phrase }
     duration { 5 }
 
     trait :representative do
       survey { :representative }
+    end
+
+    trait :employee do
+      survey { :employee }
     end
 
     trait :with_questions do

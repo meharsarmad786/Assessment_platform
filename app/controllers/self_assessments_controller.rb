@@ -1,6 +1,4 @@
 class SelfAssessmentsController < ApplicationController
-  layout 'assessments'
-
   before_action :authenticate_user!
   before_action :find_or_initialize_organisation
 
@@ -21,7 +19,8 @@ class SelfAssessmentsController < ApplicationController
   # both reps & owners are coming through this process, as above.
   def create
     ActiveRecord::Base.transaction do
-      @self_assessment = current_user.self_assessments.create self_assessment_params
+      @self_assessment = current_user.self_assessments.create(self_assessment_params)
+      Submission.create(assessment: @self_assessment)
       @organisation.update organisation_params
 
       if !@self_assessment.persisted? && !@organisation.persisted?

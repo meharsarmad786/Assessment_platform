@@ -10,19 +10,33 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_06_24_144914) do
+ActiveRecord::Schema.define(version: 2020_06_29_093032) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
   create_table "answers", force: :cascade do |t|
-    t.bigint "self_assessment_id", null: false
     t.bigint "question_id", null: false
-    t.integer "answer_value"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.string "answer_value_type"
+    t.integer "answer_value_id"
+    t.bigint "submission_id", null: false
     t.index ["question_id"], name: "index_answers_on_question_id"
-    t.index ["self_assessment_id"], name: "index_answers_on_self_assessment_id"
+    t.index ["submission_id"], name: "index_answers_on_submission_id"
+  end
+
+  create_table "employee_assessments", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["user_id"], name: "index_employee_assessments_on_user_id"
+  end
+
+  create_table "likert_values", force: :cascade do |t|
+    t.integer "chosen_option"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
   end
 
   create_table "organisations", force: :cascade do |t|
@@ -33,6 +47,12 @@ ActiveRecord::Schema.define(version: 2020_06_24_144914) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.index ["owner_id"], name: "index_organisations_on_owner_id"
+  end
+
+  create_table "progress_values", force: :cascade do |t|
+    t.integer "chosen_option"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
   end
 
   create_table "questions", force: :cascade do |t|
@@ -58,7 +78,6 @@ ActiveRecord::Schema.define(version: 2020_06_24_144914) do
 
   create_table "self_assessments", force: :cascade do |t|
     t.bigint "user_id", null: false
-    t.datetime "submitted_at"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.integer "gender_pay_gap", null: false
@@ -66,6 +85,15 @@ ActiveRecord::Schema.define(version: 2020_06_24_144914) do
     t.boolean "equal_leadership", null: false
     t.boolean "equal_management", null: false
     t.index ["user_id"], name: "index_self_assessments_on_user_id"
+  end
+
+  create_table "submissions", force: :cascade do |t|
+    t.datetime "submitted_at"
+    t.integer "assessment_id"
+    t.string "assessment_type", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["assessment_id", "assessment_type"], name: "index_submissions_on_assessment_id_and_assessment_type"
   end
 
   create_table "users", force: :cascade do |t|
@@ -85,7 +113,7 @@ ActiveRecord::Schema.define(version: 2020_06_24_144914) do
   end
 
   add_foreign_key "answers", "questions"
-  add_foreign_key "answers", "self_assessments"
+  add_foreign_key "employee_assessments", "users"
   add_foreign_key "organisations", "users", column: "owner_id"
   add_foreign_key "questions", "sections"
   add_foreign_key "self_assessments", "users"

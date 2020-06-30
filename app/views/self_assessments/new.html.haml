@@ -1,15 +1,16 @@
-- content_for :header_content do
-  = render "representatives/sections/progress_header"
-  .px-6
-    %h2.font-medium.text-3xl.ml-2.text-white Let's begin with some information about your organisation
+.rounded-lg.bg-purple-dark.shadow-emboss
+  .px-5.lg:px-10.pt-3.lg:pt-6
+    = render "representatives/sections/progress_header"
+    .px-6
+      %h2.font-medium.text-3xl.ml-2.text-white Let's begin with some information about your organisation
 
-    - if @self_assessment.errors.any? || @organisation.errors.any?
-      .bg-warm-red.text-white.p-3.rounded-md.font-medium
-        %ul
-        - @self_assessment.errors.full_messages.each do |error|
-          %li= error
-        - @organisation.errors.full_messages.each do |error|
-          %li= error
+      - if @self_assessment.errors.any? || @organisation.errors.any?
+        .bg-warm-red.text-white.p-3.rounded-md.font-medium
+          %ul
+          - @self_assessment.errors.full_messages.each do |error|
+            %li= error
+          - @organisation.errors.full_messages.each do |error|
+            %li= error
 
     = form_with model: @self_assessment, local: true do |self_assessment_form|
       = fields_for :organisation, @organisation do |organisation_form|

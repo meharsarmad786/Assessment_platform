@@ -1,3 +1,10 @@
+- content_for :page_title do
+  Employee assessment
+
+- content_for :page_header do
+  .flex-grow.self-end.text-right
+    .button.black Save progress
+
 - content_for :header_content do
   .flex.justify-between.mb-1.lg:mb-3
     - @sections.each do |section|
@@ -6,10 +13,30 @@
           = section.number
         .text-xs.text-white.pt-2.text-center.capitalize= pluralize(section.duration, 'min')
 
-
 - content_for :questions_content do
-  .bg-grey-main-bg.rounded-lg.pt-6.md:pt-12.pb-6.px-3.md:px-5.lg:px-7.shadow-section-questions
-    %h1.title.text-lg.md:text-xl.lg:text-2xl= @current_section.title
+  %h2.title.text-lg.md:text-lg.lg:text-xl.mb-6= @current_section.title
 
-    - @current_section.questions.each do |question|
-      .bg-white.rounded-lg.shadow-results.my-4.px-2.md:px-4.py-3.text-grey-text=question.title
+  = form_with url: employee_assessment_answers_url, method: "post", local: true do
+    = hidden_field_tag :section_number, @current_section.number
+
+    - @questions.each do |question|
+
+      .bg-white.rounded-lg.shadow-results.my-4.px-2.md:px-4.py-3
+        .md:flex.md:justify-between
+          %p.mr-3.md:mr-5.lg:mr-24= question.title
+          .flex.items-center.justify-between.mt-2.md:mt-0
+            = render 'likert_label', text: 'Strongly disagree'
+
+            - LikertValue.chosen_options.each do |option, value|
+              .mx-1
+                = render 'representatives/sections/radio_button',
+                         i: question.id,
+                         value: option,
+                         selected: value == question.answer_value
+
+            = render 'likert_label', text: 'Strongly agree'
+
+    .flex.justify-between.flex-row-reverse
+      = button_tag type: 'submit', class: "inline-block font-semibold px-12 py-5 mb-5 mt-5 rounded-xmd bg-green capitalize shadow-button text-white text-lg" do
+        Continue
+        = image_tag("icons/arrow-right-white.svg", class: "object-scale-down h-6 inline ml-2")
