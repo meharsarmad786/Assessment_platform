@@ -10,6 +10,23 @@ class AssessmentsController < ApplicationController
     @assessment = current_user.owner_of.assessments.new
   end
 
+  def create
+    ActiveRecord::Base.transaction do
+      @organisation.save!
+      @assessment = @organisation.assessments.create!
+      if !@assessment.persisted? && !@organisation.persisted?
+        raise ActiveRecord::Rollback
+      end
+    end
+
+    if @assessment.errors.any? || @organisation.errors.any?
+      render :new
+      return
+    end
+
+    redirect_to new_self_assessment_path(assessment_id: @assessment)
+  end
+
   private
 
   def find_or_initialize_organisation

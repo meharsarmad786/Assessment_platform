@@ -6,7 +6,9 @@ class SelfAssessmentsController < ApplicationController
   # A representative may not need to go via this route at all; TBD when we get
   # reps in.
   def new
-    @self_assessment = current_user.self_assessments.new
+    @assessment = Assessment.find params[:assessment_id]
+    @organisation = @assessment.organisation
+    @self_assessment = @assessment.self_assessments.new
     @total_sections = Section.where(survey: :representative).count
     @industries = Industry.names
   end
