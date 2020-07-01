@@ -7,7 +7,8 @@ Rails.application.routes.draw do
   get '/employee_assessment', to: 'employees/sections#show'
 
   get '/start/:organisation_id', to: 'magic_links#new', as: :new_magic_link
-  resources :magic_links, only: :create
+  post '/start/:organisation_id', to: 'magic_links#create', as: :magic_links
+  get '/employees/sign_in', to: 'employees/sessions#new'
 
   # This is a temporary route so Employers can launch assessments before we've
   # made the Assessment db table. TODO: Delete this route once we can actually

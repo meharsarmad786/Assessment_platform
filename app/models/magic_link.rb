@@ -12,9 +12,10 @@ class MagicLink
   }.freeze
 
   # Returns a token that can be added to a URL parameter.
-  def self.for(email)
+  def self.for(email, organisation)
     payload = {
       email: email,
+      organisation_id: organisation.id,
       iat: Time.now.to_i,
       # TODO: Think this is right?
       exp: 5.minutes.from_now.to_i
@@ -26,7 +27,7 @@ class MagicLink
   # Checks a token is valid & returns the email address it was created for.
   def self.validate(token)
     result = JWT.decode token, secret, true, DECODE_OPTIONS
-    result[0]['email']
+    result[0]
   rescue => e
     # TODO: Rollbar
     # TODO: May want to separately rescue JWT::ExpiredSignature and handle

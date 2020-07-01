@@ -1,4 +1,4 @@
-class Industry < ApplicationRecord
+class Industry
   def self.names
     ['Accounting',
     'Airlines/Aviation',
@@ -148,4 +148,9 @@ class Industry < ApplicationRecord
     'Wireless',
     'Writing and Editing']
   end
+
+  def self.sample
+    names.sample
+  end
+
 end

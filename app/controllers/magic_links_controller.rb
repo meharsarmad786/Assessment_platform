@@ -1,16 +1,27 @@
 # Directs behaviour for creating a magic link which employees can use to
 # complete their assessment.
 class MagicLinksController < ApplicationController
+  before_action :find_organisation!
+
   def new; end
 
   def create
-    # TODO:
-    # 1. Create a magic link.
-    # 2. Email link to employee
-    # 3. Show them a notice to check their email.
+    # Check the domain matches
+    @email = params[:email]
+    parsed_email = Mail::Address.new(email)
+    domain = parsed_email.domain
+
+    unless domain == @organisation.domain
+      flash.now[:alert] = 'Sorry, your email address does not match the organisation owner'
+      render :new
+      return
+    end
+
   end
 
-  def magic_link_params
-    params.require(:employee_email)
+  private
+
+  def find_organisation!
+    @organisation = Organisation.find params[:organisation_id]
   end
 end

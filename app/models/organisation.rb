@@ -9,4 +9,13 @@ class Organisation < ApplicationRecord
     "#{id}-#{name.parameterize}"
   end
 
+  # One day this'll be a permitted list, configured and stored in the DB, for
+  # now we infer it from the owner.
+  def domain
+    # Needs to match MagicLinksController#create parsing.
+    parsed_email = Mail::Address.new(owner.email)
+
+    parsed_email.domain
+  end
+
 end

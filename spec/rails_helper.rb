@@ -51,4 +51,7 @@ RSpec.configure do |config|
 
   # Help us, Devise!
   config.include Devise::Test::IntegrationHelpers, type: :feature
+
+  # So we can just do create() and build()
+  config.include FactoryBot::Syntax::Methods
 end
