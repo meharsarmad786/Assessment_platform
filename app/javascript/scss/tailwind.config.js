@@ -52,6 +52,7 @@ module.exports = {
         purple: {
           'light': '#9f74d9',
           'dark': '#9063cd',
+          'darker': '#674792'
         },
         pink: {
           default: '#f8c7dd',
