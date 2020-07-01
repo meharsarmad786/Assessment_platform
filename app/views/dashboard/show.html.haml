@@ -10,10 +10,10 @@
         %h2.title.text-3xl Ready to jump in?
         %p.mb-8
           Hi tester! The full sign-up journey isn't quite there yet, so for now
-          you can just jump right in to doing a self assessment. 
+          you can just jump right in to launching an assessment.
         .text-center.md:text-left
-          = link_to new_self_assessment_path, class: 'button green capitalize text-base' do
-            Start self assessment
+          = link_to new_assessment_path, class: 'button green capitalize text-base' do
+            Start assessment
             = image_tag("icons/arrow-right-white.svg", class: "object-scale-down h-4 inline ml-2")
 
       - else
