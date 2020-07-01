@@ -7,5 +7,10 @@ class Assessment < ApplicationRecord
 
   has_one :submission, as: :assessment
 
+  scope :submitted, -> { 
+    joins(:submission).
+    where.not(submissions: {submitted_at: nil})
+  }
+
   has_many :answers, through: :submission, dependent: :destroy
 end

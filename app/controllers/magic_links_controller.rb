@@ -1,6 +1,6 @@
 # Directs behaviour for creating a magic link which employees can use to
 # complete their assessment.
-class MagicLinkController < ApplicationController
+class MagicLinksController < ApplicationController
   def new; end
 
   def create

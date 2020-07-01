@@ -1,4 +1,5 @@
 %div{data: {controller: "dashboard"}}
+  -# TODO: This is really just here as a test shortcut now...
   = link_to 'Employee assessment', employee_assessments_path, method: :post, class: 'button green mb-8'
 
   %h1.title.text-3xl Welcome
@@ -41,7 +42,7 @@
         = render 'result_sample', number: 4, title: 'Equality in action: Practice & Policy'
         = render 'result_sample', number: 5, title: 'Equality in action'
 
-    - if @is_assessment_launched
+    - if @assessment_launched
       .card-container.yellow
         .flex
           %div.pt-2
@@ -63,10 +64,14 @@
         .overlay
         %h2.title.text-3xl Launch Employee Assessment
         %p.mb-8.text-black
-          You will be able to launch your Employee Assessment once you have
-          completed your Self Assessment.
+          - if @self_assessment_complete
+            You've completed your Self Assessment. Now you can send your
+            employees theirs!
+          - else
+            You will be able to launch your Employee Assessment once you have
+            completed your Self Assessment.
         .text-center.md:text-left
-          - if @is_self_assessment_complete
+          - if @self_assessment_complete
             -# TODO: Once we have Assessment records, we can make a call to
             -# AssessmentsController#create, until then...
             = button_to "dashboard/launch_assessment" do

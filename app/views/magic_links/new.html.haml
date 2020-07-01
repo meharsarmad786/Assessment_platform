@@ -1,4 +1,4 @@
-= form_with url: magic_link_path do
+= form_with url: magic_links_path, local: true, method: :post do
   .mb-4= "Enter your work email and the GEC will send you a link, so you can complete the assessment anonymously."
   .mb-4
     = label_tag(:employee_email, "Enter your work email:", class: 'mr-5')

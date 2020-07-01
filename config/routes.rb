@@ -5,8 +5,9 @@ Rails.application.routes.draw do
   end
 
   get '/employee_assessment', to: 'employees/sections#show'
-  get '/start/1-pixielabs', to: 'magic_link#new'
-  post 'magic_link', to: 'magic_link#create'
+
+  get '/start/:organisation_id', to: 'magic_links#new', as: :new_magic_link
+  resources :magic_links, only: :create
 
   # This is a temporary route so Employers can launch assessments before we've
   # made the Assessment db table. TODO: Delete this route once we can actually

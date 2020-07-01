@@ -3,9 +3,11 @@ require 'rails_helper'
 RSpec.describe 'Launching the employee self-assessment', type: :feature do
 
   context 'as an organisation owner' do
-    let(:user) { FactoryBot.create :user, :confirmed }
     let!(:section) { FactoryBot.create :section, :representative, :with_questions }
-    let!(:self_assessment) {FactoryBot.create(:self_assessment, user: user)}
+
+    let(:submission) { FactoryBot.create :submission, :representative }
+    let(:self_assessment) { submission.assessment }
+    let(:user) { submission.assessment.user }
 
     before do
       sign_in user
@@ -20,7 +22,7 @@ RSpec.describe 'Launching the employee self-assessment', type: :feature do
 
     context 'after completing my self assessment' do
       before do
-        self_assessment.update(submitted_at: Time.now)
+        submission.update(submitted_at: Time.now)
       end
 
       it 'I can launch an assessment' do
