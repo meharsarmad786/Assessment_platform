@@ -1,3 +1,6 @@
+# A class to provide some useful methods for reporting on a bunch of self
+# assessments. Takes in a set of self assessments (as an
+# ActiveRecord::Relation).
 class SelfAssessmentOverview
 
   def initialize(self_assessments)
@@ -23,8 +26,13 @@ class SelfAssessmentOverview
       count
   end
 
+  # As above, but for a particular question
   def question_score_for(question, chosen_option)
-    # Similar to above.
+    # Similar notes to above.
+    
+    # I'm finding myself writing this a lot. This is because of our polymorphic
+    # association (still worried that is going to cause us problems down the
+    # line!); we have to be explicit about which table we want to join on to.
     value_join_clause = 'INNER JOIN progress_values ON answers.answer_value_id = progress_values.id'
     Answer.
       joins(:submission, :question).
