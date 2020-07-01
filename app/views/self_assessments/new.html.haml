@@ -32,17 +32,17 @@
           .flex-none.py-2{class: 'w-2/3'}
             = self_assessment_form.label :gender_pay_gap, "What is your gender pay gap?"
             .text-purple-dark.inline.font-bold.text-3xl.align-text-bottom{class: 'leading-4'}*
-          .flex-1.bg-grey-main-bg.rounded-r-lg.shadow-inner-field-left#number-field-container
+          .flex-1.bg-grey-main-bg.rounded-r-lg.shadow-inner-field-left#js-number-field-container
             %span.w-full.text-purple-dark.font-medium.text-left.px-4
               = self_assessment_form.number_field :gender_pay_gap, required: true, min: 0, max: 100, placeholder: 0, class: "bg-transparent inline my-2 text-right"
               ='%'
 
-        .flex.bg-white.rounded-lg.pl-2.md:pl-6.mb-4.shadow#textarea-container
+        .flex.bg-white.rounded-lg.pl-2.md:pl-6.mb-4.shadow#js-textarea-container
           .my-auto.py-2{class: 'w-2/3'}
             = organisation_form.label :reason_for_signup, "Why has this organisation signed up to the GEC?"
             .text-purple-dark.inline.font-bold.text-3xl.align-text-bottom{class: 'leading-4'}*
           .flex-1.bg-grey-main-bg.rounded-r-lg
-            = organisation_form.text_area :reason_for_signup, required: true, class: "bg-grey-main-bg w-full h-full text-purple-dark font-medium py-2 px-4 text-left rounded-r-lg shadow-inner-field-left", id: 'reason'
+            = organisation_form.text_area :reason_for_signup, required: true, class: "bg-grey-main-bg w-full h-full text-purple-dark font-medium py-2 px-4 text-left rounded-r-lg shadow-inner-field-left resize-none"
 
         .flex.bg-white.rounded-lg.pl-2.md:pl-6.mb-4.shadow
           .flex-none.py-2{class: 'w-2/3'}
