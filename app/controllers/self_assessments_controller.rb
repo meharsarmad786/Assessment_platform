@@ -1,13 +1,12 @@
 class SelfAssessmentsController < ApplicationController
   before_action :authenticate_user!
+  before_action :find_assessment_and_organisation
 
   # For organisation owners this is a chance to tell us a bit about their
   # organisation and some other information (e.g. whether they are female led).
   # A representative may not need to go via this route at all; TBD when we get
   # reps in.
   def new
-    @assessment = Assessment.find params[:assessment_id]
-    @organisation = @assessment.organisation
     @self_assessment = @assessment.self_assessments.new
     @total_sections = Section.where(survey: :representative).count
     @industries = Industry.names
@@ -21,7 +20,7 @@ class SelfAssessmentsController < ApplicationController
   def create
     ActiveRecord::Base.transaction do
       @self_assessment = current_user.self_assessments.create(self_assessment_params)
-      Submission.create!(result: @self_assessment)
+      Submission.create!(result: @self_assessment, assessment: @assessment)
       @organisation.update organisation_params
 
       if !@self_assessment.persisted? && !@organisation.persisted?
@@ -38,6 +37,11 @@ class SelfAssessmentsController < ApplicationController
   end
 
   private
+
+  def find_assessment_and_organisation
+    @assessment = Assessment.find params[:assessment_id]
+    @organisation = @assessment.organisation
+  end
 
   def self_assessment_params
     params.require(:self_assessment).permit(
