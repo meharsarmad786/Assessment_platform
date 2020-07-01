@@ -14,6 +14,7 @@ RSpec.describe 'Viewing results', type: :feature do
         # The user has to be confirmed in order to see anything at all.
         user.update(confirmed_at: Time.now)
         sign_in user
+        visit '/'
       end
 
       context 'without a completed submission' do
@@ -21,16 +22,11 @@ RSpec.describe 'Viewing results', type: :feature do
           expect(page).to have_content 'Your results will appear here'
           expect(page).to_not have_content 'Here are your Self-Assessment results'
         end
-
-        it 'does not show any results' do
-          visit '/results'
-          expect(page).to_not have_content 'Your representatives are finished'
-        end
       end
 
       context 'if the user has completed their submission' do
         before do
-          user.self_assessments.first.submission.update(submitted_at: Time.now)
+          Submission.update_all(submitted_at: Time.now)
           visit '/'
         end
 
@@ -40,7 +36,7 @@ RSpec.describe 'Viewing results', type: :feature do
         end
 
         it 'shows the full results on the results page' do
-          visit '/results'
+          click_link 'View full results'
           expect(page).to have_content 'Your representatives are finished'
           expect(page).to have_content 'Take a detailed look at your employer results'
           # Pick a random question
@@ -50,8 +46,9 @@ RSpec.describe 'Viewing results', type: :feature do
           # Get one of the scores
           answer_count = test_question.
             answers.
-            where(answer_value: 'yes').
-            size
+            joins('INNER JOIN progress_values ON answers.answer_value_id = progress_values.id').
+            where(progress_values: {chosen_option: ProgressValue.chosen_options[:yes]}).
+            count
 
           # Find the score area for this question
           question_area = page.find(
