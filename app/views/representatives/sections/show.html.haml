@@ -4,7 +4,7 @@
 - content_for :questions_content do
   = form_with url: self_assessment_answers_url, method: "post", local: true do
     = hidden_field_tag :section_number, @section.number
-    .flex.justify-between
+    .flex.justify-between.self-assessment
       %h1.title.text-lg.md:text-xl.lg:text-2xl= @section.title
       .flex.items-end.justify-end.text-sm.text-grey{ class: "w-1/4" }
         - ProgressValue.chosen_options.keys.each do |option|

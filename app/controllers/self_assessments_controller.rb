@@ -1,6 +1,5 @@
 class SelfAssessmentsController < ApplicationController
   before_action :authenticate_user!
-  before_action :find_or_initialize_organisation
 
   # For organisation owners this is a chance to tell us a bit about their
   # organisation and some other information (e.g. whether they are female led).
@@ -20,7 +19,7 @@ class SelfAssessmentsController < ApplicationController
   def create
     ActiveRecord::Base.transaction do
       @self_assessment = current_user.self_assessments.create(self_assessment_params)
-      Submission.create(assessment: @self_assessment)
+      Submission.create!(result: @self_assessment)
       @organisation.update organisation_params
 
       if !@self_assessment.persisted? && !@organisation.persisted?
@@ -37,10 +36,6 @@ class SelfAssessmentsController < ApplicationController
   end
 
   private
-
-  def find_or_initialize_organisation
-    @organisation = current_user.owner_of || current_user.build_owner_of
-  end
 
   def self_assessment_params
     params.require(:self_assessment).permit(

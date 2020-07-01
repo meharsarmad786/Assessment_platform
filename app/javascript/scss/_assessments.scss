@@ -1,20 +1,22 @@
-.top-nav {
-  li {
-    @apply capitalize inline-block font-semibold text-xs w-24 leading-3 p-2;
-  }
-}
-
-input[type="radio"]:checked + label {
-  @apply bg-purple-dark shadow-inner-radio;
-}
-
-// For the purple radio buttons in the Employee Assessment Likert questions.
-.likert-inputs {
-  input[type="radio"]:checked + .selector {
-    @apply flex;
+.self-assessment {
+  .top-nav {
+    li {
+      @apply capitalize inline-block font-semibold text-xs w-24 leading-3 p-2;
+    }
   }
 
-  label:focus-within, label:hover {
-    @apply bg-purple-darker;
+  input[type="radio"]:checked + label {
+    @apply bg-purple-dark shadow-inner-radio;
+  }
+
+  // For the purple radio buttons in the Employee Assessment Likert questions.
+  .likert-inputs {
+    input[type="radio"]:checked + .selector {
+      @apply flex;
+    }
+
+    label:focus-within, label:hover {
+      @apply bg-purple-darker;
+    }
   }
 }

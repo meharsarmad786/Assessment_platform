@@ -9,6 +9,8 @@ Rails.application.routes.draw do
     resources :answers, only: [:create], module: 'employees'
   end
 
+  resources :assessments, only: [:new, :create]
+
   devise_for :users, controllers: {
     confirmations: 'confirmations',
     registrations: 'registrations'
