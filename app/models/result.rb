@@ -6,6 +6,11 @@ class Result < ApplicationRecord
   belongs_to :user
 
   has_one :submission, as: :result
-
   has_many :answers, through: :submission, dependent: :destroy
+
+  scope :submitted, -> { 
+    joins(:submission).
+    where.not(submissions: {submitted_at: nil})
+  }
+
 end

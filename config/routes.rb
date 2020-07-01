@@ -4,6 +4,8 @@ Rails.application.routes.draw do
     resources :answers, only: [:create], module: 'representatives'
   end
 
+  resources :results, only: [:index], module: 'representatives'
+
   resources :employee_assessments, only: :create do
     resources :sections, only: [:show], param: :number, module: 'employees'
     resources :answers, only: [:create], module: 'employees'
@@ -23,5 +25,4 @@ Rails.application.routes.draw do
   end
 
   root to: 'dashboard#show'
-  get '/results', to: 'results#show'
 end

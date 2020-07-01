@@ -12,11 +12,8 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
 
   context 'as an organisation owner' do
     let(:user) { FactoryBot.create :user, :confirmed }
-    let!(:section) { FactoryBot.create(:section, :representative, number: 1)}
-    let!(:question) { FactoryBot.create(:question, section: section)}
-    let!(:question2) { FactoryBot.create(:question, section: section)}
-    let!(:section2) { FactoryBot.create(:section, :representative, number: 2)}
-    let!(:question3) { FactoryBot.create(:question, section: section2)}
+    let!(:section) { FactoryBot.create(:section, :representative, :with_questions, number: 1)}
+    let!(:section_2) { FactoryBot.create(:section, :representative, :with_questions, number: 2)}
 
     let(:organisation_name) { FFaker::Company.name }
     let(:industry) { Industry.names.sample }
@@ -62,7 +59,7 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
 
       context "if the user partially completes the form" do
         scenario 'the user is prompted to complete the form' do
-          page.choose("answers_#{question.id}_yes")
+          page.choose("answers_#{section.questions.first.id}_yes")
           click_button 'Next'
           expect(page).to have_content 'Please complete all the questions'
           expect(page).to have_content section.title
@@ -71,20 +68,30 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
 
       context 'if the user completes the form' do
         scenario 'they are taken to the next section' do
-          page.choose("answers_#{question.id}_yes")
-          page.choose("answers_#{question2.id}_yes")
+          page.choose("answers_#{section.questions.first.id}_yes")
+          page.choose("answers_#{section.questions.second.id}_yes")
+          page.choose("answers_#{section.questions.third.id}_yes")
+          page.choose("answers_#{section.questions.fourth.id}_yes")
+          page.choose("answers_#{section.questions.fifth.id}_yes")
           click_button 'Next'
-          expect(page).to have_content(section2.title)
-          expect(page).to have_content(question3.title)
+          expect(page).to have_content(section_2.title)
+          expect(page).to have_content(section_2.questions.first.title)
         end
       end
 
       context 'if the user completes the self-assessement' do
         scenario 'they are taken to the dashboard and shown a thank you message' do
-          page.choose("answers_#{question.id}_yes")
-          page.choose("answers_#{question2.id}_yes")
+          page.choose("answers_#{section.questions.first.id}_yes")
+          page.choose("answers_#{section.questions.second.id}_yes")
+          page.choose("answers_#{section.questions.third.id}_yes")
+          page.choose("answers_#{section.questions.fourth.id}_yes")
+          page.choose("answers_#{section.questions.fifth.id}_yes")
           click_button 'Next'
-          page.choose("answers_#{question3.id}_yes")
+          page.choose("answers_#{section_2.questions.first.id}_yes")
+          page.choose("answers_#{section_2.questions.second.id}_yes")
+          page.choose("answers_#{section_2.questions.third.id}_yes")
+          page.choose("answers_#{section_2.questions.fourth.id}_yes")
+          page.choose("answers_#{section_2.questions.fifth.id}_yes")
           click_button 'Submit Assessment'
           expect(page).to have_content 'Thank you for completing your self-assessment'
           expect(page).to have_current_path root_path

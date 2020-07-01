@@ -1,14 +1,6 @@
-.card-container {
-  @apply relative bg-white rounded-lg py-5 px-4 shadow-emboss text-gray-600;
-
-  &.out-of-focus .overlay {
-    @apply absolute inset-0 rounded-lg;
-    background-image: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.95));
-  }
-
-  &.blue {
-    @apply bg-blue-light-pastel;
-  }
+.card-container.out-of-focus .overlay {
+  @apply absolute inset-0 rounded-lg;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.95));
 }
 
 .wizard {
@@ -22,11 +14,5 @@
   .modal {
     max-width: 330px;
     @apply font-bold bg-white rounded-lg py-5 px-4 shadow-lg;
-  }
-}
-
-@screen md {
-  .card-container {
-    @apply p-8;
   }
 }
