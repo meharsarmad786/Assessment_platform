@@ -1,3 +1,5 @@
+const MEDIUM_SCREEN_BREAKPOINT = 768;
+
 $(document).on("turbolinks:load", function() {
   //  Auto size the text area
   $('#js-textarea-container').on('change keyup keydown paste cut', 'textarea', function (){
@@ -6,13 +8,15 @@ $(document).on("turbolinks:load", function() {
 
   // Auto size the number input
   $('#js-number-field-container').on('change keyup keydown paste cut load', 'input', function (){
-    // Numbers are 10px wide.
-    const NUMS_WIDTH = 10;
+    const screenWidth = window.innerWidth;
+    // numsWidth is the width of the number character.
+    // On mobile we use a smaller font than on desktop.
+    const numsWidth = screenWidth < MEDIUM_SCREEN_BREAKPOINT ? 7 : 9;
     let numberLength = $(this).val().length;
     if (numberLength < 1) {
-      numberLength = 1
+      numberLength = 1;
     }
-    const widthRequired = numberLength * NUMS_WIDTH;
+    const widthRequired = numberLength * numsWidth;
     $(this).width(0).width(widthRequired);
   }).find( 'input' ).change();
 
