@@ -8,4 +8,9 @@ class Assessment < ApplicationRecord
   has_one :submission, as: :assessment
 
   has_many :answers, through: :submission, dependent: :destroy
+
+  scope :submitted, -> { 
+    joins(:submission).
+    where.not(submissions: {submitted_at: nil})
+  }
 end
