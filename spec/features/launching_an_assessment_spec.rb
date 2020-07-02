@@ -11,6 +11,8 @@ RSpec.feature "Launching an assessment", type: :feature do
 
     it 'works' do
       expect(page).to have_content 'Purchase assessment'
+      choose 'location_no'
+      choose 'departments_no'
       click_button 'Continue'
       expect(page).to have_content "Let's begin with some information about your organisation"
     end
