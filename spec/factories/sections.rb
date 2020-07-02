@@ -14,8 +14,14 @@ FactoryBot.define do
 
     trait :with_questions do
       after(:create) do |section, evaluator|
-        response_type = section.representative? ? :boolean : :lickert
+        response_type = section.representative? ? :progress : :likert
         create_list(:question, 5, response_type: response_type, section: section)
+      end
+    end
+
+    trait :with_answered_questions do
+      after(:create) do |section, evaluator|
+        FactoryBot.create_list :question, 5, :with_answers, :progress, section: section
       end
     end
   end

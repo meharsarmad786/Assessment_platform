@@ -12,14 +12,21 @@
   input[type="radio"]:checked + .selector {
     @apply flex;
   }
-
-  label:focus-within {
-    @apply border
-  }
 }
 
 .self-assessment-about-you {
   input, select, textarea {
     @apply text-purple-dark font-semibold;
+  }
+}
+
+// For the purple radio buttons in the Employee Assessment Likert questions.
+.likert-inputs {
+  input[type="radio"]:checked + .selector {
+    @apply flex;
+  }
+
+  label:focus-within, label:hover {
+    @apply bg-purple-darker;
   }
 }
