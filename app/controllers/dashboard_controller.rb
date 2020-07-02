@@ -8,5 +8,35 @@ class DashboardController < ApplicationController
       @self_assessment_overview = SelfAssessmentOverview.new @self_assessments
     end
     @sections = Section.representative.order(number: :asc)
+
+    # Fetch the resources data from Dato CMS, just to see if we can connect for
+    # now, not to display them.
+    @data = query <<~GRAPHQL
+      {
+        allResources {
+          title
+          intro
+          blocks {
+            heading
+            quote
+            quoteAttribution
+            content
+            boldContent
+          }
+        }
+      }
+    GRAPHQL
+
+    puts @data
+  end
+
+  private
+
+  def query(query)
+    datocms_client.query(query).data
+  end
+
+  def datocms_client
+    Rails.application.config.datocms_client
   end
 end
