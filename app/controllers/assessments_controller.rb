@@ -4,7 +4,7 @@
 class AssessmentsController < ApplicationController
   layout 'application'
   before_action :authenticate_user!
-  before_action :find_or_initialize_organisation
+  before_action :find_or_initialize_organisation, only: [:new, :create]
 
   def new
     @assessment = current_user.owner_of.assessments.new
@@ -24,7 +24,11 @@ class AssessmentsController < ApplicationController
       return
     end
 
-    redirect_to new_self_assessment_path(assessment_id: @assessment)
+    redirect_to final_check_assessment_path(@assessment)
+  end
+
+  def final_check
+    @assessment = Assessment.find params[:id]
   end
 
   private

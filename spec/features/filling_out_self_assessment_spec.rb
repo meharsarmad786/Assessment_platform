@@ -25,6 +25,7 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
       # First we need to launch the assessment
       visit '/assessments/new'
       click_button 'Continue'
+      click_link 'Launch self assessment'
     end
 
     context 'after submitting my organisation information' do
