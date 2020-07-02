@@ -4,7 +4,7 @@ module.exports = {
       container: {
         center: true,
         padding: {
-          default: '1rem',
+          default: '0.75rem',
           md: '1rem',
           lg: '2rem',
           xl: '3rem',
@@ -80,6 +80,7 @@ module.exports = {
         'section-questions': '0px 10px 20px 10px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
       },
       borderRadius: {
+        default: '0.375rem',
         md: '0.5rem',
         xmd: '0.8rem',
         lg: '1.25rem'

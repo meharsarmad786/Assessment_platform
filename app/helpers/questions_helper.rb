@@ -7,7 +7,7 @@ module QuestionsHelper
     if score > 0 
       classes += " bg-gradient-#{colour}"
     else
-      classes += " border-2"
+      classes += " border md:border-2"
     end
 
     classes
