@@ -1,11 +1,23 @@
-.top-nav {
-  li {
-    @apply capitalize inline-block font-semibold text-xs w-24 leading-3 p-2;
+.self-assessment {
+  .top-nav {
+    li {
+      @apply capitalize inline-block font-semibold text-xs w-24 leading-3 p-2;
+    }
+  }
+
+  input[type="radio"]:checked + label {
+    @apply bg-purple-dark shadow-inner-radio;
+  }
+
+  input[type="radio"]:checked + .selector {
+    @apply flex;
   }
 }
 
-input[type="radio"]:checked + label {
-  @apply bg-purple-dark shadow-inner-radio;
+.self-assessment-about-you {
+  input, select, textarea {
+    @apply text-purple-dark font-semibold;
+  }
 }
 
 // For the purple radio buttons in the Employee Assessment Likert questions.
