@@ -46,7 +46,7 @@
           .flex-initial.md:flex-none.py-2.md:px-3.text-xs.md:text-base{class: 'md:w-2/3'}
             = self_assessment_form.label :female_led do
               This organisation is female led i.e. it has female CEO(s) or female founder(s)
-            .text-purple-dark.inline.font-bold.text-lg.md:text-3xl.leading-4*
+            .text-purple-dark.inline.font-bold.text-lg.md:text-3xl.align-text-bottom.leading-4*
 
           .flex-none.md:flex-1.rounded-r-lg.py-2.text-xs.md:text-base.text-purple-dark.font-medium
             = self_assessment_form.radio_button :female_led, :no, {required: true, class: 'ml-2'}
