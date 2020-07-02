@@ -22,7 +22,7 @@
           that you'd like to be able to view separately?
       .w-40
         %span.pr-1
-          = radio_button_tag 'location', :no
+          = radio_button_tag 'location', :no, nil, required: true
           = label_tag 'location_no', 'No'
         = radio_button_tag 'location', :yes, false, disabled: true
         = label_tag 'location_yes', 'Yes'
@@ -35,7 +35,7 @@
           that you'd like to be able to view separately?
       .w-40
         %span.pr-1
-          = radio_button_tag 'departments', :no
+          = radio_button_tag 'departments', :no, nil, required: true
           = label_tag 'departments_no', 'No'
         = radio_button_tag 'location', :yes, false, disabled: true
         = label_tag 'departments_yes', 'Yes'
