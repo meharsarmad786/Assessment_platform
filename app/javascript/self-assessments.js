@@ -18,7 +18,7 @@ $(document).on("turbolinks:load", function() {
     const screenWidth = window.innerWidth;
     // numsWidth is the width of the number character.
     // On mobile we use a smaller font than on desktop.
-    const numsWidth = screenWidth < MEDIUM_SCREEN_BREAKPOINT ? 7 : 9;
+    const numsWidth = screenWidth < MEDIUM_SCREEN_BREAKPOINT ? 8 : 9;
     let numberLength = $(this).val().length;
     if (numberLength < 1) {
       numberLength = 1;

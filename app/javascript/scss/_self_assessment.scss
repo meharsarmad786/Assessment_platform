@@ -17,3 +17,9 @@
     @apply border
   }
 }
+
+.self-assessment-about-you {
+  input, select, textarea {
+    @apply text-purple-dark font-semibold;
+  }
+}
