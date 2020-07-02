@@ -3,7 +3,14 @@ const MEDIUM_SCREEN_BREAKPOINT = 768;
 $(document).on("turbolinks:load", function() {
   //  Auto size the text area
   $('#js-textarea-container').on('change keyup keydown paste cut', 'textarea', function (){
-    $('#js-textarea-container').height(0).height(this.scrollHeight);
+    const screenWidth = window.innerWidth;
+    // The screen width changes the CSS affecting the text-area so different
+    // elements need to be modified for different screen widths.
+    if (screenWidth < MEDIUM_SCREEN_BREAKPOINT) {
+      $('#organisation_reason_for_signup').height(0).height(this.scrollHeight);
+    } else {
+      $('#js-textarea-container').height(0).height(this.scrollHeight);
+    }
   }).find( 'textarea' ).change();
 
   // Auto size the number input
