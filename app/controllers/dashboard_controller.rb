@@ -9,11 +9,10 @@ class DashboardController < ApplicationController
     end
     @sections = Section.representative.order(number: :asc)
 
-    # Fetch the resources data from Dato CMS, just to see if we can connect for
-    # now, not to display them.
+    # Fetch the resources data from Dato CMS.
     @data = query <<~GRAPHQL
       {
-        allResources {
+        resources: allResources {
           title
           intro
           blocks {
@@ -22,12 +21,19 @@ class DashboardController < ApplicationController
             quoteAttribution
             content
             boldContent
+            video {
+              title
+              url
+            }
+            image {
+              url
+              title
+              alt
+            }
           }
         }
       }
     GRAPHQL
-
-    puts @data
   end
 
   private
