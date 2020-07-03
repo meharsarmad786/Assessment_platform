@@ -32,9 +32,3 @@
     @apply font-bold bg-white rounded-lg py-5 px-4 shadow-lg;
   }
 }
-
-@screen md {
-  .card-container {
-    @apply p-8;
-  }
-}

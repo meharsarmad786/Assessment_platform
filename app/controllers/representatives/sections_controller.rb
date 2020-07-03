@@ -1,4 +1,5 @@
 class Representatives::SectionsController < ApplicationController
+  before_action :authenticate_user!
   layout 'assessments'
 
   def show

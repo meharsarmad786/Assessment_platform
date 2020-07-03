@@ -6,6 +6,6 @@ class ConfirmationsController < Devise::ConfirmationsController
     # process, once we have payments in.
     # In the meantime, this could redirect to the 'Complete Self Assessment'
     # page (https://www.pivotaltracker.com/story/show/173332990).
-    root_path
+    new_assessment_path
   end
 end

@@ -1,0 +1,45 @@
+.max-w-lg.lg:max-w-xl.mx-auto.text-center
+  .relative.md:mb-8.lg:mb-12
+    .absolute.z-0.w-full.h-full.pt-15px.md:pt-18px
+      .bg-grey-signup-steps-bg.h-5px.mx-auto{class: 'w-10/12'}
+    .flex.capitalize.justify-between.z-20.relative
+      = render 'signup_steps', number: 1, title: "Purchase assessment"
+      = render 'signup_steps', number: 2, title: "Custom filters"
+      = render 'signup_steps', number: 3, title: "Custom locations", unstarted: true
+      = render 'signup_steps', number: 4, title: "Custom departments", unstarted: true
+      = render 'signup_steps', number: 5, title: "Add representatives", unstarted: true
+      = render 'signup_steps', number: 6, title: "Final check", unstarted: true
+
+  .text-lg.md:text-xl.lg:text-2xl.font-semibold.leading-7.mb-4.md:mb-8.lg-mb-10
+    We want to display your results in a way that makes sense for your organisation.
+
+  = form_with model: @assessment, class: 'text-sm md:text-base'  do |form|
+    = render 'form_field' do
+      .pr-2.md:pr-6{class: 'w-4/5'}
+        %p
+          Do you have 
+          %span.font-bold different branches or office locations
+          that you'd like to be able to view separately?
+      .w-24
+        %span.pr-1
+          = radio_button_tag 'location', :no, nil, required: true
+          = label_tag 'location_no', 'No'
+        = radio_button_tag 'location', :yes, false, disabled: true
+        = label_tag 'location_yes', 'Yes'
+
+    = render 'form_field' do
+      .pr-2.md:pr-6{class: 'w-4/5'}
+        %p.text-sm.md:text-base
+          Do you have 
+          %span.font-bold different departments
+          that you'd like to be able to view separately?
+      .w-24
+        %span.pr-1
+          = radio_button_tag 'departments', :no, nil, required: true
+          = label_tag 'departments_no', 'No'
+        = radio_button_tag 'location', :yes, false, disabled: true
+        = label_tag 'departments_yes', 'Yes'
+
+    = button_tag type: 'submit', class: "button green px-8 mt-4 text-base" do
+      Continue
+      = image_tag("icons/arrow-right-white.svg", class: "object-scale-down h-4 inline ml-2")

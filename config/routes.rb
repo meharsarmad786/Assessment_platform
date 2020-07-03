@@ -4,8 +4,6 @@ Rails.application.routes.draw do
     resources :answers, only: [:create], module: 'representatives'
   end
 
-  get '/employee_assessment', to: 'employees/sections#show'
-
   get '/start/:organisation_id', to: 'magic_links#new', as: :new_magic_link
   post '/start/:organisation_id', to: 'magic_links#create', as: :magic_links
   get '/employees/sign_in', to: 'employees/sessions#new'
@@ -15,10 +13,14 @@ Rails.application.routes.draw do
   # make an assessment record.
   post 'dashboard/launch_assessment', to: 'dashboard#launch_assessment'
 
+  resources :results, only: [:index], module: 'representatives'
+
   resources :employee_assessments, only: :create do
     resources :sections, only: [:show], param: :number, module: 'employees'
     resources :answers, only: [:create], module: 'employees'
   end
+
+  resources :assessments, only: [:new, :create]
 
   devise_for :users, controllers: {
     confirmations: 'confirmations',
@@ -32,5 +34,4 @@ Rails.application.routes.draw do
   end
 
   root to: 'dashboard#show'
-  get '/results', to: 'results#show'
 end

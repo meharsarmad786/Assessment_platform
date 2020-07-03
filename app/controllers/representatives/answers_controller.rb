@@ -1,5 +1,6 @@
 # Handles answers to the representative (i.e. self-assessment) questions.
 class Representatives::AnswersController < ApplicationController
+  before_action :authenticate_user!
 
   # Although it's a create, this actually upserts, and handles an entire
   # section's worth of answers rather than just the one. Perhaps this controller

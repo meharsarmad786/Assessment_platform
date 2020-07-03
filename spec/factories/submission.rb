@@ -1,11 +1,17 @@
 FactoryBot.define do
   factory :submission do
+    assessment
+
+    trait :submitted do
+      submitted_at { Time.now }
+    end
+
     trait :representative do
-      association :assessment, factory: :self_assessment
+      association :result, factory: :self_assessment
     end
 
     trait :employee do
-      association :assessment, factory: :employee_assessment
+      association :result, factory: :employee_assessment
     end
   end
 end

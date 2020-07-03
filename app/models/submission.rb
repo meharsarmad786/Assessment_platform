@@ -1,10 +1,12 @@
+# TODO: Plz comment me!
 class Submission < ApplicationRecord
-  belongs_to :assessment, polymorphic: true
-  validates :assessment_type, inclusion: {in: ['SelfAssessment', 'EmployeeAssessment']}
+  belongs_to :assessment
+  belongs_to :result, polymorphic: true
+  validates :result_type, inclusion: {in: ['SelfAssessment', 'EmployeeAssessment']}
 
   has_many :answers, dependent: :destroy
 
-  delegate :survey_type, to: :assessment
+  delegate :survey_type, to: :result
 
   def has_completed(section)
     relevant_answers = answers.

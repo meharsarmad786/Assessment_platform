@@ -1,7 +1,6 @@
 class Organisation < ApplicationRecord
   belongs_to :owner, class_name: 'User', inverse_of: :owner_of
-
-  validates :name, :industry, :reason_for_signup, presence: true
+  has_many :assessments
 
   # For friendly landing pages. By putting the ID at the start, it'll always
   # get converted to just an ID when looking up by ID.

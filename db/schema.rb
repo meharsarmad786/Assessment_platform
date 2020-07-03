@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_06_29_160335) do
+ActiveRecord::Schema.define(version: 2020_07_01_103955) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -24,6 +24,13 @@ ActiveRecord::Schema.define(version: 2020_06_29_160335) do
     t.bigint "submission_id", null: false
     t.index ["question_id"], name: "index_answers_on_question_id"
     t.index ["submission_id"], name: "index_answers_on_submission_id"
+  end
+
+  create_table "assessments", force: :cascade do |t|
+    t.bigint "organisation_id"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["organisation_id"], name: "index_assessments_on_organisation_id"
   end
 
   create_table "employee_assessments", force: :cascade do |t|
@@ -89,11 +96,13 @@ ActiveRecord::Schema.define(version: 2020_06_29_160335) do
 
   create_table "submissions", force: :cascade do |t|
     t.datetime "submitted_at"
-    t.integer "assessment_id"
-    t.string "assessment_type", null: false
+    t.integer "result_id"
+    t.string "result_type", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.index ["assessment_id", "assessment_type"], name: "index_submissions_on_assessment_id_and_assessment_type"
+    t.bigint "assessment_id", null: false
+    t.index ["assessment_id"], name: "index_submissions_on_assessment_id"
+    t.index ["result_id", "result_type"], name: "index_submissions_on_result_id_and_result_type"
   end
 
   create_table "users", force: :cascade do |t|
