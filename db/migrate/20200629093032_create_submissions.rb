@@ -19,6 +19,12 @@ class CreateSubmissions < ActiveRecord::Migration[6.0]
       migration".squish
     end
 
+    # We can still do this tho...
+    remove_column :self_assessments, :submitted_at, :datetime
+    add_reference :answers, :submission, index: true
+    change_column_null :answers, :submission_id, false
+    remove_reference :answers, :self_assessment, index: true
+
     # Original migration code follows...
     #
     # reversible do |dir|
