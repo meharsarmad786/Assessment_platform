@@ -27,6 +27,9 @@ RSpec.describe 'Viewing results', type: :feature do
       context 'if the user has completed their submission' do
         before do
           Submission.update_all(submitted_at: Time.now)
+          # Make sure there's at least one 'Yes' answer, so that the test below
+          # works.
+          ProgressValue.first.update(chosen_option: :yes)
           visit '/'
         end
 
@@ -56,7 +59,9 @@ RSpec.describe 'Viewing results', type: :feature do
             "#test-question-#{test_question.id} .test-scores"
           )
 
-          # And look for that score.
+          # And look for that score. This test relies on there being at least
+          # one 'YES' answer, because if there are none we don't show the number
+          # in the score circle.
           within(question_area) do
             section_score = find(:css, ".border-green-score")
             expect(section_score).to have_text(answer_count)

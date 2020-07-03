@@ -1,20 +1,19 @@
 .bg-white.rounded-lg.shadow-results.my-4.text-grey-text{ data: { controller: 'results', target: 'results.section' }}
-  .results-section-header.flex.justify-between.items-center.px-2.md:px-4.py-3.font-semibold
-    .flex
-      .w-8.text-right.hidden.md:flex
-        %span.section-number.inline-block.w-6.h-6.p-px.text-center.rounded-full.bg-grey-main.text-white.font-semibold.text-sm= section[:number]
-      %p.mr-3.md:ml-3.md:mr-8.text-xs.md:text-base
-        %span.mr-1.md:hidden #{section.number}.
+  .results-section-header.flex.justify-between.items-center.px-1.md:px-4.py-3.font-semibold
+    .flex.items-center
+      .w-5.md:w-8.text-right
+        %span.section-number.inline-block.w-5.h-5.md:w-6.md:h-6.p-px.text-center.rounded-full.bg-grey-main.text-white.font-semibold.text-xs.md:text-sm= section[:number]
+      %p.mr-3.ml-2.md:ml-3.md:mr-8.text-xs.md:text-base.leading-tight
         = section.title
 
     .flex.items-center
-      .hidden.md:flex.justify-between.items-center.w-20.md:w-40
+      .flex.justify-between.items-center.w-20.md:w-40
         - ProgressValue.chosen_options.each do |answer, enum_value|
           = render 'section_score',
                    colour: colour_for(answer),
                    score: @self_assessment_overview.overall_score_for(section, enum_value)
 
-      %button.md:ml-10.w-4.md:w-8{ data: {action: 'click->results#expandDetails' } }
+      %button.ml-1.md:ml-10.w-4.md:w-8{ aria: { label: 'Expand question scores' }, data: {action: 'click->results#expandDetails' } }
         .hidden.md:block
           = render 'down_arrow', fill: '#D4D4D4', width: '1.5rem', height: '1.5rem'
         .md:hidden
@@ -23,13 +22,12 @@
 
   .hidden{ data: { target: 'results.details' }}
     - section.questions.each do |question|
-      .border-t.border-grey.border-solid.px-2.md:px-4.py-3{id: "test-question-#{question.id}"}
+      .border-t.border-grey.border-solid.px-1.md:px-4.py-3{id: "test-question-#{question.id}"}
         .flex.justify-between.items-center
           .flex.items-center
-            .w-8.text-right.hidden.md:flex
-              %span.inline-block.w-8.h-8.leading-7.text-center.rounded-full.text-sm.border-1.border-grey.border.solid #{section.number}.#{question.number}
-            %p.mr-3.md:ml-3.md:mr-8.text-xs.md:text-base
-              %span.mr-1.md:hidden #{section.number}.#{question.number}
+            .w-5.md:w-8.text-right
+              %span.inline-block.w-5.h-5.leading-4.md:w-8.md:h-8.md:leading-7.text-center.rounded-full.text-xs.md:text-sm.border-1.border-grey.border.solid #{section.number}.#{question.number}
+            %p.mr-3.ml-2.md:ml-3.md:mr-8.text-xs.md:text-base
               = question.title
 
           .flex
