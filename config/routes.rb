@@ -6,7 +6,7 @@ Rails.application.routes.draw do
 
   resources :results, only: [:index], module: 'representatives'
 
-  resources :employee_assessments, only: :create do
+  resources :employee_assessments, only: [:create, :edit] do
     resources :sections, only: [:show], param: :number, module: 'employees'
     resources :answers, only: [:create], module: 'employees'
   end

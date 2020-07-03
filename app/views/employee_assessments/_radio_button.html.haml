@@ -1,0 +1,5 @@
+= form.label "#{field}_#{value}", class: 'mx-5 my-2 inline-block'  do
+  .flex.items-center
+    %div= label
+    = form.radio_button field, value, required: true, class: 'opacity-0 absolute'
+    .radio-checked-purple.inline-block.rounded-full.h-6.w-6.bg-grey-main-bg.shadow-radio.hover:bg-grey-main.ml-1.lg:ml-2

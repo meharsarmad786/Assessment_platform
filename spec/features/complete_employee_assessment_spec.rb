@@ -35,18 +35,36 @@ RSpec.describe 'Completing the Employee Assessment' do
     end
 
     context 'if the user completes the form' do
-      scenario 'they are taken to the next section' do
+      before do
         page.choose("answers_#{section.questions.first.id}_agree")
         page.choose("answers_#{section.questions.second.id}_agree")
         page.choose("answers_#{section.questions.third.id}_agree")
         page.choose("answers_#{section.questions.fourth.id}_agree")
         page.choose("answers_#{section.questions.fifth.id}_agree")
         click_button 'Continue'
+      end
+
+      scenario 'they are taken to the next section' do
         expect(page).to have_content(section_2.title)
         expect(page).to have_content(section_2.questions.first.title)
       end
+
+      context 'if the user completes the whole assessment' do
+        before do
+          page.choose("answers_#{section_2.questions.first.id}_agree")
+          page.choose("answers_#{section_2.questions.second.id}_agree")
+          page.choose("answers_#{section_2.questions.third.id}_agree")
+          page.choose("answers_#{section_2.questions.fourth.id}_agree")
+          page.choose("answers_#{section_2.questions.fifth.id}_agree")
+          click_button 'Submit assessment'
+        end
+
+        scenario 'they are asked for some personal details' do
+          expect(page).to have_content 'Before you finish...'
+          expect(page).to have_content 'Your organisation wants to see how different groups are affected'
+        end
+      end
     end
 
-    # TODO: What about when they complete it? (not this story).
   end
 end
