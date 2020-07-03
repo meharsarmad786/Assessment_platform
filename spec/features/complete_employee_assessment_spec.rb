@@ -4,16 +4,23 @@ RSpec.describe 'Completing the Employee Assessment' do
   let!(:section) { FactoryBot.create :section, survey: :employee }
   let!(:submission) { FactoryBot.create :submission, :employee }
 
-  context 'if the user is signed in' do 
-    let!(:user) { FactoryBot.create :user, :confirmed }
+  context 'with a new employee' do
+    let(:email) { FFaker::Internet.email }
+    let(:assessment) { create(:assessment) }
+    let(:organisation) { assessment.organisation }
     let!(:section) { FactoryBot.create(:section, :employee, :with_questions, number: 1)}
     let!(:section_2) { FactoryBot.create(:section, :employee, :with_questions, number: 2)}
  
     before do
-      sign_in user
-      # TODO: This way in will go away one day.
-      visit '/'
-      click_link 'Employee assessment'
+      # Make a token. One day I'd like this test to cover the magic link
+      # journey but I'm just trying to fix the existing tests for now. We'll
+      # need to be able to read emails from tests and stuff and that's gonna
+      # take time, and it's 4:30pm on a Friday.
+      #
+      # At least I've simulated the arrival.
+      token = MagicLink.for(email, organisation)
+      visit employees_sign_in_path(token: token)
+      click_link "Let's do this!"
     end
     
     context "if the user doesn't complete the form" do

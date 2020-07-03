@@ -1,5 +1,5 @@
 FactoryBot.define do
   factory :employee_assessment do
-    user
+    employee
   end
 end
