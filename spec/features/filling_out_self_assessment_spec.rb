@@ -22,13 +22,14 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
 
     before do
       sign_in user
+      # First we need to launch the assessment
+      visit '/assessments/new'
+      click_button 'Continue'
     end
-
 
     context 'after submitting my organisation information' do
 
       before do
-        visit '/self_assessments/new'
         fill_in 'organisation[name]', with: organisation_name
         select industry, from: 'organisation_industry'
         fill_in 'self_assessment[gender_pay_gap]', with: gender_pay_gap

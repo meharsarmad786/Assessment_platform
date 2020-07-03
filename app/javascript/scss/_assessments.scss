@@ -8,16 +8,6 @@
   input[type="radio"]:checked + label {
     @apply bg-purple-dark shadow-inner-radio;
   }
-
-  input[type="radio"]:checked + .selector {
-    @apply flex;
-  }
-}
-
-.self-assessment-about-you {
-  input, select, textarea {
-    @apply text-purple-dark font-semibold;
-  }
 }
 
 // For the purple radio buttons in the Employee Assessment Likert questions.
@@ -28,5 +18,11 @@
 
   label:focus-within, label:hover {
     @apply bg-purple-darker;
+  }
+}
+
+.self-assessment-about-you {
+  input, select, textarea {
+    @apply text-purple-dark font-semibold;
   }
 }

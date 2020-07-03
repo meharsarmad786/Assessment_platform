@@ -24,6 +24,8 @@ module.exports = {
           'nav': '#efefef',
           'main': '#cecece',
           'text': '#727070',
+          'signup-steps-bg': '#c8d0d5',
+          'signup-steps-text': '#9caab2',
         },
         red: {
           default: '#f9423a',
@@ -88,7 +90,10 @@ module.exports = {
         lg: '1.25rem'
       },
       spacing: {
-        '7': '1.75rem'
+        '5px': '5px',
+        '15px': '15px',
+        '18px': '18px',
+        '7': '1.75rem',
       }
     },
   },

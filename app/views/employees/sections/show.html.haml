@@ -11,7 +11,8 @@
     .flex-grow.flex.justify-between
       - @sections.each do |section|
         %div
-          = render 'representatives/sections/section_number', number: section.number
+          = render 'representatives/sections/section_number' do
+            = section.number
           .text-xs.text-white.pt-2.text-center.capitalize= pluralize(section.duration, 'min')
 
 - content_for :questions_content do

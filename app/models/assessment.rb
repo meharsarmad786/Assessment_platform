@@ -1,16 +1,8 @@
-# Base class for self/employee assessments
 class Assessment < ApplicationRecord
-  self.abstract_class = true
+  belongs_to :organisation
 
-  # TODO: For now; employee assessments will actually belong to employees.
-  belongs_to :user
+  has_many :submissions
 
-  has_one :submission, as: :assessment
-
-  has_many :answers, through: :submission, dependent: :destroy
-
-  scope :submitted, -> { 
-    joins(:submission).
-    where.not(submissions: {submitted_at: nil})
-  }
+  has_many :self_assessments, through: :submissions, source: :result, source_type: 'SelfAssessment'
+  has_many :employee_assessments, through: :submissions, source: :result, source_type: 'EmployeeAssessment'
 end

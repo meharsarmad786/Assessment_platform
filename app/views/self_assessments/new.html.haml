@@ -13,6 +13,7 @@
           %li= error
 
   = form_with model: @self_assessment, local: true do |self_assessment_form|
+    = hidden_field_tag :assessment_id, @assessment.id
     = fields_for :organisation, @organisation do |organisation_form|
       .self-assessment-about-you.px-2.md:px-5.lg:px-10.pt-0.pb-3.md:py-3.lg:py-6
 
