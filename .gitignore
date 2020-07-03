@@ -40,3 +40,7 @@ yarn-debug.log*
 
 # coverage
 /coverage
+
+/config/credentials/test.key
+
+/config/credentials/development.key
