@@ -6,7 +6,8 @@
         - if local_assigns[:current_section_number] && section.number < local_assigns[:current_section_number]
           = render 'representatives/sections/section_number', classes: "bg-#{colours[section.number][:background]}" do
             = inline_svg_tag "icons/gec-mark.svg", class: "object-scale-down h-4 lg:h-5 fill-current text-#{colours[section.number][:icon]}"
-          .w-4.h-4.bg-white.bg-opacity-50.rounded-full.mt-2.lg:mt-3.mx-auto
+          .mt-2.lg:mt-3.mx-auto
+            = inline_svg_tag "icons/small-tick.svg", class: "object-scale-down h-4 lg:h-5 mx-auto"
 
         - elsif local_assigns[:current_section_number] && section.number == local_assigns[:current_section_number]
           = render 'representatives/sections/section_number', classes: "bg-#{colours[section.number][:background]}" do
