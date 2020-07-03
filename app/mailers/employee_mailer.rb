@@ -5,7 +5,7 @@ class EmployeeMailer < ApplicationMailer
   def magic_link(email, organisation_id)
     @email = email
     @organisation = Organisation.find organisation_id
-    token = MagicLink.for(email, organisation)
+    token = MagicLink.for(email, @organisation)
 
     @magic_link = employees_sign_in_url(token: token)
 

@@ -24,7 +24,7 @@ class MagicLink
     JWT.encode payload, secret, ALGORITHM
   end
 
-  # Checks a token is valid & returns the email address it was created for.
+  # Checks a token is valid & returns the data encoded in it (see above).
   def self.validate(token)
     result = JWT.decode token, secret, true, DECODE_OPTIONS
     result[0]

@@ -8,7 +8,7 @@ class MagicLinksController < ApplicationController
   def create
     # Check the domain matches
     @email = params[:email]
-    parsed_email = Mail::Address.new(email)
+    parsed_email = Mail::Address.new(@email)
     domain = parsed_email.domain
 
     unless domain == @organisation.domain
@@ -17,6 +17,11 @@ class MagicLinksController < ApplicationController
       return
     end
 
+    # Send them an email, show a confirmation page
+    # TODO: Send in background
+    EmployeeMailer.magic_link(@email, @organisation.id).deliver_now
+
+    render :check_your_email
   end
 
   private

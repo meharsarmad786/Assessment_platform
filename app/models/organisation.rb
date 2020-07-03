@@ -1,6 +1,7 @@
 class Organisation < ApplicationRecord
   belongs_to :owner, class_name: 'User', inverse_of: :owner_of
-  has_many :assessments
+  has_many :assessments, dependent: :destroy
+  has_many :employees, dependent: :destroy
 
   # For friendly landing pages. By putting the ID at the start, it'll always
   # get converted to just an ID when looking up by ID.
