@@ -2,6 +2,9 @@ class Organisation < ApplicationRecord
   belongs_to :owner, class_name: 'User', inverse_of: :owner_of
   has_many :assessments, dependent: :destroy
   has_many :employees, dependent: :destroy
+  has_one :current_assessment,
+    ->(organisation) { organisation.assessments.order(created_at: :desc) },
+    class_name: 'Assessment'
 
   # For friendly landing pages. By putting the ID at the start, it'll always
   # get converted to just an ID when looking up by ID.

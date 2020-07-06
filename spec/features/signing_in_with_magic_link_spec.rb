@@ -35,7 +35,7 @@ RSpec.describe 'Signing in with a magic link' do
         open_email(email)
         travel(1.day) do
           visit_in_email('Sign in to the GEC')
-          expect(page).to have_text("Token invalid or expired")
+          expect(page).to have_text("valid or has expired")
         end
 
         # Make sure you also can't get in.
