@@ -38,7 +38,7 @@
           = image_tag 'badges/official-member-badge.png', alt: 'GEC official member badge', class: 'w-40 md:w-full'
 
 
-    = render 'card_container', classes: "#{@self_assessments&.none? ? 'out-of-focus' : ''}" do
+    = render 'card_container', classes: "#{@self_assessments.nil? ? 'out-of-focus' : ''}" do
       - if @self_assessments&.any?
         %h2.title.text-xl.xl:text-2xl Here are your Self-Assessment results
         %p.mb-8.leading-5 Whilst your employees are completing their assessment take a look at your organisation results

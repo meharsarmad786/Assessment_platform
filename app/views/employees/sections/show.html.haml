@@ -3,11 +3,10 @@
 
 - content_for :page_header do
   .flex-grow.self-end.text-right
-    .button.black Save progress
+    .button.black.text-xs.md:text-sm.px-1.sm:px-2.md:px-4.text-left.leading-tight Save progress
 
 - content_for :header_content do
   = render 'progress_header', total_sections: @sections, current_section_number: @current_section.number
-
 
 - content_for :questions_content do
   %h2.title.text-lg.md:text-lg.lg:text-xl.mb-6= @current_section.title
