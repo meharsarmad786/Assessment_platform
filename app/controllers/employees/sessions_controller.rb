@@ -13,7 +13,7 @@ class Employees::SessionsController < ApplicationController
     unless token
       # We can't tell what organisation this was for right now; I'll come back
       # to this...we'll need to pop the organisation ID in the URL elsewhere
-      redirect_to root_url, alert: 'Token invalid or expired, nice try.'
+      redirect_to root_url, alert: "Whoops! That link wasn't valid or has expired, please try again."
       return
     end
 

@@ -1,6 +1,5 @@
 class EmployeeAssessmentsController < ApplicationController
   before_action :authenticate_employee!, :find_assessment, :find_first_section
-  before_action :find_assessment
 
   def new; end
 
