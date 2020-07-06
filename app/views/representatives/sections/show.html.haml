@@ -1,5 +1,5 @@
 - content_for :header_content do
-  = render 'progress_header'
+  = render 'progress_header', total_sections: @total_sections, current_section_number: @section.number, about_you: true
 
 - content_for :questions_content do
   = form_with url: self_assessment_answers_url, method: "post", local: true do
