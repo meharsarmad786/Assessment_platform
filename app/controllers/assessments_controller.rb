@@ -28,7 +28,7 @@ class AssessmentsController < ApplicationController
   end
 
   def final_check
-    @assessment = Assessment.find params[:id]
+    @assessment = current_user.owner_of.assessments.find params[:id]
   end
 
   private
