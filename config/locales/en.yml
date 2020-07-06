@@ -1,4 +1,42 @@
 en:
+  employee_assessment:
+    belief_in_equal_opportunities:
+      no: No
+      prefer_not_to_say: I'd prefer not to say
+      yes: Yes
+    disability:
+      no: No
+      prefer_not_to_say: I'd prefer not to say
+      yes: Yes
+    gender:
+      man: Man
+      non_binary: Gender non-binary or gender non-conforming
+      prefer_not_to_say: I'd prefer not to say
+      trans_man: Trans-man
+      trans_woman: Trans-woman
+      woman: Woman
+    parental_status:
+      carer: Carer
+      guardian: Guardian
+      none: Not a parent
+      parent: Parent
+      prefer_not_to_say: I'd prefer not to say
+    religion:
+      buddhist: Buddhist
+      christian: Christian
+      hindu: Hindu
+      jewish: Jewish
+      muslim: Muslim
+      none: No religion
+      prefer_not_to_say: I'd prefer not to say
+    sex:
+      female: Female
+      male: Male
+      prefer_not_to_say: I'd prefer not to say
+    sexuality:
+      heterosexual: Straight/Heterosexual
+      lgbtq: LGBTQ+
+      prefer_not_to_say: I'd prefer not to say
   progress_value:
     chosen_option:
       yes: Yes

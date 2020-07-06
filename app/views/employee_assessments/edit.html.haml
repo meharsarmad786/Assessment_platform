@@ -20,25 +20,47 @@
   .bg-white.rounded-lg.shadow-results.my-4.lg:my-8.px-1.md:px-4.pt-4.md:pt-5.lg:pt-6.pb-6.md:pb-8.lg:pb-12
     = form_with model: @employee_assessment, local: true do |f|
 
-      .mb-7
-        %p.font-semibold.text-lg.md:text-xl.lg:text-2xl.mb-4.md:mb-4.lg:mb-6
+      .mb-7.lg:mb-10
+        = render 'field_label' do
           Your sex:
+        - EmployeeAssessment.sexes.each do |key, value|
+          = render 'radio_button', form: f, field: :sex, value: value, label: t("employee_assessment.sex.#{key}")
 
-        = render 'radio_button', form: f, field: :sex, value: :male, label: 'Male' 
-        = render 'radio_button', form: f, field: :sex, value: :female, label: 'Female' 
-        = render 'radio_button', form: f, field: :sex, value: :prefer_not_to_say, label: "I'd prefer not to say" 
-
-      .mb-7
-        %p.font-semibold.text-lg.md:text-xl.lg:text-2xl.mb-4.md:mb-4.lg:mb-6
+      .mb-7.lg:mb-10
+        = render 'field_label' do
           Your gender:
+        - EmployeeAssessment.genders.each do |key, value|
+          = render 'radio_button', form: f, field: :gender, value: value, label:  t("employee_assessment.gender.#{key}")
 
-        = render 'radio_button', form: f, field: :gender, value: :man, label: 'Man' 
-        = render 'radio_button', form: f, field: :gender, value: :woman, label: 'Woman' 
-        = render 'radio_button', form: f, field: :gender, value: :transman, label: 'Trans-man' 
-        = render 'radio_button', form: f, field: :gender, value: :transwoman, label: 'Trans-woman' 
-        = render 'radio_button', form: f, field: :gender, value: :nonbinary, label: 'Gender non-binary or gender non-conforming' 
-        = render 'radio_button', form: f, field: :gender, value: :prefer_not_to_say, label: "I'd prefer not to say" 
+      .mb-7.lg:mb-10
+        = render 'field_label' do
+          Your sexuality:
+        - EmployeeAssessment.sexualities.each do |key, value|
+          = render 'radio_button', form: f, field: :sexuality, value: value, label:  t("employee_assessment.sexuality.#{key}")
 
+      .mb-7.lg:mb-10
+        = render 'field_label' do
+          Your religion:
+        - EmployeeAssessment.religions.each do |key, value|
+          = render 'radio_button', form: f, field: :religion, value: value, label:  t("employee_assessment.religion.#{key}")
+
+      .mb-7.lg:mb-10
+        = render 'field_label' do
+          Your parental status:
+        - EmployeeAssessment.parental_statuses.each do |key, value|
+          = render 'radio_button', form: f, field: :parental_status, value: value, label:  t("employee_assessment.parental_status.#{key}")
+
+      .mb-7.lg:mb-10
+        = render 'field_label' do
+          Do you consider yourself to have a disability?
+        - EmployeeAssessment.disabilities.each do |key, value|
+          = render 'radio_button', form: f, field: :disability, value: value, label:  t("employee_assessment.disability.#{key}")
+
+      .mb-7.lg:mb-10
+        = render 'field_label' do
+          I believe that people should be given equal opportunities, regardless of their sex
+        - EmployeeAssessment.belief_in_equal_opportunities.each do |key, value|
+          = render 'radio_button', form: f, field: :belief_in_equal_opportunities, value: value, label:  t("employee_assessment.belief_in_equal_opportunities.#{key}")
 
       = render 'components/submit_button' do
         Confirm and submit assessment

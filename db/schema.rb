@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_07_01_103955) do
+ActiveRecord::Schema.define(version: 2020_07_06_101813) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -37,6 +37,13 @@ ActiveRecord::Schema.define(version: 2020_07_01_103955) do
     t.bigint "user_id", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.integer "sex"
+    t.integer "gender"
+    t.integer "sexuality"
+    t.integer "religion"
+    t.integer "parental_status"
+    t.integer "disability"
+    t.integer "belief_in_equal_opportunities"
     t.index ["user_id"], name: "index_employee_assessments_on_user_id"
   end
 

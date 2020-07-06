@@ -12,14 +12,19 @@
 
 
 // Grey radio buttons that turn purple when they are checked.
-input[type="radio"]:focus + .radio-checked-purple {
-  @apply bg-grey-main;
-}
+.grey-radio-button {
+  input[type="radio"]:checked + .radio-checked-purple {
+    @apply bg-purple-dark shadow-inner-radio;
+  }
 
-input[type="radio"]:checked + .radio-checked-purple {
-  @apply bg-purple-dark shadow-inner-radio;
-}
+  input[type="radio"]:focus:not(:checked) + .radio-checked-purple {
+    @apply bg-grey-main;
+  }
 
+  input[type="radio"]:checked:focus + .radio-checked-purple {
+    @apply bg-purple-darker;
+  }
+}
 
 
 // For the purple radio buttons in the Employee Assessment Likert questions.
