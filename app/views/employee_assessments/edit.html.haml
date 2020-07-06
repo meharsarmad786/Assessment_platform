@@ -18,49 +18,50 @@
       too specific with your demographic information.
 
   .bg-white.rounded-lg.shadow-results.my-4.lg:my-8.px-1.md:px-4.pt-4.md:pt-5.lg:pt-6.pb-6.md:pb-8.lg:pb-12
-    = form_with model: @employee_assessment, local: true do |f|
+    = form_with  url: employee_assessment_path(@employee_assessment), method: :patch, scope: :employee_assessment, local: true do |f|
+      = f.hidden_field :sex
 
       .mb-7.lg:mb-10
         = render 'field_label' do
           Your sex:
         - EmployeeAssessment.sexes.each do |key, value|
-          = render 'radio_button', form: f, field: :sex, value: value, label: t("employee_assessment.sex.#{key}")
+          = render 'radio_button', form: f, field: :sex, value: key, label: t("employee_assessment.sex.#{key}")
 
       .mb-7.lg:mb-10
         = render 'field_label' do
           Your gender:
         - EmployeeAssessment.genders.each do |key, value|
-          = render 'radio_button', form: f, field: :gender, value: value, label:  t("employee_assessment.gender.#{key}")
+          = render 'radio_button', form: f, field: :gender, value: key, label:  t("employee_assessment.gender.#{key}")
 
       .mb-7.lg:mb-10
         = render 'field_label' do
           Your sexuality:
         - EmployeeAssessment.sexualities.each do |key, value|
-          = render 'radio_button', form: f, field: :sexuality, value: value, label:  t("employee_assessment.sexuality.#{key}")
+          = render 'radio_button', form: f, field: :sexuality, value: key, label:  t("employee_assessment.sexuality.#{key}")
 
       .mb-7.lg:mb-10
         = render 'field_label' do
           Your religion:
         - EmployeeAssessment.religions.each do |key, value|
-          = render 'radio_button', form: f, field: :religion, value: value, label:  t("employee_assessment.religion.#{key}")
+          = render 'radio_button', form: f, field: :religion, value: key, label:  t("employee_assessment.religion.#{key}")
 
       .mb-7.lg:mb-10
         = render 'field_label' do
           Your parental status:
         - EmployeeAssessment.parental_statuses.each do |key, value|
-          = render 'radio_button', form: f, field: :parental_status, value: value, label:  t("employee_assessment.parental_status.#{key}")
+          = render 'radio_button', form: f, field: :parental_status, value: key, label:  t("employee_assessment.parental_status.#{key}")
 
       .mb-7.lg:mb-10
         = render 'field_label' do
           Do you consider yourself to have a disability?
         - EmployeeAssessment.disabilities.each do |key, value|
-          = render 'radio_button', form: f, field: :disability, value: value, label:  t("employee_assessment.disability.#{key}")
+          = render 'radio_button', form: f, field: :disability, value: key, label:  t("employee_assessment.disability.#{key}")
 
       .mb-7.lg:mb-10
         = render 'field_label' do
           I believe that people should be given equal opportunities, regardless of their sex
         - EmployeeAssessment.belief_in_equal_opportunities.each do |key, value|
-          = render 'radio_button', form: f, field: :belief_in_equal_opportunities, value: value, label:  t("employee_assessment.belief_in_equal_opportunities.#{key}")
+          = render 'radio_button', form: f, field: :belief_in_equal_opportunities, value: key, label:  t("employee_assessment.belief_in_equal_opportunities.#{key}")
 
       = render 'components/submit_button' do
         Confirm and submit assessment
