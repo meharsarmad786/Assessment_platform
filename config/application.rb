@@ -31,12 +31,5 @@ module AssessmentPlatform
 
     # Don't generate system test files.
     config.generators.system_tests = nil
-
-    config.datocms_client = Graphlient::Client.new(
-      'https://graphql.datocms.com/',
-      headers: {
-       "Authorization" => "Bearer #{Rails.application.credentials.dato_read_api_token}"
-      }
-    )
   end
 end

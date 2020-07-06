@@ -10,42 +10,9 @@ class DashboardController < ApplicationController
       # assessments using our temporary link.
       @assessment = Assessment.first
     end
+
     @sections = Section.representative.order(number: :asc)
-
-    # Fetch the resources data from Dato CMS.
-    @data = query <<~GRAPHQL
-      {
-        resources: allResources {
-          title
-          intro
-          blocks {
-            heading
-            quote
-            quoteAttribution
-            content
-            boldContent
-            video {
-              title
-              url
-            }
-            image {
-              url
-              title
-              alt
-            }
-          }
-        }
-      }
-    GRAPHQL
+    @resources = Resource.all
   end
 
-  private
-
-  def query(query)
-    datocms_client.query(query).data
-  end
-
-  def datocms_client
-    Rails.application.config.datocms_client
-  end
 end
