@@ -11,6 +11,8 @@
       .flex-grow.flex.flex-col.items-stretch
         .bg-blue-light-pastel
           .p-10
+            = render 'application/flash'
+
             = yield :top_content
         .bg-green.flex-1
           .p-10
