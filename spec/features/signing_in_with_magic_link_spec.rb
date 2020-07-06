@@ -24,4 +24,20 @@ RSpec.describe 'Signing in with a magic link' do
     end
   end
 
+  context 'with some other email' do
+    let(:email) { FFaker::Internet.email.gsub(/@.+$/, '@some.other.email') }
+
+    it 'shows an error' do
+      visit new_magic_link_path(organisation)
+      fill_in 'email', with: email
+      click_button 'Send me a link'
+      expect(page).to have_text("Sorry, your email address does not match")
+      # This isn't the _greatest_ way of testing an email isn't sent, but
+      # I think it'll do for now, as this is just a safety check.
+      expect {
+        open_email email
+      }.to raise_error(EmailSpec::CouldNotFindEmailError)
+    end
+  end
+
 end
