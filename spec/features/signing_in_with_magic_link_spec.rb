@@ -1,6 +1,8 @@
 require 'rails_helper'
 
 RSpec.describe 'Signing in with a magic link' do
+  include ActiveSupport::Testing::TimeHelpers 
+
   # So we can load the first section of the questionnaire.
   let!(:section) { FactoryBot.create :section, survey: :employee }
 
@@ -21,6 +23,25 @@ RSpec.describe 'Signing in with a magic link' do
       click_link "Let's do this!"
       # Make sure we're on an assessment
       expect(page).to have_button('Continue')
+    end
+
+    context 'if you take a while to click the link' do
+
+      it 'shows an error' do
+        visit new_magic_link_path(organisation)
+        fill_in 'email', with: email
+        click_button 'Send me a link'
+        open_email(email)
+        travel(1.day) do
+          visit_in_email('Sign in to the GEC')
+          expect(page).to have_text("Token invalid or expired")
+        end
+
+        # Make sure you also can't get in.
+        visit new_employee_assessment_path
+        expect(page).to have_text("You must be signed in as an employee")
+      end
+
     end
   end
 

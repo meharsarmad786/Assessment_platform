@@ -5,6 +5,7 @@
 class MagicLink
 
   ALGORITHM = 'HS256'.freeze
+  EXPIRES_IN = 5.minutes
 
   DECODE_OPTIONS = {
     verify_iat: true,
@@ -17,8 +18,7 @@ class MagicLink
       email: email,
       organisation_id: organisation.id,
       iat: Time.now.to_i,
-      # TODO: Think this is right?
-      exp: 5.minutes.from_now.to_i
+      exp: EXPIRES_IN.from_now.to_i
     }
 
     JWT.encode payload, secret, ALGORITHM
