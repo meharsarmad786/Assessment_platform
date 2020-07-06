@@ -11,7 +11,7 @@ Rails.application.routes.draw do
     resources :answers, only: [:create], module: 'employees'
   end
 
-  resources :assessments, only: [:new, :create]
+  resources :assessments, only: [:new, :create, :show]
 
   devise_for :users, controllers: {
     confirmations: 'confirmations',
