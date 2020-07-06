@@ -1,12 +1,12 @@
 .mb-3.lg:mb-6.flex.justify-between
   - if local_assigns[:about_you]
     = render 'representatives/sections/section_number', classes: 'bg-white' do
-      = inline_svg_tag "icons/gec-mark.svg", class: "object-scale-down h-4 md:h-5 lg:h-7 fill-current text-black"
+      = inline_svg_tag "icons/gec-mark.svg", class: "object-scale-down h-4 md:h-5 lg:h-6 fill-current text-black"
 
   - (1..total_sections).each do |i|
     - if local_assigns[:current_section_number] && i < local_assigns[:current_section_number]
       = render 'representatives/sections/section_number', classes: "bg-#{colours[i][:background]}" do
-        = inline_svg_tag "icons/gec-mark.svg", class: "object-scale-down h-4 md:h-5 lg:h-7 fill-current text-#{colours[i][:icon]}"
+        = inline_svg_tag "icons/gec-mark.svg", class: "object-scale-down h-4 md:h-5 lg:h-6 fill-current text-#{colours[i][:icon]}"
 
     - elsif local_assigns[:current_section_number] && i == local_assigns[:current_section_number]
       = render 'representatives/sections/section_number', classes: "bg-#{colours[i][:background]}" do
