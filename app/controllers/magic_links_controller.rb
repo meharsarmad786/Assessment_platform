@@ -2,6 +2,7 @@
 # complete their assessment.
 class MagicLinksController < ApplicationController
   before_action :find_organisation!
+  layout 'rainbow'
 
   def new; end
 

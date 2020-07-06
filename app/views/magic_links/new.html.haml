@@ -1,6 +1,9 @@
-= form_with url: magic_links_path, local: true, method: :post do
-  .mb-4= "Enter your work email and the GEC will send you a link, so you can complete the assessment anonymously."
-  .mb-4
-    = label_tag(:email, "Enter your work email:", class: 'mr-5')
-    = text_field_tag :email, @email
-  = submit_tag "Send me a link", class: 'button green'
+= content_for :top_content do
+  .mb-4.text-center
+    Enter your work email and the GEC will send you a link, so you can complete the assessment anonymously.
+
+= content_for :bottom_content do
+  = form_with url: magic_links_path, local: true, method: :post do
+    .mb-4.text-center.mx-auto{class: 'md:w-1/2'}
+      = text_field_tag :email, @email, placeholder: "Your work email", class: 'p-2 shadow-inner rounded-md block mb-6 w-full'
+      = submit_tag "Send me a link", class: 'button black'
