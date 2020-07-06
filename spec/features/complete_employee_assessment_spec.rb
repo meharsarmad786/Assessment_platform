@@ -56,7 +56,7 @@ RSpec.describe 'Completing the Employee Assessment' do
           page.choose("answers_#{section_2.questions.third.id}_agree")
           page.choose("answers_#{section_2.questions.fourth.id}_agree")
           page.choose("answers_#{section_2.questions.fifth.id}_agree")
-          click_button 'Submit assessment'
+          click_button 'Continue'
         end
 
         scenario 'they are asked for some personal details' do
