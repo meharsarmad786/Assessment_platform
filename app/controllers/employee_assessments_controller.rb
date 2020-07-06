@@ -26,7 +26,7 @@ class EmployeeAssessmentsController < ApplicationController
     @section = Section.employee.order(number: :asc).first
 
     if !@section
-      redirect_to root_url, alert: 'Sorry, you cannot complete an assessment at thi stime'
+      redirect_to root_url, alert: 'Sorry, you cannot complete an assessment at this time'
       return
     end
   end
