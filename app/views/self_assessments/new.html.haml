@@ -1,6 +1,6 @@
 .rounded-lg.bg-purple-dark.shadow-emboss
   .px-2.md:px-5.lg:px-10.pt-4.lg:pt-6
-    = render "representatives/sections/progress_header"
+    = render "representatives/sections/progress_header", total_sections: @total_sections, about_you: true
     %h2.font-medium.text-base.sm:text-xl.md:text-2xl.lg:text-3xl.ml-2.text-white.pt-2.md:py-4.leading-5
       Let's begin with some information about your organisation
 
