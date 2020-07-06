@@ -24,10 +24,12 @@ class AssessmentsController < ApplicationController
       return
     end
 
-    redirect_to final_check_assessment_path(@assessment)
+    redirect_to assessment_path(@assessment)
   end
 
-  def final_check
+  # This `show` page corresponds to the final check page, before a user launches
+  # their assessment.
+  def show
     @assessment = current_user.owner_of.assessments.find params[:id]
   end
 

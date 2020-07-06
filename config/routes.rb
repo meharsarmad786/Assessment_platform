@@ -11,11 +11,7 @@ Rails.application.routes.draw do
     resources :answers, only: [:create], module: 'employees'
   end
 
-  resources :assessments, only: [:new, :create] do
-    member do
-      get :final_check
-    end
-  end
+  resources :assessments, only: [:new, :create, :show]
 
   devise_for :users, controllers: {
     confirmations: 'confirmations',
