@@ -67,6 +67,8 @@ group :test do
   gem 'codecov', require: false
   gem 'factory_bot_rails'
   gem 'ffaker'
+  # For nicer email matchers than accessing ActionMailer by hand
+  gem 'email_spec'
 end
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
