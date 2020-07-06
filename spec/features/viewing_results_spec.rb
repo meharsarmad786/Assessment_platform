@@ -8,7 +8,7 @@ RSpec.describe 'Viewing results', type: :feature do
     end
 
     context 'if the user is signed in' do
-      let(:user) { Section.first.answers.first.submission.assessment.user }
+      let(:user) { Section.first.answers.first.submission.result.user }
 
       before do
         # The user has to be confirmed in order to see anything at all.

@@ -1,5 +1,6 @@
 %div{data: {controller: "dashboard"}}
-  = link_to 'Employee assessment', employee_assessments_path, method: :post, class: 'button green mb-8'
+  - if current_user
+    = link_to 'Employee assessment', employee_assessments_path(assessment_id: @assessment.id), method: :post, class: 'button green mb-8'
 
   %h1.title.text-3xl Welcome
 
@@ -9,10 +10,10 @@
         %h2.title.text-3xl Ready to jump in?
         %p.mb-8
           Hi tester! The full sign-up journey isn't quite there yet, so for now
-          you can just jump right in to doing a self assessment. 
+          you can just jump right in to launching an assessment.
         .text-center.md:text-left
-          = link_to new_self_assessment_path, class: 'button green capitalize text-base' do
-            Start self assessment
+          = link_to new_assessment_path, class: 'button green capitalize text-base' do
+            Start assessment
             = image_tag("icons/arrow-right-white.svg", class: "object-scale-down h-4 inline ml-2")
 
       - else
@@ -27,12 +28,12 @@
       .grid.md:grid-cols-2.gap-1.items-center
         %div
           %h2.title.text-2xl.md:w-48 Your GEC mark will appear here
-          %p.text-xs As soon as you've completed your Self Assessment you will be able to download your membership mark
+          %p.text-xs.md:text-sm As soon as you've completed your Self Assessment you will be able to download your membership mark
           %div.text-center.md:hidden
             .inline-block.mt-4.mx-auto.rounded-full.shadow-emboss-light-bg
               = image_tag 'badges/official-member-badge.png', alt: 'GEC official member badge', class: 'w-40 md:w-full'
           .text-center.md:text-left
-            = link_to 'Your mark explained', new_self_assessment_path, class: 'button white small disabled mt-6 text-xs'
+            = link_to 'Your mark explained', nil, class: 'button white small disabled mt-6 text-xs'
         .hidden.md:block.md:ml-6.mx-auto.rounded-full.shadow-emboss-light-bg
           = image_tag 'badges/official-member-badge.png', alt: 'GEC official member badge', class: 'w-40 md:w-full'
 
