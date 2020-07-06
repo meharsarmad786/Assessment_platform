@@ -18,7 +18,7 @@
             = image_tag 'gec-logo.png', alt: 'GEC', class: 'w-24 md:w-32 lg:w-40 mr-3 md:mr-8'
           - if content_for? :page_title
             .self-end
-              %h1.text-md.md:text-xl.lg:text-2xl.font-bold.leading-6.capitalize.w-40
+              %h1.text-sm.md:text-xl.lg:text-2xl.font-bold.leading-none.capitalize.w-24.md:w-40
                 = yield(:page_title)
 
         - if content_for? :page_header
