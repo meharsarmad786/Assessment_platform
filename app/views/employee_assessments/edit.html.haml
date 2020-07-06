@@ -2,26 +2,26 @@
   Employee assessment
 
 .max-w-xl.lg:max-w-2xl.mx-auto.text-center
-  %p.text-lg.md:text-xl.lg:text-3xl.font-semibold.leading-7.mb-4.md:mb-8.lg:mb-6
+  %p.text-lg.md:text-xl.lg:text-3xl.font-semibold.leading-7.mb-4.md:mb-5.lg:mb-6
     Before you finish...
 
-  .px-1.md:px-8.lg:px-12.font-medium.lg:text-lg.leading-tight
-    %p.mb-2.lg:mb-5
+  .px-1.md:px-8.lg:px-12.font-medium.text-sm.md:text-base.lg:text-lg.leading-tight
+    %p.mb-4.md:mb-5.lg:mb-6
       We know you are not a list of ticks.
     
-    %p.mb-2.lg:mb-5
+    %p.mb-4.md:mb-5.lg:mb-6
       Your organisation wants to see how different groups are affected by gender
       gaps, so that they can do something about it (great!).
 
-    %p.mb-2.lg:mb-5
+    %p.mb-4.md:mb-5.lg:mb-6
       This survey is completely anonymous - so much as we'd love to, we can't get
       too specific with your demographic information.
 
-  .bg-white.rounded-lg.shadow-results.my-4.lg:my-8.px-1.md:px-4.py-3.md:pt-5.lg:pt-6.pb-4.md:pb-6.lg:pb-12.font-semibold.text-lg
+  .bg-white.rounded-lg.shadow-results.my-4.lg:my-8.px-1.md:px-4.pt-4.md:pt-5.lg:pt-6.pb-6.md:pb-8.lg:pb-12
     = form_with model: @employee_assessment, local: true do |f|
 
       .mb-7
-        %p.text-lg.md:text-xl.lg:text-2xl.mb-4.md:mb-4.lg:mb-6
+        %p.font-semibold.text-lg.md:text-xl.lg:text-2xl.mb-4.md:mb-4.lg:mb-6
           Your sex:
 
         = render 'radio_button', form: f, field: :sex, value: :male, label: 'Male' 
@@ -29,7 +29,7 @@
         = render 'radio_button', form: f, field: :sex, value: :prefer_not_to_say, label: "I'd prefer not to say" 
 
       .mb-7
-        %p.text-lg.md:text-xl.lg:text-2xl.mb-4.md:mb-4.lg:mb-6
+        %p.font-semibold.text-lg.md:text-xl.lg:text-2xl.mb-4.md:mb-4.lg:mb-6
           Your gender:
 
         = render 'radio_button', form: f, field: :gender, value: :man, label: 'Man' 
