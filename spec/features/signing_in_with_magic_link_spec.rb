@@ -22,6 +22,7 @@ RSpec.describe 'Signing in with a magic link' do
       expect(page).to have_text("You have been invited by your company")
       click_link "Let's do this!"
       # Make sure we're on an assessment
+      expect(page).to have_content 'Employee assessment'
       expect(page).to have_button('Continue')
     end
 
