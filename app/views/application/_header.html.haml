@@ -8,6 +8,6 @@
           %h1.text-sm.md:text-xl.lg:text-2xl.font-bold.leading-none.capitalize.w-24.md:w-40
             = yield(:page_title)
 
-    - if content_for? :page_header
-      = yield :page_header
+    - if content_for? :page_header_right
+      = yield :page_header_right
 
