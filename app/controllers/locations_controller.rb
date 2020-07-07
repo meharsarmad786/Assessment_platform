@@ -32,7 +32,7 @@ class LocationsController < ApplicationController
       @organisation.locations = @locations
     end
 
-    redirect_to assessment_path(@organisation.assessments.last)
+    redirect_to new_assessment_representative_path(@organisation.assessments.last)
   rescue StandardError => e
     flash[:alert] = e.message
     redirect_to new_location_url

@@ -10,8 +10,8 @@
       = render 'assessments/signup_steps', number: 5, title: "Add representatives", unstarted: true
       = render 'assessments/signup_steps', number: 6, title: "Final check", unstarted: true
 
-  .text-lg.md:text-xl.lg:text-2xl.font-semibold.leading-7.mb-4.md:mb-8.lg-mb-10
-    First let's add the different branches or locations that you'd like to be able to view separately in your results.
+  .text-lg.md:text-xl.lg:text-2xl.font-semibold.leading-tight.lg:mx-12.mb-4.md:mb-8
+    First let's add the different branches or office locations that you'd like to be able to view separately in your results.
 
   = form_with url: bulk_modify_locations_url, method: 'post', local: true, class: ''  do |form|
     %div{data: {controller: "locations"}}

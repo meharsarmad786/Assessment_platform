@@ -10,7 +10,7 @@
       = render 'signup_steps', number: 5, title: "Add representatives", unstarted: true
       = render 'signup_steps', number: 6, title: "Final check", unstarted: true
 
-  .text-lg.md:text-xl.lg:text-2xl.font-semibold.leading-7.mb-4.md:mb-8.lg-mb-10
+  .text-lg.md:text-xl.lg:text-2xl.font-semibold.leading-tight.mb-4.md:mb-8.lg-mb-10
     We want to display your results in a way that makes sense for your organisation.
 
   = form_with model: @assessment, class: 'text-sm md:text-base'  do |form|

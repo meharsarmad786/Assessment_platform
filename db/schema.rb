@@ -37,6 +37,7 @@ ActiveRecord::Schema.define(version: 2020_07_06_163118) do
   create_table "employee_assessments", force: :cascade do |t|
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.integer "employee_id"
     t.integer "sex"
     t.integer "gender"
     t.integer "sexuality"
@@ -44,7 +45,6 @@ ActiveRecord::Schema.define(version: 2020_07_06_163118) do
     t.integer "parental_status"
     t.integer "disability"
     t.integer "belief_in_equal_opportunities"
-    t.integer "employee_id"
     t.index ["employee_id"], name: "index_employee_assessments_on_employee_id"
   end
 
