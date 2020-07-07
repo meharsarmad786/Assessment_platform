@@ -8,6 +8,9 @@ Rails.application.routes.draw do
   post '/start/:organisation_id', to: 'magic_links#create', as: :magic_links
   get '/employees/sign_in', to: 'employees/sessions#new'
 
+  # Thank you shown after an employee completes their assessment.
+  get '/thank_you', to: 'thank_you#show'
+
   # This is a temporary route so Employers can launch assessments before we've
   # made the Assessment db table. TODO: Delete this route once we can actually
   # make an assessment record.

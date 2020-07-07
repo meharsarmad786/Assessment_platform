@@ -24,8 +24,7 @@ class EmployeeAssessmentsController < ApplicationController
 
     if @employee_assessment.update(employee_assessment_params) &&
       @employee_assessment.submission.update(submitted_at: Time.now)
-      flash[:notice] = 'Thank you for completing your assessment'
-      redirect_to root_path
+      redirect_to thank_you_path
     else
       render :edit
     end
