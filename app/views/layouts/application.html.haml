@@ -1,36 +1,12 @@
 !!!
 %html{lang: 'en'}
-  %head
-    %meta{:content => "text/html; charset=UTF-8", "http-equiv" => "Content-Type"}/
-    %meta{content: "width=device-width,initial-scale=1", name: "viewport"}/
-    %title AssessmentPlatform
-    = csrf_meta_tags
-    = csp_meta_tag
-    = stylesheet_link_tag 'application', media: 'all', 'data-turbolinks-track': 'reload'
-    = javascript_pack_tag 'application', 'data-turbolinks-track': 'reload'
-    = stylesheet_pack_tag 'application', 'data-turbolinks-track': 'reload'
+  = render 'application/head'
 
   %body.bg-grey-main-bg
-    %header.bg-white.shadow-header.py-6.md:px-4
-      .container.flex.justify-between.items-center
-        .flex
-          = link_to root_path do
-            = image_tag 'gec-logo.png', alt: 'GEC', class: 'w-24 md:w-32 lg:w-40 mr-3 md:mr-8'
-          - if content_for? :page_title
-            .self-end
-              %h1.text-sm.md:text-xl.lg:text-2xl.font-bold.leading-none.capitalize.w-24.md:w-40
-                = yield(:page_title)
-
-        - if content_for? :page_header
-          = yield :page_header
+    = render 'application/header'
 
     %main.my-8.md:my-12.container
-      - if notice
-        %p.bg-green.text-white.p-3.-mt-4.md:-mt-6.mb-6.rounded-md.font-medium
-          = notice
-      - if alert
-        %p.bg-red.text-white.p-3.-mt-4.md:-mt-6.mb-6.rounded-md.font-medium
-          = alert
+      = render 'application/flash'
 
       - if content_for?(:content)
         = yield(:content)

@@ -30,6 +30,9 @@ gem 'devise'
 
 gem 'inline_svg'
 
+# GraphQL client, for DatoCMS
+gem 'graphlient'
+
 # Reduces boot times through caching; required in config/boot.rb
 gem 'bootsnap', '>= 1.4.2', require: false
 
@@ -38,6 +41,9 @@ gem 'balrog'
 
 # Sending emails
 gem 'postmark-rails'
+
+# Making magic (links)
+gem 'jwt'
 
 group :development, :test do
   # Call 'byebug' anywhere in the code to stop execution and get a debugger console
@@ -64,6 +70,8 @@ group :test do
   gem 'codecov', require: false
   gem 'factory_bot_rails'
   gem 'ffaker'
+  # For nicer email matchers than accessing ActionMailer by hand
+  gem 'email_spec'
 end
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem

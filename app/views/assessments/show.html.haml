@@ -13,6 +13,17 @@
   .text-lg.md:text-xl.lg:text-2xl.font-semibold.leading-7.mb-4.md:mb-8.lg-mb-10
     Let's just check everything is correct before we launch your Self Assessment
 
+  .bg-white.rounded-md.p-5.text-left
+    %h1.text-lg.font-bold.mb-2 Employees
+
+    .md:flex.md:items-stretch
+      .md:flex-1.mb-4.md:mb-0
+        %p.mb-1 Permitted email addresses
+        %p @#{@assessment.organisation.domain}
+      .md:flex-1
+        %p.mb-1 Number of respondents
+        %p Unlimited
+
   = link_to new_self_assessment_path(assessment_id: @assessment.id), class: "button green px-8 mt-4 text-base" do
     Launch self assessment
     = image_tag("icons/arrow-right-white.svg", class: "object-scale-down h-4 inline ml-2")

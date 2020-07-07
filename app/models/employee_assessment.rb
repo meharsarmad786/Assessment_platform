@@ -7,5 +7,7 @@ class EmployeeAssessment < Result
   enum disability: { yes: 0, no: 1, prefer_not_to_say: 2 }, _prefix: true
   enum belief_in_equal_opportunities: { yes: 0, no: 1, prefer_not_to_say: 2 }, _prefix: true
 
+  belongs_to :employee
+
   def survey_type; :employee; end
 end

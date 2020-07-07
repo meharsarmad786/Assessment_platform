@@ -1,3 +1,4 @@
+# TODO: Plz comment me!
 class Submission < ApplicationRecord
   belongs_to :assessment
   belongs_to :result, polymorphic: true

@@ -1,6 +1,16 @@
-.card-container.out-of-focus .overlay {
-  @apply absolute inset-0 rounded-lg;
-  background-image: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.95));
+.card-container {
+  &.out-of-focus .overlay {
+    @apply absolute inset-0 rounded-lg;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.95));
+  }
+
+  &.grey {
+    @apply bg-grey-main;
+  }
+
+  &.yellow {
+    background-image: linear-gradient(theme('colors.yellow.light'), theme('colors.yellow.dark'));
+  }
 }
 
 .wizard {

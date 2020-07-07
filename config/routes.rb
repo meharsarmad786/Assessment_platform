@@ -4,9 +4,18 @@ Rails.application.routes.draw do
     resources :answers, only: [:create], module: 'representatives'
   end
 
+  get '/start/:organisation_id', to: 'magic_links#new', as: :new_magic_link
+  post '/start/:organisation_id', to: 'magic_links#create', as: :magic_links
+  get '/employees/sign_in', to: 'employees/sessions#new'
+
+  # This is a temporary route so Employers can launch assessments before we've
+  # made the Assessment db table. TODO: Delete this route once we can actually
+  # make an assessment record.
+  post 'dashboard/launch_assessment', to: 'dashboard#launch_assessment'
+
   resources :results, only: [:index], module: 'representatives'
 
-  resources :employee_assessments, only: [:create, :edit, :update] do
+  resources :employee_assessments, only: [:new, :create, :edit, :update] do
     resources :sections, only: [:show], param: :number, module: 'employees'
     resources :answers, only: [:create], module: 'employees'
   end

@@ -97,6 +97,10 @@ module.exports = {
         '15px': '15px',
         '18px': '18px',
         '7': '1.75rem',
+        '7': '1.75rem'
+      },
+      backgroundOpacity: {
+        '5': '0.05'
       }
     },
   },

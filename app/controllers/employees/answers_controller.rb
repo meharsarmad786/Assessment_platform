@@ -1,10 +1,11 @@
 # Handles answers to the Employee Assessment questions.
 class Employees::AnswersController < ApplicationController
+  before_action :authenticate_employee!
 
   # Although it's a create, this actually upserts, and handles an entire
   # section's worth of answers rather than just the one.
   def create
-    assessment = current_user.employee_assessments.find params[:employee_assessment_id]
+    assessment = current_employee.employee_assessments.find params[:employee_assessment_id]
     submission = assessment.submission
     section = Section.employee.find_by(number: params[:section_number])
 
