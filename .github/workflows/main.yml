@@ -8,6 +8,7 @@ env:
   PGUSER: root
   PGPASSWORD: postgres
   CODECOV_TOKEN: 6f1c2aaa-fb0d-44da-b61a-2573301e338b
+  RAILS_MASTER_KEY: ${{ secrets.RAILS_TEST_KEY }}
 
 jobs:
   test:

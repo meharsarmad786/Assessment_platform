@@ -30,6 +30,9 @@ gem 'devise'
 
 gem 'inline_svg'
 
+# GraphQL client, for DatoCMS
+gem 'graphlient'
+
 # Reduces boot times through caching; required in config/boot.rb
 gem 'bootsnap', '>= 1.4.2', require: false
 

@@ -59,6 +59,11 @@
           - @sections.limit(5).each_with_index do |section|
             = render 'result_sample', number: section.number, title: section.title
 
+    = render 'card_container', classes: 'out-of-focus' do
+      %h2.title.text-lg Your eLearning modules will appear here
+      - @resources.each do |resource|
+        = resource.title
+
     - if @assessment_launched
       %div
         .card-container.yellow
@@ -101,9 +106,6 @@
                 .button.bg-white.shadow-emboss-light-bg.text-black.capitalize= "Launch Assessment"
             - else
               %button.button.white.capitalize.opacity-50{disabled: true}= 'Launch Assessment'
-    - else
-      = render 'card_container', classes: 'out-of-focus' do
-        %h2.title.text-lg Your eLearning modules will appear here
 
   .wizard.hidden{ data: { target: 'dashboard.wizard' } }
     .modal-container

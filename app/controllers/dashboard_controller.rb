@@ -20,6 +20,7 @@ class DashboardController < ApplicationController
     end
 
     @sections = Section.representative.order(number: :asc)
+    @resources = Resource.all
   end
 
   # This action is still a lil' temporary; I'd like our assessments to have 
