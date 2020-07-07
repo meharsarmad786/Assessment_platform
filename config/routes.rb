@@ -21,7 +21,7 @@ Rails.application.routes.draw do
   end
 
   resources :assessments, only: [:new, :create, :show] do
-    resources :representatives, only: :new, module: 'assessments'
+    resources :representatives, only: [:new, :create], module: 'assessments'
   end
   
   resources :locations, only: [:new, :edit] do

@@ -23,22 +23,31 @@
         To help you decide who to assign to each location, you can preview the assessment here (link).
 
 
+  = form_with url: assessment_representatives_path, local: true do |f|
     %div{data: {controller: "representatives"}}
-      = render 'assessments/form_field' do
-        .pr-2.md:pr-6{class: 'w-4/5'}
-          %p.font-bold.text-left.leading-tight.py-1
-            = label_tag 'representatives_no' do
-              I will complete one assessment for the whole organisation
-        .w-24
-          = radio_button_tag 'representatives', :no, nil, required: true, data: { target: 'representatives.option', action: "click->representatives#selectOption" }
+      .md:mx-1.lg:mx-16
+        = render 'assessments/form_field' do
+          .pr-2.md:pr-6{class: 'w-4/5'}
+            %p.font-bold.text-left.leading-tight.py-1
+              = label_tag 'representatives_no' do
+                I will complete one assessment for the whole organisation
+          .w-24
+            = radio_button_tag 'representatives', :no, nil, required: true, data: { action: "click->representatives#selectOption" }
 
-      = render 'assessments/form_field' do
-        .pr-2.md:pr-6{class: 'w-4/5'}
-          %p.font-bold.text-left.leading-tight.py-1
-            = label_tag 'representatives_yes' do
-              I will complete one assessment for the whole organisation
-        .w-24
-          = radio_button_tag 'representatives', :yes, nil, required: true, data: { target: 'representatives.option', action: "click->representatives#selectOption" }
+        = render 'assessments/form_field' do
+          .pr-2.md:pr-6{class: 'w-4/5'}
+            %p.font-bold.text-left.leading-tight.py-1
+              = label_tag 'representatives_yes' do
+                I will complete one assessment for the whole organisation
+          .w-24
+            = radio_button_tag 'representatives', :yes, nil, required: true, data: { action: "click->representatives#selectOption" }
+
+      %div.hidden{ data: { target: 'representatives.form' } }
+        - @locations.each do |location|
+          %h2.font-medium.text-xl.mb-3 #{location.name}:
+          .flex.justify-between
+            = text_field_tag 'name', nil, placeholder: 'Name', class: 'shadow-inner px-2 py-1 lg:py-2 lg:px-3 mx-2 rounded-md w-1/2', required: true, data: { target: 'representatives.input' }
+            = email_field_tag 'email', nil, placeholder: 'Email', class: 'shadow-inner px-2 py-1 lg:py-2 lg:px-3 mx-2 rounded-md w-1/2', required: true, data: { target: 'representatives.input' }
 
       .mt-7
         = render 'components/submit_button', data: { target: 'representatives.submitButton' }, disabled: true do
