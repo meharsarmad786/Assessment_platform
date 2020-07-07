@@ -1,5 +1,24 @@
 class Organisation < ApplicationRecord
   belongs_to :owner, class_name: 'User', inverse_of: :owner_of
+  has_many :assessments, dependent: :destroy
+  has_many :employees, dependent: :destroy
+  has_one :current_assessment,
+    ->(organisation) { organisation.assessments.order(created_at: :desc) },
+    class_name: 'Assessment'
 
-  has_many :assessments
+  # For friendly landing pages. By putting the ID at the start, it'll always
+  # get converted to just an ID when looking up by ID.
+  def to_param
+    "#{id}-#{name.parameterize}"
+  end
+
+  # One day this'll be a permitted list, configured and stored in the DB, for
+  # now we infer it from the owner.
+  def domain
+    # Needs to match MagicLinksController#create parsing.
+    parsed_email = Mail::Address.new(owner.email)
+
+    parsed_email.domain
+  end
+
 end

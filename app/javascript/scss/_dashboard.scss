@@ -1,6 +1,22 @@
-.card-container.out-of-focus .overlay {
-  @apply absolute inset-0 rounded-lg;
-  background-image: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.95));
+.card-container {
+  @apply relative bg-white rounded-lg py-5 px-4 shadow-emboss text-gray-600;
+
+  &.out-of-focus .overlay {
+    @apply absolute inset-0 rounded-lg;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.95));
+  }
+
+  &.blue {
+    @apply bg-blue-light-pastel;
+  }
+
+  &.grey {
+    @apply bg-grey-main;
+  }
+
+  &.yellow {
+    background-image: linear-gradient(theme('colors.yellow.light'), theme('colors.yellow.dark'));
+  }
 }
 
 .wizard {

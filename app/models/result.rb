@@ -2,10 +2,8 @@
 class Result < ApplicationRecord
   self.abstract_class = true
 
-  # TODO: For now; employee results will actually belong to employees.
-  belongs_to :user
+  has_one :submission, as: :result, inverse_of: :result, dependent: :destroy
 
-  has_one :submission, as: :result
   has_many :answers, through: :submission, dependent: :destroy
 
   scope :submitted, -> { 

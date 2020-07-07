@@ -2,10 +2,10 @@
 class Employees::SectionsController < ApplicationController
   layout 'assessments'
 
-  before_action :authenticate_user!
+  before_action :authenticate_employee!
 
   def show
-    @employee_assessment = current_user.employee_assessments.find params[:employee_assessment_id]
+    @employee_assessment = current_employee.employee_assessments.find params[:employee_assessment_id]
     @sections = Section.employee
 
     @current_section = @sections.find_by!(number: params[:number])
