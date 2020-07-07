@@ -1,28 +1,21 @@
-%div{data: {controller: "dashboard"}}
-  - if current_user
+%div
+  -# TODO: This is just a test shortcut that needs to die.
+  - if @assessment
     = link_to 'Employee assessment', employee_assessments_path(assessment_id: @assessment.id), method: :post, class: 'button green mb-8'
+
 
   %h1.title.text-3xl Welcome
 
   .grid.md:grid-cols-2.gap-6.lg:gap-8.mt-6
     = render 'card_container' do
-      - if user_signed_in?
-        %h2.title.text-3xl Ready to jump in?
-        %p.mb-8
-          Hi tester! The full sign-up journey isn't quite there yet, so for now
-          you can just jump right in to launching an assessment.
-        .text-center.md:text-left
-          = link_to new_assessment_path, class: 'button green capitalize text-base' do
-            Start assessment
-            = image_tag("icons/arrow-right-white.svg", class: "object-scale-down h-4 inline ml-2")
-
-      - else
-        %h2.title.text-3xl Ready to jump in?
-        %p.mb-8 When you're ready, become a member and we'll help you get started with a Self Assessment
-        .text-center.md:text-left
-          = link_to new_user_registration_path, class: 'button green capitalize text-base' do
-            Membership options
-            = image_tag("icons/arrow-right-white.svg", class: "object-scale-down h-4 inline ml-2")
+      %h2.title.text-3xl Ready to jump in?
+      %p.mb-8
+        Hi tester! The full sign-up journey isn't quite there yet, so for now
+        you can just jump right in to launching an assessment.
+      .text-center.md:text-left
+        = link_to new_assessment_path, class: 'button green capitalize text-base' do
+          Start assessment
+          = image_tag("icons/arrow-right-white.svg", class: "object-scale-down h-4 inline ml-2")
 
     = render 'card_container', classes: 'bg-blue-light-pastel' do
       .grid.md:grid-cols-2.gap-1.items-center
@@ -38,8 +31,8 @@
           = image_tag 'badges/official-member-badge.png', alt: 'GEC official member badge', class: 'w-40 md:w-full'
 
 
-    = render 'card_container', classes: "#{@self_assessments.nil? ? 'out-of-focus' : ''}" do
-      - if @self_assessments&.any?
+    = render 'card_container', classes: "#{@self_assessments.none? ? 'out-of-focus' : ''}" do
+      - if @self_assessments.any?
         %h2.title.text-xl.xl:text-2xl Here are your Self-Assessment results
         %p.mb-8.leading-5 Whilst your employees are completing their assessment take a look at your organisation results
         - @sections.each do |section|
@@ -64,12 +57,3 @@
 
     = render 'card_container', classes: 'out-of-focus' do
       %h2.title.text-lg Your eLearning modules will appear here
-
-  .wizard.hidden{ data: { target: 'dashboard.wizard' } }
-    .modal-container
-      .modal.clearfix.mx-2.md:mx-auto{ data: { target: 'dashboard.step1' } }
-        %p.text-gray-400 1 of 6
-        %p.mt-4.mb-3.mr-3
-          Welcome to your dashboard, let us show you around to make you familiar with
-          what's going on here
-        %button.button.black.float-right{data: {action: 'click->dashboard#closeWizard'}} Next
