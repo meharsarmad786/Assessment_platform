@@ -4,7 +4,7 @@
 class AssessmentsController < ApplicationController
   layout 'application'
   before_action :authenticate_user!
-  before_action :find_or_initialize_organisation, only: [:new, :create]
+  before_action :find_or_initialize_organisation
 
   def new
     @assessment = current_user.owner_of.assessments.new
@@ -24,13 +24,20 @@ class AssessmentsController < ApplicationController
       return
     end
 
-    redirect_to assessment_path(@assessment)
+    if params['location'] == 'yes'
+      @organisation.update(has_locations: true)
+      redirect_to new_location_path
+    else
+      @organisation.locations.destroy_all
+      redirect_to assessment_path(@assessment)
+    end
   end
 
   # This `show` page corresponds to the final check page, before a user launches
   # their assessment.
   def show
     @assessment = current_user.owner_of.assessments.find params[:id]
+    @locations = @organisation.locations
   end
 
   private

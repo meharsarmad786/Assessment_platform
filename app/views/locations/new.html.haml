@@ -1,0 +1,33 @@
+.max-w-lg.lg:max-w-xl.mx-auto.text-center
+  .relative.md:mb-8.lg:mb-12
+    .absolute.z-0.w-full.h-full.pt-15px.md:pt-18px
+      .bg-grey-signup-steps-bg.h-5px.mx-auto{class: 'w-10/12'}
+    .flex.capitalize.justify-between.z-20.relative
+      = render 'assessments/signup_steps', number: 1, title: "Purchase assessment"
+      = render 'assessments/signup_steps', number: 2, title: "Custom filters"
+      = render 'assessments/signup_steps', number: 3, title: "Custom locations"
+      = render 'assessments/signup_steps', number: 4, title: "Custom departments", unstarted: true
+      = render 'assessments/signup_steps', number: 5, title: "Add representatives", unstarted: true
+      = render 'assessments/signup_steps', number: 6, title: "Final check", unstarted: true
+
+  .text-lg.md:text-xl.lg:text-2xl.font-semibold.leading-7.mb-4.md:mb-8.lg-mb-10
+    First let's add the different branches or locations that you'd like to be able to view separately in your results.
+
+  = form_with url: bulk_modify_locations_url, method: 'post', local: true, class: ''  do |form|
+    %div{data: {controller: "locations"}}
+      %template{data: {target: "locations.fieldInputTemplate"}}
+        = render 'location_field'
+      - @locations.each do |location|
+        = render 'location_field', location: location
+      - if @locations.empty?
+        = render 'location_field'
+
+      %div{data: {target: 'locations.newLocation'}}
+        = link_to "#", data: {action: "locations#addLocation"}, class: 'button rounded-xmd bg-grey-signup-steps-text px-4 mt-2 text-base text-white' do
+          Add
+          = inline_svg_tag "icons/plus-symbol.svg", class: "object-scale-down h-5 inline fill-current text-white"
+        %br
+
+    = button_tag type: 'submit', class: "button green px-8 mt-12 text-base" do
+      Continue
+      = image_tag("icons/arrow-right-white.svg", class: "object-scale-down h-4 inline ml-2")

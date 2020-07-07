@@ -12,6 +12,19 @@
 
   .text-lg.md:text-xl.lg:text-2xl.font-semibold.leading-7.mb-4.md:mb-8.lg-mb-10
     Let's just check everything is correct before we launch your Self Assessment
+  - if @organisation.has_locations
+    .bg-white.rounded-xmd.mx-auto.p-2.text-left.md:p-4.lg:px-6.mb-4.md:mb-6.shadow-emboss
+      .flex.justify-between
+        .text-base.font-semibold.mb-4 Custom filters
+        %div
+          = link_to "Edit", edit_location_url, class: "rounded inline-block bg-black text-white py-1 px-2 text-xs font-semibold"
+      - if @locations.any?
+        .text-sm.font-semibold.border-dotted.border-gray-400.border-b-2.pb-1.mb-2 Locations
+        - @locations.each do |l|
+          %p.font-bold= l.name
+      - else
+        .text-sm.font-semibold.pb-1.mb-2 You haven't added any locations
+        .text-sm.font-semibold.pb-1.mb-2 Click edit to add locations
 
   .bg-white.rounded-md.p-5.text-left
     %h1.text-lg.font-bold.mb-2 Employees
