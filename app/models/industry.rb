@@ -149,8 +149,4 @@ class Industry
     'Writing and Editing']
   end
 
-  def self.sample
-    names.sample
-  end
-
 end
