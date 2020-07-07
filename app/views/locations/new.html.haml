@@ -14,16 +14,16 @@
     First let's add the different branches or locations that you'd like to be able to view separately in your results.
 
   = form_with url: bulk_modify_locations_url, method: 'post', local: true, class: ''  do |form|
-    %div{data: {controller: "locations"}}
-      %template{data: {target: "locations.fieldInputTemplate"}}
+    %div{data: {controller: "dynamic-fields"}}
+      %template{data: {target: "dynamic-fields.fieldInputTemplate"}}
         = render 'location_field'
       - @locations.each do |location|
         = render 'location_field', location: location
       - if @locations.empty?
         = render 'location_field'
 
-      %div{data: {target: 'locations.newLocation'}}
-        = link_to "#", data: {action: "locations#addLocation"}, class: 'button rounded-xmd bg-grey-signup-steps-text px-4 mt-2 text-base text-white' do
+      %div{data: {target: 'dynamic-fields.newField'}}
+        = link_to "#", data: {action: "dynamic-fields#addField"}, class: 'button rounded-xmd bg-grey-signup-steps-text px-4 mt-2 text-base text-white' do
           Add
           = inline_svg_tag "icons/plus-symbol.svg", class: "object-scale-down h-5 inline fill-current text-white"
         %br

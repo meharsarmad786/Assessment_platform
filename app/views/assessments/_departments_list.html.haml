@@ -1,0 +1,8 @@
+%span
+  - if @departments.any?
+    .text-sm.font-semibold.border-dotted.border-gray-400.border-b-2.pb-1.mb-2 Departments
+    - @departments.each do |l|
+      %p.font-bold= l.name
+  - else
+    .text-sm.font-semibold.pb-1.mb-2 You haven't added any departments
+    .text-sm.font-semibold.pb-1.mb-2 Click edit to add departments

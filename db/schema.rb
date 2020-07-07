@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_07_06_163118) do
+ActiveRecord::Schema.define(version: 2020_07_07_155521) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -32,6 +32,14 @@ ActiveRecord::Schema.define(version: 2020_07_06_163118) do
     t.datetime "updated_at", precision: 6, null: false
     t.boolean "launched", default: false
     t.index ["organisation_id"], name: "index_assessments_on_organisation_id"
+  end
+
+  create_table "departments", force: :cascade do |t|
+    t.string "name"
+    t.bigint "organisation_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["organisation_id"], name: "index_departments_on_organisation_id"
   end
 
   create_table "employee_assessments", force: :cascade do |t|
@@ -79,6 +87,7 @@ ActiveRecord::Schema.define(version: 2020_07_06_163118) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.boolean "has_locations", default: false
+    t.boolean "has_departments"
     t.index ["owner_id"], name: "index_organisations_on_owner_id"
   end
 
@@ -148,6 +157,7 @@ ActiveRecord::Schema.define(version: 2020_07_06_163118) do
   end
 
   add_foreign_key "answers", "questions"
+  add_foreign_key "departments", "organisations"
   add_foreign_key "employee_assessments", "employees"
   add_foreign_key "employees", "organisations"
   add_foreign_key "locations", "organisations"

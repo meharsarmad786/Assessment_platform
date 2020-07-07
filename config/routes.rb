@@ -28,6 +28,12 @@ Rails.application.routes.draw do
     end
   end
 
+  resources :departments, only: [:new, :edit] do
+    collection do
+      post :bulk_modify
+    end
+  end
+
   devise_for :users, controllers: {
     confirmations: 'confirmations',
     registrations: 'registrations'

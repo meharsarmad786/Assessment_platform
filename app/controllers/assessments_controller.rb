@@ -24,11 +24,21 @@ class AssessmentsController < ApplicationController
       return
     end
 
-    if params['location'] == 'yes'
-      @organisation.update(has_locations: true)
+    has_locations = params['locations'] == 'yes'
+    has_departments = params['departments'] == 'yes'
+    @organisation.update(
+      has_locations: has_locations,
+      has_departments: has_departments
+    )
+
+    if has_locations
       redirect_to new_location_path
+    elsif has_departments
+      @organisation.locations.destroy_all
+      redirect_to new_department_path
     else
       @organisation.locations.destroy_all
+      @organisation.departments.destroy_all
       redirect_to assessment_path(@assessment)
     end
   end
@@ -38,6 +48,7 @@ class AssessmentsController < ApplicationController
   def show
     @assessment = current_user.owner_of.assessments.find params[:id]
     @locations = @organisation.locations
+    @departments = @organisation.departments
   end
 
   private
