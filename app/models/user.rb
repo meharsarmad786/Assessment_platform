@@ -10,4 +10,9 @@ class User < ApplicationRecord
     class_name: 'Organisation',
     inverse_of: :owner,
     foreign_key: :owner_id
+
+  # Use this to enable certain features for devs (like rack-mini-profiler)
+  def developer?
+    email.ends_with?('@pixielabs.io')
+  end
 end

@@ -107,6 +107,7 @@ GEM
       faraday (~> 1.0)
     ffaker (2.15.0)
     ffi (1.13.1)
+    flamegraph (0.9.5)
     globalid (0.4.2)
       activesupport (>= 4.2.0)
     graphlient (0.4.0)
@@ -153,6 +154,7 @@ GEM
       mini_mime (>= 0.1.1)
     marcel (0.3.3)
       mimemagic (~> 0.3.2)
+    memory_profiler (0.9.14)
     method_source (1.0.0)
     mimemagic (0.3.5)
     mini_mime (1.0.2)
@@ -174,6 +176,8 @@ GEM
     puma (4.3.5)
       nio4r (~> 2.0)
     rack (2.2.3)
+    rack-mini-profiler (2.0.2)
+      rack (>= 1.2.0)
     rack-proxy (0.6.5)
       rack
     rack-test (1.1.0)
@@ -262,6 +266,7 @@ GEM
       actionpack (>= 4.0)
       activesupport (>= 4.0)
       sprockets (>= 3.0.0)
+    stackprof (0.2.15)
     temple (0.8.2)
     thor (1.0.1)
     thread_safe (0.3.6)
@@ -303,6 +308,7 @@ DEPENDENCIES
   email_spec
   factory_bot_rails
   ffaker
+  flamegraph
   graphlient
   haml-rails (~> 2.0)
   inline_svg
@@ -310,9 +316,11 @@ DEPENDENCIES
   jwt
   launchy
   listen (~> 3.2)
+  memory_profiler
   pg (>= 0.18, < 2.0)
   postmark-rails
   puma (~> 4.1)
+  rack-mini-profiler
   rails (~> 6.0.3, >= 6.0.3.1)
   rollbar
   rspec-rails
@@ -320,6 +328,7 @@ DEPENDENCIES
   selenium-webdriver
   spring
   spring-watcher-listen (~> 2.0.0)
+  stackprof
   turbolinks (~> 5)
   tzinfo-data
   web-console (>= 3.3.0)
