@@ -1,0 +1,4 @@
+.w-full.flex.items-stretch.content-stretch{data: {controller: 'clipboard'}}
+  %input.p-2.shadow-inner.rounded-l-md.flex-1{type: 'text', value: url, readonly: true, data: {target: 'clipboard.source'}}
+  %button.flex.bg-green.px-4.text-white.rounded-r-md.items-center.js-clipboard-button{data: {target: 'clipboard.button', action: 'clipboard#copy'}}
+    Copy

@@ -1,18 +1,34 @@
 class EmployeeAssessmentsController < ApplicationController
-  before_action :authenticate_user!
-  before_action :find_assessment
+  before_action :authenticate_employee!, :find_first_section, :find_assessment
 
   def new; end
 
   def create
-    employee_assessment = current_user.employee_assessments.create!
+    employee_assessment = current_employee.employee_assessments.create!
     Submission.create!(result: employee_assessment, assessment: @assessment)
-    redirect_to employee_assessment_section_path(employee_assessment, 1)
+
+    redirect_to employee_assessment_section_path(employee_assessment, @section.number)
   end
 
   private
 
+  # This is a bit of a temporary hack for now.
   def find_assessment
-    @assessment = Assessment.find params[:assessment_id]
+    organisation = current_employee.organisation
+    @assessment = organisation.assessments.order(created_at: :desc).first
+
+    raise ActiveRecord::RecordNotFound unless @assessment
   end
+
+  def find_first_section
+    # Find the earliest section
+    @section = Section.employee.order(number: :asc).first
+
+    if !@section
+      redirect_to root_url, alert: 'Sorry, you cannot complete an assessment at this time'
+      return
+    end
+  end
+
+
 end

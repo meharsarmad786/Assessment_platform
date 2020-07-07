@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_07_01_103955) do
+ActiveRecord::Schema.define(version: 2020_07_06_161655) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -30,14 +30,24 @@ ActiveRecord::Schema.define(version: 2020_07_01_103955) do
     t.bigint "organisation_id"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.boolean "launched", default: false
     t.index ["organisation_id"], name: "index_assessments_on_organisation_id"
   end
 
   create_table "employee_assessments", force: :cascade do |t|
-    t.bigint "user_id", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.index ["user_id"], name: "index_employee_assessments_on_user_id"
+    t.integer "employee_id"
+    t.index ["employee_id"], name: "index_employee_assessments_on_employee_id"
+  end
+
+  create_table "employees", force: :cascade do |t|
+    t.bigint "organisation_id", null: false
+    t.string "email", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["organisation_id", "email"], name: "index_employees_on_organisation_id_and_email", unique: true
+    t.index ["organisation_id"], name: "index_employees_on_organisation_id"
   end
 
   create_table "likert_values", force: :cascade do |t|
@@ -122,7 +132,8 @@ ActiveRecord::Schema.define(version: 2020_07_01_103955) do
   end
 
   add_foreign_key "answers", "questions"
-  add_foreign_key "employee_assessments", "users"
+  add_foreign_key "employee_assessments", "employees"
+  add_foreign_key "employees", "organisations"
   add_foreign_key "organisations", "users", column: "owner_id"
   add_foreign_key "questions", "sections"
   add_foreign_key "self_assessments", "users"

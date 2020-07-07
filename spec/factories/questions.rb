@@ -1,16 +1,16 @@
 FactoryBot.define do
   factory :question do
     title { FFaker::Lorem.phrase }
-    sequence(:number, 1)
-
-    section
+    sequence :number
 
     trait :likert do
       response_type { :likert }
+      association(:section, :employee)
     end
 
     trait :progress do
       response_type { :progress }
+      association(:section, :representative)
     end
 
     trait :with_answers do

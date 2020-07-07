@@ -1,0 +1,23 @@
+!!!
+%html{lang: 'en'}
+  = render 'application/head'
+
+  %body.flex.flex-col.h-screen
+    .flex-0
+      = render 'application/header'
+    .flex-1.flex.items-stretch
+      .hidden.xl:block.bg-red.max-w-xs.flex-1
+      .hidden.lg:block.bg-pink.max-w-xs.flex-1
+      .flex-grow.flex.flex-col.items-stretch
+        .bg-blue-light-pastel
+          .p-10
+            = render 'application/flash'
+
+            = yield :top_content
+        .bg-green.flex-1
+          .p-10
+            = yield :bottom_content
+      .hidden.lg:block.bg-yellow-dark.max-w-xs.flex-1
+      .hidden.xl:block.bg-blue-dark-sky.max-w-xs.flex-1
+
+
