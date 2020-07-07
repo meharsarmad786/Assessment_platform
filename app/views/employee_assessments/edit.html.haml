@@ -1,0 +1,67 @@
+- content_for :page_title do
+  Employee assessment
+
+.max-w-xl.lg:max-w-2xl.mx-auto.text-center
+  %p.text-lg.md:text-xl.lg:text-3xl.font-semibold.leading-7.mb-4.md:mb-5.lg:mb-6
+    Before you finish...
+
+  .px-1.md:px-8.lg:px-12.font-medium.text-sm.md:text-base.lg:text-lg.leading-tight
+    %p.mb-4.md:mb-5.lg:mb-6
+      We know you are not a list of ticks.
+    
+    %p.mb-4.md:mb-5.lg:mb-6
+      Your organisation wants to see how different groups are affected by gender
+      gaps, so that they can do something about it (great!).
+
+    %p.mb-4.md:mb-5.lg:mb-6
+      This survey is completely anonymous - so much as we'd love to, we can't get
+      too specific with your demographic information.
+
+  .bg-white.rounded-lg.shadow-results.my-4.lg:my-8.px-1.md:px-4.pt-4.md:pt-5.lg:pt-6.pb-6.md:pb-8.lg:pb-12
+    = form_with  url: employee_assessment_path(@employee_assessment), method: :patch, scope: :employee_assessment, local: true do |f|
+      = f.hidden_field :sex
+
+      .mb-7.lg:mb-10
+        = render 'field_label' do
+          Your sex:
+        - EmployeeAssessment.sexes.each do |key, value|
+          = render 'radio_button', form: f, field: :sex, value: key, label: t("employee_assessment.sex.#{key}")
+
+      .mb-7.lg:mb-10
+        = render 'field_label' do
+          Your gender:
+        - EmployeeAssessment.genders.each do |key, value|
+          = render 'radio_button', form: f, field: :gender, value: key, label:  t("employee_assessment.gender.#{key}")
+
+      .mb-7.lg:mb-10
+        = render 'field_label' do
+          Your sexuality:
+        - EmployeeAssessment.sexualities.each do |key, value|
+          = render 'radio_button', form: f, field: :sexuality, value: key, label:  t("employee_assessment.sexuality.#{key}")
+
+      .mb-7.lg:mb-10
+        = render 'field_label' do
+          Your religion:
+        - EmployeeAssessment.religions.each do |key, value|
+          = render 'radio_button', form: f, field: :religion, value: key, label:  t("employee_assessment.religion.#{key}")
+
+      .mb-7.lg:mb-10
+        = render 'field_label' do
+          Your parental status:
+        - EmployeeAssessment.parental_statuses.each do |key, value|
+          = render 'radio_button', form: f, field: :parental_status, value: key, label:  t("employee_assessment.parental_status.#{key}")
+
+      .mb-7.lg:mb-10
+        = render 'field_label' do
+          Do you consider yourself to have a disability?
+        - EmployeeAssessment.disabilities.each do |key, value|
+          = render 'radio_button', form: f, field: :disability, value: key, label:  t("employee_assessment.disability.#{key}")
+
+      .mb-7.lg:mb-10
+        = render 'field_label' do
+          I believe that people should be given equal opportunities, regardless of their sex
+        - EmployeeAssessment.belief_in_equal_opportunities.each do |key, value|
+          = render 'radio_button', form: f, field: :belief_in_equal_opportunities, value: key, label:  t("employee_assessment.belief_in_equal_opportunities.#{key}")
+
+      = render 'components/submit_button' do
+        Confirm and submit assessment

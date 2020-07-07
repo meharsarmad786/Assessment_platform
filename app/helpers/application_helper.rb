@@ -14,6 +14,11 @@ module ApplicationHelper
       { background: 'yellow-dark', icon: 'red'},
       { background: 'pink', icon: 'green'},
       { background: 'blue-light-pastel', icon: 'red'},
+      # TODO: change these to different colour combinations. I've just reused
+      # the first two so we have the same number of colours as there are sections
+      # in the longest assessment.
+      { background: 'white', icon: 'black'},
+      { background: 'pink', icon: 'red'},
     ]
   end
 end

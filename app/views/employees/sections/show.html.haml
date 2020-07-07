@@ -23,6 +23,5 @@
             = render 'likert_inputs', question_id: question.id, answer_value: question.answer_value
 
     .flex.justify-between.flex-row-reverse
-      = button_tag type: 'submit', class: "inline-block font-semibold px-12 py-5 mb-5 mt-5 rounded-xmd bg-green capitalize shadow-button text-white text-lg" do
+      = render 'components/submit_button' do
         Continue
-        = image_tag("icons/arrow-right-white.svg", class: "object-scale-down h-6 inline ml-2")

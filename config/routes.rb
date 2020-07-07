@@ -15,7 +15,7 @@ Rails.application.routes.draw do
 
   resources :results, only: [:index], module: 'representatives'
 
-  resources :employee_assessments, only: [:new, :create] do
+  resources :employee_assessments, only: [:new, :create, :edit, :update] do
     resources :sections, only: [:show], param: :number, module: 'employees'
     resources :answers, only: [:create], module: 'employees'
   end

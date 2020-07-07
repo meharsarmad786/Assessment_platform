@@ -32,9 +32,7 @@ class Employees::AnswersController < ApplicationController
     end
 
     if submission.is_completed?
-      assessment.update!(submitted_at: Time.now)
-      flash[:notice] = 'Thank you for completing your assessment'
-      redirect_to root_path
+      redirect_to edit_employee_assessment_path(assessment)
     else
       redirect_to employee_assessment_section_path(assessment, section.number + 1) 
     end

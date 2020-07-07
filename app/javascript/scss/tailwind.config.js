@@ -67,7 +67,10 @@ module.exports = {
         inner: 'inset 0 1px 2px 0 rgba(0, 0, 0, 0.2)',
         'inner-radio': 'inset 0 3px 4px 0 rgba(0, 0, 0, 0.4)',
         'inner-field-left': 'inset 4px 0px 15px 0px rgba(0, 0, 0, 0.2)',
-        radio: '0 4px 2px 0 rgba(0, 0, 0, 0.4)',
+        // Radio button shadow.
+        radio: '0 3px 2px 0 rgba(0, 0, 0, 0.4)',
+        // Radio button shadow, for smaller buttons.
+        'radio-sm': '0 2px 2px 0 rgba(0, 0, 0, 0.4)',
         // Top navbar box shadow.
         header: '0px 10px 30px 20px rgba(0, 0, 0, 0.07)',
         // Emboss styles, e.g. for dashboard card sections
