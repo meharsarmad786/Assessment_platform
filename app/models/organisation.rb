@@ -9,7 +9,8 @@ class Organisation < ApplicationRecord
   # For friendly landing pages. By putting the ID at the start, it'll always
   # get converted to just an ID when looking up by ID.
   def to_param
-    "#{id}-#{name.parameterize}"
+    return "#{id}-#{name.parameterize}" if name.present?
+    super
   end
 
   # One day this'll be a permitted list, configured and stored in the DB, for
