@@ -5,6 +5,9 @@
     }
   }
 
+}
+
+.self-assessment-radio-button {
   input[type="radio"]:checked + label {
     @apply bg-purple-dark shadow-inner-radio;
   }

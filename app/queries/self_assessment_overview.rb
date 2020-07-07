@@ -38,7 +38,7 @@ class SelfAssessmentOverview
       joins(:submission, :question).
       joins(value_join_clause).
       # Only these self assessments
-      where(submissions: {assessment_id: @self_assessments}).
+      where(submissions: {result_id: @self_assessments}).
       # Only this option
       where(progress_values: {chosen_option: chosen_option}).
       # Only this section

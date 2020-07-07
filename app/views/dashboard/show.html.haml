@@ -30,7 +30,6 @@
         .hidden.md:block.md:ml-6.mx-auto.rounded-full.shadow-emboss-light-bg
           = image_tag 'badges/official-member-badge.png', alt: 'GEC official member badge', class: 'w-40 md:w-full'
 
-
     = render 'card_container', classes: "#{@self_assessments.none? ? 'out-of-focus' : ''}" do
       - if @self_assessments.any?
         %h2.title.text-xl.xl:text-2xl Here are your Self-Assessment results
@@ -57,3 +56,48 @@
 
     = render 'card_container', classes: 'out-of-focus' do
       %h2.title.text-lg Your eLearning modules will appear here
+      - @resources.each do |resource|
+        = resource.title
+
+    - if @assessment_launched
+      %div
+        .card-container.yellow
+          .flex
+            .pt-3.mr-5
+              %h2.title.text-5xl.text-purple-dark Great!
+              %p.text-2xl.mb-5.font-bold.text-black
+                You have launched your employee assessments
+              .text-black.mb-2
+                Once your employees have started their assessments you will see the
+                engagement statistics here on your dashboard.
+
+              .font-bold.text-black
+                Share this link with your employees
+
+              .mt-2
+                = render 'copyable_magic_link', url: @new_magic_link_url
+
+            .rounded-full.shadow-inner.ml-5
+              .rounded-full.bg-black.bg-opacity-5.h-full.w-full.flex
+                .rounded-full.h-16.w-16.bg-white.self-end
+
+    - else
+      %div
+        .card-container.grey
+          .overlay
+          %h2.title.text-3xl Launch Employee Assessment
+          %p.mb-8.text-black
+            - if @self_assessment_complete
+              You've completed your Self Assessment. Now you can send your
+              employees theirs!
+            - else
+              You will be able to launch your Employee Assessment once you have
+              completed your Self Assessment.
+          .text-center.md:text-left
+            - if @self_assessment_complete
+              -# TODO: Once we have Assessment records, we can make a call to
+              -# AssessmentsController#create, until then...
+              = button_to "dashboard/launch_assessment" do
+                .button.bg-white.shadow-emboss-light-bg.text-black.capitalize= "Launch Assessment"
+            - else
+              %button.button.white.capitalize.opacity-50{disabled: true}= 'Launch Assessment'

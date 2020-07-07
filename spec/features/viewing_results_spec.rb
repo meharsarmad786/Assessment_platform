@@ -2,17 +2,14 @@ require 'rails_helper'
 
 RSpec.describe 'Viewing results', type: :feature do
 
-  context 'with some results in the DB' do
-    before do
-      FactoryBot.create_list :section, 3, :with_answered_questions, :representative
-    end
+  context 'with an answer in the DB' do
+    let!(:answer) { create(:answer, :progress) }
+    let(:user) { answer.submission.result.user }
+    let(:question) { answer.question }
 
     context 'if the user is signed in' do
-      let(:user) { Section.first.answers.first.submission.result.user }
 
       before do
-        # The user has to be confirmed in order to see anything at all.
-        user.update(confirmed_at: Time.now)
         sign_in user
         visit '/'
       end
@@ -26,10 +23,16 @@ RSpec.describe 'Viewing results', type: :feature do
 
       context 'if the user has completed their submission' do
         before do
-          Submission.update_all(submitted_at: Time.now)
+          answer.submission.update(submitted_at: Time.now)
+
           # Make sure there's at least one 'Yes' answer, so that the test below
           # works.
-          ProgressValue.first.update(chosen_option: :yes)
+          ProgressValue.
+            joins(:answer).
+            where(answers: {question_id: question.id}).
+            first.
+            update!(chosen_option: :yes)
+
           visit '/'
         end
 
@@ -42,12 +45,10 @@ RSpec.describe 'Viewing results', type: :feature do
           click_link 'View full results'
           expect(page).to have_content 'Your representatives are finished'
           expect(page).to have_content 'Take a detailed look at your employer results'
-          # Pick a random question
-          test_question = Question.order('RANDOM()').first
-          expect(page).to have_text(test_question.title)
+          expect(page).to have_text(question.title)
 
           # Get one of the scores
-          answer_count = test_question.
+          answer_count = question.
             answers.
             joins('INNER JOIN progress_values ON answers.answer_value_id = progress_values.id').
             where(progress_values: {chosen_option: ProgressValue.chosen_options[:yes]}).
@@ -56,7 +57,7 @@ RSpec.describe 'Viewing results', type: :feature do
           # Find the score area for this question
           question_area = page.find(
             :css,
-            "#test-question-#{test_question.id} .test-scores"
+            "#test-question-#{question.id} .test-scores"
           )
 
           # And look for that score. This test relies on there being at least

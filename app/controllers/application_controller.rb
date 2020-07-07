@@ -1,3 +1,29 @@
 class ApplicationController < ActionController::Base
   before_action :authenticate_with_balrog! if ENV["BALROG"]
+
+  protected
+
+  # TODO: Might want to move all this employee stuff into a file.
+
+  # Sign an employee in by storing their ID in the session
+  def sign_in_employee(employee)
+    # Sign out the current user, otherwise it might start feeling a bit...
+    # weird...
+    sign_out :user if user_signed_in?
+    session[:current_employee_id] = employee.id
+  end
+
+  # Get the current employee, if they're signed in.
+  # Weird things may happen if the user is signed in as a representative.
+  # Beware!
+  def current_employee
+    return @current_employee if @current_employee
+
+    return nil unless session[:current_employee_id]
+    @current_employee = Employee.find_by id: session[:current_employee_id]
+  end
+
+  def authenticate_employee!
+    redirect_to root_url, alert: 'You must be signed in as an employee of an organisation do that' unless current_employee
+  end
 end
