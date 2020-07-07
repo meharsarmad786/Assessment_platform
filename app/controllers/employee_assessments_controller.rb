@@ -39,12 +39,12 @@ class EmployeeAssessmentsController < ApplicationController
   end
 
   def find_employee_assessment
-    @employee_assessment = current_user.employee_assessments.find params[:id]
+    @employee_assessment = current_employee.employee_assessments.find params[:id]
   end
 
-  # This is a bit of a temporary hack for now.
   def find_assessment
     organisation = current_employee.organisation
+    # This is a bit of a temporary hack for now.
     @assessment = organisation.assessments.order(created_at: :desc).first
 
     raise ActiveRecord::RecordNotFound unless @assessment
