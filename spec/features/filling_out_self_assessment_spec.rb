@@ -114,7 +114,7 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
         expect(page).to have_content('Yes')
         expect(page).to have_content('In progress')
         expect(page).to have_content('No') 
-        expect(page).to have_content("Don't know")
+        expect(page).to have_content("I don't know")
       end
 
 
