@@ -108,36 +108,6 @@ RSpec.feature "Launching an assessment", type: :feature do
         expect(page).to_not have_content 'The Big Smoke'
         expect(page).to have_content 'The Big Apple'
       end
-
-      context 'adding representatives', js: true do
-        before do
-          fill_in placeholder: "London", with: 'The Big Smoke'
-          click_button 'Continue'
-        end
-
-        it 'I can choose to complete just one assessment for the whole organisation' do
-          choose 'representatives_no'
-          click_button 'Final check'
-          expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
-        end
-
-        context 'choosing to add representatives' do
-          let(:name) { FFaker::Name.name }
-          let(:email) { FFaker::Internet.email }
-          let(:location) { user.reload.owner_of.locations.first }
-
-          it 'works' do
-            choose 'representatives_yes'
-            fill_in "locations[#{location.id}][name]", with: name
-            fill_in "locations[#{location.id}][email]", with: email
-            click_button 'Final check'
-            expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
-            expect(page).to have_content name
-            expect(page).to have_content email
-          end
-        end
-      end
-
     end
   end
 

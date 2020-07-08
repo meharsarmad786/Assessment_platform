@@ -10,49 +10,49 @@
       = render 'signup_steps', number: 5, title: "Add representatives"
       = render 'signup_steps', number: 6, title: "Final check"
 
-  .text-lg.md:text-xl.lg:text-2xl.font-semibold.leading-7.mb-4.md:mb-8.lg-mb-10
+  %h1.text-lg.md:text-xl.lg:text-2xl.font-semibold.leading-7.mb-4.md:mb-8.lg-mb-10
     Let's just check everything is correct before we launch your Self Assessment
+
   - if @organisation.has_locations
-    .bg-white.rounded-xmd.mx-auto.p-2.text-left.md:p-4.lg:px-6.mb-4.md:mb-6.shadow-emboss
+    #test-locations.bg-white.rounded-lg.p-2.text-left.md:p-4.lg:px-6.mb-4.md:mb-6.lg:mb-8.shadow-emboss
       .flex.justify-between
-        .text-base.font-semibold.mb-4 Custom filters
+        %h2.text-base.md:text-lg.font-semibold.mb-4 Custom filters
         %div
-          = link_to "Edit", edit_location_url, class: "rounded inline-block bg-black text-white py-1 px-2 text-xs font-semibold"
+          = link_to "Edit", edit_location_path, class: "rounded inline-block bg-black text-white py-1 px-2 text-xs font-semibold"
       - if @locations.any?
         .text-sm.font-semibold.border-dotted.border-gray-400.border-b-2.pb-1.mb-2 Locations
         - @locations.each do |l|
           %p.font-bold= l.name
       - else
         .text-sm.font-semibold.pb-1.mb-2 You haven't added any locations
-        .text-sm.font-semibold.pb-1.mb-2 Click edit to add locations
 
   - if @show_representatives
-    .bg-white.rounded-xmd.mx-auto.p-2.text-left.md:p-4.lg:px-6.mb-4.md:mb-6.shadow-emboss
+    #test-representatives.bg-white.rounded-lg.p-2.text-left.md:p-4.lg:px-6.mb-4.md:mb-6.lg:mb-8.shadow-emboss
       .flex.justify-between
-        .text-base.font-semibold.mb-4 Representatives
+        %h2.text-base.md:text-lg.font-semibold.mb-4 Representatives
         %div
-          = link_to "Edit", edit_location_url, class: "rounded inline-block bg-black text-white py-1 px-2 text-xs font-semibold"
+          = link_to "Edit", new_assessment_representative_path(@assessment), class: "rounded inline-block bg-black text-white py-1 px-2 text-xs font-semibold"
       - if @locations.any?
-        - @locations.each do |l|
-          .flex.font-bold.border-dotted.border-gray-400.border-b-2.py-1
-            %p{class: 'w-1/4'}= l.representative.name
-            %p{class: 'w-1/2'}= l.representative.email
-            %p{class: 'w-1/4'}= l.name
+        .mb-2
+          - @locations.each do |l|
+            .text-sm.flex.font-bold.border-dotted.border-gray-400.border-b-2.py-1
+              %p{class: 'w-1/4'}= l.representative.name
+              %p{class: 'w-1/2'}= l.representative.email
+              %p{class: 'w-1/4'}= l.name
       - else
         .text-sm.font-semibold.pb-1.mb-2 You haven't added any representatives
-        .text-sm.font-semibold.pb-1.mb-2 Click edit to add locations
 
 
-  .bg-white.rounded-md.p-5.text-left
-    %h1.text-lg.font-bold.mb-2 Employees
+  .bg-white.rounded-lg.p-2.text-left.md:p-4.lg:px-6.mb-4.md:mb-6.lg:mb-8.shadow-emboss
+    %h2.text-base.md:text-lg.font-semibold.mb-4 Employees
 
     .md:flex.md:items-stretch
       .md:flex-1.mb-4.md:mb-0
-        %p.mb-1 Permitted email addresses
-        %p @#{@assessment.organisation.domain}
+        %p.mb-1.text-sm Permitted email addresses
+        %p.font-semibold @#{@assessment.organisation.domain}
       .md:flex-1
-        %p.mb-1 Number of respondents
-        %p Unlimited
+        %p.mb-1.text-sm Number of respondents
+        %p.font-semibold Unlimited
 
 
   = link_to new_self_assessment_path(assessment_id: @assessment.id), class: "button green px-8 mt-4 text-base" do
