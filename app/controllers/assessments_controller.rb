@@ -31,14 +31,15 @@ class AssessmentsController < ApplicationController
       has_departments: has_departments
     )
 
+    # Remove unwanted locations and departments
+    @organisation.locations.destroy_all unless has_locations
+    @organisation.departments.destroy_all unless has_departments
+
     if has_locations
       redirect_to new_location_path
     elsif has_departments
-      @organisation.locations.destroy_all
       redirect_to new_department_path
     else
-      @organisation.locations.destroy_all
-      @organisation.departments.destroy_all
       redirect_to assessment_path(@assessment)
     end
   end
