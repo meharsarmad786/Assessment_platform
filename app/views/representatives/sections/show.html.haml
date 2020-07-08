@@ -16,7 +16,7 @@
         .flex.items-center.justify-end.pt-3.md:pt-0.w-full{:class => "md:w-2/5 lg:w-1/4"}
           - ProgressValue.chosen_options.each do |option, value|
             .text-center.md:w-auto.md:ml-auto{class: 'w-1/4'}
-              .text-xs.text-grey.mb-1.md:hidden= t("progress_value.chosen_option.#{option}")
+              .-mx-1.text-xs.text-grey.mb-1.md:hidden= t("progress_value.chosen_option.#{option}")
               = render "radio_button", i: question.id, value: option, selected: question.answer_value == value
 
     .flex.justify-between.flex-row-reverse
