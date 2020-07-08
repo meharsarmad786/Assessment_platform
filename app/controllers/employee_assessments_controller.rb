@@ -17,8 +17,8 @@ class EmployeeAssessmentsController < ApplicationController
   # Updates the employee assessment with the employee's demographic details, as
   # as well as marking the submission as submitted.
   def update
-    if employee_assessment_params.values.any? &:empty?
-      flash[:alert] = 'Please complete all the questions'
+    unless fields_all_present
+      flash.now[:alert] = 'Please complete all the questions'
       render :edit and return
     end
 
@@ -34,6 +34,10 @@ class EmployeeAssessmentsController < ApplicationController
       redirect_to thank_you_path and return
     end
 
+  rescue ActiveRecord::RecordInvalid => e
+    Rollbar.error e, "Error submitting employee assessment #{@employee_assessment.id}"
+
+    flash.now[:alert] = "Oops! Something went wrong submitting your assessment. Please try again."
     render :edit
   end
 
@@ -42,6 +46,11 @@ class EmployeeAssessmentsController < ApplicationController
   def employee_assessment_params
     params.require(:employee_assessment).permit(:sex, :gender, :sexuality,
       :religion, :parental_status, :disability, :belief_in_equal_opportunities)
+  end
+
+  def fields_all_present
+    %w(sex gender sexuality religion parental_status disability
+    belief_in_equal_opportunities).all? {|param| employee_assessment_params[param].present? }
   end
 
   def find_employee_assessment
