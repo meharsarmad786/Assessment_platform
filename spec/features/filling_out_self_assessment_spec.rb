@@ -142,9 +142,7 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
           expect(page).to have_content 'Finance'
           expect(page).to have_content 'Sales'
           click_link 'Edit'
-          sleep 5
           first(:link, 'Delete').click
-          sleep 5
           click_button 'Continue'
           expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
           expect(page).to_not have_content 'Finance'
