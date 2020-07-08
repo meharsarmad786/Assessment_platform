@@ -36,7 +36,6 @@ class EmployeeAssessmentsController < ApplicationController
 
   rescue ActiveRecord::RecordInvalid => e
     Rollbar.error e, "Error submitting employee assessment #{@employee_assessment.id}"
-
     flash.now[:alert] = "Oops! Something went wrong submitting your assessment. Please try again."
     render :edit
   end
