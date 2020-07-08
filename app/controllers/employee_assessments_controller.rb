@@ -22,12 +22,19 @@ class EmployeeAssessmentsController < ApplicationController
       render :edit and return
     end
 
-    if @employee_assessment.update(employee_assessment_params) &&
-      @employee_assessment.submission.update(submitted_at: Time.now)
-      redirect_to thank_you_path
-    else
-      render :edit
+    ActiveRecord::Base.transaction do
+      @employee_assessment.update!(employee_assessment_params)
+
+      # Mark the submission as submitted
+      @employee_assessment.submission.update!(submitted_at: Time.now)
+
+      # Decouple the assessment from the employee for anonymity
+      @employee_assessment.update!(employee_id: nil)
+
+      redirect_to thank_you_path and return
     end
+
+    render :edit
   end
 
   private
