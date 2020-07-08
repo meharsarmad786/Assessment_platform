@@ -7,6 +7,14 @@ abort("The Rails environment is running in production mode!") if Rails.env.produ
 require 'rspec/rails'
 # Add additional requires below this line. Rails is not loaded until this point!
 
+Capybara.javascript_driver = :selenium_chrome_headless
+# If you need to visually inspect what's happening:
+if ENV["LOAD_CHROME_BROWSER"]
+  Capybara.javascript_driver = :selenium_chrome
+end
+
+class JavaScriptError < StandardError; end
+
 Dir[Rails.root.join('spec', 'support', '**', '*.rb')].sort.each { |f| require f }
 
 # Checks for pending migrations and applies them before tests are run.
@@ -51,6 +59,7 @@ RSpec.configure do |config|
 
   # Help us, Devise!
   config.include Devise::Test::IntegrationHelpers, type: :feature
+  config.include Devise::Test::ControllerHelpers, type: :controller
 
   # So we can just do create() and build()
   config.include FactoryBot::Syntax::Methods

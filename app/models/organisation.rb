@@ -2,6 +2,7 @@ class Organisation < ApplicationRecord
   belongs_to :owner, class_name: 'User', inverse_of: :owner_of
   has_many :assessments, dependent: :destroy
   has_many :employees, dependent: :destroy
+  has_many :locations, dependent: :destroy, inverse_of: :organisation
   has_one :current_assessment,
     ->(organisation) { organisation.assessments.order(created_at: :desc) },
     class_name: 'Assessment'

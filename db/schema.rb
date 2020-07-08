@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_07_06_161655) do
+ActiveRecord::Schema.define(version: 2020_07_06_163118) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -37,7 +37,6 @@ ActiveRecord::Schema.define(version: 2020_07_06_161655) do
   create_table "employee_assessments", force: :cascade do |t|
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.integer "employee_id"
     t.integer "sex"
     t.integer "gender"
     t.integer "sexuality"
@@ -45,6 +44,7 @@ ActiveRecord::Schema.define(version: 2020_07_06_161655) do
     t.integer "parental_status"
     t.integer "disability"
     t.integer "belief_in_equal_opportunities"
+    t.integer "employee_id"
     t.index ["employee_id"], name: "index_employee_assessments_on_employee_id"
   end
 
@@ -63,6 +63,14 @@ ActiveRecord::Schema.define(version: 2020_07_06_161655) do
     t.datetime "updated_at", precision: 6, null: false
   end
 
+  create_table "locations", force: :cascade do |t|
+    t.string "name"
+    t.bigint "organisation_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["organisation_id"], name: "index_locations_on_organisation_id"
+  end
+
   create_table "organisations", force: :cascade do |t|
     t.string "name"
     t.string "industry"
@@ -70,6 +78,7 @@ ActiveRecord::Schema.define(version: 2020_07_06_161655) do
     t.bigint "owner_id"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.boolean "has_locations", default: false
     t.index ["owner_id"], name: "index_organisations_on_owner_id"
   end
 
@@ -141,6 +150,7 @@ ActiveRecord::Schema.define(version: 2020_07_06_161655) do
   add_foreign_key "answers", "questions"
   add_foreign_key "employee_assessments", "employees"
   add_foreign_key "employees", "organisations"
+  add_foreign_key "locations", "organisations"
   add_foreign_key "organisations", "users", column: "owner_id"
   add_foreign_key "questions", "sections"
   add_foreign_key "self_assessments", "users"

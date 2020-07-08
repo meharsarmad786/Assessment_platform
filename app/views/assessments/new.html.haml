@@ -24,7 +24,7 @@
         %span.pr-1
           = radio_button_tag 'location', :no, nil, required: true
           = label_tag 'location_no', 'No'
-        = radio_button_tag 'location', :yes, false, disabled: true
+        = radio_button_tag 'location', :yes, false, required: true
         = label_tag 'location_yes', 'Yes'
 
     = render 'form_field' do

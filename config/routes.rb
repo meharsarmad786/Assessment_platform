@@ -24,6 +24,12 @@ Rails.application.routes.draw do
   end
 
   resources :assessments, only: [:new, :create, :show]
+  
+  resources :locations, only: [:new, :edit] do
+    collection do
+      post :bulk_modify
+    end
+  end
 
   devise_for :users, controllers: {
     confirmations: 'confirmations',
