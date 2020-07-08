@@ -37,7 +37,8 @@ class AssessmentsController < ApplicationController
   # their assessment.
   def show
     @assessment = current_user.owner_of.assessments.find params[:id]
-    @locations = @organisation.locations
+    @locations = @organisation.locations.includes(:representative)
+    @show_representatives = @locations.any? &:representative
   end
 
   private

@@ -2,7 +2,7 @@
 class LocationsController < ApplicationController
   layout 'application'
   before_action :authenticate_user!
-  before_action :find_or_initialize_organisation
+  before_action :find_organisation
 
   def new
     @locations = @organisation.locations
@@ -40,8 +40,8 @@ class LocationsController < ApplicationController
 
   private
 
-  def find_or_initialize_organisation
-    @organisation = current_user.owner_of || current_user.build_owner_of
+  def find_organisation
+    @organisation = current_user.owner_of
   end
 
   def location_params

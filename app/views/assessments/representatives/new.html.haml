@@ -44,10 +44,11 @@
 
       %div.hidden{ data: { target: 'representatives.form' } }
         - @locations.each do |location|
-          %h2.font-medium.text-xl.mb-3 #{location.name}:
-          .flex.justify-between
-            = text_field_tag 'name', nil, placeholder: 'Name', class: 'shadow-inner px-2 py-1 lg:py-2 lg:px-3 mx-2 rounded-md w-1/2', required: true, data: { target: 'representatives.input' }
-            = email_field_tag 'email', nil, placeholder: 'Email', class: 'shadow-inner px-2 py-1 lg:py-2 lg:px-3 mx-2 rounded-md w-1/2', required: true, data: { target: 'representatives.input' }
+          .my-3.md:my-5
+            %h2.font-medium.text-xl.mb-2 #{location.name}:
+            .flex.justify-between
+              = text_field_tag "locations[#{location.id}][name]", nil, placeholder: 'Name', class: 'shadow-inner px-2 py-1 lg:py-2 lg:px-3 mx-2 rounded-md w-1/2', required: true, data: { target: 'representatives.input' }
+              = email_field_tag "locations[#{location.id}][email]", nil, placeholder: 'Email', class: 'shadow-inner px-2 py-1 lg:py-2 lg:px-3 mx-2 rounded-md w-1/2', required: true, data: { target: 'representatives.input' }
 
       .mt-7
         = render 'components/submit_button', data: { target: 'representatives.submitButton' }, disabled: true do

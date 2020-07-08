@@ -9,7 +9,7 @@ RSpec.feature "Launching an assessment", type: :feature do
       visit new_assessment_path
     end
 
-    it 'selecting custom filters takes you to the final check page' do
+    it 'choosing not to add locations or departments takes you to the final check page' do
       expect(page).to have_content 'Purchase assessment'
       choose 'location_no'
       choose 'departments_no'
@@ -25,11 +25,23 @@ RSpec.feature "Launching an assessment", type: :feature do
       expect(page).to have_content "Let's begin with some information about your organisation"
     end
 
-    context 'adding locations' do
+    context 'choosing to add locations' do
       before do
         choose 'location_yes'
         choose 'departments_no'
         click_button 'Continue'
+      end
+
+      it "I am told if I don't provide any locations" do
+        click_button 'Continue'
+        expect(page).to have_content "You wanted to view the results by office location, but you haven't added any locations here."
+        expect(page).to have_content "First let's add the different branches or office locations that you'd like to be able to view separately in your results."
+      end
+
+      it 'I then must choose my reps' do
+        fill_in placeholder: "London", with: 'The Big Smoke'
+        click_button 'Continue'
+        expect(page).to have_content "Now let's think about completing the Self Assessment"
       end
 
       it 'I can provide multiple locations', js: true do
@@ -76,12 +88,6 @@ RSpec.feature "Launching an assessment", type: :feature do
         expect(page).to have_content 'The Big Apple'
       end
 
-      it "I am told if I don't provide any locations" do
-        click_button 'Continue'
-        expect(page).to have_content "You wanted to view the results by office location, but you haven't added any locations here."
-        expect(page).to have_content "First let's add the different branches or office locations that you'd like to be able to view separately in your results."
-      end
-
       it 'I can delete a location', js: true do
         fill_in placeholder: "London", with: 'The Big Smoke'
         click_link 'Add'
@@ -102,6 +108,36 @@ RSpec.feature "Launching an assessment", type: :feature do
         expect(page).to_not have_content 'The Big Smoke'
         expect(page).to have_content 'The Big Apple'
       end
+
+      context 'adding representatives', js: true do
+        before do
+          fill_in placeholder: "London", with: 'The Big Smoke'
+          click_button 'Continue'
+        end
+
+        it 'I can choose to complete just one assessment for the whole organisation' do
+          choose 'representatives_no'
+          click_button 'Final check'
+          expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
+        end
+
+        context 'choosing to add representatives' do
+          let(:name) { FFaker::Name.name }
+          let(:email) { FFaker::Internet.email }
+          let(:location) { user.reload.owner_of.locations.first }
+
+          it 'works' do
+            choose 'representatives_yes'
+            fill_in "locations[#{location.id}][name]", with: name
+            fill_in "locations[#{location.id}][email]", with: email
+            click_button 'Final check'
+            expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
+            expect(page).to have_content name
+            expect(page).to have_content email
+          end
+        end
+      end
+
     end
   end
 
