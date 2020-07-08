@@ -1,7 +1,7 @@
 .flex.bg-white.rounded-xmd.mx-auto.p-2.pr-3.md:pl-4.lg:pl-6.mb-4.md:mb-6.shadow-inner.items-center{class: 'w-2/3 dynamic-field'}
-  -if local_assigns[:department]
-    = text_field_tag "departments[#{department.id}]", department.name, placeholder: 'Marketing', class: 'w-full'
+  -if local_assigns[:record]
+    = text_field_tag "#{field_type.pluralize}[#{record.id}]", record.name, placeholder: placeholder, class: 'w-full'
   -else
-    = text_field_tag 'departments[UNIQUE_ID]', nil, placeholder: 'Marketing', class: 'w-full'
+    = text_field_tag "#{field_type.pluralize}[UNIQUE_ID]", nil, placeholder: placeholder, class: 'w-full'
   = link_to "#", data: {action: "click->dynamic-fields#removeField"}, class: 'rounded bg-black text-base text-white' do
     .align-middle.text-xs.px-2.py-1.font-medium Delete
