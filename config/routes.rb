@@ -23,13 +23,19 @@ Rails.application.routes.draw do
     resources :answers, only: [:create], module: 'employees'
   end
 
-  resources :assessments, only: [:new, :create, :show]
+  resources :assessments, only: [:new, :create, :show] do
+    member do
+      post 'launch'
+    end
+    resources :representatives, only: [:new, :create], module: 'assessments'
+  end
   
   resources :locations, only: [:new, :edit] do
     collection do
       post :bulk_modify
     end
   end
+
 
   devise_for :users, controllers: {
     confirmations: 'confirmations',

@@ -20,75 +20,6 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
     let(:gender_pay_gap) { 0 }
     let(:reason_for_signup) { FFaker::Company.catch_phrase }
 
-    context 'while registering an organisation' do
-      before do
-        sign_in user
-        # First we need to launch the assessment
-        visit '/assessments/new'
-        choose 'location_yes'
-        choose 'departments_no'
-        click_button 'Continue'
-      end
-
-      it 'I can provide multiple locations', js: true do
-        expect(page).to have_content "First let's add the different branches or locations that you'd like to be able to view separately in your results."
-        fill_in placeholder: "London", with: 'The Big Smoke'
-        click_link 'Add'
-        fill_in placeholder: "London", currently_with: "", with: 'The Big Apple'
-        click_button 'Continue'
-        expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
-        expect(page).to have_content 'The Big Smoke'
-        expect(page).to have_content 'The Big Apple'
-      end
-
-      it 'I cannot provide multiple locations with the same name', js: true do
-        expect(page).to have_content "First let's add the different branches or locations that you'd like to be able to view separately in your results."
-        fill_in placeholder: "London", with: 'The Big Smoke'
-        click_link 'Add'
-        fill_in placeholder: "London", currently_with: "", with: 'The Big Smoke'
-        click_button 'Continue'
-        expect(page).to have_text("You've provided multiple locations with the same name.")
-        first("input[placeholder='London']").fill_in with: 'The Big Apple'
-        click_button 'Continue'
-        expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
-        expect(page).to have_text('The Big Smoke').once
-      end
-
-      it 'I can edit a location' do
-        fill_in placeholder: "London", with: 'The Big Smoke'
-        click_button 'Continue'
-        expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
-        expect(page).to have_content 'The Big Smoke'
-        click_link 'Edit'
-        fill_in placeholder: "London", with: 'The Big Apple'
-        click_button 'Continue'
-        expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
-        expect(page).to have_content 'The Big Apple'
-      end
-
-      it "I am told if I don't provied any locations" do
-        click_button 'Continue'
-        expect(page).to have_content "You wanted to view the results by office location, but you haven't added any locations here."
-        expect(page).to have_content "First let's add the different branches or locations that you'd like to be able to view separately in your results."
-      end
-
-
-      it 'I can delete a location', js: true do
-        fill_in placeholder: "London", with: 'The Big Smoke'
-        click_link 'Add'
-        fill_in placeholder: "London", currently_with: "", with: 'The Big Apple'
-        click_button 'Continue'
-        expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
-        expect(page).to have_content 'The Big Smoke'
-        click_link 'Edit'
-        first(:link, 'Delete').click
-        click_button 'Continue'
-        expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
-        expect(page).to_not have_content 'The Big Smoke'
-        expect(page).to have_content 'The Big Apple'
-      end
-    end
-
     before do
       sign_in user
       # First we need to launch the assessment
@@ -97,6 +28,7 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
       choose 'departments_no'
       click_button 'Continue'
       click_link 'Launch self assessment'
+      click_link 'Start self assessment'
     end
 
     context 'after submitting my organisation information' do
