@@ -1,5 +1,6 @@
 # Responsible for adding representatives to an assessment.
 class Assessments::RepresentativesController < ApplicationController
+  before_action :authenticate_user!
   before_action :find_assessment, :find_organisation, :find_locations
 
   def new
@@ -7,46 +8,46 @@ class Assessments::RepresentativesController < ApplicationController
   end
 
   def create
+    unless params[:representatives].present?
+      flash.now[:alert] = "Please choose whether you would like to add representatives to help fill out your Self Assessment"
+      render :new and return
+    end
+
     # Shortcut to the final check
     if params[:representatives] == 'no'
       redirect_to assessment_path(@assessment) and return
     end
 
-    unless params[:representatives] == 'yes'
-      flash.now[:alert] = "Please choose whether you would like to add representatives to help fill out your Self Assessment"
-      render :new and return
-    end
+    if params[:representatives] == 'yes'
 
-    ActiveRecord::Base.transaction do
       params[:locations].each do |id, rep|
         location = @locations.find(id)
         name = rep["name"]
         email = rep["email"]
 
         user = User.find_or_initialize_by(email: email)
-
-        # Eugh, this means if the user already exists, e.g. it's the current
-        # user, then we're updating their name...
         user.name = name
 
         # TODO: don't set users' password to 'password'! I _think_ this is
         # covered by https://www.pivotaltracker.com/story/show/173332999, so
         # leaving this hack for now.
         unless user.persisted?
-          user.reset_password('password', 'password')
+          password = Devise.friendly_token
+          user.reset_password(password, password)
         end
 
         user.save!
         location.update!(representative: user)
       end
 
-      # All is well, go to final check.
-      redirect_to assessment_path(@assessment)
+      if @locations.all? &:representative
+        # All is well, go to final check.
+        redirect_to assessment_path(@assessment)
+      else
+        flash.now[:alert] = "Please provide the name and email of one representive for each location"
+        render :new and return
+      end
     end
-
-  rescue ActiveRecord::RecordInvalid => e
-    flash.now[:alert] = "Please provide the name and email of one representive for each location"
-    render :new and return
   end
 
   private
