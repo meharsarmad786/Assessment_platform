@@ -10,7 +10,7 @@ RSpec.describe Assessments::RepresentativesController do
     sign_in user
   end
 
-  it "errors if no rep names and emails are provided" do
+  it "errors if the user did not choose whether to add reps" do
     post :create, params: {
       assessment_id: assessment.id,
       locations: {}
@@ -23,6 +23,7 @@ RSpec.describe Assessments::RepresentativesController do
       expect {
         post :create, params: {
           assessment_id: assessment.id,
+          representatives: "yes",
           locations: {
             location.id => {
               name: FFaker::Name.name,
