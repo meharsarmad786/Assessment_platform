@@ -26,6 +26,16 @@ class DepartmentsController < ApplicationController
         return
       end
 
+      # All the department names must be unique
+      unless departments.uniq.length == departments.length
+        flash.now[:alert] = "You've provided multiple departments with the same name."
+        @departments = departments.map do |name|
+          @organisation.departments.new(name: name)
+        end
+        render :new
+        return
+      end
+
       @departments = departments.map do |name|
         @organisation.departments.find_or_create_by(name: name)
       end

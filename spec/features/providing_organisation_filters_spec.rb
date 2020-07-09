@@ -39,6 +39,10 @@ RSpec.describe 'Providing organisation filters', type: :feature do
       click_link 'Add'
       fill_in placeholder: "London", currently_with: "", with: 'The Big Smoke'
       click_button 'Continue'
+      expect(page).to have_text("You've provided multiple locations with the same name.")
+      first("input[placeholder='London']").fill_in with: 'The Big Apple'
+      click_button 'Continue'
+      expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
       expect(page).to have_text('The Big Smoke').once
     end
 
@@ -100,7 +104,12 @@ RSpec.describe 'Providing organisation filters', type: :feature do
       click_link 'Add'
       fill_in placeholder: "Marketing", currently_with: "", with: 'Finance'
       click_button 'Continue'
+      expect(page).to have_text("You've provided multiple departments with the same name.")
+      first("input[placeholder='Marketing']").fill_in with: 'Sales'
+      click_button 'Continue'
+      expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
       expect(page).to have_text('Finance').once
+      expect(page).to have_text('Sales').once
     end
 
     it 'I can edit a department name' do

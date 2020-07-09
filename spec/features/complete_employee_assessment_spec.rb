@@ -73,7 +73,7 @@ RSpec.describe 'Completing the Employee Assessment' do
         scenario 'they must fill in all the personal details to finish' do
           choose 'employee_assessment_gender_man'
           click_button 'Confirm and submit assessment'
-          expect(page).to_not have_content 'Thank you for completing your assessment'
+          expect(page).to_not have_content 'Thank you, you did it!'
           expect(page).to have_content 'Please complete all the questions'
         end
 
@@ -86,7 +86,7 @@ RSpec.describe 'Completing the Employee Assessment' do
           choose 'employee_assessment_disability_no'
           choose 'employee_assessment_belief_in_equal_opportunities_yes'
           click_button 'Confirm and submit assessment'
-          expect(page).to have_content 'Thank you for completing your assessment'
+          expect(page).to have_content 'Thank you, you did it!'
         end
       end
     end
