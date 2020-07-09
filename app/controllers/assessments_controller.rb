@@ -38,14 +38,14 @@ class AssessmentsController < ApplicationController
   # their assessment.
   def show
     @locations = @organisation.locations
-    @show_representatives = @locations.any? &:temp_representative_name
+    @show_representatives = @locations.any? &:has_temp_representative?
   end
 
   # Launch an assessment. If there are any representatives added, creates the users.
   def launch
     @locations = @organisation.locations
 
-    unless @locations.any? &:has_temp_representative
+    unless @locations.any? &:has_temp_representative?
       redirect_to new_self_assessment_path(@assessment) and return
     end
 

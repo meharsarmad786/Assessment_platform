@@ -1,11 +1,9 @@
 # Responsible for adding representatives to an assessment.
 class Assessments::RepresentativesController < ApplicationController
   before_action :authenticate_user!
-  before_action :find_assessment, :find_organisation, :find_locations
+  before_action :find_assessment, :find_organisation, :find_locations, :check_if_representatives_added
 
-  def new
-    @representatives_added = @locations.any? &:temp_representative_name
-  end
+  def new; end
 
   def create
     unless params[:representatives].present?
@@ -29,7 +27,7 @@ class Assessments::RepresentativesController < ApplicationController
         location.update(temp_representative_name: name, temp_representative_email: email)
       end
 
-      if @locations.all?(&:temp_representative_name) && @locations.all?(&:temp_representative_email)
+      if @locations.reload.all?(&:has_temp_representative?)
         # All is well, go to final check.
         redirect_to assessment_path(@assessment)
       else
@@ -40,6 +38,10 @@ class Assessments::RepresentativesController < ApplicationController
   end
 
   private
+
+  def check_if_representatives_added
+    @representatives_added = @locations.any? &:has_temp_representative?
+  end
 
   def find_assessment
     @assessment = current_user.owner_of.assessments.find params[:assessment_id]
