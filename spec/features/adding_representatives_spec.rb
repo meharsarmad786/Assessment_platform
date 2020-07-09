@@ -54,6 +54,20 @@ RSpec.feature "Adding representatives to an assessment", type: :feature , js: tr
       end
     end
 
+    context 'if I miss off a name & email' do
+
+      it 'shows an error' do
+        # Force HTML5 validation off; kinda a weird test but we have a nice
+        # defensive controller, we can check it. Could also move this to a 
+        # controller spec I guess.
+        page.execute_script("$('form').attr('novalidate', true);")
+        click_button 'Final check'
+        expect(page).to have_text "Please provide the name and email of one representive for each location"
+      end
+
+    end
+
+
     it 'I can edit the representatives' do
       fill_in "locations[#{location.id}][name]", with: name
       fill_in "locations[#{location.id}][email]", with: email
