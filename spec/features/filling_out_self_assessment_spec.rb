@@ -20,7 +20,6 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
     let(:gender_pay_gap) { 0 }
     let(:reason_for_signup) { FFaker::Company.catch_phrase }
 
-
     before do
       sign_in user
       # First we need to launch the assessment
@@ -50,7 +49,7 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
         expect(page).to have_content('Yes')
         expect(page).to have_content('In progress')
         expect(page).to have_content('No') 
-        expect(page).to have_content("Don't know")
+        expect(page).to have_content("I don't know")
       end
 
 

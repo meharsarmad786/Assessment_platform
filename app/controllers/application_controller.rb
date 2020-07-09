@@ -1,6 +1,15 @@
 class ApplicationController < ActionController::Base
   before_action :authenticate_with_balrog! if ENV["BALROG"]
 
+  # Show rack-mini-profiler in review apps, or in any app if the current
+  # user is a developer
+  before_action do
+    if ENV["HEROKU_PR_NUMBER"].present? || current_user&.developer?
+      Rack::MiniProfiler.authorize_request
+    end
+  end
+
+
   protected
 
   # TODO: Might want to move all this employee stuff into a file.
@@ -25,5 +34,10 @@ class ApplicationController < ActionController::Base
 
   def authenticate_employee!
     redirect_to root_url, alert: 'You must be signed in as an employee of an organisation do that' unless current_employee
+  end
+
+  # So that Rollbar can report on either the user or the employee.
+  def current_rollbar_user
+    current_user || current_employee
   end
 end

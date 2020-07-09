@@ -45,6 +45,16 @@ gem 'postmark-rails'
 # Making magic (links)
 gem 'jwt'
 
+# Report errors
+gem 'rollbar'
+
+# rack-mini-profiler dependencies...
+gem 'memory_profiler'
+gem 'flamegraph'
+gem 'stackprof'
+# ...and the profiler
+gem 'rack-mini-profiler'
+
 group :development, :test do
   # Call 'byebug' anywhere in the code to stop execution and get a debugger console
   gem 'byebug', platforms: [:mri, :mingw, :x64_mingw]

@@ -51,6 +51,7 @@ RSpec.feature "Launching an assessment", type: :feature do
         fill_in placeholder: "London", currently_with: "", with: 'The Big Apple'
         click_button 'Continue'
         # Skip adding reps
+        expect(page).to have_content "Now let's think about completing the Self Assessment"
         choose 'representatives_no'
         click_button 'Final check'
         expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
@@ -63,6 +64,9 @@ RSpec.feature "Launching an assessment", type: :feature do
         fill_in placeholder: "London", with: 'The Big Smoke'
         click_link 'Add'
         fill_in placeholder: "London", currently_with: "", with: 'The Big Smoke'
+        click_button 'Continue'
+        expect(page).to have_text("You've provided multiple locations with the same name.")
+        first("input[placeholder='London']").fill_in with: 'The Big Apple'
         click_button 'Continue'
         # Skip adding reps
         choose 'representatives_no'

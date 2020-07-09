@@ -7,24 +7,17 @@
 
 }
 
-.self-assessment-radio-button {
+// Grey radio buttons that turn purple when they are checked.
+.grey-radio-button {
   input[type="radio"]:checked + label {
     @apply bg-purple-dark shadow-inner-radio;
   }
-}
 
-
-// Grey radio buttons that turn purple when they are checked.
-.grey-radio-button {
-  input[type="radio"]:checked + .radio-checked-purple {
-    @apply bg-purple-dark shadow-inner-radio;
-  }
-
-  input[type="radio"]:focus:not(:checked) + .radio-checked-purple {
+  input[type="radio"]:focus:not(:checked) + label {
     @apply bg-grey-main;
   }
 
-  input[type="radio"]:checked:focus + .radio-checked-purple {
+  input[type="radio"]:checked:focus + label {
     @apply bg-purple-darker;
   }
 }

@@ -1,9 +1,7 @@
+- content_for :page_header_right do
+  = link_to 'Sign out', destroy_user_session_path, method: :delete, class: 'button bg-black text-white'
+
 %div
-  -# TODO: This is just a test shortcut that needs to die.
-  - if @assessment
-    = link_to 'Employee assessment', employee_assessments_path(assessment_id: @assessment.id), method: :post, class: 'button green mb-8'
-
-
   %h1.title.text-3xl Welcome
 
   .grid.md:grid-cols-2.gap-6.lg:gap-8.mt-6
