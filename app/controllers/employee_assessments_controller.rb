@@ -1,3 +1,7 @@
+# Responsible for handling the Employee Assessments, which are created when an
+# employee signs up. Once they've completed the assessment, they are asked to
+# provide some demographic details and the assessment is then decoupled from the
+# employee to safeguard their anonymity.
 class EmployeeAssessmentsController < ApplicationController
   before_action :authenticate_employee!, :find_first_section
   before_action :find_assessment, only: [:new, :create]
@@ -17,7 +21,7 @@ class EmployeeAssessmentsController < ApplicationController
   # Updates the employee assessment with the employee's demographic details, as
   # as well as marking the submission as submitted.
   def update
-    unless fields_all_present
+    unless fields_all_present?
       flash.now[:alert] = 'Please complete all the questions'
       render :edit and return
     end
@@ -47,7 +51,7 @@ class EmployeeAssessmentsController < ApplicationController
       :religion, :parental_status, :disability, :belief_in_equal_opportunities)
   end
 
-  def fields_all_present
+  def fields_all_present?
     %w(sex gender sexuality religion parental_status disability
     belief_in_equal_opportunities).all? {|param| employee_assessment_params[param].present? }
   end
