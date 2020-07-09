@@ -46,11 +46,9 @@ class AssessmentsController < ApplicationController
     @locations = @organisation.locations
 
     unless @locations.any? &:has_temp_representative
-      puts 'hi'
       redirect_to new_self_assessment_path(@assessment) and return
     end
 
-    puts 'here'
     ActiveRecord::Base.transaction do
       @locations.each do |location|
         rep = User.find_or_initialize_by(email: location.temp_representative_email)
