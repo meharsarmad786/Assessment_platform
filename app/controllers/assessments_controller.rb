@@ -48,19 +48,16 @@ class AssessmentsController < ApplicationController
     if @locations.any? &:has_temp_representative?
       ActiveRecord::Base.transaction do
         @locations.each do |location|
-          rep = User.find_or_initialize_by(email: location.temp_representative_email)
+          rep = User.find_or_initialize_by email: location.temp_representative_email
           rep.name = location.temp_representative_name
 
-          # TODO: don't set users' password to 'password'! I _think_ this is
-          # covered by https://www.pivotaltracker.com/story/show/173332999, so
-          # leaving this hack for now.
           unless rep.persisted?
             password = Devise.friendly_token
-            rep.reset_password(password, password)
+            rep.reset_password password, password
           end
 
           rep.save!
-          location.update!(representative: rep)
+          location.update! representative: rep
         end
       end
     end
@@ -70,6 +67,9 @@ class AssessmentsController < ApplicationController
   rescue ActiveRecord::RecordInvalid => e
     Rollbar.error e, message: "Error creating reps for assessment #{@assessment.id}"
     flash.now[:alert] = "Oops, something went wrong. Please try again"
+
+    # set up the extra variable we need for the show action
+    @show_representatives = @locations.any? &:has_temp_representative?
     render :show and return
   end
 

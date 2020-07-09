@@ -17,4 +17,17 @@ RSpec.describe AssessmentsController do
       }.to change{ User.count }.by(1)
     end
   end
+
+  context 'if something goes wrong saving locations' do
+    before do
+      allow_any_instance_of(Location).
+        to receive(:update!).
+        and_raise(ActiveRecord::RecordInvalid)
+    end
+
+    it 'shows an error' do
+      post :launch, params: { id: assessment.id }
+      expect(flash.now[:alert]).to include('something went wrong')
+    end
+  end
 end
