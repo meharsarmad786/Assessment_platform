@@ -17,12 +17,12 @@ RSpec.feature "Launching an assessment", type: :feature do
       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
     end
 
-    it 'works, and takes you to start a self-assessment' do
+    it 'works, and takes you back to the dashboard' do
       choose 'location_no'
       choose 'departments_no'
       click_button 'Continue'
       click_link 'Launch self assessment'
-      expect(page).to have_content "Let's begin with some information about your organisation"
+      expect(page).to have_content "Welcome"
     end
 
     context 'choosing to add locations' do

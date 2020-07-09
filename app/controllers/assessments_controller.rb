@@ -45,25 +45,23 @@ class AssessmentsController < ApplicationController
   def launch
     @locations = @organisation.locations
 
-    unless @locations.any? &:has_temp_representative?
-      redirect_to new_self_assessment_path(@assessment) and return
-    end
+    if @locations.any? &:has_temp_representative?
+      ActiveRecord::Base.transaction do
+        @locations.each do |location|
+          rep = User.find_or_initialize_by(email: location.temp_representative_email)
+          rep.name = location.temp_representative_name
 
-    ActiveRecord::Base.transaction do
-      @locations.each do |location|
-        rep = User.find_or_initialize_by(email: location.temp_representative_email)
-        rep.name = location.temp_representative_name
+          # TODO: don't set users' password to 'password'! I _think_ this is
+          # covered by https://www.pivotaltracker.com/story/show/173332999, so
+          # leaving this hack for now.
+          unless rep.persisted?
+            password = Devise.friendly_token
+            rep.reset_password(password, password)
+          end
 
-        # TODO: don't set users' password to 'password'! I _think_ this is
-        # covered by https://www.pivotaltracker.com/story/show/173332999, so
-        # leaving this hack for now.
-        unless rep.persisted?
-          password = Devise.friendly_token
-          rep.reset_password(password, password)
+          rep.save!
+          location.update!(representative: rep)
         end
-
-        rep.save!
-        location.update!(representative: rep)
       end
     end
 
