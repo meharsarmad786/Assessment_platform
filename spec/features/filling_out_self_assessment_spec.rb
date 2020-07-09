@@ -47,6 +47,10 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
         click_link 'Add'
         fill_in placeholder: "London", currently_with: "", with: 'The Big Smoke'
         click_button 'Continue'
+        expect(page).to have_text("You've provided multiple locations with the same name.")
+        first("input[placeholder='London']").fill_in with: 'The Big Apple'
+        click_button 'Continue'
+        expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
         expect(page).to have_text('The Big Smoke').once
       end
 

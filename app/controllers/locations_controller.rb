@@ -26,6 +26,16 @@ class LocationsController < ApplicationController
         return
       end
 
+      # All the location names must be unique
+      unless locations.uniq.length == locations.length
+        flash.now[:alert] = "You've provided multiple locations with the same name."
+        @locations = locations.map do |name|
+          @organisation.locations.new(name: name)
+        end
+        render :new
+        return
+      end
+
       @locations = locations.map do |name|
         @organisation.locations.find_or_create_by(name: name)
       end
