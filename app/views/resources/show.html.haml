@@ -1,0 +1,13 @@
+.rounded-lg.bg-yellow-dark.leading-tight
+  .p-4.lg:p-8
+    %h1.text-red.font-bold.text-xl.lg:text-4xl{class: 'lg:w-1/2'}= @resource.title
+
+  .rounded-lg.bg-white.shadow-section-questions
+    .p-4.md:p-8
+      .mb-4.lg:mb-10
+        %p.font-semibold.md:text-lg.lg:text-xl= @resource.intro
+
+      - @resource.blocks.each_with_index do |block, i|
+        .mb-1
+          %span.text-2xl.lg:text-6xl.leading-none.text-red= i+1
+        %h2.text-lg.lg:text-2xl.font-bold= block.heading

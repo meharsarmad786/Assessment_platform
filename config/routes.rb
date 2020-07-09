@@ -31,6 +31,9 @@ Rails.application.routes.draw do
     end
   end
 
+  # E-learning resources
+  resources :resources, only: [:index, :show]
+
   devise_for :users, controllers: {
     confirmations: 'confirmations',
     registrations: 'registrations'
