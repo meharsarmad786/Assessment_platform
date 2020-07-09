@@ -6,18 +6,18 @@
     .flex-0
       = render 'application/header'
     .flex-1.flex.items-stretch
-      .hidden.xl:block.bg-red.max-w-xs.flex-1
-      .hidden.lg:block.bg-pink.max-w-xs.flex-1
-      .flex-grow.flex.flex-col.items-stretch
+      .hidden.lg:block.bg-red.max-w-xs.flex-1
+      .hidden.md:block.bg-pink.max-w-xs.flex-1
+      .flex.flex-col.items-stretch{class: 'md:w-3/5 lg:w-1/2'}
         .bg-blue-light-pastel
-          .p-10
+          .p-6.lg:p-10
             = render 'application/flash'
 
             = yield :top_content
         .bg-green.flex-1
-          .p-10
+          .p-6.lg:p-10
             = yield :bottom_content
-      .hidden.lg:block.bg-yellow-dark.max-w-xs.flex-1
-      .hidden.xl:block.bg-blue-dark-sky.max-w-xs.flex-1
+      .hidden.md:block.bg-yellow-dark.max-w-xs.flex-1
+      .hidden.lg:block.bg-blue-dark-sky.max-w-xs.flex-1
 
 
