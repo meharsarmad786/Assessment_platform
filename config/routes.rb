@@ -21,6 +21,9 @@ Rails.application.routes.draw do
   end
 
   resources :assessments, only: [:new, :create, :show] do
+    member do
+      post 'launch'
+    end
     resources :representatives, only: [:new, :create], module: 'assessments'
   end
   

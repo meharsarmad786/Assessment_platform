@@ -69,6 +69,20 @@ RSpec.feature "Adding representatives to an assessment", type: :feature , js: tr
       expect(page).to have_content new_name
       expect(page).to have_content new_email
     end
+
+    context 'launching the assessment' do
+      before do
+        fill_in "locations[#{location.id}][name]", with: name
+        fill_in "locations[#{location.id}][email]", with: email
+        click_button 'Final check'
+      end
+
+      it 'redirects me back to the dashboard' do
+        click_link 'Launch self assessment'
+        expect(current_path).to eq root_path
+        expect(page).to have_content "Successfully launched assessment"
+      end
+    end
   end
 
 end

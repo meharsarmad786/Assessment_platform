@@ -4,7 +4,7 @@ class Assessments::RepresentativesController < ApplicationController
   before_action :find_assessment, :find_organisation, :find_locations
 
   def new
-    @representatives_added = @locations.any? &:representative
+    @representatives_added = @locations.any? &:temp_representative_name
   end
 
   def create
@@ -19,28 +19,17 @@ class Assessments::RepresentativesController < ApplicationController
     end
 
     if params[:representatives] == 'yes'
-
       params[:locations].each do |id, rep|
         location = @locations.find(id)
         name = rep["name"]
         email = rep["email"]
 
-        user = User.find_or_initialize_by(email: email)
-        user.name = name
-
-        # TODO: don't set users' password to 'password'! I _think_ this is
-        # covered by https://www.pivotaltracker.com/story/show/173332999, so
-        # leaving this hack for now.
-        unless user.persisted?
-          password = Devise.friendly_token
-          user.reset_password(password, password)
-        end
-
-        user.save!
-        location.update!(representative: user)
+        # Set the temporary names and emails, we'll create the users once the
+        # assessment is launched.
+        location.update(temp_representative_name: name, temp_representative_email: email)
       end
 
-      if @locations.all? &:representative
+      if @locations.all?(&:temp_representative_name) && @locations.all?(&:temp_representative_email)
         # All is well, go to final check.
         redirect_to assessment_path(@assessment)
       else
