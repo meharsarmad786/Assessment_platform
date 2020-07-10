@@ -4,7 +4,7 @@ class Resource
   def self.all
     data = query <<~GRAPHQL
       {
-        resources: allResources {
+        resources: allResourceNews {
           title
           intro
           blocks {
@@ -22,8 +22,9 @@ class Resource
               attribution
             }
             ... on SectionHeadingRecord {
-              heading
               _modelApiKey
+              sectionNumber
+              heading
             }
             ... on VideoRecord {
               _modelApiKey

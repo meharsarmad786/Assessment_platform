@@ -5,9 +5,20 @@
   .rounded-lg.bg-white.shadow-section-questions
     .p-4.md:p-8
       .mb-4.lg:mb-10
-        %p.font-semibold.md:text-lg.lg:text-xl= @resource.intro
+        %p.font-semibold.md:text-lg.lg:text-xl= markdown(@resource.intro)
 
-      - @resource.blocks.each_with_index do |block, i|
-        .mb-1
-          %span.text-2xl.lg:text-6xl.leading-none.text-red= i+1
-        %h2.text-lg.lg:text-2xl.font-bold= block.heading
+      - @resource.blocks.each do |block|
+        .mb-2
+          - case block._model_api_key
+          - when 'section_heading'
+            = render 'resources/blocks/section_heading', block: block
+          - when 'section'
+            .markdown
+              = markdown(block.content)
+          - when 'bold_section'
+            .markdown.font-bold
+              = markdown(block.content)
+          - when 'image'
+            %p an image
+          - when 'video'
+            %p a video
