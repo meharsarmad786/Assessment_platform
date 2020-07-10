@@ -1,11 +1,11 @@
 class RepresentativeMailer < ApplicationMailer
 
-  def launch_self_assessment(email, location_id)
-    @email = email
+  def launch_self_assessment(location_id)
     @location = Location.find location_id
+    @representative = @location.representative
 
     mail(
-      to: @email,
+      to: @representative.email,
       subject: "GEC Self-Assessment for #{@location.name}"
     )
   end

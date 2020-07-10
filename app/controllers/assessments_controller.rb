@@ -66,9 +66,9 @@ class AssessmentsController < ApplicationController
 
     @locations.each do |location|
       # Skip sending an email to the person setting up the assessment; they are
-      # already confirmed!
+      # already confirmed
       next if location.representative == current_user
-      RepresentativeMailer.launch_self_assessment(location.representative.email, location.id).deliver_now
+      RepresentativeMailer.launch_self_assessment(location.id).deliver_now
     end
 
     redirect_to root_path, notice: "Successfully launched assessment"
