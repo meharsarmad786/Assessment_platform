@@ -1,2 +1,3 @@
 - @resources.each do |resource|
-  = resource.title
+  = link_to resource_path(resource.id) do
+    = resource.title
