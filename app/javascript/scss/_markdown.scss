@@ -1,18 +1,18 @@
 // Some basic styles for rendering markdown.
 // Adapted from https://github.com/tailwindcss/docs/issues/409
 .markdown {
-  @apply text-lg leading-normal;
+  @apply leading-snug;
   & > * + *,  & li + li, & li > p + p {
     @apply mt-6;
   }
   & strong {
-    @apply text-black font-bold;
-  }
-  & a {
     @apply text-black font-semibold;
   }
+  & a {
+    @apply text-blue-dark-sky underline font-medium;
+  }
   & strong a {
-    @apply font-bold;
+    @apply font-semibold;
   }
   & h2 {
     @apply leading-tight text-xl font-bold text-black mb-2 mt-10;
@@ -30,9 +30,19 @@
     @apply border-l-4 border-grey pl-4 italic;
   }
   & ul, & ol {
-    @apply pl-5;
-    @screen sm {
-      @apply pl-10;
+    li {
+      @apply mt-0;
+    }
+  }
+  // Custom green bullet points
+  & ul li::before {
+    content: "\2022";
+    @apply text-green text-xl font-black pr-2 leading-4;
+  }
+  & ol {
+    @apply pl-4;
+    li {
+      @apply list-decimal;
     }
   }
 }

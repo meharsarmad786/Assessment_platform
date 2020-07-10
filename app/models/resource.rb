@@ -28,6 +28,7 @@ class Resource
             }
             ... on VideoRecord {
               _modelApiKey
+              caption
               video {
                 title
                 url
@@ -35,6 +36,7 @@ class Resource
             }
             ... on ImageRecord {
               _modelApiKey
+              caption
               image {
                 url
                 title
