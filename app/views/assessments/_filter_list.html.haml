@@ -1,0 +1,9 @@
+-# This partials lists the names in the location or department collection passed in
+%span
+  - if filter_collection.any?
+    .text-sm.font-semibold.border-dotted.border-gray-400.border-b-2.pb-1.mb-2= filter_name.capitalize
+    - filter_collection.each do |f|
+      %p.font-bold= f.name
+  - else
+    .text-sm.font-semibold.pb-1.mb-2= "You haven't added any #{filter_name}"
+    .text-sm.font-semibold.pb-1.mb-2= "Click edit to add #{filter_name}"

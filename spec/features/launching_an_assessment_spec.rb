@@ -11,14 +11,14 @@ RSpec.feature "Launching an assessment", type: :feature do
 
     it 'choosing not to add locations or departments takes you to the final check page' do
       expect(page).to have_content 'Purchase assessment'
-      choose 'location_no'
+      choose 'locations_no'
       choose 'departments_no'
       click_button 'Continue'
       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
     end
 
     it 'works, and takes you back to the dashboard' do
-      choose 'location_no'
+      choose 'locations_no'
       choose 'departments_no'
       click_button 'Continue'
       click_link 'Launch self assessment'
@@ -27,7 +27,7 @@ RSpec.feature "Launching an assessment", type: :feature do
 
     context 'choosing to add locations' do
       before do
-        choose 'location_yes'
+        choose 'locations_yes'
         choose 'departments_no'
         click_button 'Continue'
       end
