@@ -62,6 +62,7 @@ module.exports = {
       },
       fontFamily: {
         sans: ['Raleway', 'sans-serif'],
+        number: ['Roboto', 'sans-serif']
       },
       boxShadow: {
         inner: 'inset 0 1px 2px 0 rgba(0, 0, 0, 0.2)',
@@ -109,6 +110,7 @@ module.exports = {
   // https://tailwindcss.com/docs/pseudo-class-variants/
   variants: { 
     backgroundColor: ['responsive', 'hover', 'focus', 'disabled'],
+    backgroundOpacity: ['responsive', 'hover', 'focus', 'disabled'],
     cursor: ['responsive', 'hover', 'focus', 'disabled']
   },
   plugins: [],

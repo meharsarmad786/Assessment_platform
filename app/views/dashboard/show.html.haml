@@ -2,10 +2,6 @@
   = link_to 'Sign out', destroy_user_session_path, method: :delete, class: 'button bg-black text-white'
 
 %div
-  -# TODO: This is just a test shortcut that needs to die.
-  - if @assessment
-    = link_to 'Employee assessment', employee_assessments_path(assessment_id: @assessment.id), method: :post, class: 'button green mb-8'
-
   %h1.title.text-3xl Welcome
 
   .grid.md:grid-cols-2.gap-6.lg:gap-8.mt-6
@@ -15,9 +11,15 @@
         Hi tester! The full sign-up journey isn't quite there yet, so for now
         you can just jump right in to launching an assessment.
       .text-center.md:text-left
-        = link_to new_assessment_path, class: 'button green capitalize text-base' do
-          Start assessment
-          = image_tag("icons/arrow-right-white.svg", class: "object-scale-down h-4 inline ml-2")
+        - if @assessment
+          = link_to new_self_assessment_path(assessment_id: @assessment.id), class: 'button green capitalize text-base' do
+            Start self assessment
+            = image_tag("icons/arrow-right-white.svg", class: "object-scale-down h-4 inline ml-2")
+
+        - else
+          = link_to new_assessment_path, class: 'button green capitalize text-base' do
+            Start assessment
+            = image_tag("icons/arrow-right-white.svg", class: "object-scale-down h-4 inline ml-2")
 
     = render 'card_container', classes: 'bg-blue-light-pastel' do
       .grid.md:grid-cols-2.gap-1.items-center

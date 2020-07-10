@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_07_07_155521) do
+ActiveRecord::Schema.define(version: 2020_07_09_105439) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -76,7 +76,11 @@ ActiveRecord::Schema.define(version: 2020_07_07_155521) do
     t.bigint "organisation_id", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.bigint "representative_id"
+    t.string "temp_representative_name"
+    t.string "temp_representative_email"
     t.index ["organisation_id"], name: "index_locations_on_organisation_id"
+    t.index ["representative_id"], name: "index_locations_on_representative_id"
   end
 
   create_table "organisations", force: :cascade do |t|
@@ -151,6 +155,7 @@ ActiveRecord::Schema.define(version: 2020_07_07_155521) do
     t.datetime "confirmation_sent_at"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.string "name"
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
@@ -161,6 +166,7 @@ ActiveRecord::Schema.define(version: 2020_07_07_155521) do
   add_foreign_key "employee_assessments", "employees"
   add_foreign_key "employees", "organisations"
   add_foreign_key "locations", "organisations"
+  add_foreign_key "locations", "users", column: "representative_id"
   add_foreign_key "organisations", "users", column: "owner_id"
   add_foreign_key "questions", "sections"
   add_foreign_key "self_assessments", "users"

@@ -25,8 +25,9 @@
       .border-t.border-grey.border-solid.px-1.md:px-4.py-3{id: "test-question-#{question.id}"}
         .flex.justify-between.items-center
           .flex.items-center
-            .w-5.md:w-8.text-right
-              %span.inline-block.w-5.h-5.leading-4.md:w-8.md:h-8.md:leading-7.text-center.rounded-full.text-xs.md:text-sm.border-1.border-grey.border.solid #{section.number}.#{question.number}
+            .w-5.md:w-8
+              .w-5.h-5.md:w-8.md:h-8.text-center.rounded-full.text-xs.md:text-sm.border-1.border-grey.border.solid.flex.items-center.justify-center.font-number.text-center
+                %div #{section.number}.#{question.number}
             %p.mr-3.ml-2.md:ml-3.md:mr-8.text-xs.md:text-base
               = question.title
 

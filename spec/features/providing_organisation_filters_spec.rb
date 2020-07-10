@@ -23,18 +23,20 @@ RSpec.describe 'Providing organisation filters', type: :feature do
     end
 
     it 'I can provide multiple locations', js: true do
-      expect(page).to have_content "First let's add the different branches or locations that you'd like to be able to view separately in your results."
+      expect(page).to have_content "First let's add the different branches or office locations that you'd like to be able to view separately in your results."
       fill_in placeholder: "London", with: 'The Big Smoke'
       click_link 'Add'
       fill_in placeholder: "London", currently_with: "", with: 'The Big Apple'
       click_button 'Continue'
+      choose 'representatives_no'
+      click_button 'Final check'
       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
       expect(page).to have_content 'The Big Smoke'
       expect(page).to have_content 'The Big Apple'
     end
 
     it 'I cannot provide multiple locations with the same name', js: true do
-      expect(page).to have_content "First let's add the different branches or locations that you'd like to be able to view separately in your results."
+      expect(page).to have_content "First let's add the different branches or office locations that you'd like to be able to view separately in your results."
       fill_in placeholder: "London", with: 'The Big Smoke'
       click_link 'Add'
       fill_in placeholder: "London", currently_with: "", with: 'The Big Smoke'
@@ -42,18 +44,24 @@ RSpec.describe 'Providing organisation filters', type: :feature do
       expect(page).to have_text("You've provided multiple locations with the same name.")
       first("input[placeholder='London']").fill_in with: 'The Big Apple'
       click_button 'Continue'
+      choose 'representatives_no'
+      click_button 'Final check'
       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
       expect(page).to have_text('The Big Smoke').once
     end
 
-    it 'I can edit a location' do
+    it 'I can edit a location', js: true do
       fill_in placeholder: "London", with: 'The Big Smoke'
       click_button 'Continue'
+      choose 'representatives_no'
+      click_button 'Final check'
       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
       expect(page).to have_content 'The Big Smoke'
       click_link 'Edit'
       fill_in placeholder: "London", with: 'The Big Apple'
       click_button 'Continue'
+      choose 'representatives_no'
+      click_button 'Final check'
       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
       expect(page).to have_content 'The Big Apple'
     end
@@ -61,7 +69,7 @@ RSpec.describe 'Providing organisation filters', type: :feature do
     it "I am told if I don't provied any locations" do
       click_button 'Continue'
       expect(page).to have_content "You wanted to view the results by office location, but you haven't added any locations here."
-      expect(page).to have_content "First let's add the different branches or locations that you'd like to be able to view separately in your results."
+      expect(page).to have_content "First let's add the different branches or office locations that you'd like to be able to view separately in your results."
     end
 
     it 'I can delete a location', js: true do
@@ -69,11 +77,15 @@ RSpec.describe 'Providing organisation filters', type: :feature do
       click_link 'Add'
       fill_in placeholder: "London", currently_with: "", with: 'The Big Apple'
       click_button 'Continue'
+      choose 'representatives_no'
+      click_button 'Final check'
       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
       expect(page).to have_content 'The Big Smoke'
       click_link 'Edit'
       first(:link, 'Delete').click
       click_button 'Continue'
+      choose 'representatives_no'
+      click_button 'Final check'
       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
       expect(page).to_not have_content 'The Big Smoke'
       expect(page).to have_content 'The Big Apple'
@@ -93,6 +105,8 @@ RSpec.describe 'Providing organisation filters', type: :feature do
       click_link 'Add'
       fill_in placeholder: "Marketing", currently_with: "", with: 'Sales'
       click_button 'Continue'
+      choose 'representatives_no'
+      click_button 'Final check'
       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
       expect(page).to have_content 'Finance'
       expect(page).to have_content 'Sales'
@@ -107,19 +121,25 @@ RSpec.describe 'Providing organisation filters', type: :feature do
       expect(page).to have_text("You've provided multiple departments with the same name.")
       first("input[placeholder='Marketing']").fill_in with: 'Sales'
       click_button 'Continue'
+      choose 'representatives_no'
+      click_button 'Final check'
       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
       expect(page).to have_text('Finance').once
       expect(page).to have_text('Sales').once
     end
 
-    it 'I can edit a department name' do
+    it 'I can edit a department name', js: true do
       fill_in placeholder: "Marketing", with: 'Finance'
       click_button 'Continue'
+      choose 'representatives_no'
+      click_button 'Final check'
       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
       expect(page).to have_content 'Finance'
       click_link 'Edit'
       fill_in placeholder: "Marketing", with: 'Sales'
       click_button 'Continue'
+      choose 'representatives_no'
+      click_button 'Final check'
       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
       expect(page).to have_content 'Sales'
     end
@@ -135,12 +155,16 @@ RSpec.describe 'Providing organisation filters', type: :feature do
       click_link 'Add'
       fill_in placeholder: "Marketing", currently_with: "", with: 'Sales'
       click_button 'Continue'
+      choose 'representatives_no'
+      click_button 'Final check'
       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
       expect(page).to have_content 'Finance'
       expect(page).to have_content 'Sales'
       click_link 'Edit'
       first(:link, 'Delete').click
       click_button 'Continue'
+      choose 'representatives_no'
+      click_button 'Final check'
       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
       expect(page).to_not have_content 'Finance'
       expect(page).to have_content 'Sales'
@@ -155,7 +179,7 @@ RSpec.describe 'Providing organisation filters', type: :feature do
     end
 
     it 'I can provide multiple locations and then multiple departments', js: true do
-      expect(page).to have_content "First let's add the different branches or locations that you'd like to be able to view separately in your results."
+      expect(page).to have_content "First let's add the different branches or office locations that you'd like to be able to view separately in your results."
       fill_in placeholder: "London", with: 'The Big Smoke'
       click_link 'Add'
       fill_in placeholder: "London", currently_with: "", with: 'The Big Apple'
@@ -165,6 +189,8 @@ RSpec.describe 'Providing organisation filters', type: :feature do
       click_link 'Add'
       fill_in placeholder: "Marketing", currently_with: "", with: 'Sales'
       click_button 'Continue'
+      choose 'representatives_no'
+      click_button 'Final check'
       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
       expect(page).to have_content 'The Big Smoke'
       expect(page).to have_content 'The Big Apple'

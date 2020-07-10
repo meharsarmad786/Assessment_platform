@@ -1,6 +1,6 @@
 %div.mb-4.w-40
-  .mx-auto.rounded-full.w-8.h-8.md:w-10.md:h-10.bg-purple-dark.shadow-emboss-dark-bg{ class: local_assigns[:unstarted] ? 'bg-grey-signup-steps-bg' : 'bg-purple-dark' }
-    .text-xs.md:text-sm.lg:text-base.leading-8.md:leading-10.text-white.font-medium.font-mono
+  .mx-auto.rounded-full.w-8.h-8.md:w-10.md:h-10.bg-purple-dark.shadow-emboss-dark-bg.flex.items-center.justify-center{ class: local_assigns[:unstarted] ? 'bg-grey-signup-steps-bg' : 'bg-purple-dark' }
+    .text-xs.md:text-sm.lg:text-base.text-white.font-medium.font-number
       = number
 
   .hidden.md:block{class: title.size < 15 ? 'md:px-5' : ''}

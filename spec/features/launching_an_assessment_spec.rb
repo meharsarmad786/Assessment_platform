@@ -9,7 +9,7 @@ RSpec.feature "Launching an assessment", type: :feature do
       visit new_assessment_path
     end
 
-    it 'selecting custom filters takes you to the final check page' do
+    it 'choosing not to add locations or departments takes you to the final check page' do
       expect(page).to have_content 'Purchase assessment'
       choose 'locations_no'
       choose 'departments_no'
@@ -17,12 +17,101 @@ RSpec.feature "Launching an assessment", type: :feature do
       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
     end
 
-    it 'works, and takes you to start a self-assessment' do
+    it 'works, and takes you back to the dashboard' do
       choose 'locations_no'
       choose 'departments_no'
       click_button 'Continue'
       click_link 'Launch self assessment'
-      expect(page).to have_content "Let's begin with some information about your organisation"
+      expect(page).to have_content "Welcome"
+    end
+
+    context 'choosing to add locations' do
+      before do
+        choose 'locations_yes'
+        choose 'departments_no'
+        click_button 'Continue'
+      end
+
+      it "I am told if I don't provide any locations" do
+        click_button 'Continue'
+        expect(page).to have_content "You wanted to view the results by office location, but you haven't added any locations here."
+        expect(page).to have_content "First let's add the different branches or office locations that you'd like to be able to view separately in your results."
+      end
+
+      it 'I then must choose my reps' do
+        fill_in placeholder: "London", with: 'The Big Smoke'
+        click_button 'Continue'
+        expect(page).to have_content "Now let's think about completing the Self Assessment"
+      end
+
+      it 'I can provide multiple locations', js: true do
+        expect(page).to have_content "First let's add the different branches or office locations that you'd like to be able to view separately in your results."
+        fill_in placeholder: "London", with: 'The Big Smoke'
+        click_link 'Add'
+        fill_in placeholder: "London", currently_with: "", with: 'The Big Apple'
+        click_button 'Continue'
+        # Skip adding reps
+        expect(page).to have_content "Now let's think about completing the Self Assessment"
+        choose 'representatives_no'
+        click_button 'Final check'
+        expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
+        expect(page).to have_content 'The Big Smoke'
+        expect(page).to have_content 'The Big Apple'
+      end
+
+      it 'I cannot provide multiple locations with the same name', js: true do
+        expect(page).to have_content "First let's add the different branches or office locations that you'd like to be able to view separately in your results."
+        fill_in placeholder: "London", with: 'The Big Smoke'
+        click_link 'Add'
+        fill_in placeholder: "London", currently_with: "", with: 'The Big Smoke'
+        click_button 'Continue'
+        expect(page).to have_text("You've provided multiple locations with the same name.")
+        first("input[placeholder='London']").fill_in with: 'The Big Apple'
+        click_button 'Continue'
+        # Skip adding reps
+        choose 'representatives_no'
+        click_button 'Final check'
+        expect(page).to have_text('The Big Smoke').once
+      end
+
+      it 'I can edit a location', js: true do
+        fill_in placeholder: "London", with: 'The Big Smoke'
+        click_button 'Continue'
+        # Skip adding reps
+        choose 'representatives_no'
+        click_button 'Final check'
+        expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
+        expect(page).to have_content 'The Big Smoke'
+        click_link 'Edit'
+        fill_in placeholder: "London", with: 'The Big Apple'
+        click_button 'Continue'
+        # Skip adding reps
+        choose 'representatives_no'
+        click_button 'Final check'
+        expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
+        expect(page).to have_content 'The Big Apple'
+      end
+
+      it 'I can delete a location', js: true do
+        fill_in placeholder: "London", with: 'The Big Smoke'
+        click_link 'Add'
+        fill_in placeholder: "London", currently_with: "", with: 'The Big Apple'
+        click_button 'Continue'
+        # Skip adding reps
+        choose 'representatives_no'
+        click_button 'Final check'
+        expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
+        expect(page).to have_content 'The Big Smoke'
+        click_link 'Edit'
+        first(:link, 'Delete').click
+        click_button 'Continue'
+        # Skip adding reps
+        choose 'representatives_no'
+        click_button 'Final check'
+        expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
+        expect(page).to_not have_content 'The Big Smoke'
+        expect(page).to have_content 'The Big Apple'
+      end
     end
   end
 
