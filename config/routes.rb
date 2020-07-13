@@ -36,6 +36,9 @@ Rails.application.routes.draw do
     end
   end
 
+  # E-learning resources
+  resources :resources, only: [:index, :show]
+
   resources :departments, only: [:new, :edit] do
     collection do
       post :bulk_modify
