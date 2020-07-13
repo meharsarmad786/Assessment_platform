@@ -11,7 +11,7 @@
         Hi tester! The full sign-up journey isn't quite there yet, so for now
         you can just jump right in to launching an assessment.
       .text-center.md:text-left
-        - if @assessment
+        - if @self_assessment_launched
           = link_to new_self_assessment_path(assessment_id: @assessment.id), class: 'button green capitalize text-base' do
             Start self assessment
             = image_tag("icons/arrow-right-white.svg", class: "object-scale-down h-4 inline ml-2")
@@ -34,8 +34,8 @@
         .hidden.md:block.md:ml-6.mx-auto.rounded-full.shadow-emboss-light-bg
           = image_tag 'badges/official-member-badge.png', alt: 'GEC official member badge', class: 'w-40 md:w-full'
 
-    = render 'card_container', classes: "#{@self_assessments.none? ? 'out-of-focus' : ''}" do
-      - if @self_assessments.any?
+    = render 'card_container', classes: "#{!@self_assessment_launched ? 'out-of-focus' : ''}" do
+      - if @self_assessment_launched && @self_assessments.any?
         %h2.title.text-xl.xl:text-2xl Here are your Self-Assessment results
         %p.mb-8.leading-5 Whilst your employees are completing their assessment take a look at your organisation results
         - @sections.each do |section|
@@ -84,7 +84,7 @@
             .rounded-full.bg-black.bg-opacity-5.h-full.w-full.flex
               .rounded-full.h-16.w-16.bg-white.self-end
 
-    - else
+    - if @self_assessment_launched
       = render 'card_container', classes: 'grey' do
         .overlay
         %h2.title.text-3xl.leading-tight Launch Employee Assessment

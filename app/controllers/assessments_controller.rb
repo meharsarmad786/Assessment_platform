@@ -8,7 +8,16 @@ class AssessmentsController < ApplicationController
   before_action :find_assessment, only: [:show, :launch]
 
   def new
-    @assessment = current_user.owner_of.assessments.new
+    current_assessment = current_user.owner_of.current_assessment
+
+    # TODO: at some point, we might mark assessments as complete so that users
+    # can set up another assessment.
+    if current_assessment && !current_assessment.in_state?(:setting_up)
+      redirect_to root_path, alert: 'You already have an assessment in progress'
+      return
+    end
+
+    @assessment = current_assessment || current_user.owner_of.assessments.new
   end
 
   def create

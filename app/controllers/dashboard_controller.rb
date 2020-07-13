@@ -9,6 +9,8 @@ class DashboardController < ApplicationController
 
     # At some point we should generic-ize this logic
     @assessment = current_user.owner_of&.current_assessment
+
+    @self_assessment_launched = @assessment&.in_state? :self_assessment_launched
     @employee_assessment_launched = @assessment&.in_state? :employee_assessment_launched
 
     @self_assessment_complete = current_user.self_assessments.submitted.exists?
