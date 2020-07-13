@@ -12,11 +12,10 @@
     = render 'card_container' do
       %h2.title.text-3xl Ready to jump in?
       %p.mb-8
-        Hi tester! The full sign-up journey isn't quite there yet, so for now
-        you can just jump right in to launching an assessment.
+        When you're ready, become a member and we'll help you get started with a Self Assessment
       .text-center.md:text-left
-        = link_to new_assessment_path, class: 'button green capitalize text-base' do
-          Start assessment
+        = link_to new_assessments_membership_path, class: 'button green capitalize text-base' do
+          Membership options
           = image_tag("icons/arrow-right-white.svg", class: "object-scale-down h-4 inline ml-2")
 
     = render 'card_container', classes: 'bg-blue-light-pastel' do

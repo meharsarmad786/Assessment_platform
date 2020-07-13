@@ -21,11 +21,12 @@ module.exports = {
           default: '#bababa',
           'light-bg': '#f7f8fa',
           'main-bg': '#edf1f3',
+          'medium-bg': '#e1e5e6',
           'nav': '#efefef',
           'main': '#cecece',
           'text': '#727070',
           'signup-steps-bg': '#c8d0d5',
-          'signup-steps-text': '#9caab2',
+          'signup-steps-text': '#9caab2'
         },
         red: {
           default: '#f9423a',

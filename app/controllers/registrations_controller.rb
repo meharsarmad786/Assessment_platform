@@ -1,5 +1,10 @@
 class RegistrationsController < Devise::RegistrationsController
 
+  def new
+    @no_of_employees = params[:no_of_employees]
+    super
+  end
+
   def create
     super
     # Don't show the user a flash message to say they're getting a confimation

@@ -24,12 +24,12 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
       before do
         sign_in user
         # First we need to launch the assessment
-        visit '/assessments/new'
+        visit '/assessments/filters/new'
         choose 'location_yes'
         choose 'departments_no'
         click_button 'Continue'
       end
-
+      
       it 'I can provide multiple locations', js: true do
         expect(page).to have_content "First let's add the different branches or locations that you'd like to be able to view separately in your results."
         fill_in placeholder: "London", with: 'The Big Smoke'
@@ -88,7 +88,7 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
     before do
       sign_in user
       # First we need to launch the assessment
-      visit '/assessments/new'
+      visit '/assessments/filters/new'
       choose 'location_no'
       choose 'departments_no'
       click_button 'Continue'
