@@ -63,7 +63,7 @@
       - @resources.each do |resource|
         = resource.title
 
-    - if @assessment_launched
+    - if @employee_assessment_launched
       = render 'card_container', classes: 'yellow' do
         .flex
           .pt-3.mr-5
@@ -99,7 +99,7 @@
           - if @self_assessment_complete
             -# TODO: Once we have Assessment records, we can make a call to
             -# AssessmentsController#create, until then...
-            = button_to "dashboard/launch_assessment" do
+            = button_to "dashboard/launch_employee_assessments" do
               .button.bg-white.shadow-emboss-light-bg.text-black.capitalize= "Launch Assessment"
           - else
             %button.button.white.capitalize.opacity-50{disabled: true}= 'Launch Assessment'

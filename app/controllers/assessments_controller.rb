@@ -74,6 +74,7 @@ class AssessmentsController < ApplicationController
       end
     end
 
+    @assessment.transition_to! :self_assessment_launched
     redirect_to root_path, notice: "Successfully launched assessment"
 
   rescue ActiveRecord::RecordInvalid => e

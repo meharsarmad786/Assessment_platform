@@ -6,7 +6,7 @@ RSpec.describe 'Launching the employee self-assessment', type: :feature do
     let!(:section) { FactoryBot.create :section, :representative, :with_questions }
 
     let(:submission) { FactoryBot.create :submission, :representative }
-    let(:assessment) { create(:assessment) }
+    let(:assessment) { FactoryBot.create :assessment, :self_assessment_launched }
     let(:user) { submission.result.user }
 
     before do

@@ -9,7 +9,7 @@ class DashboardController < ApplicationController
 
     # At some point we should generic-ize this logic
     @assessment = current_user.owner_of&.current_assessment
-    @assessment_launched = @assessment&.launched
+    @employee_assessment_launched = @assessment&.in_state? :employee_assessment_launched
 
     @self_assessment_complete = current_user.self_assessments.submitted.exists?
 
@@ -27,9 +27,9 @@ class DashboardController < ApplicationController
   # This action is still a lil' temporary; I'd like our assessments to have 
   # a state machine, but I was mid-work on the magic links when I was sorting
   # this out.
-  def launch_assessment
+  def launch_employee_assessments
     @assessment = current_user.owner_of&.current_assessment
-    @assessment.update!(launched: true)
+    @assessment.transition_to! :employee_assessment_launched
 
     redirect_to root_path
   end
