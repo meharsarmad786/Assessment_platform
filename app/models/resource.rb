@@ -4,17 +4,19 @@ class Resource
   def self.all
     data = query <<~GRAPHQL
       {
-        resources: allResourceNews #{resource_content}
+        resources: allResourceNews #{content_query_snippet}
       }
     GRAPHQL
 
     data.resources
   end
 
+  # Fetch a resource by its Dato model ID, which is a string. We get this when
+  # we query all the resources.
   def self.fetch_by_id(id)
     data = query <<~GRAPHQL
       {
-        resource: resourceNew(filter: { id: { eq: #{id}}}) #{resource_content}
+        resource: resourceNew(filter: { id: { eq: #{id}}}) #{content_query_snippet}
       }
     GRAPHQL
 
@@ -27,7 +29,7 @@ class Resource
     $datocms.query(query).data
   end
 
-  def self.resource_content
+  def self.content_query_snippet
     <<~GRAPHQL
       {
         id
