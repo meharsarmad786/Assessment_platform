@@ -1,21 +1,19 @@
 module PriceCalculator
-  # All numbers are in pence
-  MIN_COST = 30_000
-  MAX_COST = 4_500_000
-  # y = mx + c
-  # M is the lines gradient
-  M = 300
-  # C is the y-intercept
-  C = 27_000
+  # All constants are in pence
+  MIN_COST = 300 * 100
+  MAX_COST = 45_000 * 100
+  COST_PER_EMPLOYEE = (4_470.0 / 1_499) * 100
+  CONSTANT = (300 - 44_700.0 / 1_499) * 100
   
   def self.cost(number_of_employees)
-    p number_of_employees
-    if number_of_employees < 10
-      return MIN_COST
-    elsif number_of_employees > 15_000
+    if number_of_employees > 15_000
       return MAX_COST
+    elsif number_of_employees < 11
+      return MIN_COST
     else
-      return M * number_of_employees + C
+      calculated_cost = COST_PER_EMPLOYEE * number_of_employees + CONSTANT
+      # We round(-2) here to return a integer number of pounds in pence
+      return calculated_cost.round(-2)
     end
   end
 end
