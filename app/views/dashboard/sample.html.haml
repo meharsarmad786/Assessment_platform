@@ -34,6 +34,8 @@
 
     = render 'card_container', classes: 'out-of-focus' do
       %h2.title.text-lg Your eLearning modules will appear here
+      - if @resources_error.present?
+        .text-red= @resources_error
       - @resources.each do |resource|
         = resource.title
 
