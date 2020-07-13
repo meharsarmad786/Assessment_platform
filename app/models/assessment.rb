@@ -1,8 +1,21 @@
 class Assessment < ApplicationRecord
   belongs_to :organisation
 
-  has_many :submissions
+  has_many :assessment_transitions, autosave: false
 
+  has_many :submissions
   has_many :self_assessments, through: :submissions, source: :result, source_type: 'SelfAssessment'
   has_many :employee_assessments, through: :submissions, source: :result, source_type: 'EmployeeAssessment'
+
+  include Statesman::Adapters::ActiveRecordQueries[
+    transition_class: AssessmentTransition,
+    initial_state: :setting_up
+  ]
+
+  delegate :transition_to!, :transition_to, :current_state, :in_state?, to: :state_machine
+
+  def state_machine
+    @state_machine ||= AssessmentStateMachine.new(self, transition_class: AssessmentTransition)
+  end
+
 end

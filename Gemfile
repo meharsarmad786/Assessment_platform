@@ -25,6 +25,9 @@ gem 'jbuilder', '~> 2.7'
 # Use Active Storage variant
 # gem 'image_processing', '~> 1.2'
 
+# State machine for assessments
+gem 'statesman', '~> 7.1.0'
+
 gem "haml-rails", "~> 2.0"
 gem 'devise'
 

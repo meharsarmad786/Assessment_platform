@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_07_09_105439) do
+ActiveRecord::Schema.define(version: 2020_07_13_135803) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -24,6 +24,18 @@ ActiveRecord::Schema.define(version: 2020_07_09_105439) do
     t.bigint "submission_id", null: false
     t.index ["question_id"], name: "index_answers_on_question_id"
     t.index ["submission_id"], name: "index_answers_on_submission_id"
+  end
+
+  create_table "assessment_transitions", force: :cascade do |t|
+    t.string "to_state", null: false
+    t.text "metadata", default: "{}"
+    t.integer "sort_key", null: false
+    t.integer "assessment_id", null: false
+    t.boolean "most_recent", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["assessment_id", "most_recent"], name: "index_assessment_transitions_parent_most_recent", unique: true, where: "most_recent"
+    t.index ["assessment_id", "sort_key"], name: "index_assessment_transitions_parent_sort", unique: true
   end
 
   create_table "assessments", force: :cascade do |t|
@@ -45,6 +57,7 @@ ActiveRecord::Schema.define(version: 2020_07_09_105439) do
   create_table "employee_assessments", force: :cascade do |t|
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.integer "employee_id"
     t.integer "sex"
     t.integer "gender"
     t.integer "sexuality"
@@ -52,7 +65,6 @@ ActiveRecord::Schema.define(version: 2020_07_09_105439) do
     t.integer "parental_status"
     t.integer "disability"
     t.integer "belief_in_equal_opportunities"
-    t.integer "employee_id"
     t.index ["employee_id"], name: "index_employee_assessments_on_employee_id"
   end
 
@@ -162,6 +174,7 @@ ActiveRecord::Schema.define(version: 2020_07_09_105439) do
   end
 
   add_foreign_key "answers", "questions"
+  add_foreign_key "assessment_transitions", "assessments"
   add_foreign_key "departments", "organisations"
   add_foreign_key "employee_assessments", "employees"
   add_foreign_key "employees", "organisations"
