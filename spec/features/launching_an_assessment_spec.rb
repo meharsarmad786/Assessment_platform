@@ -9,6 +9,18 @@ RSpec.feature "Launching an assessment", type: :feature do
       visit new_assessment_path
     end
 
+    context 'with an assessment already in progress' do
+      let!(:assessment) { FactoryBot.create :assessment, :self_assessment_launched }
+
+      before do
+        assessment.organisation.update!(owner: user)
+      end
+
+      it 'does not let the user start another assessment' do
+        visit '/assessments/new'
+        expect(page).to have_content 'You already have an assessment in progress'
+      end
+    end
     it 'choosing not to add locations or departments takes you to the final check page' do
       expect(page).to have_content 'Purchase assessment'
       choose 'locations_no'
