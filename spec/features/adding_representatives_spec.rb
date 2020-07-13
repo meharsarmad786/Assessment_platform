@@ -7,7 +7,7 @@ RSpec.feature "Adding representatives to an assessment", type: :feature , js: tr
   before do
     sign_in user
     visit new_assessment_path
-    choose 'location_yes'
+    choose 'locations_yes'
     choose 'departments_no'
     click_button 'Continue'
     fill_in placeholder: "London", with: city

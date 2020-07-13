@@ -34,10 +34,17 @@ ActiveRecord::Schema.define(version: 2020_07_09_105439) do
     t.index ["organisation_id"], name: "index_assessments_on_organisation_id"
   end
 
+  create_table "departments", force: :cascade do |t|
+    t.string "name"
+    t.bigint "organisation_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["organisation_id"], name: "index_departments_on_organisation_id"
+  end
+
   create_table "employee_assessments", force: :cascade do |t|
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.integer "employee_id"
     t.integer "sex"
     t.integer "gender"
     t.integer "sexuality"
@@ -45,6 +52,7 @@ ActiveRecord::Schema.define(version: 2020_07_09_105439) do
     t.integer "parental_status"
     t.integer "disability"
     t.integer "belief_in_equal_opportunities"
+    t.integer "employee_id"
     t.index ["employee_id"], name: "index_employee_assessments_on_employee_id"
   end
 
@@ -83,6 +91,7 @@ ActiveRecord::Schema.define(version: 2020_07_09_105439) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.boolean "has_locations", default: false
+    t.boolean "has_departments"
     t.index ["owner_id"], name: "index_organisations_on_owner_id"
   end
 
@@ -153,6 +162,7 @@ ActiveRecord::Schema.define(version: 2020_07_09_105439) do
   end
 
   add_foreign_key "answers", "questions"
+  add_foreign_key "departments", "organisations"
   add_foreign_key "employee_assessments", "employees"
   add_foreign_key "employees", "organisations"
   add_foreign_key "locations", "organisations"

@@ -7,18 +7,26 @@
 
 }
 
-// Grey radio buttons that turn purple when they are checked.
+// Grey radio buttons that turn purple when they are checked. In some places it's
+// the label we colour in, in others we use the .radio-checked-purple class
+// because the label is elsewhere on the page.
 .grey-radio-button {
-  input[type="radio"]:checked + label {
-    @apply bg-purple-dark shadow-inner-radio;
+  input[type="radio"]:checked {
+    + label, + .radio-checked-purple {
+      @apply bg-purple-dark shadow-inner-radio;
+    }
   }
 
-  input[type="radio"]:focus:not(:checked) + label {
-    @apply bg-grey-main;
+  input[type="radio"]:focus:not(:checked) {
+    + label, + .radio-checked-purple {
+        @apply bg-grey-main;
+    }
   }
 
-  input[type="radio"]:checked:focus + label {
-    @apply bg-purple-darker;
+  input[type="radio"]:checked:focus {
+    + label, + .radio-checked-purple {
+      @apply bg-purple-darker;
+    }
   }
 }
 

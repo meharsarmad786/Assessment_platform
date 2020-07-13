@@ -18,7 +18,7 @@ class LocationsController < ApplicationController
     ActiveRecord::Base.transaction do
       @organisation.save!
 
-      # Extract the locations names from the params and filter away the empty strings
+      # Extract the location names from the params and filter away the empty strings
       locations = (params["locations"]&.values || []).filter(&:present?)
       if locations.empty?
         flash[:alert] = "You wanted to view the results by office location, but you haven't added any locations here."
@@ -42,7 +42,11 @@ class LocationsController < ApplicationController
       @organisation.locations = @locations
     end
 
-    redirect_to new_assessment_representative_path(@organisation.assessments.last)
+    if @organisation.has_departments
+      redirect_to new_department_path
+    else
+      redirect_to new_assessment_representative_path(@organisation.assessments.last)
+    end
   rescue StandardError => e
     flash[:alert] = e.message
     redirect_to new_location_url

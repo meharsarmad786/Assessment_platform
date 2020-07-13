@@ -22,10 +22,10 @@
           that you'd like to be able to view separately?
       .w-24
         %span.pr-1
-          = radio_button_tag 'location', :no, nil, required: true
-          = label_tag 'location_no', 'No'
-        = radio_button_tag 'location', :yes, false, required: true
-        = label_tag 'location_yes', 'Yes'
+          = radio_button_tag 'locations', :no, nil, required: true
+          = label_tag 'locations_no', 'No'
+        = radio_button_tag 'locations', :yes, false, required: true
+        = label_tag 'locations_yes', 'Yes'
 
     = render 'form_field' do
       .pr-2.md:pr-6{class: 'w-4/5'}
@@ -37,7 +37,7 @@
         %span.pr-1
           = radio_button_tag 'departments', :no, nil, required: true
           = label_tag 'departments_no', 'No'
-        = radio_button_tag 'location', :yes, false, disabled: true
+        = radio_button_tag 'departments', :yes, false, required: true
         = label_tag 'departments_yes', 'Yes'
 
     = button_tag type: 'submit', class: "button green px-8 mt-4 text-base" do
