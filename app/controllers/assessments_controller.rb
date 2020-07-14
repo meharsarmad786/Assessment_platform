@@ -17,13 +17,17 @@ class AssessmentsController < ApplicationController
       return
     end
 
-    @assessment = current_assessment || current_user.owner_of.assessments.new
+    @assessment = current_user.owner_of.assessments.new
   end
 
   def create
     ActiveRecord::Base.transaction do
       @organisation.save!
-      @assessment = @organisation.assessments.create!
+
+      # Don't create a new assessment if there's already one started
+      @assessment = @organisation.current_assessment || @organisation.assessments.new
+      @assessment.save!
+
       if !@assessment.persisted? && !@organisation.persisted?
         raise ActiveRecord::Rollback
       end
@@ -45,13 +49,7 @@ class AssessmentsController < ApplicationController
     @organisation.locations.destroy_all unless has_locations
     @organisation.departments.destroy_all unless has_departments
 
-    if has_locations
-      redirect_to new_location_path
-    elsif has_departments
-      redirect_to new_department_path
-    else
-      redirect_to assessment_path(@assessment)
-    end
+    redirect_to after_create_path
   end
 
   # This `show` page corresponds to the final check page, before a user launches
@@ -103,5 +101,15 @@ class AssessmentsController < ApplicationController
 
   def find_or_initialize_organisation
     @organisation = current_user.owner_of || current_user.build_owner_of
+  end
+
+  def after_create_path
+    if @assessment.organisation.has_locations
+      new_location_path
+    elsif @assessment.organisation.has_departments
+      new_department_path
+    else
+      assessment_path(@assessment)
+    end
   end
 end

@@ -21,6 +21,7 @@ RSpec.feature "Launching an assessment", type: :feature do
         expect(page).to have_content 'You already have an assessment in progress'
       end
     end
+
     it 'choosing not to add locations or departments takes you to the final check page' do
       expect(page).to have_content 'Purchase assessment'
       choose 'locations_no'
@@ -30,6 +31,19 @@ RSpec.feature "Launching an assessment", type: :feature do
     end
 
     it 'works, and takes you back to the dashboard' do
+      choose 'locations_no'
+      choose 'departments_no'
+      click_button 'Continue'
+      click_link 'Launch self assessment'
+      expect(page).to have_content "Welcome"
+    end
+
+    it 'can return to finish setting up an abandoned assessment' do
+      choose 'locations_no'
+      choose 'departments_no'
+      click_button 'Continue'
+      visit '/'
+      click_link 'Start assessment'
       choose 'locations_no'
       choose 'departments_no'
       click_button 'Continue'
