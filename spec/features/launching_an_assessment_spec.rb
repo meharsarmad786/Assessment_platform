@@ -39,16 +39,16 @@ RSpec.feature "Launching an assessment", type: :feature do
       end
 
       it 'I then must choose my reps' do
-        fill_in placeholder: "London", with: 'The Big Smoke'
+        fill_in placeholder: "e.g. London", with: 'The Big Smoke'
         click_button 'Continue'
         expect(page).to have_content "Now let's think about completing the Self Assessment"
       end
 
       it 'I can provide multiple locations', js: true do
         expect(page).to have_content "First let's add the different branches or office locations that you'd like to be able to view separately in your results."
-        fill_in placeholder: "London", with: 'The Big Smoke'
+        fill_in placeholder: "e.g. London", with: 'The Big Smoke'
         click_link 'Add'
-        fill_in placeholder: "London", currently_with: "", with: 'The Big Apple'
+        fill_in placeholder: "e.g. London", currently_with: "", with: 'The Big Apple'
         click_button 'Continue'
         # Skip adding reps
         expect(page).to have_content "Now let's think about completing the Self Assessment"
@@ -61,12 +61,12 @@ RSpec.feature "Launching an assessment", type: :feature do
 
       it 'I cannot provide multiple locations with the same name', js: true do
         expect(page).to have_content "First let's add the different branches or office locations that you'd like to be able to view separately in your results."
-        fill_in placeholder: "London", with: 'The Big Smoke'
+        fill_in placeholder: "e.g. London", with: 'The Big Smoke'
         click_link 'Add'
-        fill_in placeholder: "London", currently_with: "", with: 'The Big Smoke'
+        fill_in placeholder: "e.g. London", currently_with: "", with: 'The Big Smoke'
         click_button 'Continue'
         expect(page).to have_text("You've provided multiple locations with the same name.")
-        first("input[placeholder='London']").fill_in with: 'The Big Apple'
+        first("input[placeholder='e.g. London']").fill_in with: 'The Big Apple'
         click_button 'Continue'
         # Skip adding reps
         choose 'representatives_no'
@@ -75,7 +75,7 @@ RSpec.feature "Launching an assessment", type: :feature do
       end
 
       it 'I can edit a location', js: true do
-        fill_in placeholder: "London", with: 'The Big Smoke'
+        fill_in placeholder: "e.g. London", with: 'The Big Smoke'
         click_button 'Continue'
         # Skip adding reps
         choose 'representatives_no'
@@ -83,7 +83,7 @@ RSpec.feature "Launching an assessment", type: :feature do
         expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
         expect(page).to have_content 'The Big Smoke'
         click_link 'Edit'
-        fill_in placeholder: "London", with: 'The Big Apple'
+        fill_in placeholder: "e.g. London", with: 'The Big Apple'
         click_button 'Continue'
         # Skip adding reps
         choose 'representatives_no'
@@ -93,9 +93,9 @@ RSpec.feature "Launching an assessment", type: :feature do
       end
 
       it 'I can delete a location', js: true do
-        fill_in placeholder: "London", with: 'The Big Smoke'
+        fill_in placeholder: "e.g. London", with: 'The Big Smoke'
         click_link 'Add'
-        fill_in placeholder: "London", currently_with: "", with: 'The Big Apple'
+        fill_in placeholder: "e.g. London", currently_with: "", with: 'The Big Apple'
         click_button 'Continue'
         # Skip adding reps
         choose 'representatives_no'

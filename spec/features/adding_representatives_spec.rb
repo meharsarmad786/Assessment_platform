@@ -10,7 +10,7 @@ RSpec.feature "Adding representatives to an assessment", type: :feature , js: tr
     choose 'locations_yes'
     choose 'departments_no'
     click_button 'Continue'
-    fill_in placeholder: "London", with: city
+    fill_in placeholder: "e.g. London", with: city
     click_button 'Continue'
   end
 
