@@ -18,8 +18,8 @@ class RegistrationsController < Devise::RegistrationsController
     @num_of_respondents = params[:num_of_respondents].to_i
 
     ActiveRecord::Base.transaction do
-      # A lot of the code below has been lifted out of Devise
-      # `resource` in this method is a User
+      # A lot of the code below has been lifted out of Devise.
+      # `resource` in this method is a new User.
       build_resource(sign_up_params)
       
       resource.save
