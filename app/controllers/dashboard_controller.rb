@@ -27,6 +27,8 @@ class DashboardController < ApplicationController
     @self_assessments = SelfAssessment.submitted
     @self_assessment_overview = SelfAssessmentOverview.new @self_assessments
 
+    render 'self_assessment_launched' and return if @self_assessment_launched
+
     @employee_assessment_launched = @assessment&.in_state? :employee_assessment_launched
 
     if current_user.owner_of.present?

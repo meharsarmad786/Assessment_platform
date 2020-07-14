@@ -19,15 +19,16 @@
               .-mx-1.text-xs.text-grey.mb-1.md:hidden= t("progress_value.chosen_option.#{option}")
               = render "radio_button", i: question.id, value: option, selected: question.answer_value == value
 
-    .flex.justify-between.flex-row-reverse
+    .flex.justify-between.flex-row-reverse.py-5
       - if @section.number == @total_sections
-        = button_tag type: 'submit', class: " inline-block px-12 py-5 mb-5 mt-5 rounded-xmd bg-purple-dark capitalize shadow-emboss text-white text-lg" do
+        = button_tag type: 'submit', class: "button bg-purple-dark text-white lg:text-lg lg:px-10 lg:py-5" do
           Submit Assessment
       - else
-        = button_tag type: 'submit', class: " inline-block px-12 py-5 mb-5 mt-5 rounded-xmd bg-green capitalize shadow-emboss text-white text-lg" do
+        = button_tag type: 'submit', class: "button green lg:text-lg lg:px-10 lg:py-5" do
           Next
-          = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-6 inline ml-2")
+          = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 lg:h-5 inline ml-2")
+
       - if @section.number > 1
-        = link_to self_assessment_section_url(@self_assessment, @section.number - 1), class: "inline-block px-12 py-5 mb-5 mt-5 rounded-xmd bg-grey capitalize shadow-emboss text-white text-opacity-25 text-lg" do
-          = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-6 transform rotate-180 inline mr-2 opacity-25")
+        = link_to self_assessment_section_url(@self_assessment, @section.number - 1), class: "button bg-grey text-white lg:text-lg lg:px-10 lg:py-5" do
+          = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 lg:h-5 transform rotate-180 inline mr-2")
           Back

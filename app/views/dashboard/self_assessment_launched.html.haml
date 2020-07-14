@@ -41,7 +41,7 @@
             .inline-block.mt-4.mx-auto.rounded-full.shadow-emboss-light-bg
               = image_tag 'badges/official-member-badge.png', alt: 'GEC official member badge', class: 'w-40 md:w-full'
           .text-center.md:text-left
-            = link_to 'Your mark explained', nil, class: 'button white small disabled mt-6 text-xs'
+            = link_to 'Your mark explained', nil, class: 'button white small disabled mt-6 text-xs shadow-emboss-light-bg'
         .hidden.md:block.md:ml-6.mx-auto.rounded-full.shadow-emboss-light-bg
           = image_tag 'badges/official-member-badge.png', alt: 'GEC official member badge', class: 'w-40 md:w-full'
 
@@ -73,6 +73,6 @@
           -# TODO: Once we have Assessment records, we can make a call to
           -# AssessmentsController#create, until then...
           = button_to "dashboard/launch_employee_assessments" do
-            .button.bg-white.shadow-emboss-light-bg.text-black.capitalize= "Launch Assessment"
+            .button.white.shadow-emboss-light-bg= "Launch Assessment"
         - else
           %button.button.white.capitalize.opacity-50{disabled: true}= 'Launch Assessment'

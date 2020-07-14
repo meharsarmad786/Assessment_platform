@@ -4,7 +4,7 @@
 @tailwind base;
 
 .title {
-  @apply text-black font-bold mb-5 leading-6;
+  @apply text-black font-bold mb-5 leading-tight;
 }
 
 .button {
@@ -16,7 +16,7 @@
     @apply bg-black text-white;
   }
   &.white {
-    @apply bg-white shadow-emboss-light-bg text-gray-500;
+    @apply bg-white text-black;
   }
   &.disabled {
     @apply text-opacity-50;
@@ -66,6 +66,10 @@
 
 .bg-gradient-orange {
   background-image: linear-gradient(#fad142, #ff7e00);
+}
+
+.bg-gradient-orange-dark {
+  background-image: linear-gradient(#fba54b, #ff8301);
 }
 
 .bg-gradient-red {
