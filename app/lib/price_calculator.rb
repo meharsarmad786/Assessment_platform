@@ -1,3 +1,4 @@
+# Handles price calculations
 module PriceCalculator
   # All constants are in pence
   MIN_COST = 300 * 100
@@ -5,6 +6,8 @@ module PriceCalculator
   COST_PER_EMPLOYEE = (4_470.0 / 1_499) * 100
   CONSTANT = (300 - 44_700.0 / 1_499) * 100
   
+  # This method returns the cost for a GEC membership.
+  # Takes an integer for the number_of_employees at the organisation.
   def self.cost(number_of_employees)
     if number_of_employees > 15_000
       return MAX_COST

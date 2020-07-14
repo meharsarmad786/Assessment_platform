@@ -24,6 +24,7 @@ class MembershipsController < ApplicationController
     redirect_to new_user_registration_path(num_of_respondents: num_of_respondents)
   end
   
+  # Custom path for estimating the cost of a GEC membership.
   def calculate_cost
     number_of_respondents = params[:num_of_respondents].to_i
     cost = PriceCalculator.cost(number_of_respondents)
