@@ -26,8 +26,8 @@
       - else
         = button_tag type: 'submit', class: " inline-block px-12 py-5 mb-5 mt-5 rounded-xmd bg-green capitalize shadow-emboss text-white text-lg" do
           Next
-          = image_tag("icons/arrow-right-white.svg", class: "object-scale-down h-6 inline ml-2")
+          = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-6 inline ml-2")
       - if @section.number > 1
         = link_to self_assessment_section_url(@self_assessment, @section.number - 1), class: "inline-block px-12 py-5 mb-5 mt-5 rounded-xmd bg-grey capitalize shadow-emboss text-white text-opacity-25 text-lg" do
-          = image_tag("icons/arrow-right-white.svg", class: "object-scale-down h-6 transform rotate-180 inline mr-2 opacity-25")
+          = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-6 transform rotate-180 inline mr-2 opacity-25")
           Back

@@ -14,12 +14,12 @@
         - if @self_assessment_launched
           = link_to new_self_assessment_path(assessment_id: @assessment.id), class: 'button green capitalize text-base' do
             Start self assessment
-            = image_tag("icons/arrow-right-white.svg", class: "object-scale-down h-4 inline ml-2")
+            = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
 
         - else
           = link_to new_assessment_path, class: 'button green capitalize text-base' do
             Start assessment
-            = image_tag("icons/arrow-right-white.svg", class: "object-scale-down h-4 inline ml-2")
+            = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
 
     = render 'card_container', classes: 'bg-blue-light-pastel' do
       .grid.md:grid-cols-2.gap-1.items-center
@@ -49,7 +49,7 @@
 
         = link_to results_path, class: 'button black mt-8 text-md' do
           View full results
-          = image_tag("icons/arrow-right-white.svg", class: "object-scale-down h-4 inline ml-2")
+          = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
 
       - else
         %h2.title.text-lg
@@ -103,6 +103,6 @@
             -# TODO: Once we have Assessment records, we can make a call to
             -# AssessmentsController#create, until then...
             = button_to "dashboard/launch_employee_assessments" do
-              .button.bg-white.shadow-emboss-light-bg.text-black.capitalize= "Launch Assessment"
+              .button.white.shadow-emboss-light-bg= "Launch Assessment"
           - else
             %button.button.white.capitalize.opacity-50{disabled: true}= 'Launch Assessment'
