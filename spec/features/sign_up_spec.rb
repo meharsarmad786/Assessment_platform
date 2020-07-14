@@ -72,4 +72,33 @@ RSpec.describe 'Signup', type: :feature do
       expect(element).to have_content number_of_respondents
     end
   end
+
+  context "if I fail to sign up properly" do
+    let(:number_of_respondents) { 12 }
+
+    before do
+      visit  '/'
+      click_link 'Membership options'
+      fill_in 'num_of_respondents', with: number_of_respondents
+      click_button 'Continue'
+      fill_in 'user_email', with: email
+      fill_in 'user_password', with: password
+      fill_in 'user_password_confirmation', with: 'Not the password'
+      click_button 'Send confirmation'
+    end
+
+    it 'I am shown an appropriate error message' do
+      expect(page).to have_content 'Great!'
+      expect(page).to have_content "Password confirmation doesn't match Password"
+    end
+
+    it 'I can retry' do
+      expect(page).to have_content 'Great!'
+      fill_in 'user_password', with: password
+      fill_in 'user_password_confirmation', with: password
+      click_button 'Send confirmation'
+      expect(page).to have_content 'A message with a confirmation link has been sent to your email address. Please follow the link to activate your account'
+      expect(current_path).to eq confirm_email_path
+    end
+  end
 end

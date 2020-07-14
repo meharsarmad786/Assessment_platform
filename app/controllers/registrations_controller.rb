@@ -15,10 +15,11 @@ class RegistrationsController < Devise::RegistrationsController
   # - Finally, if creates a new assessment for that org with the number of
   #   respondents from the params.
   def create
-    num_of_respondents = params[:num_of_respondents].to_i
-    new_user_email = params[:user][:email].downcase.strip
+    @num_of_respondents = params[:num_of_respondents].to_i
 
     ActiveRecord::Base.transaction do
+      # A lot of the code below has been lifted out of Devise
+      # `resource` in this method is a User
       build_resource(sign_up_params)
       
       resource.save
@@ -34,22 +35,18 @@ class RegistrationsController < Devise::RegistrationsController
       else
         clean_up_passwords resource
         set_minimum_password_length
-        respond_with resource
-        # TODO: Fix this so that the error message is displayed the form has
-        # the num_of_respondents.
-        # redirect_to new_user_registration_path(num_of_respondents: num_of_respondents)
+        render :new
         return
       end
 
-      new_user = User.find_by(email: new_user_email)
-      @organisation = new_user.build_owner_of
+      @organisation = resource.build_owner_of
       @organisation.save!
 
-      @assessment = @organisation.assessments.create!(num_of_respondents: num_of_respondents)
+      @assessment = @organisation.assessments.create!(num_of_respondents: @num_of_respondents)
     end
 
     if @assessment.errors.any? || @organisation.errors.any?
-      redirect_to new_user_registration_path(num_of_respondents: num_of_respondents)
+      redirect_to new_user_registration_path(num_of_respondents: @num_of_respondents)
       return
     end
   end
