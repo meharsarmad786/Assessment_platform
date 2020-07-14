@@ -9,6 +9,11 @@ class RegistrationsController < Devise::RegistrationsController
     super
   end
 
+  # This method does a lot.
+  # - It creates a new user.
+  # - Then it creates a new organisation for that user.
+  # - Finally, if creates a new assessment for that org with the number of
+  #   respondents from the params.
   def create
     num_of_respondents = params[:num_of_respondents].to_i
     new_user_email = params[:user][:email].downcase.strip
@@ -30,10 +35,8 @@ class RegistrationsController < Devise::RegistrationsController
         clean_up_passwords resource
         set_minimum_password_length
         respond_with resource
-        # TODO: Fix this so that the error message is returned to the user with
-        # the num_of_respondents
-        # 
-        # num_of_respondents: num_of_respondents
+        # TODO: Fix this so that the error message is displayed the form has
+        # the num_of_respondents.
         # redirect_to new_user_registration_path(num_of_respondents: num_of_respondents)
         return
       end

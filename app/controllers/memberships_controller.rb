@@ -1,3 +1,5 @@
+# Responsible for capturing the number of new respondents and presenting the
+# cost to the user.
 class MembershipsController < ApplicationController
   def new; end
   
