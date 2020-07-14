@@ -34,6 +34,8 @@ class DashboardController < ApplicationController
     if current_user.owner_of.present?
       @new_magic_link_url = new_magic_link_url(current_user.owner_of)
     end
+
+    render 'employee_assessment_launched' and return if @employee_assessment_launched
   end
 
   # This action is still a lil' temporary; I'd like our assessments to have 

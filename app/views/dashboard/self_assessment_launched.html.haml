@@ -7,45 +7,15 @@
   .grid.md:grid-cols-2.gap-6.lg:gap-8.mt-6
     - if !@self_assessment_complete
       .grid.md:grid-rows-2.gap-6.lg:gap-8
-        = render 'card_container', classes: 'out-of-focus' do
-          %h2.title.text-lg
-            Your results will appear here once you have completed your assessments
-          %ol
-            - @sections.limit(5).each_with_index do |section|
-              = render 'result_sample', number: section.number, title: section.title
-
-        = render 'card_container', classes: 'out-of-focus' do
-          %h2.title.text-lg Your eLearning modules will appear here
-          - @resources.each do |resource|
-            = resource.title
+        = render 'results_sample'
+        = render 'resources_sample'
 
     - else
-      = render 'card_container' do
-        %h2.title.text-xl.xl:text-2xl Here are your Self-Assessment results
-        %p.mb-8.leading-5.text-sm.md:text-base Whilst your employees are completing their assessment take a look at your organisation results
-        - @sections.each do |section|
-          .border-dotted.border-b-2.flex.justify-between
-            %p.font-semibold.py-1.flex-grow.pr-4.text-xs.md:text-base #{section.number}. #{section.title}
-            .flex-shrink.flex.justify-between.items-center
-              - ProgressValue.chosen_options.each do |answer, enum_value|
-                = render 'section_score',
-                    colour: colour_for(answer),
-                    score: @self_assessment_overview.overall_score_for(section, enum_value)
-
-        = link_to results_path, class: 'button black mt-8 text-md' do
-          View full results
-          = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
+      = render 'self_assessment_results'
 
     .grid.md:grid-rows-2.gap-6.lg:gap-8
       - if !@self_assessment_complete
-        = render 'card_container', classes: 'bg-gradient-orange-dark' do
-          %h2.title.text-2xl.md:text-3xl Organisation Self-Assessment
-          %p.mb-8
-            Before you are able to launch the employee assessment you need to complete your self-assessment
-          .text-center.md:text-left
-            = link_to new_self_assessment_path(assessment_id: @assessment.id), class: 'button white text-base py-4 shadow-emboss-dark-bg' do
-              Complete self-assessment
-              = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
+        = render 'complete_self_assessment_cta'
 
         = render 'card_container', classes: 'grey' do
           %h2.title.text-2xl.md:text-3xl Launch Employee Assessment
@@ -59,22 +29,12 @@
         = render 'card_container', classes: 'grey' do
           %h2.title.text-2xl.md:text-3xl Launch Employee Assessment
           %p.mb-8.text-black
-            - if @self_assessment_complete
-              You've completed your Self Assessment. Now you can send your
-              employees theirs!
-            - else
-              You will be able to launch your Employee Assessment once you have
-              completed your Self Assessment.
+            You've completed your Self Assessment. Now you can send your
+            employees theirs!
           .text-center.md:text-left
-            - if @self_assessment_complete
-              -# TODO: Once we have Assessment records, we can make a call to
-              -# AssessmentsController#create, until then...
-              = button_to "dashboard/launch_employee_assessments" do
-                .button.white.shadow-emboss-light-bg= "Launch Assessment"
-            - else
-              %button.button.white.capitalize.opacity-50{disabled: true}= 'Launch Assessment'
+            -# TODO: Once we have Assessment records, we can make a call to
+            -# AssessmentsController#create, until then...
+            = button_to "dashboard/launch_employee_assessments" do
+              .button.white.shadow-emboss-light-bg= "Launch Assessment"
 
-        = render 'card_container', classes: 'out-of-focus' do
-          %h2.title.text-lg Your eLearning modules will appear here
-          - @resources.each do |resource|
-            = resource.title
+        = render 'resources_sample'
