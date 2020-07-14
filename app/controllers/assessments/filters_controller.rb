@@ -5,25 +5,14 @@ module Assessments
   class FiltersController < ApplicationController
     layout 'application'
     before_action :authenticate_user!
-    before_action :find_or_initialize_organisation
+    before_action :find_organisation
 
     def new
       @assessment = current_user.owner_of.assessments.last
     end
 
-    def create
-      ActiveRecord::Base.transaction do
-        @organisation.save!
-        @assessment = @organisation.assessments.create!
-        if !@assessment.persisted? && !@organisation.persisted?
-          raise ActiveRecord::Rollback
-        end
-      end
-
-      if @assessment.errors.any? || @organisation.errors.any?
-        render :new
-        return
-      end
+    def update
+      @assessment = @organisation.assessments.last
 
       if params['location'] == 'yes'
         @organisation.update(has_locations: true)
@@ -43,8 +32,8 @@ module Assessments
 
     private
 
-    def find_or_initialize_organisation
-      @organisation = current_user.owner_of || current_user.build_owner_of
+    def find_organisation
+      @organisation = current_user.owner_of
     end
   end
 end

@@ -35,7 +35,7 @@
         %p @#{@assessment.organisation.domain}
       .md:flex-1
         %p.mb-1 Number of respondents
-        %p Unlimited
+        %p#test-num-of-respondents= @assessment.num_of_respondents
 
   = link_to new_self_assessment_path(assessment_id: @assessment.id), class: "button green px-8 mt-4 text-base" do
     Launch self assessment

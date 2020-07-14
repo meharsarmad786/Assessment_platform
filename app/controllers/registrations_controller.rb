@@ -1,15 +1,54 @@
 class RegistrationsController < Devise::RegistrationsController
 
   def new
-    @no_of_employees = params[:no_of_employees]
+    @num_of_respondents = params[:num_of_respondents].to_i
+    if @num_of_respondents < 1
+      redirect_to new_assessments_membership_path
+      return
+    end
     super
   end
 
   def create
-    super
-    # Don't show the user a flash message to say they're getting a confimation
-    # email, since we take them to a special page to tell them that already.
-    flash.delete(:notice)
+    num_of_respondents = params[:num_of_respondents].to_i
+    new_user_email = params[:user][:email].downcase.strip
+
+    ActiveRecord::Base.transaction do
+      build_resource(sign_up_params)
+      
+      resource.save
+      yield resource if block_given?
+      if resource.persisted?
+        if resource.active_for_authentication?
+          sign_up(resource_name, resource)
+          respond_with resource, location: after_sign_up_path_for(resource)
+        else
+          expire_data_after_sign_in!
+          respond_with resource, location: after_inactive_sign_up_path_for(resource)
+        end
+      else
+        clean_up_passwords resource
+        set_minimum_password_length
+        respond_with resource
+        # TODO: Fix this so that the error message is returned to the user with
+        # the num_of_respondents
+        # 
+        # num_of_respondents: num_of_respondents
+        # redirect_to new_user_registration_path(num_of_respondents: num_of_respondents)
+        return
+      end
+
+      new_user = User.find_by(email: new_user_email)
+      @organisation = new_user.build_owner_of
+      @organisation.save!
+
+      @assessment = @organisation.assessments.create!(num_of_respondents: num_of_respondents)
+    end
+
+    if @assessment.errors.any? || @organisation.errors.any?
+      redirect_to new_user_registration_path(num_of_respondents: num_of_respondents)
+      return
+    end
   end
 
   # Interstital page we show to users after they've entered their email, but

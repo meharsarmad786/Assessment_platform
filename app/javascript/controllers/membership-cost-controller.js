@@ -19,7 +19,7 @@ export default class extends Controller {
     this._hideMinNumOfEmployeesMessage();
 
     // Fetch the cost of the membership
-    const params = { no_of_employees: numberOfEmployees };
+    const params = { num_of_respondents: numberOfEmployees };
     const response = await fetch("/assessments/memberships/calculate_cost.json", {
       method: "POST", 
       headers: {

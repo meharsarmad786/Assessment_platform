@@ -7,7 +7,7 @@
   .my-6
     = form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: 'devise-form' }) do |f|
       = render "devise/shared/error_messages", resource: resource
-      = f.hidden_field :no_of_employees, value: @no_of_employees
+      = hidden_field_tag :num_of_respondents, @num_of_respondents
       .field
         = f.label :email, class: 'sr-only'
         = f.email_field :email, autofocus: true, autocomplete: "off", placeholder: 'Email'

@@ -21,7 +21,7 @@ Rails.application.routes.draw do
   end
 
   namespace :assessments do
-    resources :filters, only: [:new, :create, :show]
+    resources :filters, only: [:new, :update, :show]
     resources :memberships, only: [:new, :create] do
       collection do
         post :calculate_cost

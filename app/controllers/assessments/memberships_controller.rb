@@ -4,27 +4,27 @@ module Assessments
     def new; end
     
     def create
-      no_of_employees_string = params[:no_of_employees]
+      num_of_respondents_string = params[:num_of_respondents]
 
-      if is_integer?(no_of_employees_string)
+      if is_integer?(num_of_respondents_string)
         flash[:alert] = 'The number of employees must be a whole number.'
         redirect_to new_assessments_membership_path
         return
       end
 
-      no_of_employees = no_of_employees_string.to_i
-      if no_of_employees < 1
+      num_of_respondents = num_of_respondents_string.to_i
+      if num_of_respondents < 1
         flash[:alert] = 'The number of employees must be 1 or greater'
         redirect_to new_assessments_membership_path
         return
       end
 
-      redirect_to new_user_registration_path(no_of_employees: no_of_employees)
+      redirect_to new_user_registration_path(num_of_respondents: num_of_respondents)
     end
     
     def calculate_cost
-      number_of_employees = params[:no_of_employees].to_i
-      cost = PriceCalculator.cost(number_of_employees)
+      number_of_respondents = params[:num_of_respondents].to_i
+      cost = PriceCalculator.cost(number_of_respondents)
       render json: { cost: cost }
     end
 

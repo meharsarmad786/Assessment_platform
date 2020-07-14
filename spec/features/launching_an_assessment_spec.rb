@@ -3,6 +3,8 @@ require 'rails_helper'
 RSpec.feature "Launching an assessment", type: :feature do
   context 'as a confirmed user' do
     let(:user) { FactoryBot.create :user, :confirmed }
+    let!(:organisation) { FactoryBot.create :organisation, owner: user}
+    let!(:assessment) { FactoryBot.create :assessment, organisation: organisation}
 
     before do
       sign_in user
