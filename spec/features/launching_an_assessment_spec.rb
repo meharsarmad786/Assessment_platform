@@ -83,6 +83,8 @@ RSpec.feature "Launching an assessment", type: :feature do
         expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
         expect(page).to have_content 'The Big Smoke'
         expect(page).to have_content 'The Big Apple'
+        click_link 'Launch self assessment'
+        expect(page).to have_content 'Successfully launched assessment'
       end
 
       it 'I cannot provide multiple locations with the same name', js: true do

@@ -88,7 +88,7 @@ class AssessmentsController < ApplicationController
     @locations.each do |location|
       # Skip sending an email to the person setting up the assessment; they are
       # already confirmed
-      next if location.representative == current_user
+      next if location.representative.nil? || location.representative == current_user
       RepresentativeMailer.launch_self_assessment(location.id).deliver_now
     end
 
