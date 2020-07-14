@@ -14,7 +14,7 @@ Rails.application.routes.draw do
   # This is a temporary route so Employers can launch assessments before we've
   # made the Assessment db table. TODO: Delete this route once we can actually
   # make an assessment record.
-  post 'dashboard/launch_assessment', to: 'dashboard#launch_assessment'
+  post 'dashboard/launch_employee_assessments', to: 'dashboard#launch_employee_assessments'
 
   resources :results, only: [:index], module: 'representatives'
 

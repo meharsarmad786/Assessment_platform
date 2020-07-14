@@ -5,11 +5,15 @@ RSpec.describe 'Viewing results', type: :feature do
   context 'with an answer in the DB' do
     let!(:answer) { create(:answer, :progress) }
     let(:user) { answer.submission.result.user }
+    let(:assessment) { answer.submission.assessment }
     let(:question) { answer.question }
 
     context 'if the user is signed in' do
 
       before do
+        # The user must be the organisation owner.
+        assessment.organisation.update(owner: user)
+        assessment.transition_to! :self_assessment_launched
         sign_in user
         visit '/'
       end
