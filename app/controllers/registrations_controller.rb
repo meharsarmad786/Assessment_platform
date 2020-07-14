@@ -3,7 +3,7 @@ class RegistrationsController < Devise::RegistrationsController
   def new
     @num_of_respondents = params[:num_of_respondents].to_i
     if @num_of_respondents < 1
-      redirect_to new_assessments_membership_path
+      redirect_to new_membership_path
       return
     end
     super

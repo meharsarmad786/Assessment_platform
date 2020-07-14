@@ -20,7 +20,7 @@ export default class extends Controller {
 
     // Fetch the cost of the membership
     const params = { num_of_respondents: numberOfEmployees };
-    const response = await fetch("/assessments/memberships/calculate_cost.json", {
+    const response = await fetch("/memberships/calculate_cost.json", {
       method: "POST", 
       headers: {
         "X-CSRF-Token": Rails.csrfToken(),

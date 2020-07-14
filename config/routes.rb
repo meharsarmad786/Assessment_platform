@@ -20,15 +20,13 @@ Rails.application.routes.draw do
     resources :answers, only: [:create], module: 'employees'
   end
 
-  namespace :assessments do
-    resources :filters, only: [:new, :update, :show]
-    resources :memberships, only: [:new, :create] do
-      collection do
-        post :calculate_cost
-      end
+  resources :assessments, only: [:new, :update, :show]
+
+  resources :memberships, only: [:new, :create] do
+    collection do
+      post :calculate_cost
     end
   end
-  
   resources :locations, only: [:new, :edit] do
     collection do
       post :bulk_modify

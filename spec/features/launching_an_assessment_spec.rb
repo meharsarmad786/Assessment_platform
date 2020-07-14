@@ -8,7 +8,7 @@ RSpec.feature "Launching an assessment", type: :feature do
 
     before do
       sign_in user
-      visit new_assessments_filter_path
+      visit new_assessment_path
     end
 
     it 'selecting custom filters takes you to the final check page' do
@@ -30,7 +30,7 @@ RSpec.feature "Launching an assessment", type: :feature do
 
   context 'not signed in' do
     it 'does not work' do
-      visit new_assessments_filter_path
+      visit new_assessment_path
       expect(page).to_not have_content 'Purchase assessment'
       expect(page).to have_content 'You need to sign in'
     end

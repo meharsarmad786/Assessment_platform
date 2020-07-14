@@ -3,12 +3,12 @@
     .absolute.z-0.w-full.h-full.pt-15px.md:pt-18px
       .bg-grey-signup-steps-bg.h-5px.mx-auto{class: 'w-10/12'}
     .flex.capitalize.justify-between.z-20.relative
-      = render 'assessments/filters/signup_steps', number: 1, title: "Purchase assessment"
-      = render 'assessments/filters/signup_steps', number: 2, title: "Custom filters", unstarted: true
-      = render 'assessments/filters/signup_steps', number: 3, title: "Custom locations", unstarted: true
-      = render 'assessments/filters/signup_steps', number: 4, title: "Custom departments", unstarted: true
-      = render 'assessments/filters/signup_steps', number: 5, title: "Add representatives", unstarted: true
-      = render 'assessments/filters/signup_steps', number: 6, title: "Final check", unstarted: true
+      = render 'assessments/signup_steps', number: 1, title: "Purchase assessment"
+      = render 'assessments/signup_steps', number: 2, title: "Custom filters", unstarted: true
+      = render 'assessments/signup_steps', number: 3, title: "Custom locations", unstarted: true
+      = render 'assessments/signup_steps', number: 4, title: "Custom departments", unstarted: true
+      = render 'assessments/signup_steps', number: 5, title: "Add representatives", unstarted: true
+      = render 'assessments/signup_steps', number: 6, title: "Final check", unstarted: true
 
   .text-xl.md:text-2xl.lg:text-4xl.font-semibold.leading-7.mb-4.md:mb-8.lg:mb-16
     How much will membership cost?
@@ -18,7 +18,7 @@
     %div How may employee's work for your organisation?
     %div The total cost for a year's membership will be:
 
-  = form_with model: @assessment, url: assessments_memberships_path, class: 'text-sm md:text-base'  do |form|
+  = form_with model: @assessment, url: memberships_path, class: 'text-sm md:text-base'  do |form|
     .grid.grid-cols-3.col-gap-6.row-gap-2.text-4xl.px-12.mb-8{data: {controller: 'membership-cost'}}
       = number_field_tag :num_of_respondents, nil, required: true, min: 1, placeholder: 1, data: {target: 'membership-cost.numberOfEmployees'}, class: "rounded-xmd bg-white shadow-inner py-2 text-center font-mono"
       = link_to "#", data: {action: "membership-cost#calculateCost"}, class: 'button rounded-xmd bg-purple-dark px-4 text-base text-white' do

@@ -3,12 +3,12 @@
     .absolute.z-0.w-full.h-full.pt-15px.md:pt-18px
       .bg-grey-signup-steps-bg.h-5px.mx-auto{class: 'w-10/12'}
     .flex.capitalize.justify-between.z-20.relative
-      = render 'assessments/filters/signup_steps', number: 1, title: "Purchase assessment"
-      = render 'assessments/filters/signup_steps', number: 2, title: "Custom filters"
-      = render 'assessments/filters/signup_steps', number: 3, title: "Custom locations"
-      = render 'assessments/filters/signup_steps', number: 4, title: "Custom departments", unstarted: true
-      = render 'assessments/filters/signup_steps', number: 5, title: "Add representatives", unstarted: true
-      = render 'assessments/filters/signup_steps', number: 6, title: "Final check", unstarted: true
+      = render 'assessments/signup_steps', number: 1, title: "Purchase assessment"
+      = render 'assessments/signup_steps', number: 2, title: "Custom filters"
+      = render 'assessments/signup_steps', number: 3, title: "Custom locations"
+      = render 'assessments/signup_steps', number: 4, title: "Custom departments", unstarted: true
+      = render 'assessments/signup_steps', number: 5, title: "Add representatives", unstarted: true
+      = render 'assessments/signup_steps', number: 6, title: "Final check", unstarted: true
 
   .text-lg.md:text-xl.lg:text-2xl.font-semibold.leading-7.mb-4.md:mb-8.lg-mb-10
     First let's add the different branches or locations that you'd like to be able to view separately in your results.

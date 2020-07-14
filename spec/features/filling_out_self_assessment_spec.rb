@@ -26,7 +26,7 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
       before do
         sign_in user
         # First we need to launch the assessment
-        visit '/assessments/filters/new'
+        visit '/assessments/new'
         choose 'location_yes'
         choose 'departments_no'
         click_button 'Continue'
@@ -90,7 +90,7 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
     before do
       sign_in user
       # First we need to launch the assessment
-      visit '/assessments/filters/new'
+      visit '/assessments/new'
       choose 'location_no'
       choose 'departments_no'
       click_button 'Continue'
