@@ -1,5 +1,7 @@
-%div{data: {controller: "dashboard"}}
+- content_for :page_header_right do
+  = link_to 'Sign in', new_user_session_path, class: 'button bg-black text-white'
 
+%div{data: {controller: "dashboard"}}
   %h1.title.text-3xl Welcome
 
   .grid.md:grid-cols-2.gap-6.lg:gap-8.mt-6
@@ -34,6 +36,8 @@
 
     = render 'card_container', classes: 'out-of-focus' do
       %h2.title.text-lg Your eLearning modules will appear here
+      - if @resources_error.present?
+        .text-red= @resources_error
       - @resources.each do |resource|
         = resource.title
 

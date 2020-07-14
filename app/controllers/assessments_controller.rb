@@ -5,6 +5,7 @@ class AssessmentsController < ApplicationController
   layout 'application'
   before_action :authenticate_user!
   before_action :find_organisation
+  before_action :find_assessment, only: [:show, :launch]
 
   def new
     @assessment = current_user.owner_of.assessments.last
@@ -13,11 +14,22 @@ class AssessmentsController < ApplicationController
   def update
     @assessment = @organisation.assessments.last
 
-    if params['location'] == 'yes'
-      @organisation.update(has_locations: true)
+    has_locations = params['locations'] == 'yes'
+    has_departments = params['departments'] == 'yes'
+    @organisation.update(
+      has_locations: has_locations,
+      has_departments: has_departments
+    )
+
+    # Remove unwanted locations and departments
+    @organisation.locations.destroy_all unless has_locations
+    @organisation.departments.destroy_all unless has_departments
+
+    if has_locations
       redirect_to new_location_path
+    elsif has_departments
+      redirect_to new_department_path
     else
-      @organisation.locations.destroy_all
       redirect_to assessment_path(@assessment)
     end
   end
@@ -25,13 +37,59 @@ class AssessmentsController < ApplicationController
   # This `show` page corresponds to the final check page, before a user launches
   # their assessment.
   def show
-    @assessment = current_user.owner_of.assessments.find params[:id]
     @locations = @organisation.locations
+    @departments = @organisation.departments
+    @show_representatives = @locations.any? &:has_temp_representative?
+  end
+
+  # Launch an assessment. If there are any representatives added, creates the users.
+  def launch
+    @locations = @organisation.locations
+
+    if @locations.any? &:has_temp_representative?
+      ActiveRecord::Base.transaction do
+        @locations.each do |location|
+          rep = User.find_or_initialize_by email: location.temp_representative_email
+          rep.name = location.temp_representative_name
+
+          unless rep.persisted?
+            password = Devise.friendly_token
+            rep.reset_password password, password
+          end
+
+          # Don't send Devise's default confirmation email
+          rep.skip_confirmation_notification!
+          rep.save!
+          location.update! representative: rep
+        end
+      end
+    end
+
+    @locations.each do |location|
+      # Skip sending an email to the person setting up the assessment; they are
+      # already confirmed
+      next if location.representative == current_user
+      RepresentativeMailer.launch_self_assessment(location.id).deliver_now
+    end
+
+    redirect_to root_path, notice: "Successfully launched assessment"
+
+  rescue ActiveRecord::RecordInvalid => e
+    Rollbar.error e, message: "Error creating reps for assessment #{@assessment.id}"
+    flash.now[:alert] = "Oops, something went wrong. Please try again"
+
+    # set up the extra variable we need for the show action
+    @show_representatives = @locations.any? &:has_temp_representative?
+    render :show and return
   end
 
   private
 
   def find_organisation
     @organisation = current_user.owner_of
+  end
+
+  def find_assessment
+    @assessment = current_user.owner_of.assessments.find params[:id]
   end
 end

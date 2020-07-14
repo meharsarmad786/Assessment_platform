@@ -65,7 +65,7 @@ RSpec.describe 'Signup', type: :feature do
       fill_in 'user_password', with: password
       click_button 'Log in'
       expect(page).to have_content 'We want to display your results in a way that makes sense for your organisation.'
-      choose 'location_no'
+      choose 'locations_no'
       choose 'departments_no'
       click_button 'Continue'
       element = page.find("#test-num-of-respondents")

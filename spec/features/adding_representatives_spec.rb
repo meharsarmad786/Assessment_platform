@@ -1,0 +1,104 @@
+require 'rails_helper'
+
+RSpec.feature "Adding representatives to an assessment", type: :feature , js: true do
+  let(:user) { FactoryBot.create :user, :confirmed }
+  let(:city) { FFaker::Address.city }
+  let!(:organisation) { FactoryBot.create :organisation, owner: user}
+  let!(:assessment) { FactoryBot.create :assessment, organisation: organisation}
+  
+  before do
+    sign_in user
+    visit new_assessment_path
+    choose 'locations_yes'
+    choose 'departments_no'
+    click_button 'Continue'
+    fill_in placeholder: "e.g. London", with: city
+    click_button 'Continue'
+  end
+
+  it 'I can choose to complete just one assessment for the whole organisation' do
+    choose 'representatives_no'
+    click_button 'Final check'
+    expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
+  end
+
+  context 'choosing to add representatives' do
+    let(:name) { FFaker::Name.name }
+    let(:email) { FFaker::Internet.email }
+    let(:new_name) { FFaker::Name.name }
+    let(:new_email) { FFaker::Internet.email }
+    let(:location) { user.reload.owner_of.locations.first }
+
+    before do
+      choose 'representatives_yes'
+    end
+
+    it 'works' do
+      fill_in "locations[#{location.id}][name]", with: name
+      fill_in "locations[#{location.id}][email]", with: email
+      click_button 'Final check'
+      expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
+      within('#test-representatives') do
+        expect(page).to have_content name
+        expect(page).to have_content email
+      end
+    end
+
+    it 'I can add myself as a representative' do
+      # Users don't provide a name when they first sign up
+      fill_in "locations[#{location.id}][name]", with: name
+      fill_in "locations[#{location.id}][email]", with: user.email
+      click_button 'Final check'
+      expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
+      within('#test-representatives') do
+        expect(page).to have_content name
+        expect(page).to have_content user.email
+      end
+    end
+
+    context 'if I miss off a name & email' do
+
+      it 'shows an error' do
+        # Force HTML5 validation off; kinda a weird test but we have a nice
+        # defensive controller, we can check it. Could also move this to a 
+        # controller spec I guess.
+        page.execute_script("$('form').attr('novalidate', true);")
+        click_button 'Final check'
+        expect(page).to have_text "Please provide the name and email of one representive for each location"
+      end
+
+    end
+
+
+    it 'I can edit the representatives' do
+      fill_in "locations[#{location.id}][name]", with: name
+      fill_in "locations[#{location.id}][email]", with: email
+      click_button 'Final check'
+      within('#test-representatives') do
+        click_link 'Edit'
+      end
+      expect(page).to have_selector("input[value='#{name}']")
+      expect(page).to have_selector("input[value='#{email}']")
+      fill_in "locations[#{location.id}][name]", with: new_name
+      fill_in "locations[#{location.id}][email]", with: new_email
+      click_button 'Final check'
+      expect(page).to have_content new_name
+      expect(page).to have_content new_email
+    end
+
+    context 'launching the assessment' do
+      before do
+        fill_in "locations[#{location.id}][name]", with: name
+        fill_in "locations[#{location.id}][email]", with: email
+        click_button 'Final check'
+      end
+
+      it 'redirects me back to the dashboard' do
+        click_link 'Launch self assessment'
+        expect(current_path).to eq root_path
+        expect(page).to have_content "Successfully launched assessment"
+      end
+    end
+  end
+
+end

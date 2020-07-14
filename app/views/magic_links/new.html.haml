@@ -6,4 +6,4 @@
   = form_with url: magic_links_path, local: true, method: :post do
     .mb-4.text-center.mx-auto{class: 'md:w-1/2'}
       = text_field_tag :email, @email, placeholder: "Your work email", class: 'p-2 shadow-inner rounded-md block mb-6 w-full'
-      = submit_tag "Send me a link", class: 'button black'
+      = submit_tag "Send me a link", class: 'button black shadow-emboss-dark-bg'
