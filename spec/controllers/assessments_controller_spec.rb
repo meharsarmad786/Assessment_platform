@@ -21,7 +21,6 @@ RSpec.describe AssessmentsController do
         }.to change { Assessment.count }.by(0)
       end
     end
-
   end
 
   context 'with locations' do
@@ -38,6 +37,24 @@ RSpec.describe AssessmentsController do
         expect {
           post :launch, params: { id: assessment.id }
         }.to change{ User.count }.by(1)
+      end
+
+      it 'sends the rep an email' do
+        expect {
+          post :launch, params: { id: assessment.id }
+        }.to change{ ActionMailer::Base.deliveries.size }.by(1)
+      end
+
+      context 'if the rep is the organisation owner' do
+        before do
+          location.update!(temp_representative_email: user.email)
+        end
+
+        it 'does not send an email' do
+          expect {
+            post :launch, params: { id: assessment.id }
+          }.to change{ ActionMailer::Base.deliveries.size }.by(0)
+        end
       end
     end
 

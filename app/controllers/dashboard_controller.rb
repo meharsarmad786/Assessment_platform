@@ -3,7 +3,13 @@ class DashboardController < ApplicationController
 
   def show
     @sections = Section.representative.order(number: :asc)
-    @resources = Resource.all
+    begin
+      @resources = Resource.all
+    rescue Graphlient::Errors::FaradayServerError => e
+      Rollbar.warn e
+      @resources = []
+      @resources_error = "Failed to load resources"
+    end
 
     render 'sample' and return unless user_signed_in?
 

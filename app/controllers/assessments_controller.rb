@@ -75,6 +75,8 @@ class AssessmentsController < ApplicationController
             rep.reset_password password, password
           end
 
+          # Don't send Devise's default confirmation email
+          rep.skip_confirmation_notification!
           rep.save!
           location.update! representative: rep
         end
@@ -82,6 +84,14 @@ class AssessmentsController < ApplicationController
     end
 
     @assessment.transition_to! :self_assessment_launched
+
+    @locations.each do |location|
+      # Skip sending an email to the person setting up the assessment; they are
+      # already confirmed
+      next if location.representative == current_user
+      RepresentativeMailer.launch_self_assessment(location.id).deliver_now
+    end
+
     redirect_to root_path, notice: "Successfully launched assessment"
 
   rescue ActiveRecord::RecordInvalid => e

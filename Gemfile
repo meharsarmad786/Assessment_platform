@@ -29,6 +29,9 @@ gem 'jbuilder', '~> 2.7'
 gem 'statesman', '~> 7.1.0'
 
 gem "haml-rails", "~> 2.0"
+# For rendering markdown
+gem 'redcarpet'
+
 gem 'devise'
 
 gem 'inline_svg'
