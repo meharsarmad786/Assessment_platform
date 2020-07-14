@@ -10,6 +10,9 @@ RSpec.describe 'Launching the employee self-assessment', type: :feature do
     let(:user) { submission.result.user }
 
     before do
+      # Make sure the submission belongs to both the user, and their assessment.
+      submission.update(assessment: assessment)
+      submission.result.update(user: user)
       assessment.organisation.update(owner: user)
       sign_in user
     end

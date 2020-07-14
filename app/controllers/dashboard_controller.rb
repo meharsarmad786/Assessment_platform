@@ -11,19 +11,21 @@ class DashboardController < ApplicationController
     @assessment = current_user.owner_of&.current_assessment
 
     @self_assessment_launched = @assessment&.in_state? :self_assessment_launched
-    @employee_assessment_launched = @assessment&.in_state? :employee_assessment_launched
 
-    @self_assessment_complete = current_user.self_assessments.submitted.exists?
+    # This is temporary, because we will want to check who's submitted the
+    # self-assessments once reps can submit self-assessments too.
+    @self_assessment_complete = @assessment && @assessment.self_assessments.submitted.exists?
 
     # This is a bit temporary; eventually this should be scoped to the
     # current user's organisation
     @self_assessments = SelfAssessment.submitted
     @self_assessment_overview = SelfAssessmentOverview.new @self_assessments
 
+    @employee_assessment_launched = @assessment&.in_state? :employee_assessment_launched
+
     if current_user.owner_of.present?
       @new_magic_link_url = new_magic_link_url(current_user.owner_of)
     end
-
   end
 
   # This action is still a lil' temporary; I'd like our assessments to have 
