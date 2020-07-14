@@ -3,6 +3,8 @@
 class MembershipsController < ApplicationController
   def new; end
   
+  # This create doesn't actually create anything. It takes the
+  # num_of_respondents and passes it to sign up view (Registrations#new).
   def create
     num_of_respondents_string = params[:num_of_respondents]
 
