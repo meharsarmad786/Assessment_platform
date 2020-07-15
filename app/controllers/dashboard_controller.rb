@@ -43,12 +43,12 @@ class DashboardController < ApplicationController
       @new_magic_link_url = new_magic_link_url(current_user.owner_of)
 
       render 'employee_assessment_launched' and return if @employee_assessment_launched
-    else
-      # If the current user isn't an organisation owner, they could be a rep, or
-      # an employee, or they might not have finished signing up just yet.
-
-      @self_assessment_locations = current_user.representative_for
     end
+
+    # If the current user isn't an organisation owner, they could be a rep, or
+    # an employee, or they might not have finished signing up just yet.
+
+    @self_assessment_locations = current_user.representative_for
 
   end
 
