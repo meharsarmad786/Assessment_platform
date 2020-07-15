@@ -32,7 +32,6 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
     end
 
     context 'after submitting my organisation information' do
-
       before do
         fill_in 'organisation[name]', with: organisation_name
         select industry, from: 'organisation_industry'

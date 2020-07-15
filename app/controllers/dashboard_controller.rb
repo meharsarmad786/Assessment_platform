@@ -18,6 +18,14 @@ class DashboardController < ApplicationController
 
     @self_assessment_launched = @assessment&.in_state? :self_assessment_launched
 
+    if @self_assessment_launched
+      organisation = @assessment.organisation
+      @representatives = organisation.has_locations? && organisation.locations.first.representative
+      # Fetch the locations this user has been assigned to represent, if there
+      # are any.
+      @self_assessment_locations = organisation.locations.where(representative: current_user)
+    end
+
     # This is temporary, because we will want to check who's submitted the
     # self-assessments once reps can submit self-assessments too.
     @self_assessment_complete = @assessment && @assessment.self_assessments.submitted.exists?
