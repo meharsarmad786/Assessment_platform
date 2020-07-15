@@ -60,7 +60,7 @@ export default class extends Controller {
 
   // Reverts the HTML and CSS to the orginal content and styles
   // for the Cost section.
-  _resetStylesfForTotalCost() {
+  _resetStylesForTotalCost() {
     const costClassList = this.totalCostTarget.classList;
     if (!costClassList.contains('text-gray-500')) {
       costClassList.add('text-gray-500');
