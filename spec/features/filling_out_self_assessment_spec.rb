@@ -14,6 +14,8 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
     let(:user) { FactoryBot.create :user, :confirmed }
     let!(:section) { FactoryBot.create(:section, :representative, :with_questions, number: 1)}
     let!(:section_2) { FactoryBot.create(:section, :representative, :with_questions, number: 2)}
+    let!(:organisation) { FactoryBot.create :organisation, owner: user}
+    let!(:assessment) { FactoryBot.create :assessment, organisation: organisation}
 
     let(:organisation_name) { FFaker::Company.name }
     let(:industry) { Industry.names.sample }
@@ -22,8 +24,8 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
 
     before do
       sign_in user
-      # First we need to launch the assessment
-      visit '/assessments/new'
+      visit '/'
+      click_link 'Start assessment'
       choose 'locations_no'
       choose 'departments_no'
       click_button 'Continue'

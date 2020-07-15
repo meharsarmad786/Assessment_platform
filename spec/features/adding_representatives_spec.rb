@@ -3,10 +3,12 @@ require 'rails_helper'
 RSpec.feature "Adding representatives to an assessment", type: :feature , js: true do
   let(:user) { FactoryBot.create :user, :confirmed }
   let(:city) { FFaker::Address.city }
+  let!(:organisation) { FactoryBot.create :organisation, owner: user}
+  let!(:assessment) { FactoryBot.create :assessment, organisation: organisation}
   
   before do
     sign_in user
-    visit new_assessment_path
+    visit edit_assessment_path(assessment)
     choose 'locations_yes'
     choose 'departments_no'
     click_button 'Continue'
