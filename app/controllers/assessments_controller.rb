@@ -5,11 +5,9 @@ class AssessmentsController < ApplicationController
   layout 'application'
   before_action :authenticate_user!
   before_action :find_organisation
-  before_action :find_assessment, only: [:show, :launch]
+  before_action :find_assessment, only: [:show, :launch, :edit]
 
-  def new
-    @assessment = current_user.owner_of.current_assessment
-
+  def edit
     # TODO: at some point, we might mark assessments as complete so that users
     # can set up another assessment.
     if @assessment && !@assessment.in_state?(:setting_up)

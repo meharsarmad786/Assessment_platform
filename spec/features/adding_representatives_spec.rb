@@ -8,7 +8,7 @@ RSpec.feature "Adding representatives to an assessment", type: :feature , js: tr
   
   before do
     sign_in user
-    visit new_assessment_path
+    visit edit_assessment_path(assessment)
     choose 'locations_yes'
     choose 'departments_no'
     click_button 'Continue'

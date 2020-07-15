@@ -14,7 +14,7 @@ RSpec.describe 'Providing organisation filters', type: :feature do
   let(:reason_for_signup) { FFaker::Company.catch_phrase }
   before do
     sign_in user
-    visit '/assessments/new'
+    visit edit_assessment_path(assessment)
   end
 
   context 'when entering information about locations' do

@@ -23,7 +23,7 @@ Rails.application.routes.draw do
     resources :answers, only: [:create], module: 'employees'
   end
 
-  resources :assessments, only: [:new, :update, :show] do
+  resources :assessments, only: [:edit, :update, :show] do
     member do
       post 'launch'
     end

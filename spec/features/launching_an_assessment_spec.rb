@@ -1,14 +1,14 @@
 require 'rails_helper'
 
 RSpec.feature "Launching an assessment", type: :feature do
-  context 'as a confirmed user' do
-    let(:user) { FactoryBot.create :user, :confirmed }
-    let!(:organisation) { FactoryBot.create :organisation, owner: user}
-    let!(:assessment) { FactoryBot.create :assessment, organisation: organisation}
+  let(:user) { FactoryBot.create :user, :confirmed }
+  let!(:organisation) { FactoryBot.create :organisation, owner: user}
+  let!(:assessment) { FactoryBot.create :assessment, organisation: organisation}
 
+  context 'as a confirmed user' do
     before do
       sign_in user
-      visit new_assessment_path
+      visit edit_assessment_path(assessment)
     end
 
     context 'with an assessment already in progress' do
@@ -19,7 +19,7 @@ RSpec.feature "Launching an assessment", type: :feature do
       end
 
       it 'does not let the user start another assessment' do
-        visit '/assessments/new'
+        visit edit_assessment_path(assessment)
         expect(page).to have_content 'You already have an assessment in progress'
       end
     end
@@ -147,7 +147,7 @@ RSpec.feature "Launching an assessment", type: :feature do
 
   context 'not signed in' do
     it 'does not work' do
-      visit new_assessment_path
+      visit edit_assessment_path(assessment)
       expect(page).to_not have_content 'Purchase assessment'
       expect(page).to have_content 'You need to sign in'
     end

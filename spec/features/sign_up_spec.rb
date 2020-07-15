@@ -60,10 +60,12 @@ RSpec.describe 'Signup', type: :feature do
     end
 
     it 'the created assessment stores the number of respondents', js: true do
-      visit  new_assessment_path
+      visit '/'
+      click_link 'Sign in'
       fill_in 'user_email', with: email
       fill_in 'user_password', with: password
       click_button 'Log in'
+      click_link 'Start assessment'
       expect(page).to have_content 'We want to display your results in a way that makes sense for your organisation.'
       choose 'locations_no'
       choose 'departments_no'

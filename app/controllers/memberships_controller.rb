@@ -8,7 +8,7 @@ class MembershipsController < ApplicationController
   def create
     num_of_respondents_string = params[:num_of_respondents]
 
-    if is_integer?(num_of_respondents_string)
+    if is_not_integer?(num_of_respondents_string)
       flash[:alert] = 'The number of employees must be a whole number.'
       redirect_to new_membership_path
       return

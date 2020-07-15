@@ -17,7 +17,7 @@
             = image_tag("icons/arrow-right-white.svg", class: "object-scale-down h-4 inline ml-2")
 
         - else
-          = link_to new_assessment_path, class: 'button green capitalize text-base' do
+          = link_to edit_assessment_path(@assessment), class: 'button green capitalize text-base' do
             Start assessment
             = image_tag("icons/arrow-right-white.svg", class: "object-scale-down h-4 inline ml-2")
 
