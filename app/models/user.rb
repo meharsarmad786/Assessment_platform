@@ -11,7 +11,8 @@ class User < ApplicationRecord
     inverse_of: :owner,
     foreign_key: :owner_id
 
-  has_one :representative_for,
+  # A user might be a rep for one or more of their organisation's locations.
+  has_many :representative_for,
     class_name: 'Location',
     inverse_of: :representative,
     foreign_key: :representative_id

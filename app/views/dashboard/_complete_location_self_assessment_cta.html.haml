@@ -3,6 +3,6 @@
   %p.mb-8
     You have been nominated to complete the self-assessment for #{location.name}
   .text-center.md:text-left
-    = link_to new_self_assessment_path(assessment_id: @assessment.id), class: 'button white text-base py-4 shadow-emboss-dark-bg' do
+    = link_to new_self_assessment_path(assessment_id: location.organisation.current_assessment), class: 'button white text-base py-4 shadow-emboss-dark-bg' do
       Complete self-assessment
       = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
