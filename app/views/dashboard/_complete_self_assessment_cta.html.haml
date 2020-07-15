@@ -1,7 +1,8 @@
 = render 'card_container', classes: 'bg-gradient-orange-dark' do
   %h2.title.text-2xl.md:text-3xl Organisation Self-Assessment
   %p.mb-8
-    Before you are able to launch the employee assessment you need to complete your self-assessment
+    Take the self-assessment to understand how you're performing in each of the
+    key areas and what you can do to improve.
   .text-center.md:text-left
     = link_to new_self_assessment_path(assessment_id: @assessment.id), class: 'button white text-base py-4 shadow-emboss-dark-bg' do
       Complete self-assessment
