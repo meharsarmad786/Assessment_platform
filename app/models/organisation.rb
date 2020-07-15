@@ -24,4 +24,7 @@ class Organisation < ApplicationRecord
     parsed_email.domain
   end
 
+  def about_information_complete?
+    !!name && !!industry && !!reason_for_signup
+  end
 end

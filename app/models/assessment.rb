@@ -18,4 +18,7 @@ class Assessment < ApplicationRecord
     @state_machine ||= AssessmentStateMachine.new(self, transition_class: AssessmentTransition)
   end
 
+  def gender_information_complete?
+    !!gender_pay_gap && !!female_led && !!equal_leadership && !!equal_management
+  end
 end

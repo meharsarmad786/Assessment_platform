@@ -35,12 +35,11 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
         before do
           fill_in 'organisation[name]', with: organisation_name
           select industry, from: 'organisation_industry'
-          fill_in 'self_assessment[gender_pay_gap]', with: gender_pay_gap
+          fill_in 'assessment[gender_pay_gap]', with: gender_pay_gap
           fill_in 'organisation[reason_for_signup]', with: reason_for_signup
-          choose 'self_assessment_female_led_yes'
-          choose 'self_assessment_equal_leadership_yes'
-          choose 'self_assessment_equal_management_yes'
-
+          choose 'assessment_female_led_yes'
+          choose 'assessment_equal_leadership_yes'
+          choose 'assessment_equal_management_yes'
           click_button 'Next'
         end
 
