@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_07_15_141505) do
+ActiveRecord::Schema.define(version: 2020_07_15_152454) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -152,7 +152,9 @@ ActiveRecord::Schema.define(version: 2020_07_15_141505) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.bigint "assessment_id", null: false
+    t.bigint "location_id"
     t.index ["assessment_id"], name: "index_submissions_on_assessment_id"
+    t.index ["location_id"], name: "index_submissions_on_location_id"
     t.index ["result_id", "result_type"], name: "index_submissions_on_result_id_and_result_type"
   end
 
@@ -183,4 +185,5 @@ ActiveRecord::Schema.define(version: 2020_07_15_141505) do
   add_foreign_key "organisations", "users", column: "owner_id"
   add_foreign_key "questions", "sections"
   add_foreign_key "self_assessments", "users"
+  add_foreign_key "submissions", "locations"
 end

@@ -51,7 +51,6 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
           expect(page).to have_content("I don't know")
         end
 
-
         context "if the user doesn't complete the form" do
           scenario 'the user is prompted to complete the form' do
             click_button 'Next'

@@ -6,9 +6,11 @@ class SelfAssessmentsController < ApplicationController
   # yet been provided, the organisation owner will be asked to complete it before
   # they can go to fill out the self-assessment.
   def create
+    location = @assessment.organisation.locations.find_by(id: params[:location_id])
+
     ActiveRecord::Base.transaction do
       @self_assessment = current_user.self_assessments.create
-      Submission.create!(result: @self_assessment, assessment: @assessment)
+      Submission.create!(result: @self_assessment, assessment: @assessment, location: location)
 
       unless @self_assessment.persisted?
         raise ActiveRecord::Rollback

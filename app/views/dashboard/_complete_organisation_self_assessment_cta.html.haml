@@ -3,6 +3,7 @@
   %p.mb-8
     Before you are able to launch the employee assessment you need to complete your self-assessment
   .text-center.md:text-left
+    -# TODO: what if they stopped halfway through the self-assessment?
     = link_to self_assessments_path(assessment_id: @assessment.id), method: :post, class: 'button white text-base py-4 shadow-emboss-dark-bg' do
       Complete self-assessment
       = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")

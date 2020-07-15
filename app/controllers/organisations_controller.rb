@@ -1,3 +1,7 @@
+# Responsible for handling updates to the Organisation's 'About' fields, as well
+# as adding the current gender distribution information to the Assessment.
+# This happens just before the organisation owner first completes a Self-Assessment.
+# Once these fields are complete, the user can proceed with their Self-Assessment.
 class OrganisationsController < ApplicationController
   before_action :authenticate_user!
   before_action :find_organisation_and_assessment, :redirect_unless_owner!, :find_self_assessment
