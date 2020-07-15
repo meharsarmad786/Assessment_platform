@@ -3,6 +3,8 @@ class RegistrationsController < Devise::RegistrationsController
   def new
     @num_of_respondents = params[:num_of_respondents].to_i
     if @num_of_respondents < 1
+      # This check is to ensure that someone isn't messing with the query params
+      flash[:alert] = "Please enter a number greater than 0 for the number of Employees"
       redirect_to new_membership_path
       return
     end
