@@ -25,7 +25,7 @@
         .block.h-full.w-full.flex.items-center.justify-center
           .my-auto
             Calculate
-            = image_tag("icons/arrow-right-white.svg", class: "object-scale-down h-4 inline ml-2")
+            = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
       .rounded-xmd.bg-white.shadow-inner.py-2.inline.text-center.font-number.text-gray-500{ data: {target: 'membership-cost.totalCost'}}
         £
       %div
@@ -52,4 +52,4 @@
 
     = button_tag type: 'submit', class: "button green px-8 mt-12 text-base" do
       Continue
-      = image_tag("icons/arrow-right-white.svg", class: "object-scale-down h-4 inline ml-2")
+      = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
