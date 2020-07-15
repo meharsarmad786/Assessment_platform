@@ -27,11 +27,15 @@ class DashboardController < ApplicationController
     @self_assessments = SelfAssessment.submitted
     @self_assessment_overview = SelfAssessmentOverview.new @self_assessments
 
+    render 'self_assessment_launched' and return if @self_assessment_launched
+
     @employee_assessment_launched = @assessment&.in_state? :employee_assessment_launched
 
     if current_user.owner_of.present?
       @new_magic_link_url = new_magic_link_url(current_user.owner_of)
     end
+
+    render 'employee_assessment_launched' and return if @employee_assessment_launched
   end
 
   # This action is still a lil' temporary; I'd like our assessments to have 
