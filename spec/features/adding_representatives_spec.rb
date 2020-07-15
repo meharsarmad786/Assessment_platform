@@ -54,6 +54,17 @@ RSpec.feature "Adding representatives to an assessment", type: :feature , js: tr
       end
     end
 
+    it 'I can see the representatives and locations on the dashboard' do
+      # Users don't provide a name when they first sign up
+      fill_in "locations[#{location.id}][name]", with: name
+      fill_in "locations[#{location.id}][email]", with: user.email
+      click_button 'Final check'
+      click_link 'Launch self assessment'
+      save_and_open_page
+      expect(page).to have_content name
+      expect(page).to have_content location.name
+    end
+
     context 'if I miss off a name & email' do
 
       it 'shows an error' do
