@@ -15,18 +15,18 @@
 
 .max-w-2xl.mx-auto.text-center
   .grid.grid-cols-2.gap-32.text-xl.font-semibold.mb-2
-    %div How may employee's work for your organisation?
+    %div How many employees work for your organisation?
     %div The total cost for a year's membership will be:
 
   = form_with model: @assessment, url: memberships_path, class: 'text-sm md:text-base'  do |form|
     .grid.grid-cols-3.col-gap-6.row-gap-2.text-4xl.px-12.mb-8{data: {controller: 'membership-cost'}}
-      = number_field_tag :num_of_respondents, nil, required: true, min: 1, placeholder: 1, data: {target: 'membership-cost.numberOfEmployees'}, class: "rounded-xmd bg-white shadow-inner py-2 text-center font-mono"
+      = number_field_tag :num_of_respondents, nil, required: true, min: 1, placeholder: 1, data: {target: 'membership-cost.numberOfEmployees'}, class: "rounded-xmd bg-white shadow-inner py-2 text-center font-number"
       = link_to "#", data: {action: "membership-cost#calculateCost"}, class: 'button rounded-xmd bg-purple-dark px-4 text-base text-white' do
         .block.h-full.w-full.flex.items-center.justify-center
           .my-auto
             Calculate
             = image_tag("icons/arrow-right-white.svg", class: "object-scale-down h-4 inline ml-2")
-      .rounded-xmd.bg-white.shadow-inner.py-2.inline.text-center.font-mono.text-gray-500{ data: {target: 'membership-cost.totalCost'}}
+      .rounded-xmd.bg-white.shadow-inner.py-2.inline.text-center.font-number.text-gray-500{ data: {target: 'membership-cost.totalCost'}}
         £
       %div
         .text-base.hidden.text-red{ data: {target: 'membership-cost.minNumOfEmployees'}}

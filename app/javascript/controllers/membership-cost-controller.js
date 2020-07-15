@@ -12,7 +12,7 @@ export default class extends Controller {
     // If the user inputs a number less than 1
     if (numberOfEmployees < 1) {
       this._revealMinNumOfEmployeesMessage()
-      this._resetStylesfForTotalCost()
+      this._resetStylesForTotalCost()
       return
     }
     
