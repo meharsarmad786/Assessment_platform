@@ -8,11 +8,18 @@ class AssessmentsController < ApplicationController
   before_action :find_assessment, only: [:show, :launch]
 
   def new
-    @assessment = current_user.owner_of.assessments.last
+    @assessment = current_user.owner_of.current_assessment
+
+    # TODO: at some point, we might mark assessments as complete so that users
+    # can set up another assessment.
+    if @assessment && !@assessment.in_state?(:setting_up)
+      redirect_to root_path, alert: 'You already have an assessment in progress'
+      return
+    end
   end
 
   def update
-    @assessment = @organisation.assessments.last
+    @assessment = current_user.owner_of.current_assessment
 
     has_locations = params['locations'] == 'yes'
     has_departments = params['departments'] == 'yes'
@@ -25,13 +32,7 @@ class AssessmentsController < ApplicationController
     @organisation.locations.destroy_all unless has_locations
     @organisation.departments.destroy_all unless has_departments
 
-    if has_locations
-      redirect_to new_location_path
-    elsif has_departments
-      redirect_to new_department_path
-    else
-      redirect_to assessment_path(@assessment)
-    end
+    redirect_to after_create_path
   end
 
   # This `show` page corresponds to the final check page, before a user launches
@@ -65,10 +66,12 @@ class AssessmentsController < ApplicationController
       end
     end
 
+    @assessment.transition_to! :self_assessment_launched
+
     @locations.each do |location|
       # Skip sending an email to the person setting up the assessment; they are
       # already confirmed
-      next if location.representative == current_user
+      next if location.representative.nil? || location.representative == current_user
       RepresentativeMailer.launch_self_assessment(location.id).deliver_now
     end
 
@@ -91,5 +94,15 @@ class AssessmentsController < ApplicationController
 
   def find_assessment
     @assessment = current_user.owner_of.assessments.find params[:id]
+  end
+
+  def after_create_path
+    if @assessment.organisation.has_locations
+      new_location_path
+    elsif @assessment.organisation.has_departments
+      new_department_path
+    else
+      assessment_path(@assessment)
+    end
   end
 end

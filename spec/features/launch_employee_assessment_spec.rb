@@ -6,10 +6,13 @@ RSpec.describe 'Launching the employee self-assessment', type: :feature do
     let!(:section) { FactoryBot.create :section, :representative, :with_questions }
 
     let(:submission) { FactoryBot.create :submission, :representative }
-    let(:assessment) { create(:assessment) }
+    let(:assessment) { FactoryBot.create :assessment, :self_assessment_launched }
     let(:user) { submission.result.user }
 
     before do
+      # Make sure the submission belongs to both the user, and their assessment.
+      submission.update(assessment: assessment)
+      submission.result.update(user: user)
       assessment.organisation.update(owner: user)
       sign_in user
     end

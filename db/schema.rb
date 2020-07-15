@@ -26,11 +26,22 @@ ActiveRecord::Schema.define(version: 2020_07_13_153036) do
     t.index ["submission_id"], name: "index_answers_on_submission_id"
   end
 
+  create_table "assessment_transitions", force: :cascade do |t|
+    t.string "to_state", null: false
+    t.text "metadata", default: "{}"
+    t.integer "sort_key", null: false
+    t.integer "assessment_id", null: false
+    t.boolean "most_recent", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["assessment_id", "most_recent"], name: "index_assessment_transitions_parent_most_recent", unique: true, where: "most_recent"
+    t.index ["assessment_id", "sort_key"], name: "index_assessment_transitions_parent_sort", unique: true
+  end
+
   create_table "assessments", force: :cascade do |t|
     t.bigint "organisation_id"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.boolean "launched", default: false
     t.integer "num_of_respondents"
     t.index ["organisation_id"], name: "index_assessments_on_organisation_id"
   end
@@ -163,6 +174,7 @@ ActiveRecord::Schema.define(version: 2020_07_13_153036) do
   end
 
   add_foreign_key "answers", "questions"
+  add_foreign_key "assessment_transitions", "assessments"
   add_foreign_key "departments", "organisations"
   add_foreign_key "employee_assessments", "employees"
   add_foreign_key "employees", "organisations"

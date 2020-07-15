@@ -15,27 +15,31 @@ class DashboardController < ApplicationController
 
     # At some point we should generic-ize this logic
     @assessment = current_user.owner_of&.current_assessment
-    @assessment_launched = @assessment&.launched
 
-    @self_assessment_complete = current_user.self_assessments.submitted.exists?
+    @self_assessment_launched = @assessment&.in_state? :self_assessment_launched
+
+    # This is temporary, because we will want to check who's submitted the
+    # self-assessments once reps can submit self-assessments too.
+    @self_assessment_complete = @assessment && @assessment.self_assessments.submitted.exists?
 
     # This is a bit temporary; eventually this should be scoped to the
     # current user's organisation
     @self_assessments = SelfAssessment.submitted
     @self_assessment_overview = SelfAssessmentOverview.new @self_assessments
 
+    @employee_assessment_launched = @assessment&.in_state? :employee_assessment_launched
+
     if current_user.owner_of.present?
       @new_magic_link_url = new_magic_link_url(current_user.owner_of)
     end
-
   end
 
   # This action is still a lil' temporary; I'd like our assessments to have 
   # a state machine, but I was mid-work on the magic links when I was sorting
   # this out.
-  def launch_assessment
+  def launch_employee_assessments
     @assessment = current_user.owner_of&.current_assessment
-    @assessment.update!(launched: true)
+    @assessment.transition_to! :employee_assessment_launched
 
     redirect_to root_path
   end
