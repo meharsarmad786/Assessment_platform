@@ -5,6 +5,8 @@ RSpec.describe 'Providing organisation filters', type: :feature do
   let(:user) { FactoryBot.create :user, :confirmed }
   let!(:section) { FactoryBot.create(:section, :representative, :with_questions, number: 1)}
   let!(:section_2) { FactoryBot.create(:section, :representative, :with_questions, number: 2)}
+  let!(:organisation) { FactoryBot.create :organisation, owner: user}
+  let!(:assessment) { FactoryBot.create :assessment, organisation: organisation}
 
   let(:organisation_name) { FFaker::Company.name }
   let(:industry) { Industry.names.sample }
@@ -12,7 +14,7 @@ RSpec.describe 'Providing organisation filters', type: :feature do
   let(:reason_for_signup) { FFaker::Company.catch_phrase }
   before do
     sign_in user
-    visit '/assessments/new'
+    visit edit_assessment_path(assessment)
   end
 
   context 'when entering information about locations' do

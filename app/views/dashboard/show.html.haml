@@ -17,7 +17,7 @@
           Hi tester! The full sign-up journey isn't quite there yet, so for now
           you can just jump right in to launching an assessment.
         .text-center.md:text-left
-          = link_to new_assessment_path, class: 'button green capitalize text-base' do
+          = link_to edit_assessment_path(@assessment), class: 'button green capitalize text-base' do
             Start assessment
             = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
 

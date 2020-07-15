@@ -7,22 +7,6 @@ RSpec.describe AssessmentsController do
     sign_in user
   end
 
-  context 'creating an assessment' do
-    context 'when an assessment in setup state already exists' do
-      let!(:assessment) { FactoryBot.create :assessment }
-
-      before do
-        assessment.organisation.update!(owner: user)
-      end
-
-      it 'does not create two assessments' do
-        expect {
-          post :create
-        }.to change { Assessment.count }.by(0)
-      end
-    end
-  end
-
   context 'with locations' do
     let!(:assessment) { FactoryBot.create :assessment }
 

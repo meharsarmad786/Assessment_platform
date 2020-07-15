@@ -4,42 +4,21 @@
 class AssessmentsController < ApplicationController
   layout 'application'
   before_action :authenticate_user!
-  before_action :find_or_initialize_organisation
-  before_action :find_assessment, only: [:show, :launch]
+  before_action :find_organisation_and_assessment
 
-  def new
-    current_assessment = current_user.owner_of.current_assessment
-
+  def edit
     # TODO: at some point, we might mark assessments as complete so that users
     # can set up another assessment.
-    if current_assessment && !current_assessment.in_state?(:setting_up)
+    unless @assessment.in_state?(:setting_up)
       redirect_to root_path, alert: 'You already have an assessment in progress'
       return
     end
-
-    @assessment = current_user.owner_of.assessments.new
   end
 
-  def create
-    ActiveRecord::Base.transaction do
-      @organisation.save!
-
-      # Don't create a new assessment if there's already one started
-      @assessment = @organisation.current_assessment || @organisation.assessments.new
-      @assessment.save!
-
-      if !@assessment.persisted? && !@organisation.persisted?
-        raise ActiveRecord::Rollback
-      end
-    end
-
-    if @assessment.errors.any? || @organisation.errors.any?
-      render :new
-      return
-    end
-
+  def update
     has_locations = params['locations'] == 'yes'
     has_departments = params['departments'] == 'yes'
+
     @organisation.update(
       has_locations: has_locations,
       has_departments: has_departments
@@ -108,12 +87,9 @@ class AssessmentsController < ApplicationController
 
   private
 
-  def find_assessment
-    @assessment = current_user.owner_of.assessments.find params[:id]
-  end
-
-  def find_or_initialize_organisation
-    @organisation = current_user.owner_of || current_user.build_owner_of
+  def find_organisation_and_assessment
+    @organisation = current_user.owner_of
+    @assessment = @organisation.assessments.find params[:id]
   end
 
   def after_create_path
