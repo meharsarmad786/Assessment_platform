@@ -4,23 +4,21 @@
 class AssessmentsController < ApplicationController
   layout 'application'
   before_action :authenticate_user!
-  before_action :find_organisation
-  before_action :find_assessment, only: [:show, :launch, :edit]
+  before_action :find_organisation_and_assessment
 
   def edit
     # TODO: at some point, we might mark assessments as complete so that users
     # can set up another assessment.
-    if @assessment && !@assessment.in_state?(:setting_up)
+    unless @assessment.in_state?(:setting_up)
       redirect_to root_path, alert: 'You already have an assessment in progress'
       return
     end
   end
 
   def update
-    @assessment = current_user.owner_of.current_assessment
-
     has_locations = params['locations'] == 'yes'
     has_departments = params['departments'] == 'yes'
+
     @organisation.update(
       has_locations: has_locations,
       has_departments: has_departments
@@ -86,12 +84,9 @@ class AssessmentsController < ApplicationController
 
   private
 
-  def find_organisation
+  def find_organisation_and_assessment
     @organisation = current_user.owner_of
-  end
-
-  def find_assessment
-    @assessment = current_user.owner_of.assessments.find params[:id]
+    @assessment = @organisation.assessments.find params[:id]
   end
 
   def after_create_path
