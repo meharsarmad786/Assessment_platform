@@ -60,7 +60,6 @@ RSpec.feature "Adding representatives to an assessment", type: :feature , js: tr
       fill_in "locations[#{location.id}][email]", with: user.email
       click_button 'Final check'
       click_link 'Launch self assessment'
-      save_and_open_page
       expect(page).to have_content name
       expect(page).to have_content location.name
     end
