@@ -10,7 +10,8 @@
     - if @self_assessment_locations.any?
       - @self_assessment_locations.each do |location|
         = render 'complete_location_self_assessment_cta', location: location
-    - else
+
+    - if @assessment
       = render 'card_container' do
         %h2.title.text-3xl Ready to jump in?
         %p.mb-8

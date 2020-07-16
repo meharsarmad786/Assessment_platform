@@ -21,4 +21,8 @@ class User < ApplicationRecord
   def developer?
     email.ends_with?('@pixielabs.io')
   end
+
+  def incomplete_self_assessments
+    representative_for.includes(:submissions).where(submissions: {submitted_at: nil})
+  end
 end

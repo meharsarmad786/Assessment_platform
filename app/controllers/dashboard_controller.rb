@@ -48,8 +48,7 @@ class DashboardController < ApplicationController
     # If the current user isn't an organisation owner, they could be a rep, or
     # an employee, or they might not have finished signing up just yet.
 
-    @self_assessment_locations = current_user.representative_for
-
+    @self_assessment_locations = current_user.incomplete_self_assessments
   end
 
   # This action is still a lil' temporary; I'd like our assessments to have 

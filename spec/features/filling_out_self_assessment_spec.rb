@@ -70,11 +70,7 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
 
         context 'if the user completes the form' do
           scenario 'they are taken to the next section' do
-            page.choose("answers_#{section.questions.first.id}_yes")
-            page.choose("answers_#{section.questions.second.id}_yes")
-            page.choose("answers_#{section.questions.third.id}_yes")
-            page.choose("answers_#{section.questions.fourth.id}_yes")
-            page.choose("answers_#{section.questions.fifth.id}_yes")
+            complete_self_assessment_section(section)
             click_button 'Next'
             expect(page).to have_content(section_2.title)
             expect(page).to have_content(section_2.questions.first.title)
@@ -83,23 +79,14 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
 
         context 'if the user completes the self-assessement' do
           scenario 'they are taken to the dashboard and shown a thank you message' do
-            page.choose("answers_#{section.questions.first.id}_yes")
-            page.choose("answers_#{section.questions.second.id}_yes")
-            page.choose("answers_#{section.questions.third.id}_yes")
-            page.choose("answers_#{section.questions.fourth.id}_yes")
-            page.choose("answers_#{section.questions.fifth.id}_yes")
+            complete_self_assessment_section(section)
             click_button 'Next'
-            page.choose("answers_#{section_2.questions.first.id}_yes")
-            page.choose("answers_#{section_2.questions.second.id}_yes")
-            page.choose("answers_#{section_2.questions.third.id}_yes")
-            page.choose("answers_#{section_2.questions.fourth.id}_yes")
-            page.choose("answers_#{section_2.questions.fifth.id}_yes")
+            complete_self_assessment_section(section_2)
             click_button 'Submit Assessment'
             expect(page).to have_content 'Thank you for completing your self-assessment'
             expect(page).to have_current_path root_path
           end
         end
-
       end
     end
 
@@ -119,23 +106,61 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
       visit '/'
     end
 
-    it 'can fill out the self-assessment' do
+    it 'can see the self-assessment widget on the dashboard' do
       expect(page).to have_content "#{rep.representative_for.first.name} Self-Assessment"
-      click_link "Complete self-assessment"
-      page.choose("answers_#{section.questions.first.id}_yes")
-      page.choose("answers_#{section.questions.second.id}_yes")
-      page.choose("answers_#{section.questions.third.id}_yes")
-      page.choose("answers_#{section.questions.fourth.id}_yes")
-      page.choose("answers_#{section.questions.fifth.id}_yes")
-      click_button 'Next'
-      page.choose("answers_#{section_2.questions.first.id}_yes")
-      page.choose("answers_#{section_2.questions.second.id}_yes")
-      page.choose("answers_#{section_2.questions.third.id}_yes")
-      page.choose("answers_#{section_2.questions.fourth.id}_yes")
-      page.choose("answers_#{section_2.questions.fifth.id}_yes")
-      click_button 'Submit Assessment'
-      expect(page).to have_content 'Thank you for completing your self-assessment'
-      expect(page).to have_current_path root_path
+    end
+
+    context 'completing the self assessment' do
+      before do
+        click_link "Complete self-assessment"
+        complete_self_assessment_section(section)
+        click_button 'Next'
+        complete_self_assessment_section(section_2)
+        click_button 'Submit Assessment'
+      end
+
+      it 'works' do
+        expect(page).to have_current_path root_path
+        expect(page).to have_content 'Thank you for completing your self-assessment'
+      end
+
+      it 'removes the location self-assessment widget from the dashboard' do
+        expect(page).to have_current_path root_path
+        expect(page).to_not have_content "#{locations.first.name} Self-Assessment"
+      end
+    end
+
+    context 'for two locations' do
+      before do
+        locations.second.update(representative: rep)
+        visit '/'
+      end
+
+      it 'can see two widgets on the dashboard' do
+        expect(page).to have_content "#{locations.first.name} Self-Assessment"
+        expect(page).to have_content "#{locations.second.name} Self-Assessment"
+      end
+
+      context 'filling out both self-assessments' do
+        it 'works' do
+          click_link("Complete self-assessment", match: :first)
+          complete_self_assessment_section(section)
+          click_button 'Next'
+          complete_self_assessment_section(section_2)
+          click_button 'Submit Assessment'
+          expect(page).to have_content 'Thank you for completing your self-assessment'
+          expect(page).to_not have_content "#{locations.first.name} Self-Assessment"
+          expect(page).to have_content "#{locations.second.name} Self-Assessment"
+          click_link("Complete self-assessment", match: :first)
+          complete_self_assessment_section(section)
+          click_button 'Next'
+          complete_self_assessment_section(section_2)
+          click_button 'Submit Assessment'
+          expect(page).to_not have_content "#{locations.first.name} Self-Assessment"
+          expect(page).to_not have_content "#{locations.second.name} Self-Assessment"
+        end
+      end
     end
   end
+
 end
