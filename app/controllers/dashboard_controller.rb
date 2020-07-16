@@ -30,8 +30,7 @@ class DashboardController < ApplicationController
     org = current_user.owner_of
     if org
       @locations = org.locations
-      reps_array = org.representatives
-      @representatives = reps_array&.length != 0 ? reps_array : nil
+      @representatives = org.representatives
     end
 
     render 'self_assessment_launched' and return if @self_assessment_launched

@@ -4,5 +4,5 @@
     - @locations.sort_by { |location| location[:name] }.each do | location |
       .border-dotted.border-b-2
         %p.font-bold.my-1.text-base.md:text-lg
-          = @representatives.find { |rep| rep[:id] == location[:representative_id] }[:name]
+          = location.representative.name
         .text-xs.md:text-base.mb-2= location[:name]

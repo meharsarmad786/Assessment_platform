@@ -6,7 +6,7 @@
 
   .grid.md:grid-cols-2.gap-6.lg:gap-8.mt-6
     - if !@self_assessment_complete
-      - if @representatives
+      - if @representatives.any?
         %div
           .mb-6= render 'representatives'
           = render 'results_sample'
@@ -30,7 +30,7 @@
           .text-center.md:text-left
             %button.button.white.capitalize.opacity-50{disabled: true}= 'Launch Assessment'
 
-        - if !@self_assessment_complete && @representatives
+        - if !@self_assessment_complete && @representatives.any?
           .mb-6= render 'resources_sample'
 
       - else
