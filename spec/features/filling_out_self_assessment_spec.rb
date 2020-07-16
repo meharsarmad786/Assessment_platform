@@ -91,8 +91,42 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
     end
 
     context 'with locations' do
-      let!(:locations) { FactoryBot.create_list :location, 5, organisation: organisation }
+      let!(:locations) { FactoryBot.create_list :location, 5, :with_representative, organisation: assessment.organisation }
 
+      before do
+        locations.first.update(representative: user)
+        visit '/'
+      end
+
+      it 'can see the location self-assessment widget on the dashboard' do
+        expect(page).to have_content "#{locations.first.name} Self-Assessment"
+      end
+
+      context 'completing the self assessment' do
+
+        it 'must fill in the organisation details first' do
+          click_link "Complete self-assessment"
+          expect(page).to have_content "Let's begin with some information about your organisation"
+        end
+
+        context 'if the organisation information is complete' do
+
+          before do
+            assessment.organisation.update(name: FFaker::Company.name, industry:Industry.names.sample, reason_for_signup: FFaker::Company.catch_phrase)
+            click_link "Complete self-assessment"
+          end
+
+          it 'works' do
+            complete_self_assessment_section(section)
+            click_button 'Next'
+            complete_self_assessment_section(section_2)
+            click_button 'Submit Assessment'
+            expect(page).to have_current_path root_path
+            expect(page).to have_content 'Thank you for completing your self-assessment'
+            expect(page).to_not have_content "#{locations.first.name} Self-Assessment"
+          end
+        end
+      end
     end
   end
 

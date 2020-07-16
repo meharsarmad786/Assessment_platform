@@ -21,7 +21,7 @@ class DashboardController < ApplicationController
 
       if @self_assessment_launched
         organisation = @assessment.organisation
-        @representatives = organisation.has_locations? && organisation.locations.first.representative
+        @representatives = organisation.representatives
         # Fetch the locations this user has been assigned to represent, if there
         # are any.
         @self_assessment_locations = organisation.locations.where(representative: current_user)
