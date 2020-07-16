@@ -5,7 +5,7 @@ RSpec.describe 'Viewing results', type: :feature do
   context 'with an answer in the DB' do
     let!(:answer) { create(:answer, :progress) }
     let(:user) { answer.submission.result.user }
-    let(:assessment) { answer.submission.assessment }
+    let!(:assessment) { answer.submission.assessment }
     let(:question) { answer.question }
 
     context 'if the user is signed in' do
@@ -77,7 +77,7 @@ RSpec.describe 'Viewing results', type: :feature do
 
     context 'if the user is not signed in' do
       it 'does not show any results' do
-        visit '/results'
+        visit "assessments/#{assessment.id}/self_assessment_results"
         expect(page).to_not have_content 'Your representatives are finished'
       end
     end

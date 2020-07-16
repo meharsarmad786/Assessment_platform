@@ -1,0 +1,23 @@
+.flex.justify-between
+  %div
+    %h1.title.text-base.md:text-3xl.mb-0.md:mb-2 Hey! Your representatives are finished
+    %p.text-xs.md:text-lg.leading-tight Take a detailed look at your employer results
+
+  %div
+    = link_to 'Filter results', '#', class: 'button black capitalize'
+
+.my-4.md:my-6.results
+  - @sections.each do |section|
+    = render 'section', section: section
+
+.modal-container.hidden{ data: { target: 'results.filters' } }
+  .container
+    .modal.mt-20.lg:mt-32
+      .lg:p-8
+        %h2.font-bold.text-xl.lg:text-3xl Filter results
+        %p Location
+        - @assessment.organisation.locations.each do |location|
+          = location.name
+        = button_tag class: "button capitalize mt-4 lg:mb-4 block mx-auto shadow-none bg-grey text-white" do
+          Filter results
+          = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
