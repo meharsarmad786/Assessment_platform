@@ -27,7 +27,12 @@ class DashboardController < ApplicationController
     @self_assessments = SelfAssessment.submitted
     @self_assessment_overview = SelfAssessmentOverview.new @self_assessments
 
-    @representatives = current_user.owner_of&.representatives
+    org = current_user.owner_of
+    if org
+      @locations = org.locations
+      reps_array = org.representatives
+      @representatives = reps_array&.length != 0 ? reps_array : nil
+    end
 
     render 'self_assessment_launched' and return if @self_assessment_launched
 
