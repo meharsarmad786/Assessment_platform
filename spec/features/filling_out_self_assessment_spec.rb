@@ -143,7 +143,9 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
 
       context 'filling out both self-assessments' do
         it 'works' do
-          click_link("Complete self-assessment", match: :first)
+          within("#test-self-assessment-#{locations.first.name}") do
+            click_link("Complete self-assessment")
+          end
           complete_self_assessment_section(section)
           click_button 'Next'
           complete_self_assessment_section(section_2)
