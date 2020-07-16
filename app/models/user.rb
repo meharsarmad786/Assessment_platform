@@ -25,4 +25,9 @@ class User < ApplicationRecord
   def incomplete_self_assessments
     representative_for.includes(:submissions).where(submissions: {submitted_at: nil})
   end
+
+  def can_complete_self_assessment_for?(organisation)
+    organisation.representatives.include?(self) ||
+      organisation.representatives.none? && owner_of == organisation
+  end
 end

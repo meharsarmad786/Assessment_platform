@@ -8,6 +8,8 @@ class Organisation < ApplicationRecord
     ->(organisation) { organisation.assessments.order(created_at: :desc) },
     class_name: 'Assessment'
 
+  has_many :representatives, through: :locations
+
   # For friendly landing pages. By putting the ID at the start, it'll always
   # get converted to just an ID when looking up by ID.
   def to_param
@@ -27,4 +29,5 @@ class Organisation < ApplicationRecord
   def about_information_complete?
     !!name && !!industry && !!reason_for_signup
   end
+
 end
