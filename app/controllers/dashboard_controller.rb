@@ -15,21 +15,17 @@ class DashboardController < ApplicationController
 
     if current_user.owner_of.present?
       # At some point we should generic-ize this logic
-      @assessment = current_user.owner_of&.current_assessment
+      organisation = current_user.owner_of
+      @assessment = organisation.current_assessment
 
       @self_assessment_launched = @assessment&.in_state? :self_assessment_launched
-
-      if @self_assessment_launched
-        organisation = @assessment.organisation
-        @representatives = organisation.representatives
-        # Fetch the locations this user has been assigned to represent, if there
-        # are any.
-        @self_assessment_locations = current_user.incomplete_self_assessments
-      end
-
-      # This is temporary, because we will want to check who's submitted the
-      # self-assessments once reps can submit self-assessments too.
       @self_assessment_complete = @assessment&.self_assessment_complete?
+
+      @representatives = organisation.representatives
+
+      # Fetch the locations this user has been assigned to represent, if there
+      # are any.
+      @self_assessment_locations = current_user.incomplete_self_assessments
 
       # This is a bit temporary; eventually this should be scoped to the
       # current user's organisation
