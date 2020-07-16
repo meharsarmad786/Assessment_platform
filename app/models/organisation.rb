@@ -24,4 +24,26 @@ class Organisation < ApplicationRecord
     parsed_email.domain
   end
 
+  # Returns an array of hashes. Each hash is a Office location and the
+  # representive's name. Returns nil if there are no reps.
+  def representatives
+    # If there are no locations, there cannot be any representatives
+    unless locations
+      return nil
+    end
+
+    representatives = []
+    locations.each { |location|
+      if location[:temp_representative_name]
+        representatives.push({
+          name: location[:temp_representative_name],
+          location: location[:name]
+        })
+      end
+    }
+
+    # If there are no representatives then return nil.
+    return representatives.length > 0 ? representatives : nil;
+  end
+
 end
