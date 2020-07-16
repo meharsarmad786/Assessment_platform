@@ -6,18 +6,23 @@
 
   .grid.md:grid-cols-2.gap-6.lg:gap-8.mt-6
     - if !@self_assessment_complete
-      .grid.md:grid-rows-2.gap-6.lg:gap-8
-        = render 'results_sample'
-        = render 'resources_sample'
+      - if @representatives.any?
+        %div
+          .mb-6= render 'representatives'
+          = render 'results_sample'
+      - else
+        .grid.md:grid-rows-2.gap-6.lg:gap-8
+          = render 'results_sample'
+          = render 'resources_sample'
 
     - else
       = render 'self_assessment_results'
 
-    .grid.md:grid-rows-2.gap-6.lg:gap-8
+    %div
       - if !@self_assessment_complete
-        = render 'complete_self_assessment_cta'
+        .mb-6= render 'complete_self_assessment_cta'
 
-        = render 'card_container', classes: 'grey' do
+        = render 'card_container', classes: 'grey mb-6' do
           %h2.title.text-2xl.md:text-3xl Launch Employee Assessment
           %p.mb-8.text-black
             You will be able to launch your Employee Assessment once you have
@@ -25,8 +30,11 @@
           .text-center.md:text-left
             %button.button.white.capitalize.opacity-50{disabled: true}= 'Launch Assessment'
 
+        - if !@self_assessment_complete && @representatives.any?
+          .mb-6= render 'resources_sample'
+
       - else
-        = render 'card_container', classes: 'grey' do
+        = render 'card_container', classes: 'grey mb-6' do
           %h2.title.text-2xl.md:text-3xl Launch Employee Assessment
           %p.mb-8.text-black
             You've completed your Self Assessment. Now you can send your
@@ -37,4 +45,4 @@
             = button_to "dashboard/launch_employee_assessments" do
               .button.white.shadow-emboss-light-bg= "Launch Assessment"
 
-        = render 'resources_sample'
+        .mb-6= render 'resources_sample'

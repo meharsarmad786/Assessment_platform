@@ -7,6 +7,7 @@ class Organisation < ApplicationRecord
   has_one :current_assessment,
     ->(organisation) { organisation.assessments.order(created_at: :desc) },
     class_name: 'Assessment'
+  has_many :representatives, through: :locations
 
   # For friendly landing pages. By putting the ID at the start, it'll always
   # get converted to just an ID when looking up by ID.
@@ -23,5 +24,4 @@ class Organisation < ApplicationRecord
 
     parsed_email.domain
   end
-
 end
