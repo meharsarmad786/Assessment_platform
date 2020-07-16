@@ -24,12 +24,12 @@ class DashboardController < ApplicationController
         @representatives = organisation.representatives
         # Fetch the locations this user has been assigned to represent, if there
         # are any.
-        @self_assessment_locations = organisation.locations.where(representative: current_user)
+        @self_assessment_locations = current_user.incomplete_self_assessments
       end
 
       # This is temporary, because we will want to check who's submitted the
       # self-assessments once reps can submit self-assessments too.
-      @self_assessment_complete = @assessment && @assessment.self_assessments.submitted.exists?
+      @self_assessment_complete = @assessment&.self_assessment_complete?
 
       # This is a bit temporary; eventually this should be scoped to the
       # current user's organisation

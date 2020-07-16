@@ -93,16 +93,15 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
     context 'with locations' do
       let!(:locations) { FactoryBot.create_list :location, 5, :with_representative, organisation: assessment.organisation }
 
-      before do
-        locations.first.update(representative: user)
-        visit '/'
-      end
+      context 'as a rep' do
+        before do
+          locations.first.update(representative: user)
+          visit '/'
+        end
 
-      it 'can see the location self-assessment widget on the dashboard' do
-        expect(page).to have_content "#{locations.first.name} Self-Assessment"
-      end
-
-      context 'completing the self assessment' do
+        it 'can see the location self-assessment widget on the dashboard' do
+          expect(page).to have_content "#{locations.first.name} Self-Assessment"
+        end
 
         it 'must fill in the organisation details first' do
           click_link "Complete self-assessment"
@@ -110,13 +109,12 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
         end
 
         context 'if the organisation information is complete' do
-
           before do
             assessment.organisation.update(name: FFaker::Company.name, industry:Industry.names.sample, reason_for_signup: FFaker::Company.catch_phrase)
-            click_link "Complete self-assessment"
           end
 
           it 'works' do
+            click_link "Complete self-assessment"
             complete_self_assessment_section(section)
             click_button 'Next'
             complete_self_assessment_section(section_2)
@@ -124,6 +122,40 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
             expect(page).to have_current_path root_path
             expect(page).to have_content 'Thank you for completing your self-assessment'
             expect(page).to_not have_content "#{locations.first.name} Self-Assessment"
+          end
+
+          context 'repping for two locations' do
+            before do
+              locations.second.update(representative: user)
+              visit '/'
+            end
+
+            it 'can see two widgets on the dashboard' do
+              expect(page).to have_content "#{locations.first.name} Self-Assessment"
+              expect(page).to have_content "#{locations.second.name} Self-Assessment"
+            end
+
+            context 'filling out both self-assessments' do
+              it 'works' do
+                within("#test-self-assessment-#{locations.first.id}") do
+                  click_link("Complete self-assessment")
+                end
+                complete_self_assessment_section(section)
+                click_button 'Next'
+                complete_self_assessment_section(section_2)
+                click_button 'Submit Assessment'
+                expect(page).to have_content 'Thank you for completing your self-assessment'
+                expect(page).to_not have_content "#{locations.first.name} Self-Assessment"
+                expect(page).to have_content "#{locations.second.name} Self-Assessment"
+                click_link("Complete self-assessment", match: :first)
+                complete_self_assessment_section(section)
+                click_button 'Next'
+                complete_self_assessment_section(section_2)
+                click_button 'Submit Assessment'
+                expect(page).to_not have_content "#{locations.first.name} Self-Assessment"
+                expect(page).to_not have_content "#{locations.second.name} Self-Assessment"
+              end
+            end
           end
         end
       end
