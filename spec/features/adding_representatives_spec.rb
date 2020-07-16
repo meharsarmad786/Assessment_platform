@@ -14,10 +14,19 @@ RSpec.feature "Adding representatives to an assessment", type: :feature , js: tr
     click_button 'Continue'
   end
 
-  it 'I can choose to complete just one assessment for the whole organisation' do
-    choose 'representatives_no'
-    click_button 'Final check'
-    expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
+  context 'if I choose to complete just one assessment for the whole organisation' do
+    it 'I can visit the Final check page' do
+      choose 'representatives_no'
+      click_button 'Final check'
+      expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
+    end
+
+    it 'I am not shown any representatives and locations on the dashboard' do
+      choose 'representatives_no'
+      click_button 'Final check'
+      click_link 'Launch self assessment'
+      expect(page).to_not have_content "Here you can see how your representatives are getting on with completing the self-assessment."
+    end
   end
 
   context 'choosing to add representatives' do
@@ -60,6 +69,7 @@ RSpec.feature "Adding representatives to an assessment", type: :feature , js: tr
       fill_in "locations[#{location.id}][email]", with: user.email
       click_button 'Final check'
       click_link 'Launch self assessment'
+      expect(page).to have_content "Here you can see how your representatives are getting on with completing the self-assessment."
       expect(page).to have_content name
       expect(page).to have_content location.name
     end
