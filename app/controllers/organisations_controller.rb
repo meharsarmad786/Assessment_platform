@@ -24,7 +24,8 @@ class OrganisationsController < ApplicationController
       # Now the user can complete the self assessment
       redirect_to self_assessment_section_path(@self_assessment, 1)
     else
-      render :edit, alert: 'Please complete all the fields'
+      flash.now[:alert] = 'Please complete all the fields'
+      render :edit
     end
   end
 
