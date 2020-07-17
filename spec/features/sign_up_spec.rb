@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe 'Signup', type: :feature do
+RSpec.describe 'Signup', type: :feature, js: true do
   let(:email) { FFaker::Internet.email }
   let(:password) { FFaker::Internet.password }
 
@@ -9,6 +9,7 @@ RSpec.describe 'Signup', type: :feature do
     click_link 'Membership options'
     expect(page).to have_content 'How much will membership cost?'
     fill_in 'num_of_respondents', with: 25
+    click_link 'Calculate'
     click_button 'Continue'
     expect(page).to have_content 'Great!'
     fill_in 'user_email', with: email
@@ -19,7 +20,7 @@ RSpec.describe 'Signup', type: :feature do
     expect(current_path).to eq confirm_email_path
   end
 
-  it 'I can preview the cost', js: true do
+  it 'I can preview the cost' do
     visit  '/'
     click_link 'Membership options'
     expect(page).to have_content 'How much will membership cost?'
@@ -51,6 +52,7 @@ RSpec.describe 'Signup', type: :feature do
       visit  '/'
       click_link 'Membership options'
       fill_in 'num_of_respondents', with: number_of_respondents
+      click_link 'Calculate'
       click_button 'Continue'
       fill_in 'user_email', with: email
       fill_in 'user_password', with: password
@@ -59,7 +61,7 @@ RSpec.describe 'Signup', type: :feature do
       User.last.update(confirmed_at: Time.now)
     end
 
-    it 'the created assessment stores the number of respondents', js: true do
+    it 'the created assessment stores the number of respondents' do
       visit '/'
       click_link 'Sign in'
       fill_in 'user_email', with: email
@@ -82,6 +84,7 @@ RSpec.describe 'Signup', type: :feature do
       visit  '/'
       click_link 'Membership options'
       fill_in 'num_of_respondents', with: number_of_respondents
+      click_link 'Calculate'
       click_button 'Continue'
       fill_in 'user_email', with: email
       fill_in 'user_password', with: password
