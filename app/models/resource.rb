@@ -4,7 +4,7 @@ class Resource
   def self.all
     data = query <<~GRAPHQL
       {
-        resources: allResourceNews #{content_query_snippet}
+        resources: allResources #{content_query_snippet}
       }
     GRAPHQL
 
@@ -16,7 +16,7 @@ class Resource
   def self.fetch_by_id(id)
     data = query <<~GRAPHQL
       {
-        resource: resourceNew(filter: { id: { eq: #{id}}}) #{content_query_snippet}
+        resource: resource(filter: { id: { eq: #{id}}}) #{content_query_snippet}
       }
     GRAPHQL
 
