@@ -49,17 +49,9 @@ class AssessmentsController < ApplicationController
           rep = User.find_or_initialize_by email: location.temp_representative_email
           rep.name = location.temp_representative_name
 
-          unless rep.persisted?
-            password = Devise.friendly_token
-            rep.reset_password password, password
-          end
-
-          # Don't send Devise's default confirmation email
-          rep.skip_confirmation_notification!
-          # TODO: don't confirm the user now, do it as part of them clicking the
-          # link in the email we send, once we send them a link.
-          rep.update(confirmed_at: Time.now)
-          rep.save!
+          # Don't send the default Devise Invitable invitation email
+          rep.skip_invitation = true
+          rep.invite!(current_user)
           location.update! representative: rep
         end
       end
