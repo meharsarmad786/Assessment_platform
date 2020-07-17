@@ -5,7 +5,7 @@ RSpec.describe RepresentativeMailer, type: :mailer do
 
   describe '#launch_self_assessment' do
     it 'works' do
-      email = RepresentativeMailer.launch_self_assessment(location.id)
+      email = RepresentativeMailer.launch_self_assessment(location.representative, location.id)
 
       expect {
         email.deliver_now
