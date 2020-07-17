@@ -12,27 +12,28 @@
     - @sections.each do |section|
       = render 'section', section: section
 
-    .modal-container{ data: { target: 'results.filterModal' } }
+    .modal-container.hidden{ data: { target: 'results.filterModal' } }
       .container
         .modal.mt-20.lg:mt-32
           .lg:py-8.lg:px-16
             %h2.font-bold.text-2xl.lg:text-3xl Filter results
-            = form_with url: assessment_self_assessment_results_path(@assessment.id) do
+            = form_with url: assessment_self_assessment_results_path(@assessment.id), method: :get, local: true do
               .my-8{class: 'w-1/2'}
                 .border-dotted.border-gray-400.border-b-2.py-1
-                  .flex.justify-between.item-center
-                    %p.font-bold.text-lg Location
-                    = button_tag nil, data: { action: 'click->results#showFilters' } do
-                      = inline_svg_tag("icons/arrow-down.svg", class: "object-scale-down fill-current h-3 inline")
+                  = button_tag type: :button, data: { action: 'click->results#showFilters' }, class: 'w-full' do
+                    .flex.justify-between.item-center
+                      %p.font-bold.text-lg Location
+                      %div
+                        = inline_svg_tag("icons/arrow-down.svg", class: "object-scale-down fill-current h-3 inline-block")
 
-                %div.hidden{ data: { target: 'results.filters' } }
+                %div.hidden{ data: { target: 'results.filterSection' } }
                   - @locations.each do |location|
                     .border-solid.border-gray-400.border-b.py-1
                       = label_tag do
                         .flex.justify-between.items-center
                           = location.name
-                          = check_box_tag "location_#{location.id}"
+                          = check_box_tag "locations[]", location.id, false, data: { target: 'results.filter', action: 'change->results#toggleSubmit' }
 
-              = button_tag class: "button capitalize mt-4 lg:mb-4 py-4 px-5 block mx-auto shadow-none bg-grey-light text-white" do
+              = button_tag class: "button capitalize mt-4 lg:mb-4 py-4 px-5 block mx-auto shadow-none green disabled:bg-grey-light text-white", disabled: true, data: { target: 'results.submit' } do
                 Filter results
                 = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 lg:text-lg inline ml-2")
