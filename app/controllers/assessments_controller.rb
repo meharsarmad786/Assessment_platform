@@ -51,6 +51,7 @@ class AssessmentsController < ApplicationController
 
           # Don't send the default Devise Invitable invitation email
           rep.skip_invitation = true
+          # Pass in the current_user to store who invited the person.
           rep.invite!(current_user)
           location.update! representative: rep
         end

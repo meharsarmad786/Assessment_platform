@@ -98,6 +98,20 @@ RSpec.feature "Adding representatives to an assessment", type: :feature , js: tr
         expect(current_path).to eq root_path
         expect(page).to have_content "Successfully launched assessment"
       end
+
+      it 'invites the representatives' do
+        click_link 'Launch self assessment'
+        # Sign out the organisation owner
+        sign_out user
+        open_email(email)
+        visit_in_email 'Follow this link'
+        expect(page).to have_content 'Set your password'
+        fill_in 'user_password', with: 'password'
+        fill_in 'user_password_confirmation', with: 'password'
+        click_button 'Set my password'
+        expect(page).to have_content "Welcome #{name}"
+        expect(page).to have_content "#{location.name} Self-Assessment"
+      end
     end
   end
 
