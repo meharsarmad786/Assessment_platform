@@ -60,11 +60,19 @@ class AssessmentsController < ApplicationController
 
     @assessment.transition_to! :self_assessment_launched
 
-    @locations.each do |location|
-      # Skip sending an email to the person setting up the assessment; they are
-      # already confirmed
-      next if location.representative.nil? || location.representative == current_user
-      RepresentativeMailer.launch_self_assessment(location.id).deliver_now
+    @organisation.representatives.distinct.each do |rep|
+      # Skip sending an email to the person setting up the assessment
+      next if rep == current_user
+
+      # Re-invite the user here, so that we can get the token to put in the email.
+      # It's kinda ugly, but I couldn't work out how to get the token here and
+      # also not have to set the user's password when we create the user...
+      rep.skip_invitation = true
+      rep.invite!(current_user)
+
+      rep.representative_for.each do |location|
+        RepresentativeMailer.launch_self_assessment(rep, location.id).deliver_now
+      end
     end
 
     redirect_to root_path, notice: "Successfully launched assessment"
