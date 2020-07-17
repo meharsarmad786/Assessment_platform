@@ -1,4 +1,5 @@
 class InvitationsController < Devise::InvitationsController
+  layout 'rainbow'
 
   protected
 

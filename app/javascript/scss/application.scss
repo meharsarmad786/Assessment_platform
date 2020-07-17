@@ -58,6 +58,20 @@
   input:not(.button) {
     @apply p-2 shadow-inner rounded-md w-full;
   }
+
+  .rainbow-layout & {
+    input:not([type="submit"]) {
+      @apply rounded-full my-2 text-center;
+    }
+
+    label {
+      @apply font-bold mb-3;
+      &::after {
+        content: ':';
+      }
+    }
+  }
+
 }
 
 .bg-gradient-green {
