@@ -56,6 +56,9 @@ class AssessmentsController < ApplicationController
 
           # Don't send Devise's default confirmation email
           rep.skip_confirmation_notification!
+          # TODO: don't confirm the user now, do it as part of them clicking the
+          # link in the email we send, once we send them a link.
+          rep.update(confirmed_at: Time.now)
           rep.save!
           location.update! representative: rep
         end

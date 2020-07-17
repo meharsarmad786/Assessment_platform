@@ -23,6 +23,8 @@ Rails.application.routes.draw do
     resources :answers, only: [:create], module: 'employees'
   end
 
+  resources :organisations, only: [:edit, :update]
+
   resources :assessments, only: [:edit, :update, :show] do
     member do
       post 'launch'

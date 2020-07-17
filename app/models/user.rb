@@ -11,7 +11,8 @@ class User < ApplicationRecord
     inverse_of: :owner,
     foreign_key: :owner_id
 
-  has_one :representative_for,
+  # A user might be a rep for one or more of their organisation's locations.
+  has_many :representative_for,
     class_name: 'Location',
     inverse_of: :representative,
     foreign_key: :representative_id
@@ -19,5 +20,14 @@ class User < ApplicationRecord
   # Use this to enable certain features for devs (like rack-mini-profiler)
   def developer?
     email.ends_with?('@pixielabs.io')
+  end
+
+  def incomplete_self_assessments
+    representative_for.includes(:submissions).where(submissions: {submitted_at: nil})
+  end
+
+  def can_complete_self_assessment_for?(organisation)
+    organisation.representatives.include?(self) ||
+      organisation.representatives.none? && owner_of == organisation
   end
 end
