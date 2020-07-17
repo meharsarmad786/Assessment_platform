@@ -4,6 +4,7 @@ class Assessments::SelfAssessmentResultsController < ApplicationController
   def index
     @self_assessments = @assessment.self_assessments.submitted
     @self_assessment_overview = SelfAssessmentOverview.new(@self_assessments)
+    @locations = @assessment.organisation.locations
     @sections = Section.representative
   end
 

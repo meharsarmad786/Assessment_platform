@@ -1,23 +1,38 @@
-.flex.justify-between
-  %div
-    %h1.title.text-base.md:text-3xl.mb-0.md:mb-2 Hey! Your representatives are finished
-    %p.text-xs.md:text-lg.leading-tight Take a detailed look at your employer results
+%div{ data: { controller: 'results' } }
+  .flex.justify-between
+    %div
+      %h1.title.text-base.md:text-3xl.mb-0.md:mb-2 Hey! Your representatives are finished
+      %p.text-xs.md:text-lg.leading-tight Take a detailed look at your employer results
 
-  %div
-    = link_to 'Filter results', '#', class: 'button black capitalize'
+    %div
+      - if @assessment.organisation.representatives
+        = button_tag 'Filter results', data: {action: 'click->results#toggleFilterModal' }, class: 'button black capitalize', aria: { label: 'Filter results' }
 
-.my-4.md:my-6.results
-  - @sections.each do |section|
-    = render 'section', section: section
+  .my-4.md:my-6.results
+    - @sections.each do |section|
+      = render 'section', section: section
 
-.modal-container.hidden{ data: { target: 'results.filters' } }
-  .container
-    .modal.mt-20.lg:mt-32
-      .lg:p-8
-        %h2.font-bold.text-xl.lg:text-3xl Filter results
-        %p Location
-        - @assessment.organisation.locations.each do |location|
-          = location.name
-        = button_tag class: "button capitalize mt-4 lg:mb-4 block mx-auto shadow-none bg-grey text-white" do
-          Filter results
-          = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
+    .modal-container{ data: { target: 'results.filterModal' } }
+      .container
+        .modal.mt-20.lg:mt-32
+          .lg:py-8.lg:px-16
+            %h2.font-bold.text-2xl.lg:text-3xl Filter results
+            = form_with url: assessment_self_assessment_results_path(@assessment.id) do
+              .my-8{class: 'w-1/2'}
+                .border-dotted.border-gray-400.border-b-2.py-1
+                  .flex.justify-between.item-center
+                    %p.font-bold.text-lg Location
+                    = button_tag nil, data: { action: 'click->results#showFilters' } do
+                      = inline_svg_tag("icons/arrow-down.svg", class: "object-scale-down fill-current h-3 inline")
+
+                %div.hidden{ data: { target: 'results.filters' } }
+                  - @locations.each do |location|
+                    .border-solid.border-gray-400.border-b.py-1
+                      = label_tag do
+                        .flex.justify-between.items-center
+                          = location.name
+                          = check_box_tag "location_#{location.id}"
+
+              = button_tag class: "button capitalize mt-4 lg:mb-4 py-4 px-5 block mx-auto shadow-none bg-grey-light text-white" do
+                Filter results
+                = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 lg:text-lg inline ml-2")

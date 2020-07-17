@@ -29,7 +29,7 @@ class DashboardController < ApplicationController
 
       # This is a bit temporary; eventually this should be scoped to the
       # current user's organisation
-      @self_assessments = SelfAssessment.submitted
+      @self_assessments = @assessment.self_assessments.submitted
       @self_assessment_overview = SelfAssessmentOverview.new @self_assessments
 
       render 'self_assessment_launched' and return if @self_assessment_launched
