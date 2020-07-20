@@ -8,11 +8,15 @@
 
     .flex.items-center
       .w-4.h-4.mr-2.md:mr-8.md:w-8.md:h-8.rounded-full.border-solid.text-white.text-center.text-shadow.flex.items-center.justify-center{class: "#{section_score_classes_for(1, 'green')} #{false ? 'md:border-4' : ''}"}
-      .flex.justify-between.items-center.w-20.md:w-40
+      %div
+        - total = 0
+        - LikertValue.chosen_options.each do |answer, enum_value|
+          - total += @employee_assessment_overview.overall_score_for(section, enum_value)
         - LikertValue.chosen_options.each do |answer, enum_value|
           = render 'section_score',
                    colour: colour_for(answer),
-                   score: @employee_assessment_overview.overall_score_for(section, enum_value)
+                   score: @employee_assessment_overview.overall_score_for(section, enum_value),
+                   total: total
 
       %button.ml-1.md:ml-10.w-4.md:w-8{ aria: { label: 'Expand question scores' }, data: {action: 'click->results#expandDetails' } }
         .hidden.md:block
