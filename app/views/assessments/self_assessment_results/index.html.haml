@@ -14,9 +14,14 @@
 
     .modal-container.hidden{ data: { target: 'filters.filterModal' } }
       .container
-        .modal.mt-20.lg:mt-32
+        .modal.relative.mt-20.lg:mt-32
+          .absolute.top-0.right-0.p-2.md:py-3.lg:p-6
+            = button_tag class: "bg-grey-light text-white rounded-full w-7 h-7 flex items-center justify-center", data: { action: 'filters#toggleFilterModal' } do
+              = inline_svg_tag("icons/plus-symbol.svg", class: "object-scale-down fill-current w-6 h-6 transform rotate-45")
+
           .lg:py-8.lg:px-16
             %h2.font-bold.text-2xl.lg:text-3xl Filter results
+
             = form_with url: assessment_self_assessment_results_path(@assessment.id), method: :get, local: true do
               .my-8{class: 'w-1/2'}
                 .border-dotted.border-gray-400.border-b-2.py-1
