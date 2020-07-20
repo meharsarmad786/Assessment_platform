@@ -5,7 +5,7 @@ class AssessmentOverview
 
   def initialize(assessments)
     @assessments = assessments
-    # We know they're values from the type param. Wider question / TODO when
+    # We know they're value type from the Class name. Wider question / TODO when
     # we have tickboxes for questions too. Probably just makes this
     # more complicated.
     if @assessments.first.class.name == 'EmployeeAssessment'

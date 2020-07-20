@@ -56,6 +56,9 @@ class AssessmentsController < ApplicationController
 
           # Don't send Devise's default confirmation email
           rep.skip_confirmation_notification!
+          # TODO: don't confirm the user now, do it as part of them clicking the
+          # link in the email we send, once we send them a link.
+          rep.update(confirmed_at: Time.now)
           rep.save!
           location.update! representative: rep
         end
@@ -85,7 +88,7 @@ class AssessmentsController < ApplicationController
   # Transitions the assessment to an `employee_assessment_closed` state
   def close
     @assessment.transition_to! :employee_assessment_closed
-    redirect_to employee_assessment_result_path(@assessment)
+    redirect_to employee_assessment_results_path(@assessment)
   end
 
   private

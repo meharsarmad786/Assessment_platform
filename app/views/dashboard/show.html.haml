@@ -4,31 +4,36 @@
   = link_to 'Sign out', destroy_user_session_path, method: :delete, class: 'button bg-black text-white'
 
 %div
-  %h1.title.text-3xl Welcome
+  %h1.title.text-3xl Welcome #{current_user.name}
 
   .grid.md:grid-cols-2.gap-6.lg:gap-8.mt-6
-    = render 'card_container' do
-      %h2.title.text-3xl Ready to jump in?
-      %p.mb-8
-        Hi tester! The full sign-up journey isn't quite there yet, so for now
-        you can just jump right in to launching an assessment.
-      .text-center.md:text-left
-        = link_to edit_assessment_path(@assessment), class: 'button green capitalize text-base' do
-          Start assessment
-          = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
+    - if @self_assessment_locations.any?
+      - @self_assessment_locations.each do |location|
+        = render 'complete_location_self_assessment_cta', location: location
 
-    = render 'card_container', classes: 'bg-blue-light-pastel' do
-      .grid.md:grid-cols-2.gap-1.items-center
-        %div
-          %h2.title.text-2xl.md:w-48 Your GEC mark will appear here
-          %p.text-xs.md:text-sm As soon as you've completed your Self Assessment you will be able to download your membership mark
-          %div.text-center.md:hidden
-            .inline-block.mt-4.mx-auto.rounded-full.shadow-emboss-light-bg
-              = image_tag 'badges/official-member-badge.png', alt: 'GEC official member badge', class: 'w-40 md:w-full'
-          .text-center.md:text-left
-            = link_to 'Your mark explained', nil, class: 'button white small disabled mt-6 text-xs shadow-emboss-light-bg'
-        .hidden.md:block.md:ml-6.mx-auto.rounded-full.shadow-emboss-light-bg
-          = image_tag 'badges/official-member-badge.png', alt: 'GEC official member badge', class: 'w-40 md:w-full'
+    - if @assessment
+      = render 'card_container' do
+        %h2.title.text-3xl Ready to jump in?
+        %p.mb-8
+          Hi tester! The full sign-up journey isn't quite there yet, so for now
+          you can just jump right in to launching an assessment.
+        .text-center.md:text-left
+          = link_to edit_assessment_path(@assessment), class: 'button green capitalize text-base' do
+            Start assessment
+            = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
 
-    = render 'results_sample'
-    = render 'resources_sample'
+      = render 'card_container', classes: 'bg-blue-light-pastel' do
+        .grid.md:grid-cols-2.gap-1.items-center
+          %div
+            %h2.title.text-2xl.md:w-48 Your GEC mark will appear here
+            %p.text-xs.md:text-sm As soon as you've completed your Self Assessment you will be able to download your membership mark
+            %div.text-center.md:hidden
+              .inline-block.mt-4.mx-auto.rounded-full.shadow-emboss-light-bg
+                = image_tag 'badges/official-member-badge.png', alt: 'GEC official member badge', class: 'w-40 md:w-full'
+            .text-center.md:text-left
+              = link_to 'Your mark explained', nil, class: 'button white small disabled mt-6 text-xs shadow-emboss-light-bg'
+          .hidden.md:block.md:ml-6.mx-auto.rounded-full.shadow-emboss-light-bg
+            = image_tag 'badges/official-member-badge.png', alt: 'GEC official member badge', class: 'w-40 md:w-full'
+
+      = render 'results_sample'
+      = render 'resources_sample'

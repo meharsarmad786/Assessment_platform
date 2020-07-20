@@ -6,6 +6,8 @@ class Submission < ApplicationRecord
 
   has_many :answers, dependent: :destroy
 
+  belongs_to :location, optional: true
+
   delegate :survey_type, to: :result
 
   def has_completed(section)

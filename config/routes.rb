@@ -21,8 +21,10 @@ Rails.application.routes.draw do
   resources :employee_assessments, only: [:new, :create, :edit, :update] do
     resources :sections, only: [:show], param: :number, module: 'employees'
     resources :answers, only: [:create], module: 'employees'
-    resources :results, only: [:show], module: 'employees'
+    resources :results, only: [:index], module: 'employees'
   end
+
+  resources :organisations, only: [:edit, :update]
 
   resources :assessments, only: [:edit, :update, :show] do
     member do

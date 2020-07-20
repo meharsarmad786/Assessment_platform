@@ -43,5 +43,19 @@ RSpec.describe 'Viewing employee results', type: :feature do
       expect(page).to have_content employee_answer2.question.title
       expect(page).to have_content employee_answer2.question.section.title
     end
+
+    context 'if the current user is not the owner of the assessment' do
+      let!(:new_user) { FactoryBot.create :user, :confirmed }
+      let!(:new_assessment) { FactoryBot.create :assessment }
+      before do
+        new_assessment.organisation.update(owner: new_user)
+        sign_in new_user
+      end
+
+      it 'they are redirected to their dashboard' do
+        visit "/employee_assessments/#{assessment.id}/results"
+        expect(page).to have_content "Start assessment"
+      end
+    end
   end
 end
