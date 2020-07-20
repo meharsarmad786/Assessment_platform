@@ -53,7 +53,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
       end
 
       it 'they are redirected to their dashboard' do
-        visit "/employee_assessments/#{assessment.id}/results/#{assessment.id}"
+        visit "/employee_assessments/#{assessment.id}/results"
         expect(page).to have_content "Start assessment"
       end
     end
