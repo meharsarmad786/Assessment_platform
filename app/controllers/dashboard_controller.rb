@@ -21,6 +21,7 @@ class DashboardController < ApplicationController
       @self_assessment_launched = @assessment&.in_state? :self_assessment_launched
       @self_assessment_complete = @assessment&.self_assessment_complete?
 
+      @locations = organisation.locations
       @representatives = organisation.representatives
 
       # Fetch the locations this user has been assigned to represent, if there
