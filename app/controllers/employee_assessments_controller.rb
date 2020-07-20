@@ -3,7 +3,6 @@
 # provide some demographic details and the assessment is then decoupled from the
 # employee to safeguard their anonymity.
 class EmployeeAssessmentsController < ApplicationController
-  layout 'rainbow', only: :new
   before_action :authenticate_employee!, :find_first_section
   before_action :find_assessment, only: [:new, :create, :landing_page]
   before_action :find_employee_assessment, only: [:edit, :update]
@@ -16,6 +15,9 @@ class EmployeeAssessmentsController < ApplicationController
   # page.
   def new
     @employee_assessment = current_employee.employee_assessments.new
+
+    # 🌈
+    render layout: 'rainbow'
   end
 
   # Create a submission and kick the employee off into the survey.
