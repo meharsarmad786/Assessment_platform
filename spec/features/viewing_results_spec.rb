@@ -72,6 +72,17 @@ RSpec.describe 'Viewing results', type: :feature do
             expect(section_score).to have_text(answer_count)
           end
         end
+
+        context 'filtering results' do
+          let!(:locations) { FactoryBot.create_list :location, 3, organisation: assessment.organisation }
+
+          it 'does not work without representatives' do
+            visit '/'
+            click_link 'View full results'
+            expect(page).to_not have_button 'Filter results'
+          end
+
+        end
       end
     end
 

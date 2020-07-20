@@ -5,7 +5,7 @@
       %p.text-xs.md:text-lg.leading-tight Take a detailed look at your employer results
 
     %div
-      - if @representatives
+      - if @representatives.any?
         - if params[:locations].present?
           = link_to 'Clear filters', assessment_self_assessment_results_path(@assessment.id), class: 'button black capitalize mr-1'
         = button_tag 'Filter results', data: {action: 'click->filters#toggleFilterModal' }, class: 'button black capitalize', aria: { label: 'Filter results' }
