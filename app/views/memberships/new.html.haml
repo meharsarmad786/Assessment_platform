@@ -14,42 +14,46 @@
     How much will membership cost?
 
 .max-w-2xl.mx-auto.text-center
-  .grid.grid-cols-2.gap-32.text-xl.font-semibold.mb-2
+  .grid.md:grid-cols-2.gap-32.text-lg.md:text-xl.font-semibold.mb-2
     %div How many employees work for your organisation?
-    %div The total cost for a year's membership will be:
+    .hidden.md:block The total cost for a year's membership will be:
 
-  = form_with model: @assessment, url: memberships_path, class: 'text-sm md:text-base'  do |form|
-    .grid.grid-cols-3.col-gap-6.row-gap-2.text-4xl.px-12.mb-8{data: {controller: 'membership-cost'}}
-      = number_field_tag :num_of_respondents, nil, required: true, min: 1, placeholder: 1, data: {target: 'membership-cost.numberOfEmployees'}, class: "rounded-xmd bg-white shadow-inner py-2 text-center font-number"
-      = link_to "#", data: {action: "membership-cost#calculateCost"}, class: 'button rounded-xmd bg-purple-dark px-4 text-base text-white' do
-        .block.h-full.w-full.flex.items-center.justify-center
+  = form_with model: @assessment, url: memberships_path, class: 'text-sm md:text-base', data: {controller: 'membership-cost'}  do |form|
+    .md:grid.md:grid-cols-3.md:col-gap-6.row-gap-2.text-2xl.md:text-4xl.md:px-12.mb-8
+      = number_field_tag :num_of_respondents, nil, required: true, min: 1, placeholder: 1, data: {target: 'membership-cost.numberOfEmployees'}, class: "rounded-xmd bg-white shadow-inner py-2 text-center font-number mb-3 md:mb-0 w-2/3 md:w-full"
+      .md:hidden.mb-2
+        .text-base.hidden.text-red{ data: {target: 'membership-cost.minNumOfEmployeesDesktop'}}
+          Number of employees must be 1 or greater
+      = link_to "#", data: {action: "membership-cost#calculateCost"}, class: 'button rounded-xmd bg-purple-dark px-4 text-base text-white mb-3 md:mb-0' do
+        .block.h-full.w-full.flex.items-center.justify-center.px-2.py-1.md:p-0
           .my-auto
             Calculate
             = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
-      .rounded-xmd.bg-white.shadow-inner.py-2.inline.text-center.font-number.text-gray-500{ data: {target: 'membership-cost.totalCost'}}
+      .text-lg.font-semibold.mx-4.md:hidden The total cost for a year's membership will be:
+      .rounded-xmd.bg-white.shadow-inner.py-2.inline-block.text-center.font-number.text-gray-500.my-2.md:my-0{ class: "w-2/3 md:w-full", data: {target: 'membership-cost.totalCost'}}
         £
-      %div
-        .text-base.hidden.text-red{ data: {target: 'membership-cost.minNumOfEmployees'}}
+      .hidden.md:block
+        .text-base.hidden.text-red{ data: {target: 'membership-cost.minNumOfEmployeesMobile'}}
           Number of employees must be 1 or greater
-      %span
+      %span.hide.mb:block
       .text-base{ data: {target: 'membership-cost.costPerEmployee'}}
         Cost per employee
 
     .bg-grey-medium-bg.rounded-lg.text-left.py-4.px-6
       .font-medium.mb-2 What's included:
       .flex.flex-wrap.flex-row
-        .flex.flex-col{class: 'w-1/2' }
+        .flex.flex-col{class: 'w-full md:w-1/2' }
           = render 'bullet_point', text: "1 organisation Self Assessment"
           = render 'bullet_point', text: "Intuitive dashboard"
           = render 'bullet_point', text: "Advanced results filters"
           = render 'bullet_point', text: "Members only networking, events & webinars"
-        .flex.flex-col{class: 'w-1/2' }
+        .flex.flex-col{class: 'w-full md:w-1/2' }
           = render 'bullet_point', text: "1 Employee Assessment"
           = render 'bullet_point', text: "View and compare results"
           = render 'bullet_point', text: "12 months access to our Equality, Diversity & Inclusion elearning suite"
       .text-center
         = link_to "Learn more", 'https://thegec.org/', class: 'font-medium text-purple-dark hover:font-bold'
 
-    = button_tag type: 'submit', class: "button green px-8 mt-12 text-base" do
+    = button_tag type: 'submit', disabled: true, data: {target: 'membership-cost.submitButton'}, class: "button bg-grey-medium-bg text-white px-8 mt-12 text-base" do
       Continue
       = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")

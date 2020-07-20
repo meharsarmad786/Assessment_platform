@@ -1,7 +1,8 @@
 import { Controller } from "stimulus"
 
 export default class extends Controller {
-  static targets = ["totalCost", "numberOfEmployees", "costPerEmployee", 'minNumOfEmployees']
+  static targets = ["totalCost", "numberOfEmployees", "costPerEmployee",
+    'minNumOfEmployeesDesktop', 'minNumOfEmployeesMobile', 'submitButton']
 
   // When a user clicks the calculate cost button, a request is made to 
   // the server for the price and then the page is updated with the response.
@@ -13,6 +14,7 @@ export default class extends Controller {
     if (numberOfEmployees < 1) {
       this._revealMinNumOfEmployeesMessage()
       this._resetStylesForTotalCost()
+      this._disableSubmitButton();
       return
     }
     
@@ -37,6 +39,8 @@ export default class extends Controller {
     const costPerEmployeeInPence = Math.round(parsedReponse.cost / numberOfEmployees);
     const costPerEmployeeInPounds = this._convertPenceToPounds(costPerEmployeeInPence);
     this.costPerEmployeeTarget.innerHTML = `£${costPerEmployeeInPounds} per employee`;
+    // Enable the submit button
+    this._enableSubmitButton();
   }
   
   // Takes pence and converts it to pounds.
@@ -50,12 +54,39 @@ export default class extends Controller {
   }
 
   _revealMinNumOfEmployeesMessage() {
-    this.minNumOfEmployeesTarget.classList.remove('hidden');
+    // There are two html targets, one for desktop...
+    this.minNumOfEmployeesDesktopTarget.classList.remove('hidden');
+    // and one for mobile
+    this.minNumOfEmployeesMobileTarget.classList.remove('hidden');
   }
   
   _hideMinNumOfEmployeesMessage() {
-    const classList = this.minNumOfEmployeesTarget.classList;
+    // There are two html targets, one for desktop...
+    let classList = this.minNumOfEmployeesDesktopTarget.classList;
     if (!classList.contains('hidden')) { classList.add('hidden'); }
+    // and one for mobile
+    classList = this.minNumOfEmployeesMobileTarget.classList;
+    if (!classList.contains('hidden')) { classList.add('hidden'); }
+  }
+
+  _enableSubmitButton() {
+    const button = this.submitButtonTarget;
+    // Enable the button
+    button.disabled = false;
+    // Change the styling
+    const classList = button.classList;
+    if (classList.contains('bg-grey-medium-bg')) { classList.remove('bg-grey-medium-bg'); }
+    if (!classList.contains('green')) { classList.add('green'); }
+  }
+
+  _disableSubmitButton() {
+    const button = this.submitButtonTarget;
+    // Disabled the button
+    button.disabled = true;
+    // Change the styling
+    const classList = button.classList;
+    if (!classList.contains('bg-grey-medium-bg')) { classList.add('bg-grey-medium-bg'); }
+    if (classList.contains('green')) { classList.remove('green'); }
   }
 
   // Reverts the HTML and CSS to the orginal content and styles

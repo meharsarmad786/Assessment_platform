@@ -4,6 +4,8 @@ class Location < ApplicationRecord
 
   validates :name, uniqueness: { scope: :organisation }, presence: true
 
+  has_many :submissions
+
   def has_temp_representative?
     temp_representative_name.present? && temp_representative_email.present?
   end
