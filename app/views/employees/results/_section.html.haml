@@ -8,15 +8,12 @@
 
     .flex.items-center
       .w-4.h-4.mr-2.md:mr-8.md:w-8.md:h-8.rounded-full.border-solid.text-white.text-center.text-shadow.flex.items-center.justify-center{class: "#{section_score_classes_for(1, 'green')} #{false ? 'md:border-4' : ''}"}
-      %div
-        - total = 0
-        - LikertValue.chosen_options.each do |answer, enum_value|
-          - total += @employee_assessment_overview.overall_score_for(section, enum_value)
-        - LikertValue.chosen_options.each do |answer, enum_value|
-          = render 'section_score',
-                   colour: colour_for(answer),
-                   score: @employee_assessment_overview.overall_score_for(section, enum_value),
-                   total: total
+      .my-auto
+        - bar_hash = percentage_for_colour_bar(section, @employee_assessment_overview)
+        .relative
+          .absolute.right-0.h-4.md:h-8.rounded-full.border-solid.bg-green.text-center.text-shadow{ style: "width: #{14 * (bar_hash[:green].to_f / bar_hash[:green])}rem" }
+          .absolute.right-0.h-4.md:h-8.rounded-full.border-solid.bg-grey.text-center.text-shadow{ style: "width: #{14 * (bar_hash[:amber].to_f / bar_hash[:green])}rem" }
+          .absolute.right-0.h-4.md:h-8.rounded-full.border-solid.bg-red.text-center.text-shadow{ style: "width: #{14 * (bar_hash[:red].to_f / bar_hash[:green])}rem" }
 
       %button.ml-1.md:ml-10.w-4.md:w-8{ aria: { label: 'Expand question scores' }, data: {action: 'click->results#expandDetails' } }
         .hidden.md:block
@@ -39,10 +36,10 @@
           .flex
             .test-scores.flex.justify-between.w-20.md:w-40.px-1
               %div
-              - LikertValue.chosen_options.each do |answer, enum_value|
-                = render 'question_score',
-                          colour: colour_for(answer),
-                          score: @employee_assessment_overview.question_score_for(question, enum_value)
+              -# - LikertValue.chosen_options.each do |answer, enum_value|
+              -#   = render 'question_score',
+              -#             colour: colour_for(answer),
+              -#             score: @employee_assessment_overview.question_score_for(question, enum_value)
 
             <!-- Placeholder div so the spacing matches up with the section results
             header, add the button back in when adding individual reps results -->
