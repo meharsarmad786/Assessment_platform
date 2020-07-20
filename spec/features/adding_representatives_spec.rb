@@ -127,7 +127,6 @@ RSpec.feature "Adding representatives to an assessment", type: :feature , js: tr
         click_link 'Launch self assessment'
         # Sign out the organisation owner
         sign_out user
-        sleep 0.3
         open_email(email, with_subject: "GEC Self-Assessment for #{location.name}")
         visit_in_email 'Follow this link'
         expect(page).to have_content 'Set your password'
