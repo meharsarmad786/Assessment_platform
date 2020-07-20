@@ -8,4 +8,8 @@
 %p
   Etc. etc.
 
-= link_to "Let's do this!", employee_assessments_path, method: :post, class: 'button green'
+- if @locations.any? || @departments.any?
+  = link_to "Let's do this!", new_employee_assessment_path, class: 'button green'
+- else
+  -# Skip ahead
+  = link_to "Let's do this!", employee_assessments_path, method: :post, class: 'button green'

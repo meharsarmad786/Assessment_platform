@@ -6,19 +6,28 @@
 
 - content_for :bottom_content do
   .text-center.text-lg.lg:text-xl
-    = form_with model: @employee_assessment do |f|
+    = form_with url: employee_assessments_path, local: true do |f|
 
-      %p
-        So your organisation can make sense of the data, please choose your
-        %strong location, office or branch:
+      - if @locations.any? 
+        .my-3
+          = label_tag do
+            .mb-1
+              So your organisation can make sense of the data, please choose your
+              %strong location, office or branch:
+            .max-w-lg.mx-auto
+              = f.collection_select :location_id, @locations, :id, :name, {prompt: true}, class: 'font-semibold rounded-full my-2 p-2 shadow-emboss-dark-bg block w-full', required: true
 
       - if @departments.any?
         .my-3
           = label_tag do
             .mb-1
-              Next, choose your
+              - if @locations.none?
+                So your organisation can make sense of the data, please choose your
+              - else
+                Next, choose your
               %strong department:
-            = f.collection_select :department_id, @departments, :id, :name, {}, class: 'font-semibold rounded-full my-2 p-2 shadow-emboss-dark-bg'
+            .max-w-lg.mx-auto
+              = f.collection_select :department_id, @departments, :id, :name, {}, class: 'font-semibold rounded-full my-2 p-2 shadow-emboss-dark-bg block w-full'
 
       = button_tag type: :submit, class: 'button black shadow-emboss-dark-bg mt-5 lg:text-base' do
         Start assessment
