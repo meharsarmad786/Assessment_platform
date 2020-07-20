@@ -16,6 +16,8 @@
       = render 'section', section: section
 
     .modal-container.hidden{ data: { target: 'filters.filterModal' } }
+      -# So the user can click anywhere not on the modal to close the filters.
+      .absolute.inset-0.z-0{ data: { action: 'click->filters#toggleFilterModal' } }
       .container
         .modal.relative.mt-20.lg:mt-32
           .absolute.top-0.right-0.p-2.md:py-3.lg:p-6
