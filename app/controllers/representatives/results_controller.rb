@@ -6,7 +6,7 @@ class Representatives::ResultsController < ApplicationController
     # current user's organisation
     @self_assessments = SelfAssessment.submitted
 
-    @self_assessment_overview = SelfAssessmentOverview.new(@self_assessments)
+    @self_assessment_overview = AssessmentOverview.new @self_assessments
 
     @sections = Section.representative
 

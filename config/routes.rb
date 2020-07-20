@@ -21,11 +21,13 @@ Rails.application.routes.draw do
   resources :employee_assessments, only: [:new, :create, :edit, :update] do
     resources :sections, only: [:show], param: :number, module: 'employees'
     resources :answers, only: [:create], module: 'employees'
+    resources :results, only: [:show], module: 'employees'
   end
 
   resources :assessments, only: [:edit, :update, :show] do
     member do
       post 'launch'
+      post 'close'
     end
     resources :representatives, only: [:new, :create], module: 'assessments'
   end

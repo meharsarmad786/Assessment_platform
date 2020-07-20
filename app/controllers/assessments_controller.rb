@@ -82,6 +82,12 @@ class AssessmentsController < ApplicationController
     render :show and return
   end
 
+  # Transitions the assessment to an `employee_assessment_closed` state
+  def close
+    @assessment.transition_to! :employee_assessment_closed
+    redirect_to employee_assessment_result_path(@assessment)
+  end
+
   private
 
   def find_organisation_and_assessment

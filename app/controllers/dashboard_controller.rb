@@ -25,7 +25,7 @@ class DashboardController < ApplicationController
     # This is a bit temporary; eventually this should be scoped to the
     # current user's organisation
     @self_assessments = SelfAssessment.submitted
-    @self_assessment_overview = SelfAssessmentOverview.new @self_assessments
+    @self_assessment_overview = AssessmentOverview.new @self_assessments
 
     org = current_user.owner_of
     if org
