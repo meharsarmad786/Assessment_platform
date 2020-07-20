@@ -7,5 +7,4 @@ export default class extends Controller {
     this.detailsTarget.classList.toggle("hidden");
     this.sectionTarget.classList.toggle("expanded");
   }
-
 }
