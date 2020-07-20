@@ -5,7 +5,7 @@ RSpec.describe 'Viewing results', type: :feature do
   context 'with an answer in the DB' do
     let!(:answer) { create(:answer, :progress) }
     let(:user) { answer.submission.result.user }
-    let(:assessment) { answer.submission.assessment }
+    let!(:assessment) { answer.submission.assessment }
     let(:question) { answer.question }
 
     context 'if the user is signed in' do
@@ -28,14 +28,7 @@ RSpec.describe 'Viewing results', type: :feature do
       context 'if the user has completed their submission' do
         before do
           answer.submission.update(submitted_at: Time.now)
-
-          # Make sure there's at least one 'Yes' answer, so that the test below
-          # works.
-          ProgressValue.
-            joins(:answer).
-            where(answers: {question_id: question.id}).
-            first.
-            update!(chosen_option: :yes)
+          answer.answer_value.update!(chosen_option: :yes)
 
           visit '/'
         end
@@ -72,12 +65,61 @@ RSpec.describe 'Viewing results', type: :feature do
             expect(section_score).to have_text(answer_count)
           end
         end
+
+        context 'filtering results' do
+          let!(:locations) { FactoryBot.create_list :location, 2, organisation: assessment.organisation }
+
+          it 'does not work without representatives' do
+            visit '/'
+            click_link 'View full results'
+            expect(page).to_not have_button 'Filter results'
+          end
+
+          context 'with representatives' do
+            let!(:rep) { create :user }
+            let!(:answer_2) { create(:answer, :progress, question: answer.question) }
+
+            before do
+              # Set the two reps
+              locations.first.update(representative: user)
+              locations.second.update(representative: rep)
+              answer.submission.update(location: locations.first)
+              answer_2.submission.update(location: locations.second, submitted_at: Time.now, assessment: assessment)
+              answer_2.answer_value.update!(chosen_option: :yes)
+            end
+
+            it 'can filter results', js: true do
+              visit '/'
+              click_link 'View full results'
+              expect(page).to have_content 'Filter Results'
+              expect(page).to_not have_link 'Clear filters'
+
+              section_score = find(:css, ".border-green-score")
+
+              # Check we have both answers visible first
+              expect(section_score).to have_text('2')
+
+              # Apply a filter.
+              click_button 'Filter results'
+              click_button 'Location'
+              check locations.first.name
+              within ('.modal') do
+                click_button 'Filter results'
+              end
+              expect(section_score).to have_text('1')
+
+              # And clear the filters.
+              click_link 'Clear filters'
+              expect(section_score).to have_text('2')
+            end
+          end
+        end
       end
     end
 
     context 'if the user is not signed in' do
       it 'does not show any results' do
-        visit '/results'
+        visit "assessments/#{assessment.id}/self_assessment_results"
         expect(page).to_not have_content 'Your representatives are finished'
       end
     end

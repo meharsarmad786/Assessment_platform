@@ -1,6 +1,6 @@
 FactoryBot.define do
   factory :organisation do
-    association :owner, factory: :user
+    association :owner, :confirmed, factory: :user
 
     trait :complete_with_info do
       name { FFaker::Company.name }
