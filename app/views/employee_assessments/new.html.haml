@@ -27,7 +27,7 @@
                 Next, choose your
               %strong department:
             .max-w-lg.mx-auto
-              = f.collection_select :department_id, @departments, :id, :name, {}, class: 'font-semibold rounded-full my-2 p-2 shadow-emboss-dark-bg block w-full'
+              = f.collection_select :department_id, @departments, :id, :name, {prompt: true}, class: 'font-semibold rounded-full my-2 p-2 shadow-emboss-dark-bg block w-full', required: true
 
       = button_tag type: :submit, class: 'button black shadow-emboss-dark-bg mt-5 lg:text-base' do
         Start assessment
