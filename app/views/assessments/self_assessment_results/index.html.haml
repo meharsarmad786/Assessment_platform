@@ -1,4 +1,4 @@
-%div{ data: { controller: 'results' } }
+%div{ data: { controller: 'filters' } }
   .flex.justify-between
     %div
       %h1.title.text-base.md:text-3xl.mb-0.md:mb-2 Hey! Your representatives are finished
@@ -6,13 +6,13 @@
 
     %div
       - if @representatives
-        = button_tag 'Filter results', data: {action: 'click->results#toggleFilterModal' }, class: 'button black capitalize', aria: { label: 'Filter results' }
+        = button_tag 'Filter results', data: {action: 'click->filters#toggleFilterModal' }, class: 'button black capitalize', aria: { label: 'Filter results' }
 
   .my-4.md:my-6.results
     - @sections.each do |section|
       = render 'section', section: section
 
-    .modal-container.hidden{ data: { target: 'results.filterModal' } }
+    .modal-container.hidden{ data: { target: 'filters.filterModal' } }
       .container
         .modal.mt-20.lg:mt-32
           .lg:py-8.lg:px-16
@@ -20,20 +20,20 @@
             = form_with url: assessment_self_assessment_results_path(@assessment.id), method: :get, local: true do
               .my-8{class: 'w-1/2'}
                 .border-dotted.border-gray-400.border-b-2.py-1
-                  = button_tag type: :button, data: { action: 'click->results#showFilters' }, class: 'w-full' do
+                  = button_tag type: :button, data: { action: 'click->filters#showFilters' }, class: 'w-full' do
                     .flex.justify-between.item-center
                       %p.font-bold.text-lg Location
                       %div
                         = inline_svg_tag("icons/arrow-down.svg", class: "object-scale-down fill-current h-3 inline-block")
 
-                %div.hidden{ data: { target: 'results.filterSection' } }
+                %div.hidden{ data: { target: 'filters.filterSection' } }
                   - @locations.each do |location|
                     .border-solid.border-gray-400.border-b.py-1
                       = label_tag do
                         .flex.justify-between.items-center
                           = location.name
-                          = check_box_tag "locations[]", location.id, false, data: { target: 'results.filter', action: 'change->results#toggleSubmit' }
+                          = check_box_tag "locations[]", location.id, false, data: { target: 'filters.filter', action: 'change->filters#toggleSubmit' }
 
-              = button_tag class: "button capitalize mt-4 lg:mb-4 py-4 px-5 block mx-auto shadow-none green disabled:bg-grey-light text-white", disabled: true, data: { target: 'results.submit' } do
+              = button_tag class: "button capitalize mt-4 lg:mb-4 py-4 px-5 block mx-auto shadow-none green disabled:bg-grey-light text-white", disabled: true, data: { target: 'filters.submit' } do
                 Filter results
                 = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 lg:text-lg inline ml-2")
