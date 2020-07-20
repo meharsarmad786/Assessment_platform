@@ -11,24 +11,33 @@ module AnswersHelper
     COLOUR_MAPPING[answer_value]
   end
 
-  def percentage_for_colour_bar(section, assessment_overview)
-    color_bar = { green: 0, amber: 0, red: 0 }
+  def colour_bar(data, assessment_overview)
+    colour_bar_totals = { green: 0, amber: 0, red: 0 }
 
     LikertValue.chosen_options.each do |answer, enum_value|
-      num_of_responses = assessment_overview.overall_score_for(section, enum_value)
+      if data.class.name == "Section"
+        num_of_responses = assessment_overview.overall_score_for(data, enum_value)
+      elsif data.class.name == "Question"
+        num_of_responses = assessment_overview.question_score_for(data, enum_value)
+      end
       # Always add the number of responses to Green
-      color_bar[:green] += num_of_responses
+      colour_bar_totals[:green] += num_of_responses
       # Add neutral or worse to Amber
       if enum_value <= 2
-        color_bar[:amber] += num_of_responses
+        colour_bar_totals[:amber] += num_of_responses
       end
       # Add negative responses to Red
       if enum_value < 2
-        color_bar[:red] += num_of_responses
+        colour_bar_totals[:red] += num_of_responses
       end
     end
 
-    return color_bar
-  end
+    colour_bar_percentages = {
+      red: 100 * colour_bar_totals[:red].to_f / colour_bar_totals[:green],
+      amber: 100 * colour_bar_totals[:amber].to_f / colour_bar_totals[:green],
+      green: 100
+    }
 
+    return colour_bar_percentages
+  end
 end
