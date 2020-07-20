@@ -1,11 +1,25 @@
-%h1
-  Welcome!
+- content_for :top_content do
+  .text-center
+    %h1.font-bold.text-3xl.md:text-5xl.lg:text-6xl Welcome
 
-%h2
-  You have been invited by your company to answer the Gender Equality
-  questionnaire.
+    %h2.font-semibold.text-2xl.lg:text-3xl Before you start...
 
-%p
-  Etc. etc.
+- content_for :bottom_content do
+  .text-center.text-lg.lg:text-xl
+    = form_with model: @employee_assessment do |f|
 
-= link_to "Let's do this!", employee_assessments_path, method: :post, class: 'button green'
+      %p
+        So your organisation can make sense of the data, please choose your
+        %strong location, office or branch:
+
+      - if @departments.any?
+        .my-3
+          = label_tag do
+            .mb-1
+              Next, choose your
+              %strong department:
+            = f.collection_select :department_id, @departments, :id, :name, {}, class: 'font-semibold rounded-full my-2 p-2 shadow-emboss-dark-bg'
+
+      = button_tag type: :submit, class: 'button black shadow-emboss-dark-bg mt-5 lg:text-base' do
+        Start assessment
+        = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 lg:h-5 inline ml-2")

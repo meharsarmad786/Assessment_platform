@@ -3,11 +3,20 @@
 # provide some demographic details and the assessment is then decoupled from the
 # employee to safeguard their anonymity.
 class EmployeeAssessmentsController < ApplicationController
+  layout 'rainbow', only: :new
   before_action :authenticate_employee!, :find_first_section
-  before_action :find_assessment, only: [:new, :create]
+  before_action :find_assessment, only: [:new, :create, :landing_page]
   before_action :find_employee_assessment, only: [:edit, :update]
 
-  def new; end
+  # Landing page for employees that have just clicked their magic link.
+  def landing_page; end
+
+  # Only employees who must give their location and/or department will see this
+  # page.
+  def new
+    @departments = @assessment.organisation.departments
+    @employee_assessment = current_employee.employee_assessments.new
+  end
 
   def create
     employee_assessment = current_employee.employee_assessments.create!
