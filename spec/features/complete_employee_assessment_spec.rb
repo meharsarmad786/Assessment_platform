@@ -11,6 +11,8 @@ RSpec.describe 'Completing the Employee Assessment' do
     let!(:section) { FactoryBot.create(:section, :employee, :with_questions, number: 1)}
     let!(:section_2) { FactoryBot.create(:section, :employee, :with_questions, number: 2)}
 
+    # DB setup order is important in these tests, but the starting journey is
+    # the same.
     def get_started
       # Make a token. One day I'd like this test to cover the magic link
       # journey but I'm just trying to fix the existing tests for now. We'll
