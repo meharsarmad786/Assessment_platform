@@ -21,7 +21,6 @@ Rails.application.routes.draw do
   resources :employee_assessments, only: [:new, :create, :edit, :update] do
     resources :sections, only: [:show], param: :number, module: 'employees'
     resources :answers, only: [:create], module: 'employees'
-    resources :results, only: [:index], module: 'employees'
   end
 
   resources :organisations, only: [:edit, :update]
@@ -32,6 +31,7 @@ Rails.application.routes.draw do
       post 'close'
     end
     resources :representatives, only: [:new, :create], module: 'assessments'
+    resources :employee_results, only: [:index], module: 'assessments'
   end
 
   resources :memberships, only: [:new, :create] do
