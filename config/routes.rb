@@ -16,8 +16,6 @@ Rails.application.routes.draw do
   # make an assessment record.
   post 'dashboard/launch_employee_assessments', to: 'dashboard#launch_employee_assessments'
 
-  resources :results, only: [:index], module: 'representatives'
-
   resources :employee_assessments, only: [:new, :create, :edit, :update] do
     resources :sections, only: [:show], param: :number, module: 'employees'
     resources :answers, only: [:create], module: 'employees'
@@ -31,7 +29,8 @@ Rails.application.routes.draw do
       post 'close'
     end
     resources :representatives, only: [:new, :create], module: 'assessments'
-    resources :employee_results, only: [:index], module: 'assessments'
+    resources :employee_results, only: :index, module: 'assessments'
+    resources :self_assessment_results, only: :index, module: 'assessments'
   end
 
   resources :memberships, only: [:new, :create] do

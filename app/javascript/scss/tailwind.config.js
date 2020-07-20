@@ -19,6 +19,7 @@ module.exports = {
         },
         grey: {
           default: '#bababa',
+          'light': '#d4d4d4',
           'light-bg': '#f7f8fa',
           'main-bg': '#edf1f3',
           'medium-bg': '#e1e5e6',

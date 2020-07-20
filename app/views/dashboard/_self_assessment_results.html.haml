@@ -10,6 +10,6 @@
               colour: colour_for(answer),
               score: @self_assessment_overview.overall_score_for(section, enum_value)
 
-  = link_to results_path, class: 'button black mt-8 text-md' do
+  = link_to assessment_self_assessment_results_path(@assessment), class: 'button black mt-8 text-md' do
     View full results
     = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
