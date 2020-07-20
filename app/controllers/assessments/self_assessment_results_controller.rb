@@ -3,16 +3,16 @@ class Assessments::SelfAssessmentResultsController < ApplicationController
 
   def index
     @sections = Section.representative
-    # Fetch the reps, not the locations, because an organisation can have
-    # locations but still have only one self assessment.
+    # Fetch the reps, because an organisation can have locations but still have
+    # only one self assessment. If that's the case, the results can't be filtered.
     @representatives = @assessment.organisation.representatives
     @locations = @assessment.organisation.locations
 
     @self_assessments = @assessment.self_assessments.submitted
 
     if params[:locations].present?
-      ids = params[:locations].map(&:to_i)
-      @self_assessments = @self_assessments.includes(:submission).where(submissions: {location: ids})
+      ids = params[:locations]
+      @self_assessments = @self_assessments.includes(:submission).where(submissions: {location_id: ids})
     end
 
     @self_assessment_overview = SelfAssessmentOverview.new(@self_assessments)

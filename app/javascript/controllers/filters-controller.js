@@ -1,5 +1,6 @@
 import { Controller } from "stimulus";
 
+// Controls behaviour for toggling filters when viewing self-assessment results.
 export default class extends Controller {
   static targets = ["filterModal", "filterSection", "filter", "submit"];
 
