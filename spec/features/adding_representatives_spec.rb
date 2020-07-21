@@ -34,8 +34,6 @@ RSpec.feature "Adding representatives to an assessment", type: :feature , js: tr
   context 'choosing to add representatives' do
     let(:name) { FFaker::Name.name }
     let(:email) { FFaker::Internet.email }
-    let(:new_name) { FFaker::Name.name }
-    let(:new_email) { FFaker::Internet.email }
     let(:location) { user.reload.owner_of.locations.first }
 
     before do
@@ -65,19 +63,7 @@ RSpec.feature "Adding representatives to an assessment", type: :feature , js: tr
       end
     end
 
-    it 'I can see the representatives and locations on the dashboard' do
-      # Users don't provide a name when they first sign up
-      fill_in "locations[#{location.id}][name]", with: name
-      fill_in "locations[#{location.id}][email]", with: user.email
-      click_button 'Final check'
-      click_link 'Launch self assessment'
-      expect(page).to have_content "Here you can see how your representatives are getting on with completing the self-assessment."
-      expect(page).to have_content name
-      expect(page).to have_content location.name
-    end
-
     context 'if I miss off a name & email' do
-
       it 'shows an error' do
         # Force HTML5 validation off; kinda a weird test but we have a nice
         # defensive controller, we can check it. Could also move this to a 
@@ -86,24 +72,38 @@ RSpec.feature "Adding representatives to an assessment", type: :feature , js: tr
         click_button 'Final check'
         expect(page).to have_text "Please provide the name and email of one representive for each location"
       end
-
     end
 
+    context 'editing the representatives' do
+      let(:new_name) { FFaker::Name.name }
+      let(:new_email) { FFaker::Internet.email }
 
-    it 'I can edit the representatives' do
-      fill_in "locations[#{location.id}][name]", with: name
-      fill_in "locations[#{location.id}][email]", with: email
-      click_button 'Final check'
-      within('#test-representatives') do
-        click_link 'Edit'
+      before do
+        fill_in "locations[#{location.id}][name]", with: name
+        fill_in "locations[#{location.id}][email]", with: email
+        click_button 'Final check'
+        within('#test-representatives') do
+          click_link 'Edit'
+        end
       end
-      expect(page).to have_selector("input[value='#{name}']")
-      expect(page).to have_selector("input[value='#{email}']")
-      fill_in "locations[#{location.id}][name]", with: new_name
-      fill_in "locations[#{location.id}][email]", with: new_email
-      click_button 'Final check'
-      expect(page).to have_content new_name
-      expect(page).to have_content new_email
+
+      it 'works' do
+        expect(page).to have_selector("input[value='#{name}']")
+        expect(page).to have_selector("input[value='#{email}']")
+        fill_in "locations[#{location.id}][name]", with: new_name
+        fill_in "locations[#{location.id}][email]", with: new_email
+        click_button 'Final check'
+        expect(page).to have_content new_name
+        expect(page).to have_content new_email
+      end
+
+      it 'can decide to remove the reps I added' do
+        choose 'representatives_no'
+        click_button 'Final check'
+        expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
+        expect(page).to_not have_content name
+        expect(page).to_not have_content email
+      end
     end
 
     context 'launching the assessment' do
@@ -111,12 +111,18 @@ RSpec.feature "Adding representatives to an assessment", type: :feature , js: tr
         fill_in "locations[#{location.id}][name]", with: name
         fill_in "locations[#{location.id}][email]", with: email
         click_button 'Final check'
+        click_link 'Launch self assessment'
       end
 
       it 'redirects me back to the dashboard' do
-        click_link 'Launch self assessment'
         expect(current_path).to eq root_path
         expect(page).to have_content "Successfully launched assessment"
+      end
+
+      it 'I can see the representatives and locations on the dashboard' do
+        expect(page).to have_content "Here you can see how your representatives are getting on with completing the self-assessment."
+        expect(page).to have_content name
+        expect(page).to have_content location.name
       end
     end
   end
