@@ -29,9 +29,6 @@ class Assessments::SelfAssessmentResultsController < ApplicationController
   end
 
   def find_assessment!
-    @assessment = @organisation.assessments.find_by(id: params[:assessment_id])
-    unless @assessment
-      redirect_to root_path, alert: 'Assessment not found'
-    end
+    @assessment = @organisation.assessments.find params[:assessment_id] 
   end
 end
