@@ -1,0 +1,6 @@
+%h1.title.text-base.md:text-3xl.mb-0.md:mb-2= "Hey #{current_user.name}! Your employees are finished."
+%p.text-xs.md:text-lg.leading-tight Take a detailed look at their results
+
+.my-4.md:my-6.results
+  - @sections.each do |section|
+    = render 'section', section: section
