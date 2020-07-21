@@ -11,6 +11,9 @@ module AnswersHelper
     COLOUR_MAPPING[answer_value]
   end
 
+  # Returns a hash of the percentage widths of each colour in the colour bar.
+  # Takes the data being processed, either a Section or an individual Question,
+  # and an Assessment Overview.
   def colour_bar(data, assessment_overview)
     colour_bar_totals = { green: 0, amber: 0, red: 0 }
 
