@@ -27,7 +27,7 @@ class Employees::SessionsController < ApplicationController
     sign_in_employee employee
 
     # Get cracking!
-    redirect_to new_employee_assessment_path
+    redirect_to landing_page_employee_assessments_path
   end
 
 end
