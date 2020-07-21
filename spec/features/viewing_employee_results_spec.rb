@@ -1,23 +1,46 @@
 require 'rails_helper'
 
 RSpec.describe 'Viewing employee results', type: :feature do
+  let!(:answer) { create(:answer, :progress) }
+  let(:user) { answer.submission.result.user }
+  let(:assessment) { answer.submission.assessment }
+  let(:question) { answer.question }
+
+  before do
+    # The user has the name 'Cat'
+    user.update!(name: "Cat")
+    # The user must be the organisation owner.
+    assessment.organisation.update(owner: user)
+    # The assessment is in the employee assessment state
+    assessment.transition_to! :self_assessment_launched
+    answer.submission.update(submitted_at: Time.now)
+    assessment.transition_to! :employee_assessment_launched
+  end
+
+  context 'before the employees have submitted their responses' do
+    before do 
+      sign_in user
+      visit '/'
+    end
+
+    it 'trying to close the assessment redirects with a nice flash message' do
+      click_button 'Close Assessment'
+      expect(page).to have_content "You cannot close the assessment. No employees have responded yet."
+      expect(page).to have_content 'Close Assessment'
+    end
+
+    it 'trying to vioew the results redirects with a nice flash message' do
+      visit "/assessments/#{assessment.id}/employee_results"
+      expect(page).to have_content "You cannot view the assessment results. No employees have responded yet."
+      expect(page).to have_content 'Close Assessment'
+    end
+  end
+
   context 'if the employees have submitted their responses' do
-    let!(:answer) { create(:answer, :progress) }
-    let(:user) { answer.submission.result.user }
-    let(:assessment) { answer.submission.assessment }
-    let(:question) { answer.question }
     let(:employee_answer) { create(:answer, :likert) }
     let(:employee_answer2) { create(:answer, :likert) }
 
     before do
-      # The user has the name 'Cat'
-      user.update!(name: "Cat")
-      # The user must be the organisation owner.
-      assessment.organisation.update(owner: user)
-      # The assessment is in the employee assessment state
-      assessment.transition_to! :self_assessment_launched
-      answer.submission.update(submitted_at: Time.now)
-      assessment.transition_to! :employee_assessment_launched
       # The employees have submitted their responses
       employee_answer.submission.update!(assessment: assessment, submitted_at: Time.now)
       employee_answer2.submission.update!(assessment: assessment, submitted_at: Time.now)

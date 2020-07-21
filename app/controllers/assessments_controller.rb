@@ -89,7 +89,7 @@ class AssessmentsController < ApplicationController
   def close
     # Redirect the user if their employees have not responded.
     if @assessment.employee_assessments.none?
-      flash[:alert] = "No employees have responded."
+      flash[:alert] = "You cannot close the assessment. No employees have responded yet."
       redirect_to root_path
       return
     end
