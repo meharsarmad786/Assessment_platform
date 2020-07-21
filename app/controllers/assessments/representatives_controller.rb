@@ -11,8 +11,12 @@ class Assessments::RepresentativesController < ApplicationController
       render :new and return
     end
 
-    # Shortcut to the final check
+    # Shortcut to the final check; if any reps were previously added, clear them
+    # off.
     if params[:representatives] == 'no'
+      @locations.each do |location|
+        location.update(temp_representative_name: nil, temp_representative_email: nil)
+      end
       redirect_to assessment_path(@assessment) and return
     end
 
