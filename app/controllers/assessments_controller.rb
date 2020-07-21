@@ -87,6 +87,12 @@ class AssessmentsController < ApplicationController
 
   # Transitions the assessment to an `employee_assessment_closed` state
   def close
+    # Redirect the user if their employees have not responded.
+    if @assessment.employee_assessments.none?
+      flash[:alert] = "You cannot close the assessment. No employees have responded yet."
+      redirect_to root_path
+      return
+    end
     @assessment.transition_to! :employee_assessment_closed
     redirect_to assessment_employee_results_path(@assessment)
   end
