@@ -43,37 +43,53 @@ class AssessmentsController < ApplicationController
   def launch
     @locations = @organisation.locations
 
-    if @locations.any? &:has_temp_representative?
-      ActiveRecord::Base.transaction do
-        @locations.each do |location|
-          rep = User.find_or_initialize_by email: location.temp_representative_email
-          rep.name = location.temp_representative_name
+    newly_invited_users = []
+    emails = []
+
+    ActiveRecord::Base.transaction do
+      @locations.each do |location|
+        rep = User.find_or_initialize_by email: location.temp_representative_email
+        rep.name = location.temp_representative_name
+
+        if rep.persisted?
+          # Save new name
+          rep.save!
+
+          # Assign to location
+          location.update! representative: rep
+
+          # Skip re-inviting, but still send an email.
+          # If we have just invited them, re-use the token. Otherwise they
+          # get an email with no token and have to just log in.
+          existing_token = newly_invited_users.find{|u| u.id == rep.id}&.raw_invitation_token
+          emails.push(RepresentativeMailer.launch_self_assessment(rep.id, location.id, token: existing_token))
+        else
 
           # Don't send the default Devise Invitable invitation email
           rep.skip_invitation = true
           # Pass in the current_user to store who invited the person.
           rep.invite!(current_user)
+
+          # Save new name
+          rep.save!
+
+          # Assign to location
           location.update! representative: rep
+
+          # And invite them
+          emails.push(RepresentativeMailer.launch_self_assessment(rep.id, location.id, token: rep.raw_invitation_token))
+
+          # Store this instance so we can re-use the token if they're being
+          # invited more than once in one sitting
+          newly_invited_users.push(rep)
         end
       end
+
+      @assessment.transition_to! :self_assessment_launched
     end
 
-    @assessment.transition_to! :self_assessment_launched
-
-    @organisation.representatives.distinct.each do |rep|
-      # Skip sending an email to the person setting up the assessment
-      next if rep == current_user
-
-      # Re-invite the user here, so that we can get the token to put in the email.
-      # It's kinda ugly, but I couldn't work out how to get the token here and
-      # also not have to set the user's password when we create the user...
-      rep.skip_invitation = true
-      rep.invite!(current_user)
-
-      rep.representative_for.each do |location|
-        RepresentativeMailer.launch_self_assessment(rep, location.id).deliver_now
-      end
-    end
+    # Now we're out of that transaction, send the emails
+    emails.each(&:deliver_now)
 
     redirect_to root_path, notice: "Successfully launched assessment"
 

@@ -1,8 +1,9 @@
 class RepresentativeMailer < ApplicationMailer
 
-  def launch_self_assessment(rep, location_id)
-    @representative = rep
+  def launch_self_assessment(representative_id, location_id, token: nil)
+    @representative = User.find representative_id
     @location = Location.find location_id
+    @token = token
 
     mail(
       to: @representative.email,
