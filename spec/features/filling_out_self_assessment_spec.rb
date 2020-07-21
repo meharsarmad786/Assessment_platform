@@ -78,13 +78,21 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
         end
 
         context 'if the user completes the self-assessement' do
-          scenario 'they are taken to the dashboard and shown a thank you message' do
+          before do
             complete_self_assessment_section(section)
             click_button 'Next'
             complete_self_assessment_section(section_2)
             click_button 'Submit Assessment'
+          end
+
+          scenario 'they are taken to the dashboard and shown a thank you message' do
             expect(page).to have_content 'Thank you for completing your self-assessment'
             expect(page).to have_current_path root_path
+          end
+
+          it 'closes the self-assessment phase automatically' do
+            expect(page).to_not have_link 'Close Self-Assessment'
+            expect(page).to have_link 'View full results'
           end
         end
       end
@@ -101,6 +109,10 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
 
         it 'can see the location self-assessment widget on the dashboard' do
           expect(page).to have_content "#{locations.first.name} Self-Assessment"
+        end
+
+        it 'can see the widget to close self-assessments' do
+          expect(page).to have_link 'Close Self-Assessment'
         end
 
         it 'must fill in the organisation details first' do

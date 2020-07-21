@@ -1,0 +1,14 @@
+= render 'card_container', classes: 'bg-blue-light-pastel' do
+  .grid.md:grid-cols-2.gap-1.items-center
+    %div
+      %h2.title.text-2xl.md:w-48 Your GEC mark will appear here
+      %p.text-xs.md:text-sm As soon as you've completed your Self Assessment you will be able to download your membership mark
+      %div.text-center.md:hidden
+        .inline-block.mt-4.mx-auto.rounded-full.shadow-emboss-light-bg
+          = image_tag 'badges/official-member-badge.png', alt: 'GEC official member badge', class: 'w-40 md:w-full'
+      .text-center.md:text-left
+        = link_to 'Your mark explained', nil, class: 'button white small disabled mt-6 text-xs shadow-emboss-light-bg'
+    .hidden.md:block.md:ml-6.mx-auto.rounded-full.shadow-emboss-light-bg
+      = image_tag 'badges/official-member-badge.png', alt: 'GEC official member badge', class: 'w-40 md:w-full'
+
+

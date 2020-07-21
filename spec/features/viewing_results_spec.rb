@@ -27,10 +27,10 @@ RSpec.describe 'Viewing results', type: :feature do
       context 'when the assessment has been closed for self-assessment' do
         before do
           answer.submission.update(submitted_at: Time.now)
+          assessment.transition_to! :self_assessment_closed
           answer.answer_value.update!(chosen_option: :yes)
 
           visit '/'
-          click_link 'Close Self-Assessment'
         end
 
         it 'can see an overview of the results on the dashboard' do
