@@ -96,7 +96,7 @@ class AssessmentsController < ApplicationController
   end
 
   # Transitions the assessment to an `employee_assessment_closed` state
-  def close
+  def close_employee_assessments
     @assessment.transition_to! :employee_assessment_closed
     redirect_to assessment_employee_results_path(@assessment)
   end
