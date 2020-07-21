@@ -43,36 +43,59 @@ class AssessmentsController < ApplicationController
   def launch
     @locations = @organisation.locations
 
-    if @locations.any? &:has_temp_representative?
-      ActiveRecord::Base.transaction do
-        @locations.each do |location|
-          rep = User.find_or_initialize_by email: location.temp_representative_email
-          rep.name = location.temp_representative_name
+    newly_invited_users = []
+    emails = []
 
-          unless rep.persisted?
-            password = Devise.friendly_token
-            rep.reset_password password, password
-          end
+    ActiveRecord::Base.transaction do
+      @locations.each do |location|
+        next unless location.temp_representative_email.present?
 
-          # Don't send Devise's default confirmation email
-          rep.skip_confirmation_notification!
-          # TODO: don't confirm the user now, do it as part of them clicking the
-          # link in the email we send, once we send them a link.
-          rep.update(confirmed_at: Time.now)
+        rep = User.find_or_initialize_by email: location.temp_representative_email
+        rep.name = location.temp_representative_name
+
+        if rep.persisted?
+          # Save new name
           rep.save!
+
+          # Assign to location
           location.update! representative: rep
+
+          # Skip re-inviting, but still send an email.
+          # If we have just invited them, re-use the token. Otherwise they
+          # get an email with no token and have to just log in.
+          existing_token = newly_invited_users.find{|u| u.id == rep.id}&.raw_invitation_token
+
+          # Send an email, unless it's the current user
+          unless rep == current_user
+            emails.push(RepresentativeMailer.launch_self_assessment(rep.id, location.id, token: existing_token))
+          end
+        else
+
+          # Don't send the default Devise Invitable invitation email
+          rep.skip_invitation = true
+          # Pass in the current_user to store who invited the person.
+          rep.invite!(current_user)
+
+          # Save new name
+          rep.save!
+
+          # Assign to location
+          location.update! representative: rep
+
+          # And invite them
+          emails.push(RepresentativeMailer.launch_self_assessment(rep.id, location.id, token: rep.raw_invitation_token))
+
+          # Store this instance so we can re-use the token if they're being
+          # invited more than once in one sitting
+          newly_invited_users.push(rep)
         end
       end
+
+      @assessment.transition_to! :self_assessment_launched
     end
 
-    @assessment.transition_to! :self_assessment_launched
-
-    @locations.each do |location|
-      # Skip sending an email to the person setting up the assessment; they are
-      # already confirmed
-      next if location.representative.nil? || location.representative == current_user
-      RepresentativeMailer.launch_self_assessment(location.id).deliver_now
-    end
+    # Now we're out of that transaction, send the emails
+    emails.each(&:deliver_now)
 
     redirect_to root_path, notice: "Successfully launched assessment"
 
@@ -81,6 +104,7 @@ class AssessmentsController < ApplicationController
     flash.now[:alert] = "Oops, something went wrong. Please try again"
 
     # set up the extra variable we need for the show action
+    @departments = @organisation.departments
     @show_representatives = @locations.any? &:has_temp_representative?
     render :show and return
   end

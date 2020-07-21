@@ -119,10 +119,57 @@ RSpec.feature "Adding representatives to an assessment", type: :feature , js: tr
         expect(page).to have_content "Successfully launched assessment"
       end
 
+      it 'invites the representatives' do
+        # Sign out the organisation owner
+        sign_out user
+        open_email(email)
+        visit_in_email 'Follow this link'
+        expect(page).to have_content 'Set your password'
+        fill_in 'user_password', with: 'password'
+        fill_in 'user_password_confirmation', with: 'password'
+        click_button 'Set my password'
+        expect(page).to have_content "Welcome #{name}"
+        expect(page).to have_content "#{location.name} Self-Assessment"
+      end
+      
       it 'I can see the representatives and locations on the dashboard' do
         expect(page).to have_content "Here you can see how your representatives are getting on with completing the self-assessment."
         expect(page).to have_content name
         expect(page).to have_content location.name
+      end
+    end
+
+    context 'with a representative assigned to two locations' do
+      let!(:second_location) { FactoryBot.create :location, organisation: organisation, temp_representative_name: name, temp_representative_email: email }
+
+      before do
+        fill_in "locations[#{location.id}][name]", with: name
+        fill_in "locations[#{location.id}][email]", with: email
+        click_button 'Final check'
+      end
+
+      it 'sends two emails' do
+        click_link 'Launch self assessment'
+        # Sign out the organisation owner
+        sign_out user
+        open_email(email, with_subject: "GEC Self-Assessment for #{location.name}")
+        visit_in_email 'Follow this link'
+        expect(page).to have_content 'Set your password'
+        fill_in 'user_password', with: 'password'
+        fill_in 'user_password_confirmation', with: 'password'
+        click_button 'Set my password'
+        expect(page).to have_content "Welcome #{name}"
+        expect(page).to have_content "#{location.name} Self-Assessment"
+        click_link 'Sign out'
+        open_email(email, with_subject: "GEC Self-Assessment for #{second_location.name}")
+        visit_in_email 'Follow this link'
+        expect(page).to have_content 'Log in'
+        fill_in 'user_email', with: email
+        fill_in 'user_password', with: 'password'
+        click_button 'Log in'
+        expect(page).to have_content "Welcome #{name}"
+        expect(page).to have_content "#{location.name} Self-Assessment"
+        expect(page).to have_content "#{second_location.name} Self-Assessment"
       end
     end
   end

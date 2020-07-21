@@ -33,6 +33,8 @@ gem "haml-rails", "~> 2.0"
 gem 'redcarpet'
 
 gem 'devise'
+# For inviting reps to complete Self-Assessments
+gem 'devise_invitable', '~> 2.0.0'
 
 gem 'inline_svg'
 
