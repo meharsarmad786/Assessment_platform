@@ -4,12 +4,13 @@ class User < ApplicationRecord
   devise :invitable, :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable, :confirmable
 
-  has_many :self_assessments
+  has_many :self_assessments, dependent: :destroy
 
   has_one :owner_of,
     class_name: 'Organisation',
     inverse_of: :owner,
-    foreign_key: :owner_id
+    foreign_key: :owner_id,
+    dependent: :destroy
 
   # A user might be a rep for one or more of their organisation's locations.
   has_many :representative_for,

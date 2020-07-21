@@ -19,6 +19,7 @@ module.exports = {
         },
         grey: {
           default: '#bababa',
+          'light': '#d4d4d4',
           'light-bg': '#f7f8fa',
           'main-bg': '#edf1f3',
           'medium-bg': '#e1e5e6',
@@ -84,6 +85,7 @@ module.exports = {
         // Emboss styles for dark coloured backgrounds for smaller items & screens, so the spread is less.
         'emboss-dark-bg-sm': '0px 4px 4px 2px rgba(0, 0, 0, 0.15), 0 3px 5px -2px rgba(0, 0, 0, 0.05), 0 -4px 4px 1px rgba(255, 255, 255, 0.15)',
         button: '0px 7px 7px 3px rgba(0, 0, 0, 0.15), 0 4px 6px -2px rgba(0, 0, 0, 0.05), 0 -8px 8px 2px rgba(255, 255, 255, 0.75)',
+        'button-sm': '0px 4px 4px 2px rgba(0, 0, 0, 0.15), 0 2px 4px -1px rgba(0, 0, 0, 0.05), 0 -5px 5px 1px rgba(255, 255, 255, 0.75)',
         results: '0 4px 6px 0px rgba(0, 0, 0, 0.1), 0 -4px 6px 0 rgba(255, 255, 255, 0.5)',
         // Shadow styles for the assessment section questions container.
         'section-questions': '0px 10px 20px 10px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',

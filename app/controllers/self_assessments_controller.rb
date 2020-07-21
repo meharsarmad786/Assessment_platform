@@ -8,6 +8,8 @@ class SelfAssessmentsController < ApplicationController
     location = @assessment.organisation.locations.find_by(id: params[:location_id])
 
     ActiveRecord::Base.transaction do
+      # TODO: We should check that the self-assessment hasn't already been
+      # started, or completed...
       @self_assessment = current_user.self_assessments.create!
       Submission.create!(result: @self_assessment, assessment: @assessment, location: location)
 

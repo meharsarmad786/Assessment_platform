@@ -7,6 +7,9 @@ class Submission < ApplicationRecord
   has_many :answers, dependent: :destroy
 
   belongs_to :location, optional: true
+  # Only for employee assessments, but not worth putting on the employee
+  # assessment model, I think.
+  belongs_to :department, optional: true
 
   delegate :survey_type, to: :result
 

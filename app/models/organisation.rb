@@ -7,6 +7,7 @@ class Organisation < ApplicationRecord
   has_one :current_assessment,
     ->(organisation) { organisation.assessments.order(created_at: :desc) },
     class_name: 'Assessment'
+  has_many :representatives, through: :locations
 
   has_many :representatives, through: :locations
 

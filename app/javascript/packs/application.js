@@ -23,4 +23,5 @@ import 'scss/_dashboard.scss'
 import 'scss/_results.scss'
 import 'scss/_assessments.scss'
 import 'scss/_markdown.scss'
+import 'scss/_modal.scss'
 

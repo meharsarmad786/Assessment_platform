@@ -4,14 +4,42 @@
 # employee to safeguard their anonymity.
 class EmployeeAssessmentsController < ApplicationController
   before_action :authenticate_employee!, :find_first_section
-  before_action :find_assessment, only: [:new, :create]
+  before_action :find_assessment, only: [:new, :create, :landing_page]
   before_action :find_employee_assessment, only: [:edit, :update]
+  before_action :find_departments, :find_locations, except: [:edit, :update]
 
-  def new; end
+  # Landing page for employees that have just clicked their magic link.
+  def landing_page; end
 
+  # Only employees who must give their location and/or department will see this
+  # page.
+  def new
+    @employee_assessment = current_employee.employee_assessments.new
+
+    # 🌈
+    render layout: 'rainbow'
+  end
+
+  # Create a submission and kick the employee off into the survey.
+  # If the assessment has locations & departments, they'll have picked one 
+  # of those, too.
   def create
     employee_assessment = current_employee.employee_assessments.create!
-    Submission.create!(result: employee_assessment, assessment: @assessment)
+
+    if params[:location_id]
+      location = @locations.find params[:location_id]
+    end
+
+    if params[:department_id]
+      department = @departments.find params[:department_id]
+    end
+
+    Submission.create! do |s|
+      s.result = employee_assessment
+      s.location = location 
+      s.department = department
+      s.assessment = @assessment
+    end
 
     redirect_to employee_assessment_section_path(employee_assessment, @section.number)
   end
@@ -61,11 +89,19 @@ class EmployeeAssessmentsController < ApplicationController
   end
 
   def find_assessment
-    organisation = current_employee.organisation
+    @organisation = current_employee.organisation
     # This is a bit of a temporary hack for now.
-    @assessment = organisation.assessments.order(created_at: :desc).first
+    @assessment = @organisation.assessments.order(created_at: :desc).first
 
     raise ActiveRecord::RecordNotFound unless @assessment
+  end
+
+  def find_locations
+    @locations = @organisation.locations
+  end
+
+  def find_departments
+    @departments = @organisation.departments
   end
 
   def find_first_section

@@ -1,0 +1,37 @@
+.bg-white.rounded-lg.shadow-results.my-4.text-grey-text{ data: { controller: 'results', target: 'results.section' }}
+  .results-section-header.flex.justify-between.items-center.px-1.md:px-4.py-3.font-semibold
+    .flex.items-center
+      .w-5.md:w-8.text-right
+        %span.section-number.inline-block.w-5.h-5.md:w-6.md:h-6.p-px.text-center.rounded-full.bg-grey-main.text-white.font-semibold.text-xs.md:text-sm= section[:number]
+      %p.mr-3.ml-2.md:ml-3.md:mr-8.text-xs.md:text-base.leading-tight
+        = section.title
+
+    .flex.items-center
+      .w-4.h-4.mr-2.md:mr-8.md:w-8.md:h-8.rounded-full.border-solid.text-white.text-center.text-shadow.flex.items-center.justify-center{class: "#{section_score_classes_for(1, 'green')} #{false ? 'md:border-4' : ''}"}
+      = render 'score_bar', **colour_bar(section, @employee_assessment_overview)
+
+      %button.ml-1.md:ml-5.w-4.md:w-8{ aria: { label: 'Expand question scores' }, data: {action: 'click->results#expandDetails' } }
+        .hidden.md:block
+          = render 'assessments/down_arrow', fill: '#D4D4D4', width: '1.5rem', height: '1.5rem'
+        .md:hidden
+          = render 'assessments/down_arrow', fill: '#D4D4D4', width: '1rem', height: '1rem'
+
+
+  .hidden{ data: { target: 'results.details' }}
+    - section.questions.each do |question|
+      .border-t.border-grey.border-solid.px-1.md:px-4.py-3{id: "test-question-#{question.id}"}
+        .flex.justify-between.items-center
+          .flex.items-center
+            .w-5.md:w-8
+              .w-5.h-5.md:w-8.md:h-8.text-center.rounded-full.text-xs.md:text-sm.border-1.border-grey.border.solid.flex.items-center.justify-center.font-number.text-center
+                %div #{section.number}.#{question.number}
+            %p.mr-3.ml-2.md:ml-3.md:mr-8.text-xs.md:text-base
+              = question.title
+
+          .flex.pr-5.md:pr-0
+            .test-scores.flex.justify-between.w-20.md:w-40.px-1
+              = render 'score_bar', **colour_bar(question, @employee_assessment_overview)
+
+            <!-- Placeholder div so the spacing matches up with the section results
+            header, add the button back in when adding individual reps results -->
+            %div.md:ml-10.w-4.md:w-8
