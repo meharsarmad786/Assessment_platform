@@ -17,7 +17,7 @@ RSpec.describe 'Viewing results', type: :feature do
         visit '/'
       end
 
-      context 'when the assessment is not closed for self-assessment' do
+      context 'when the assessment has not been closed for self-assessment' do
         it 'cannot see an overview of the results on the dashboard' do
           expect(page).to have_content 'Your results will appear here'
           expect(page).to_not have_content 'Here are your Self-Assessment results'
