@@ -1,0 +1,7 @@
+= render 'card_container' do
+  %h2.title.text-xl.xl:text-2xl Finished?
+  %p.text-gray-500.font-medium.leading-5.text-sm.md:text-base Once employees have completed and submitted their assessments, hit 'Close Assessment' to view the full results.
+
+  = button_to close_assessment_path(@assessment), class: 'button red mt-8 text-md' do
+    Close Assessment
+    = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
