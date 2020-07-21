@@ -19,7 +19,7 @@ class DashboardController < ApplicationController
       @assessment = organisation.current_assessment
 
       @self_assessment_launched = @assessment&.in_state? :self_assessment_launched
-      @self_assessment_complete = @assessment&.self_assessment_complete?
+      @self_assessment_complete = @assessment&.in_state? :self_assessment_closed
 
       @locations = organisation.locations
       @representatives = organisation.representatives
@@ -31,7 +31,7 @@ class DashboardController < ApplicationController
       @self_assessments = @assessment.self_assessments.submitted
       @self_assessment_overview = SelfAssessmentOverview.new @self_assessments
 
-      render 'self_assessment_launched' and return if @self_assessment_launched
+      render 'self_assessment_launched' and return if @self_assessment_launched || @self_assessment_complete
 
       @employee_assessment_launched = @assessment&.in_state? :employee_assessment_launched
 
@@ -44,16 +44,6 @@ class DashboardController < ApplicationController
     # an employee, or they might not have finished signing up just yet.
 
     @self_assessment_locations = current_user.incomplete_self_assessments
-  end
-
-  # This action is still a lil' temporary; I'd like our assessments to have 
-  # a state machine, but I was mid-work on the magic links when I was sorting
-  # this out.
-  def launch_employee_assessments
-    @assessment = current_user.owner_of&.current_assessment
-    @assessment.transition_to! :employee_assessment_launched
-
-    redirect_to root_path
   end
 
 end

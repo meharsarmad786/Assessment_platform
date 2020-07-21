@@ -30,6 +30,8 @@ Rails.application.routes.draw do
   resources :assessments, only: [:edit, :update, :show] do
     member do
       post 'launch'
+      post 'close_self_assessment'
+      post 'launch_employee_assessments'
     end
     resources :representatives, only: [:new, :create], module: 'assessments'
     resources :self_assessment_results, only: :index, module: 'assessments'

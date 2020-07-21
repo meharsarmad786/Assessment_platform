@@ -5,49 +5,33 @@
   %h1.title.text-3xl Welcome
 
   .grid.md:grid-cols-2.gap-6.lg:gap-8.mt-6
-    - if !@self_assessment_complete
-      - if @representatives.any?
-        %div
-          .mb-6= render 'representatives'
-          = render 'results_sample'
+    %div
+      - if @self_assessment_complete
+        = render 'self_assessment_results'
       - else
-        .grid.md:grid-rows-2.gap-6.lg:gap-8
-          = render 'results_sample'
-          = render 'resources_sample'
-
-    - else
-      = render 'self_assessment_results'
+        - if @representatives.any?
+          %div
+            = render 'representatives'
+            = render 'results_sample'
+        - else
+          .grid.md:grid-rows-2.gap-6.lg:gap-8
+            = render 'results_sample'
+            = render 'resources_sample'
 
     %div
       - if !@self_assessment_complete
-        .mb-6
-          - unless @representatives.any?
-            = render 'complete_organisation_self_assessment_cta'
-          - else
-            - @self_assessment_locations.each do |location|
-              = render 'complete_location_self_assessment_cta', location: location
+        - unless @representatives.any?
+          = render 'complete_organisation_self_assessment_cta'
+        - else
+          - @self_assessment_locations.each do |location|
+            = render 'complete_location_self_assessment_cta', location: location
 
-        = render 'card_container', classes: 'grey mb-6' do
-          %h2.title.text-2xl.md:text-3xl Launch Employee Assessment
-          %p.mb-8.text-black
-            You will be able to launch your Employee Assessment once you have
-            completed your Self Assessment.
-          .text-center.md:text-left
-            %button.button.white.capitalize.opacity-50{disabled: true}= 'Launch Assessment'
+        = render 'close_self_assessment'
+        = render 'launch_employee_assessment', active: false
 
         - if !@self_assessment_complete && @representatives.any?
-          .mb-6= render 'resources_sample'
+          = render 'resources_sample'
 
       - else
-        = render 'card_container', classes: 'grey mb-6' do
-          %h2.title.text-2xl.md:text-3xl Launch Employee Assessment
-          %p.mb-8.text-black
-            You've completed your Self Assessment. Now you can send your
-            employees theirs!
-          .text-center.md:text-left
-            -# TODO: Once we have Assessment records, we can make a call to
-            -# AssessmentsController#create, until then...
-            = button_to "dashboard/launch_employee_assessments" do
-              .button.white.shadow-emboss-light-bg= "Launch Assessment"
-
-        .mb-6= render 'resources_sample'
+        = render 'launch_employee_assessment', active: true
+        = render 'resources_sample'

@@ -22,14 +22,4 @@ class Assessment < ApplicationRecord
     !!gender_pay_gap && !!female_led && !!equal_leadership && !!equal_management
   end
 
-  # Check whether all the self-assessments have been submitted for this assessment.
-  def self_assessment_complete?
-    return false if current_state == :setting_up
-
-    if organisation.representatives.none?
-      self_assessments.submitted.exists?
-    else
-      organisation.locations.size == self_assessments.size
-    end
-  end
 end

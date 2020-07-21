@@ -85,6 +85,17 @@ class AssessmentsController < ApplicationController
     render :show and return
   end
 
+  def close_self_assessment
+    @assessment.transition_to! :self_assessment_closed
+    redirect_to root_path, notice: 'Self-Assessment closed'
+  end
+
+  def launch_employee_assessments
+    @assessment.transition_to! :employee_assessment_launched
+    redirect_to root_path
+  end
+
+
   private
 
   def find_organisation_and_assessment
