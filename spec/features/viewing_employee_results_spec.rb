@@ -17,6 +17,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
       # The assessment is in the employee assessment state
       assessment.transition_to! :self_assessment_launched
       answer.submission.update(submitted_at: Time.now)
+      assessment.transition_to! :self_assessment_closed
       assessment.transition_to! :employee_assessment_launched
       # The employees have submitted their responses
       employee_answer.submission.update!(assessment: assessment, submitted_at: Time.now)
@@ -31,13 +32,13 @@ RSpec.describe 'Viewing employee results', type: :feature do
     end
 
     it 'closing the assessment takes you to the results' do
-      click_button 'Close Assessment'
+      click_link 'Close Assessment'
       expect(page).to have_content "Your employees are finished."
       expect(page).to have_content "Hey #{user.reload.name}"
     end
 
     it 'the results page has the section and question titles' do
-      click_button 'Close Assessment'
+      click_link 'Close Assessment'
       expect(page).to have_content employee_answer.question.title
       expect(page).to have_content employee_answer.question.section.title
       expect(page).to have_content employee_answer2.question.title

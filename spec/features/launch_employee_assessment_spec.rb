@@ -31,7 +31,8 @@ RSpec.describe 'Launching the employee self-assessment', type: :feature do
 
       it 'I can launch an assessment' do
         visit root_path
-        click_button 'Launch Assessment'
+        click_link 'Close Self-Assessment'
+        click_link 'Launch Assessment'
         expect(page).to have_content "You have launched your employee assessments"
       end
     end
