@@ -19,7 +19,10 @@ class AssessmentOverview
 
   # Number of people that answered `chosen_option` for a question
   # in `section`.
-  def overall_score_for(section, chosen_option)    
+  def overall_score_for(section, chosen_option)
+    # if there are no assessments return nil
+    return nil if @assessments.none?
+
     Answer.
       joins(:submission, :question).
       joins(@value_join_clause).
@@ -34,6 +37,9 @@ class AssessmentOverview
 
   # As above, but for a particular question
   def question_score_for(question, chosen_option)
+    # if there are no assessments return nil
+    return nil if @assessments.none?
+
     Answer.
       joins(:submission, :question).
       joins(@value_join_clause).
