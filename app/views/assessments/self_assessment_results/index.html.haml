@@ -7,8 +7,8 @@
     %div.my-2
       - if @representatives.any?
         - if params[:locations].present?
-          = link_to 'Clear filters', assessment_self_assessment_results_path(@assessment.id), class: 'button black capitalize text-xs md:text-sm mr-1'
-        = button_tag 'Filter results', data: {action: 'click->filters#toggleFilterModal' }, class: 'button black capitalize text-xs md:text-sm ', aria: { label: 'Filter results' }
+          = link_to 'Clear filters', assessment_self_assessment_results_path(@assessment.id), class: 'button black capitalize text-xs lg:text-sm mr-1'
+        = button_tag 'Filter results', data: {action: 'click->filters#toggleFilterModal' }, class: 'button black capitalize text-xs lg:text-sm ', aria: { label: 'Filter results' }
 
 
   .my-4.md:my-6.results

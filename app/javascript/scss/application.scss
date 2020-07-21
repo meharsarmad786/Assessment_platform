@@ -8,7 +8,7 @@
 }
 
 .button {
-  @apply inline-block px-4 py-3 rounded-md shadow-button font-semibold text-sm;
+  @apply inline-block px-4 py-3 my-1 rounded-md shadow-button-sm font-semibold text-sm;
   &.green {
     @apply bg-green text-white;
   }
@@ -20,6 +20,13 @@
   }
   &.disabled {
     @apply text-opacity-50;
+  }
+}
+
+@screen lg {
+  // Change the button shadow on larger screens.
+  .button {
+    @apply shadow-button;
   }
 }
 
