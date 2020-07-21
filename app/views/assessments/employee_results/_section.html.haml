@@ -8,15 +8,11 @@
 
     .flex.items-center
       .w-4.h-4.mr-2.md:mr-8.md:w-8.md:h-8.rounded-full.border-solid.text-white.text-center.text-shadow.flex.items-center.justify-center{class: "#{section_score_classes_for(1, 'green')} #{false ? 'md:border-4' : ''}"}
-      - if @employee_assessments.none?
-        .w-20.md:w-40
-          No employee responses
-      - else
-        .flex.justify-between.items-center.w-20.md:w-40
-          - LikertValue.chosen_options.each do |answer, enum_value|
-            = render 'section_score',
-                    colour: colour_for(answer),
-                    score: @employee_assessment_overview.overall_score_for(section, enum_value)
+      .flex.justify-between.items-center.w-20.md:w-40
+        - LikertValue.chosen_options.each do |answer, enum_value|
+          = render 'section_score',
+                  colour: colour_for(answer),
+                  score: @employee_assessment_overview.overall_score_for(section, enum_value)
 
       %button.ml-1.md:ml-10.w-4.md:w-8{ aria: { label: 'Expand question scores' }, data: {action: 'click->results#expandDetails' } }
         .hidden.md:block
@@ -36,17 +32,13 @@
             %p.mr-3.ml-2.md:ml-3.md:mr-8.text-xs.md:text-base
               = question.title
 
-          - if @employee_assessments.none?
-            .w-20.md:w-40
-              No employee response
-          - else
-            .flex
-              .test-scores.flex.justify-between.w-20.md:w-40.px-1
-                %div
-                - LikertValue.chosen_options.each do |answer, enum_value|
-                  = render 'question_score',
-                            colour: colour_for(answer),
-                            score: @employee_assessment_overview.question_score_for(question, enum_value)
+          .flex
+            .test-scores.flex.justify-between.w-20.md:w-40.px-1
+              %div
+              - LikertValue.chosen_options.each do |answer, enum_value|
+                = render 'question_score',
+                          colour: colour_for(answer),
+                          score: @employee_assessment_overview.question_score_for(question, enum_value)
 
             <!-- Placeholder div so the spacing matches up with the section results
             header, add the button back in when adding individual reps results -->
