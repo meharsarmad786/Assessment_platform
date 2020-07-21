@@ -17,6 +17,10 @@ Rails.application.routes.draw do
   post 'dashboard/launch_employee_assessments', to: 'dashboard#launch_employee_assessments'
 
   resources :employee_assessments, only: [:new, :create, :edit, :update] do
+    collection do
+      get 'start', action: 'landing_page', as: 'landing_page'
+    end
+
     resources :sections, only: [:show], param: :number, module: 'employees'
     resources :answers, only: [:create], module: 'employees'
   end

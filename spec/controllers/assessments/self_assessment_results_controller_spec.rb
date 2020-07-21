@@ -17,8 +17,9 @@ RSpec.describe Assessments::SelfAssessmentResultsController do
 
     it 'does not work' do
       sign_in assessment_2.organisation.owner
-      get :index, params: { assessment_id: assessment.id }
-      expect(flash[:alert]).to include "Assessment not found"
+      expect {
+        get :index, params: { assessment_id: assessment.id }
+      }.to raise_error(ActiveRecord::RecordNotFound)
     end
   end
 end
