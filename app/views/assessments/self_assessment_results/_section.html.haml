@@ -15,9 +15,9 @@
 
       %button.ml-1.md:ml-10.w-4.md:w-8{ aria: { label: 'Expand question scores' }, data: {action: 'click->results#expandDetails' } }
         .hidden.md:block
-          = render 'down_arrow', fill: '#D4D4D4', width: '1.5rem', height: '1.5rem'
+          = render 'assessments/down_arrow', fill: '#D4D4D4', width: '1.5rem', height: '1.5rem'
         .md:hidden
-          = render 'down_arrow', fill: '#D4D4D4', width: '1rem', height: '1rem'
+          = render 'assessments/down_arrow', fill: '#D4D4D4', width: '1rem', height: '1rem'
 
 
   .hidden{ data: { target: 'results.details' }}
