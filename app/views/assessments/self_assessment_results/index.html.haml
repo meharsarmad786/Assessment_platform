@@ -32,11 +32,11 @@
                 .border-dotted.border-gray-400.border-b-2.py-1
                   = button_tag type: :button, data: { action: 'click->filters#showFilters' }, class: 'w-full' do
                     .flex.justify-between.item-center
-                      %p.font-bold.text-lg Location
+                      %p.font-bold.text-base.lg:text-lg Location
                       %div
                         = inline_svg_tag("icons/arrow-down.svg", class: "object-scale-down fill-current h-3 inline-block")
 
-                %div{ data: { target: 'filters.filterSection' }, class: params[:locations].nil? ? 'hidden' : nil }
+                .text-sm.lg:text-base{ data: { target: 'filters.filterSection' }, class: params[:locations].nil? ? 'hidden' : nil }
                   - @locations.each do |location|
                     .border-solid.border-gray-400.border-b.py-1
                       = label_tag do
