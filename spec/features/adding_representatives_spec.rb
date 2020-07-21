@@ -120,7 +120,6 @@ RSpec.feature "Adding representatives to an assessment", type: :feature , js: tr
       end
 
       it 'invites the representatives' do
-        click_link 'Launch self assessment'
         # Sign out the organisation owner
         sign_out user
         open_email(email)

@@ -48,6 +48,8 @@ class AssessmentsController < ApplicationController
 
     ActiveRecord::Base.transaction do
       @locations.each do |location|
+        next unless location.temp_representative_email.present?
+
         rep = User.find_or_initialize_by email: location.temp_representative_email
         rep.name = location.temp_representative_name
 
@@ -62,7 +64,11 @@ class AssessmentsController < ApplicationController
           # If we have just invited them, re-use the token. Otherwise they
           # get an email with no token and have to just log in.
           existing_token = newly_invited_users.find{|u| u.id == rep.id}&.raw_invitation_token
-          emails.push(RepresentativeMailer.launch_self_assessment(rep.id, location.id, token: existing_token))
+
+          # Send an email, unless it's the current user
+          unless rep == current_user
+            emails.push(RepresentativeMailer.launch_self_assessment(rep.id, location.id, token: existing_token))
+          end
         else
 
           # Don't send the default Devise Invitable invitation email
@@ -98,6 +104,7 @@ class AssessmentsController < ApplicationController
     flash.now[:alert] = "Oops, something went wrong. Please try again"
 
     # set up the extra variable we need for the show action
+    @departments = @organisation.departments
     @show_representatives = @locations.any? &:has_temp_representative?
     render :show and return
   end
