@@ -1,14 +1,14 @@
 %div{ data: { controller: 'filters' } }
-  .flex.justify-between
+  .md:flex.justify-between
     %div
       %h1.title.text-base.md:text-3xl.mb-0.md:mb-2 Hey! Your representatives are finished
       %p.text-xs.md:text-lg.leading-tight Take a detailed look at your employer results
 
-    %div
+    %div.my-2
       - if @representatives.any?
         - if params[:locations].present?
-          = link_to 'Clear filters', assessment_self_assessment_results_path(@assessment.id), class: 'button black capitalize mr-1'
-        = button_tag 'Filter results', data: {action: 'click->filters#toggleFilterModal' }, class: 'button black capitalize', aria: { label: 'Filter results' }
+          = link_to 'Clear filters', assessment_self_assessment_results_path(@assessment.id), class: 'button black capitalize text-xs lg:text-sm mr-1'
+        = button_tag 'Filter results', data: {action: 'click->filters#toggleFilterModal' }, class: 'button black capitalize text-xs lg:text-sm ', aria: { label: 'Filter results' }
 
 
   .my-4.md:my-6.results
@@ -28,15 +28,15 @@
             %h2.font-bold.text-2xl.lg:text-3xl Filter results
 
             = form_with url: assessment_self_assessment_results_path(@assessment.id), method: :get, local: true do
-              .my-8{class: 'w-1/2'}
+              .my-8{class: 'lg:w-1/2'}
                 .border-dotted.border-gray-400.border-b-2.py-1
                   = button_tag type: :button, data: { action: 'click->filters#showFilters' }, class: 'w-full' do
                     .flex.justify-between.item-center
-                      %p.font-bold.text-lg Location
+                      %p.font-bold.text-base.lg:text-lg Location
                       %div
                         = inline_svg_tag("icons/arrow-down.svg", class: "object-scale-down fill-current h-3 inline-block")
 
-                %div{ data: { target: 'filters.filterSection' }, class: params[:locations].nil? ? 'hidden' : nil }
+                .text-sm.lg:text-base{ data: { target: 'filters.filterSection' }, class: params[:locations].nil? ? 'hidden' : nil }
                   - @locations.each do |location|
                     .border-solid.border-gray-400.border-b.py-1
                       = label_tag do
