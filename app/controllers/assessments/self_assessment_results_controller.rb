@@ -8,9 +8,7 @@ class Assessments::SelfAssessmentResultsController < ApplicationController
     @representatives = @assessment.organisation.representatives
     @locations = @assessment.organisation.locations
 
-    # We show partial results for representatives in the results, so we don't
-    # care that these haven't necessarily been submitted.
-    @self_assessments = @assessment.self_assessments
+    @self_assessments = @assessment.self_assessments.submitted
 
     if params[:locations].present?
       ids = params[:locations]
