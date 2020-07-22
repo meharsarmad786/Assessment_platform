@@ -13,6 +13,11 @@ class Assessments::EmployeeResultsController < ApplicationController
     end
 
     @employee_assessments = @assessment.employee_assessments
+
+    if params[:genders].present?
+      @employee_assessments = @employee_assessments.where(gender: params[:genders])
+    end
+
     @employee_assessment_overview = AssessmentOverview.new @employee_assessments
     @sections = Section.employee
   end
