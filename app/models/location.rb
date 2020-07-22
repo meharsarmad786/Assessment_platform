@@ -6,13 +6,12 @@ class Location < ApplicationRecord
 
   has_many :submissions
 
+  has_one :self_assessment_submission, 
+    ->(location) { location.submissions.where(result_type: 'SelfAssessment') },
+    class_name: 'Submission'
+
   def has_temp_representative?
     temp_representative_name.present? && temp_representative_email.present?
-  end
-
-  # At the moment you can only submit one Self-Assessment per location.
-  def self_assessment_submission
-    submissions.find_by(result_type: 'SelfAssessment')
   end
 
   def self_assessment_status
