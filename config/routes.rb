@@ -11,11 +11,6 @@ Rails.application.routes.draw do
   # Thank you shown after an employee completes their assessment.
   get '/thank_you', to: 'thank_you#show'
 
-  # This is a temporary route so Employers can launch assessments before we've
-  # made the Assessment db table. TODO: Delete this route once we can actually
-  # make an assessment record.
-  post 'dashboard/launch_employee_assessments', to: 'dashboard#launch_employee_assessments'
-
   resources :employee_assessments, only: [:new, :create, :edit, :update] do
     collection do
       get 'start', action: 'landing_page', as: 'landing_page'
@@ -30,7 +25,8 @@ Rails.application.routes.draw do
   resources :assessments, only: [:edit, :update, :show] do
     member do
       post 'launch'
-      post 'close'
+      post 'launch_employee_assessments'
+      post 'close_employee_assessments'
     end
     resources :representatives, only: [:new, :create], module: 'assessments'
     resources :employee_results, only: :index, module: 'assessments'

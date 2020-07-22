@@ -5,30 +5,20 @@
   %h1.title.text-3xl Welcome
 
   .grid.md:grid-cols-2.gap-6.lg:gap-8.mt-6
-    = render 'card_container' do
-      %h2.title.text-3xl Ready to jump in?
-      %p.mb-8 When you're ready, become a member and we'll help you get started with a Self Assessment
-      .text-center.md:text-left
-        = link_to new_membership_path, class: 'button green capitalize text-base' do
-          Membership options
-          = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
+    %div
+      = render 'card_container' do
+        %h2.title.text-3xl Ready to jump in?
+        %p.mb-8 When you're ready, become a member and we'll help you get started with a Self Assessment
+        .text-center.md:text-left
+          = link_to new_membership_path, class: 'button green capitalize text-base' do
+            Membership options
+            = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
 
-    = render 'card_container', classes: 'bg-blue-light-pastel' do
-      .grid.md:grid-cols-2.gap-1.items-center
-        %div
-          %h2.title.text-2xl.md:w-48 Your GEC mark will appear here
-          %p.text-xs.md:text-sm As soon as you've completed your Self Assessment you will be able to download your membership mark
-          %div.text-center.md:hidden
-            .inline-block.mt-4.mx-auto.rounded-full.shadow-emboss-light-bg
-              = image_tag 'badges/official-member-badge.png', alt: 'GEC official member badge', class: 'w-40 md:w-full'
-          .text-center.md:text-left
-            = link_to 'Your mark explained', nil, class: 'button white small disabled mt-6 text-xs'
-        .hidden.md:block.md:ml-6.mx-auto.rounded-full.shadow-emboss-light-bg
-          = image_tag 'badges/official-member-badge.png', alt: 'GEC official member badge', class: 'w-40 md:w-full'
+      = render 'results_sample'
 
-
-    = render 'results_sample'
-    = render 'resources_sample'
+    %div
+      = render 'gec_mark_sample'
+      = render 'resources_sample'
 
   .wizard.hidden{ data: { target: 'dashboard.wizard' } }
     .modal-container

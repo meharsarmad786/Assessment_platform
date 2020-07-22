@@ -19,7 +19,6 @@ class DashboardController < ApplicationController
       @assessment = organisation.current_assessment
 
       @self_assessment_launched = @assessment&.in_state? :self_assessment_launched
-      @self_assessment_complete = @assessment&.self_assessment_complete?
 
       @locations = organisation.locations.includes(:submissions, :representative).order(name: :asc)
       @representatives = organisation.representatives
@@ -38,32 +37,26 @@ class DashboardController < ApplicationController
       # are any.
       @self_assessment_locations = current_user.incomplete_self_assessments
 
+      render 'self_assessment_launched' and return if @self_assessment_launched
+
+      @self_assessment_closed = @assessment&.in_state? :self_assessment_closed
       @self_assessments = @assessment.self_assessments.submitted
       @self_assessment_overview = AssessmentOverview.new @self_assessments
 
-      render 'self_assessment_launched' and return if @self_assessment_launched
+      render 'self_assessment_closed' and return if @self_assessment_closed
 
       @employee_assessment_launched = @assessment&.in_state? :employee_assessment_launched
-
       @new_magic_link_url = new_magic_link_url(current_user.owner_of)
-
       render 'employee_assessment_launched' and return if @employee_assessment_launched
+
+      @employee_assessment_closed = @assessment&.in_state? :employee_assessment_closed
+      render 'employee_assessment_closed' and return if @employee_assessment_closed
     end
 
     # If the current user isn't an organisation owner, they could be a rep, or
     # an employee, or they might not have finished signing up just yet.
 
     @self_assessment_locations = current_user.incomplete_self_assessments
-  end
-
-  # This action is still a lil' temporary; I'd like our assessments to have 
-  # a state machine, but I was mid-work on the magic links when I was sorting
-  # this out.
-  def launch_employee_assessments
-    @assessment = current_user.owner_of&.current_assessment
-    @assessment.transition_to! :employee_assessment_launched
-
-    redirect_to root_path
   end
 
 end
