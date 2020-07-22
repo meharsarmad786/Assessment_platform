@@ -132,10 +132,14 @@ RSpec.feature "Adding representatives to an assessment", type: :feature , js: tr
         expect(page).to have_content "#{location.name} Self-Assessment"
       end
       
-      it 'I can see the representatives and locations on the dashboard' do
+      it 'I can see the representatives and locations widget on the dashboard' do
         expect(page).to have_content "Here you can see how your representatives are getting on with completing the self-assessment."
         expect(page).to have_content name
         expect(page).to have_content location.name
+        expect(page).to have_content "1\nRepresentative has been invited to complete the assessment"
+        expect(page).to have_content "0\nContributors have completed the assessment and submitted their answers"
+        expect(page).to have_content "0\nContributors are still in progress with their assessment"
+        expect(page).to have_content "1\nContributor is still yet to start the assessment"
       end
     end
 
