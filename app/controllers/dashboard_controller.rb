@@ -19,7 +19,6 @@ class DashboardController < ApplicationController
       @assessment = organisation.current_assessment
 
       @self_assessment_launched = @assessment&.in_state? :self_assessment_launched
-      @self_assessment_closed = @assessment&.in_state? :self_assessment_closed
 
       @locations = organisation.locations
       @representatives = organisation.representatives
@@ -28,10 +27,13 @@ class DashboardController < ApplicationController
       # are any.
       @self_assessment_locations = current_user.incomplete_self_assessments
 
+      render 'self_assessment_launched' and return if @self_assessment_launched
+
+      @self_assessment_closed = @assessment&.in_state? :self_assessment_closed
       @self_assessments = @assessment.self_assessments.submitted
       @self_assessment_overview = AssessmentOverview.new @self_assessments
 
-      render 'self_assessment_launched' and return if @self_assessment_launched || @self_assessment_closed
+      render 'self_assessment_closed' and return if @self_assessment_closed
 
       @employee_assessment_launched = @assessment&.in_state? :employee_assessment_launched
       @new_magic_link_url = new_magic_link_url(current_user.owner_of)

@@ -6,31 +6,22 @@
 
   .grid.md:grid-cols-2.gap-6.lg:gap-8.mt-6
     %div
-      - if @self_assessment_closed
-        = render 'self_assessment_results'
-      - else
-        - if @representatives.any?
-          %div
-            = render 'representatives'
-            = render 'results_sample'
-        - else
+      - if @representatives.any?
+        %div
+          = render 'representatives'
           = render 'results_sample'
-          = render 'resources_sample'
+      - else
+        = render 'results_sample'
+        = render 'resources_sample'
 
     %div
-      - if @self_assessment_closed
-        = render 'launch_employee_assessment', active: true
-        = render 'resources_sample'
+      - if @representatives.any?
+        - @self_assessment_locations.each do |location|
+          = render 'complete_location_self_assessment_cta', location: location
       - else
-        - if @representatives.any?
-          - @self_assessment_locations.each do |location|
-            = render 'complete_location_self_assessment_cta', location: location
-          -# You can only close self-assessments manually if you have reps.
-          = render 'close_self_assessment'
-        - else
-          -# The organisation owner completes one self-assessment for the whole
-          -# organisation
-          = render 'complete_organisation_self_assessment_cta'
+        -# The organisation owner completes one self-assessment for the whole
+        -# organisation
+        = render 'complete_organisation_self_assessment_cta'
 
-        = render 'launch_employee_assessment', active: false
-        = render 'resources_sample'
+      = render 'launch_employee_assessment', active: false
+      = render 'resources_sample'

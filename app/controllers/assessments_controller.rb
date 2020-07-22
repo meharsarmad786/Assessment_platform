@@ -85,16 +85,6 @@ class AssessmentsController < ApplicationController
     render :show and return
   end
 
-  def close_self_assessment
-    if @assessment.self_assessments.none?
-      flash[:alert] = "You cannot close the Self-Assessment just yet! Please ensure you or your representatives have submitted an assessment"
-      redirect_to root_path and return
-    else
-      @assessment.transition_to! :self_assessment_closed
-      redirect_to root_path, notice: 'Self-Assessment closed'
-    end
-  end
-
   def launch_employee_assessments
     @assessment.transition_to! :employee_assessment_launched
     redirect_to root_path

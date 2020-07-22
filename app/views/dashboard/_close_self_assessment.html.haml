@@ -1,7 +1,0 @@
-= render 'card_container' do
-  %h2.title.text-2xl.md:text-3xl Finished?
-  %p.font-medium.text-grey-text Once representatives have completed and submitted their self-assessments, close the Self-Assessment to view the results for your organisation.
-
-  = link_to close_self_assessment_assessment_path(@assessment), method: :post, class: 'button bg-red text-white mt-8 py-4' do
-    Close Self-Assessment
-    = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")

@@ -91,7 +91,6 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
           end
 
           it 'closes the self-assessment phase automatically' do
-            expect(page).to_not have_link 'Close Self-Assessment'
             expect(page).to have_link 'View full results'
           end
         end
@@ -109,10 +108,6 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
 
         it 'can see the location self-assessment widget on the dashboard' do
           expect(page).to have_content "#{locations.first.name} Self-Assessment"
-        end
-
-        it 'can see the widget to close self-assessments' do
-          expect(page).to have_link 'Close Self-Assessment'
         end
 
         it 'must fill in the organisation details first' do

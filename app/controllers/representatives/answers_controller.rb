@@ -37,14 +37,13 @@ class Representatives::AnswersController < ApplicationController
     if submission.is_completed?
       submission.update!(submitted_at: Time.now)
 
-      # At this point, if the user is the organisation owner, and they chose to
-      # only complete one self-assessment for the whole organisation, we close
-      # the self-assessments so that they can see their results. If they have
-      # reps, they'll need to close self-assessments manually via the dashboard.
+      # If all the self-assessments have been completed, close self-assessments
+      # so that the organisation owner can see their results.
       assessment = submission.assessment
-      if assessment.organisation.representatives.none?
+      if assessment.self_assessment_complete?
         assessment.transition_to! :self_assessment_closed
       end
+
 
       flash[:notice] = 'Thank you for completing your self-assessment'
       redirect_to root_path

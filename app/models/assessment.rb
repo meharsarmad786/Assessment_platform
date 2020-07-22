@@ -22,4 +22,18 @@ class Assessment < ApplicationRecord
     !!gender_pay_gap && !!female_led && !!equal_leadership && !!equal_management
   end
 
+  # Check whether all the self-assessments have been submitted for this assessment.
+  # If there are no reps, then there should only be one self-assessment for the
+  # entire organisation. Otherwise there should be one per rep.
+  def self_assessment_complete?
+    submitted_assessments = self_assessments.submitted
+
+    return false if submitted_assessments.none?
+
+    if organisation.representatives.none?
+      submitted_assessments.any?
+    else
+      organisation.locations.size == submitted_assessments.size
+    end
+  end
 end
