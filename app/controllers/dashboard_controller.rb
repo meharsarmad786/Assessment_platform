@@ -21,7 +21,7 @@ class DashboardController < ApplicationController
       @self_assessment_launched = @assessment&.in_state? :self_assessment_launched
       @self_assessment_complete = @assessment&.self_assessment_complete?
 
-      @locations = organisation.locations.includes(:submissions)
+      @locations = organisation.locations.includes(:submissions, :representative).order(name: :asc)
       @representatives = organisation.representatives
 
       if @self_assessment_launched && @representatives.any?
