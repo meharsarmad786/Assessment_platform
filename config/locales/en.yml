@@ -1,4 +1,19 @@
 en:
+  dashboard:
+    representatives:
+      invited:
+        one: Representative has been invited to complete the assessment
+        other: Representatives have been invited to complete the assessment
+      submitted:
+        one: Representative has completed the assessment and submitted their answers
+        other: Representatives have completed the assessment and submitted their answers
+      in_progress:
+        one: Representative is still in progress with their assessment
+        other: Representatives are still in progress with their assessment
+      unstarted:
+        one: Representative is still yet to start the assessment
+        other: Representatives are still yet to start the assessment
+
   employee_assessment:
     belief_in_equal_opportunities:
       no: No
@@ -37,6 +52,11 @@ en:
       heterosexual: Straight/Heterosexual
       lgbtq: LGBTQ+
       prefer_not_to_say: I'd prefer not to say
+  location:
+    self_assessment_status:
+      in_progress: in progress
+      submitted: submitted
+      unstarted: not started
   progress_value:
     chosen_option:
       yes: Yes
