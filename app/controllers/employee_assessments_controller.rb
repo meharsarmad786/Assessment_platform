@@ -27,11 +27,11 @@ class EmployeeAssessmentsController < ApplicationController
     employee_assessment = current_employee.employee_assessments.create!
 
     if params[:location_id]
-      location = @locations.find params[:location_id]
+      location = @locations.find_by(id: params[:location_id])
     end
 
     if params[:department_id]
-      department = @departments.find params[:department_id]
+      department = @departments.find_by(id: params[:department_id])
     end
 
     Submission.create! do |s|
