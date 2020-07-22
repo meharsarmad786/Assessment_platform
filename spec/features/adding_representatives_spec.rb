@@ -137,9 +137,9 @@ RSpec.feature "Adding representatives to an assessment", type: :feature , js: tr
         expect(page).to have_content name
         expect(page).to have_content location.name
         expect(page).to have_content "1\nRepresentative has been invited to complete the assessment"
-        expect(page).to have_content "0\nContributors have completed the assessment and submitted their answers"
-        expect(page).to have_content "0\nContributors are still in progress with their assessment"
-        expect(page).to have_content "1\nContributor is still yet to start the assessment"
+        expect(page).to have_content "0\nRepresentatives have completed the assessment and submitted their answers"
+        expect(page).to have_content "0\nRepresentatives are still in progress with their assessment"
+        expect(page).to have_content "1\nRepresentative is still yet to start the assessment"
       end
     end
 
