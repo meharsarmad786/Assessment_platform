@@ -8,10 +8,10 @@ en:
         one: Representative has completed the assessment and submitted their answers
         other: Representatives have completed the assessment and submitted their answers
       in_progress:
-        one: Representatives still in progress with their assessment
+        one: Representative is still in progress with their assessment
         other: Representatives are still in progress with their assessment
       unstarted:
-        one: Representatives still yet to start the assessment
+        one: Representative is still yet to start the assessment
         other: Representatives are still yet to start the assessment
 
   employee_assessment:
