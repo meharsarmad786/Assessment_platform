@@ -27,6 +27,8 @@ class DashboardController < ApplicationController
       if @self_assessment_launched && @representatives.any?
         # For displaying where the reps are at with filling in the assessment
         submissions = @locations.joins(:submissions).where(submissions: {result_type: 'SelfAssessment'})
+        # This will double-count representatives for multiple locations. 
+        # That's OK!
         @unstarted_count = @locations.size - submissions.size
         @in_progress_count = submissions.where(submissions: {submitted_at: nil}).size
         @submitted_count = submissions.size - @in_progress_count
