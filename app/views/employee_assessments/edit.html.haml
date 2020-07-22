@@ -36,6 +36,20 @@
 
       .mb-7.lg:mb-10
         = render 'field_label' do
+          Your ethnicity:
+
+        .max-w-md.mx-auto.px-1
+          - ["white", "mixed", "asian", "black", "other"].each do |group|
+            .rounded-lg.bg-grey-main-bg.shadow-radio-sm.my-4.px-4.py-2.text-left.font-semibold
+              .flex.justify-between.items-center
+                %p.text-sm.lg:text-lg= t("employee_assessment.ethnic_group.groups.#{group}")
+                = inline_svg_tag("icons/arrow-down.svg", class: "object-scale-down fill-current h-3 inline-block ml-1")
+              .text-xs.lg:text-sm.font-normal.mt-3.leading-tight
+                - EmployeeAssessment.ethnic_groups.select{|key| key.starts_with? group}.each do |key, value|
+                  %p.mb-2= t("employee_assessment.ethnic_group.#{key}")
+
+      .mb-7.lg:mb-10
+        = render 'field_label' do
           Your sexuality:
         - EmployeeAssessment.sexualities.each do |key, value|
           = render 'radio_button', form: f, field: :sexuality, value: key, label:  t("employee_assessment.sexuality.#{key}")
