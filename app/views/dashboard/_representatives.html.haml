@@ -1,8 +1,27 @@
 = render 'card_container' do
   #test-locations-representatives
     %h2.title.text-xl.xl:text-2xl Here you can see how your representatives are getting on with completing the self-assessment.
+
+    .grid.lg:grid-cols-2.gap-3.my-3.lg:my-6.font-semibold.leading-tight
+      .flex.items-center
+        %span.font-number.text-6xl= @representatives.size
+        %p.ml-2= t('dashboard.representatives.invited', count: @representatives.size) 
+      .flex.items-center.text-green
+        %span.font-number.text-6xl= @submitted_count
+        %p.ml-2= t('dashboard.representatives.submitted', count: @submitted_count)
+      .flex.items-center.text-orange-dark
+        %span.font-number.text-6xl= @in_progress_count
+        %p.ml-2= t('dashboard.representatives.in_progress', count: @in_progress_count)
+      .flex.items-center.text-red
+        %span.font-number.text-6xl= @unstarted_count
+        %p.ml-2= t('dashboard.representatives.unstarted', count: @unstarted_count)
+
     - @locations.sort_by { |location| location[:name] }.each do | location |
-      .border-dotted.border-b-2
-        %p.font-bold.my-1.text-base.md:text-lg
-          = location.representative.name
-        .text-xs.md:text-base.mb-2= location[:name]
+      .border-dotted.border-b-2.leading-tight.py-2
+        .flex.justify-between.items-center
+          %div
+            %p.font-bold.lg:my-1.text-base.md:text-lg
+              = location.representative.name
+            %span.text-xs.md:text-base= location[:name]
+          %div.rounded.px-2.w-24.text-center{class: "bg-#{status_colour_for(location.self_assessment_status)}"}
+            %span.text-sm.font-semibold.text-white.capitalize= t("location.self_assessment_status.#{location.self_assessment_status}")
