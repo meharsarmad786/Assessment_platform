@@ -6,11 +6,10 @@
 
   .grid.md:grid-cols-2.gap-6.lg:gap-8.mt-6
     %div
-      .mb-8
-        = render 'close_employee_assessment'
+      = render 'close_employee_assessment'
       = render 'self_assessment_results'
 
-    .grid.md:grid-rows-2.gap-6.lg:gap-8
+    %div
       = render 'card_container', classes: 'yellow' do
         .flex
           .mr-5

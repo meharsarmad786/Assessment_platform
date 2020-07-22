@@ -34,10 +34,11 @@ class DashboardController < ApplicationController
       render 'self_assessment_launched' and return if @self_assessment_launched || @self_assessment_closed
 
       @employee_assessment_launched = @assessment&.in_state? :employee_assessment_launched
-
       @new_magic_link_url = new_magic_link_url(current_user.owner_of)
-
       render 'employee_assessment_launched' and return if @employee_assessment_launched
+
+      @employee_assessment_closed = @assessment&.in_state? :employee_assessment_closed
+      render 'employee_assessment_closed' and return if @employee_assessment_closed
     end
 
     # If the current user isn't an organisation owner, they could be a rep, or
