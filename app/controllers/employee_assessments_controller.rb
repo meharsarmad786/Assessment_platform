@@ -75,12 +75,12 @@ class EmployeeAssessmentsController < ApplicationController
   private
 
   def employee_assessment_params
-    params.require(:employee_assessment).permit(:sex, :gender, :sexuality,
-      :religion, :parental_status, :disability, :belief_in_equal_opportunities)
+    params.require(:employee_assessment).permit(:sex, :gender, :ethnic_group,
+      :sexuality, :religion, :parental_status, :disability, :belief_in_equal_opportunities)
   end
 
   def fields_all_present?
-    %w(sex gender sexuality religion parental_status disability
+    %w(sex gender sexuality ethnic_group religion parental_status disability
     belief_in_equal_opportunities).all? {|param| employee_assessment_params[param].present? }
   end
 

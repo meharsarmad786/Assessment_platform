@@ -50,8 +50,11 @@
               .group-inner.hidden.text-xs.lg:text-sm.font-normal.mt-3.leading-tight.p-1{ data: { target: 'dropdown.dropdown' } }
                 - EmployeeAssessment.ethnic_groups.select{|key| key.starts_with? group}.each do |key, value|
                   = f.label "ethnic_group_#{key}" do
-                    %p.mb-2= t("employee_assessment.ethnic_group.#{key}")
                     = f.radio_button :ethnic_group, key, required: true, class: 'opacity-0 absolute', data: { action: 'change->ethnic-group-select#highlightGroup change->dropdown#toggleDropdown' }
+                    %p.mb-2= t("employee_assessment.ethnic_group.#{key}")
+
+          %div{data: { action: 'click->ethnic-group-select#unhighlightActiveGroup'}}
+            = render 'radio_button', form: f, field: :ethnic_group, value: :prefer_not_to_say, label:  t("employee_assessment.ethnic_group.prefer_not_to_say")
 
       .mb-7.lg:mb-10
         = render 'field_label' do

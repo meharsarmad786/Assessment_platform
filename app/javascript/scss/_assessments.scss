@@ -55,4 +55,7 @@
       @apply hidden;
     }
   }
+  input[type="radio"]:focus + p {
+    @apply text-purple-dark;
+  }
 }
