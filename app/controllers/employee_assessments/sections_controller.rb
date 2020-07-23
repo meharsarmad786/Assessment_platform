@@ -1,5 +1,5 @@
 # Responsible for handling survey sections within Employee Assessments.
-class Employees::SectionsController < ApplicationController
+class EmployeeAssessments::SectionsController < ApplicationController
   layout 'assessments'
 
   before_action :authenticate_employee!

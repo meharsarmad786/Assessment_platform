@@ -1,5 +1,5 @@
 # Handles answers to the Employee Assessment questions.
-class Employees::AnswersController < ApplicationController
+class EmployeeAssessments::AnswersController < ApplicationController
   before_action :authenticate_employee!
 
   # Although it's a create, this actually upserts, and handles an entire

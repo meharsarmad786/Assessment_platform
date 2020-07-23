@@ -16,8 +16,8 @@ Rails.application.routes.draw do
       get 'start', action: 'landing_page', as: 'landing_page'
     end
 
-    resources :sections, only: [:show], param: :number, module: 'employees'
-    resources :answers, only: [:create], module: 'employees'
+    resources :sections, only: [:show], param: :number, module: 'employee_assessments'
+    resources :answers, only: [:create], module: 'employee_assessments'
   end
 
   resources :organisations, only: [:edit, :update]
