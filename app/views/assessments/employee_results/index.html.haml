@@ -1,6 +1,51 @@
-%h1.title.text-base.md:text-3xl.mb-0.md:mb-2= "Hey #{current_user.name}! Your employees are finished."
-%p.text-xs.md:text-lg.leading-tight Take a detailed look at their results
+%div{ data: { controller: 'filters' } }
+  .md:flex.justify-between
+    %div
+      %h1.title.text-base.md:text-3xl.mb-0.md:mb-2= "Hey #{current_user.name}! Your employees are finished."
+      %p.text-xs.md:text-lg.leading-tight Take a detailed look at their results
 
-.my-4.md:my-6.results
-  - @sections.each do |section|
-    = render 'section', section: section
+    %div.my-2
+      - if params[:genders].present?
+        = link_to 'Clear filters', assessment_employee_results_path(@assessment.id), class: 'button black capitalize text-xs lg:text-sm mr-1'
+      = button_tag 'Filter results', data: {action: 'click->filters#toggleFilterModal' }, class: 'button black capitalize text-xs lg:text-sm ', aria: { label: 'Filter results' }
+
+
+  - if @employee_assessments.none?
+    .text-base.md:text-3xl.mb-0.md:my-16 No results matching those filters.
+  - else
+    .my-4.md:my-6.results
+      - @sections.each do |section|
+        = render 'section', section: section
+
+  .modal-container.hidden{ data: { target: 'filters.filterModal' } }
+    -# So the user can click anywhere not on the modal to close the filters.
+    .absolute.inset-0.z-0{ data: { action: 'click->filters#toggleFilterModal' } }
+    .container
+      .modal.relative.mt-20.lg:mt-32
+        .absolute.top-0.right-0.p-2.md:py-3.lg:p-6
+          = button_tag class: "bg-grey-light text-white rounded-full w-7 h-7 flex items-center justify-center", data: { action: 'filters#toggleFilterModal' }, aria: { label: 'Close filters' } do
+            = inline_svg_tag("icons/plus-symbol.svg", class: "object-scale-down fill-current w-6 h-6 transform rotate-45")
+
+        .lg:py-8.lg:px-16
+          %h2.font-bold.text-2xl.lg:text-3xl Filter results
+
+          = form_with url: assessment_employee_results_path(@assessment.id), method: :get, local: true do
+            .my-8{class: 'lg:w-1/2'}
+              .border-dotted.border-gray-400.border-b-2.py-1
+                = button_tag type: :button, data: { action: 'click->filters#showFilters' }, class: 'w-full' do
+                  .flex.justify-between.item-center
+                    %p.font-bold.text-base.lg:text-lg Gender
+                    %div
+                      = inline_svg_tag("icons/arrow-down.svg", class: "object-scale-down fill-current h-3 inline-block")
+
+              .text-sm.lg:text-base{ data: { target: 'filters.filterSection' }, class: params[:genders].nil? ? 'hidden' : nil }
+                - EmployeeAssessment.genders.each do |key, value|
+                  .border-solid.border-gray-400.border-b.py-1
+                    = label_tag do
+                      .flex.justify-between.items-center
+                        = t("employee_assessment.gender.#{key}")
+                        = check_box_tag "genders[]", value, params[:genders]&.include?(value.to_s), data: { target: 'filters.filter', action: 'change->filters#toggleSubmit' }
+
+            = button_tag class: "button capitalize mt-4 lg:mb-4 py-4 px-5 block mx-auto shadow-none green disabled:bg-grey-light text-white", disabled: true, data: { target: 'filters.submit' } do
+              Filter results
+              = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 lg:text-lg inline ml-2")

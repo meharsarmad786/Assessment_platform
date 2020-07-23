@@ -37,8 +37,8 @@ module AnswersHelper
 
     #  Convert the colour counts to percentages
     {
-      red: 100 * colour_bar_totals[:red].to_f / colour_bar_totals[:green],
-      amber: 100 * colour_bar_totals[:amber].to_f / colour_bar_totals[:green],
+      red: colour_bar_totals[:red] == 0 ? 0 : (100 * colour_bar_totals[:red].to_f / colour_bar_totals[:green]).to_i,
+      amber: colour_bar_totals[:amber] == 0 ? 0 : (100 * colour_bar_totals[:amber].to_f / colour_bar_totals[:green]).to_i,
       # Green always runs the full width of the colour bar, 100%
       green: 100
     }
