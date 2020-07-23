@@ -1,0 +1,27 @@
+# A class to provide some useful methods for reporting on a bunch of
+# aggregated answers. Takes in a set of aggregated answers (as an
+# ActiveRecord::Relation).
+class EmployeeAnswersOverview
+
+  def initialize(aggregated_answers)
+    @aggregated_answers = aggregated_answers
+  end
+
+  # Number of people that answered `chosen_option` for a question
+  # in `section`.
+  def overall_score_for(section, chosen_option)
+    @aggregated_answers
+      .joins(:question)
+      .where(questions: {section_id: section.id})
+      .where(answer_value_chosen_option: chosen_option)
+      .count
+  end
+
+  # As above, but for a particular question
+  def question_score_for(question, chosen_option)
+    @aggregated_answers
+      .where(question_id: question.id)
+      .where(answer_value_chosen_option: chosen_option)
+      .count
+  end
+end

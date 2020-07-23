@@ -47,7 +47,7 @@ class AssessmentOverview
       where(submissions: {result_id: @assessments}).
       # Only this option
       where(@value_type => {chosen_option: chosen_option}).
-      # Only this section
+      # Only this question
       where(question: question).
       count
   end
