@@ -14,6 +14,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
     # The assessment is in the employee assessment state
     assessment.transition_to! :self_assessment_launched
     answer.submission.update(submitted_at: Time.now)
+    assessment.transition_to! :self_assessment_closed
     assessment.transition_to! :employee_assessment_launched
   end
 
@@ -24,7 +25,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
     end
 
     it 'trying to close the assessment redirects with a nice flash message' do
-      click_button 'Close Assessment'
+      click_link 'Close Assessment'
       expect(page).to have_content "You cannot close the assessment. No employees have responded yet."
       expect(page).to have_content 'Close Assessment'
     end
@@ -54,13 +55,13 @@ RSpec.describe 'Viewing employee results', type: :feature do
     end
 
     it 'closing the assessment takes you to the results' do
-      click_button 'Close Assessment'
+      click_link 'Close Assessment'
       expect(page).to have_content "Your employees are finished."
       expect(page).to have_content "Hey #{user.reload.name}"
     end
 
     it 'the results page has the section and question titles' do
-      click_button 'Close Assessment'
+      click_link 'Close Assessment'
       expect(page).to have_content employee_answer.question.title
       expect(page).to have_content employee_answer.question.section.title
       expect(page).to have_content employee_answer2.question.title
@@ -71,7 +72,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
       before do
         employee_answer.submission.result.update(gender: :woman)
         employee_answer2.submission.result.update(gender: :woman)
-        click_button 'Close Assessment'
+        click_link 'Close Assessment'
       end
 
       it 'can filter away the results', js: true do
@@ -104,7 +105,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
         # Set the employee genders
         employee_answer3.submission.result.update!(gender: :man)
         employee_answer4.submission.result.update!(gender: :woman)
-        click_button 'Close Assessment'
+        click_link 'Close Assessment'
       end
 
       it 'can filter away some of the results', js: true do

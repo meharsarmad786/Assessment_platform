@@ -23,13 +23,17 @@ class Assessment < ApplicationRecord
   end
 
   # Check whether all the self-assessments have been submitted for this assessment.
+  # If there are no reps, then there should only be one self-assessment for the
+  # entire organisation. Otherwise there should be one per rep.
   def self_assessment_complete?
-    return false if current_state == :setting_up
+    submitted_assessments = self_assessments.submitted
+
+    return false if submitted_assessments.none?
 
     if organisation.representatives.none?
-      self_assessments.submitted.exists?
+      submitted_assessments.any?
     else
-      organisation.locations.size == self_assessments.size
+      organisation.locations.size == submitted_assessments.size
     end
   end
 end
