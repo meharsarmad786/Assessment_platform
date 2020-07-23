@@ -10,6 +10,9 @@ class EmployeeAnswersOverview
   # Number of people that answered `chosen_option` for a question
   # in `section`.
   def overall_score_for(section, chosen_option)
+    # if there are no aggregated answers return 0	
+    return 0 if @aggregated_answers.none?
+
     @aggregated_answers
       .joins(:question)
       .where(questions: {section_id: section.id})
@@ -19,6 +22,9 @@ class EmployeeAnswersOverview
 
   # As above, but for a particular question
   def question_score_for(question, chosen_option)
+    # if there are no aggregated answers return 0	
+    return 0 if @aggregated_answers.none?
+
     @aggregated_answers
       .where(question_id: question.id)
       .where(answer_value_chosen_option: chosen_option)
