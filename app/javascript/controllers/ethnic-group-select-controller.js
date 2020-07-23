@@ -16,7 +16,12 @@ export default class extends Controller {
     this.unhighlightActiveGroup();
 
      // Highlight the correct group
-    let group = event.target.closest('.group');
-    group.classList.toggle('active');
+    event.target.closest('.group').classList.toggle('active');
+
+    // I don't know why the label is two siblings along!
+    const label = event.currentTarget.nextSibling.nextSibling.innerText;
+    // This will update the text in all the groups, but we hide all but
+    // the active one.
+    this.selectionTargets.forEach(el => el.innerText = label);
   }
 }

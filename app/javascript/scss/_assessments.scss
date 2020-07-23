@@ -49,10 +49,16 @@
 }
 
 #ethnic-group-select {
+  .selection {
+    @apply hidden;
+  }
   .active {
-    @apply bg-purple-dark text-white;
+    @apply bg-purple-dark text-white leading-none;
     .group-inner {
       @apply hidden;
+    }
+    .selection {
+      @apply block;
     }
   }
   input[type="radio"]:focus + p {
