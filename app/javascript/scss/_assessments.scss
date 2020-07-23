@@ -47,3 +47,12 @@
     @apply text-purple-dark font-semibold;
   }
 }
+
+#ethnic-group-select {
+  .active {
+    @apply bg-purple-dark text-white;
+    .group-inner {
+      @apply hidden;
+    }
+  }
+}
