@@ -67,6 +67,26 @@ RSpec.describe 'Viewing employee results', type: :feature do
       expect(page).to have_content employee_answer2.question.section.title
     end
 
+    context 'if something goes wrong when closing the assessment' do
+      before do
+        allow_any_instance_of(Assessment)
+          .to receive(:transition_to!)
+          .with(:employee_assessment_closed)
+          .and_raise(Statesman::TransitionFailedError)
+      end
+
+      it 'the assessment is not transitioned' do
+        click_button 'Close Assessment'
+        expect(assessment.in_state? :employee_assessment_launched).to be true
+      end
+
+      it 'the user is redirected to the dashboard with an error message' do
+        click_button 'Close Assessment'
+        expect(page).to have_content "Oops, something went wrong. Please try again."
+        expect(page).to have_content 'Close Assessment'
+      end
+    end
+
     context 'with two "women" employees' do
       before do
         employee_answer.submission.result.update(gender: :woman)

@@ -117,34 +117,45 @@ class AssessmentsController < ApplicationController
       redirect_to root_path
       return
     end
-    @assessment.transition_to! :employee_assessment_closed
 
-    query = <<~SQL.squish
-      INSERT INTO aggregated_answers ( assessment_id, question_id, answer_value_chosen_option, gender, religion, count )
-      SELECT
-        submissions.assessment_id,
-        questions.id as question_id,
-        likert_values.chosen_option as answer_value_value,
-        employee_assessments.gender,
-        employee_assessments.religion,
-        COUNT(*)
-      FROM submissions
-      JOIN employee_assessments ON submissions.result_id = employee_assessments.id
-      JOIN answers ON submissions.id = answers.submission_id
-      JOIN questions ON answers.question_id = questions.id
-      JOIN likert_values ON answers.answer_value_id = likert_values.id
-      WHERE submissions.assessment_id = #{@assessment.id}
-      GROUP BY
-        submissions.assessment_id,
-        questions.id,
-        likert_values.chosen_option,
-        employee_assessments.gender,
-        employee_assessments.religion
-    SQL
+    begin
+      ActiveRecord::Base.transaction do
+        @assessment.transition_to! :employee_assessment_closed
 
-    ActiveRecord::Base.connection.execute(query)
+        # Create a load of AggregatedAnswers
+        query = <<~SQL.squish
+          INSERT INTO aggregated_answers ( assessment_id, question_id, answer_value_chosen_option, gender, religion, count )
+          SELECT
+            submissions.assessment_id,
+            questions.id as question_id,
+            likert_values.chosen_option as answer_value_value,
+            employee_assessments.gender,
+            employee_assessments.religion,
+            COUNT(*)
+          FROM submissions
+          JOIN employee_assessments ON submissions.result_id = employee_assessments.id
+          JOIN answers ON submissions.id = answers.submission_id
+          JOIN questions ON answers.question_id = questions.id
+          JOIN likert_values ON answers.answer_value_id = likert_values.id
+          WHERE submissions.assessment_id = #{@assessment.id}
+          GROUP BY
+            submissions.assessment_id,
+            questions.id,
+            likert_values.chosen_option,
+            employee_assessments.gender,
+            employee_assessments.religion
+        SQL
 
-    redirect_to assessment_employee_results_path(@assessment)
+        ActiveRecord::Base.connection.execute(query)
+
+        redirect_to assessment_employee_results_path(@assessment)
+      end
+     rescue Exception => e
+      Rollbar.error e, "Error closing assessment #{@assessment.id}"
+      flash[:alert] = "Oops, something went wrong. Please try again."
+
+      redirect_to root_path
+     end
   end
 
   private
