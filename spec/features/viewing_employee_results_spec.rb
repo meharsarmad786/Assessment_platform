@@ -72,7 +72,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
       before do
         employee_answer.submission.result.update(gender: :woman)
         employee_answer2.submission.result.update(gender: :woman)
-        click_button 'Close Assessment'
+        click_link 'Close Assessment'
       end
 
       it 'can filter away the results', js: true do
@@ -105,7 +105,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
         # Set the employee genders
         employee_answer3.submission.result.update!(gender: :man)
         employee_answer4.submission.result.update!(gender: :woman)
-        click_button 'Close Assessment'
+        click_link 'Close Assessment'
       end
 
       it 'can filter away some of the results', js: true do
