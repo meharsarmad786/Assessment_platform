@@ -15,8 +15,8 @@
               So your organisation can make sense of the data, please choose your
               %strong location, office or branch:
             .max-w-lg.mx-auto
-              .font-semibold.rounded-full.px-4.my-2.shadow-emboss-dark-bg.block.w-full.bg-white
-                = f.collection_select :location_id, @locations, :id, :name, {prompt: true}, required: true, class: 'w-full py-2 bg-transparent font-semibold'
+              .font-semibold.rounded-full.px-4.my-2.lg:my-4.shadow-emboss-dark-bg.block.w-full.bg-white
+                = f.collection_select :location_id, @locations, :id, :name, {prompt: true}, class: 'w-full py-2 bg-transparent font-semibold'
 
       - if @departments.any?
         .my-3
@@ -28,8 +28,8 @@
                 Next, choose your
               %strong department:
             .max-w-lg.mx-auto
-              .font-semibold.rounded-full.px-4.my-2.shadow-emboss-dark-bg.block.w-full.bg-white
-                = f.collection_select :department_id, @departments, :id, :name, {prompt: true}, required: true, class: 'w-full py-2 bg-transparent font-semibold'
+              .font-semibold.rounded-full.px-4.my-2.lg:my-4.shadow-emboss-dark-bg.block.w-full.bg-white
+                = f.collection_select :department_id, @departments, :id, :name, {prompt: true}, class: 'w-full py-2 bg-transparent font-semibold'
 
       = button_tag type: :submit, class: 'button black shadow-emboss-dark-bg mt-5 lg:text-base' do
         Start assessment
