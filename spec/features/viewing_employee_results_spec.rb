@@ -77,7 +77,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
       it 'can filter away the results', js: true do
         expect(page).to have_content 'Filter Results'
         expect(page).to_not have_link 'Clear filters'
-        expect(page).to_not have_link 'You have filtered away all the employee responses.'
+        expect(page).to_not have_link 'No results matching those filters.'
 
         # Apply a filter.
         click_button 'Filter results'
@@ -88,7 +88,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
         end
 
         expect(page).to have_link 'Clear filters'
-        expect(page).to have_content 'You have filtered away all the employee responses.'
+        expect(page).to have_content 'No results matching those filters.'
       end
     end
 
