@@ -11,7 +11,7 @@
 
 
   - if @employee_assessments.none?
-    .text-base.md:text-3xl.mb-0.md:my-16 You have filtered away all the employee responses.
+    .text-base.md:text-3xl.mb-0.md:my-16 No results matching those filters.
   - else
     .my-4.md:my-6.results
       - @sections.each do |section|
