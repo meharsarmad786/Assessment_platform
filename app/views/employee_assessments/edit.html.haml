@@ -53,7 +53,7 @@
                   .option.hover:bg-purple-dark.hover:text-white.p-1.md:p-2.rounded-full
                     = f.label "ethnic_group_#{key}" do
                       = f.radio_button :ethnic_group, key, required: true, class: 'opacity-0 absolute', data: { action: 'change->ethnic-group-select#highlightGroup change->dropdown#toggleDropdown' }
-                      %p.ethnic-group-label= t("employee_assessment.ethnic_group.#{key}")
+                      %p{id: "label-#{key}"}= t("employee_assessment.ethnic_group.#{key}")
 
           %div{data: { action: 'click->ethnic-group-select#unhighlightActiveGroup'}}
             = render 'radio_button', form: f, field: :ethnic_group, value: :prefer_not_to_say, label:  t("employee_assessment.ethnic_group.prefer_not_to_say")
