@@ -20,7 +20,15 @@ class EmployeeAssessments::SectionsController < ApplicationController
         WHERE
           question_id = questions.id AND
           submission_id = #{@employee_assessment.submission.id}
-      ) AS answer_value
+      ) AS answer_value,
+      (
+        SELECT
+          comment
+        FROM answers
+        WHERE
+          question_id = questions.id AND
+          submission_id = #{@employee_assessment.submission.id}
+      ) AS comment
     SQL
   end
 end

@@ -15,7 +15,6 @@
     = hidden_field_tag :section_number, @current_section.number
 
     - @questions.each do |question|
-
       .bg-white.rounded-lg.shadow-results.my-4.px-2.md:px-4.py-3.relative{ data: { controller: 'comments' } }
         .z-10.hidden.absolute.bg-white.md:px-4.pt-3.pb-4.top-0.right-0.shadow-comment.rounded-md{ data: { target: 'comments.commentBox' }, class: 'w-full lg:w-2/5'}
           .md:flex.items-center.mt-2.md:mt-0
@@ -25,7 +24,7 @@
                 question to clarify your answer
             %div
               %button.w-5.h-5.bg-black.ml-3.lg:ml-5.mt-1{ type: 'button'}
-          = text_area_tag :comment, nil, class: 'border-2 rounded w-full h-32 mt-4 mb-2 p-1', data: { target: 'comments.comment' }
+          = text_area_tag "answers[#{question.id}][comment]", question.comment, class: 'border-2 rounded w-full h-32 mt-4 mb-2 p-1', data: { target: 'comments.comment' }
           .flex.justify-between
             %button.button.grey.rounded-xmd.px-7.py-3.shadow-results.text-sm{ type: 'button', data: { action: 'click->comments#clearComment'}}
               Close X
