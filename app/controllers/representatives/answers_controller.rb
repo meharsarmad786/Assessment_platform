@@ -36,6 +36,15 @@ class Representatives::AnswersController < ApplicationController
 
     if submission.is_completed?
       submission.update!(submitted_at: Time.now)
+
+      # If all the self-assessments have been completed, close self-assessments
+      # so that the organisation owner can see their results.
+      assessment = submission.assessment
+      if assessment.self_assessment_complete?
+        assessment.transition_to! :self_assessment_closed
+      end
+
+
       flash[:notice] = 'Thank you for completing your self-assessment'
       redirect_to root_path
     else

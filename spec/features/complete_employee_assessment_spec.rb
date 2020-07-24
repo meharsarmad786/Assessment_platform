@@ -41,6 +41,12 @@ RSpec.describe 'Completing the Employee Assessment' do
         click_button 'Start assessment'
         expect(page).to have_content section.questions.first.title
       end
+
+      scenario 'the user can choose not to submit a location' do
+        expect(page).to have_text('please choose your location')
+        click_button 'Start assessment'
+        expect(page).to have_content section.questions.first.title
+      end
     end
 
     context 'if the organisation has a department' do
@@ -55,6 +61,11 @@ RSpec.describe 'Completing the Employee Assessment' do
         expect(page).to have_content section.questions.first.title
       end
 
+      scenario 'the user can choose not to submit a department' do
+        expect(page).to have_text('please choose your department')
+        click_button 'Start assessment'
+        expect(page).to have_content section.questions.first.title
+      end
     end
 
     context 'if the organisation has no location or departments' do
