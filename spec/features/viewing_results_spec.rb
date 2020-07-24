@@ -11,7 +11,7 @@ RSpec.describe 'Viewing results', type: :feature do
     context 'if the user is signed in' do
       before do
         # The user must be the organisation owner.
-        assessment.organisation.update(owner: user)
+        assessment.organisation.update!(owner: user)
         assessment.transition_to! :self_assessment_launched
         sign_in user
         visit '/'
