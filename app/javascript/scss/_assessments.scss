@@ -49,6 +49,9 @@
 }
 
 #ethnic-group-select {
+  .group {
+    @apply rounded-full;
+  }
   .selection, .group-inner {
     @apply hidden;
   }
@@ -65,6 +68,7 @@
     }
   }
   .open {
+    @apply rounded-lg;
     .group-inner {
       @apply block;
     }

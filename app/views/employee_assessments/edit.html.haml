@@ -40,7 +40,7 @@
 
         .max-w-md.mx-auto.px-1#ethnic-group-select{ data: { controller: 'ethnic-group-select' } }
           - ["white", "mixed", "asian", "black", "other"].each do |group|
-            .group.rounded-lg.bg-grey-main-bg.shadow-radio-sm.my-4.text-left{ data: { controller: 'dropdown', target: 'ethnic-group-select.group' }}
+            .group.bg-grey-main-bg.shadow-radio-sm.my-4.text-left{ data: { controller: 'dropdown', target: 'ethnic-group-select.group' }}
               = button_tag type: :button, data: { action: 'click->ethnic-group-select#toggleGroupDropdown' }, class: 'w-full px-3 md:px-4 lg:px-5 py-2' do
                 .flex.justify-between.items-center
                   %div.text-left
