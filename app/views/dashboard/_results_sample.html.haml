@@ -2,5 +2,5 @@
   %h2.title.text-lg
     Your results will appear here once you have completed your assessments
   %ol
-    - @sections.limit(5).each_with_index do |section|
+    - @self_assessments_sections.limit(5).each_with_index do |section|
       = render 'single_result_sample', number: section.number, title: section.title
