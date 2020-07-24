@@ -26,11 +26,11 @@ class EmployeeAssessmentsController < ApplicationController
   def create
     employee_assessment = current_employee.employee_assessments.create!
 
-    if params[:location_id]
+    if params[:location_id].present?
       location = @locations.find params[:location_id]
     end
 
-    if params[:department_id]
+    if params[:department_id].present?
       department = @departments.find params[:department_id]
     end
 

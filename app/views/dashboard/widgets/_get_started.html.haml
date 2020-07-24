@@ -1,0 +1,9 @@
+= render 'dashboard/utility/card_container' do
+  %h2.title.text-3xl Ready to jump in?
+  %p.mb-8
+    When you're ready, finish setting up your assessment
+    we'll help you get started
+  .text-center.md:text-left
+    = link_to edit_assessment_path(@assessment), class: 'button green capitalize text-base' do
+      Start assessment
+      = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")

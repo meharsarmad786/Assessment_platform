@@ -1,0 +1,10 @@
+= render 'dashboard/utility/card_container' do
+  %h2.title.text-3xl Ready to jump in?
+  %p.mb-8
+    When you're ready, become a member and we'll help you get started with a
+    Self Assessment
+  .text-center.md:text-left
+    = link_to new_membership_path, class: 'button green capitalize text-base' do
+      Membership options
+      = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
+

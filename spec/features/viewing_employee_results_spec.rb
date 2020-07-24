@@ -67,5 +67,66 @@ RSpec.describe 'Viewing employee results', type: :feature do
       expect(page).to have_content employee_answer2.question.title
       expect(page).to have_content employee_answer2.question.section.title
     end
+
+    context 'with two "women" employees' do
+      before do
+        employee_answer.submission.result.update(gender: :woman)
+        employee_answer2.submission.result.update(gender: :woman)
+        click_link 'Close Assessment'
+      end
+
+      it 'can filter away the results', js: true do
+        expect(page).to have_content 'Filter Results'
+        expect(page).to_not have_link 'Clear filters'
+        expect(page).to_not have_link 'No results matching those filters'
+
+        # Apply a filter.
+        click_button 'Filter results'
+        click_button 'Gender'
+        check 'Man'
+        within ('.modal') do
+          click_button 'Filter results'
+        end
+
+        expect(page).to have_link 'Clear filters'
+        expect(page).to have_content 'No results matching those filters'
+      end
+    end
+
+    context 'with one "women" employee and one "man" employee' do
+      let!(:employee_answer3) { create(:answer, :likert) }
+      let!(:employee_answer4) { create(:answer, :likert, question: employee_answer3.question) }
+      before do
+        # Set the answer values
+        employee_answer3.answer_value.update!(chosen_option: :strongly_disagree)
+        employee_answer4.answer_value.update!(chosen_option: :strongly_agree)
+        employee_answer3.submission.update!(assessment: assessment, submitted_at: Time.now)
+        employee_answer4.submission.update!(assessment: assessment, submitted_at: Time.now)
+        # Set the employee genders
+        employee_answer3.submission.result.update!(gender: :man)
+        employee_answer4.submission.result.update!(gender: :woman)
+        click_link 'Close Assessment'
+      end
+
+      it 'can filter away some of the results', js: true do
+        colour_bar = page.find("#test-section-number-#{employee_answer4.question.section.id}")
+        # This text is what you expect when you have 1 strongly agree response
+        # and 1 strongly disagree response.
+        expect(colour_bar).to have_css("#test-colour-bar", visible: :hidden, text: "100-50-50")
+
+        # Apply a filter.
+        click_button 'Filter results'
+        click_button 'Gender'
+        check 'Woman'
+        within ('.modal') do
+          click_button 'Filter results'
+        end
+
+        colour_bar = page.find("#test-section-number-#{employee_answer4.question.section.id}")
+        # Having filtered away the strongly disagree response, the colour bar
+        # shows only the strongly agree.
+        expect(colour_bar).to have_css("#test-colour-bar", visible: :hidden, text: "100-0-0")
+      end
+    end
   end
 end
