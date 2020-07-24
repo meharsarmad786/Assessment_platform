@@ -77,12 +77,12 @@ RSpec.describe 'Viewing employee results', type: :feature do
       end
 
       it 'the assessment is not transitioned' do
-        click_button 'Close Assessment'
+        click_link 'Close Assessment'
         expect(assessment.in_state? :employee_assessment_launched).to be true
       end
 
       it 'the user is redirected to the dashboard with an error message' do
-        click_button 'Close Assessment'
+        click_link 'Close Assessment'
         expect(page).to have_content "Oops, something went wrong. Please try again."
         expect(page).to have_content 'Close Assessment'
       end
