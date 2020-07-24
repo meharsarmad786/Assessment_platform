@@ -11,55 +11,74 @@ class DashboardController < ApplicationController
       @resources_error = "Failed to load resources"
     end
 
-    render 'sample' and return unless user_signed_in?
-
-    if current_user.owner_of.present?
-      # At some point we should generic-ize this logic
-      organisation = current_user.owner_of
-      @assessment = organisation.current_assessment
-
-      @self_assessment_launched = @assessment&.in_state? :self_assessment_launched
-
-      @locations = organisation.locations.includes(:submissions, :representative).order(name: :asc)
-      @representatives = organisation.representatives
-
-      if @self_assessment_launched && @representatives.any?
-        # For displaying where the reps are at with filling in the assessment
-        submissions = @locations.joins(:submissions).where(submissions: {result_type: 'SelfAssessment'})
-        # This will double-count representatives for multiple locations. 
-        # That's OK!
-        @unstarted_count = @locations.size - submissions.size
-        @in_progress_count = submissions.where(submissions: {submitted_at: nil}).size
-        @submitted_count = submissions.size - @in_progress_count
-      end
-
-      # Fetch the locations this user has been assigned to represent, if there
-      # are any.
-      @self_assessment_locations = current_user.incomplete_self_assessments
-
-      render 'self_assessment_launched' and return if @self_assessment_launched
-
-      @self_assessment_closed = @assessment&.in_state? :self_assessment_closed
-      @self_assessments = @assessment.self_assessments.submitted
-      @self_assessment_overview = AssessmentOverview.new @self_assessments
-
-      render 'self_assessment_closed' and return if @self_assessment_closed
-
-      @employee_assessment_launched = @assessment&.in_state? :employee_assessment_launched
-      @new_magic_link_url = new_magic_link_url(current_user.owner_of)
-      render 'employee_assessment_launched' and return if @employee_assessment_launched
-
-      @employee_assessment_closed = @assessment&.in_state? :employee_assessment_closed
-      @employee_assessments = @assessment.employee_assessments.submitted
-      @employee_assessment_overview = AssessmentOverview.new @employee_assessments
-      @employee_sections = Section.employee.order(number: :asc)
-      render 'employee_assessment_closed' and return if @employee_assessment_closed
+    # Show a sample dashboard if the user isn't signed in
+    render 'show' and return unless user_signed_in?
+    # If the user isn't a rep, has no org & org assessment, then also show
+    # a sample
+    if current_user.representative_for.none? && current_user.owner_of&.assessments&.none?
+      Rails.logger.info "[Dashboard] User signed up but no org or assessment yet, rendering show"
+      render 'show'
+      return
     end
 
-    # If the current user isn't an organisation owner, they could be a rep, or
-    # an employee, or they might not have finished signing up just yet.
+    # If they're not an org owner, but they are a rep, show a 'show' dashboard
+    # which lets them complete their self assessments
+    if !current_user.owner_of && current_user.representative_for.any?
+      Rails.logger.info "[Dashboard] User looks like a rep, rendering show"
+      @self_assessment_locations = current_user.incomplete_self_assessments
+      render 'representatives'
+      return
+    end
 
+    # At this point, let's assume the user has an organisation...I think 
+    # that's safe!
+    Rails.logger.info "[Dashboard] User is an organisation owner"
+    organisation = current_user.owner_of
+    @assessment = organisation&.current_assessment
+
+    if !organisation || !@assessment
+      # User is in an invalid state; you can't be a user without an
+      # organisation and assessment; they get created on sign-up
+      Rollbar.error 'User in an invalid state', user: current_user
+      flash.now[:alert] = 'Sorry, your account is not valid, please contact support.'
+      render 'show' and return
+    end
+
+    @self_assessment_launched = @assessment&.in_state? :self_assessment_launched
+
+    @locations = organisation.locations.includes(:submissions, :representative).order(name: :asc)
+    @representatives = organisation.representatives
+
+    if @self_assessment_launched && @representatives.any?
+      # For displaying where the reps are at with filling in the assessment
+      submissions = @locations.joins(:submissions).where(submissions: {result_type: 'SelfAssessment'})
+      # This will double-count representatives for multiple locations. 
+      # That's OK!
+      @unstarted_count = @locations.size - submissions.size
+      @in_progress_count = submissions.where(submissions: {submitted_at: nil}).size
+      @submitted_count = submissions.size - @in_progress_count
+    end
+
+    # Fetch the locations this user has been assigned to represent, if there
+    # are any.
     @self_assessment_locations = current_user.incomplete_self_assessments
-  end
 
+    render 'dashboard/owners/self_assessment_launched' and return if @self_assessment_launched
+
+    @self_assessment_closed = @assessment&.in_state? :self_assessment_closed
+    @self_assessments = @assessment.self_assessments.submitted
+    @self_assessment_overview = AssessmentOverview.new @self_assessments
+
+    render 'dashboard/owners/self_assessment_closed' and return if @self_assessment_closed
+
+    @employee_assessment_launched = @assessment&.in_state? :employee_assessment_launched
+    @new_magic_link_url = new_magic_link_url(current_user.owner_of)
+    render 'dashboard/owners/employee_assessment_launched' and return if @employee_assessment_launched
+
+    @employee_assessment_closed = @assessment&.in_state? :employee_assessment_closed
+    @employee_assessments = @assessment.employee_assessments.submitted
+    @employee_assessment_overview = AssessmentOverview.new @employee_assessments
+    @employee_sections = Section.employee.order(number: :asc)
+    render 'dashboard/owners/employee_assessment_closed' and return if @employee_assessment_closed
+  end
 end

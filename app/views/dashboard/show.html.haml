@@ -1,30 +1,27 @@
--# This template is only for logged in users, who haven't yet finished setting
--# up their first assessment.
 - content_for :page_header_right do
-  = link_to 'Sign out', destroy_user_session_path, method: :delete, class: 'button bg-black text-white'
+  = render 'application/sign_in_out_button'
 
-%div
-  %h1.title.text-3xl Welcome #{current_user.name}
+%div{data: {controller: "dashboard"}}
+  %h1.title.text-3xl Welcome
 
   .grid.md:grid-cols-2.gap-6.lg:gap-8.mt-6
     %div
-      - if @self_assessment_locations.any?
-        - @self_assessment_locations.each do |location|
-          = render 'complete_location_self_assessment_cta', location: location
+      - if user_signed_in?
+        = render 'dashboard/widgets/get_started'
+      - else
+        = render 'dashboard/widgets/jump_in'
 
-      - if @assessment
-        = render 'card_container' do
-          %h2.title.text-3xl Ready to jump in?
-          %p.mb-8
-            Hi tester! The full sign-up journey isn't quite there yet, so for now
-            you can just jump right in to launching an assessment.
-          .text-center.md:text-left
-            = link_to edit_assessment_path(@assessment), class: 'button green capitalize text-base' do
-              Start assessment
-              = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
-
-      = render 'results_sample'
+      = render 'dashboard/widgets/results_sample'
 
     %div
-      = render 'gec_mark_sample'
-      = render 'resources_sample'
+      = render 'dashboard/widgets/gec_mark_sample'
+      = render 'dashboard/widgets/resources_sample'
+
+  .wizard.hidden{ data: { target: 'dashboard.wizard' } }
+    .modal-container
+      .modal.clearfix.mx-2.md:mx-auto{ data: { target: 'dashboard.step1' } }
+        %p.text-gray-400 1 of 6
+        %p.mt-4.mb-3.mr-3
+          Welcome to your dashboard, let us show you around to make you familiar with
+          what's going on here
+        %button.button.black.float-right{data: {action: 'click->dashboard#closeWizard'}} Next
