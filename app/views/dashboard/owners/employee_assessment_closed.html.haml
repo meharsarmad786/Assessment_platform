@@ -1,15 +1,15 @@
 - content_for :page_header_right do
-  = link_to 'Sign out', destroy_user_session_path, method: :delete, class: 'button bg-black text-white'
+  = render 'application/sign_in_out_button'
 
 %div
   %h1.title.text-3xl Welcome
 
   .grid.md:grid-cols-2.gap-6.lg:gap-8.mt-6
     %div
-      = render 'self_assessment_results'
+      = render 'dashboard/widgets/self_assessment_results'
 
     %div
-      = render 'resources_sample'
+      = render 'dashboard/widgets/resources_sample'
 
     %div
       = link_to 'View employee results', assessment_employee_results_path(@assessment)
