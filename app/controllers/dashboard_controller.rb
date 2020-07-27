@@ -2,7 +2,7 @@ class DashboardController < ApplicationController
   before_action :authenticate_user!, only: :launch_assessment
 
   def show
-    @sections = Section.representative.order(number: :asc)
+    @self_assessments_sections = Section.representative.order(number: :asc)
     begin
       @resources = Resource.all
     rescue Graphlient::Errors::FaradayServerError => e
@@ -76,6 +76,9 @@ class DashboardController < ApplicationController
     render 'dashboard/owners/employee_assessment_launched' and return if @employee_assessment_launched
 
     @employee_assessment_closed = @assessment&.in_state? :employee_assessment_closed
+    @agg_answers = AggregatedAnswer.where(assessment_id: @assessment.id)
+    @employee_assessment_overview = EmployeeAnswersOverview.new @agg_answers
+    @employee_sections = Section.employee.order(number: :asc)
     render 'dashboard/owners/employee_assessment_closed' and return if @employee_assessment_closed
   end
 end
