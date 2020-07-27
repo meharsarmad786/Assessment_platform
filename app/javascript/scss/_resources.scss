@@ -1,0 +1,19 @@
+#resources-grid-test {
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+
+  > div {
+    @apply p-2 flex items-end;
+  }
+
+  .one-box {
+    @apply col-span-2 row-span-1; 
+  }
+
+  .two-box {
+    @apply col-span-3 row-span-2;
+  }
+
+  .two-rect {
+    @apply col-span-4 row-span-1;
+  }
+}
