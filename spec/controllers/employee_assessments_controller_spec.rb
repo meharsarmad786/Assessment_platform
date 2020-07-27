@@ -17,6 +17,7 @@ RSpec.describe EmployeeAssessmentsController do
       employee_assessment: {
         sex: 'prefer_not_to_say',
         gender: 'prefer_not_to_say',
+        ethnic_group: 'prefer_not_to_say',
         sexuality: 'prefer_not_to_say',
         religion: 'prefer_not_to_say',
         parental_status: 'none',

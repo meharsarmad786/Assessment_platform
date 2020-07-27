@@ -70,6 +70,7 @@ ActiveRecord::Schema.define(version: 2020_07_23_142604) do
     t.integer "parental_status"
     t.integer "disability"
     t.integer "belief_in_equal_opportunities"
+    t.integer "ethnic_group"
     t.index ["employee_id"], name: "index_employee_assessments_on_employee_id"
   end
 
