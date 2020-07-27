@@ -23,6 +23,32 @@ en:
       no: No
       prefer_not_to_say: I'd prefer not to say
       yes: Yes
+    ethnic_group:
+      groups:
+        asian: Asian / Asian British
+        black: Black / African / Caribbean / Black British
+        mixed: Mixed / Multiple ethnic groups
+        other: Other ethnic group
+        white: White
+      asian_bangladeshi: Bangladeshi
+      asian_chinese: Chinese
+      asian_indian: Indian
+      asian_other: Any other Asian background
+      asian_pakistani: Pakistani
+      black_african: African
+      black_caribbean: Caribbean
+      black_other: Any other Black / African / Caribbean background
+      mixed_other: Any other Mixed / Multiple ethnic background
+      mixed_white_and_black_caribbean: White and Black Caribbean
+      mixed_white_and_black_african: White and Black African
+      mixed_white_and_asian: White and Asian
+      other_arab: Arab
+      other_other: Any other ethnic group
+      prefer_not_to_say: I'd prefer not to say
+      white_british: English / Welsh / Scottish / Northern Irish / British
+      white_irish: Irish
+      white_other: Any other White background
+      white_traveller: Gypsy or Irish Traveller
     gender:
       man: Man
       non_binary: Gender non-binary or gender non-conforming

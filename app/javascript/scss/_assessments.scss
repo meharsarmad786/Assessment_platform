@@ -47,3 +47,34 @@
     @apply text-purple-dark font-semibold;
   }
 }
+
+#ethnic-group-select {
+  .group {
+    @apply rounded-full;
+  }
+  .selection, .group-inner {
+    @apply hidden;
+  }
+  .active {
+    @apply bg-purple-dark text-white leading-none;
+    .group-inner {
+      @apply hidden;
+      .option:hover {
+        @apply bg-white text-purple-dark font-medium;
+      }
+    }
+    .selection {
+      @apply block;
+    }
+  }
+  .open {
+    @apply rounded-lg;
+    .group-inner {
+      @apply block;
+    }
+  }
+
+  input[type="radio"]:focus + p {
+    @apply text-purple-dark;
+  }
+}
