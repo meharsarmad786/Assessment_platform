@@ -6,6 +6,27 @@ class EmployeeAssessment < Result
   enum parental_status: { parent: 0, carer: 1, guardian: 2, none: 3, prefer_not_to_say: 4 }, _prefix: true
   enum disability: { yes: 0, no: 1, prefer_not_to_say: 2 }, _prefix: true
   enum belief_in_equal_opportunities: { yes: 0, no: 1, prefer_not_to_say: 2 }, _prefix: true
+  enum ethnic_group: {
+    white_british: 0,
+    white_irish: 1,
+    white_traveller: 2,
+    white_other: 3,
+    mixed_white_and_black_caribbean: 4,
+    mixed_white_and_black_african: 5,
+    mixed_white_and_asian: 6,
+    mixed_other: 7,
+    asian_indian: 8,
+    asian_pakistani: 9,
+    asian_bangladeshi: 10,
+    asian_chinese: 11,
+    asian_other: 12,
+    black_african: 13,
+    black_caribbean: 14,
+    black_other: 15,
+    other_arab: 16,
+    other_other: 17,
+    prefer_not_to_say: 18
+  }, _prefix: true
 
   belongs_to :employee
 

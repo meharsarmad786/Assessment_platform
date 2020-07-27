@@ -36,6 +36,30 @@
 
       .mb-7.lg:mb-10
         = render 'field_label' do
+          Your ethnicity:
+
+        .max-w-md.mx-auto.px-1#ethnic-group-select{ data: { controller: 'ethnic-group-select' } }
+          - ["white", "mixed", "asian", "black", "other"].each do |group|
+            .group.bg-grey-main-bg.shadow-radio-sm.my-4.text-left{ data: { controller: 'dropdown', target: 'ethnic-group-select.group' }}
+              = button_tag type: :button, data: { action: 'click->ethnic-group-select#toggleGroupDropdown' }, class: 'w-full px-3 md:px-4 lg:px-5 py-2' do
+                .flex.justify-between.items-center
+                  %div.text-left
+                    %p.text-sm.lg:text-lg.font-semibold.leading-tight= t("employee_assessment.ethnic_group.groups.#{group}")
+                    %p.selection.text-xs.lg:text-sm{ data: { target: 'ethnic-group-select.selection' }}
+                  = inline_svg_tag("icons/arrow-down.svg", class: "object-scale-down fill-current h-3 inline-block ml-1")
+
+              .group-inner.text-xs.lg:text-sm.font-normal.leading-tight.p-2.lg:p-3{ data: { target: 'dropdown.dropdown' } }
+                - EmployeeAssessment.ethnic_groups.select{|key| key.starts_with? group}.each do |key, value|
+                  = f.label "ethnic_group_#{key}" do
+                    .option.hover:bg-purple-dark.hover:text-white.p-1.md:p-2.rounded-full.cursor-pointer
+                      = f.radio_button :ethnic_group, key, required: true, class: 'opacity-0 absolute', data: { action: 'change->ethnic-group-select#highlightGroup change->dropdown#toggleDropdown' }
+                      %p{id: "label-#{key}"}= t("employee_assessment.ethnic_group.#{key}")
+
+          %div{data: { action: 'click->ethnic-group-select#unhighlightActiveGroup'}}
+            = render 'radio_button', form: f, field: :ethnic_group, value: :prefer_not_to_say, label:  t("employee_assessment.ethnic_group.prefer_not_to_say")
+
+      .mb-7.lg:mb-10
+        = render 'field_label' do
           Your sexuality:
         - EmployeeAssessment.sexualities.each do |key, value|
           = render 'radio_button', form: f, field: :sexuality, value: key, label:  t("employee_assessment.sexuality.#{key}")

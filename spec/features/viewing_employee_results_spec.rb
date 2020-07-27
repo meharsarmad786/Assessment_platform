@@ -61,7 +61,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
     it 'if the Answers have been aggregated, the dashboard shows the results link' do
       Sidekiq::Testing.inline! { click_link 'Close Assessment' }
-      expect(page).to have_link "View employee results"
+      expect(page).to have_link "View full results"
     end
 
     it 'the results page has the section and question titles' do
@@ -82,14 +82,42 @@ RSpec.describe 'Viewing employee results', type: :feature do
       end
 
       it 'the assessment is not transitioned' do
-        click_link 'Close Assessment'
+        Sidekiq::Testing.inline! { click_link 'Close Assessment' }
         expect(assessment.in_state? :employee_assessment_launched).to be true
       end
 
       it 'the user is redirected to the dashboard with an error message' do
-        click_link 'Close Assessment'
+        Sidekiq::Testing.inline! { click_link 'Close Assessment' }
         expect(page).to have_content "Oops, something went wrong. Please try again."
         expect(page).to have_content 'Close Assessment'
+      end
+    end
+    
+    context "closing the assessment and then visiting the dashbaord" do
+      it 'the dashboard shows the employee results summary widget' do
+        Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+        visit '/'
+        expect(page).to have_content "Here are your employee results"
+        expect(page).to have_content "Your employee assessment results are ready to view."
+      end
+
+      it 'the dashboard colour bars match the results page'do
+        def find_colour_ratios
+          element_id = "#test-section-number-#{employee_answer.question.section.id}"
+          return page.find(element_id).find("#test-colour-bar").text
+        end
+
+        Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+
+        # Visit the Results page
+        visit "/assessments/#{assessment.id}/employee_results"
+        colour_ratios_on_results_page = find_colour_ratios
+
+        # Visit the dashboard
+        visit '/'
+        colour_ratios_on_dashboard = find_colour_ratios
+
+        expect(colour_ratios_on_dashboard).to eq colour_ratios_on_results_page
       end
     end
 

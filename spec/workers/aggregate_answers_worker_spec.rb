@@ -35,6 +35,8 @@ RSpec.describe AggregateAnswersWorker, type: :worker do
   context 'with multiple answers' do
     let!(:answer2) { create(:answer, :likert, question: answer.question) }
     before do
+      answer.answer_value.update!(chosen_option: :strongly_disagree)
+      answer2.answer_value.update!(chosen_option: :strongly_agree)
       answer2.submission.update!(assessment: assessment, submitted_at: Time.now)
     end
 
