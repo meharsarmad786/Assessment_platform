@@ -4,7 +4,7 @@ RSpec.describe AggregateAnswersWorker, type: :worker do
   let!(:assessment) { answer.submission.assessment }
 
   before do
-    # The assessment is in the employee assessment state
+    # The assessment is in the employee assessment closed state
     assessment.transition_to! :self_assessment_launched
     answer.submission.update(submitted_at: Time.now)
     assessment.transition_to! :self_assessment_closed
