@@ -19,11 +19,18 @@
     "web": {
       "quantity": 1,
       "size": "hobby"
+    },
+    "sidekiq": {
+      "quantity": 1,
+      "size": "hobby"
     }
   },
   "addons": [
     {
       "plan": "heroku-postgresql"
+    },
+    {
+      "plan": "heroku-redis"
     }
   ],
   "environments": {
@@ -33,7 +40,8 @@
       },
       "scripts": {
         "postdeploy": "bundle exec rake bootstrap"
-      }
+      },
+      "addons": ["heroku-redis"]
     }
   }
 }
