@@ -11,4 +11,11 @@ class Result < ApplicationRecord
     where.not(submissions: {submitted_at: nil})
   }
 
+  scope :in_progress, -> {
+    left_joins(:submission).
+    where(submissions: {submitted_at: nil})
+  }
+
+  delegate :is_completed?, :first_incomplete_section, to: :submission
+
 end
