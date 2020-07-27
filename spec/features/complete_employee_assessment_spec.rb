@@ -129,6 +129,7 @@ RSpec.describe 'Completing the Employee Assessment' do
           scenario 'they can complete their personal details' do
             choose 'employee_assessment_sex_male'
             choose 'employee_assessment_gender_man'
+            choose 'employee_assessment_ethnic_group_white_british'
             choose 'employee_assessment_sexuality_lgbtq'
             choose 'employee_assessment_religion_hindu'
             choose 'employee_assessment_parental_status_carer'
