@@ -68,6 +68,26 @@ RSpec.describe 'Viewing employee results', type: :feature do
       expect(page).to have_content employee_answer2.question.section.title
     end
 
+    context 'if something goes wrong when closing the assessment' do
+      before do
+        allow_any_instance_of(Assessment)
+          .to receive(:transition_to!)
+          .with(:employee_assessment_closed)
+          .and_raise(Statesman::TransitionFailedError)
+      end
+
+      it 'the assessment is not transitioned' do
+        click_link 'Close Assessment'
+        expect(assessment.in_state? :employee_assessment_launched).to be true
+      end
+
+      it 'the user is redirected to the dashboard with an error message' do
+        click_link 'Close Assessment'
+        expect(page).to have_content "Oops, something went wrong. Please try again."
+        expect(page).to have_content 'Close Assessment'
+      end
+    end
+    
     context "closing the assessment and then visiting the dashbaord" do
       it 'the dashboard shows the employee results summary widget' do
         click_link 'Close Assessment'
@@ -104,7 +124,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
       it 'can filter away the results', js: true do
         expect(page).to have_content 'Filter Results'
         expect(page).to_not have_link 'Clear filters'
-        expect(page).to_not have_link 'No results matching those filters'
+        expect(page).to_not have_link 'No results matching those filters.'
 
         # Apply a filter.
         click_button 'Filter results'
@@ -115,7 +135,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
         end
 
         expect(page).to have_link 'Clear filters'
-        expect(page).to have_content 'No results matching those filters'
+        expect(page).to have_content 'No results matching those filters.'
       end
     end
 

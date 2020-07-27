@@ -12,13 +12,15 @@ class Assessments::EmployeeResultsController < ApplicationController
       return
     end
 
-    @employee_assessments = @assessment.employee_assessments
+    # Build the filters
+    filters = { assessment_id: @assessment.id }
+    filters[:gender] = params[:genders] if params[:genders].present?
 
-    if params[:genders].present?
-      @employee_assessments = @employee_assessments.where(gender: params[:genders])
-    end
+    # Fetch the aggregrated answers
+    @agg_answers = AggregatedAnswer.where filters
+    @agg_answers_overview = EmployeeAnswersOverview.new @agg_answers
 
-    @employee_assessment_overview = AssessmentOverview.new @employee_assessments
+    # Fetch the sections
     @sections = Section.employee
   end
 

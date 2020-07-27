@@ -10,10 +10,21 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_07_22_152502) do
+ActiveRecord::Schema.define(version: 2020_07_23_114812) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
+
+  create_table "aggregated_answers", force: :cascade do |t|
+    t.bigint "assessment_id", null: false
+    t.bigint "question_id", null: false
+    t.integer "answer_value_chosen_option"
+    t.integer "gender"
+    t.integer "religion"
+    t.integer "count"
+    t.index ["assessment_id"], name: "index_aggregated_answers_on_assessment_id"
+    t.index ["question_id"], name: "index_aggregated_answers_on_question_id"
+  end
 
   create_table "answers", force: :cascade do |t|
     t.bigint "question_id", null: false
@@ -61,7 +72,6 @@ ActiveRecord::Schema.define(version: 2020_07_22_152502) do
   create_table "employee_assessments", force: :cascade do |t|
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.integer "employee_id"
     t.integer "sex"
     t.integer "gender"
     t.integer "sexuality"
@@ -69,6 +79,7 @@ ActiveRecord::Schema.define(version: 2020_07_22_152502) do
     t.integer "parental_status"
     t.integer "disability"
     t.integer "belief_in_equal_opportunities"
+    t.integer "employee_id"
     t.integer "ethnic_group"
     t.index ["employee_id"], name: "index_employee_assessments_on_employee_id"
   end
@@ -190,6 +201,8 @@ ActiveRecord::Schema.define(version: 2020_07_22_152502) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
+  add_foreign_key "aggregated_answers", "assessments"
+  add_foreign_key "aggregated_answers", "questions"
   add_foreign_key "answers", "questions"
   add_foreign_key "assessment_transitions", "assessments"
   add_foreign_key "departments", "organisations"

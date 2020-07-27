@@ -13,7 +13,8 @@ module AnswersHelper
 
   # Returns a hash of the percentage widths of each colour in the colour bar.
   # Takes the data being processed, either a Section or an individual Question,
-  # and an Assessment Overview.
+  # and an Assessment Overview, either a Self Assessment Overview or an
+  # Employee Answers Overview.
   def colour_bar(data, assessment_overview)
     colour_bar_totals = { green: 0, amber: 0, red: 0 }
 

@@ -67,7 +67,7 @@ class DashboardController < ApplicationController
 
     @self_assessment_closed = @assessment&.in_state? :self_assessment_closed
     @self_assessments = @assessment.self_assessments.submitted
-    @self_assessment_overview = AssessmentOverview.new @self_assessments
+    @self_assessment_overview = SelfAssessmentOverview.new @self_assessments
 
     render 'dashboard/owners/self_assessment_closed' and return if @self_assessment_closed
 
@@ -76,8 +76,8 @@ class DashboardController < ApplicationController
     render 'dashboard/owners/employee_assessment_launched' and return if @employee_assessment_launched
 
     @employee_assessment_closed = @assessment&.in_state? :employee_assessment_closed
-    @employee_assessments = @assessment.employee_assessments.submitted
-    @employee_assessment_overview = AssessmentOverview.new @employee_assessments
+    @agg_answers = AggregatedAnswer.where(assessment_id: @assessment.id)
+    @employee_assessment_overview = EmployeeAnswersOverview.new @agg_answers
     @employee_sections = Section.employee.order(number: :asc)
     render 'dashboard/owners/employee_assessment_closed' and return if @employee_assessment_closed
   end

@@ -10,7 +10,7 @@
       -# Philip asked this dot to be hidden for the demo
       .hidden.w-4.h-4.mr-2.md:mr-8.md:w-8.md:h-8.rounded-full.border-solid.text-white.text-center.text-shadow.flex.items-center.justify-center{class: "#{section_score_classes_for(1, 'green')} #{false ? 'md:border-4' : ''}"}
       %div{ id: "test-section-number-#{section.id}" }
-        = render 'score_bar', **colour_bar(section, @employee_assessment_overview)
+        = render 'score_bar', **colour_bar(section, @agg_answers_overview)
 
       %button.ml-1.md:ml-5.w-4.md:w-8{ aria: { label: 'Expand question scores' }, data: {action: 'click->results#expandDetails' } }
         .hidden.md:block
@@ -32,7 +32,7 @@
 
           .flex.pr-5.md:pr-0
             .test-scores.flex.justify-between.w-20.md:w-40.px-1
-              = render 'score_bar', **colour_bar(question, @employee_assessment_overview)
+              = render 'score_bar', **colour_bar(question, @agg_answers_overview)
 
             <!-- Placeholder div so the spacing matches up with the section results
             header, add the button back in when adding individual reps results -->
