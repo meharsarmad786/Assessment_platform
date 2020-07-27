@@ -72,32 +72,25 @@ RSpec.describe AggregateAnswersWorker, type: :worker do
     end
 
     context 'if the worker errors' do
+      RSpec::Matchers.define_negated_matcher :avoid_changing, :change
+
       before do
-        allow_any_instance_of(Assessment)
-          .to receive(:transition_to!)
-          .with(:employee_assessment_closed)
-          .and_raise(Statesman::TransitionFailedError)
+        # Transition the assessment out of a usable state
+        assessment.transition_to! :employee_assessment_processed
       end
 
       it 'does not create any AggregatedAnswers' do
-        expect{
-          subject.perform(assessment.id)
-        }.to_not change{
-          AggregatedAnswer.count
-        }
+        expect{ subject.perform(assessment.id) }
+          .to raise_exception(Statesman::TransitionFailedError)
+          .and avoid_changing{ AggregatedAnswer.count }
       end
 
       it "does not transition the assessment's state" do
-        expect{
-          subject.perform(assessment.id)
-        }.to_not change{
-          Assessment.find(assessment.id).current_state.to_sym
-        }
-      end
-
-      it "does create a rollbar" do
-        expect(Rollbar).to receive(:error)
-        subject.perform(assessment.id)
+        expect{ subject.perform(assessment.id)}
+          .to raise_exception(Statesman::TransitionFailedError)
+          .and avoid_changing{
+            Assessment.find(assessment.id).current_state.to_sym
+          }
       end
     end
   end
