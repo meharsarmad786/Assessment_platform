@@ -77,5 +77,8 @@ class DashboardController < ApplicationController
 
     @employee_assessment_closed = @assessment&.in_state? :employee_assessment_closed
     render 'dashboard/owners/employee_assessment_closed' and return if @employee_assessment_closed
+
+    @employee_assessment_processed = @assessment&.in_state? :employee_assessment_processed
+    render 'dashboard/owners/employee_assessment_processed' and return if @employee_assessment_processed
   end
 end

@@ -1,0 +1,79 @@
+require 'rails_helper'
+RSpec.describe AggregateAnswersWorker, type: :worker do
+  let!(:answer) { create(:answer, :likert) }
+  let!(:assessment) { answer.submission.assessment }
+
+  before do
+    # The assessment is in the employee assessment state
+    assessment.transition_to! :self_assessment_launched
+    answer.submission.update(submitted_at: Time.now)
+    assessment.transition_to! :self_assessment_closed
+    assessment.transition_to! :employee_assessment_launched
+    assessment.transition_to! :employee_assessment_closed
+  end
+
+  it 'takes an assessment id' do
+    subject.perform(assessment.id)
+  end
+
+  it 'creates AggregatedAnswers' do
+    expect{
+      subject.perform(assessment.id)
+    }.to change{
+      AggregatedAnswer.count
+    }.from(0).to(1)
+  end
+
+  it "transitions the assessment's state to employee_assessment_processed" do
+    expect{
+      subject.perform(assessment.id)
+    }.to change{
+      Assessment.find(assessment.id).current_state.to_sym
+    }.from(:employee_assessment_closed).to(:employee_assessment_processed)
+  end
+
+  context 'with multiple answers' do
+    let!(:answer2) { create(:answer, :likert, question: answer.question) }
+    before do
+      answer2.submission.update!(assessment: assessment, submitted_at: Time.now)
+    end
+
+    it 'creates multiple AggregatedAnswers' do
+      expect{
+        subject.perform(assessment.id)
+      }.to change{
+        AggregatedAnswer.count
+      }.from(0).to(2)
+    end
+
+    context 'if the worker errors' do
+      before do
+        allow_any_instance_of(Assessment)
+          .to receive(:transition_to!)
+          .with(:employee_assessment_closed)
+          .and_raise(Statesman::TransitionFailedError)
+      end
+
+      it 'does not create any AggregatedAnswers' do
+        expect{
+          subject.perform(assessment.id)
+        }.to_not change{
+          AggregatedAnswer.count
+        }
+      end
+
+      it "does not transition the assessment's state" do
+        expect{
+          subject.perform(assessment.id)
+        }.to_not change{
+          Assessment.find(assessment.id).current_state.to_sym
+        }
+      end
+
+      it "does create a rollbar" do
+        expect(Rollbar).to receive(:error)
+        subject.perform(assessment.id)
+      end
+    end
+  end
+end

@@ -7,6 +7,10 @@ abort("The Rails environment is running in production mode!") if Rails.env.produ
 require 'rspec/rails'
 # Add additional requires below this line. Rails is not loaded until this point!
 
+# Setup sidekiq testing
+require 'sidekiq/testing'
+Sidekiq::Testing.fake!
+
 Capybara.javascript_driver = :selenium_chrome_headless
 # If you need to visually inspect what's happening:
 if ENV["LOAD_CHROME_BROWSER"]
