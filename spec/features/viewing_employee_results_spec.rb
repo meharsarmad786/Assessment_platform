@@ -68,6 +68,32 @@ RSpec.describe 'Viewing employee results', type: :feature do
       expect(page).to have_content employee_answer2.question.section.title
     end
 
+    context "closing the assessment and then visiting the dashbaord" do
+      it 'the dashboard shows the employee results summary widget' do
+        click_link 'Close Assessment'
+        visit '/'
+        expect(page).to have_content "Here are your employee results"
+        expect(page).to have_content "Your employee assessment results are ready to view."
+      end
+
+      it 'the dashboard colour bars match the results page'do
+        def find_colour_ratios
+          element_id = "#test-section-number-#{employee_answer.question.section.id}"
+          return page.find(element_id).find("#test-colour-bar").text
+        end
+
+        # Visit the Results page
+        click_link 'Close Assessment'
+        colour_ratios_on_results_page = find_colour_ratios
+
+        # Visit the dashboard
+        visit '/'
+        colour_ratios_on_dashboard = find_colour_ratios
+
+        expect(colour_ratios_on_dashboard).to eq colour_ratios_on_results_page
+      end
+    end
+
     context 'with two "women" employees' do
       before do
         employee_answer.submission.result.update(gender: :woman)
