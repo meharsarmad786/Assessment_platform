@@ -48,6 +48,29 @@ RSpec.describe AggregateAnswersWorker, type: :worker do
       }.from(0).to(2)
     end
 
+    context 'if the respondents have the same demographic data and answer value' do
+      before do
+        answer.submission.result.update(gender: :woman, religion: :muslim)
+        answer2.submission.result.update(gender: :woman, religion: :muslim)
+        answer.answer_value.update!(chosen_option: :strongly_disagree)
+        answer2.answer_value.update!(chosen_option: :strongly_disagree)
+      end
+
+      it 'should only make one AggregatedAnswer' do
+        expect{
+          subject.perform(assessment.id)
+        }.to change{
+          AggregatedAnswer.count
+        }.from(0).to(1)
+      end
+
+      it 'the AggregatedAnswer should have a count of 2' do
+        subject.perform(assessment.id)
+        agg_answer = AggregatedAnswer.find_by(assessment_id: assessment.id)
+        expect(agg_answer.count).to eq 2
+      end
+    end
+
     context 'if the worker errors' do
       before do
         allow_any_instance_of(Assessment)
