@@ -24,16 +24,10 @@ RSpec.describe 'Viewing employee results', type: :feature do
       visit '/'
     end
 
-    it 'trying to close the assessment redirects with a nice flash message' do
-      click_link 'Close Assessment'
-      expect(page).to have_content "You cannot close the assessment. No employees have responded yet."
-      expect(page).to have_content 'Close Assessment'
-    end
-
     it 'trying to view the results redirects with a nice flash message' do
       visit "/assessments/#{assessment.id}/employee_results"
       expect(page).to have_content "You cannot view the assessment results. No employees have responded yet."
-      expect(page).to have_content 'Close Assessment'
+      expect(page).to have_content 'You have launched your employee assessments'
     end
   end
 
