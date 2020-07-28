@@ -54,14 +54,19 @@ RSpec.describe 'Viewing employee results', type: :feature do
       expect(page).to have_content 'Close Assessment'
     end
 
-    it 'closing the assessment takes you to the results' do
+    it 'closing the assessment displays the "Assessment Processing" widget' do
       click_link 'Close Assessment'
-      expect(page).to have_content "Your employees are finished."
-      expect(page).to have_content "Hey #{user.reload.name}"
+      expect(page).to have_content "Your employee assessment is being processed."
+    end
+
+    it 'if the Answers have been aggregated, the dashboard shows the results summary' do
+      Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+      expect(page).to have_link "View full results"
     end
 
     it 'the results page has the section and question titles' do
-      click_link 'Close Assessment'
+      Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+      visit "/assessments/#{assessment.id}/employee_results"
       expect(page).to have_content employee_answer.question.title
       expect(page).to have_content employee_answer.question.section.title
       expect(page).to have_content employee_answer2.question.title
@@ -77,12 +82,12 @@ RSpec.describe 'Viewing employee results', type: :feature do
       end
 
       it 'the assessment is not transitioned' do
-        click_link 'Close Assessment'
+        Sidekiq::Testing.inline! { click_link 'Close Assessment' }
         expect(assessment.in_state? :employee_assessment_launched).to be true
       end
 
       it 'the user is redirected to the dashboard with an error message' do
-        click_link 'Close Assessment'
+        Sidekiq::Testing.inline! { click_link 'Close Assessment' }
         expect(page).to have_content "Oops, something went wrong. Please try again."
         expect(page).to have_content 'Close Assessment'
       end
@@ -90,7 +95,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
     
     context "closing the assessment and then visiting the dashbaord" do
       it 'the dashboard shows the employee results summary widget' do
-        click_link 'Close Assessment'
+        Sidekiq::Testing.inline! { click_link 'Close Assessment' }
         visit '/'
         expect(page).to have_content "Here are your employee results"
         expect(page).to have_content "Your employee assessment results are ready to view."
@@ -102,8 +107,10 @@ RSpec.describe 'Viewing employee results', type: :feature do
           return page.find(element_id).find("#test-colour-bar").text
         end
 
+        Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+
         # Visit the Results page
-        click_link 'Close Assessment'
+        visit "/assessments/#{assessment.id}/employee_results"
         colour_ratios_on_results_page = find_colour_ratios
 
         # Visit the dashboard
@@ -118,7 +125,8 @@ RSpec.describe 'Viewing employee results', type: :feature do
       before do
         employee_answer.submission.result.update(gender: :woman)
         employee_answer2.submission.result.update(gender: :woman)
-        click_link 'Close Assessment'
+        Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+        visit "/assessments/#{assessment.id}/employee_results"
       end
 
       it 'can filter away the results', js: true do
@@ -151,7 +159,9 @@ RSpec.describe 'Viewing employee results', type: :feature do
         # Set the employee genders
         employee_answer3.submission.result.update!(gender: :man)
         employee_answer4.submission.result.update!(gender: :woman)
-        click_link 'Close Assessment'
+
+        Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+        visit "/assessments/#{assessment.id}/employee_results"
       end
 
       it 'can filter away some of the results', js: true do
