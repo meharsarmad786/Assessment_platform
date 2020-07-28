@@ -12,7 +12,7 @@ class Assessment < ApplicationRecord
     initial_state: :setting_up
   ]
 
-  delegate :transition_to!, :transition_to, :current_state, :in_state?, to: :state_machine
+  delegate :transition_to!, :transition_to, :current_state, :in_state?, :last_transition, to: :state_machine
 
   def state_machine
     @state_machine ||= AssessmentStateMachine.new(self, transition_class: AssessmentTransition)

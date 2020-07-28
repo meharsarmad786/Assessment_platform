@@ -72,6 +72,9 @@ class DashboardController < ApplicationController
     render 'dashboard/owners/self_assessment_closed' and return if @self_assessment_closed
 
     @employee_assessment_launched = @assessment&.in_state? :employee_assessment_launched
+    @percentage_employees_submitted = @assessment.employee_assessments.submitted.count / @assessment.num_of_respondents.to_f
+    @launch_date = @assessment.last_transition.created_at
+
     @new_magic_link_url = new_magic_link_url(current_user.owner_of)
     render 'dashboard/owners/employee_assessment_launched' and return if @employee_assessment_launched
 

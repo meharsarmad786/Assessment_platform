@@ -104,6 +104,11 @@
   background-image: linear-gradient(#a2dbe8, #50c2dc);
 }
 
+// Shown on the launched assessment dashboard.
+.bg-engagement-thermometer {
+  background-image: linear-gradient(to top, theme('colors.yellow.dark') 0%, theme('colors.orange.dark') 100%);
+}
+
 // Hiding the native increment/decrement arrows for number fields.
 // Chrome, Safari, Edge, Opera
 input::-webkit-outer-spin-button,

@@ -1,0 +1,15 @@
+= render 'dashboard/utility/card_container' do
+  .flex.leading-tight.justify-between
+    %div.max-w-xs
+      %h2.font-semibold.text-xl
+        Your employee assessments have been live for:
+      %p.text-4xl.md:text-5xl.lg:text-6xl.text-orange-dark.font-bold.capitalize.mb-4= days_ago_in_words(launch_date)
+
+      %h2.font-semibold.text-xl
+        Your engagement rate is:
+      %p.text-4xl.md:text-5xl.lg:text-6xl.text-orange-dark.font-bold.capitalize= number_to_percentage(engagement_as_percent * 100, strip_insignificant_zeros: true, precision: 2)
+        
+
+    %div.lg:mx-auto
+      .rounded-full.shadow-inner.bg-black.bg-opacity-5.h-64.w-20.lg:w-24.ml-5.flex.relative.overflow-hidden
+        .rounded-full.bg-engagement-thermometer.w-full.absolute.bottom-0{ style: "height: #{engagement_as_percent * 100}%"}
