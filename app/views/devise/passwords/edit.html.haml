@@ -1,11 +1,13 @@
-.text-center.font-semibold.mx-auto{class: 'md:w-1/2 lg:w-2/5'}
-  %h1.title.text-4xl Change your password
+- content_for :top_content do
+  .text-center
+    %h1.font-bold.text-2xl.md:text-3xl.lg:text-4xl Change your password
 
-  - if @minimum_password_length
-    %p
-      Your new password must be at least #{@minimum_password_length} characters long.
+    - if @minimum_password_length
+      %h2.font-semibold.text-lg.lg:text-xl
+        Your new password must be at least #{@minimum_password_length} characters long.
 
-  .my-6
+- content_for :bottom_content do
+  .text-center.max-w-md.mx-auto.md:text-lg
     = form_for(resource, as: resource_name, url: password_path(resource_name), html: { class: 'devise-form', method: :put }) do |f|
       = render "devise/shared/error_messages", resource: resource
       = f.hidden_field :reset_password_token
@@ -18,6 +20,7 @@
         = f.password_field :password_confirmation, autocomplete: "new-password", placeholder: 'Confirm new password'
 
       .actions
-        = f.submit "Change my password", class: 'button green cursor-pointer'
+        = f.submit "Change my password", class: 'button black shadow-emboss-dark-bg cusor-pointer'
 
-    = render "devise/shared/links"
+    .my-6.text-sm
+      = render "devise/shared/links"
