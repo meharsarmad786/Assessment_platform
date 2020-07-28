@@ -7,7 +7,8 @@ class SelfAssessmentsController < ApplicationController
   def create
     location = @assessment.organisation.locations.find_by(id: params[:location_id])
 
-    # Look for an existing self-assessment submission for this location
+    # Look for an existing self-assessment submission for this location (or
+    # an absent location)
     @submission = Submission.
       joins('INNER JOIN self_assessments ON result_id = self_assessments.id').
       where(self_assessments: {user_id: current_user}).
