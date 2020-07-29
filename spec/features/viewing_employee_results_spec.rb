@@ -139,7 +139,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
         visit "/assessments/#{assessment.id}/employee_results"
       end
 
-      RSpec.shared_examples 'filter_away' do |field, value|
+      shared_examples 'filter_away' do |field, value|
         it "can filter away the results by #{field}", js: true do
           expect(page).to have_content 'Filter Results'
           expect(page).to_not have_link 'Clear filters'
@@ -203,7 +203,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
         visit "/assessments/#{assessment.id}/employee_results"
       end
 
-      RSpec.shared_examples 'filterable' do |field, value|
+      shared_examples 'filterable' do |field, value|
         it "can filter the results by #{field}", js: true do
           colour_bar = page.find("#test-section-number-#{employee_answer4.question.section.id}")
           # This text is what you expect when you have 1 strongly agree response
