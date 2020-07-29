@@ -1,0 +1,8 @@
+= render 'dashboard/utility/card_container', classes: 'bg-gradient-red' do
+  %h2.text-xl.lg:text-3xl.font-bold.leading-tight.mb-4
+    Complete organisation profile
+  %p.mb-4
+    You must complete your organisation profile before you can see your results
+  = link_to edit_organisation_path(@assessment.organisation), class: 'button white shadow-emboss-dark-bg' do
+    Complete your profile
+    = inline_svg_tag 'icons/arrow-right.svg', class: 'h-4 ml-1 inline'

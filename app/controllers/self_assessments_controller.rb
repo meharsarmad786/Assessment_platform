@@ -1,9 +1,7 @@
 class SelfAssessmentsController < ApplicationController
   before_action :authenticate_user!, :find_assessment_and_organisation, :check_user_authorised!
 
-  # Kick-off a self-assessment. If the organisation 'about' information hasn't
-  # yet been provided, the organisation owner will be asked to complete it before
-  # they can go to fill out the self-assessment.
+  # Kick-off a self-assessment.
   def create
     location = @assessment.organisation.locations.find_by(id: params[:location_id])
 
@@ -13,13 +11,7 @@ class SelfAssessmentsController < ApplicationController
       @self_assessment = current_user.self_assessments.create!
       Submission.create!(result: @self_assessment, assessment: @assessment, location: location)
 
-      # If this is the organisation owner, they must complete a form to tell us
-      # about their organisation before they can proceed with the self-assessment.
-      if current_user == @organisation.owner && !@organisation.about_information_complete?
-        redirect_to edit_organisation_path(@organisation, self_assessment_id: @self_assessment.id)
-      else
-        redirect_to self_assessment_section_path(@self_assessment, 1)
-      end
+      redirect_to self_assessment_section_path(@self_assessment, 1)
     end
   rescue ActiveRecord::RecordInvalid => e
     Rollbar.error e, "Error creating self assessment"
