@@ -11,7 +11,9 @@ class Organisation < ApplicationRecord
 
   has_many :representatives, through: :locations
 
-  validates :name, :industry, :reason_for_signup, presence: true, allow_nil: true
+  validates :name, presence: true, allow_nil: true
+  validates :industry, presence: true, allow_nil: true
+  validates :reason_for_signup, presence: true, allow_nil: true
 
   # For friendly landing pages. By putting the ID at the start, it'll always
   # get converted to just an ID when looking up by ID.

@@ -14,6 +14,8 @@ class Assessment < ApplicationRecord
 
   delegate :transition_to!, :transition_to, :current_state, :in_state?, to: :state_machine
 
+  validates :gender_pay_gap, numericality: true, allow_nil: true
+
   def state_machine
     @state_machine ||= AssessmentStateMachine.new(self, transition_class: AssessmentTransition)
   end
