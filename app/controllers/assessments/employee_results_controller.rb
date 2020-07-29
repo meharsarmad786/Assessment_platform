@@ -12,10 +12,7 @@ class Assessments::EmployeeResultsController < ApplicationController
       return
     end
 
-    @filter_fields = AggregatedAnswer.column_names.map(&:to_sym).reject do |attribute|
-      [:id, :assessment_id, :question_id,
-        :answer_value_chosen_option].include? attribute
-    end
+    @filter_fields = AggregatedAnswer.filterable_attributes
 
     # Build the filters
     filters = { assessment_id: @assessment.id }

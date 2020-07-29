@@ -4,4 +4,11 @@
 class AggregatedAnswer < ApplicationRecord
   belongs_to :assessment
   belongs_to :question
+
+  def self.filterable_attributes
+    column_names.map(&:to_sym).reject do |attribute|
+      [:id, :assessment_id, :question_id,
+        :answer_value_chosen_option].include? attribute
+    end
+  end
 end
