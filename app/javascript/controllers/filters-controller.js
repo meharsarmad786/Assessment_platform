@@ -10,7 +10,9 @@ export default class extends Controller {
 
   showFilters(e) {
     e.preventDefault();
-    this.filterSectionTarget.classList.toggle("hidden");
+    const filterType = e.currentTarget.dataset.type;
+    const section = this.filterSectionTargets.find(section => section.dataset.type == filterType);
+    section.classList.toggle("hidden");
   }
 
   toggleSubmit() {

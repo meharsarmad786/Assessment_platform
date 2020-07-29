@@ -5,7 +5,7 @@
       %p.text-xs.md:text-lg.leading-tight Take a detailed look at their results
 
     %div.my-2
-      - if params[:genders].present?
+      - if @filter_fields.any? { |field| params[field].present? }
         = link_to 'Clear filters', assessment_employee_results_path(@assessment.id), class: 'button black capitalize text-xs lg:text-sm mr-1'
       = button_tag 'Filter results', data: {action: 'click->filters#toggleFilterModal' }, class: 'button black capitalize text-xs lg:text-sm ', aria: { label: 'Filter results' }
 
@@ -29,21 +29,17 @@
           %h2.font-bold.text-2xl.lg:text-3xl Filter results
 
           = form_with url: assessment_employee_results_path(@assessment.id), method: :get, local: true do
-            .my-8{class: 'lg:w-1/2'}
-              .border-dotted.border-gray-400.border-b-2.py-1
-                = button_tag type: :button, data: { action: 'click->filters#showFilters' }, class: 'w-full' do
-                  .flex.justify-between.item-center
-                    %p.font-bold.text-base.lg:text-lg Gender
-                    %div
-                      = inline_svg_tag("icons/arrow-down.svg", class: "object-scale-down fill-current h-3 inline-block")
-
-              .text-sm.lg:text-base{ data: { target: 'filters.filterSection' }, class: params[:genders].nil? ? 'hidden' : nil }
-                - EmployeeAssessment.genders.each do |key, value|
-                  .border-solid.border-gray-400.border-b.py-1
-                    = label_tag do
-                      .flex.justify-between.items-center
-                        = t("employee_assessment.gender.#{key}")
-                        = check_box_tag "genders[]", value, params[:genders]&.include?(value.to_s), data: { target: 'filters.filter', action: 'change->filters#toggleSubmit' }
+            .my-8.lg:flex
+              .lg:mr-8{class: 'lg:w-1/2'}
+                = render 'filter_section', type: :gender, title: 'Gender'
+                = render 'filter_section', type: :sex, title: 'Sex'
+                = render 'filter_section', type: :ethnic_group, title: 'Ethnic Group'
+                = render 'filter_section', type: :sexuality, title: 'Sexuality'
+              .lg:ml-8{class: 'lg:w-1/2'}
+                = render 'filter_section', type: :religion, title: 'Religion'
+                = render 'filter_section', type: :parental_status, title: 'Parental Status'
+                = render 'filter_section', type: :disability, title: 'Disability'
+                = render 'filter_section', type: :belief_in_equal_opportunities, title: 'Belief in Equal Opportunities'
 
             = button_tag class: "button capitalize mt-4 lg:mb-4 py-4 px-5 block mx-auto shadow-none green disabled:bg-grey-light text-white", disabled: true, data: { target: 'filters.submit' } do
               Filter results

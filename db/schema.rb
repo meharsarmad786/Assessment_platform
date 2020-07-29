@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_07_23_114812) do
+ActiveRecord::Schema.define(version: 2020_07_28_104253) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -22,6 +22,12 @@ ActiveRecord::Schema.define(version: 2020_07_23_114812) do
     t.integer "gender"
     t.integer "religion"
     t.integer "count"
+    t.integer "sex"
+    t.integer "ethnic_group"
+    t.integer "sexuality"
+    t.integer "parental_status"
+    t.integer "disability"
+    t.integer "belief_in_equal_opportunities"
     t.index ["assessment_id"], name: "index_aggregated_answers_on_assessment_id"
     t.index ["question_id"], name: "index_aggregated_answers_on_question_id"
   end

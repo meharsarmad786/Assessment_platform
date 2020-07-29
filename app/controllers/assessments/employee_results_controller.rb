@@ -12,9 +12,16 @@ class Assessments::EmployeeResultsController < ApplicationController
       return
     end
 
+    @filter_fields = AggregatedAnswer.column_names.map(&:to_sym).reject do |attribute|
+      [:id, :assessment_id, :question_id,
+        :answer_value_chosen_option].include? attribute
+    end
+
     # Build the filters
     filters = { assessment_id: @assessment.id }
-    filters[:gender] = params[:genders] if params[:genders].present?
+    @filter_fields.each do |field|
+      filters[field] = params[field] if params[field].present?
+    end
 
     # Fetch the aggregrated answers
     @agg_answers = AggregatedAnswer.where filters
