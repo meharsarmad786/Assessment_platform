@@ -8,8 +8,19 @@
       %h2.font-semibold.text-xl
         Your engagement rate is:
       %p.text-4xl.md:text-5xl.text-orange-dark.font-bold.capitalize= number_to_percentage(engagement_as_percent * 100, strip_insignificant_zeros: true, precision: 2)
-        
+
+      .hidden.lg:block
+        .text-black.font-semibold.mt-4.text-sm
+          Share this link with your employees
+        .mt-2.text-sm
+          = render 'dashboard/utility/copyable_magic_link', url: magic_link_url
 
     %div.lg:mx-auto
       .rounded-full.shadow-inner.bg-black.bg-opacity-5.h-full.w-20.ml-5.flex.relative.overflow-hidden
         .rounded-full.bg-engagement-thermometer.w-full.absolute.bottom-0{ style: "height: #{engagement_as_percent * 100}%"}
+
+  .lg:hidden
+    .text-black.font-semibold.mt-4.text-sm
+      Share this link with your employees
+    .mt-2.text-sm
+      = render 'dashboard/utility/copyable_magic_link', url: magic_link_url
