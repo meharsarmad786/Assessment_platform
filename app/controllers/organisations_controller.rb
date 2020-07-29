@@ -15,13 +15,13 @@ class OrganisationsController < ApplicationController
   # the assessment with information about the current organisation gender
   # distribution.
   def update
-    @organisation.update organisation_params
-    @assessment.update assessment_params
-
-    if @organisation.about_information_complete? && @assessment.gender_information_complete?
+    if @organisation.update(organisation_params) && @assessment.update(assessment_params) &&
+        @organisation.about_information_complete? && @assessment.gender_information_complete?
       redirect_to root_path, notice: 'Profile complete!'
     else
       flash.now[:alert] = 'Please complete all the fields'
+      # We need these in order to show the :edit template.
+      @industries = Industry.names
       render :edit
     end
   end

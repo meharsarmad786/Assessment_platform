@@ -1,16 +1,16 @@
-.rounded-lg.bg-purple-dark.shadow-emboss
+.organisation-form.rounded-lg.bg-purple-dark.shadow-emboss
   .px-2.md:px-5.lg:px-10.pt-4.lg:pt-6
     = render "representatives/sections/progress_header", total_sections: 0, about_you: true
     %h2.font-medium.text-base.sm:text-xl.md:text-2xl.lg:text-3xl.ml-2.text-white.pt-2.md:py-4.leading-5
       Let's begin with some information about your organisation
 
     - if @assessment.errors.any? || @organisation.errors.any?
-      .bg-warm-red.text-white.p-3.rounded-md.font-medium
-        %ul
-        - @assessment.errors.full_messages.each do |error|
-          %li= error
-        - @organisation.errors.full_messages.each do |error|
-          %li= error
+      .bg-white.text-black.p-3.my-3.rounded-xmd.font-bold
+        %ul.list-disc.pl-5
+          - @assessment.errors.full_messages.each do |error|
+            %li= error
+          - @organisation.errors.full_messages.each do |error|
+            %li= error
 
   = form_with model: @organisation, local: true do |organisation_form|
     = fields_for :assessment, @assessment do |assessment_form|
@@ -20,13 +20,13 @@
           = render 'form_field_label' do
             = organisation_form.label :name, "Name of the organisation you are representing"
           = render 'form_field_input' do
-            = organisation_form.text_field :name, required: true, class: "md:text-base md:px-3 md:rounded-r-lg bg-grey-main-bg w-full font-semibold p-2 rounded-b-xmd md:rounded-l-none shadow-inner-field-left"
+            = organisation_form.text_field :name, required: false, class: "md:text-base md:px-3 md:rounded-r-lg bg-grey-main-bg w-full font-semibold p-2 rounded-b-xmd md:rounded-l-none shadow-inner-field-left"
 
         = render 'form_field' do
           = render 'form_field_label' do
             = organisation_form.label :industry, "What industry is the organisation in?"
           .flex-1.bg-grey-main-bg.rounded-b-xmd.md:rounded-l-none.md:rounded-r-lg.shadow-inner-field-left.pr-2.text-sm.md:text-base
-            = organisation_form.select :industry, options_for_select(@industries),  { selected: "", disabled: "", prompt: "Select an industry" }, { required: true, class: "bg-transparent h-full w-full py-2 px-1 md:px-4 text-left" }
+            = organisation_form.select :industry, options_for_select(@industries),  { selected: @organisation.industry, disabled: "", prompt: "Select an industry" }, { required: true, class: "bg-transparent h-full w-full py-2 px-1 md:px-4 text-left" }
 
         = render 'form_field' do
           = render 'form_field_label' do
@@ -49,11 +49,11 @@
             .text-purple-dark.inline.font-bold.text-lg.md:text-3xl.align-text-bottom.leading-4*
 
           .flex-none.md:flex-1.rounded-r-lg.py-2.text-xs.md:text-base.text-purple-dark.font-medium
-            = assessment_form.radio_button :female_led, :no, {required: true, class: 'ml-2'}
-            = assessment_form.label :female_led_no do
+            = assessment_form.radio_button :female_led, false, {required: true, class: 'ml-2'}
+            = assessment_form.label :female_led_false do
               .inline.align-top No
-            = assessment_form.radio_button :female_led, :yes, {required: true, class: 'ml-2 md:ml-6'}
-            = assessment_form.label :female_led_yes do
+            = assessment_form.radio_button :female_led, true, {required: true, class: 'ml-2 md:ml-6'}
+            = assessment_form.label :female_led_true do
               .inline.align-top.mr-2 Yes
 
         .flex.items-center.bg-white.rounded-xmd.md:rounded-lg.pl-2.md:pl-6.mb-4.shadow
@@ -63,11 +63,11 @@
               .text-purple-dark.inline.font-bold.text-lg.md:text-3xl.align-text-bottom.leading-4*
 
           .flex-none.md:flex-1.rounded-r-lg.py-2.text-xs.md:text-base.text-purple-dark.font-medium
-            = assessment_form.radio_button :equal_leadership, :no, {required: true, class: 'ml-2'}
-            = assessment_form.label :equal_leadership_no do
+            = assessment_form.radio_button :equal_leadership, false, {required: true, class: 'ml-2'}
+            = assessment_form.label :equal_leadership_false do
               .inline.align-top No
-            = assessment_form.radio_button :equal_leadership, :yes, {required: true, class: 'ml-2 md:ml-6'}
-            = assessment_form.label :equal_leadership_yes do
+            = assessment_form.radio_button :equal_leadership, true, {required: true, class: 'ml-2 md:ml-6'}
+            = assessment_form.label :equal_leadership_true do
               .inline.align-top.mr-2 Yes
 
         .flex.items-center.bg-white.rounded-xmd.md:rounded-lg.pl-2.md:pl-6.mb-4.shadow
@@ -77,11 +77,11 @@
               .text-purple-dark.inline.font-bold.text-lg.md:text-3xl.align-text-bottom.leading-4*
 
           .flex-none.md:flex-1.rounded-r-lg.py-2.text-xs.md:text-base.text-purple-dark.font-medium
-            = assessment_form.radio_button :equal_management, :no, {required: true, class: 'ml-2'}
-            = assessment_form.label :equal_management_no do
+            = assessment_form.radio_button :equal_management, false, {required: true, class: 'ml-2'}
+            = assessment_form.label :equal_management_false do
               .inline.align-top No
-            = assessment_form.radio_button :equal_management, :yes, {required: true, class: 'ml-2 md:ml-6'}
-            = assessment_form.label :equal_management_yes do
+            = assessment_form.radio_button :equal_management, true, {required: true, class: 'ml-2 md:ml-6'}
+            = assessment_form.label :equal_management_true do
               .inline.align-top.mr-2 Yes
 
     .bg-white.rounded-lg.shadow-section-questions.text-right.px-2.md:px-5.lg:px-10

@@ -81,7 +81,6 @@
       }
     }
   }
-
 }
 
 .bg-gradient-green {
@@ -102,6 +101,12 @@
 
 .bg-gradient-blue {
   background-image: linear-gradient(#a2dbe8, #50c2dc);
+}
+
+.organisation-form {
+  .field_with_errors {
+    @apply inline;
+  }
 }
 
 // Hiding the native increment/decrement arrows for number fields.
