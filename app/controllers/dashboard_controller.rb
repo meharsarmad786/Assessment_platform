@@ -33,10 +33,10 @@ class DashboardController < ApplicationController
     # At this point, let's assume the user has an organisation...I think 
     # that's safe!
     Rails.logger.info "[Dashboard] User is an organisation owner"
-    organisation = current_user.owner_of
-    @assessment = organisation&.current_assessment
+    @organisation = current_user.owner_of
+    @assessment = @organisation&.current_assessment
 
-    if !organisation || !@assessment
+    if !@organisation || !@assessment
       # User is in an invalid state; you can't be a user without an
       # organisation and assessment; they get created on sign-up
       Rollbar.error 'User in an invalid state', user: current_user
@@ -46,8 +46,8 @@ class DashboardController < ApplicationController
 
     @self_assessment_launched = @assessment&.in_state? :self_assessment_launched
 
-    @locations = organisation.locations.includes(:submissions, :representative).order(name: :asc)
-    @representatives = organisation.representatives
+    @locations = @organisation.locations.includes(:submissions, :representative).order(name: :asc)
+    @representatives = @organisation.representatives
 
     if @self_assessment_launched && @representatives.any?
       # For displaying where the reps are at with filling in the assessment
