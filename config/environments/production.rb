@@ -122,5 +122,5 @@ Rails.application.configure do
   # config.active_record.database_resolver_context = ActiveRecord::Middleware::DatabaseSelector::Resolver::Session
 
   # Set the minimum number of respondents allowed after filtering the results.
-  config.minimum_granularity = ENV['MINIMUM_GRANULARITY'].to_i || 7
+  config.minimum_granularity = ENV['MINIMUM_GRANULARITY'].to_i || 6
 end
