@@ -11,10 +11,11 @@
     = form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: 'devise-form' }) do |f|
       = render "devise/shared/error_messages", resource: resource
       = hidden_field_tag :num_of_respondents, @num_of_respondents
+      = hidden_field_tag :organisation_type, @organisation_type
       .max-w-md.mx-auto
         .field
           = f.label :organisation_name, class: 'sr-only'
-          = text_field_tag :organisation_name, nil, autofocus: true, autocomplete: 'off', placeholder: 'Organisation name', required: true
+          = text_field_tag :organisation_name, nil, autofocus: true, autocomplete: 'off', placeholder: params[:organisation_type] == 'school' ? 'School name' : 'Organisation name', required: true
         .field
           = f.label :email, class: 'sr-only'
           = f.email_field :email, autofocus: true, autocomplete: "off", placeholder: 'Email', required: true

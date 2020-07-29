@@ -105,4 +105,26 @@ RSpec.describe 'Signup', type: :feature, js: true do
       end
     end
   end
+
+  context 'as a school' do
+    before do
+      visit '/'
+      click_link 'School membership'
+    end
+
+    it 'works' do
+      fill_in 'num_of_respondents', with: 25
+      click_link 'Calculate'
+      click_button 'Continue'
+      expect(page).to have_content 'Great!'
+      fill_in 'organisation_name', with: FFaker::Education.school
+      fill_in 'user_email', with: email
+      fill_in 'user_password', with: password
+      fill_in 'user_password_confirmation', with: password
+      click_button 'Send confirmation'
+      expect(page).to have_content 'A message with a confirmation link has been sent to your email address. Please follow the link to activate your account'
+      expect(current_path).to eq confirm_email_path
+    end
+
+  end
 end

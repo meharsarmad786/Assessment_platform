@@ -2,6 +2,7 @@ class RegistrationsController < Devise::RegistrationsController
 
   def new
     @num_of_respondents = params[:num_of_respondents].to_i
+    @organisation_type = params[:organisation_type]
     if @num_of_respondents < 1
       # This check is to ensure that someone isn't messing with the query params
       flash[:alert] = "Please enter a number greater than 0 for the number of Employees"
@@ -18,6 +19,7 @@ class RegistrationsController < Devise::RegistrationsController
   #   respondents from the params.
   def create
     @num_of_respondents = params[:num_of_respondents].to_i
+    @organisation_type = params[:organisation_type]
 
     ActiveRecord::Base.transaction do
       # A lot of the code below has been lifted out of Devise.
@@ -41,7 +43,7 @@ class RegistrationsController < Devise::RegistrationsController
         return
       end
 
-      @organisation = resource.build_owner_of(name: params[:organisation_name], organisation_type: :business)
+      @organisation = resource.build_owner_of(name: params[:organisation_name], organisation_type: params[:organisation_type])
       @organisation.save!
 
       @assessment = @organisation.assessments.create!(num_of_respondents: @num_of_respondents)
