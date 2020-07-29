@@ -20,7 +20,7 @@
           = render 'form_field_label' do
             = organisation_form.label :name, "Name of the organisation you are representing"
           = render 'form_field_input' do
-            = organisation_form.text_field :name, required: false, class: "md:text-base md:px-3 md:rounded-r-lg bg-grey-main-bg w-full font-semibold p-2 rounded-b-xmd md:rounded-l-none shadow-inner-field-left"
+            = organisation_form.text_field :name, required: true, class: "md:text-base md:px-3 md:rounded-r-lg bg-grey-main-bg w-full font-semibold p-2 rounded-b-xmd md:rounded-l-none shadow-inner-field-left"
 
         = render 'form_field' do
           = render 'form_field_label' do
