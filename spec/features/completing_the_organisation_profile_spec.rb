@@ -20,11 +20,11 @@ RSpec.describe 'Completing the organisation profile', type: :feature do
       end
 
       it 'can see a widget telling you to complete the organisation profile on the dashboard' do
-        expect(page).to have_link 'Complete your profile'
+        expect(page).to have_link 'Complete profile'
       end
 
       it 'can submit my organisation information' do
-        click_link 'Complete your profile'
+        click_link 'Complete profile'
         fill_in 'organisation[name]', with: organisation_name
         select industry, from: 'organisation_industry'
         fill_in 'assessment[gender_pay_gap]', with: gender_pay_gap
@@ -34,16 +34,16 @@ RSpec.describe 'Completing the organisation profile', type: :feature do
         choose 'assessment_equal_management_true'
         click_button 'Confirm'
         expect(page).to have_content 'Profile complete'
-        expect(page).to_not have_link 'Complete your profile'
+        expect(page).to_not have_link 'Complete profile'
       end
 
       context "if the user doesn't complete the form" do
         scenario 'the widget is still on the dashboard' do
-          click_link 'Complete your profile'
+          click_link 'Complete profile'
           click_button 'Confirm'
           expect(page).to have_content "Name can't be blank"
           visit "/"
-          expect(page).to have_link 'Complete your profile'
+          expect(page).to have_link 'Complete profile'
         end
       end
     end
