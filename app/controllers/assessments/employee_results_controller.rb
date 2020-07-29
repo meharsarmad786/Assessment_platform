@@ -24,6 +24,14 @@ class Assessments::EmployeeResultsController < ApplicationController
     @agg_answers = AggregatedAnswer.where filters
     @agg_answers_overview = EmployeeAnswersOverview.new @agg_answers
 
+    # Stop the user filtering too granularly
+    unless @agg_answers.none?
+      question_id = @agg_answers.first.question_id
+      answers_for_question = @agg_answers.select { |agg_answer| agg_answer.question_id == question_id }
+      total = answers_for_question.sum { |agg_answer| agg_answer.count }
+      @agg_answers = Array.new if total < Rails.configuration.minimum_granularity
+    end
+
     # Fetch the sections
     @sections = Section.employee
   end

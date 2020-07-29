@@ -48,4 +48,7 @@ Rails.application.configure do
 
   # Raises error for missing translations.
   # config.action_view.raise_on_missing_translations = true
+
+  # Set the minimum number of repsondents allowed when filtering the results.
+  config.minimum_granularity = ENV['MINIMUM_GRANULARITY'].to_i || 0
 end
