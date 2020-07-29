@@ -3,8 +3,12 @@
   %p.mb-8
     When you're ready, become a member and we'll help you get started with a
     Self Assessment
-  .text-center.md:text-left
-    = link_to new_membership_path, class: 'button green capitalize text-base' do
-      Membership options
+  .text-left
+    = link_to new_membership_path, class: 'button green capitalize text-base mr-4' do
+      Business membership
+      = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
+
+    = link_to new_membership_path, class: 'button green capitalize text-base mt-4' do
+      School membership
       = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
 
