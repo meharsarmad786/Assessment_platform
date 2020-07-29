@@ -3,6 +3,7 @@ require 'rails_helper'
 RSpec.describe 'Signup', type: :feature, js: true do
   let(:email) { FFaker::Internet.email }
   let(:password) { FFaker::Internet.password }
+  let(:organisation_name) { FFaker::Company.name }
 
   it 'works' do
     visit  '/'
@@ -12,6 +13,7 @@ RSpec.describe 'Signup', type: :feature, js: true do
     click_link 'Calculate'
     click_button 'Continue'
     expect(page).to have_content 'Great!'
+    fill_in 'organisation_name', with: organisation_name
     fill_in 'user_email', with: email
     fill_in 'user_password', with: password
     fill_in 'user_password_confirmation', with: password
@@ -32,6 +34,7 @@ RSpec.describe 'Signup', type: :feature, js: true do
     expect(page).to have_content '44997'
     click_button 'Continue'
     expect(page).to have_content 'Great!'
+    fill_in 'organisation_name', with: organisation_name
     fill_in 'user_email', with: email
     fill_in 'user_password', with: password
     fill_in 'user_password_confirmation', with: password
@@ -54,6 +57,7 @@ RSpec.describe 'Signup', type: :feature, js: true do
       fill_in 'num_of_respondents', with: number_of_respondents
       click_link 'Calculate'
       click_button 'Continue'
+      fill_in 'organisation_name', with: organisation_name
       fill_in 'user_email', with: email
       fill_in 'user_password', with: password
       fill_in 'user_password_confirmation', with: password
@@ -86,6 +90,7 @@ RSpec.describe 'Signup', type: :feature, js: true do
       fill_in 'num_of_respondents', with: number_of_respondents
       click_link 'Calculate'
       click_button 'Continue'
+      fill_in 'organisation_name', with: organisation_name
       fill_in 'user_email', with: email
       fill_in 'user_password', with: password
       fill_in 'user_password_confirmation', with: 'Not the password'
@@ -99,6 +104,7 @@ RSpec.describe 'Signup', type: :feature, js: true do
 
     it 'I can retry' do
       expect(page).to have_content 'Great!'
+      fill_in 'organisation_name', with: organisation_name
       fill_in 'user_password', with: password
       fill_in 'user_password_confirmation', with: password
       click_button 'Send confirmation'

@@ -19,6 +19,7 @@ class RegistrationsController < Devise::RegistrationsController
   def create
     @num_of_respondents = params[:num_of_respondents].to_i
 
+
     ActiveRecord::Base.transaction do
       # A lot of the code below has been lifted out of Devise.
       # `resource` in this method is a new User.
@@ -41,7 +42,7 @@ class RegistrationsController < Devise::RegistrationsController
         return
       end
 
-      @organisation = resource.build_owner_of
+      @organisation = resource.build_owner_of(name: params[:organisation_name])
       @organisation.save!
 
       @assessment = @organisation.assessments.create!(num_of_respondents: @num_of_respondents)
