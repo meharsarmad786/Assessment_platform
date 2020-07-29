@@ -41,7 +41,7 @@ class RegistrationsController < Devise::RegistrationsController
         return
       end
 
-      @organisation = resource.build_owner_of(name: params[:organisation_name])
+      @organisation = resource.build_owner_of(name: params[:organisation_name], organisation_type: :business)
       @organisation.save!
 
       @assessment = @organisation.assessments.create!(num_of_respondents: @num_of_respondents)

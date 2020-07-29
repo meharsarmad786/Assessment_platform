@@ -1,5 +1,8 @@
 class Organisation < ApplicationRecord
   belongs_to :owner, class_name: 'User', inverse_of: :owner_of
+
+  enum organisation_type: { business: 0, school: 1 }
+
   has_many :assessments, dependent: :destroy
   has_many :employees, dependent: :destroy
   has_many :locations, dependent: :destroy, inverse_of: :organisation
