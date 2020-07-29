@@ -3,8 +3,9 @@ require 'rails_helper'
 RSpec.describe 'Filling out a self-assessment', type: :feature do
   let!(:section) { FactoryBot.create(:section, :representative, :with_questions, number: 1)}
   let!(:section_2) { FactoryBot.create(:section, :representative, :with_questions, number: 2)}
-  let!(:assessment) { FactoryBot.create :assessment, :self_assessment_launched }
   let(:user) { FactoryBot.create :user, :confirmed }
+  let(:organisation) { FactoryBot.create :organisation, :complete_with_info, owner: user }
+  let!(:assessment) { FactoryBot.create :assessment, :self_assessment_launched }
 
   context 'without signing in' do
     scenario 'cannot launch a self assessment' do
@@ -16,7 +17,7 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
 
   context 'as an organisation owner' do
     before do
-      assessment.organisation.update(owner: user)
+      assessment.update(organisation: organisation)
       sign_in user
       visit '/'
     end

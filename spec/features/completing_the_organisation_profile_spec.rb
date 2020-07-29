@@ -41,7 +41,7 @@ RSpec.describe 'Completing the organisation profile', type: :feature do
         scenario 'the widget is still on the dashboard' do
           click_link 'Complete profile'
           click_button 'Confirm'
-          expect(page).to have_content "Name can't be blank"
+          expect(page).to have_content "Industry can't be blank"
           visit "/"
           expect(page).to have_link 'Complete profile'
         end
