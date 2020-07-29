@@ -62,6 +62,6 @@ Rails.application.configure do
   # routes, locales, etc. This feature depends on the listen gem.
   config.file_watcher = ActiveSupport::EventedFileUpdateChecker
 
-  # Set the minimum number of repsondents allowed when filtering the results.
+  # Set the minimum number of respondents allowed after filtering the results.
   config.minimum_granularity = ENV['MINIMUM_GRANULARITY'].to_i || 0
 end
