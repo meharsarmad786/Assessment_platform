@@ -13,6 +13,24 @@ class Submission < ApplicationRecord
 
   delegate :survey_type, to: :result
 
+  # Work out the first incomplete section. This is quite an expensive query,
+  # don't use it too much.
+  def first_incomplete_section
+    sections = case result_type
+    when 'SelfAssessment'
+      Section.representative
+    when 'EmployeeAssessment'
+      Section.employee
+    end
+
+    # Order them by number
+    sections.order(number: :asc).find_each do |section|
+      unless has_completed(section)
+        return section
+      end
+    end
+  end
+
   def has_completed(section)
     relevant_answers = answers.
       joins(question: :section).
