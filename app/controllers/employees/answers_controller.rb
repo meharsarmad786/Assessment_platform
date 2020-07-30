@@ -25,16 +25,14 @@ class Employees::AnswersController < ApplicationController
       current_answer.save
     end
 
+    if params[:submit_action] == 'save'
+      flash[:notice] = 'Progress saved'
+      redirect_to employee_assessment_section_path(self_assessment, section.number)
+      return
+    end
+
     unless submission.has_completed(section)
-      # Only show a warning if the user pressed continue and not save.
-      # TODO. I'd kinda like to flip this logic, e.g. continue button
-      # should have additional action data, not the save button. Just personal
-      # preference, maybe I'll do it when I've wired both up.
-      if params[:submit_action] == 'save'
-        flash[:notice] = 'Progress saved'
-      else
-        flash[:alert] = 'Please complete all the questions'
-      end
+      flash[:alert] = 'Please complete all the questions'
       redirect_to employee_assessment_section_path(assessment, section.number)
       return
     end
