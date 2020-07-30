@@ -39,7 +39,7 @@ RSpec.describe 'Using the save button', type: :feature do
       token = MagicLink.for(email, organisation)
       visit employees_sign_in_path(token: token)
       click_link "Let's do this!"
-      page.choose("answers_#{section.questions.first.id}_agree")
+      page.choose("answers_#{section.questions.first.id}_value_agree")
       click_button 'Save progress'
 
       # Still the same section
@@ -47,7 +47,7 @@ RSpec.describe 'Using the save button', type: :feature do
       # With a notice about progress being saved
       expect(page).to have_text('Progress saved')
       # And your submissions still visible
-      expect(find_field("answers_#{section.questions.first.id}_agree")).to be_checked    
+      expect(find_field("answers_#{section.questions.first.id}_value_agree")).to be_checked    
     end
   end
 end
