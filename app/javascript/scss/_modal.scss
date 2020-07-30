@@ -1,5 +1,5 @@
 .modal-container {
-  @apply absolute inset-0 py-5;
+  @apply absolute inset-0;
   .modal {
     @apply bg-white rounded-lg py-5 px-4 shadow-lg mx-auto;
   }
