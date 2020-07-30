@@ -122,8 +122,20 @@ class AssessmentsController < ApplicationController
       redirect_to root_path
       return
     end
-    @assessment.transition_to! :employee_assessment_closed
-    redirect_to assessment_employee_results_path(@assessment)
+
+    begin
+      ActiveRecord::Base.transaction do
+        @assessment.transition_to! :employee_assessment_closed
+
+        AggregateAnswersWorker.perform_async(@assessment.id)
+        redirect_to root_path
+      end
+    rescue Exception => e
+      Rollbar.error e, "Error closing assessment #{@assessment.id}"
+      flash[:alert] = "Oops, something went wrong. Please try again."
+
+      redirect_to root_path
+    end
   end
 
   private
