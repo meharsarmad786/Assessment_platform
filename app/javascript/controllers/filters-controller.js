@@ -29,8 +29,6 @@ export default class extends Controller {
   setModalBgHeight() {
     const modalHeight = this.filterModalTarget.clientHeight;
     const actualModalHeight = document.getElementById('inner-modal-container').clientHeight;
-    console.log(modalHeight);
-    console.log(actualModalHeight);
 
     if (modalHeight < actualModalHeight) {
       this.modalBgTarget.classList.remove('lg:h-full');
