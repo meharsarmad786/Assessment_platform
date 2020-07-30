@@ -1,0 +1,53 @@
+require 'rails_helper'
+
+RSpec.describe 'Using the save button', type: :feature do
+  context 'as a rep/admin' do
+    let!(:section) { FactoryBot.create(:section, :representative, :with_questions, number: 1)}
+    let!(:assessment) { FactoryBot.create :assessment, :self_assessment_launched }
+    let(:user) { FactoryBot.create :user, :confirmed }
+
+    it 'saves your progress, brings you back to the section' do
+      # Get some stuff set up to save time
+      assessment.organisation.update({
+        name: FFaker::Company.name,
+        industry:Industry.names.sample,
+        reason_for_signup: FFaker::Company.catch_phrase,
+        owner: user
+      })
+      sign_in user
+      visit '/'
+      click_link 'Complete self-assessment'
+      complete_self_assessment_section(section)
+      click_button 'Save progress'
+
+      # Still the same section
+      expect(page).to have_text(section.title)
+      # With a notice about progress being saved
+      expect(page).to have_text('Progress saved')
+      # And your submissions still visible
+      expect(find_field("answers_#{section.questions.first.id}_yes")).to be_checked            
+    end
+  end
+
+  context 'as an employee' do
+    let(:email) { FFaker::Internet.email }
+    let(:assessment) { create(:assessment) }
+    let(:organisation) { assessment.organisation }
+    let!(:section) { create(:section, :employee, :with_questions, number: 1) }
+
+    it 'saves your progress, brings you back to the section' do
+      token = MagicLink.for(email, organisation)
+      visit employees_sign_in_path(token: token)
+      click_link "Let's do this!"
+      page.choose("answers_#{section.questions.first.id}_agree")
+      click_button 'Save progress'
+
+      # Still the same section
+      expect(page).to have_text(section.title)
+      # With a notice about progress being saved
+      expect(page).to have_text('Progress saved')
+      # And your submissions still visible
+      expect(find_field("answers_#{section.questions.first.id}_agree")).to be_checked    
+    end
+  end
+end

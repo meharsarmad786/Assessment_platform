@@ -27,7 +27,7 @@ class Employees::AnswersController < ApplicationController
 
     if params[:submit_action] == 'save'
       flash[:notice] = 'Progress saved'
-      redirect_to employee_assessment_section_path(self_assessment, section.number)
+      redirect_to employee_assessment_section_path(assessment, section.number)
       return
     end
 
