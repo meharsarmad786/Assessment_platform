@@ -1,5 +1,8 @@
 class Organisation < ApplicationRecord
   belongs_to :owner, class_name: 'User', inverse_of: :owner_of
+
+  enum organisation_type: { business: 0, school: 1 }
+
   has_many :assessments, dependent: :destroy
   has_many :employees, dependent: :destroy
   has_many :locations, dependent: :destroy, inverse_of: :organisation
@@ -10,6 +13,10 @@ class Organisation < ApplicationRecord
   has_many :representatives, through: :locations
 
   has_many :representatives, through: :locations
+
+  validates :name, presence: true
+  validates :industry, presence: true, allow_nil: true
+  validates :reason_for_signup, presence: true, allow_nil: true
 
   # For friendly landing pages. By putting the ID at the start, it'll always
   # get converted to just an ID when looking up by ID.
@@ -28,7 +35,7 @@ class Organisation < ApplicationRecord
   end
 
   def about_information_complete?
-    !!name && !!industry && !!reason_for_signup
+    !!industry && !!reason_for_signup
   end
 
 end

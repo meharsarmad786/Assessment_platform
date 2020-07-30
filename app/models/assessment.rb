@@ -12,14 +12,18 @@ class Assessment < ApplicationRecord
     initial_state: :setting_up
   ]
 
-  delegate :transition_to!, :transition_to, :current_state, :in_state?, to: :state_machine
+  validates :num_of_respondents, numericality: { greater_than: 0 }
+
+  delegate :transition_to!, :transition_to, :current_state, :in_state?, :last_transition, to: :state_machine
+
+  validates :gender_pay_gap, numericality: true, allow_nil: true
 
   def state_machine
     @state_machine ||= AssessmentStateMachine.new(self, transition_class: AssessmentTransition)
   end
 
   def gender_information_complete?
-    !!gender_pay_gap && !!female_led && !!equal_leadership && !!equal_management
+    !!gender_pay_gap && !female_led.nil? && !equal_leadership.nil? && !equal_management.nil?
   end
 
   # Check whether all the self-assessments have been submitted for this assessment.

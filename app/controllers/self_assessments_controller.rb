@@ -1,9 +1,7 @@
 class SelfAssessmentsController < ApplicationController
   before_action :authenticate_user!, :find_assessment_and_organisation, :check_user_authorised!
 
-  # Kick-off a self-assessment. If the organisation 'about' information hasn't
-  # yet been provided, the organisation owner will be asked to complete it before
-  # they can go to fill out the self-assessment.
+  # Kick-off a self-assessment.
   def create
     location = @assessment.organisation.locations.find_by(id: params[:location_id])
 
@@ -30,14 +28,12 @@ class SelfAssessmentsController < ApplicationController
       end
     end
 
-    # If this is the organisation owner, they must complete a form to tell us
-    # about their organisation before they can proceed with the self-assessment.
-    if current_user == @organisation.owner && !@organisation.about_information_complete?
-      redirect_to edit_organisation_path(@organisation, self_assessment_id: @self_assessment.id)
-    else
-      section = @submission.first_incomplete_section
-      redirect_to self_assessment_section_path(@self_assessment, section.number)
-    end
+    section = @submission.first_incomplete_section
+
+    # If there isn't an incomplete section, take them to the last one
+    section = Section.representative.order(number: :desc).first unless section
+
+    redirect_to self_assessment_section_path(@self_assessment, section.number)
   end
 
   private
