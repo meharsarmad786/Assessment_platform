@@ -24,10 +24,5 @@ export default class extends Controller {
     // And faux-submit the form
     document.getElementById('js-save-button').click();
   }
-
-  clearComment() {
-    this.commentTarget.value = '';
-    this.closeCommentBox();
-  }
 }
 

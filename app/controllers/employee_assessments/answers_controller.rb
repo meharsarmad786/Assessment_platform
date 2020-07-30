@@ -22,7 +22,7 @@ class EmployeeAssessments::AnswersController < ApplicationController
         current_answer.answer_value = LikertValue.create(chosen_option: answer["value"])
       end
 
-      current_answer.comment = answer["comment"]
+      current_answer.comment = answer["comment"] if answer['comment'].present?
 
       # TODO: One day we probably need to handle these errors properly, but
       # for now we'll just silently ignore it because you have to complete
