@@ -24,7 +24,9 @@ class AggregateAnswersWorker
         JOIN answers ON submissions.id = answers.submission_id
         JOIN questions ON answers.question_id = questions.id
         JOIN likert_values ON answers.answer_value_id = likert_values.id
-        WHERE submissions.assessment_id = #{assessment_id}
+        JOIN sections ON questions.section_id = sections.id
+        WHERE sections.survey = 0
+        AND submissions.assessment_id = #{assessment_id}
         GROUP BY
           submissions.assessment_id,
           questions.id,
