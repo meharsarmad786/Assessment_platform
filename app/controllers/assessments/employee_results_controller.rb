@@ -30,6 +30,7 @@ class Assessments::EmployeeResultsController < ApplicationController
       question_id = @agg_answers.first.question_id
       answers_for_question = @agg_answers.select { |agg_answer| agg_answer.question_id == question_id }
       total = answers_for_question.sum { |agg_answer| agg_answer.count }
+      p Rails.configuration.minimum_granularity
       @agg_answers = AggregatedAnswer.none if total < Rails.configuration.minimum_granularity
     end
 
