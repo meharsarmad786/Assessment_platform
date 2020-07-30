@@ -39,6 +39,7 @@ ActiveRecord::Schema.define(version: 2020_07_28_104253) do
     t.string "answer_value_type"
     t.integer "answer_value_id"
     t.bigint "submission_id", null: false
+    t.text "comment"
     t.index ["question_id"], name: "index_answers_on_question_id"
     t.index ["submission_id"], name: "index_answers_on_submission_id"
   end
