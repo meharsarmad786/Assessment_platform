@@ -19,7 +19,6 @@
             = render 'likert_inputs', question_id: question.id, answer_value: question.answer_value
 
     .flex.justify-between.align-center
-      = button_tag name: 'action', value: 'save', class: 'inline-block px-4 lg:px-8 py-3 lg:py-4 rounded-xmd shadow-button font-semibold text-sm lg:text-base bg-black text-white capitalize' do
-        Save progress
+      = render 'components/save_progress_button'
       = render 'components/submit_button' do
         Continue

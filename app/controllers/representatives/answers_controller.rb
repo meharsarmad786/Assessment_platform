@@ -29,7 +29,12 @@ class Representatives::AnswersController < ApplicationController
     end
 
     unless submission.has_completed(section)
-      flash[:alert] = 'Please complete all the questions'
+      # See note in Employees::AnswersController
+      if params[:submit_action] == 'save'
+        flash[:notice] = 'Progress saved'
+      else
+        flash[:alert] = 'Please complete all the questions'
+      end
       redirect_to self_assessment_section_path(self_assessment, section.number)
       return
     end
