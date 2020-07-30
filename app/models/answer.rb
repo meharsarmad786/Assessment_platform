@@ -6,6 +6,7 @@ class Answer < ApplicationRecord
 
   # Answer value is where the actual response is stored.
   belongs_to :answer_value, polymorphic: true, dependent: :destroy
+  validates_presence_of :answer_value
 
   delegate :chosen_option, to: :answer_value
   

@@ -21,6 +21,9 @@
   &.red {
     @apply bg-red-score text-white;
   }
+  &.grey {
+    @apply bg-grey text-white;
+  }
   &.disabled {
     @apply text-opacity-50;
   }
@@ -101,6 +104,11 @@
 
 .bg-gradient-blue {
   background-image: linear-gradient(#a2dbe8, #50c2dc);
+}
+
+// For the engagement thermometer on the launched assessment dashboard.
+.bg-engagement-thermometer {
+  background-image: linear-gradient(to top, theme('colors.yellow.dark') 0%, theme('colors.orange.dark') 100%);
 }
 
 .organisation-form {
