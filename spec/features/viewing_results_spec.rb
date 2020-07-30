@@ -43,14 +43,12 @@ RSpec.describe 'Viewing results', type: :feature do
         end
 
         context 'after the organisation profile has been completed' do
-          let(:organisation_name) { FFaker::Company.name }
           let(:industry) { Industry.names.sample }
           let(:gender_pay_gap) { 0 }
           let(:reason_for_signup) { FFaker::Company.catch_phrase }
 
           before do
             click_link 'Complete profile'
-            fill_in 'organisation[name]', with: organisation_name
             select industry, from: 'organisation_industry'
             fill_in 'assessment[gender_pay_gap]', with: gender_pay_gap
             fill_in 'organisation[reason_for_signup]', with: reason_for_signup
