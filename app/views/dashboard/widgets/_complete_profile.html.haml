@@ -1,0 +1,8 @@
+= render 'dashboard/utility/card_container', classes: 'bg-gradient-blue' do
+  %h2.text-xl.lg:text-3xl.font-bold.leading-tight.mb-4
+    Let's set up your organisation
+  %p.mb-4
+    You need to complete your profile to see your self-assessment results and recommended resources.
+  = link_to edit_organisation_path(@assessment.organisation), class: 'button white shadow-emboss-dark-bg' do
+    Complete profile
+    = inline_svg_tag 'icons/arrow-right.svg', class: 'h-4 ml-1 inline'

@@ -26,24 +26,11 @@ RSpec.describe 'Resuming a self assessment' do
   end
 
   context 'as an owner (e.g. no location)' do
-    let(:organisation_name) { FFaker::Company.name }
-    let(:industry) { Industry.names.sample }
-    let(:gender_pay_gap) { 0 }
-    let(:reason_for_signup) { FFaker::Company.catch_phrase }
-
     before do
       assessment.organisation.update(owner: user)
       sign_in user
       visit '/'
       click_link 'Complete self-assessment'
-      fill_in 'organisation[name]', with: organisation_name
-      select industry, from: 'organisation_industry'
-      fill_in 'assessment[gender_pay_gap]', with: gender_pay_gap
-      fill_in 'organisation[reason_for_signup]', with: reason_for_signup
-      choose 'assessment_female_led_yes'
-      choose 'assessment_equal_leadership_yes'
-      choose 'assessment_equal_management_yes'
-      click_button 'Next'
     end
     
     context 'with a partially complete section' do
