@@ -29,6 +29,10 @@ class SelfAssessmentsController < ApplicationController
     end
 
     section = @submission.first_incomplete_section
+
+    # If there isn't an incomplete section, take them to the last one
+    section = Section.representative.order(number: :desc).first unless section
+
     redirect_to self_assessment_section_path(@self_assessment, section.number)
   end
 

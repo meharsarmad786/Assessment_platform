@@ -58,6 +58,21 @@ RSpec.describe 'Resuming a self assessment' do
         expect(page).to have_content(section_2.title)
       end
     end
+
+    context 'with both complete sections but not fully submitted' do
+      before do
+        complete_self_assessment_section(section)
+        click_button 'Next'
+        complete_self_assessment_section(section_2)
+        click_button 'Save progress'
+      end
+
+      it 'takes you to the last section' do
+        visit '/'
+        click_link 'Complete self-assessment'
+        expect(page).to have_content(section_2.title)
+      end
+    end
   end
 
 end
