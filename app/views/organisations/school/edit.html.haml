@@ -22,9 +22,11 @@
           .flex-1.bg-grey-main-bg.rounded-b-xmd.md:rounded-l-none.md:rounded-r-lg.shadow-inner-field-left.pr-2.text-sm.md:text-base
             = organisation_form.select :education_setting_type, options_for_select(@industries),  { selected: @organisation.industry.presence || "", disabled: "", prompt: "Select an industry" }, { required: true, class: "bg-transparent h-full w-full py-2 px-1 md:px-4 text-left" }
 
-        = render 'form_text_field', form: organisation_form, field: :website_address, label: "What is your setting's website address?"
+        = render 'form_text_field', form: organisation_form, field: :website, label: "What is your setting's website address?"
 
-        = render 'form_text_area', form: organisation_form, field: :part_of_cluster, label: "Are you part of a cluster, chain of organisations or MAT? Please include details"
+        = render 'form_text_area', form: organisation_form, field: :cluster_chain_or_mat, label: "Are you part of a cluster, chain of organisations or MAT? Please include details"
+
+        = render 'form_radio_button', form: organisation_form, field: :student_body_makeup, label: "Is your student body mixed or single-sex?", true_label: 'Mixed Sex', false_label: 'Single Sex'
 
         = render 'form_text_area', form: organisation_form, field: :reason_for_signup, label: "Why has this educational organisation signed up to the GEC?"
 
@@ -35,48 +37,7 @@
               = assessment_form.number_field :gender_pay_gap, required: true, min: 0, max: 100, placeholder: 0, class: "bg-transparent inline my-1 md:my-2 text-right"
               ='%'
 
-        .flex.items-center.bg-white.rounded-xmd.md:rounded-lg.pl-2.md:pl-6.mb-4.shadow
-          .flex-initial.md:flex-none.py-2.md:px-3.text-xs.md:text-base{class: 'w-2/3'}
-            = assessment_form.label :female_led do
-              This organisation is female led i.e. it has female CEO(s) or female founder(s)
-            .text-purple-dark.inline.font-bold.text-lg.md:text-3xl.align-text-bottom.leading-4*
-
-          .flex-none.md:flex-1.rounded-r-lg.py-2.text-xs.md:text-base.text-purple-dark.font-medium
-            = assessment_form.radio_button :female_led, false, {required: true, class: 'ml-2'}
-            = assessment_form.label :female_led_false do
-              .inline.align-top No
-            = assessment_form.radio_button :female_led, true, {required: true, class: 'ml-2 md:ml-6'}
-            = assessment_form.label :female_led_true do
-              .inline.align-top.mr-2 Yes
-
-        .flex.items-center.bg-white.rounded-xmd.md:rounded-lg.pl-2.md:pl-6.mb-4.shadow
-          .flex-initial.md:flex-none.py-2.md:px-3.text-xs.md:text-base{class: 'w-2/3'}
-            = assessment_form.label :equal_leadership do
-              This organisation has equal leadership i.e. the executive leadership level of this business is 50:50 male/female
-              .text-purple-dark.inline.font-bold.text-lg.md:text-3xl.align-text-bottom.leading-4*
-
-          .flex-none.md:flex-1.rounded-r-lg.py-2.text-xs.md:text-base.text-purple-dark.font-medium
-            = assessment_form.radio_button :equal_leadership, false, {required: true, class: 'ml-2'}
-            = assessment_form.label :equal_leadership_false do
-              .inline.align-top No
-            = assessment_form.radio_button :equal_leadership, true, {required: true, class: 'ml-2 md:ml-6'}
-            = assessment_form.label :equal_leadership_true do
-              .inline.align-top.mr-2 Yes
-
-        .flex.items-center.bg-white.rounded-xmd.md:rounded-lg.pl-2.md:pl-6.mb-4.shadow
-          .flex-initial.md:flex-none.py-2.md:px-3.text-xs.md:text-base{class: 'w-2/3'}
-            = assessment_form.label :equal_management do
-              This organisation has equal management i.e. the management level of this business is 50:50 male/female
-              .text-purple-dark.inline.font-bold.text-lg.md:text-3xl.align-text-bottom.leading-4*
-
-          .flex-none.md:flex-1.rounded-r-lg.py-2.text-xs.md:text-base.text-purple-dark.font-medium
-            = assessment_form.radio_button :equal_management, false, {required: true, class: 'ml-2'}
-            = assessment_form.label :equal_management_false do
-              .inline.align-top No
-            = assessment_form.radio_button :equal_management, true, {required: true, class: 'ml-2 md:ml-6'}
-            = assessment_form.label :equal_management_true do
-              .inline.align-top.mr-2 Yes
-
+        = render 'form_radio_button', form: assessment_form, field: :equal_leadership, label: "This organisation is 50:50 in its leadership - SLT?"
     .bg-white.rounded-lg.shadow-section-questions.text-right.px-2.md:px-5.lg:px-10
       = button_tag type: 'submit', class: "inline-block px-6 md:px-12 py-3 md:py-5 my-5 rounded-xmd bg-green capitalize shadow-emboss text-white text-base md:text-lg font-medium" do
         Confirm

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_07_29_150611) do
+ActiveRecord::Schema.define(version: 2020_07_30_160757) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -121,6 +121,11 @@ ActiveRecord::Schema.define(version: 2020_07_29_150611) do
     t.boolean "has_locations", default: false
     t.boolean "has_departments"
     t.integer "organisation_type", null: false
+    t.string "urn"
+    t.string "educational_setting_type"
+    t.string "website"
+    t.string "cluster_chain_or_mat"
+    t.integer "student_body_makeup"
     t.index ["owner_id"], name: "index_organisations_on_owner_id"
   end
 

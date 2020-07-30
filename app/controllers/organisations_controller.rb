@@ -42,7 +42,10 @@ class OrganisationsController < ApplicationController
   end
 
   def organisation_params
-    params.require(:organisation).permit(:name, :industry, :reason_for_signup)
+    params.require(:organisation).permit(
+      :industry, :reason_for_signup, :urn, :educational_setting_type, :website,
+      :cluster_chain_or_mat, :student_body_makeup
+    )
   end
 
   def assessment_params

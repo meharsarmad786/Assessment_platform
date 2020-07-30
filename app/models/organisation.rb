@@ -2,6 +2,7 @@ class Organisation < ApplicationRecord
   belongs_to :owner, class_name: 'User', inverse_of: :owner_of
 
   enum organisation_type: { business: 0, school: 1 }
+  enum student_body_makeup: { mixed_sex: 0, single_sex: 1 }
 
   has_many :assessments, dependent: :destroy
   has_many :employees, dependent: :destroy
@@ -35,7 +36,12 @@ class Organisation < ApplicationRecord
   end
 
   def about_information_complete?
-    !!industry && !!reason_for_signup
+    case organisation_type
+    when 'business'
+      !!industry && !!reason_for_signup
+    when 'school'
+      !!urn && !!educational_setting_type && !!website && !!cluster_chain_or_mat && !!student_body_makeup && !!reason_for_signup
+    end
   end
 
 end
