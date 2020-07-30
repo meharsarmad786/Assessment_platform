@@ -1,7 +1,7 @@
 .organisation-form.rounded-lg.bg-purple-dark.shadow-emboss
   .px-2.md:px-5.lg:px-10.pt-4.lg:pt-6
     %h2.font-medium.text-base.sm:text-xl.md:text-2xl.lg:text-3xl.ml-2.text-white.pt-2.md:py-4.leading-tight
-      Let's begin with some information about your organisation
+      Let's begin with some information about your school
 
     - if @assessment.errors.any? || @organisation.errors.any?
       .bg-white.text-black.p-3.my-3.rounded-xmd.font-bold
@@ -14,25 +14,26 @@
   = form_with model: @organisation, local: true do |organisation_form|
     = fields_for :assessment, @assessment do |assessment_form|
       .self-assessment-about-you.px-2.md:px-5.lg:px-10.pt-0.pb-3.md:py-3.lg:py-4
-        = render 'form_field' do
-          = render 'form_field_label' do
-            = organisation_form.label :industry, "What industry is the organisation in?"
-          .flex-1.bg-grey-main-bg.rounded-b-xmd.md:rounded-l-none.md:rounded-r-lg.shadow-inner-field-left.pr-2.text-sm.md:text-base
-            = organisation_form.select :industry, options_for_select(@industries),  { selected: @organisation.industry.presence || "", disabled: "", prompt: "Select an industry" }, { required: true, class: "bg-transparent h-full w-full py-2 px-1 md:px-4 text-left" }
+
+        = render 'form_text_field', form: organisation_form, field: :urn, label: "What is your URN?"
 
         = render 'form_field' do
-          = render 'form_field_label' do
-            = assessment_form.label :gender_pay_gap, "What is your gender pay gap?"
+          = render 'form_field_label', form: organisation_form, field: :education_setting_type, label: "Which type of organisation is this educational setting?"
+          .flex-1.bg-grey-main-bg.rounded-b-xmd.md:rounded-l-none.md:rounded-r-lg.shadow-inner-field-left.pr-2.text-sm.md:text-base
+            = organisation_form.select :education_setting_type, options_for_select(@industries),  { selected: @organisation.industry.presence || "", disabled: "", prompt: "Select an industry" }, { required: true, class: "bg-transparent h-full w-full py-2 px-1 md:px-4 text-left" }
+
+        = render 'form_text_field', form: organisation_form, field: :website_address, label: "What is your setting's website address?"
+
+        = render 'form_text_area', form: organisation_form, field: :part_of_cluster, label: "Are you part of a cluster, chain of organisations or MAT? Please include details"
+
+        = render 'form_text_area', form: organisation_form, field: :reason_for_signup, label: "Why has this educational organisation signed up to the GEC?"
+
+        = render 'form_field' do
+          = render 'form_field_label', form: organisation_form, field: :gender_pay_gap, label: "What is your gender pay gap?"
           .flex-1.bg-grey-main-bg.rounded-b-xmd.md:rounded-r-lg.md:rounded-l-none.shadow-inner-field-left#js-number-field-container
             %span.w-full.text-purple-dark.font-semibold.text-left.px-2.md:px-4.text-sm.md:text-base
               = assessment_form.number_field :gender_pay_gap, required: true, min: 0, max: 100, placeholder: 0, class: "bg-transparent inline my-1 md:my-2 text-right"
               ='%'
-
-        = render 'form_field' do
-          = render 'form_field_label' do
-            = organisation_form.label :reason_for_signup, "Why has this organisation signed up to the GEC?"
-          = render 'form_field_input' do
-            = organisation_form.text_area :reason_for_signup, required: true, rows: 2, class: "block bg-transparent w-full h-full text-sm md:text-base font-semibold p-2 md:px-4 text-left rounded-b-xmd md:rounded-l-none md:rounded-r-lg resize-none shadow-inner-field-left"
 
         .flex.items-center.bg-white.rounded-xmd.md:rounded-lg.pl-2.md:pl-6.mb-4.shadow
           .flex-initial.md:flex-none.py-2.md:px-3.text-xs.md:text-base{class: 'w-2/3'}

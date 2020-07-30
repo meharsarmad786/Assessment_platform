@@ -9,6 +9,7 @@ class OrganisationsController < ApplicationController
   def edit
     @total_sections = Section.where(survey: :representative).count
     @industries = Industry.names
+    render "organisations/#{@organisation.organisation_type.to_s}/edit"
   end
 
   # Simultaneously updates the organisation with its 'about' information, and
@@ -22,7 +23,7 @@ class OrganisationsController < ApplicationController
       flash.now[:alert] = 'Please complete all the fields'
       # We need these in order to show the :edit template.
       @industries = Industry.names
-      render :edit
+      render "organisations/#{@organisation.organisation_type.to_s}/edit"
     end
   end
 

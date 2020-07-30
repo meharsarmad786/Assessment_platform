@@ -1,0 +1,5 @@
+= render 'form_field' do
+  = render 'form_field_label', form: form, field: field, label: label
+  = render 'form_field_input' do
+    = form.text_field field, required: true, class: "md:text-base md:px-3 md:rounded-r-lg bg-grey-main-bg w-full font-semibold p-2 rounded-b-xmd md:rounded-l-none shadow-inner-field-left"
+

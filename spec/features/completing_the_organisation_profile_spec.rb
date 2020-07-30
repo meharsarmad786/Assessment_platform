@@ -1,13 +1,14 @@
 require 'rails_helper'
 
 RSpec.describe 'Completing the organisation profile', type: :feature do
-  let(:assessment) { create :assessment }
-  let(:organisation) { assessment.organisation }
   let(:industry) { Industry.names.sample }
   let(:gender_pay_gap) { 0 }
   let(:reason_for_signup) { FFaker::Company.catch_phrase }
 
-  context 'signed in as an organisation owner' do
+  context 'signed in as a business owner' do
+    let(:assessment) { create :assessment }
+    let(:organisation) { assessment.organisation }
+
     before do
       sign_in organisation.owner
     end
