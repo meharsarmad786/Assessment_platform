@@ -26,9 +26,4 @@ module ApplicationHelper
     Markdown.new(text).to_html.html_safe
   end
 
-  # Helper to format the time since an assessment was launched in days.
-  def days_ago_in_words(date)
-    diff = Time.now - date.to_time
-    pluralize(diff.to_i / 86400, 'day')
-  end
 end
