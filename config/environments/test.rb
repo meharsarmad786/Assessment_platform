@@ -50,5 +50,5 @@ Rails.application.configure do
   # config.action_view.raise_on_missing_translations = true
 
   # Set the minimum number of respondents allowed after filtering the results.
-  config.minimum_granularity = ENV['MINIMUM_GRANULARITY'].to_i || 0
+  config.minimum_granularity = (ENV["MINIMUM_GRANULARITY"].presence || 0).to_i
 end
