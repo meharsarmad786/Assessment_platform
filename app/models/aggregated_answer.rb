@@ -6,15 +6,13 @@ class AggregatedAnswer < ApplicationRecord
   belongs_to :question
 
   def self.filterable_attributes
-    column_names.map(&:to_sym).select do |attribute|
-      [ :gender,
-        :sex,
-        :ethnic_group,
-        :sexuality,
-        :religion,
-        :parental_status,
-        :disability,
-        :belief_in_equal_opportunities ].include? attribute
-    end
+    [ :gender,
+      :sex,
+      :ethnic_group,
+      :sexuality,
+      :religion,
+      :parental_status,
+      :disability,
+      :belief_in_equal_opportunities ]
   end
 end
