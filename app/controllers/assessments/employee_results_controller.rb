@@ -26,20 +26,10 @@ class Assessments::EmployeeResultsController < ApplicationController
 
     # Stop the user filtering too granularly
     unless @agg_answers.none?
-      puts '@agg_answers'
-      p @agg_answers
       # TODO: This is just temporary until we actually remove too-granular data
       question_id = @agg_answers.first.question_id
-      puts 'question_id'
-      p question_id
       answers_for_question = @agg_answers.select { |agg_answer| agg_answer.question_id == question_id }
-      puts 'answers_for_question'
-      p answers_for_question
       total = answers_for_question.sum { |agg_answer| agg_answer.count }
-      puts 'total'
-      p total
-      puts 'minimum_granularity'
-      p Rails.configuration.minimum_granularity
       @agg_answers = AggregatedAnswer.none if total < Rails.configuration.minimum_granularity
     end
 
