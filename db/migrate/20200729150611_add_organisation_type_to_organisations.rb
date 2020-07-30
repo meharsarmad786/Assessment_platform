@@ -7,7 +7,7 @@ class AddOrganisationTypeToOrganisations < ActiveRecord::Migration[6.0]
         org.name = "Organisation"
       end
       org.organisation_type = :business
-      org.save
+      org.save!
     end
 
     change_column_null :organisations, :organisation_type, false
