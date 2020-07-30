@@ -3,6 +3,7 @@ FactoryBot.define do
     association :owner, :confirmed, factory: :user
 
     name { FFaker::Company.name }
+    organisation_type { :business }
 
     trait :complete_with_info do
       industry { Industry.names.sample }

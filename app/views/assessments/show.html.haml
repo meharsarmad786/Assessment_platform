@@ -1,14 +1,5 @@
 .max-w-lg.lg:max-w-xl.mx-auto.text-center
-  .relative.md:mb-8.lg:mb-12
-    .absolute.z-0.w-full.h-full.pt-15px.md:pt-18px
-      .bg-grey-signup-steps-bg.h-5px.mx-auto{class: 'w-10/12'}
-    .flex.capitalize.justify-between.z-20.relative
-      = render 'signup_steps', number: 1, title: "Purchase assessment"
-      = render 'signup_steps', number: 2, title: "Custom filters"
-      = render 'signup_steps', number: 3, title: "Custom locations"
-      = render 'signup_steps', number: 4, title: "Custom departments"
-      = render 'signup_steps', number: 5, title: "Add representatives"
-      = render 'signup_steps', number: 6, title: "Final check"
+  = render 'assessments/signup_header', current_step: 6
 
   %h1.text-lg.md:text-xl.lg:text-2xl.font-semibold.leading-7.mb-4.md:mb-8.lg-mb-10
     Let's just check everything is correct before we launch your Self Assessment

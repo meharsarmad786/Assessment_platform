@@ -6,8 +6,8 @@
 
   .grid.md:grid-cols-2.md:gap-6.lg:gap-8.mt-6
     %div
-      - if !(@assessment.organisation.about_information_complete? && @assessment.gender_information_complete?)
-        = render 'dashboard/widgets/complete_profile.html.haml'
+      - if !(@organisation.about_information_complete? && @assessment.gender_information_complete?)
+        = render 'dashboard/widgets/complete_profile'
       - if @representatives.any?
         %div
           = render 'dashboard/widgets/representatives'
