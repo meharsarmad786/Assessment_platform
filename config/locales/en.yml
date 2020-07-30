@@ -89,3 +89,7 @@ en:
       in_progress: In progress
       no: No
       dont_know: I don't know
+  organisation:
+    student_body_makeup:
+      mixed_sex: Mixed sex
+      single_sex: Single-sex

@@ -20,13 +20,13 @@
         = render 'form_field' do
           = render 'form_field_label', form: organisation_form, field: :education_setting_type, label: "Which type of organisation is this educational setting?"
           .flex-1.bg-grey-main-bg.rounded-b-xmd.md:rounded-l-none.md:rounded-r-lg.shadow-inner-field-left.pr-2.text-sm.md:text-base
-            = organisation_form.select :education_setting_type, options_for_select(@industries),  { selected: @organisation.industry.presence || "", disabled: "", prompt: "Select an industry" }, { required: true, class: "bg-transparent h-full w-full py-2 px-1 md:px-4 text-left" }
+            = organisation_form.select :education_setting_type, options_for_select(@educational_setting_types),  { selected: @organisation.educational_setting_type.presence || "", disabled: "", prompt: "Select an educational setting type" }, { required: true, class: "bg-transparent h-full w-full py-2 px-1 md:px-4 text-left" }
 
         = render 'form_text_field', form: organisation_form, field: :website, label: "What is your setting's website address?"
 
         = render 'form_text_area', form: organisation_form, field: :cluster_chain_or_mat, label: "Are you part of a cluster, chain of organisations or MAT? Please include details"
 
-        = render 'form_radio_button', form: organisation_form, field: :student_body_makeup, label: "Is your student body mixed or single-sex?", true_label: 'Mixed Sex', false_label: 'Single Sex'
+        = render 'form_radio_button', form: organisation_form, field: :student_body_makeup, label: "Is your student body mixed or single-sex?", false_value: :mixed_sex, false_label: t('organisation.student_body_makeup.mixed_sex'), true_value: :single_sex, true_label: t('organisation.student_body_makeup.single_sex')
 
         = render 'form_text_area', form: organisation_form, field: :reason_for_signup, label: "Why has this educational organisation signed up to the GEC?"
 
