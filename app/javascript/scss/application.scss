@@ -21,6 +21,9 @@
   &.red {
     @apply bg-red-score text-white;
   }
+  &.grey {
+    @apply bg-grey text-white;
+  }
   &.disabled {
     @apply text-opacity-50;
   }

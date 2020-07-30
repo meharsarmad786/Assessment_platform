@@ -7,23 +7,37 @@ class SelfAssessmentsController < ApplicationController
   def create
     location = @assessment.organisation.locations.find_by(id: params[:location_id])
 
-    ActiveRecord::Base.transaction do
-      # TODO: We should check that the self-assessment hasn't already been
-      # started, or completed...
-      @self_assessment = current_user.self_assessments.create!
-      Submission.create!(result: @self_assessment, assessment: @assessment, location: location)
-
-      # If this is the organisation owner, they must complete a form to tell us
-      # about their organisation before they can proceed with the self-assessment.
-      if current_user == @organisation.owner && !@organisation.about_information_complete?
-        redirect_to edit_organisation_path(@organisation, self_assessment_id: @self_assessment.id)
-      else
-        redirect_to self_assessment_section_path(@self_assessment, 1)
+    # Look for an existing self-assessment submission for this location (or
+    # an absent location)
+    @submission = Submission.
+      joins('INNER JOIN self_assessments ON result_id = self_assessments.id').
+      where(self_assessments: {user_id: current_user}).
+      where(location: location, assessment: @assessment).
+      first
+    
+    if @submission
+      @self_assessment = @submission.result
+    else
+      begin
+        ActiveRecord::Base.transaction do
+          @self_assessment = current_user.self_assessments.create!
+          @submission = Submission.create!(result: @self_assessment, assessment: @assessment, location: location)
+        end
+      rescue ActiveRecord::RecordInvalid => e
+        Rollbar.error e, "Error creating self assessment"
+        redirect_to root_path, alert: 'Oops, something went wrong! Please try again'
+        return
       end
     end
-  rescue ActiveRecord::RecordInvalid => e
-    Rollbar.error e, "Error creating self assessment"
-    redirect_to root_path, alert: 'Oops, something went wrong! Please try again'
+
+    # If this is the organisation owner, they must complete a form to tell us
+    # about their organisation before they can proceed with the self-assessment.
+    if current_user == @organisation.owner && !@organisation.about_information_complete?
+      redirect_to edit_organisation_path(@organisation, self_assessment_id: @self_assessment.id)
+    else
+      section = @submission.first_incomplete_section
+      redirect_to self_assessment_section_path(@self_assessment, section.number)
+    end
   end
 
   private
