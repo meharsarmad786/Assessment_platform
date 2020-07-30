@@ -12,7 +12,9 @@ class Assessment < ApplicationRecord
     initial_state: :setting_up
   ]
 
-  delegate :transition_to!, :transition_to, :current_state, :in_state?, to: :state_machine
+  validates :num_of_respondents, numericality: { greater_than: 0 }
+
+  delegate :transition_to!, :transition_to, :current_state, :in_state?, :last_transition, to: :state_machine
 
   validates :gender_pay_gap, numericality: true, allow_nil: true
 
