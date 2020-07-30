@@ -22,6 +22,12 @@ ActiveRecord::Schema.define(version: 2020_07_29_150611) do
     t.integer "gender"
     t.integer "religion"
     t.integer "count"
+    t.integer "sex"
+    t.integer "ethnic_group"
+    t.integer "sexuality"
+    t.integer "parental_status"
+    t.integer "disability"
+    t.integer "belief_in_equal_opportunities"
     t.index ["assessment_id"], name: "index_aggregated_answers_on_assessment_id"
     t.index ["question_id"], name: "index_aggregated_answers_on_question_id"
   end
@@ -73,7 +79,6 @@ ActiveRecord::Schema.define(version: 2020_07_29_150611) do
   create_table "employee_assessments", force: :cascade do |t|
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.integer "employee_id"
     t.integer "sex"
     t.integer "gender"
     t.integer "sexuality"
@@ -81,6 +86,7 @@ ActiveRecord::Schema.define(version: 2020_07_29_150611) do
     t.integer "parental_status"
     t.integer "disability"
     t.integer "belief_in_equal_opportunities"
+    t.integer "employee_id"
     t.integer "ethnic_group"
     t.index ["employee_id"], name: "index_employee_assessments_on_employee_id"
   end

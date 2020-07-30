@@ -12,9 +12,13 @@ class Assessments::EmployeeResultsController < ApplicationController
       return
     end
 
+    @filter_fields = AggregatedAnswer.filterable_attributes
+
     # Build the filters
     filters = { assessment_id: @assessment.id }
-    filters[:gender] = params[:genders] if params[:genders].present?
+    @filter_fields.each do |field|
+      filters[field] = params[field] if params[field].present?
+    end
 
     # Fetch the aggregrated answers
     @agg_answers = AggregatedAnswer.where filters
