@@ -1,5 +1,5 @@
 # Responsible for handling survey sections within Employee Assessments.
-class Employees::SectionsController < ApplicationController
+class EmployeeAssessments::SectionsController < ApplicationController
   layout 'assessments'
 
   before_action :authenticate_employee!
@@ -20,7 +20,15 @@ class Employees::SectionsController < ApplicationController
         WHERE
           question_id = questions.id AND
           submission_id = #{@employee_assessment.submission.id}
-      ) AS answer_value
+      ) AS answer_value,
+      (
+        SELECT
+          comment
+        FROM answers
+        WHERE
+          question_id = questions.id AND
+          submission_id = #{@employee_assessment.submission.id}
+      ) AS comment
     SQL
   end
 end

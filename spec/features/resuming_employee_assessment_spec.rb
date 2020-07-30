@@ -28,25 +28,25 @@ RSpec.describe 'Resuming an employee assessment' do
 
   context 'with a half-completed section' do
     it 'takes you to that section' do
-      page.choose("answers_#{section.questions.first.id}_agree")
+      page.choose("answers_#{section.questions.first.id}_value_agree")
       click_button 'Continue'
 
       # And come back
       visit_magic_link
 
       # That chosen option should still be chosen
-      expect(find_field("answers_#{section.questions.first.id}_agree")).to be_checked
+      expect(find_field("answers_#{section.questions.first.id}_value_agree")).to be_checked
     end
   end
 
   context 'with a complete section' do
     it 'takes you to the next incomplete section' do
       # Complete the first section
-      page.choose("answers_#{section.questions.first.id}_agree")
-      page.choose("answers_#{section.questions.second.id}_agree")
-      page.choose("answers_#{section.questions.third.id}_agree")
-      page.choose("answers_#{section.questions.fourth.id}_agree")
-      page.choose("answers_#{section.questions.fifth.id}_agree")
+      page.choose("answers_#{section.questions.first.id}_value_agree")
+      page.choose("answers_#{section.questions.second.id}_value_agree")
+      page.choose("answers_#{section.questions.third.id}_value_agree")
+      page.choose("answers_#{section.questions.fourth.id}_value_agree")
+      page.choose("answers_#{section.questions.fifth.id}_value_agree")
       click_button 'Continue'
 
       # Come back
@@ -61,17 +61,17 @@ RSpec.describe 'Resuming an employee assessment' do
 
   context 'after completing all sections' do
     it 'takes you to the demographic page' do
-      page.choose("answers_#{section.questions.first.id}_agree")
-      page.choose("answers_#{section.questions.second.id}_agree")
-      page.choose("answers_#{section.questions.third.id}_agree")
-      page.choose("answers_#{section.questions.fourth.id}_agree")
-      page.choose("answers_#{section.questions.fifth.id}_agree")
+      page.choose("answers_#{section.questions.first.id}_value_agree")
+      page.choose("answers_#{section.questions.second.id}_value_agree")
+      page.choose("answers_#{section.questions.third.id}_value_agree")
+      page.choose("answers_#{section.questions.fourth.id}_value_agree")
+      page.choose("answers_#{section.questions.fifth.id}_value_agree")
       click_button 'Continue'
-      page.choose("answers_#{section_2.questions.first.id}_agree")
-      page.choose("answers_#{section_2.questions.second.id}_agree")
-      page.choose("answers_#{section_2.questions.third.id}_agree")
-      page.choose("answers_#{section_2.questions.fourth.id}_agree")
-      page.choose("answers_#{section_2.questions.fifth.id}_agree")
+      page.choose("answers_#{section_2.questions.first.id}_value_agree")
+      page.choose("answers_#{section_2.questions.second.id}_value_agree")
+      page.choose("answers_#{section_2.questions.third.id}_value_agree")
+      page.choose("answers_#{section_2.questions.fourth.id}_value_agree")
+      page.choose("answers_#{section_2.questions.fifth.id}_value_agree")
       click_button 'Continue'
 
       # Come back

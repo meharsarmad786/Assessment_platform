@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_07_23_114812) do
+ActiveRecord::Schema.define(version: 2020_07_23_142604) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -33,6 +33,7 @@ ActiveRecord::Schema.define(version: 2020_07_23_114812) do
     t.string "answer_value_type"
     t.integer "answer_value_id"
     t.bigint "submission_id", null: false
+    t.text "comment"
     t.index ["question_id"], name: "index_answers_on_question_id"
     t.index ["submission_id"], name: "index_answers_on_submission_id"
   end
@@ -72,6 +73,7 @@ ActiveRecord::Schema.define(version: 2020_07_23_114812) do
   create_table "employee_assessments", force: :cascade do |t|
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.integer "employee_id"
     t.integer "sex"
     t.integer "gender"
     t.integer "sexuality"
@@ -79,7 +81,6 @@ ActiveRecord::Schema.define(version: 2020_07_23_114812) do
     t.integer "parental_status"
     t.integer "disability"
     t.integer "belief_in_equal_opportunities"
-    t.integer "employee_id"
     t.integer "ethnic_group"
     t.index ["employee_id"], name: "index_employee_assessments_on_employee_id"
   end
