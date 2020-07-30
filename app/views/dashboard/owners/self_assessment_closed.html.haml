@@ -6,8 +6,13 @@
 
   .grid.md:grid-cols-2.md:gap-6.lg:gap-8.mt-6
     %div
-      = render 'dashboard/widgets/self_assessment_results'
+      - if !(@assessment.organisation.about_information_complete? && @assessment.gender_information_complete?)
+        = render 'dashboard/widgets/complete_profile.html.haml'
+        = render 'dashboard/widgets/results_sample'
+      - else
+        = render 'dashboard/widgets/self_assessment_results'
 
     %div
-      = render 'dashboard/widgets/launch_employee_assessment', active: true
+      = render 'dashboard/widgets/launch_employee_assessment', active: (@assessment.organisation.about_information_complete? && @assessment.gender_information_complete?)
+
       = render 'dashboard/widgets/resources_sample'

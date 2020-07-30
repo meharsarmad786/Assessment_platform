@@ -4,13 +4,14 @@ RSpec.describe 'Viewing employee results', type: :feature do
   let!(:answer) { create(:answer, :progress) }
   let(:user) { answer.submission.result.user }
   let(:assessment) { answer.submission.assessment }
+  let(:organisation) { create(:organisation, :complete_with_info, owner: user) }
   let(:question) { answer.question }
 
   before do
     # The user has the name 'Cat'
     user.update!(name: "Cat")
-    # The user must be the organisation owner.
-    assessment.organisation.update(owner: user)
+    # The user must be the organisation owner for that assessment.
+    assessment.update(organisation: organisation)
     # The assessment is in the employee assessment state
     assessment.transition_to! :self_assessment_launched
     answer.submission.update(submitted_at: Time.now)
