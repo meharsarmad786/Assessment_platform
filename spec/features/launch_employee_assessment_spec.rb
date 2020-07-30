@@ -46,9 +46,6 @@ RSpec.describe 'Launching the employee assessment', type: :feature do
         end
 
         it 'I can launch an assessment' do
-          puts assessment.organisation.about_information_complete?
-          p assessment.organisation
-          save_and_open_page
           visit root_path
           click_link 'Launch Assessment'
           expect(page).to have_content "You have launched your employee assessments"
