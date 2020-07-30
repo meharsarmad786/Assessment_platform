@@ -21,7 +21,7 @@ class Assessment < ApplicationRecord
   end
 
   def gender_information_complete?
-    !!gender_pay_gap && !!female_led && !!equal_leadership && !!equal_management
+    !!gender_pay_gap && !female_led.nil? && !equal_leadership.nil? && !equal_management.nil?
   end
 
   # Check whether all the self-assessments have been submitted for this assessment.
