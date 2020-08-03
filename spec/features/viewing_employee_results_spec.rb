@@ -193,47 +193,52 @@ RSpec.describe 'Viewing employee results', type: :feature do
           disability: :no,
           belief_in_equal_opportunities: :yes
         })
-
-        Sidekiq::Testing.inline! { click_link 'Close Assessment' }
-        visit "/assessments/#{assessment.id}/employee_results"
       end
 
-      shared_examples 'filterable' do |field, value|
-        it "can filter the results by #{field}", js: true do
-          colour_bar = page.find("#test-section-number-#{employee_answer4.question.section.id}")
-          # This text is what you expect when you have 1 strongly agree response
-          # and 1 strongly disagree response.
-          expect(colour_bar).to have_css("#test-colour-bar", visible: :hidden, text: "100-50-50")
-
-          # Apply a filter.
-          click_button 'Filter results'
-          click_button field
-          check value
-          within ('.modal') do
-            click_button 'Filter results'
-          end
-
-          colour_bar = page.find("#test-section-number-#{employee_answer4.question.section.id}")
-          # Having filtered away the strongly disagree response, the colour bar
-          # shows only the strongly agree.
-          expect(colour_bar).to have_css("#test-colour-bar", visible: :hidden, text: "100-0-0")
+      context "with default minmum granularity set to 0" do
+        before do
+          Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+          visit "/assessments/#{assessment.id}/employee_results"
         end
-      end
 
-      it_should_behave_like 'filterable', 'Gender', 'Woman'
-      it_should_behave_like 'filterable', 'Sex', 'Female'
-      it_should_behave_like 'filterable', 'Ethnic Group', 'Chinese'
-      it_should_behave_like 'filterable', 'Sexuality', 'LGBTQ+'
-      it_should_behave_like 'filterable', 'Religion', 'Muslim'
-      it_should_behave_like 'filterable', 'Parental Status', 'Carer'
-      it_should_behave_like 'filterable', 'Disability', 'Yes'
-      it_should_behave_like 'filterable', 'Belief in Equal Opportunities', 'No'
+        shared_examples 'filterable' do |field, value|
+          it "can filter the results by #{field}", js: true do
+            colour_bar = page.find("#test-section-number-#{employee_answer4.question.section.id}")
+            # This text is what you expect when you have 1 strongly agree response
+            # and 1 strongly disagree response.
+            expect(colour_bar).to have_css("#test-colour-bar", visible: :hidden, text: "100-50-50")
+
+            # Apply a filter.
+            click_button 'Filter results'
+            click_button field
+            check value
+            within ('.modal') do
+              click_button 'Filter results'
+            end
+
+            colour_bar = page.find("#test-section-number-#{employee_answer4.question.section.id}")
+            # Having filtered away the strongly disagree response, the colour bar
+            # shows only the strongly agree.
+            expect(colour_bar).to have_css("#test-colour-bar", visible: :hidden, text: "100-0-0")
+          end
+        end
+
+        it_should_behave_like 'filterable', 'Gender', 'Woman'
+        it_should_behave_like 'filterable', 'Sex', 'Female'
+        it_should_behave_like 'filterable', 'Ethnic Group', 'Chinese'
+        it_should_behave_like 'filterable', 'Sexuality', 'LGBTQ+'
+        it_should_behave_like 'filterable', 'Religion', 'Muslim'
+        it_should_behave_like 'filterable', 'Parental Status', 'Carer'
+        it_should_behave_like 'filterable', 'Disability', 'Yes'
+        it_should_behave_like 'filterable', 'Belief in Equal Opportunities', 'No'
+      end
 
       context "if the minimum granularity is over 2" do
         let!(:original_minimum_granularity) { Rails.configuration.minimum_granularity }
 
         before do
           Rails.configuration.minimum_granularity = 3
+          Sidekiq::Testing.inline! { click_link 'Close Assessment' }
           visit "/assessments/#{assessment.id}/employee_results"
         end
 

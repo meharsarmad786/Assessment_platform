@@ -31,14 +31,18 @@ class AggregateAnswersWorker
           submissions.assessment_id,
           questions.id,
           likert_values.chosen_option,
-          employee_assessments.gender,
-          employee_assessments.sex,
-          employee_assessments.ethnic_group,
-          employee_assessments.sexuality,
-          employee_assessments.religion,
-          employee_assessments.parental_status,
-          employee_assessments.disability,
-          employee_assessments.belief_in_equal_opportunities
+          CUBE (
+            employee_assessments.gender,
+            employee_assessments.sex,
+            employee_assessments.ethnic_group,
+            employee_assessments.sexuality,
+            employee_assessments.religion,
+            employee_assessments.parental_status,
+            employee_assessments.disability,
+            employee_assessments.belief_in_equal_opportunities
+          )
+        HAVING
+          COUNT(*) > #{Rails.configuration.minimum_granularity}
       SQL
 
       ActiveRecord::Base.connection.execute(query)
