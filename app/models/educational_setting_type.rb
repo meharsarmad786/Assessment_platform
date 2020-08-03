@@ -2,6 +2,7 @@ class EducationalSettingType
 
   def self.names
     [
+      'Early years',
       'Primary',
       'Secondary',
       'Post16',
