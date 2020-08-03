@@ -3,8 +3,9 @@ require 'rails_helper'
 RSpec.describe 'Filling out a self-assessment', type: :feature do
   let!(:section) { FactoryBot.create(:section, :representative, :with_questions, number: 1)}
   let!(:section_2) { FactoryBot.create(:section, :representative, :with_questions, number: 2)}
-  let!(:assessment) { FactoryBot.create :assessment, :self_assessment_launched }
   let(:user) { FactoryBot.create :user, :confirmed }
+  let(:organisation) { FactoryBot.create :organisation, :complete_with_info, owner: user }
+  let!(:assessment) { FactoryBot.create :assessment, :self_assessment_launched }
 
   context 'without signing in' do
     scenario 'cannot launch a self assessment' do
@@ -15,13 +16,8 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
   end
 
   context 'as an organisation owner' do
-    let(:organisation_name) { FFaker::Company.name }
-    let(:industry) { Industry.names.sample }
-    let(:gender_pay_gap) { 0 }
-    let(:reason_for_signup) { FFaker::Company.catch_phrase }
-
     before do
-      assessment.organisation.update(owner: user)
+      assessment.update(organisation: organisation)
       sign_in user
       visit '/'
     end
@@ -31,68 +27,29 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
         click_link 'Complete self-assessment'
       end
 
-      context 'after submitting my organisation information' do
+      it 'shows me a section' do
+        expect(page).to have_content section.title
+        expect(page).to have_content('Yes')
+        expect(page).to have_content('In progress')
+        expect(page).to have_content('No') 
+        expect(page).to have_content("I don't know")
+      end
+
+      context 'if the user completes the self-assessement' do
         before do
-          fill_in 'organisation[name]', with: organisation_name
-          select industry, from: 'organisation_industry'
-          fill_in 'assessment[gender_pay_gap]', with: gender_pay_gap
-          fill_in 'organisation[reason_for_signup]', with: reason_for_signup
-          choose 'assessment_female_led_yes'
-          choose 'assessment_equal_leadership_yes'
-          choose 'assessment_equal_management_yes'
+          complete_self_assessment_section(section)
           click_button 'Next'
+          complete_self_assessment_section(section_2)
+          click_button 'Submit Assessment'
         end
 
-        it 'shows me a section' do
-          expect(page).to have_content section.title
-          expect(page).to have_content('Yes')
-          expect(page).to have_content('In progress')
-          expect(page).to have_content('No') 
-          expect(page).to have_content("I don't know")
+        scenario 'they are taken to the dashboard and shown a thank you message' do
+          expect(page).to have_content 'Thank you for completing your self-assessment'
+          expect(page).to have_current_path root_path
         end
 
-        context "if the user doesn't complete the form" do
-          scenario 'the user is prompted to complete the form' do
-            click_button 'Next'
-            expect(page).to have_content 'Please complete all the questions'
-            expect(page).to have_content section.title
-          end
-        end
-
-        context "if the user partially completes the form" do
-          scenario 'the user is prompted to complete the form' do
-            page.choose("answers_#{section.questions.first.id}_yes")
-            click_button 'Next'
-            expect(page).to have_content 'Please complete all the questions'
-            expect(page).to have_content section.title
-          end
-        end
-
-        context 'if the user completes the form' do
-          scenario 'they are taken to the next section' do
-            complete_self_assessment_section(section)
-            click_button 'Next'
-            expect(page).to have_content(section_2.title)
-            expect(page).to have_content(section_2.questions.first.title)
-          end
-        end
-
-        context 'if the user completes the self-assessement' do
-          before do
-            complete_self_assessment_section(section)
-            click_button 'Next'
-            complete_self_assessment_section(section_2)
-            click_button 'Submit Assessment'
-          end
-
-          scenario 'they are taken to the dashboard and shown a thank you message' do
-            expect(page).to have_content 'Thank you for completing your self-assessment'
-            expect(page).to have_current_path root_path
-          end
-
-          it 'closes the self-assessment phase automatically' do
-            expect(page).to have_link 'View full results'
-          end
+        it 'closes the self-assessment phase automatically' do
+          expect(page).to have_link 'View full results'
         end
       end
     end
@@ -108,11 +65,6 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
 
         it 'can see the location self-assessment widget on the dashboard' do
           expect(page).to have_content "#{locations.first.name} Self-Assessment"
-        end
-
-        it 'must fill in the organisation details first' do
-          click_link "Complete self-assessment"
-          expect(page).to have_content "Let's begin with some information about your organisation"
         end
 
         context 'if the organisation information is complete' do
