@@ -36,8 +36,14 @@ namespace :setup do
             survey: row['survey']
           )
         end
-        question_attributes = row.to_hash.slice('number', 'title', 'response_type', 'help')
-        current_section.questions.create! question_attributes
+        # All the easy stuff 
+        question = current_section.questions.new(row.to_hash.slice(
+          'number', 'title', 'response_type', 'help'
+        ))
+        if question.tick?
+          question.options = row['options'].split("\n").compact.map(&:strip)
+        end
+        question.save!
       end
       puts 'Survey questions imported'
     end

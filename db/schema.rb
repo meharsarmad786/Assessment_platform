@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_07_30_124331) do
+ActiveRecord::Schema.define(version: 2020_07_30_124707) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -79,6 +79,7 @@ ActiveRecord::Schema.define(version: 2020_07_30_124331) do
   create_table "employee_assessments", force: :cascade do |t|
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.integer "employee_id"
     t.integer "sex"
     t.integer "gender"
     t.integer "sexuality"
@@ -86,7 +87,6 @@ ActiveRecord::Schema.define(version: 2020_07_30_124331) do
     t.integer "parental_status"
     t.integer "disability"
     t.integer "belief_in_equal_opportunities"
-    t.integer "employee_id"
     t.integer "ethnic_group"
     t.index ["employee_id"], name: "index_employee_assessments_on_employee_id"
   end
@@ -179,6 +179,12 @@ ActiveRecord::Schema.define(version: 2020_07_30_124331) do
     t.index ["department_id"], name: "index_submissions_on_department_id"
     t.index ["location_id"], name: "index_submissions_on_location_id"
     t.index ["result_id", "result_type"], name: "index_submissions_on_result_id_and_result_type"
+  end
+
+  create_table "tick_values", force: :cascade do |t|
+    t.jsonb "options"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
   end
 
   create_table "users", force: :cascade do |t|
