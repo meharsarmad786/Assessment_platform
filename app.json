@@ -13,6 +13,10 @@
     "DEFAULT_URL_HOST": {
       "description": "Hostname where the app is located. If blank, tries to infer from Heroku app name",
       "required": false
+    },
+    "MINIMUM_GRANULARITY": {
+      "description": "This is the minimum number of respondents allowed after filtering the results.",
+      "required": false
     }
   },
   "formation": {
@@ -36,7 +40,8 @@
   "environments": {
     "review": {
       "env": {
-        "BALROG": "true"
+        "BALROG": "true",
+        "MINIMUM_GRANULARITY": 0
       },
       "scripts": {
         "postdeploy": "bundle exec rake bootstrap"
