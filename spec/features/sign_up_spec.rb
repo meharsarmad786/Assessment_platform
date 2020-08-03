@@ -113,8 +113,8 @@ RSpec.describe 'Signup', type: :feature, js: true do
     end
 
     it 'works' do
+      expect(page).to have_content 'Membership for all educational settings is £150 per setting annually.'
       fill_in 'num_of_respondents', with: 25
-      click_link 'Calculate'
       click_button 'Continue'
       expect(page).to have_content 'Great!'
       fill_in 'organisation_name', with: FFaker::Education.school
@@ -125,6 +125,5 @@ RSpec.describe 'Signup', type: :feature, js: true do
       expect(page).to have_content 'A message with a confirmation link has been sent to your email address. Please follow the link to activate your account'
       expect(current_path).to eq confirm_email_path
     end
-
   end
 end
