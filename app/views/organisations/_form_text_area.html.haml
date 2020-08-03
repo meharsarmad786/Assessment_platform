@@ -1,5 +1,5 @@
 = render 'form_field' do
-  = render 'form_field_label', form: form, field: field, label: label
+  = render 'form_field_label', form: form, field: field, label: local_assigns[:label]
   = render 'form_field_input' do
     = form.text_area field, required: true, rows: 2, class: "block bg-transparent w-full h-full text-sm md:text-base font-semibold p-2 md:px-4 text-left rounded-b-xmd md:rounded-l-none md:rounded-r-lg resize-none shadow-inner-field-left"
 

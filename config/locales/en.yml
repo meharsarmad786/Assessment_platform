@@ -84,6 +84,25 @@ en:
       heterosexual: Straight/Heterosexual
       lgbtq: LGBTQ+
       prefer_not_to_say: I'd prefer not to say
+  helpers:
+    label:
+      assessment:
+        equal_leadership:
+          business: This organisation has equal leadership i.e. the executive leadership level of this business is 50:50 male/female
+          school: This organisation is 50:50 in its leadership - SLT?
+        equal_management: This organisation has equal management i.e. the management level of this business is 50:50 male/female
+        female_led: This organisation is female led i.e. it has female CEO(s) or female founder(s)
+        gender_pay_gap: What is your gender pay gap?
+      organisation:
+        cluster_chain_or_mat: Are you part of a cluster, chain of organisations or MAT? Please include details
+        educational_setting_type: Which type of organisation is this educational setting?
+        industry: What industry is the organisation in?
+        student_body_makeup: Is your student body mixed or single-sex?
+        urn: What is your URN?
+        reason_for_signup:
+          business: Why has this organisation signed up to the GEC?
+          school: Why has this educational organisation signed up to the GEC?
+        website: What is your setting's website address?
   location:
     self_assessment_status:
       in_progress: in progress
