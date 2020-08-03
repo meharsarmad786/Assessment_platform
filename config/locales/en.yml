@@ -22,13 +22,13 @@ en:
 
   employee_assessment:
     belief_in_equal_opportunities:
-      no: No
+      'no': 'No'
       prefer_not_to_say: I'd prefer not to say
-      yes: Yes
+      'yes': 'Yes'
     disability:
-      no: No
+      'no': 'No'
       prefer_not_to_say: I'd prefer not to say
-      yes: Yes
+      'yes': 'Yes'
     ethnic_group:
       groups:
         asian: Asian / Asian British
@@ -91,10 +91,10 @@ en:
       unstarted: not started
   progress_value:
     chosen_option:
-      yes: Yes
-      in_progress: In progress
-      no: No
       dont_know: I don't know
+      in_progress: In progress
+      'no': 'No'
+      'yes': 'Yes'
   organisation:
     student_body_makeup:
       mixed_sex: Mixed sex
