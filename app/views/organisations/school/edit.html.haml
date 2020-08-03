@@ -18,9 +18,9 @@
         = render 'form_text_field', form: organisation_form, field: :urn, label: "What is your URN?"
 
         = render 'form_field' do
-          = render 'form_field_label', form: organisation_form, field: :education_setting_type, label: "Which type of organisation is this educational setting?"
+          = render 'form_field_label', form: organisation_form, field: :educational_setting_type, label: "Which type of organisation is this educational setting?"
           .flex-1.bg-grey-main-bg.rounded-b-xmd.md:rounded-l-none.md:rounded-r-lg.shadow-inner-field-left.pr-2.text-sm.md:text-base
-            = organisation_form.select :education_setting_type, options_for_select(@educational_setting_types),  { selected: @organisation.educational_setting_type.presence || "", disabled: "", prompt: "Select an educational setting type" }, { required: true, class: "bg-transparent h-full w-full py-2 px-1 md:px-4 text-left" }
+            = organisation_form.select :educational_setting_type, options_for_select(@educational_setting_types),  { selected: @organisation.educational_setting_type.presence || "", disabled: "", prompt: "Select an educational setting type" }, { required: true, class: "bg-transparent h-full w-full py-2 px-1 md:px-4 text-left" }
 
         = render 'form_text_field', form: organisation_form, field: :website, label: "What is your setting's website address?"
 

@@ -1,4 +1,10 @@
 en:
+  activerecord:
+    attributes:
+      organisation:
+        cluster_chain_or_mat: Cluster, chain of organisations or MAT
+        urn: URN
+
   dashboard:
     representatives:
       invited:

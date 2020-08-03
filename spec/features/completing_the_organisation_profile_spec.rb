@@ -65,7 +65,10 @@ RSpec.describe 'Completing the organisation profile', type: :feature do
     it 'can submit my school information' do
       click_link 'Complete profile'
       fill_in 'organisation_urn', with: '111111'
-      select educational_setting_type, from: 'organisation_education_setting_type'
+      select educational_setting_type, from: 'organisation_educational_setting_type'
+      fill_in 'organisation_website', with: FFaker::Internet.http_url
+      fill_in 'organisation_cluster_chain_or_mat', with: 'No'
+      choose 'organisation_student_body_makeup_mixed_sex'
       fill_in 'assessment[gender_pay_gap]', with: gender_pay_gap
       fill_in 'organisation[reason_for_signup]', with: reason_for_signup
       choose 'assessment_equal_leadership_false'
@@ -78,7 +81,7 @@ RSpec.describe 'Completing the organisation profile', type: :feature do
       scenario 'the widget is still on the dashboard' do
         click_link 'Complete profile'
         click_button 'Confirm'
-        expect(page).to have_content "Industry can't be blank"
+        expect(page).to have_content "Reason for signup can't be blank"
         visit "/"
         expect(page).to have_link 'Complete profile'
       end
