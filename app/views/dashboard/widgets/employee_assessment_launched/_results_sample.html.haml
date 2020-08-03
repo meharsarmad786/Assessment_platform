@@ -1,0 +1,6 @@
+= render 'dashboard/utility/card_container', classes: 'out-of-focus' do
+  %h2.font-semibold.text-lg.leading-tight.mb-4
+    Your results will appear here once you have closed the assessments
+  %ol
+    - @employee_assessments_sections.limit(5).each_with_index do |section|
+      = render 'dashboard/utility/single_result_sample', number: section.number, title: section.title

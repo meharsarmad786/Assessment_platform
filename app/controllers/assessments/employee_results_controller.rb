@@ -12,13 +12,26 @@ class Assessments::EmployeeResultsController < ApplicationController
       return
     end
 
+    @filter_fields = AggregatedAnswer.filterable_attributes
+
     # Build the filters
     filters = { assessment_id: @assessment.id }
-    filters[:gender] = params[:genders] if params[:genders].present?
+    @filter_fields.each do |field|
+      filters[field] = params[field] if params[field].present?
+    end
 
     # Fetch the aggregrated answers
     @agg_answers = AggregatedAnswer.where filters
     @agg_answers_overview = EmployeeAnswersOverview.new @agg_answers
+
+    # Stop the user filtering too granularly
+    unless @agg_answers.none?
+      # TODO: This is just temporary until we actually remove too-granular data
+      question_id = @agg_answers.first.question_id
+      answers_for_question = @agg_answers.select { |agg_answer| agg_answer.question_id == question_id }
+      total = answers_for_question.sum { |agg_answer| agg_answer.count }
+      @agg_answers = AggregatedAnswer.none if total < Rails.configuration.minimum_granularity
+    end
 
     # Fetch the sections
     @sections = Section.employee

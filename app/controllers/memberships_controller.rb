@@ -1,7 +1,9 @@
 # Responsible for capturing the number of new respondents and presenting the
 # cost to the user.
 class MembershipsController < ApplicationController
-  def new; end
+  def new
+    @organisation_type = params[:organisation_type]
+  end
   
   # This create doesn't actually create anything. It takes the
   # num_of_respondents and passes it to sign up view (Registrations#new).
@@ -21,7 +23,7 @@ class MembershipsController < ApplicationController
       return
     end
 
-    redirect_to new_user_registration_path(num_of_respondents: respondents)
+    redirect_to new_user_registration_path(num_of_respondents: respondents, organisation_type: params[:organisation_type])
   end
   
   # Custom path for estimating the cost of a GEC membership.

@@ -22,12 +22,18 @@ class EmployeeAssessments::AnswersController < ApplicationController
         current_answer.answer_value = LikertValue.create(chosen_option: answer["value"])
       end
 
-      current_answer.comment = answer["comment"]
+      current_answer.comment = answer["comment"] if answer['comment'].present?
 
       # TODO: One day we probably need to handle these errors properly, but
       # for now we'll just silently ignore it because you have to complete
       # all the questions anyway.
       current_answer.save
+    end
+
+    if params[:submit_action] == 'save'
+      flash[:notice] = 'Progress saved'
+      redirect_to employee_assessment_section_path(assessment, section.number)
+      return
     end
 
     unless submission.has_completed(section)
@@ -39,6 +45,8 @@ class EmployeeAssessments::AnswersController < ApplicationController
     if submission.is_completed?
       redirect_to edit_employee_assessment_path(assessment)
     else
+      # TODO: Confirm this behaviour is OK even if the user just clicked
+      # 'Save progress'
       redirect_to employee_assessment_section_path(assessment, section.number + 1) 
     end
   end

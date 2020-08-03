@@ -5,26 +5,40 @@ class AggregateAnswersWorker
     ActiveRecord::Base.transaction do
       # Create a load of AggregatedAnswers
       query = <<~SQL.squish
-        INSERT INTO aggregated_answers ( assessment_id, question_id, answer_value_chosen_option, gender, religion, count )
+        INSERT INTO aggregated_answers ( assessment_id, question_id, answer_value_chosen_option, gender, sex, ethnic_group, sexuality, religion, parental_status, disability, belief_in_equal_opportunities,  count )
         SELECT
           submissions.assessment_id,
           questions.id as question_id,
           likert_values.chosen_option as answer_value_value,
           employee_assessments.gender,
+          employee_assessments.sex,
+          employee_assessments.ethnic_group,
+          employee_assessments.sexuality,
           employee_assessments.religion,
+          employee_assessments.parental_status,
+          employee_assessments.disability,
+          employee_assessments.belief_in_equal_opportunities,
           COUNT(*)
         FROM submissions
         JOIN employee_assessments ON submissions.result_id = employee_assessments.id
         JOIN answers ON submissions.id = answers.submission_id
         JOIN questions ON answers.question_id = questions.id
         JOIN likert_values ON answers.answer_value_id = likert_values.id
-        WHERE submissions.assessment_id = #{assessment_id}
+        JOIN sections ON questions.section_id = sections.id
+        WHERE sections.survey = 0
+        AND submissions.assessment_id = #{assessment_id}
         GROUP BY
           submissions.assessment_id,
           questions.id,
           likert_values.chosen_option,
           employee_assessments.gender,
-          employee_assessments.religion
+          employee_assessments.sex,
+          employee_assessments.ethnic_group,
+          employee_assessments.sexuality,
+          employee_assessments.religion,
+          employee_assessments.parental_status,
+          employee_assessments.disability,
+          employee_assessments.belief_in_equal_opportunities
       SQL
 
       ActiveRecord::Base.connection.execute(query)

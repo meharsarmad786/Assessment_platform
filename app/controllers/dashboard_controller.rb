@@ -33,10 +33,10 @@ class DashboardController < ApplicationController
     # At this point, let's assume the user has an organisation...I think 
     # that's safe!
     Rails.logger.info "[Dashboard] User is an organisation owner"
-    organisation = current_user.owner_of
-    @assessment = organisation&.current_assessment
+    @organisation = current_user.owner_of
+    @assessment = @organisation&.current_assessment
 
-    if !organisation || !@assessment
+    if !@organisation || !@assessment
       # User is in an invalid state; you can't be a user without an
       # organisation and assessment; they get created on sign-up
       Rollbar.error 'User in an invalid state', user: current_user
@@ -46,8 +46,8 @@ class DashboardController < ApplicationController
 
     @self_assessment_launched = @assessment&.in_state? :self_assessment_launched
 
-    @locations = organisation.locations.includes(:submissions, :representative).order(name: :asc)
-    @representatives = organisation.representatives
+    @locations = @organisation.locations.includes(:submissions, :representative).order(name: :asc)
+    @representatives = @organisation.representatives
 
     if @self_assessment_launched && @representatives.any?
       # For displaying where the reps are at with filling in the assessment
@@ -72,7 +72,14 @@ class DashboardController < ApplicationController
     render 'dashboard/owners/self_assessment_closed' and return if @self_assessment_closed
 
     @employee_assessment_launched = @assessment&.in_state? :employee_assessment_launched
-    @new_magic_link_url = new_magic_link_url(current_user.owner_of)
+
+    if @employee_assessment_launched
+      @percentage_employees_submitted = @assessment.employee_assessments.submitted.count / @assessment.num_of_respondents.to_f
+      @launch_date = @assessment.last_transition.created_at
+      @new_magic_link_url = new_magic_link_url(current_user.owner_of)
+      @employee_assessments_sections = Section.employee.order(number: :asc)
+    end
+
     render 'dashboard/owners/employee_assessment_launched' and return if @employee_assessment_launched
 
     @employee_assessment_closed = @assessment&.in_state? :employee_assessment_closed
