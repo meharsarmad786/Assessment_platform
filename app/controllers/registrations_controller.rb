@@ -1,13 +1,14 @@
 class RegistrationsController < Devise::RegistrationsController
 
   def new
+    @num_of_respondents = params[:num_of_respondents].to_i
+    @organisation_type = params[:organisation_type]
+
     # In case someone tries to sign up by visiting '/users/sign_up', take them
     # back to the start. They have to choose what type of organisation they want
     # to sign up for!
-    redirect_to root_path and return unless params[:organisation_type].present?
+    redirect_to root_path and return unless @organisation_type.present?
 
-    @num_of_respondents = params[:num_of_respondents].to_i
-    @organisation_type = params[:organisation_type]
     if @num_of_respondents < 1
       # This check is to ensure that someone isn't messing with the query params
       flash[:alert] = "Please enter a number greater than 0 for the number of Employees"

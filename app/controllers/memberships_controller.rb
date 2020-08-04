@@ -3,6 +3,11 @@
 class MembershipsController < ApplicationController
   def new
     @organisation_type = params[:organisation_type]
+
+    # In case someone tries to sign up by visiting 'memberships/new', take them
+    # back to the start. They have to choose what type of organisation they want
+    # to sign up for!
+    redirect_to root_path and return unless @organisation_type.present?
   end
   
   # This create doesn't actually create anything. It takes the
