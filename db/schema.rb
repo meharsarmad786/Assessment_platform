@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_08_03_154039) do
+ActiveRecord::Schema.define(version: 2020_08_03_170720) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -21,7 +21,7 @@ ActiveRecord::Schema.define(version: 2020_08_03_154039) do
     t.integer "answer_value_chosen_option"
     t.integer "gender"
     t.integer "religion"
-    t.integer "count"
+    t.integer "num_of_responses"
     t.integer "sex"
     t.integer "ethnic_group"
     t.integer "sexuality"

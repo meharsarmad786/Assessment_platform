@@ -26,7 +26,7 @@ class AggregateAnswersWorker
         JOIN likert_values ON answers.answer_value_id = likert_values.id
         JOIN sections ON questions.section_id = sections.id
         WHERE sections.survey = 0
-        WHERE submissions.submitted_at IS NOT NULL
+        AND submissions.submitted_at IS NOT NULL
         AND submissions.assessment_id = #{assessment_id}
         GROUP BY
           submissions.assessment_id,
@@ -42,8 +42,6 @@ class AggregateAnswersWorker
             employee_assessments.disability,
             employee_assessments.belief_in_equal_opportunities
           )
-        HAVING
-          COUNT(*) > #{Rails.configuration.minimum_granularity}
       SQL
 
       ActiveRecord::Base.connection.execute(query)
