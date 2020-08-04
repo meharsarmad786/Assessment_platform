@@ -3,8 +3,8 @@ require 'rails_helper'
 RSpec.describe 'Providing organisation filters', type: :feature do
 
   let(:user) { FactoryBot.create :user, :confirmed }
-  let!(:section) { FactoryBot.create(:section, :representative, :with_questions, number: 1)}
-  let!(:section_2) { FactoryBot.create(:section, :representative, :with_questions, number: 2)}
+  let!(:section) { FactoryBot.create(:section, :representative_survey, :with_questions, number: 1)}
+  let!(:section_2) { FactoryBot.create(:section, :representative_survey, :with_questions, number: 2)}
   let!(:organisation) { FactoryBot.create :organisation, owner: user}
   let!(:assessment) { FactoryBot.create :assessment, organisation: organisation}
 
