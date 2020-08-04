@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.feature "Launching an assessment", type: :feature do
+RSpec.feature "Launching a business assessment", type: :feature do
   let(:user) { FactoryBot.create :user, :confirmed }
   let!(:organisation) { FactoryBot.create :organisation, owner: user}
   let!(:assessment) { FactoryBot.create :assessment, organisation: organisation}
