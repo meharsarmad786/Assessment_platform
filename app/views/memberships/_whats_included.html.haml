@@ -1,0 +1,14 @@
+.bg-grey-medium-bg.rounded-lg.text-left.py-4.px-6
+  .font-medium.mb-2 What's included:
+  .flex.flex-wrap.flex-row
+    .flex.flex-col{class: 'w-full md:w-1/2' }
+      = render 'bullet_point', text: "1 organisation Self Assessment"
+      = render 'bullet_point', text: "Intuitive dashboard"
+      = render 'bullet_point', text: "Advanced results filters"
+      = render 'bullet_point', text: "Members only networking, events & webinars"
+    .flex.flex-col{class: 'w-full md:w-1/2' }
+      = render 'bullet_point', text: "1 #{@organisation_type == 'school' ? 'Staff' : 'Employee'} Assessment"
+      = render 'bullet_point', text: "View and compare results"
+      = render 'bullet_point', text: "12 months access to our Equality, Diversity & Inclusion elearning suite"
+  .text-center
+    = link_to "Learn more", 'https://thegec.org/', class: 'font-medium text-purple-dark hover:font-bold'

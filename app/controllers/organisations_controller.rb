@@ -8,7 +8,12 @@ class OrganisationsController < ApplicationController
   # organisation and some other information (e.g. whether they are female led).
   def edit
     @total_sections = Section.where(survey: :representative).count
-    @industries = Industry.names
+    if @organisation.business?
+      @industries = Industry.names
+    else
+      @educational_setting_types = EducationalSettingType.names
+    end
+    render "organisations/#{@organisation.organisation_type}/edit"
   end
 
   # Simultaneously updates the organisation with its 'about' information, and
@@ -21,8 +26,12 @@ class OrganisationsController < ApplicationController
     else
       flash.now[:alert] = 'Please complete all the fields'
       # We need these in order to show the :edit template.
-      @industries = Industry.names
-      render :edit
+      if @organisation.business?
+        @industries = Industry.names
+      else
+        @educational_setting_types = EducationalSettingType.names
+      end
+      render "organisations/#{@organisation.organisation_type}/edit"
     end
   end
 
@@ -41,7 +50,10 @@ class OrganisationsController < ApplicationController
   end
 
   def organisation_params
-    params.require(:organisation).permit(:name, :industry, :reason_for_signup)
+    params.require(:organisation).permit(
+      :industry, :reason_for_signup, :urn, :educational_setting_type, :website,
+      :cluster_chain_or_mat, :student_body_makeup
+    )
   end
 
   def assessment_params
