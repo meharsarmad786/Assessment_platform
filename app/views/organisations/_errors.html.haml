@@ -1,0 +1,7 @@
+- if @assessment.errors.any? || @organisation.errors.any?
+  .bg-white.text-black.p-3.my-3.rounded-xmd.font-bold
+    %ul.list-disc.pl-5
+      - @assessment.errors.full_messages.each do |error|
+        %li= error
+      - @organisation.errors.full_messages.each do |error|
+        %li= error
