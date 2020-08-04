@@ -26,24 +26,46 @@ class SelfAssessmentOverview
       count	
   end	
 
-  # As above, but for a particular question	
-  def question_score_for(question, chosen_option)	
-    # Similar notes to above.	
+  def overall_flagged_for(section)
+  end
 
-    # I'm finding myself writing this a lot. This is because of our polymorphic	
-    # association (still worried that is going to cause us problems down the	
-    # line!); we have to be explicit about which table we want to join on to.	
-    value_join_clause = 'INNER JOIN progress_values ON answers.answer_value_id = progress_values.id'	
-    Answer.	
-      joins(:submission, :question).	
-      joins(value_join_clause).	
-      # Only these self assessments	
-      where(submissions: {result_id: @self_assessments}).	
-      # Only this option	
-      where(progress_values: {chosen_option: chosen_option}).	
-      # Only this question	
-      where(question: question).	
-      count	
-  end	
+  # As above, but for a particular question
+  def question_score_for(question, chosen_option)
+    # Similar notes to above.
+
+    # I'm finding myself writing this a lot. This is because of our polymorphic
+    # association (still worried that is going to cause us problems down the
+    # line!); we have to be explicit about which table we want to join on to.
+    value_join_clause = 'INNER JOIN progress_values ON answers.answer_value_id = progress_values.id'
+    Answer.
+      joins(:submission, :question).
+      joins(value_join_clause).
+      # Only these self assessments
+      where(submissions: {result_id: @self_assessments}).
+      # Only this option
+      where(progress_values: {chosen_option: chosen_option}).
+      # Only this question
+      where(question: question).
+      count
+  end
+
+  def question_flagged?(question)
+    # TODO: why doesn't this work when I use it in the query below?
+    flaggable_answer = question.reverse_score? ? 'yes' : 'no'
+
+    value_join_clause = 'INNER JOIN progress_values ON answers.answer_value_id = progress_values.id'
+
+    Answer.
+      joins(:submission, :question).
+      joins(value_join_clause).
+      # Only these self assessments
+      where(submissions: {result_id: @self_assessments}).
+      # Only NO answers!
+      where(progress_values: {chosen_option: ProgressValue.chosen_options['no']}).
+      # Only this question
+      where(question: question).
+      # For self-assessments, we flag any question that has negative answers.
+      any?
+  end
 
 end

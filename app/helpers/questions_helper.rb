@@ -12,4 +12,15 @@ module QuestionsHelper
 
     classes
   end
+
+  # Picks the colour for the flag indicator, based on whether a question is marked
+  # as 'Do now' or 'Do next'
+  def flag_colour_for(question)
+    if question.do_now?
+      'red'
+    elsif question.do_next?
+      'orange-dark'
+    end
+  end
+
 end
