@@ -1,14 +1,14 @@
 .bg-white.rounded-lg.shadow-results.my-4.relative{ data: { controller: 'comments' } }
   .px-2.md:px-0
-    %p.mr-3.md:mr-5.lg:mr-24.pt-3.md:pb-3.md:pl-4= question.title
+    %p.mr-3.md:mr-5.lg:mr-24.pt-3.pb-2.md:pb-3.md:pl-4= question.title
     -#
       Make sure we _get_ this field no matter what, so we process it as a
       submitted answer. Otherwise we skip over it. 
     = hidden_field_tag "answers[#{question.id}][_]", '1'
     .flex.flex-wrap.pb-4.grey-radio-button
       - question.options.each_with_index do |option, index|
-        %label.block{class: 'w-1/2'}
-          .flex.items-center.my-1.mx-4
+        %label.block{class: 'w-full lg:w-1/2'}
+          .flex.items-center.my-1.md:mx-4
             = check_box_tag "answers[#{question.id}][options][]", option, question.tick_value&.fetch(option, false) == 1, id: '', class: 'opacity-0 absolute'
             .radio-checked-purple.inline-block.rounded-full.h-4.w-4.md:h-6.md:w-6.bg-grey-main-bg.shadow-radio.sm.lg:shadow-radio.mr-2
             = option
