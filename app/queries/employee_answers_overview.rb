@@ -30,4 +30,20 @@ class EmployeeAnswersOverview
       .where(answer_value_chosen_option: chosen_option)
       .sum(:count)
   end
+
+  def question_flagged?(question)
+    # TODO: determine which answers are negative based on question.reverse_score?
+
+    negative_answers = @aggregated_answers
+      .where(question_id: question.id)
+      .where(answer_value_chosen_option: [0, 1])
+      .sum(:count)
+
+    total_answers = @aggregated_answers
+      .where(question_id: question.id)
+      .sum(:count)
+
+    # TODO: calculate this as a percentage for each gender
+    negative_answers.to_f / total_answers.to_f > 0.3
+  end
 end
