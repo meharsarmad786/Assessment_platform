@@ -3,13 +3,7 @@
     %h2.font-medium.text-base.sm:text-xl.md:text-2xl.lg:text-3xl.ml-2.text-white.pt-2.md:py-4.leading-tight
       Let's begin with some information about your organisation
 
-    - if @assessment.errors.any? || @organisation.errors.any?
-      .bg-white.text-black.p-3.my-3.rounded-xmd.font-bold
-        %ul.list-disc.pl-5
-          - @assessment.errors.full_messages.each do |error|
-            %li= error
-          - @organisation.errors.full_messages.each do |error|
-            %li= error
+  = render 'errors'
 
   = form_with model: @organisation, local: true do |organisation_form|
     = fields_for :assessment, @assessment do |assessment_form|

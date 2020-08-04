@@ -38,9 +38,9 @@ class Organisation < ApplicationRecord
   def about_information_complete?
     case organisation_type
     when 'business'
-      industry.present? && reason_for_signup.present?
+      [industry, reason_for_signup].all?(&:present?)
     when 'school'
-      urn.present? && educational_setting_type.present? && website.present? && cluster_chain_or_mat.present? && student_body_makeup.present? && reason_for_signup.present?
+      [urn, educational_setting_type, website, cluster_chain_or_mat, student_body_makeup, reason_for_signup].all?(&:present?)
     end
   end
 
