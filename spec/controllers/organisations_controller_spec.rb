@@ -5,13 +5,13 @@ RSpec.describe OrganisationsController do
   let!(:organisation) { FactoryBot.create :organisation }
   let!(:assessment) { FactoryBot.create :assessment, organisation: organisation }
   let!(:self_assessment) { FactoryBot.create :self_assessment, user: user }
-  let(:organisation_name) { FFaker::Company.name }
+  let(:reason_for_signup) { FFaker::Company.catch_phrase }
 
   let(:params) { {
     id: organisation.id,
     self_assessment_id: self_assessment.id,
     organisation: {
-      name: organisation_name
+      reason_for_signup: reason_for_signup
     },
     assessment: {
       gender_pay_gap: 10
@@ -40,7 +40,7 @@ RSpec.describe OrganisationsController do
       it 'shows an error if not all the fields are present' do
         patch :update, params: params
         expect(flash.alert).to include('Please complete all the fields')
-        expect(organisation.reload.name).to eq organisation_name
+        expect(organisation.reload.reason_for_signup).to eq reason_for_signup
       end
     end
   end
