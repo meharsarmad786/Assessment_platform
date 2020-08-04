@@ -2,4 +2,7 @@ class Question < ApplicationRecord
   belongs_to :section
   has_many :answers, dependent: :destroy
   enum response_type: { likert: 0, progress: 1, tick: 2 }
+
+  # Tickbox questions must have a set of options
+  validates_presence_of :options, if: :tick?
 end

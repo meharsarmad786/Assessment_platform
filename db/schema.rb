@@ -79,6 +79,7 @@ ActiveRecord::Schema.define(version: 2020_07_30_160757) do
   create_table "employee_assessments", force: :cascade do |t|
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.integer "employee_id"
     t.integer "sex"
     t.integer "gender"
     t.integer "sexuality"
@@ -86,7 +87,6 @@ ActiveRecord::Schema.define(version: 2020_07_30_160757) do
     t.integer "parental_status"
     t.integer "disability"
     t.integer "belief_in_equal_opportunities"
-    t.integer "employee_id"
     t.integer "ethnic_group"
     t.index ["employee_id"], name: "index_employee_assessments_on_employee_id"
   end
@@ -150,6 +150,7 @@ ActiveRecord::Schema.define(version: 2020_07_30_160757) do
     t.text "help"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.string "options", array: true
     t.index ["section_id"], name: "index_questions_on_section_id"
   end
 
@@ -183,6 +184,12 @@ ActiveRecord::Schema.define(version: 2020_07_30_160757) do
     t.index ["department_id"], name: "index_submissions_on_department_id"
     t.index ["location_id"], name: "index_submissions_on_location_id"
     t.index ["result_id", "result_type"], name: "index_submissions_on_result_id_and_result_type"
+  end
+
+  create_table "tick_values", force: :cascade do |t|
+    t.jsonb "options"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
   end
 
   create_table "users", force: :cascade do |t|

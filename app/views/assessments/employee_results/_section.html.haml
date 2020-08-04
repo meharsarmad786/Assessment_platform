@@ -20,7 +20,8 @@
 
 
   .hidden{ data: { target: 'results.details' }}
-    - section.questions.each do |question|
+    -# Render all the likert questions first.
+    - section.questions.likert.each do |question|
       .border-t.border-grey.border-solid.px-1.md:px-4.py-3{id: "test-question-#{question.id}"}
         .flex.justify-between.items-center
           .flex.items-center
@@ -37,3 +38,17 @@
             <!-- Placeholder div so the spacing matches up with the section results
             header, add the button back in when adding individual reps results -->
             %div.md:ml-10.w-4.md:w-8
+    -# Then the tickbox questions all grouped up.
+    - if section.questions.tick.any?
+      %table
+        %thead
+          %tr
+            %th      
+              - section.questions.tick.each do |question|
+                = question.title
+        %tbody
+          - section.questions.tick.first.options.each do |option|
+            %tr
+              %td= option
+              - section.questions.tick.each do |question|
+                %td Bar

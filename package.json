@@ -1,6 +1,7 @@
 {
   "name": "assessment_platform",
   "private": true,
+  "license": "Copyright 2020 The Gender Equality Collective",
   "dependencies": {
     "@rails/actioncable": "^6.0.0",
     "@rails/activestorage": "^6.0.0",
