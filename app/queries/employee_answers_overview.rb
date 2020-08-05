@@ -31,7 +31,17 @@ class EmployeeAnswersOverview
       .sum(:count)
   end
 
+  def overall_do_now_questions_flagged(section)
+    section.questions.count{ |q| q.do_now? && question_flagged?(q) }
+  end
+
+  def overall_do_next_questions_flagged(section)
+    section.questions.count{ |q| q.do_next? && question_flagged?(q) }
+  end
+
   def question_flagged?(question)
+    return false unless question.do_now? || question.do_next?
+
     # TODO: determine which answers are negative based on question.reverse_score?
 
     negative_answers = @aggregated_answers
@@ -46,4 +56,5 @@ class EmployeeAnswersOverview
     # TODO: calculate this as a percentage for each gender
     negative_answers.to_f / total_answers.to_f > 0.3
   end
+
 end

@@ -26,7 +26,12 @@ class SelfAssessmentOverview
       count	
   end	
 
-  def overall_flagged_for(section)
+  def overall_do_now_questions_flagged(section)
+    section.questions.count{ |q| q.do_now? && question_flagged?(q) }
+  end
+
+  def overall_do_next_questions_flagged(section)
+    section.questions.count{ |q| q.do_next? && question_flagged?(q) }
   end
 
   # As above, but for a particular question

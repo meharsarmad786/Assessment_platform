@@ -9,13 +9,10 @@
         @apply bg-black;
       }
 
-      svg {
+      .expand-button {
         // Flip the arrow
         transform: scaleY(-1);
-
-        path {
-          fill: #000;
-        }
+        @apply text-black;
       }
     }
   }

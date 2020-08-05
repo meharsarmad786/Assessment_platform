@@ -3,8 +3,13 @@
     .flex.items-center
       .w-5.md:w-7.text-right
         %span.section-number.inline-block.w-5.h-5.md:w-7.md:h-7.p-px.text-center.rounded-full.bg-grey-main.text-white.font-semibold.text-xs.md:text-sm.font-number.lg:leading-7= section[:number]
-      %p.mr-3.ml-2.md:ml-3.md:mr-8.text-xs.md:text-base.leading-tight
+      %p.mr-3.ml-2.md:mx-3.text-xs.md:text-base.leading-tight
         = section.title
+        .flex
+          - if @agg_answers_overview.overall_do_now_questions_flagged(section) > 0
+            = render 'assessments/section_flag', do_now: true, count: @agg_answers_overview.overall_do_now_questions_flagged(section)
+          - if @agg_answers_overview.overall_do_next_questions_flagged(section) > 0
+            = render 'assessments/section_flag', do_now: false, count: @agg_answers_overview.overall_do_next_questions_flagged(section)
 
     .flex.items-center
       -# Philip asked this dot to be hidden for the demo
@@ -12,12 +17,8 @@
       %div{ id: "test-section-number-#{section.id}" }
         = render 'score_bar', **colour_bar(section, @agg_answers_overview)
 
-      %button.ml-1.md:ml-5.w-4.md:w-8{ aria: { label: 'Expand question scores' }, data: {action: 'click->results#expandDetails' } }
-        .hidden.md:block
-          = render 'assessments/down_arrow', fill: '#D4D4D4', width: '1.5rem', height: '1.5rem'
-        .md:hidden
-          = render 'assessments/down_arrow', fill: '#D4D4D4', width: '1rem', height: '1rem'
-
+      %button.expand-button.ml-1.md:ml-5.w-4.md:w-6.text-grey-light{ aria: { label: 'Expand question scores' }, data: {action: 'click->results#expandDetails' } }
+        = inline_svg_tag('icons/arrow-down', class: 'w-4 h-4 md:w-6 md:h-6 fill-current')
 
   .hidden{ data: { target: 'results.details' }}
     -# Render all the likert questions first.
@@ -27,8 +28,8 @@
           .flex.items-center
             .w-5.md:w-6
               - if (question.do_now? || question.do_next?) && @agg_answers_overview.question_flagged?(question)
-                .w-5.h-5.md:w-6.md:h-6.rounded-full{class: "bg-#{flag_colour_for(question)}"}
-                  = inline_svg_tag 'icons/flag'
+                .flex.items-center.justify-center.w-5.h-5.md:w-6.md:h-6.rounded-full{class: "bg-#{flag_colour_for(question)}"}
+                  = inline_svg_tag 'icons/flag', class: 'w-4 md:w-5'
               - else
                 -# This is just so the distance from the edge stays the same for non-flagged questions.
                 .w-5.h-5.md:w-6.md:h-6
