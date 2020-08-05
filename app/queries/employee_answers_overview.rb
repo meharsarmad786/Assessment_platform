@@ -57,4 +57,30 @@ class EmployeeAnswersOverview
     negative_answers.to_f / total_answers.to_f > 0.3
   end
 
+  def question_flag_percentages_for(question)
+    return false unless question.do_now? || question.do_next?
+
+    results = []
+
+    EmployeeAssessment.genders.each do |gender, value|
+      negative_answers = @aggregated_answers
+        .where(question_id: question.id)
+        .where(gender: value)
+        .where(answer_value_chosen_option: [0, 1])
+        .sum(:count)
+
+      total_answers = @aggregated_answers
+        .where(question_id: question.id)
+        .where(gender: value)
+        .sum(:count)
+
+      if negative_answers > 0
+        results.append({
+          gender => negative_answers / total_answers
+        })
+      end
+    end
+
+    results
+  end
 end
