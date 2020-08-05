@@ -11,21 +11,30 @@
 // the label we colour in, in others we use the .radio-checked-purple class
 // because the label is elsewhere on the page.
 .grey-radio-button {
-  input[type="radio"]:checked {
+  input[type="radio"]:checked, input[type='checkbox']:checked {
     + label, + .radio-checked-purple {
       @apply bg-purple-dark shadow-inner-radio;
     }
   }
 
-  input[type="radio"]:focus:not(:checked) {
+  input[type="radio"]:focus:not(:checked), input[type='checkbox']:focus:not(:checked) {
     + label, + .radio-checked-purple {
         @apply bg-grey-main;
     }
   }
 
-  input[type="radio"]:checked:focus {
+  input[type="radio"]:checked:focus, input[type="checkbox"]:checked:focus {
     + label, + .radio-checked-purple {
       @apply bg-purple-darker;
+    }
+  }
+
+  // For tickbox questions on employee surveys, I'd like to act like the
+  // checkbox is being hovered when any of the label is hovered. Not sure if 
+  // this will affect others too?
+  label:hover {
+    .radio-checked-purple {
+      @apply bg-grey-main;
     }
   }
 }

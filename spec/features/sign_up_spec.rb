@@ -38,10 +38,10 @@ RSpec.describe 'Signup', type: :feature, js: true do
       expect(page).to have_content 'Great!'
     end
 
-    it 'I cannot directly visit the sing up page without a num_of_respondents query param' do
-      visit  '/users/sign_up'
+    it 'I cannot directly visit the sign up page' do
+      visit '/users/sign_up'
       expect(page).to_not have_content "Before you can make payment we need to set up your organisation's account."
-      expect(page).to have_content 'How much will membership cost?'
+      expect(page).to have_content 'Ready to jump in?'
     end
 
     context 'by signing up' do

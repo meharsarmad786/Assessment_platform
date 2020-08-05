@@ -11,7 +11,7 @@
 
   = form_with model: @assessment, url: memberships_path, class: 'text-sm md:text-base', data: {controller: 'membership-cost'}  do |form|
     = hidden_field_tag :organisation_type, @organisation_type
-    = number_field_tag :num_of_respondents, nil, required: true, min: 1, placeholder: 1, class: "rounded-xmd bg-white shadow-inner py-3 text-3xl text-center font-number mb-3 w-40"
+    = number_field_tag :num_of_respondents, nil, required: true, min: 1, placeholder: "e.g. 10", class: "rounded-xmd bg-white shadow-inner py-3 text-3xl text-center font-number mb-3 w-40"
 
     = render 'whats_included'
 

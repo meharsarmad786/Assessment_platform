@@ -129,6 +129,11 @@ ActiveRecord::Schema.define(version: 2020_08_03_170720) do
     t.boolean "has_locations", default: false
     t.boolean "has_departments"
     t.integer "organisation_type", null: false
+    t.string "urn"
+    t.string "educational_setting_type"
+    t.string "website"
+    t.string "cluster_chain_or_mat"
+    t.integer "student_body_makeup"
     t.index ["owner_id"], name: "index_organisations_on_owner_id"
   end
 
@@ -146,6 +151,7 @@ ActiveRecord::Schema.define(version: 2020_08_03_170720) do
     t.text "help"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.string "options", array: true
     t.index ["section_id"], name: "index_questions_on_section_id"
   end
 
@@ -179,6 +185,12 @@ ActiveRecord::Schema.define(version: 2020_08_03_170720) do
     t.index ["department_id"], name: "index_submissions_on_department_id"
     t.index ["location_id"], name: "index_submissions_on_location_id"
     t.index ["result_id", "result_type"], name: "index_submissions_on_result_id_and_result_type"
+  end
+
+  create_table "tick_values", force: :cascade do |t|
+    t.jsonb "options"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
   end
 
   create_table "users", force: :cascade do |t|

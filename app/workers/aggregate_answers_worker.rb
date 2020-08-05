@@ -3,7 +3,7 @@ class AggregateAnswersWorker
 
   def perform(assessment_id)
     ActiveRecord::Base.transaction do
-      # Create a load of AggregatedAnswers
+      # Create a load of AggregatedAnswers for likert answers
       query = <<~SQL.squish
         INSERT INTO aggregated_answers ( assessment_id, question_id, answer_value_chosen_option, gender, sex, ethnic_group, sexuality, religion, parental_status, disability, belief_in_equal_opportunities, num_of_responses )
         SELECT
@@ -28,6 +28,7 @@ class AggregateAnswersWorker
         WHERE sections.survey = 0
         AND submissions.submitted_at IS NOT NULL
         AND submissions.assessment_id = #{assessment_id}
+        AND answers.answer_value_type = 'LikertValue'
         GROUP BY
           submissions.assessment_id,
           questions.id,

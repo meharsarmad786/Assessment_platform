@@ -5,6 +5,10 @@ FactoryBot.define do
     name { FFaker::Company.name }
     organisation_type { :business }
 
+    trait :school do
+      organisation_type { :school }
+    end
+
     trait :complete_with_info do
       industry { Industry.names.sample }
       reason_for_signup { FFaker::Company.catch_phrase }

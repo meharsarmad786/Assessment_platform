@@ -8,8 +8,8 @@ RSpec.describe 'Completing the Employee Assessment' do
     let(:email) { FFaker::Internet.email }
     let(:assessment) { create(:assessment) }
     let(:organisation) { assessment.organisation }
-    let!(:section) { FactoryBot.create(:section, :employee, :with_questions, number: 1)}
-    let!(:section_2) { FactoryBot.create(:section, :employee, :with_questions, number: 2)}
+    let!(:section) { FactoryBot.create(:section, :employee_survey, :with_questions, number: 1)}
+    let!(:section_2) { FactoryBot.create(:section, :employee_survey, :with_questions, number: 2)}
 
     # DB setup order is important in these tests, but the starting journey is
     # the same.
