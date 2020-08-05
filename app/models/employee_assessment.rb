@@ -30,10 +30,6 @@ class EmployeeAssessment < Result
 
   belongs_to :employee
 
-  validates_presence_of :sex, :gender, :sexuality, :religion, :parental_status,
-    :disability, :belief_in_equal_opportunities, :ethnic_group,
-    if: -> { submission&.submitted_at }
-
   def survey_type; :employee; end
 
 end
