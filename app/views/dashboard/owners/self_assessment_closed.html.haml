@@ -14,5 +14,5 @@
 
     %div
       = render 'dashboard/widgets/launch_employee_assessment', active: (@assessment.organisation.about_information_complete? && @assessment.gender_information_complete?)
-
+      = render 'dashboard/widgets/membership_badge'
       = render 'dashboard/widgets/resources_sample'
