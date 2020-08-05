@@ -17,7 +17,7 @@ class Assessments::EmployeeResultsController < ApplicationController
     # Build the filters
     filters = { assessment_id: @assessment.id }
     @filter_fields.each do |field|
-      filters[field] = params[field].presence
+      filters[field] = params[field] if params[field].present?
     end
 
     # Fetch the aggregrated answers
