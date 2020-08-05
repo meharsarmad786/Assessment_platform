@@ -26,13 +26,12 @@
   .grid.md:grid-cols-2.gap-1.items-center
     .leading-tight
       %h2.title.text-5xl.md:w-64{class: title_colour } You did it!
-      .font-semibold.text-2xl.md:w-64{class: award_text_colour }= award_text
-      %br
+      .font-semibold.text-2xl.mb-2.lg:w-48.xl:w-64{class: award_text_colour }= award_text
       %p.text-sm.md:text-base Click below to find out more on your mark and download assets
       %div.text-center.md:hidden
         .inline-block.mt-4.mx-auto.rounded-full.shadow-emboss-light-bg
           = badge
-      .text-center.md:text-left
+      .text-center.md:text-left.w-64.m-auto
         = link_to nil, class: 'button white small mt-6 text-sm md:text-base shadow-emboss-light-bg p-5' do
           Your mark explained
           = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
