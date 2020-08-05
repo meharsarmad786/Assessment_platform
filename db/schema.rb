@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_07_29_150611) do
+ActiveRecord::Schema.define(version: 2020_08_03_154039) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -65,6 +65,7 @@ ActiveRecord::Schema.define(version: 2020_07_29_150611) do
     t.boolean "female_led"
     t.boolean "equal_leadership"
     t.boolean "equal_management"
+    t.integer "grade"
     t.index ["organisation_id"], name: "index_assessments_on_organisation_id"
   end
 

@@ -1,0 +1,41 @@
+- if @assessment.grade < 60
+  - background = 'bg-red-score'
+  - title_colour = 'text-white'
+  - award_text = 'You can now display your GEC membership Mark for 2020'
+  - award_text_colour = 'text-white'
+  - badge = image_tag 'badges/gec-official-member-badge.png', alt: 'GEC official member badge', class: 'w-40 md:w-full'
+- elsif @assessment.grade < 70
+  - background = 'bg-pink'
+  - title_colour = 'text-green'
+  - award_text = 'You have been awarded a PASS for 2020'
+  - award_text_colour = 'text-green'
+  - badge = image_tag 'badges/gec-grade-pass-badge.png', alt: 'GEC official member badge', class: 'w-40 md:w-full'
+- elsif @assessment.grade < 80
+  - background = 'bg-yellow-dark'
+  - title_colour = 'text-blue-dark-sky'
+  - award_text = 'You have been awarded a MERIT for 2020'
+  - award_text_colour = 'text-blue-dark-sky'
+  - badge = image_tag 'badges/gec-grade-merit-badge.png', alt: 'GEC official member badge', class: 'w-40 md:w-full'
+- else
+  - background = 'bg-blue-dark-sky'
+  - title_colour = 'text-yellow-dark'
+  - award_text = 'You have been awarded a DISTINCTION for 2020'
+  - award_text_colour = 'text-white'
+  - badge = image_tag 'badges/gec-grade-distinction-badge.png', alt: 'GEC official member badge', class: 'w-40 md:w-full'
+= render 'dashboard/utility/card_container', classes: background do
+  .grid.md:grid-cols-2.gap-1.items-center
+    .leading-tight
+      %h2.title.text-5xl.md:w-64{class: title_colour } You did it!
+      .font-semibold.text-2xl.md:w-64{class: award_text_colour }= award_text
+      %br
+      %p.text-sm.md:text-base Click below to find out more on your mark and download assets
+      %div.text-center.md:hidden
+        .inline-block.mt-4.mx-auto.rounded-full.shadow-emboss-light-bg
+          = badge
+      .text-center.md:text-left
+        = link_to nil, class: 'button white small mt-6 text-sm md:text-base shadow-emboss-light-bg p-5' do
+          Your mark explained
+          = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
+
+    .hidden.md:block.md:ml-6.mx-auto.rounded-full.shadow-emboss-light-bg
+      = badge
