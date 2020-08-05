@@ -1,7 +1,7 @@
-.bg-white.rounded-lg.shadow-results.my-4.relative{ data: { controller: 'comments' } }
+.bg-white.rounded-lg.shadow-results.mb-2.md:mx-0.md:my-4.relative{ data: { controller: 'comments' } }
   .md:flex.md:justify-between.items-center.px-2.md:px-0
-    %p.mr-3.md:mr-5.lg:mr-24.pt-3.md:pb-3.md:pl-4= question.title
-    .flex.justify-between.items-end.relative.px-2.md:px-0.pb-3.md:pb-0
+    %p.mr-3.md:mr-5.lg:mr-24.pt-3.md:pb-3.md:pl-4.font-medium.leading-tight= question.title
+    .flex.justify-between.items-end.relative.md:px-0.py-3.md:py-0
       %div.flex-grow
         .md:hidden.flex.justify-between.mb-2
           = render 'likert_label', text: 'Strongly disagree'
@@ -13,10 +13,10 @@
             = render 'likert_label', text: 'Strongly disagree'
 
           - LikertValue.chosen_options.each do |option, value|
-            = label_tag nil, '', class: 'w-7 h-7 md:w-6 md:h-6 lg:w-8 lg:h-8 rounded-full bg-purple-dark shadow-inner-radio mx-1 cursor-pointer' do
+            = label_tag nil, '', class: 'w-8 h-8 md:w-6 md:h-6 lg:w-8 lg:h-8 rounded-full bg-purple-dark shadow-inner-radio mx-1 cursor-pointer' do
               = radio_button_tag "answers[#{question.id}][value]", option, value == question.likert_value, class: 'opacity-0 absolute'
               .items-center.h-full.hidden.selector
-                .w-4.h-4.md:w-4.md:h-4.lg:w-5.lg:h-5.bg-white.rounded-full.mx-auto.shadow-radio
+                .w-5.h-5.md:w-4.md:h-4.lg:w-5.lg:h-5.bg-white.rounded-full.mx-auto.shadow-radio
 
           .hidden.md:block
             = render 'likert_label', text: 'Strongly agree'

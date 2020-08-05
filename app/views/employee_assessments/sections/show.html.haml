@@ -4,8 +4,11 @@
 - content_for :header_content do
   = render 'progress_header', total_sections: @sections, current_section_number: @current_section.number
 
+- content_for :section_title do
+  = @current_section.title
+
 - content_for :questions_content do
-  %h2.title.text-lg.md:text-lg.lg:text-xl.mb-6= @current_section.title
+  %h2.title.text-lg.md:text-lg.lg:text-xl.mb-6.hidden.md:block= @current_section.title
 
   = form_with url: employee_assessment_answers_url, method: "post", local: true do
     = hidden_field_tag :section_number, @current_section.number
@@ -18,7 +21,7 @@
         = render 'tick_question', question: question
 
 
-    .flex.justify-between.align-center
+    .flex.justify-between.align-center.mt-5.mb-3.md:my-0
       = render 'components/save_progress_button'
       = render 'components/submit_button' do
         Continue
