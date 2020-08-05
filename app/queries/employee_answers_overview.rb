@@ -17,7 +17,7 @@ class EmployeeAnswersOverview
       .joins(:question)
       .where(questions: {section_id: section.id})
       .where(answer_value_chosen_option: chosen_option)
-      .sum(:count)
+      .sum(:num_of_responses)
   end
 
   # As above, but for a particular question
@@ -28,6 +28,6 @@ class EmployeeAnswersOverview
     @aggregated_answers
       .where(question_id: question.id)
       .where(answer_value_chosen_option: chosen_option)
-      .sum(:count)
+      .sum(:num_of_responses)
   end
 end

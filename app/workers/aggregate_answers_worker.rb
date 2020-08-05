@@ -5,7 +5,7 @@ class AggregateAnswersWorker
     ActiveRecord::Base.transaction do
       # Create a load of AggregatedAnswers for likert answers
       query = <<~SQL.squish
-        INSERT INTO aggregated_answers ( assessment_id, question_id, answer_value_chosen_option, gender, sex, ethnic_group, sexuality, religion, parental_status, disability, belief_in_equal_opportunities,  count )
+        INSERT INTO aggregated_answers ( assessment_id, question_id, answer_value_chosen_option, gender, sex, ethnic_group, sexuality, religion, parental_status, disability, belief_in_equal_opportunities, num_of_responses )
         SELECT
           submissions.assessment_id,
           questions.id as question_id,
@@ -18,7 +18,7 @@ class AggregateAnswersWorker
           employee_assessments.parental_status,
           employee_assessments.disability,
           employee_assessments.belief_in_equal_opportunities,
-          COUNT(*)
+          COUNT(*) as num_of_responses
         FROM submissions
         JOIN employee_assessments ON submissions.result_id = employee_assessments.id
         JOIN answers ON submissions.id = answers.submission_id
@@ -26,6 +26,7 @@ class AggregateAnswersWorker
         JOIN likert_values ON answers.answer_value_id = likert_values.id
         JOIN sections ON questions.section_id = sections.id
         WHERE sections.survey = 0
+        AND submissions.submitted_at IS NOT NULL
         AND submissions.assessment_id = #{assessment_id}
         AND answers.answer_value_type = 'LikertValue'
         GROUP BY
@@ -42,8 +43,6 @@ class AggregateAnswersWorker
             employee_assessments.disability,
             employee_assessments.belief_in_equal_opportunities
           )
-        HAVING
-          COUNT(*) > #{Rails.configuration.minimum_granularity}
       SQL
 
       ActiveRecord::Base.connection.execute(query)

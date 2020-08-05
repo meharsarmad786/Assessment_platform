@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_07_30_160757) do
+ActiveRecord::Schema.define(version: 2020_08_03_170720) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -21,7 +21,7 @@ ActiveRecord::Schema.define(version: 2020_07_30_160757) do
     t.integer "answer_value_chosen_option"
     t.integer "gender"
     t.integer "religion"
-    t.integer "count"
+    t.integer "num_of_responses"
     t.integer "sex"
     t.integer "ethnic_group"
     t.integer "sexuality"
@@ -65,6 +65,7 @@ ActiveRecord::Schema.define(version: 2020_07_30_160757) do
     t.boolean "female_led"
     t.boolean "equal_leadership"
     t.boolean "equal_management"
+    t.integer "grade"
     t.index ["organisation_id"], name: "index_assessments_on_organisation_id"
   end
 
@@ -79,7 +80,6 @@ ActiveRecord::Schema.define(version: 2020_07_30_160757) do
   create_table "employee_assessments", force: :cascade do |t|
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.integer "employee_id"
     t.integer "sex"
     t.integer "gender"
     t.integer "sexuality"
@@ -87,6 +87,7 @@ ActiveRecord::Schema.define(version: 2020_07_30_160757) do
     t.integer "parental_status"
     t.integer "disability"
     t.integer "belief_in_equal_opportunities"
+    t.integer "employee_id"
     t.integer "ethnic_group"
     t.index ["employee_id"], name: "index_employee_assessments_on_employee_id"
   end

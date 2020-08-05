@@ -96,10 +96,10 @@ RSpec.describe AggregateAnswersWorker, type: :worker do
         }.from(0).to(256)
       end
 
-      it 'each AggregatedAnswer should have a count of 2' do
+      it 'each AggregatedAnswer should have a num_of_responses of 2' do
         subject.perform(assessment.id)
         agg_answer = AggregatedAnswer.find_by(assessment_id: assessment.id)
-        expect(agg_answer.count).to eq 2
+        expect(agg_answer.num_of_responses).to eq 2
       end
     end
 
@@ -120,7 +120,7 @@ RSpec.describe AggregateAnswersWorker, type: :worker do
         # That record will have a `count` of 2.
       end
 
-      it 'all but the "all-nulls" AggregatedAnswer should have a count of 1' do
+      it 'all but the "all-nulls" AggregatedAnswer should have a num_of_responses of 1' do
         subject.perform(assessment.id)
         agg_answer = AggregatedAnswer.find_by({
           assessment_id: assessment.id,
@@ -133,10 +133,10 @@ RSpec.describe AggregateAnswersWorker, type: :worker do
           belief_in_equal_opportunities: 0,
           ethnic_group: 0
         })
-        expect(agg_answer.count).to eq 1
+        expect(agg_answer.num_of_responses).to eq 1
       end
 
-      it 'the "all-nulls" AggregatedAnswer should have a count of 2' do
+      it 'the "all-nulls" AggregatedAnswer should have a num_of_responses of 2' do
         subject.perform(assessment.id)
         agg_answer = AggregatedAnswer.find_by({
           assessment_id: assessment.id,
@@ -149,7 +149,7 @@ RSpec.describe AggregateAnswersWorker, type: :worker do
           belief_in_equal_opportunities: nil,
           ethnic_group: nil
         })
-        expect(agg_answer.count).to eq 2
+        expect(agg_answer.num_of_responses).to eq 2
       end
     end
 
