@@ -32,29 +32,45 @@ class EmployeeAnswersOverview
   end
 
   def overall_do_now_questions_flagged(section)
-    section.questions.count{ |q| q.do_now? && question_flagged?(q) }
+    # Returns negative_answers and total_answers per question
+    query = <<-SQL.squish
+      SELECT
+        question_id AS id,
+        SUM(CASE WHEN answer_value_chosen_option IN (0, 1) THEN num_of_responses ELSE 0 END) AS negative_answers,
+        SUM(num_of_responses) AS total_answers
+      FROM
+        aggregated_answers
+        JOIN questions ON question_id = questions.id
+        JOIN sections ON questions.section_id = sections.id
+      WHERE assessment_id = 1
+        AND questions.do_now IS TRUE
+      GROUP BY question_id
+    SQL
+
+    ActiveRecord::Base.connection.exec_query(query).count do |question|
+      (question['negative_answers'].to_f / question['total_answers']) > 0.3
+    end
   end
 
   def overall_do_next_questions_flagged(section)
-    section.questions.count{ |q| q.do_next? && question_flagged?(q) }
-  end
+    # As above
+    query = <<-SQL.squish
+      SELECT
+        question_id AS id,
+        SUM(CASE WHEN answer_value_chosen_option IN (0, 1) THEN num_of_responses ELSE 0 END) AS negative_answers,
+        SUM(num_of_responses) AS total_answers
+      FROM
+        aggregated_answers
+        JOIN questions ON question_id = questions.id
+        JOIN sections ON questions.section_id = sections.id
+      WHERE assessment_id = 1
+        AND questions.do_next IS TRUE
+      GROUP BY question_id
+    SQL
 
-  def question_flagged?(question)
-    return false unless question.do_now? || question.do_next?
-
-    # TODO: determine which answers are negative based on question.reverse_score?
-
-    negative_answers = @aggregated_answers
-      .where(question_id: question.id)
-      .where(answer_value_chosen_option: [0, 1])
-      .sum(:count)
-
-    total_answers = @aggregated_answers
-      .where(question_id: question.id)
-      .sum(:count)
-
-    # TODO: calculate this as a percentage for each gender
-    negative_answers.to_f / total_answers.to_f > 0.3
+    ActiveRecord::Base.connection.exec_query(query).count do |question|
+      (question['negative_answers'].to_f / question['total_answers']) > 0.3
+    end
   end
 
   def question_flag_percentages_for(question)
@@ -67,12 +83,12 @@ class EmployeeAnswersOverview
         .where(question_id: question.id)
         .where(gender: value)
         .where(answer_value_chosen_option: [0, 1])
-        .sum(:count)
+        .sum(:num_of_responses)
 
       total_answers = @aggregated_answers
         .where(question_id: question.id)
         .where(gender: value)
-        .sum(:count)
+        .sum(:num_of_responses)
 
       if negative_answers > 0
         results.append({
