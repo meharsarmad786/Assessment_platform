@@ -1,4 +1,4 @@
 .ml-auto.grey-radio-button
   = label_tag "answers_#{i}_#{value}", '', class: 'inline-block rounded-full h-8 w-8 bg-grey-main-bg shadow-radio cursor-pointer' do
-    = radio_button_tag "answers[#{i}]", value, selected, class: 'opacity-0 absolute'
+    = radio_button_tag "answers[#{i}]", value, selected, class: 'cursor-pointer opacity-0 absolute'
     .radio-checked-purple.w-8.h-8.rounded-full
