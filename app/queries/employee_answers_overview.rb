@@ -53,6 +53,8 @@ class EmployeeAnswersOverview
   end
 
   private
+  # Takes a LikertValue chosen_option enum value and returns the matching enum
+  # value for questions where reverse_score is True.
   def opposite_option(chosen_option)
     (LikertValue.chosen_options.count - 1) - chosen_option
   end
