@@ -23,7 +23,7 @@
 
   .hidden{ data: { target: 'results.details' }}
     -# Render all the likert questions first.
-    - section.questions.likert.each do |question|
+    - section.questions.order(number: :asc).likert.each do |question|
       .border-t.border-grey.border-solid.px-1.md:px-4.py-3{id: "test-question-#{question.id}"}
         .flex.justify-between.items-center
           .flex.items-center
