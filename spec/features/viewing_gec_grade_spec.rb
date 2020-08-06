@@ -58,8 +58,7 @@ RSpec.describe 'Viewing GEC grade', type: :feature do
       context 'with only positive answers' do
         let!(:answer) { create(:answer, :likert) }
         before do
-          answer.submission.update(assessment: assessment)
-          answer.submission.update(submitted_at: Time.now)
+          answer.submission.update!(assessment: assessment, submitted_at: Time.now)
           answer.answer_value.update!(chosen_option: :agree)
           visit '/'
           Sidekiq::Testing.inline! { click_link 'Close Assessment' }
@@ -79,12 +78,10 @@ RSpec.describe 'Viewing GEC grade', type: :feature do
 
         before do
           [answer, answer2, answer3].each do |ans|
-            ans.submission.update(assessment: assessment)
-            ans.submission.update(submitted_at: Time.now)
+            ans.submission.update!(assessment: assessment, submitted_at: Time.now)
             ans.answer_value.update!(chosen_option: :agree)
           end
-          answer4.submission.update(assessment: assessment)
-          answer4.submission.update(submitted_at: Time.now)
+          answer4.submission.update!(assessment: assessment, submitted_at: Time.now)
           answer4.answer_value.update!(chosen_option: :disagree)
           visit '/'
           Sidekiq::Testing.inline! { click_link 'Close Assessment' }
@@ -103,12 +100,10 @@ RSpec.describe 'Viewing GEC grade', type: :feature do
 
         before do
           [answer, answer2].each do |ans|
-            ans.submission.update(assessment: assessment)
-            ans.submission.update(submitted_at: Time.now)
+            ans.submission.update!(assessment: assessment, submitted_at: Time.now)
             ans.answer_value.update!(chosen_option: :agree)
           end
-          answer3.submission.update(assessment: assessment)
-          answer3.submission.update(submitted_at: Time.now)
+          answer3.submission.update!(assessment: assessment, submitted_at: Time.now)
           answer3.answer_value.update!(chosen_option: :disagree)
           visit '/'
           Sidekiq::Testing.inline! { click_link 'Close Assessment' }
@@ -125,11 +120,9 @@ RSpec.describe 'Viewing GEC grade', type: :feature do
         let!(:answer2) { create(:answer, :likert) }
 
         before do
-          answer.submission.update(assessment: assessment)
-          answer.submission.update(submitted_at: Time.now)
+          answer.submission.update!(assessment: assessment, submitted_at: Time.now)
           answer.answer_value.update!(chosen_option: :agree)
-          answer2.submission.update(assessment: assessment)
-          answer2.submission.update(submitted_at: Time.now)
+          answer2.submission.update!(assessment: assessment, submitted_at: Time.now)
           answer2.answer_value.update!(chosen_option: :disagree)
           visit '/'
           Sidekiq::Testing.inline! { click_link 'Close Assessment' }

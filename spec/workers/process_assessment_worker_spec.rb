@@ -193,16 +193,10 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
 
       before do
         answer.answer_value.update!(chosen_option: :strongly_agree)
-        answer2.answer_value.update!(chosen_option: :strongly_disagree)
-        answer2.submission.update!(assessment: assessment, submitted_at: Time.now)
-        answer3.answer_value.update!(chosen_option: :strongly_disagree)
-        answer3.submission.update!(assessment: assessment, submitted_at: Time.now)
-        answer4.answer_value.update!(chosen_option: :strongly_agree)
-        answer4.submission.update!(assessment: assessment, submitted_at: Time.now)
-        answer5.answer_value.update!(chosen_option: :strongly_disagree)
-        answer5.submission.update!(assessment: assessment, submitted_at: Time.now)
-        answer6.answer_value.update!(chosen_option: :strongly_disagree)
-        answer6.submission.update!(assessment: assessment, submitted_at: Time.now)
+        [answer2, answer3, answer4, answer5, answer6].each do |ans|
+          ans.submission.update!(assessment: assessment, submitted_at: Time.now)
+          ans.answer_value.update!(chosen_option: :strongly_disagree)
+        end
         answer7.answer_value.update!(chosen_option: :strongly_agree)
         answer7.submission.update!(assessment: assessment, submitted_at: Time.now)
       end
