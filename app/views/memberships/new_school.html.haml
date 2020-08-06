@@ -1,0 +1,20 @@
+.max-w-lg.lg:max-w-xl.mx-auto.text-center
+  = render 'assessments/signup_header_school', current_step: 1
+
+  .text-xl.md:text-2xl.lg:text-3xl.font-bold.leading-tight.mb-4.md:mb-8.lg:mb-10
+    Membership for all educational settings is £150 per setting annually.
+
+  .mx-auto.mb-3.text-sm.md:text-base{class: 'w-5/6'}
+    How many staff do you have at your setting (including support staff)?
+    Please note in order to complete the staff assessment each member of staff
+    will need an organisational email address.
+
+  = form_with model: @assessment, url: memberships_path, class: 'text-sm md:text-base', data: {controller: 'membership-cost'}  do |form|
+    = hidden_field_tag :organisation_type, @organisation_type
+    = number_field_tag :num_of_respondents, nil, required: true, min: 1, placeholder: "e.g. 10", class: "rounded-xmd bg-white shadow-inner py-3 text-3xl text-center font-number mb-3 w-40"
+
+    = render 'whats_included'
+
+    = button_tag type: 'submit', data: {target: 'membership-cost.submitButton'}, class: "button green text-white px-8 mt-12 text-base" do
+      Continue
+      = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")

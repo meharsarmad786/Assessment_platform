@@ -1,5 +1,5 @@
 .max-w-lg.lg:max-w-xl.mx-auto.text-center
-  = render 'assessments/signup_header', current_step: 1
+  = render "assessments/#{@organisation_type}_signup_header", current_step: 1
 
   .text-xl.md:text-2xl.lg:text-3xl.font-bold.leading-tight.mb-4.md:mb-8.lg:mb-10
     How much will membership cost?
@@ -12,7 +12,7 @@
   = form_with model: @assessment, url: memberships_path, class: 'text-sm md:text-base', data: {controller: 'membership-cost'}  do |form|
     .md:grid.md:grid-cols-3.md:col-gap-6.row-gap-2.text-2xl.md:text-4xl.md:px-12.mb-8
       = hidden_field_tag :organisation_type, @organisation_type
-      = number_field_tag :num_of_respondents, nil, required: true, min: 1, placeholder: 1, data: {target: 'membership-cost.numberOfEmployees'}, class: "rounded-xmd bg-white shadow-inner py-2 text-center font-number mb-3 md:mb-0 w-2/3 md:w-full"
+      = number_field_tag :num_of_respondents, nil, required: true, min: 1, placeholder: "e.g. 10", data: {target: 'membership-cost.numberOfEmployees'}, class: "rounded-xmd bg-white shadow-inner py-2 text-center font-number mb-3 md:mb-0 w-2/3 md:w-full"
       .md:hidden.mb-2
         .text-base.hidden.text-red.leading-tight{ data: {target: 'membership-cost.minNumOfEmployeesDesktop'}}
           Number of employees must be 1 or greater
@@ -31,20 +31,7 @@
       .text-base{ data: {target: 'membership-cost.costPerEmployee'}}
         Cost per employee
 
-    .bg-grey-medium-bg.rounded-lg.text-left.py-4.px-6
-      .font-medium.mb-2 What's included:
-      .flex.flex-wrap.flex-row
-        .flex.flex-col{class: 'w-full md:w-1/2' }
-          = render 'bullet_point', text: "1 organisation Self Assessment"
-          = render 'bullet_point', text: "Intuitive dashboard"
-          = render 'bullet_point', text: "Advanced results filters"
-          = render 'bullet_point', text: "Members only networking, events & webinars"
-        .flex.flex-col{class: 'w-full md:w-1/2' }
-          = render 'bullet_point', text: "1 Employee Assessment"
-          = render 'bullet_point', text: "View and compare results"
-          = render 'bullet_point', text: "12 months access to our Equality, Diversity & Inclusion elearning suite"
-      .text-center
-        = link_to "Learn more", 'https://thegec.org/', class: 'font-medium text-purple-dark hover:font-bold'
+    = render 'whats_included'
 
     = button_tag type: 'submit', disabled: true, data: {target: 'membership-cost.submitButton'}, class: "button bg-grey-medium-bg text-white px-8 mt-12 text-base" do
       Continue

@@ -10,7 +10,7 @@ RSpec.describe EmployeeAssessmentsController do
   end
 
   context "submitting an employee assessment" do
-    let!(:section) { FactoryBot.create :section, :employee }
+    let!(:section) { FactoryBot.create :section, :employee_survey }
     let!(:employee_assessment) { FactoryBot.create :employee_assessment, employee: employee }
     let(:params) { {
       id: employee_assessment.id,

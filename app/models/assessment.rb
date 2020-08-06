@@ -23,7 +23,12 @@ class Assessment < ApplicationRecord
   end
 
   def gender_information_complete?
-    !!gender_pay_gap && !female_led.nil? && !equal_leadership.nil? && !equal_management.nil?
+    case organisation.organisation_type
+    when 'business'
+      not (gender_pay_gap.blank? || female_led.nil? || equal_leadership.nil? || equal_management.nil?)
+    when 'school'
+      not (gender_pay_gap.blank? || equal_leadership.nil?)
+    end
   end
 
   # Check whether all the self-assessments have been submitted for this assessment.

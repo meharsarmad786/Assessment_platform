@@ -16,7 +16,7 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
     subject.perform(assessment.id)
   end
 
-  it 'creates AggregatedAnswers' do
+  it 'creates an AggregatedAnswer' do
     expect{
       subject.perform(assessment.id)
     }.to change{
@@ -64,10 +64,10 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
         }.from(0).to(1)
       end
 
-      it 'the AggregatedAnswer should have a count of 2' do
+      it 'the AggregatedAnswer should have a num_of_responses of 2' do
         subject.perform(assessment.id)
         agg_answer = AggregatedAnswer.find_by(assessment_id: assessment.id)
-        expect(agg_answer.count).to eq 2
+        expect(agg_answer.num_of_responses).to eq 2
       end
     end
 

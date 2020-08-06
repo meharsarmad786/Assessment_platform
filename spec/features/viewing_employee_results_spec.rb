@@ -162,38 +162,45 @@ RSpec.describe 'Viewing employee results', type: :feature do
       it_should_behave_like 'filter_away', 'Disability', 'Yes'
       it_should_behave_like 'filter_away', 'Belief in Equal Opportunities', 'No'
     end
+  end
 
-    context 'with two dissimilar employees' do
-      let!(:employee_answer3) { create(:answer, :likert) }
-      let!(:employee_answer4) { create(:answer, :likert, question: employee_answer3.question) }
+  context 'with two dissimilar employees' do
+    let!(:employee_answer3) { create(:answer, :likert) }
+    let!(:employee_answer4) { create(:answer, :likert, question: employee_answer3.question) }
+    before do
+      # Set the answer values
+      employee_answer3.answer_value.update!(chosen_option: :strongly_agree)
+      employee_answer4.answer_value.update!(chosen_option: :strongly_disagree)
+      employee_answer3.submission.update!(assessment: assessment, submitted_at: Time.now)
+      employee_answer4.submission.update!(assessment: assessment, submitted_at: Time.now)
+      # Set the employee genders
+      employee_answer3.submission.result.update!({
+        gender: :woman,
+        sex: :female,
+        ethnic_group: :asian_chinese,
+        sexuality: :lgbtq,
+        religion: :muslim,
+        parental_status: :carer,
+        disability: :yes,
+        belief_in_equal_opportunities: :no
+      })
+      employee_answer4.submission.result.update!({
+        gender: :man,
+        sex: :male,
+        ethnic_group: :white_british,
+        sexuality: :heterosexual,
+        religion: :christian,
+        parental_status: :parent,
+        disability: :no,
+        belief_in_equal_opportunities: :yes
+      })
+
+      sign_in user
+      visit '/'
+    end
+
+    context "with default minmum granularity set to 0" do
       before do
-        # Set the answer values
-        employee_answer3.answer_value.update!(chosen_option: :strongly_agree)
-        employee_answer4.answer_value.update!(chosen_option: :strongly_disagree)
-        employee_answer3.submission.update!(assessment: assessment, submitted_at: Time.now)
-        employee_answer4.submission.update!(assessment: assessment, submitted_at: Time.now)
-        # Set the employee genders
-        employee_answer3.submission.result.update!({
-          gender: :woman,
-          sex: :female,
-          ethnic_group: :asian_chinese,
-          sexuality: :lgbtq,
-          religion: :muslim,
-          parental_status: :carer,
-          disability: :yes,
-          belief_in_equal_opportunities: :no
-        })
-        employee_answer4.submission.result.update!({
-          gender: :man,
-          sex: :male,
-          ethnic_group: :white_british,
-          sexuality: :heterosexual,
-          religion: :christian,
-          parental_status: :parent,
-          disability: :no,
-          belief_in_equal_opportunities: :yes
-        })
-
         Sidekiq::Testing.inline! { click_link 'Close Assessment' }
         visit "/assessments/#{assessment.id}/employee_results"
       end
@@ -228,23 +235,24 @@ RSpec.describe 'Viewing employee results', type: :feature do
       it_should_behave_like 'filterable', 'Parental Status', 'Carer'
       it_should_behave_like 'filterable', 'Disability', 'Yes'
       it_should_behave_like 'filterable', 'Belief in Equal Opportunities', 'No'
+    end
 
-      context "if the minimum granularity is over 2" do
-        let!(:original_minimum_granularity) { Rails.configuration.minimum_granularity }
+    context "if the minimum granularity is over 2" do
+      let!(:original_minimum_granularity) { Rails.configuration.minimum_granularity }
 
-        before do
-          Rails.configuration.minimum_granularity = 3
-          visit "/assessments/#{assessment.id}/employee_results"
-        end
+      before do
+        Rails.configuration.minimum_granularity = 3
+        Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+        visit "/assessments/#{assessment.id}/employee_results"
+      end
 
-        after do
-          Rails.configuration.minimum_granularity = original_minimum_granularity
-        end
+      after do
+        Rails.configuration.minimum_granularity = original_minimum_granularity
+      end
 
-        it "shows the filtered away the results page" do
-          expect(page).to have_content 'Filter results'
-          expect(page).to have_content 'No results matching those filters.'
-        end
+      it "shows the filtered away the results page" do
+        expect(page).to have_content 'Filter results'
+        expect(page).to have_content 'No results matching those filters.'
       end
     end
   end

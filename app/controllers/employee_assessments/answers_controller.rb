@@ -17,10 +17,7 @@ class EmployeeAssessments::AnswersController < ApplicationController
         question: question
       )
 
-      if answer["value"].present?
-        current_answer.answer_value&.destroy
-        current_answer.answer_value = LikertValue.create(chosen_option: answer["value"])
-      end
+      create_value_for! question, answer, current_answer
 
       current_answer.comment = answer["comment"] if answer['comment'].present?
 
@@ -49,6 +46,43 @@ class EmployeeAssessments::AnswersController < ApplicationController
       # 'Save progress'
       redirect_to employee_assessment_section_path(assessment, section.number + 1) 
     end
+  end
+
+  private
+
+  # Create the right type of AnswerValue for the question answer submitted,
+  # e.g. for a likert question handle saving what the user chose, for a tick
+  # question handle saving all the options they chose, etc.
+  def create_value_for!(question, answer_params, answer)
+    case question.response_type
+    when 'likert'
+      create_likert_value_for! answer_params, answer
+    when 'tick'
+      create_tick_value_for! question, answer_params, answer
+    end
+  end
+
+  def create_likert_value_for!(answer_params, answer)
+    if answer_params["value"].present?
+      answer.answer_value&.destroy
+      answer.answer_value = LikertValue.create(chosen_option: answer_params["value"])
+    end
+  end
+
+  def create_tick_value_for!(question, answer_params, answer)
+    # Always delete the existing answer, because an empty submission means
+    # nothing is checked, that counts as an answer. TODO we might not be 
+    # happy with this fact, but solving right now is out of scope.
+    answer.answer_value&.destroy
+    # Convert array into hash of all possible answers. I'm not super fond
+    # of this, but I'm gonna keep running with it for now, might be able to
+    # make this a bit neater.
+    options = question.options.inject({}) do |acc, option|
+      acc[option] = 0
+      acc[option] += 1 if answer_params['options']&.include?(option)
+      acc
+    end
+    answer.answer_value = TickValue.create(options: options)
   end
 
 end
