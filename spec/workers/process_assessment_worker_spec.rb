@@ -98,6 +98,8 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
   context "calculates an assessment's grade" do
     context "if all answers are positive for one question" do
       let!(:answer2) { create(:answer, :likert, question: answer.question) }
+      let!(:answer3) { create(:answer, :reverse_likert) }
+
       before do
         answer.answer_value.update!(chosen_option: :strongly_agree)
         answer2.answer_value.update!(chosen_option: :strongly_agree)
@@ -207,6 +209,87 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
         }.to change{
           assessment.reload.grade
         }.from(nil).to(33)
+      end
+    end
+
+    context 'for a reverse score likert question' do
+      context "if the answers are disagree" do
+        before do
+          answer.answer_value.update!(chosen_option: :disagree)
+          answer.question.update!(reverse_score: true)
+        end
+
+        it "the assessment has a grade of 100" do
+          expect{
+            subject.perform(assessment.id)
+          }.to change{
+            assessment.reload.grade
+          }.from(nil).to(100)
+        end
+      end
+
+      context "if answers for two questions are >60% positive but entirely negative for another question" do
+        # The threshold for a positive question is 60%
+        let!(:answer2) { create(:answer, :likert, question: answer.question) }
+        let!(:answer3) { create(:answer, :likert, question: answer.question) }
+        let!(:answer4) { create(:answer, :reverse_likert) }
+        let!(:answer5) { create(:answer, :likert, question: answer4.question) }
+        let!(:answer6) { create(:answer, :likert, question: answer4.question) }
+        let!(:answer7) { create(:answer, :reverse_likert) }
+
+        before do
+          answer.question.update!(reverse_score: true)
+          answer.answer_value.update!(chosen_option: :strongly_disagree)
+          answer2.answer_value.update!(chosen_option: :strongly_disagree)
+          answer2.submission.update!(assessment: assessment, submitted_at: Time.now)
+          answer3.answer_value.update!(chosen_option: :strongly_agree)
+          answer3.submission.update!(assessment: assessment, submitted_at: Time.now)
+          answer4.answer_value.update!(chosen_option: :strongly_disagree)
+          answer4.submission.update!(assessment: assessment, submitted_at: Time.now)
+          answer5.answer_value.update!(chosen_option: :strongly_disagree)
+          answer5.submission.update!(assessment: assessment, submitted_at: Time.now)
+          answer6.answer_value.update!(chosen_option: :strongly_agree)
+          answer6.submission.update!(assessment: assessment, submitted_at: Time.now)
+          answer7.answer_value.update!(chosen_option: :strongly_agree)
+          answer7.submission.update!(assessment: assessment, submitted_at: Time.now)
+        end
+
+        it "the assessment has a grade of 67" do
+          expect{
+            subject.perform(assessment.id)
+          }.to change{
+            assessment.reload.grade
+          }.from(nil).to(67)
+        end
+      end
+
+      context "if answers for two questions are <60% positive but entirely postive for another question" do
+        # The threshold for a positive question is 60%
+        let!(:answer2) { create(:answer, :likert, question: answer.question) }
+        let!(:answer3) { create(:answer, :likert, question: answer.question) }
+        let!(:answer4) { create(:answer, :reverse_likert) }
+        let!(:answer5) { create(:answer, :likert, question: answer4.question) }
+        let!(:answer6) { create(:answer, :likert, question: answer4.question) }
+        let!(:answer7) { create(:answer, :reverse_likert) }
+
+        before do
+          answer.question.update!(reverse_score: true)
+          answer.answer_value.update!(chosen_option: :strongly_disagree)
+          [answer2, answer3, answer4, answer5, answer6].each do |ans|
+            ans.submission.update!(assessment: assessment, submitted_at: Time.now)
+            ans.answer_value.update!(chosen_option: :strongly_agree)
+          end
+          answer7.answer_value.update!(chosen_option: :strongly_disagree)
+          answer7.submission.update!(assessment: assessment, submitted_at: Time.now)
+        end
+
+        it "the assessment has a grade of 33" do
+          expect{
+            subject.perform(assessment.id)
+          }.to change{
+            assessment.reload.grade
+          }.from(nil).to(33)
+        end
       end
     end
   end

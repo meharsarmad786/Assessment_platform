@@ -256,4 +256,80 @@ RSpec.describe 'Viewing employee results', type: :feature do
       end
     end
   end
+
+  context 'with a reverse_score likert question' do
+    context 'with two dissimilar employees' do
+      let!(:employee_answer3) { create(:answer, :reverse_likert) }
+      let!(:employee_answer4) { create(:answer, :reverse_likert, question: employee_answer3.question) }
+      before do
+        # Set the answer values
+        employee_answer3.answer_value.update!(chosen_option: :strongly_disagree)
+        employee_answer4.answer_value.update!(chosen_option: :strongly_agree)
+        employee_answer3.submission.update!(assessment: assessment, submitted_at: Time.now)
+        employee_answer4.submission.update!(assessment: assessment, submitted_at: Time.now)
+        # Set the employee genders
+        employee_answer3.submission.result.update!({
+          gender: :woman,
+          sex: :female,
+          ethnic_group: :asian_chinese,
+          sexuality: :lgbtq,
+          religion: :muslim,
+          parental_status: :carer,
+          disability: :yes,
+          belief_in_equal_opportunities: :no
+        })
+        employee_answer4.submission.result.update!({
+          gender: :man,
+          sex: :male,
+          ethnic_group: :white_british,
+          sexuality: :heterosexual,
+          religion: :christian,
+          parental_status: :parent,
+          disability: :no,
+          belief_in_equal_opportunities: :yes
+        })
+
+        sign_in user
+        visit '/'
+      end
+
+      context "with default minmum granularity set to 0" do
+        before do
+          Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+          visit "/assessments/#{assessment.id}/employee_results"
+        end
+
+        shared_examples 'filterable' do |field, value|
+          it "can filter the results by #{field}", js: true do
+            colour_bar = page.find("#test-section-number-#{employee_answer4.question.section.id}")
+            # This text is what you expect when you have 1 strongly agree response
+            # and 1 strongly disagree response.
+            expect(colour_bar).to have_css("#test-colour-bar", visible: :hidden, text: "100-50-50")
+
+            # Apply a filter.
+            click_button 'Filter results'
+            click_button field
+            check value
+            within ('.modal') do
+              click_button 'Filter results'
+            end
+
+            colour_bar = page.find("#test-section-number-#{employee_answer4.question.section.id}")
+            # Having filtered away the strongly disagree response, the colour bar
+            # shows only the strongly disagree.
+            expect(colour_bar).to have_css("#test-colour-bar", visible: :hidden, text: "100-0-0")
+          end
+        end
+
+        it_should_behave_like 'filterable', 'Gender', 'Woman'
+        it_should_behave_like 'filterable', 'Sex', 'Female'
+        it_should_behave_like 'filterable', 'Ethnic Group', 'Chinese'
+        it_should_behave_like 'filterable', 'Sexuality', 'LGBTQ+'
+        it_should_behave_like 'filterable', 'Religion', 'Muslim'
+        it_should_behave_like 'filterable', 'Parental Status', 'Carer'
+        it_should_behave_like 'filterable', 'Disability', 'Yes'
+        it_should_behave_like 'filterable', 'Belief in Equal Opportunities', 'No'
+      end
+    end
+  end
 end

@@ -13,10 +13,20 @@ class EmployeeAnswersOverview
     # if there are no aggregated answers return 0	
     return 0 if @aggregated_answers.none?
 
-    @aggregated_answers
+    agg_answers_and_questions = @aggregated_answers
       .joins(:question)
       .where(questions: {section_id: section.id})
-      .where(answer_value_chosen_option: chosen_option)
+
+    agg_answers_and_questions.where(
+        'answer_value_chosen_option = ? AND questions.reverse_score = ?',
+        chosen_option,
+        false
+      )
+      .or(agg_answers_and_questions.where(
+        'answer_value_chosen_option = ? AND questions.reverse_score = ?',
+        opposite_option(chosen_option),
+        true
+      ))
       .sum(:num_of_responses)
   end
 
@@ -25,9 +35,25 @@ class EmployeeAnswersOverview
     # if there are no aggregated answers return 0	
     return 0 if @aggregated_answers.none?
 
-    @aggregated_answers
+    agg_answers_and_questions = @aggregated_answers
+      .joins(:question)
       .where(question_id: question.id)
-      .where(answer_value_chosen_option: chosen_option)
+
+    agg_answers_and_questions.where(
+        'answer_value_chosen_option = ? AND questions.reverse_score = ?',
+        chosen_option,
+        false
+      )
+      .or(agg_answers_and_questions.where(
+        'answer_value_chosen_option = ? AND questions.reverse_score = ?',
+        opposite_option(chosen_option),
+        true
+      ))
       .sum(:num_of_responses)
+  end
+
+  private
+  def opposite_option(chosen_option)
+    (LikertValue.chosen_options.count - 1) - chosen_option
   end
 end
