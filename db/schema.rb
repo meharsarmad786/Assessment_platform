@@ -21,7 +21,7 @@ ActiveRecord::Schema.define(version: 2020_08_04_104826) do
     t.integer "answer_value_chosen_option"
     t.integer "gender"
     t.integer "religion"
-    t.integer "count"
+    t.integer "num_of_responses"
     t.integer "sex"
     t.integer "ethnic_group"
     t.integer "sexuality"
