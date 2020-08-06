@@ -1,17 +1,19 @@
 - content_for :header_content do
   = render 'progress_header', total_sections: @total_sections, current_section_number: @section.number, about_you: true
 
+- content_for :section_title do
+  = @section.title
+
 - content_for :questions_content do
   = form_with url: self_assessment_answers_url, method: "post", local: true do
     = hidden_field_tag :section_number, @section.number
-    .flex.justify-between
-      %h1.title.text-lg.md:text-xl.lg:text-2xl= @section.title
+    .flex.justify-end
       .hidden.md:flex.items-end.justify-end.text-xs.text-grey{ class: "md:w-2/5 lg:w-1/4" }
         - ProgressValue.chosen_options.keys.each do |option|
           .ml-auto= t("progress_value.chosen_option.#{option}")
 
     - @questions.each do |question|
-      .md:flex.items-center.bg-white.rounded-lg.px-2.md:px-6.py-2.my-4.shadow-emboss
+      .md:flex.items-center.bg-white.rounded-lg.px-2.md:px-6.py-2.mb-2.md:my-4.shadow-emboss
         %p.w-full.text-sm.md:text-base{:class => "md:w-3/5 lg:w-3/4"}= question.title
         .flex.items-center.justify-end.pt-3.md:pt-0.w-full{:class => "md:w-2/5 lg:w-1/4"}
           - ProgressValue.chosen_options.each do |option, value|

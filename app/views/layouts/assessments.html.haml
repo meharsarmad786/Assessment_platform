@@ -16,6 +16,8 @@
         = yield :header_content
 
     .bg-grey-light-bg.rounded-lg.shadow-section-questions.p-2.ml-16.relative
+      %h2.title.text-lg.md:text-lg.lg:text-xl.mb-6.hidden.md:block
+        = yield :section_title
       = yield :questions_content
 
 = render template: "layouts/application"
