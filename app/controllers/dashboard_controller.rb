@@ -84,14 +84,7 @@ class DashboardController < ApplicationController
 
     @employee_assessment_closed = @assessment&.in_state? :employee_assessment_closed
 
-    # We want the agg_answers where the demographic data fields == nil
-    @agg_answer_field_names = AggregatedAnswer.filterable_attributes
-    fields = { assessment_id: @assessment.id }
-    @agg_answer_field_names.each do |demographic_data_field|
-      fields[demographic_data_field] = nil
-    end
-
-    @agg_answers = AggregatedAnswer.where(fields)
+    @agg_answers = AggregatedAnswer.where(assessment_id: @assessment.id)
     @employee_assessment_overview = EmployeeAnswersOverview.new @agg_answers
     @employee_sections = Section.employee.order(number: :asc)
     render 'dashboard/owners/employee_assessment_closed' and return if @employee_assessment_closed
