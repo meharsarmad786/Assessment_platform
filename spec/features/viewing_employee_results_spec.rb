@@ -116,6 +116,35 @@ RSpec.describe 'Viewing employee results', type: :feature do
       end
     end
 
+    context 'if one answer was bad' do
+      before do
+        employee_answer.answer_value.update!(chosen_option: 0)
+
+        # Let's give the question a flag too
+        employee_answer.question.update do_now: true
+
+        Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+        visit "/assessments/#{assessment.id}/employee_results"
+      end
+
+      it 'shows a flag for the section, with a number' do
+        within '.test-flag' do
+          expect(page).to have_css('svg')
+          expect(page).to have_text(1)
+        end
+      end
+
+      it 'shows a flag next to the question, which shows a tooltip' do
+        within "#test-question-#{employee_answer.question.id}" do
+          gender = employee_answer.submission.result.gender
+          expect(page).to have_css('.tooltip-content')
+          find("[data-target='tooltip.trigger']").click
+          expect(page).to have_text("gave a negative response")
+        end
+
+      end
+    end
+
     context 'with two similar employees' do
       before do
         demographic_data = {
