@@ -66,23 +66,6 @@ class EmployeeAnswersOverview
     flagged_question_ids.length
   end
 
-  # As above, but checking whether a single question has been flagged.
-  def question_flagged?(question)
-    # This is starting to feel like we need a SQL view we can query...
-    query = <<-SQL.squish
-      SELECT
-        SUM(CASE WHEN answer_value_chosen_option IN (0, 1) THEN num_of_responses ELSE 0 END) AS negative_answers,
-        SUM(num_of_responses) AS total_answers
-      FROM
-        aggregated_answers
-      WHERE assessment_id = #{@assessment.id}
-      AND question_id = #{question.id}
-    SQL
-
-    result = ActiveRecord::Base.connection.exec_query(query)[0]
-    (result['negative_answers'].to_f / result['total_answers']) > 0.3
-  end
-
   # Returns a breakdown of whether the question has a bad score for a
   # particular gender. TBD whether this should actually be part of the
   # calculations above.  Wouldn't be too hard to change if so.
