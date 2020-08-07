@@ -40,6 +40,11 @@ namespace :setup do
         question = current_section.questions.new(row.to_hash.slice(
           'number', 'title', 'response_type', 'help'
         ))
+
+        # If there is a 'x' in the cell for `reverse_score` set the attribute
+        # to true on the question.
+        question[:reverse_score] = row['reverse_score'].present?
+
         if question.tick?
           question.options = row['options'].split("\n").compact.map(&:strip)
         end
