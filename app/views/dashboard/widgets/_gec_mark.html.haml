@@ -9,26 +9,26 @@
   - title_colour = 'text-black'
   - award_text = 'You have been awarded a PASS for 2020'
   - award_text_colour = 'text-black'
-  - badge = image_tag 'badges/gec-grade-pass-badge.png', alt: 'GEC official member badge', class: 'w-40 md:w-full'
+  - badge = image_tag 'badges/gec-grade-pass-badge.png', alt: 'GEC official Pass badge', class: 'w-40 md:w-full'
 - elsif @assessment.grade < 80
   - background = 'bg-yellow-dark'
   - title_colour = 'text-blue-dark-sky'
   - award_text = 'You have been awarded a MERIT for 2020'
   - award_text_colour = 'text-black'
-  - badge = image_tag 'badges/gec-grade-merit-badge.png', alt: 'GEC official member badge', class: 'w-40 md:w-full'
+  - badge = image_tag 'badges/gec-grade-merit-badge.png', alt: 'GEC official Merit badge', class: 'w-40 md:w-full'
 - else
   - background = 'bg-blue-dark-sky'
   - title_colour = 'text-yellow-dark'
   - award_text = 'You have been awarded a DISTINCTION for 2020'
   - award_text_colour = 'text-white'
-  - badge = image_tag 'badges/gec-grade-distinction-badge.png', alt: 'GEC official member badge', class: 'w-40 md:w-full'
+  - badge = image_tag 'badges/gec-grade-distinction-badge.png', alt: 'GEC official Distinction badge', class: 'w-40 md:w-full'
 = render 'dashboard/utility/card_container', classes: background do
   .grid.md:grid-cols-2.gap-1.items-center
     .leading-tight
       %h2.title.text-5xl.md:w-64{class: title_colour } You did it!
       .font-semibold.text-2xl.mb-2.lg:w-48.xl:w-64{class: award_text_colour }= award_text
-      %p.text-sm.md:text-base Click below to find out more about your mark and download assets
-      %div.text-center.md:hidden
+      .text-sm.md:text-base Click below to find out more about your mark and download assets
+      .text-center.md:hidden
         .inline-block.mt-4.mx-auto.rounded-full.shadow-emboss-light-bg
           = badge
       .text-center.md:text-left.w-64.m-auto
