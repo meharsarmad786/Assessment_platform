@@ -38,9 +38,9 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
       context 'if the user completes the self-assessement' do
         before do
           complete_self_assessment_section(section)
-          click_button 'Next'
+          click_button 'Next', match: :first
           complete_self_assessment_section(section_2)
-          click_button 'Submit Assessment'
+          click_button 'Submit Assessment', match: :first
         end
 
         scenario 'they are taken to the dashboard and shown a thank you message' do
@@ -75,9 +75,9 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
           it 'works' do
             click_link "Complete self-assessment"
             complete_self_assessment_section(section)
-            click_button 'Next'
+            click_button 'Next', match: :first
             complete_self_assessment_section(section_2)
-            click_button 'Submit Assessment'
+            click_button 'Submit Assessment', match: :first
             expect(page).to have_current_path root_path
             expect(page).to have_content 'Thank you for completing your self-assessment'
             expect(page).to_not have_content "#{locations.first.name} Self-Assessment"
@@ -100,17 +100,17 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
                   click_link("Complete self-assessment")
                 end
                 complete_self_assessment_section(section)
-                click_button 'Next'
+                click_button 'Next', match: :first
                 complete_self_assessment_section(section_2)
-                click_button 'Submit Assessment'
+                click_button 'Submit Assessment', match: :first
                 expect(page).to have_content 'Thank you for completing your self-assessment'
                 expect(page).to_not have_content "#{locations.first.name} Self-Assessment"
                 expect(page).to have_content "#{locations.second.name} Self-Assessment"
                 click_link("Complete self-assessment", match: :first)
                 complete_self_assessment_section(section)
-                click_button 'Next'
+                click_button 'Next', match: :first
                 complete_self_assessment_section(section_2)
-                click_button 'Submit Assessment'
+                click_button 'Submit Assessment', match: :first
                 expect(page).to_not have_content "#{locations.first.name} Self-Assessment"
                 expect(page).to_not have_content "#{locations.second.name} Self-Assessment"
               end
@@ -139,9 +139,9 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
       before do
         click_link "Complete self-assessment"
         complete_self_assessment_section(section)
-        click_button 'Next'
+        click_button 'Next', match: :first
         complete_self_assessment_section(section_2)
-        click_button 'Submit Assessment'
+        click_button 'Submit Assessment', match: :first
       end
 
       it 'works' do
@@ -172,17 +172,17 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
             click_link("Complete self-assessment")
           end
           complete_self_assessment_section(section)
-          click_button 'Next'
+          click_button 'Next', match: :first
           complete_self_assessment_section(section_2)
-          click_button 'Submit Assessment'
+          click_button 'Submit Assessment', match: :first
           expect(page).to have_content 'Thank you for completing your self-assessment'
           expect(page).to_not have_content "#{locations.first.name} Self-Assessment"
           expect(page).to have_content "#{locations.second.name} Self-Assessment"
           click_link("Complete self-assessment", match: :first)
           complete_self_assessment_section(section)
-          click_button 'Next'
+          click_button 'Next', match: :first
           complete_self_assessment_section(section_2)
-          click_button 'Submit Assessment'
+          click_button 'Submit Assessment', match: :first
           expect(page).to_not have_content "#{locations.first.name} Self-Assessment"
           expect(page).to_not have_content "#{locations.second.name} Self-Assessment"
         end
