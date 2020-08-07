@@ -3,18 +3,19 @@
   .flex-grow.md:flex.justify-between.items-center
     - (total_sections).each do |section|
       %div.section-number-nav-item
-        - if local_assigns[:current_section_number] && section.number < local_assigns[:current_section_number]
-          = render 'representatives/sections/section_number', classes: "bg-#{colours[section.number][:background]}" do
-            = inline_svg_tag "icons/gec-mark.svg", class: "object-scale-down h-4 md:h-5 lg:h-6 fill-current text-#{colours[section.number][:icon]}"
-          .mt-2.lg:mt-3.mx-auto
-            = inline_svg_tag "icons/small-tick.svg", class: "object-scale-down h-4 lg:h-5 mx-auto"
+        = link_to employee_assessment_section_path(@employee_assessment, section.number) do
+          - if local_assigns[:current_section_number] && section.number < local_assigns[:current_section_number]
+            = render 'representatives/sections/section_number', classes: "bg-#{colours[section.number][:background]}" do
+              = inline_svg_tag "icons/gec-mark.svg", class: "object-scale-down h-4 md:h-5 lg:h-6 fill-current text-#{colours[section.number][:icon]}"
+            .mt-2.lg:mt-3.mx-auto.py-px
+              = inline_svg_tag "icons/small-tick.svg", class: "object-scale-down h-4 lg:h-5 mx-auto"
 
-        - elsif local_assigns[:current_section_number] && section.number == local_assigns[:current_section_number]
-          = render 'representatives/sections/section_number', classes: "bg-#{colours[section.number][:background]}" do
-            .text-black= section.number
-          .text-xs.text-white.pt-2.lg:pt-3.text-center.capitalize= pluralize(section.duration, 'min')
+          - elsif local_assigns[:current_section_number] && section.number == local_assigns[:current_section_number]
+            = render 'representatives/sections/section_number', classes: "bg-#{colours[section.number][:background]}" do
+              .text-black= section.number
+            .text-xs.text-white.pt-2.lg:pt-3.text-center.capitalize= pluralize(section.duration, 'min')
 
-        - else
-          = render 'representatives/sections/section_number' do
-            = section.number
-          .text-xs.text-white.pt-2.lg:pt-3.text-center.capitalize= pluralize(section.duration, 'min')
+          - else
+            = render 'representatives/sections/section_number' do
+              = section.number
+            .text-xs.text-white.pt-2.lg:pt-3.text-center.capitalize= pluralize(section.duration, 'min')
