@@ -34,7 +34,7 @@ class EmployeeAnswersOverview
 
   # Returns the number of 'do now' questions for the section that are
   # 'flagged', based on their overall score being 'bad'.
-  def overall_do_now_questions_flagged(section)
+  def questions_flagged_as(section, flag_type)
     # Because these are 'overall', we don't use the filtered
     # @aggregated_answers. If this needs to change, nae bother, just
     # drop #{@aggregated_answers.to_sql} in the FROM as a subquery.
@@ -49,41 +49,12 @@ class EmployeeAnswersOverview
         JOIN questions ON question_id = questions.id
       WHERE assessment_id = #{@assessment.id}
         AND questions.section_id = #{section.id}
-        AND questions.do_now IS TRUE
+        AND questions.#{flag_type} IS TRUE
       GROUP BY question_id, gender
     SQL
 
     # Count up any situations where a gender group has a bad score for
     # a question. Don't double-count a question
-    flagged_question_ids = []
-    ActiveRecord::Base.connection.exec_query(query).each do |result|
-      next if flagged_question_ids.include?(result['id'])
-      if (result['negative_answers'].to_f / result['total_answers'].to_f) > 0.3
-        flagged_question_ids.push(result['id'])
-      end
-    end
-
-    flagged_question_ids.length
-  end
-
-  # As above, but for 'do next' questions.
-  def overall_do_next_questions_flagged(section)
-    # As above
-    query = <<-SQL.squish
-      SELECT
-        question_id AS id,
-        gender,
-        SUM(CASE WHEN answer_value_chosen_option IN (0, 1) THEN num_of_responses ELSE 0 END) AS negative_answers,
-        SUM(SUM(num_of_responses)) OVER (partition by question_id) AS total_answers
-      FROM
-        aggregated_answers
-        JOIN questions ON question_id = questions.id
-      WHERE assessment_id = #{@assessment.id}
-        AND questions.section_id = #{section.id}
-        AND questions.do_next IS TRUE
-      GROUP BY question_id, gender
-    SQL
-
     flagged_question_ids = []
     ActiveRecord::Base.connection.exec_query(query).each do |result|
       next if flagged_question_ids.include?(result['id'])
@@ -136,4 +107,5 @@ class EmployeeAnswersOverview
       acc
     end
   end
+
 end

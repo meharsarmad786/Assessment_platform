@@ -27,7 +27,7 @@ class SelfAssessmentOverview
       count	
   end	
 
-  def overall_do_now_questions_flagged(section)
+  def questions_flagged_as(section, flag_type)
     query = <<-SQL.squish
       SELECT
         question_id AS id,
@@ -42,31 +42,7 @@ class SelfAssessmentOverview
         JOIN sections ON sections.id = questions.section_id
         JOIN submissions ON answers.submission_id = submissions.id
       WHERE submissions.assessment_id = #{@assessment.id}
-        AND questions.do_now IS TRUE
-        AND sections.id = #{section.id}
-        AND sections.survey = 1
-      GROUP BY question_id
-    SQL
-
-    ActiveRecord::Base.connection.exec_query(query).length
-  end
-
-  def overall_do_next_questions_flagged(section)
-    query = <<-SQL.squish
-      SELECT
-        question_id AS id,
-        SUM(CASE
-              WHEN progress_values.chosen_option = (CASE WHEN questions.reverse_score IS TRUE THEN 0 ELSE 2 END) THEN 1
-              ELSE 0 END) AS negative_answers,
-        SUM(count(*)) OVER (partition by question_id) AS total_answers
-      FROM
-        progress_values
-        JOIN answers ON progress_values.id = answers.answer_value_id
-        JOIN questions ON answers.question_id = questions.id
-        JOIN sections ON sections.id = questions.section_id
-        JOIN submissions ON answers.submission_id = submissions.id
-      WHERE submissions.assessment_id = #{@assessment.id}
-        AND questions.do_next IS TRUE
+        AND questions.#{flag_type} IS TRUE
         AND sections.id = #{section.id}
         AND sections.survey = 1
       GROUP BY question_id

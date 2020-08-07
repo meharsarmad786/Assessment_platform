@@ -7,10 +7,8 @@
         = section.title
 
         .flex
-          - if @agg_answers_overview.overall_do_now_questions_flagged(section) > 0
-            = render 'assessments/section_flag', do_now: true, count: @agg_answers_overview.overall_do_now_questions_flagged(section)
-          - if @agg_answers_overview.overall_do_next_questions_flagged(section) > 0
-            = render 'assessments/section_flag', do_now: false, count: @agg_answers_overview.overall_do_next_questions_flagged(section)
+          = render 'assessments/section_flag', do_now: true, count: @agg_answers_overview.questions_flagged_as(section, :do_now)
+          = render 'assessments/section_flag', do_now: false, count: @agg_answers_overview.questions_flagged_as(section, :do_next)
 
     .flex.items-center
       -# Philip asked this dot to be hidden for the demo
