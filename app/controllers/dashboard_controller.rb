@@ -67,7 +67,7 @@ class DashboardController < ApplicationController
 
     @self_assessment_closed = @assessment&.in_state? :self_assessment_closed
     @self_assessments = @assessment.self_assessments.submitted
-    @self_assessment_overview = SelfAssessmentOverview.new @self_assessments
+    @self_assessment_overview = SelfAssessmentOverview.new @self_assessments, @assessment
 
     render 'dashboard/owners/self_assessment_closed' and return if @self_assessment_closed
 

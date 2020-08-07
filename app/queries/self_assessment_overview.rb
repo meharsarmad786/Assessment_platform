@@ -3,8 +3,9 @@
 # ActiveRecord::Relation).	
 class SelfAssessmentOverview	
 
-  def initialize(self_assessments)	
+  def initialize(self_assessments, assessment)	
     @self_assessments = self_assessments	
+    @assessment = assessment
   end	
 
   # Number of people that answered `chosen_option` for a question	
@@ -27,11 +28,51 @@ class SelfAssessmentOverview
   end	
 
   def overall_do_now_questions_flagged(section)
-    section.questions.count{ |q| q.do_now? && question_flagged?(q) }
+    query = <<-SQL.squish
+      SELECT
+        question_id AS id,
+        SUM(CASE
+              WHEN progress_values.chosen_option = (CASE WHEN questions.reverse_score IS TRUE THEN 0 ELSE 2 END) THEN 1
+              ELSE 0 END) AS negative_answers,
+        SUM(count(*)) OVER (partition by question_id) AS total_answers
+      FROM
+        progress_values
+        JOIN answers ON progress_values.id = answers.answer_value_id
+        JOIN questions ON answers.question_id = questions.id
+        JOIN sections ON sections.id = questions.section_id
+        JOIN submissions ON answers.submission_id = submissions.id
+      WHERE submissions.assessment_id = #{@assessment.id}
+        AND questions.do_now IS TRUE
+        AND sections.id = #{section.id}
+        AND sections.survey = 1
+      GROUP BY question_id
+    SQL
+
+    ActiveRecord::Base.connection.exec_query(query).length
   end
 
   def overall_do_next_questions_flagged(section)
-    section.questions.count{ |q| q.do_next? && question_flagged?(q) }
+    query = <<-SQL.squish
+      SELECT
+        question_id AS id,
+        SUM(CASE
+              WHEN progress_values.chosen_option = (CASE WHEN questions.reverse_score IS TRUE THEN 0 ELSE 2 END) THEN 1
+              ELSE 0 END) AS negative_answers,
+        SUM(count(*)) OVER (partition by question_id) AS total_answers
+      FROM
+        progress_values
+        JOIN answers ON progress_values.id = answers.answer_value_id
+        JOIN questions ON answers.question_id = questions.id
+        JOIN sections ON sections.id = questions.section_id
+        JOIN submissions ON answers.submission_id = submissions.id
+      WHERE submissions.assessment_id = #{@assessment.id}
+        AND questions.do_next IS TRUE
+        AND sections.id = #{section.id}
+        AND sections.survey = 1
+      GROUP BY question_id
+    SQL
+
+    ActiveRecord::Base.connection.exec_query(query).length
   end
 
   # As above, but for a particular question
