@@ -67,8 +67,7 @@ class EmployeeAnswersOverview
   end
 
   # Returns a breakdown of whether the question has a bad score for a
-  # particular gender. TBD whether this should actually be part of the
-  # calculations above.  Wouldn't be too hard to change if so.
+  # particular gender. 
   def question_flag_percentages_for(question)
     return nil unless question.do_now? || question.do_next?
 
