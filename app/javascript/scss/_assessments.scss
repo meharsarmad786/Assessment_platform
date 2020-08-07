@@ -59,9 +59,9 @@
 // Desktop styles for the assessment section navigation.
 @screen md {
   .section-number-nav-item {
-    @apply mb-0;
+    @apply p-0;
     &:not(:last-child) {
-      @apply border-0 p-0;
+      @apply border-0 mb-0;
     }
   }
 }
