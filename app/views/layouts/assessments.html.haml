@@ -1,12 +1,16 @@
 - content_for :content do
+  -# Desktop layout
   .hidden.md:block
     .rounded-lg.bg-purple-dark.shadow-emboss
       .px-5.lg:px-10.pt-3.lg:pt-6
         = yield :header_content
 
       .bg-grey-light-bg.rounded-lg.pt-6.md:pt-8.lg:pt-10.pb-6.px-3.md:px-5.lg:px-7.shadow-section-questions
+        %h2.title.text-lg.md:text-lg.lg:text-xl.mb-6
+          = yield :section_title
         = yield :questions_content
 
+  -# Mobile layout
   .md:hidden.relative
     %h2.title.text-lg.mb-2
       = yield :section_title
@@ -16,8 +20,6 @@
         = yield :header_content
 
     .bg-grey-light-bg.rounded-lg.shadow-section-questions.p-2.ml-16.relative
-      %h2.title.text-lg.md:text-lg.lg:text-xl.mb-6.hidden.md:block
-        = yield :section_title
       = yield :questions_content
 
 = render template: "layouts/application"
