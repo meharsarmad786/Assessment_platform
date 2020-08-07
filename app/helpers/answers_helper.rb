@@ -18,20 +18,20 @@ module AnswersHelper
   def colour_bar(data, assessment_overview)
     colour_bar_totals = { green: 0, amber: 0, red: 0 }
 
-    LikertValue.chosen_options.each do |answer, enum_value|
+    LikertValue.range.each_with_index do |range_option, index|
       if data.class.name == "Section"
-        num_of_responses = assessment_overview.overall_score_for(data, enum_value)
+        num_of_responses = assessment_overview.overall_score_for(data, range_option)
       elsif data.class.name == "Question"
-        num_of_responses = assessment_overview.question_score_for(data, enum_value)
+        num_of_responses = assessment_overview.question_score_for(data, range_option)
       end
       # Always add all responses to the Green count
       colour_bar_totals[:green] += num_of_responses
       # Add neutral or worse responses to the Amber count
-      if enum_value <= 2
+      if index <= LikertValue.range.find_index(:neutral)
         colour_bar_totals[:amber] += num_of_responses
       end
       # Add negative responses to the Red count
-      if enum_value < 2
+      if index < LikertValue.range.find_index(:neutral)
         colour_bar_totals[:red] += num_of_responses
       end
     end
