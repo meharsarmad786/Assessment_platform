@@ -2,7 +2,7 @@
   %span.text-xs.leading-3.text-white.text-opacity-50.w-12.flex-shrink.-ml-6.mr-1.hidden.lg:inline-block.self-end Usually takes:
   .flex-grow.md:flex.justify-between.items-center
     - (total_sections).each do |section|
-      %div.mb-2.border-b.md:border-0.p-1.md:p-0.border-opacity-50
+      %div.section-number-nav-item
         - if local_assigns[:current_section_number] && section.number < local_assigns[:current_section_number]
           = render 'representatives/sections/section_number', classes: "bg-#{colours[section.number][:background]}" do
             = inline_svg_tag "icons/gec-mark.svg", class: "object-scale-down h-4 md:h-5 lg:h-6 fill-current text-#{colours[section.number][:icon]}"
