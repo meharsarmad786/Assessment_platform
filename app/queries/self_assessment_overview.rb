@@ -95,23 +95,25 @@ class SelfAssessmentOverview
       count
   end
 
-  def question_flagged?(question)
-    # TODO: why doesn't this work when I use it in the query below?
+  def flagged_locations_for(question)
     flaggable_answer = question.reverse_score? ? 'yes' : 'no'
 
     value_join_clause = 'INNER JOIN progress_values ON answers.answer_value_id = progress_values.id'
 
-    Answer.
-      joins(:submission, :question).
+    flagged_submissions = Submission.
+      includes(:location).
+      joins(:answers).
       joins(value_join_clause).
       # Only these self assessments
-      where(submissions: {result_id: @self_assessments}).
+      where(assessment: @assessment).
       # Only NO answers!
-      where(progress_values: {chosen_option: ProgressValue.chosen_options['no']}).
+      where(progress_values: {chosen_option: ProgressValue.chosen_options[flaggable_answer]}).
       # Only this question
-      where(question: question).
-      # For self-assessments, we flag any question that has negative answers.
-      any?
+      where(answers: {question_id: question.id})
+
+    # This may be an array with one nil, if the submissions are not location
+    # bound. That should still be flagged, just no tooltip.
+    flagged_submissions.map(&:location)
   end
 
 end

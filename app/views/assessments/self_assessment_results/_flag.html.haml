@@ -1,0 +1,14 @@
+- if flagged_locations.length > 0
+  %div{data: {controller: 'tooltip'}}
+    .flex.items-center.justify-center.w-5.h-5.md:w-6.md:h-6.rounded-full{class: "#{flagged_locations.any? ? 'cursor-pointer ' : ''} bg-#{flag_colour_for(question)}", data: {target: 'tooltip.trigger', action: 'mouseenter->tooltip#show click->tooltip#show mouseleave->tooltip#hide'}}
+      = inline_svg_tag 'icons/flag', class: 'w-4'
+    - if flagged_locations.any? # Returns false for [nil]
+      .tooltip-content.hidden.bg-black.text-white.p-3.rounded-sm{data: {target: 'tooltip.content'}}
+        .tooltip-arrow{"data-popper-arrow" => 'true'}
+        = flagged_locations.map(&:name).to_sentence
+      
+
+- else
+  -# Consistent spacing
+  .w-5.h-5.md:w-6.md:h-6
+
