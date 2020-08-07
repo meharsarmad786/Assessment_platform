@@ -74,7 +74,7 @@ RSpec.describe 'Completing the Employee Assessment' do
       
       context "if the user doesn't complete the form" do
         scenario 'the user is prompted to complete the form' do
-          click_button 'Continue', match: :first
+          click_button 'Continue'
           expect(page).to have_content 'Please complete all the questions'
         end
       end
@@ -82,8 +82,8 @@ RSpec.describe 'Completing the Employee Assessment' do
       context "if the user partially completes the form" do
         scenario 'the user is prompted to complete the form' do
           expect(page).to have_content section.questions.first.title
-          page.choose("answers_#{section.questions.first.id}_value_agree", match: :first)
-          click_button 'Continue', match: :first
+          page.choose("answers_#{section.questions.first.id}_value_agree")
+          click_button 'Continue'
           expect(page).to have_content section.questions.first.title
           expect(page).to have_content 'Please complete all the questions'
         end
@@ -91,12 +91,12 @@ RSpec.describe 'Completing the Employee Assessment' do
 
       context 'if the user completes the form' do
         before do
-          page.choose("answers_#{section.questions.first.id}_value_agree", match: :first)
-          page.choose("answers_#{section.questions.second.id}_value_agree", match: :first)
-          page.choose("answers_#{section.questions.third.id}_value_agree", match: :first)
-          page.choose("answers_#{section.questions.fourth.id}_value_agree", match: :first)
-          page.choose("answers_#{section.questions.fifth.id}_value_agree", match: :first)
-          click_button 'Continue', match: :first
+          page.choose("answers_#{section.questions.first.id}_value_agree")
+          page.choose("answers_#{section.questions.second.id}_value_agree")
+          page.choose("answers_#{section.questions.third.id}_value_agree")
+          page.choose("answers_#{section.questions.fourth.id}_value_agree")
+          page.choose("answers_#{section.questions.fifth.id}_value_agree")
+          click_button 'Continue'
         end
 
         scenario 'they are taken to the next section' do
@@ -106,12 +106,12 @@ RSpec.describe 'Completing the Employee Assessment' do
 
         context 'if the user completes the whole assessment' do
           before do
-            page.choose("answers_#{section_2.questions.first.id}_value_agree", match: :first)
-            page.choose("answers_#{section_2.questions.second.id}_value_agree", match: :first)
-            page.choose("answers_#{section_2.questions.third.id}_value_agree", match: :first)
-            page.choose("answers_#{section_2.questions.fourth.id}_value_agree", match: :first)
-            page.choose("answers_#{section_2.questions.fifth.id}_value_agree", match: :first)
-            click_button 'Continue', match: :first
+            page.choose("answers_#{section_2.questions.first.id}_value_agree")
+            page.choose("answers_#{section_2.questions.second.id}_value_agree")
+            page.choose("answers_#{section_2.questions.third.id}_value_agree")
+            page.choose("answers_#{section_2.questions.fourth.id}_value_agree")
+            page.choose("answers_#{section_2.questions.fifth.id}_value_agree")
+            click_button 'Continue'
           end
 
           scenario 'they are asked for some personal details' do
