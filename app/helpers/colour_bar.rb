@@ -1,3 +1,4 @@
+# This class is used to construct the colour bars for questions or sections.
 class ColourBar
   # Initializes the ColourBar with a collection of AggregatedAnswers
   def self.with_answers(aggregated_answers)
