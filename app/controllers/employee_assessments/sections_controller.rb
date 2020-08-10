@@ -9,6 +9,10 @@ class EmployeeAssessments::SectionsController < ApplicationController
 
     submission = @employee_assessment.submission
 
+    # Fetch all the employee assessment sections, and for each one determine
+    # whether the current employee has completed the section. This is so that
+    # we can display the section navigation and show the user which sections
+    # have already been completed.
     @sections = Section.from(<<~SQL.squish
       (
         SELECT sections.*, SUM(CASE WHEN answers.* IS NULL THEN 1 END) is NULL as is_complete
