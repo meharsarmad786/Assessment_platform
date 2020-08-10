@@ -134,10 +134,10 @@ RSpec.describe 'Viewing employee results', type: :feature do
         end
       end
 
-      it 'shows a flag next to the question, which shows a tooltip' do
+      it 'shows a flag next to the question, which shows a tooltip', js: true do
+        first('.expand-button').click
         within "#test-question-#{employee_answer.question.id}" do
-          gender = employee_answer.submission.result.gender
-          expect(page).to have_css('.tooltip-content')
+          expect(page).to_not have_text("gave a negative response")
           find("[data-target='tooltip.trigger']").click
           expect(page).to have_text("gave a negative response")
         end
