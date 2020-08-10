@@ -29,12 +29,7 @@ class SelfAssessmentOverview
 
   def questions_flagged_as(section, flag_type)
     query = <<-SQL.squish
-      SELECT
-        question_id AS id,
-        SUM(CASE
-              WHEN progress_values.chosen_option = (CASE WHEN questions.reverse_score IS TRUE THEN 0 ELSE 2 END) THEN 1
-              ELSE 0 END) AS negative_answers,
-        SUM(count(*)) OVER (partition by question_id) AS total_answers
+      SELECT DISTINCT question_id
       FROM
         progress_values
         JOIN answers ON progress_values.id = answers.answer_value_id
@@ -45,7 +40,7 @@ class SelfAssessmentOverview
         AND questions.#{flag_type} IS TRUE
         AND sections.id = #{section.id}
         AND sections.survey = 1
-      GROUP BY question_id
+        AND progress_values.chosen_option = (CASE WHEN questions.reverse_score IS TRUE THEN 0 ELSE 2 END)
     SQL
 
     ActiveRecord::Base.connection.exec_query(query).length
