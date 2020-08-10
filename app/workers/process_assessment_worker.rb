@@ -4,7 +4,7 @@ class ProcessAssessmentWorker
   def perform(assessment_id)
     ActiveRecord::Base.transaction do
       aggregated_answers(assessment_id)
-      calculate_grade(assessment_id)
+      calculate_mark(assessment_id)
       # ... then change the state of the assessment
       Assessment.find(assessment_id).transition_to! :employee_assessment_processed
     end
@@ -54,8 +54,8 @@ class ProcessAssessmentWorker
     ActiveRecord::Base.connection.execute(query)
   end
 
-  def calculate_grade(assessment_id)
-    # Update the assessment with a grade
+  def calculate_mark(assessment_id)
+    # Update the assessment with a mark
     query = <<~SQL.squish
       WITH question_totals AS (
         SELECT
@@ -71,7 +71,7 @@ class ProcessAssessmentWorker
         AND submissions.assessment_id = #{assessment_id}
         GROUP BY questions.id
       ),
-      question_grades AS (
+      question_marks AS (
         SELECT
           question_totals.question_id,
           (CASE
@@ -81,19 +81,19 @@ class ProcessAssessmentWorker
           END) AS good
         FROM question_totals
       ),
-      overall_grade AS (
+      overall_mark AS (
         SELECT
           CAST(
             ROUND(
-              (CAST((COUNT(*) FILTER (WHERE question_grades.good)) AS FLOAT) / CAST(COUNT(*) AS FLOAT)) * 100
+              (CAST((COUNT(*) FILTER (WHERE question_marks.good)) AS FLOAT) / CAST(COUNT(*) AS FLOAT)) * 100
             ) AS INT
-          ) AS grade
-        FROM question_grades
+          ) AS mark
+        FROM question_marks
       )
 
       UPDATE assessments
-      SET grade = overall_grade.grade
-      FROM overall_grade
+      SET mark = overall_mark.mark
+      FROM overall_mark
       WHERE id = #{assessment_id}
     SQL
 

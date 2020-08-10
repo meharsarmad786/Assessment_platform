@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe 'Viewing GEC grade', type: :feature do
+RSpec.describe 'Viewing GEC mark', type: :feature do
   let!(:section) { FactoryBot.create(:section, :representative_survey, :with_questions, number: 1)}
   let!(:section_2) { FactoryBot.create(:section, :representative_survey, :with_questions, number: 2)}
   let(:user) { FactoryBot.create :user, :confirmed }
@@ -17,7 +17,7 @@ RSpec.describe 'Viewing GEC grade', type: :feature do
       before do
         visit '/'
       end
-      it 'the dashboard shows the placeholder grade widget' do
+      it 'the dashboard shows the placeholder mark widget' do
         expect(page).to have_content('Your GEC mark will appear here')
         expect(page).to_not have_content('You can now display your GEC membership Mark for 2020')
       end
@@ -70,7 +70,7 @@ RSpec.describe 'Viewing GEC grade', type: :feature do
         end
       end
 
-      context 'with only a grade of 75%' do
+      context 'with only a mark of 75%' do
         let!(:answer) { create(:answer, :likert) }
         let!(:answer2) { create(:answer, :likert) }
         let!(:answer3) { create(:answer, :likert) }
@@ -93,7 +93,7 @@ RSpec.describe 'Viewing GEC grade', type: :feature do
         end
       end
 
-      context 'with only a grade of 67%' do
+      context 'with only a mark of 67%' do
         let!(:answer) { create(:answer, :likert) }
         let!(:answer2) { create(:answer, :likert) }
         let!(:answer3) { create(:answer, :likert) }
@@ -115,7 +115,7 @@ RSpec.describe 'Viewing GEC grade', type: :feature do
         end
       end
 
-      context 'with only a grade of 50%' do
+      context 'with only a mark of 50%' do
         let!(:answer) { create(:answer, :likert) }
         let!(:answer2) { create(:answer, :likert) }
 
