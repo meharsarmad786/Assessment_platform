@@ -7,6 +7,6 @@ end
 
 def complete_likert_section(section)
   section.questions.each do |question|
-    page.choose("answers_#{section.question.id}_value_agree")
+    page.choose("answers_#{question.id}_value_agree")
   end
 end

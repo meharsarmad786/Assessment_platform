@@ -6,9 +6,22 @@ class EmployeeAssessments::SectionsController < ApplicationController
 
   def show
     @employee_assessment = current_employee.employee_assessments.find params[:employee_assessment_id]
-    @sections = Section.employee
 
-    @current_section = @sections.find_by!(number: params[:number])
+    submission = @employee_assessment.submission
+
+    @sections = Section.from(<<~SQL.squish
+      (
+        SELECT sections.*, SUM(CASE WHEN answers.* IS NULL THEN 1 END) is NULL as is_complete
+        FROM sections
+        LEFT JOIN questions ON sections.id = questions.section_id
+        LEFT JOIN answers ON answers.question_id = questions.id AND answers.submission_id = #{submission.id}
+        WHERE sections.survey = 0
+        GROUP BY sections.id
+      ) sections
+    SQL
+    )
+
+    @current_section = Section.employee.find_by!(number: params[:number])
 
     # Depending on the question type, the user's saved answer will either be
     # under likert_value or tick_value. Use the right one when rendering the
