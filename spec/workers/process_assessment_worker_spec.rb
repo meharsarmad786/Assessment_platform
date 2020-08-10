@@ -95,7 +95,7 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
     end
   end
 
-  context "calculates an assessment's grade" do
+  context "calculates an assessment's mark" do
     context "if all answers are positive for one question" do
       let!(:answer2) { create(:answer, :likert, question: answer.question) }
       let!(:answer3) { create(:answer, :reverse_likert) }
@@ -106,11 +106,11 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
         answer2.submission.update!(assessment: assessment, submitted_at: Time.now)
       end
   
-      it "the assessment has a grade of 100" do
+      it "the assessment has a mark of 100" do
         expect{
           subject.perform(assessment.id)
         }.to change{
-          assessment.reload.grade
+          assessment.reload.mark
         }.from(nil).to(100)
       end
     end
@@ -124,11 +124,11 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
         answer2.submission.update!(assessment: assessment, submitted_at: Time.now)
       end
   
-      it "the assessment has a grade of 0" do
+      it "the assessment has a mark of 0" do
         expect{
           subject.perform(assessment.id)
         }.to change{
-          assessment.reload.grade
+          assessment.reload.mark
         }.from(nil).to(0)
       end
     end
@@ -141,11 +141,11 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
         answer2.submission.update!(assessment: assessment, submitted_at: Time.now)
       end
   
-      it "the assessment has a grade of 50" do
+      it "the assessment has a mark of 50" do
         expect{
           subject.perform(assessment.id)
         }.to change{
-          assessment.reload.grade
+          assessment.reload.mark
         }.from(nil).to(50)
       end
     end
@@ -175,11 +175,11 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
         answer7.submission.update!(assessment: assessment, submitted_at: Time.now)
       end
   
-      it "the assessment has a grade of 67" do
+      it "the assessment has a mark of 67" do
         expect{
           subject.perform(assessment.id)
         }.to change{
-          assessment.reload.grade
+          assessment.reload.mark
         }.from(nil).to(67)
       end
     end
@@ -203,11 +203,11 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
         answer7.submission.update!(assessment: assessment, submitted_at: Time.now)
       end
   
-      it "the assessment has a grade of 33" do
+      it "the assessment has a mark of 33" do
         expect{
           subject.perform(assessment.id)
         }.to change{
-          assessment.reload.grade
+          assessment.reload.mark
         }.from(nil).to(33)
       end
     end
@@ -219,11 +219,11 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
           answer.question.update!(reverse_score: true)
         end
 
-        it "the assessment has a grade of 100" do
+        it "the assessment has a mark of 100" do
           expect{
             subject.perform(assessment.id)
           }.to change{
-            assessment.reload.grade
+            assessment.reload.mark
           }.from(nil).to(100)
         end
       end
@@ -254,11 +254,11 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
           answer7.submission.update!(assessment: assessment, submitted_at: Time.now)
         end
 
-        it "the assessment has a grade of 67" do
+        it "the assessment has a mark of 67" do
           expect{
             subject.perform(assessment.id)
           }.to change{
-            assessment.reload.grade
+            assessment.reload.mark
           }.from(nil).to(67)
         end
       end
@@ -283,11 +283,11 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
           answer7.submission.update!(assessment: assessment, submitted_at: Time.now)
         end
 
-        it "the assessment has a grade of 33" do
+        it "the assessment has a mark of 33" do
           expect{
             subject.perform(assessment.id)
           }.to change{
-            assessment.reload.grade
+            assessment.reload.mark
           }.from(nil).to(33)
         end
       end

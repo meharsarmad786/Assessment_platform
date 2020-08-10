@@ -65,7 +65,7 @@ ActiveRecord::Schema.define(version: 2020_08_06_115515) do
     t.boolean "female_led"
     t.boolean "equal_leadership"
     t.boolean "equal_management"
-    t.integer "grade"
+    t.integer "mark"
     t.index ["organisation_id"], name: "index_assessments_on_organisation_id"
   end
 

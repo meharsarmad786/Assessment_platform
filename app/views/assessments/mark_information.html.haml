@@ -14,26 +14,26 @@
         Back
         = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 lg:h-5 inline ml-2")
 
-- grade = @assessment.grade
+- mark = @assessment.mark
 .bg-white.rounded-lg.my-12
   .lg:flex
-    .flex-grow.bg-red-score.rounded-t-lg.lg:rounded-l-lg.lg:rounded-tr-none#membership-grade-test
+    .flex-grow.bg-red-score.rounded-t-lg.lg:rounded-l-lg.lg:rounded-tr-none#membership-mark-test
       .text-center.mx-auto.mt-6.lg:mb-20.block.md:flex.lg:block.items-center
         .inline-block.my-8.mx-auto.rounded-full.shadow-emboss-light-bg
           = image_tag 'badges/gec-official-member-badge.png', alt: 'GEC official member badge', class: 'w-40'
         = render 'download_assets_button', mark_string: 'Official Member', png_name: 'official-member', active: true
-    .flex-grow.bg-pink#pass-grade-test
+    .flex-grow.bg-pink#pass-mark-test
       .text-center.mx-auto.lg:mt-6.lg:mb-20.block.md:flex.lg:block.items-center
         .inline-block.my-8.mx-auto.rounded-full.shadow-emboss-light-bg
-          = image_tag 'badges/gec-grade-pass-badge.png', alt: 'GEC official Pass badge', class: 'w-40'
-        = render 'download_assets_button', mark_string: 'Equality Pass', png_name: 'pass', active: grade && grade > 60 && grade < 70
-    .flex-grow.bg-yellow-dark#merit-grade-test
+          = image_tag 'badges/gec-mark-pass-badge.png', alt: 'GEC official Pass badge', class: 'w-40'
+        = render 'download_assets_button', mark_string: 'Equality Pass', png_name: 'pass', active: mark && mark > 60 && mark < 70
+    .flex-grow.bg-yellow-dark#merit-mark-test
       .text-center.mx-auto.lg:mt-6.lg:mb-20.block.md:flex.lg:block.items-center
         .inline-block.my-8.mx-auto.rounded-full.shadow-emboss-light-bg
-          = image_tag 'badges/gec-grade-merit-badge.png', alt: 'GEC official Merit badge', class: 'w-40'
-        = render 'download_assets_button', mark_string: 'Equality Merit', png_name: 'merit', active: grade && grade > 70 && grade < 80
-    .flex-grow.bg-blue-dark-sky.rounded-b-lg.lg:rounded-r-lg.lg:rounded-bl-none#distinction-grade-test
+          = image_tag 'badges/gec-mark-merit-badge.png', alt: 'GEC official Merit badge', class: 'w-40'
+        = render 'download_assets_button', mark_string: 'Equality Merit', png_name: 'merit', active: mark && mark > 70 && mark < 80
+    .flex-grow.bg-blue-dark-sky.rounded-b-lg.lg:rounded-r-lg.lg:rounded-bl-none#distinction-mark-test
       .text-center.mx-auto.lg:mt-6.lg:mb-20.block.md:flex.lg:block.items-center
         .inline-block.my-8.mx-auto.rounded-full.shadow-emboss-light-bg
-          = image_tag 'badges/gec-grade-distinction-badge.png', alt: 'GEC official Distinction badge', class: 'w-40'
-        = render 'download_assets_button', mark_string: 'Equality Distinction', png_name: 'distinction', active: grade && grade > 80
+          = image_tag 'badges/gec-mark-distinction-badge.png', alt: 'GEC official Distinction badge', class: 'w-40'
+        = render 'download_assets_button', mark_string: 'Equality Distinction', png_name: 'distinction', active: mark && mark > 80
