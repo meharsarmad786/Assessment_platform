@@ -219,11 +219,11 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
           answer.question.update!(reverse_score: true)
         end
 
-        it "the assessment has a grade of 100" do
+        it "the assessment has a mark of 100" do
           expect{
             subject.perform(assessment.id)
           }.to change{
-            assessment.reload.grade
+            assessment.reload.mark
           }.from(nil).to(100)
         end
       end
@@ -254,11 +254,11 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
           answer7.submission.update!(assessment: assessment, submitted_at: Time.now)
         end
 
-        it "the assessment has a grade of 67" do
+        it "the assessment has a mark of 67" do
           expect{
             subject.perform(assessment.id)
           }.to change{
-            assessment.reload.grade
+            assessment.reload.mark
           }.from(nil).to(67)
         end
       end
@@ -283,11 +283,11 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
           answer7.submission.update!(assessment: assessment, submitted_at: Time.now)
         end
 
-        it "the assessment has a grade of 33" do
+        it "the assessment has a mark of 33" do
           expect{
             subject.perform(assessment.id)
           }.to change{
-            assessment.reload.grade
+            assessment.reload.mark
           }.from(nil).to(33)
         end
       end
