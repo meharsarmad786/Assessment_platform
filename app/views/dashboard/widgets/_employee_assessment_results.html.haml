@@ -5,7 +5,7 @@
     .border-dotted.border-b-2.flex.justify-between
       %p.font-semibold.py-1.flex-grow.pr-4.text-xs.md:text-base #{section.number}. #{section.title}
       .flex-shrink.flex.justify-between.items-center{ id: "test-section-number-#{section.id}" }
-        = render 'dashboard/utility/score_bar', **colour_bar(section, @employee_assessment_overview)
+        = render 'dashboard/utility/score_bar', colour_bar: ColourBar.with_answers(@agg_answers).for_section(section)
 
   = link_to assessment_employee_results_path(@assessment), class: 'button black mt-8 text-md' do
     View full results

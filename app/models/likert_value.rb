@@ -6,11 +6,4 @@ class LikertValue < AnswerValue
   validates_presence_of :chosen_option
 
   # TODO: These will have free text comments too.
-
-  # Returns an array the response types. This is needed as the chosen_option for
-  # a response may be negative or positive based on the question.
-  # We use `question.reverse_score` to tell which.
-  def self.range
-    [:very_negative, :negative, :neutral, :positive, :very_positive]
-  end
 end
