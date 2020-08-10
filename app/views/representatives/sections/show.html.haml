@@ -4,7 +4,7 @@
   self assessment
 
 - content_for :header_content do
-  = render 'progress_header', total_sections: @total_sections, current_section_number: @section.number, about_you: true
+  = render 'progress_header', total_sections: @total_sections, current_section_number: @section.number
 
 - content_for :section_title do
   = @section.title
@@ -26,17 +26,11 @@
               .-mx-1.text-xs.text-grey.mb-1.md:hidden= t("progress_value.chosen_option.#{option}")
               = render "radio_button", i: question.id, value: option, selected: question.answer_value == value
 
-    .flex.justify-between.py-5
-      - if @section.number > 1
-        %div
-          = link_to self_assessment_section_url(@self_assessment, @section.number - 1), class: "inline-block px-4 lg:px-8 py-3 lg:py-4 rounded-xmd shadow-button font-semibold text-sm lg:text-base text-white capitalize bg-grey" do
-            = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 lg:h-5 transform rotate-180 inline mr-2")
-            Back
-
-      %div.text-right
+    .flex.justify-between.flex-row-reverse.py-5
+      %div
         .mb-4.md:mb-0.md:inline-block
           = render 'components/save_progress_button'
-        
+      
         - if @section.number == @total_sections
           = button_tag type: 'submit', class: "inline-block px-4 lg:px-8 py-3 lg:py-4 rounded-xmd shadow-button font-semibold text-sm lg:text-base bg-purple-dark text-white capitalize" do
             Submit Assessment
@@ -46,4 +40,8 @@
             Next
             = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 lg:h-5 inline ml-2")
 
-
+      - if @section.number > 1
+        %div
+          = link_to self_assessment_section_url(@self_assessment, @section.number - 1), class: "inline-block px-4 lg:px-8 py-3 lg:py-4 rounded-xmd shadow-button font-semibold text-sm lg:text-base text-white capitalize bg-grey" do
+            = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 lg:h-5 transform rotate-180 inline mr-2")
+            Back
