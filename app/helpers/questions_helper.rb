@@ -25,9 +25,8 @@ module QuestionsHelper
 
   def flag_percentages_to_sentence(percentages)
     percentages.map do |row|
-      percentage = (row['negative_answers'].to_f / row['total_answers'].to_f * 100).round
       label = t("employee_assessment.groups_of_gender.#{EmployeeAssessment.genders.key(row['gender'].to_i)}")
-      "#{percentage}% of #{label}"
+      ">30% of #{label}"
     end.to_sentence + " gave a negative response"
   end
 end
