@@ -54,6 +54,9 @@ class ProcessAssessmentWorker
     ActiveRecord::Base.connection.execute(query)
   end
 
+  # This method adds an integer mark to an assessment.
+  # If 60% of answers to a question are positive, the question is marked as Positive.
+  # The assessment's mark is the percentage of questions in the assessment that are Positive.
   def calculate_mark(assessment_id)
     # Update the assessment with a mark
     query = <<~SQL.squish

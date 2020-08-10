@@ -1,40 +1,16 @@
-- if @assessment.mark.nil? || @assessment.mark < 60
-  - background = 'bg-red-score'
-  - title_colour = 'text-white'
-  - award_text = 'You can now display your GEC membership Mark for 2020'
-  - award_text_colour = 'text-white'
-  - badge = image_tag 'badges/gec-official-member-badge.png', alt: 'GEC official member badge', class: 'w-40 md:w-full'
-- elsif @assessment.mark < 70
-  - background = 'bg-pink'
-  - title_colour = 'text-black'
-  - award_text = 'You have been awarded a PASS for 2020'
-  - award_text_colour = 'text-black'
-  - badge = image_tag 'badges/gec-mark-pass-badge.png', alt: 'GEC official Pass badge', class: 'w-40 md:w-full'
-- elsif @assessment.mark < 80
-  - background = 'bg-yellow-dark'
-  - title_colour = 'text-blue-dark-sky'
-  - award_text = 'You have been awarded a MERIT for 2020'
-  - award_text_colour = 'text-black'
-  - badge = image_tag 'badges/gec-mark-merit-badge.png', alt: 'GEC official Merit badge', class: 'w-40 md:w-full'
-- else
-  - background = 'bg-blue-dark-sky'
-  - title_colour = 'text-yellow-dark'
-  - award_text = 'You have been awarded a DISTINCTION for 2020'
-  - award_text_colour = 'text-white'
-  - badge = image_tag 'badges/gec-mark-distinction-badge.png', alt: 'GEC official Distinction badge', class: 'w-40 md:w-full'
-= render 'dashboard/utility/card_container', classes: background do
+= render 'dashboard/utility/card_container', classes: mark_background_for(@assessment) do
   .grid.md:grid-cols-2.gap-1.items-center
     .leading-tight
-      %h2.title.text-5xl.md:w-64{class: title_colour } You did it!
-      .font-semibold.text-2xl.mb-2.lg:w-48.xl:w-64{class: award_text_colour }= award_text
+      %h2.title.text-5xl.md:w-64{class: mark_title_colour_for(@assessment) } You did it!
+      .font-semibold.text-2xl.mb-2.lg:w-48.xl:w-64{class: mark_award_text_colour_for(@assessment) }= mark_award_text_for(@assessment)
       .text-sm.md:text-base Click below to find out more about your mark and download assets
       .text-center.md:hidden
         .inline-block.mt-4.mx-auto.rounded-full.shadow-emboss-light-bg
-          = badge
+          = mark_badge_for(@assessment)
       .text-center.md:text-left.w-64.m-auto
         = link_to nil, class: 'button white small mt-6 text-sm md:text-base shadow-emboss-light-bg p-5' do
           Your mark explained
-          = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
+          = inline_svg_tag "icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2"
 
     .hidden.md:block.md:ml-6.mx-auto.rounded-full.shadow-emboss-light-bg
-      = badge
+      = mark_badge_for(@assessment)
