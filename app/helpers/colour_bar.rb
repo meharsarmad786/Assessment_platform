@@ -8,14 +8,18 @@ class ColourBar
   # This method is needed if the colour bar is for a section.
   # Takes a section and sets @section.
   def for_section(section)
-    @section = section
+    @agg_answers_and_questions = @aggregated_answers
+      .joins(:question)
+      .where(questions: {section_id: section.id})
     return self
   end
 
   # This method is needed if the colour bar is for a question.
   # Takes a question and sets @question.
   def for_question(question)
-    @question = question
+    @agg_answers_and_questions = @aggregated_answers
+      .joins(:question)
+      .where(question_id: question.id)
     return self
   end
 
@@ -24,11 +28,9 @@ class ColourBar
     # if there are no aggregated answers return 0	
     return 0 if @aggregated_answers.none?
 
-    fetch_agg_answers_and_questions unless @agg_answers_and_questions.present?
-
-    red_width = [:negative, :very_negative].sum do |option|
-      count_responses_for(@agg_answers_and_questions, option)
-    end
+    red_width = count_responses_for(@agg_answers_and_questions, [
+      :negative, :very_negative
+    ])
 
     return (100 * red_width.to_f / total_num_responses).to_i
   end
@@ -39,13 +41,11 @@ class ColourBar
   def amber
     # if there are no aggregated answers return 0	
     return 0 if @aggregated_answers.none?
-    
-    fetch_agg_answers_and_questions unless @agg_answers_and_questions.present?
-    
-    amber_width = [:neutral, :negative, :very_negative].sum do |option|
-      count_responses_for(@agg_answers_and_questions, option)
-    end
-    
+
+    amber_width = count_responses_for(@agg_answers_and_questions, [
+      :neutral, :negative, :very_negative
+    ])
+
     return (100 * amber_width.to_f / total_num_responses).to_i
   end
 
@@ -61,7 +61,7 @@ class ColourBar
 
   # Returns a hash of the possible options with the corresponding enum value for
   # questions where `reverse_score` is false or true.
-  def options
+  def options_map
     {
       very_positive: { normal: 4, reverse: 0 },
       positive:      { normal: 3, reverse: 1 },
@@ -71,46 +71,32 @@ class ColourBar
     }
   end
 
-  # Returns the number of responses for a given response option,
-  # e.g. `:positive`. Takes a response option and a joined table of aggregated
-  # answers and questions.
-  def count_responses_for(agg_answers_and_questions, option)
+  # Returns the number of responses for an array of response options,
+  # e.g. [:very_positive, :positive]. Takes an array of response options and
+  # a joined table of aggregated answers and questions.
+  def count_responses_for(agg_answers_and_questions, options)
+    # Likert questions can have reverse_score `true` or `false`.
+    # We need the correct enum values for both.
+    normal_values = options.map{ |option| options_map[option][:normal] }
+    reverse_values = options.map{ |option| options_map[option][:reverse] }
+
     agg_answers_and_questions.where(
-        'answer_value_chosen_option = ? AND questions.reverse_score = ?',
-        options[option][:normal],
+        'answer_value_chosen_option IN (?) AND questions.reverse_score = ?',
+        normal_values,
         false
       )
       .or(agg_answers_and_questions.where(
-        'answer_value_chosen_option = ? AND questions.reverse_score = ?',
-        options[option][:reverse],
+        'answer_value_chosen_option IN (?) AND questions.reverse_score = ?',
+        reverse_values,
         true
       ))
       .sum(:num_of_responses)
   end
 
-  # Sets @agg_answers_and_questions to a specific question or a section
-  # of questions.
-  def fetch_agg_answers_and_questions
-    if @section.present?
-      @agg_answers_and_questions = @aggregated_answers
-        .joins(:question)
-        .where(questions: {section_id: @section.id})
-    elsif @question.present?
-      @agg_answers_and_questions = @aggregated_answers
-        .joins(:question)
-        .where(question_id: @question.id)
-    else
-      message = "To use ColourBar you must call `for_section` or `for_question`"
-      + " on a ColourBar instance."
-      raise message
-    end
-  end
-
   # Returns the total number of responses for the @agg_answers_and_questions.
   def total_num_responses
-    [:very_positive, :positive, :neutral,
-      :negative, :very_negative].sum do |option|
-        count_responses_for(@agg_answers_and_questions, option)
-      end
+    count_responses_for(@agg_answers_and_questions, [
+      :very_positive, :positive, :neutral, :negative, :very_negative
+    ])
   end
 end
