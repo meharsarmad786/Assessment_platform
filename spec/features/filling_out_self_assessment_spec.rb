@@ -35,6 +35,27 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
         expect(page).to have_content("I don't know")
       end
 
+      context 'using the navigation to go to a different section' do
+        before do
+          click_link '2'
+        end
+
+        it 'works' do
+          expect(page).to have_content section_2.title
+        end
+
+        context 'if the user completes the final section' do
+          before do
+            complete_self_assessment_section(section_2)
+            click_button 'Submit Assessment'
+          end
+
+          it 'takes them back to the first incomplete section' do
+            expect(page).to have_content section.title
+          end
+        end
+      end
+
       context 'if the user completes the self-assessement' do
         before do
           complete_self_assessment_section(section)

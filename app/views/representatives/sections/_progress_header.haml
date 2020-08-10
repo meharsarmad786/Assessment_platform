@@ -1,14 +1,16 @@
 .mb-3.lg:mb-6.md:flex.justify-between
-  - (1..total_sections).each do |i|
+  - total_sections.each do |section|
+    - i = section.number
     %div.mb-2.p-1.md:p-0
-      - if local_assigns[:current_section_number] && i < local_assigns[:current_section_number]
-        = render 'representatives/sections/section_number', classes: "bg-#{colours[i][:background]}" do
-          = inline_svg_tag "icons/gec-mark.svg", class: "object-scale-down h-4 md:h-5 lg:h-6 fill-current text-#{colours[i][:icon]}"
+      = link_to self_assessment_section_path(@self_assessment, i) do
+        - if local_assigns[:current_section_number] && i == local_assigns[:current_section_number]
+          = render 'representatives/sections/section_number', classes: "bg-#{colours[i][:background]}" do
+            .text-black= i
 
-      - elsif local_assigns[:current_section_number] && i == local_assigns[:current_section_number]
-        = render 'representatives/sections/section_number', classes: "bg-#{colours[i][:background]}" do
-          .text-black= i
+        - elsif section.is_complete
+          = render 'representatives/sections/section_number', classes: "bg-#{colours[i][:background]}" do
+            = inline_svg_tag "icons/gec-mark.svg", class: "object-scale-down h-4 md:h-5 lg:h-6 fill-current text-#{colours[i][:icon]}"
 
-      - else
-        = render 'representatives/sections/section_number' do
-          = i
+        - else
+          = render 'representatives/sections/section_number' do
+            = i
