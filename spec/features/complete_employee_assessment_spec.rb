@@ -79,11 +79,6 @@ RSpec.describe 'Completing the Employee Assessment' do
         end
       end
 
-      scenario 'they can navigate back to a different section' do
-        click_link '2'
-        expect(page).to have_content section_2.title
-      end
-
       context "if the user partially completes the form" do
         scenario 'the user is prompted to complete the form' do
           expect(page).to have_content section.questions.first.title
@@ -91,6 +86,27 @@ RSpec.describe 'Completing the Employee Assessment' do
           click_button 'Continue'
           expect(page).to have_content section.questions.first.title
           expect(page).to have_content 'Please complete all the questions'
+        end
+      end
+
+      context 'using the navigation to go to a different section' do
+        before do
+          click_link '2'
+        end
+
+        it 'works' do
+          expect(page).to have_content section_2.title
+        end
+
+        context 'if the user completes the final section' do
+          before do
+            complete_likert_section(section_2)
+            click_button 'Continue'
+          end
+
+          it 'takes them back to the first incomplete section' do
+            expect(page).to have_content section.title
+          end
         end
       end
 
