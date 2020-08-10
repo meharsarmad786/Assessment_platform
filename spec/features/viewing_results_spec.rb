@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe 'Viewing results', type: :feature do
+RSpec.describe 'Viewing self assessment results', type: :feature do
 
   context 'with an answer in the DB' do
     let!(:answer) { create(:answer, :progress) }
@@ -91,6 +91,18 @@ RSpec.describe 'Viewing results', type: :feature do
             end
           end
 
+          context 'with a "do now" question' do
+            before do
+              question.update!(do_now: true)
+              answer.answer_value.update!(chosen_option: :no)
+            end
+
+            it 'shows a flag' do
+              click_link 'View full results'
+              expect(page).to have_css('.test-flag')
+            end
+          end
+
           context 'filtering results' do
             let!(:locations) { FactoryBot.create_list :location, 2, organisation: assessment.organisation }
 
@@ -136,6 +148,26 @@ RSpec.describe 'Viewing results', type: :feature do
                 # And clear the filters.
                 click_link 'Clear filters'
                 expect(section_score).to have_text('2')
+              end
+
+              context 'with a do now question' do
+                before do
+                  answer.question.update!(do_now: true)
+                  answer.answer_value.update!(chosen_option: :no)
+                end
+
+                it 'has a tooltip showing the location that gave a bad answer', js: true do
+                  visit '/'
+                  click_link 'View full results'
+                  find('.expand-button').click
+                  within "#test-question-#{answer.question.id}" do
+                    location = locations.first.name
+                    expect(page).to_not have_text(location)
+                    find("[data-target='tooltip.trigger']").click
+                    expect(page).to have_text(location)
+                  end
+                end
+
               end
             end
           end

@@ -40,6 +40,11 @@ namespace :setup do
         question = current_section.questions.new(row.to_hash.slice(
           'number', 'title', 'response_type', 'help'
         ))
+
+        %w(reverse_score do_now do_next).each do |col|
+          question[col] = row[col].present?
+        end
+
         if question.tick?
           question.options = row['options'].split("\n").compact.map(&:strip)
         end
