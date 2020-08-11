@@ -8,8 +8,8 @@ RSpec.describe 'Completing the Employee Assessment' do
     let(:email) { FFaker::Internet.email }
     let(:assessment) { create(:assessment) }
     let(:organisation) { assessment.organisation }
-    let!(:section) { FactoryBot.create(:section, :employee, :with_questions, number: 1)}
-    let!(:section_2) { FactoryBot.create(:section, :employee, :with_questions, number: 2)}
+    let!(:section) { FactoryBot.create(:section, :employee_survey, :with_questions, number: 1)}
+    let!(:section_2) { FactoryBot.create(:section, :employee_survey, :with_questions, number: 2)}
 
     # DB setup order is important in these tests, but the starting journey is
     # the same.
@@ -82,20 +82,37 @@ RSpec.describe 'Completing the Employee Assessment' do
       context "if the user partially completes the form" do
         scenario 'the user is prompted to complete the form' do
           expect(page).to have_content section.questions.first.title
-          page.choose("answers_#{section.questions.first.id}_agree")
+          page.choose("answers_#{section.questions.first.id}_value_agree")
           click_button 'Continue'
           expect(page).to have_content section.questions.first.title
           expect(page).to have_content 'Please complete all the questions'
         end
       end
 
+      context 'using the navigation to go to a different section' do
+        before do
+          click_link '2'
+        end
+
+        it 'works' do
+          expect(page).to have_content section_2.title
+        end
+
+        context 'if the user completes the final section' do
+          before do
+            complete_likert_section(section_2)
+            click_button 'Continue'
+          end
+
+          it 'takes them back to the first incomplete section' do
+            expect(page).to have_content section.title
+          end
+        end
+      end
+
       context 'if the user completes the form' do
         before do
-          page.choose("answers_#{section.questions.first.id}_agree")
-          page.choose("answers_#{section.questions.second.id}_agree")
-          page.choose("answers_#{section.questions.third.id}_agree")
-          page.choose("answers_#{section.questions.fourth.id}_agree")
-          page.choose("answers_#{section.questions.fifth.id}_agree")
+          complete_likert_section(section)
           click_button 'Continue'
         end
 
@@ -106,11 +123,7 @@ RSpec.describe 'Completing the Employee Assessment' do
 
         context 'if the user completes the whole assessment' do
           before do
-            page.choose("answers_#{section_2.questions.first.id}_agree")
-            page.choose("answers_#{section_2.questions.second.id}_agree")
-            page.choose("answers_#{section_2.questions.third.id}_agree")
-            page.choose("answers_#{section_2.questions.fourth.id}_agree")
-            page.choose("answers_#{section_2.questions.fifth.id}_agree")
+            complete_likert_section(section_2)
             click_button 'Continue'
           end
 

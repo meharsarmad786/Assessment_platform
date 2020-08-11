@@ -1,3 +1,9 @@
+require 'sidekiq/web'
+
+# In order to force sidekiq to use the rails app's session, we need to disable
+# the Sidekiq's session.
+Sidekiq::Web.disable(:sessions)
+
 Rails.application.routes.draw do
   resources :self_assessments, only: [:new, :create] do
     resources :sections, only: [:show], param: :number, module: 'representatives'
@@ -16,8 +22,8 @@ Rails.application.routes.draw do
       get 'start', action: 'landing_page', as: 'landing_page'
     end
 
-    resources :sections, only: [:show], param: :number, module: 'employees'
-    resources :answers, only: [:create], module: 'employees'
+    resources :sections, only: [:show], param: :number, module: 'employee_assessments'
+    resources :answers, only: [:create], module: 'employee_assessments'
   end
 
   resources :organisations, only: [:edit, :update]
@@ -56,7 +62,8 @@ Rails.application.routes.draw do
   devise_for :users, controllers: {
     confirmations: 'confirmations',
     invitations: 'invitations',
-    registrations: 'registrations'
+    registrations: 'registrations',
+    passwords: 'passwords'
   }
 
   devise_scope :user do
@@ -64,6 +71,12 @@ Rails.application.routes.draw do
     # their email.
     get '/confirm_email', to: 'devise/registrations#awaiting_confirmation'
   end
+
+  # Use Balrog for Sidekiq. This clashes _slightly_ with our staging/PR app
+  # use of Balrog, they share the same password. There's not really a way
+  # around this for the time being.
+  Sidekiq::Web.use Balrog::RoutesMiddleware
+  mount Sidekiq::Web => '/sidekiq'
 
   root to: 'dashboard#show'
 end

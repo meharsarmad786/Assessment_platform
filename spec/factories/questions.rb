@@ -5,12 +5,18 @@ FactoryBot.define do
 
     trait :likert do
       response_type { :likert }
-      association(:section, :employee)
+      association(:section, :employee_survey)
     end
 
     trait :progress do
       response_type { :progress }
-      association(:section, :representative)
+      association(:section, :representative_survey)
+    end
+
+    trait :tick do
+      response_type { :tick }
+      association(:section, :employee_survey)
+      options { 5.times.map { FFaker::Lorem.phrase } }
     end
 
     trait :with_answers do

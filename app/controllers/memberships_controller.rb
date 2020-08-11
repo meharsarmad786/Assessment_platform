@@ -1,27 +1,43 @@
 # Responsible for capturing the number of new respondents and presenting the
 # cost to the user.
 class MembershipsController < ApplicationController
-  def new; end
+  def new
+    @organisation_type = params[:organisation_type]
+
+    # In case someone tries to sign up by visiting 'memberships/new', take them
+    # back to the start. They have to choose what type of organisation they want
+    # to sign up for!
+    redirect_to root_path and return unless @organisation_type.present?
+
+    if @organisation_type == 'school'
+      render 'new_school'
+      return
+    else
+      render 'new_business'
+      return
+    end
+  end
   
   # This create doesn't actually create anything. It takes the
   # num_of_respondents and passes it to sign up view (Registrations#new).
   def create
     respondents_string = params[:num_of_respondents]
+    respondent_type = params[:organisation_type] == 'school' ? 'staff' : 'employees' ;
 
     if is_not_integer?(respondents_string)
-      flash[:alert] = 'The number of employees must be a whole number.'
+      flash[:alert] = "The number of #{respondent_type} must be a whole number."
       redirect_to new_membership_path
       return
     end
 
     respondents = respondents_string.to_i
     if respondents < 1
-      flash[:alert] = 'The number of employees must be 1 or greater'
+      flash[:alert] = "The number of #{respondent_type} must be 1 or greater."
       redirect_to new_membership_path
       return
     end
 
-    redirect_to new_user_registration_path(num_of_respondents: respondents)
+    redirect_to new_user_registration_path(num_of_respondents: respondents, organisation_type: params[:organisation_type])
   end
   
   # Custom path for estimating the cost of a GEC membership.

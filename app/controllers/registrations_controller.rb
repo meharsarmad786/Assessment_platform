@@ -2,6 +2,13 @@ class RegistrationsController < Devise::RegistrationsController
 
   def new
     @num_of_respondents = params[:num_of_respondents].to_i
+    @organisation_type = params[:organisation_type]
+
+    # In case someone tries to sign up by visiting '/users/sign_up', take them
+    # back to the start. They have to choose what type of organisation they want
+    # to sign up for!
+    redirect_to root_path and return unless @organisation_type.present?
+
     if @num_of_respondents < 1
       # This check is to ensure that someone isn't messing with the query params
       flash[:alert] = "Please enter a number greater than 0 for the number of Employees"
@@ -18,6 +25,7 @@ class RegistrationsController < Devise::RegistrationsController
   #   respondents from the params.
   def create
     @num_of_respondents = params[:num_of_respondents].to_i
+    @organisation_type = params[:organisation_type]
 
     ActiveRecord::Base.transaction do
       # A lot of the code below has been lifted out of Devise.
@@ -41,7 +49,7 @@ class RegistrationsController < Devise::RegistrationsController
         return
       end
 
-      @organisation = resource.build_owner_of
+      @organisation = resource.build_owner_of(name: params[:organisation_name], organisation_type: params[:organisation_type])
       @organisation.save!
 
       @assessment = @organisation.assessments.create!(num_of_respondents: @num_of_respondents)
@@ -58,10 +66,12 @@ class RegistrationsController < Devise::RegistrationsController
   def awaiting_confirmation; end
 
   private
+
   def after_inactive_sign_up_path_for(resource)
     # Once the user has signed up, we send them a confirmation email they need
     # to click before they can get to the next step in the signup journey.
     # We redirect them to an interstitial page in the meantime.
     confirm_email_path
   end
+
 end

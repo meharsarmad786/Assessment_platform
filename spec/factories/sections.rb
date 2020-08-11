@@ -4,18 +4,27 @@ FactoryBot.define do
     title { FFaker::Lorem.phrase }
     duration { 5 }
 
-    trait :representative do
+    trait :representative_survey do
       survey { :representative }
     end
 
-    trait :employee do
+    trait :employee_survey do
       survey { :employee }
     end
 
+    trait :tick do
+      employee_survey
+
+      after :create do |section, evaluator|
+        create_list(:question, 5, :tick, section: section)
+      end
+    end
+
+
     trait :with_questions do
-      after(:create) do |section, evaluator|
+      after :create do |section, evaluator|
         response_type = section.representative? ? :progress : :likert
-        create_list(:question, 5, response_type: response_type, section: section)
+        create_list(:question, 5, response_type, section: section)
       end
     end
 

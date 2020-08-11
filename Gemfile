@@ -28,6 +28,9 @@ gem 'jbuilder', '~> 2.7'
 # State machine for assessments
 gem 'statesman', '~> 7.1.0'
 
+# SideKiq
+gem 'sidekiq', '~> 6.1', '>= 6.1.1'
+
 gem "haml-rails", "~> 2.0"
 # For rendering markdown
 gem 'redcarpet'
@@ -62,6 +65,9 @@ gem 'flamegraph'
 gem 'stackprof'
 # ...and the profiler
 gem 'rack-mini-profiler'
+
+# A lil' better than the default cookie store for a few reasons.
+gem 'activerecord-session_store'
 
 group :development, :test do
   # Call 'byebug' anywhere in the code to stop execution and get a debugger console

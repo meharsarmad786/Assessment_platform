@@ -1,10 +1,14 @@
 .bg-white.rounded-lg.shadow-results.my-4.text-grey-text{ data: { controller: 'results', target: 'results.section' }}
   .results-section-header.flex.justify-between.items-center.px-1.md:px-4.py-3.font-semibold
     .flex.items-center
-      .w-5.md:w-8.text-right
-        %span.section-number.inline-block.w-5.h-5.md:w-6.md:h-6.p-px.text-center.rounded-full.bg-grey-main.text-white.font-semibold.text-xs.md:text-sm= section[:number]
-      %p.mr-3.ml-2.md:ml-3.md:mr-8.text-xs.md:text-base.leading-tight
+      .w-5.md:w-7.text-right
+        %span.section-number.inline-block.w-5.h-5.md:w-7.md:h-7.p-px.text-center.rounded-full.bg-grey-main.text-white.font-semibold.text-xs.md:text-sm.font-number.lg:leading-7= section[:number]
+      %p.mr-3.ml-2.md:mx-3.text-xs.md:text-base.leading-tight
         = section.title
+
+        .flex
+          = render 'assessments/section_flag', do_now: true, count: @agg_answers_overview.questions_flagged_as(section, :do_now)
+          = render 'assessments/section_flag', do_now: false, count: @agg_answers_overview.questions_flagged_as(section, :do_next)
 
     .flex.items-center
       -# Philip asked this dot to be hidden for the demo
@@ -12,28 +16,26 @@
       %div{ id: "test-section-number-#{section.id}" }
         = render 'score_bar', **colour_bar(section, @agg_answers_overview)
 
-      %button.ml-1.md:ml-5.w-4.md:w-8{ aria: { label: 'Expand question scores' }, data: {action: 'click->results#expandDetails' } }
-        .hidden.md:block
-          = render 'assessments/down_arrow', fill: '#D4D4D4', width: '1.5rem', height: '1.5rem'
-        .md:hidden
-          = render 'assessments/down_arrow', fill: '#D4D4D4', width: '1rem', height: '1rem'
-
+      %button.expand-button.ml-1.md:ml-5.w-4.md:w-6.text-grey-light{ aria: { label: 'Expand question scores' }, data: {action: 'click->results#expandDetails' } }
+        = inline_svg_tag('icons/arrow-down', class: 'w-4 h-4 md:w-6 md:h-6 fill-current')
 
   .hidden{ data: { target: 'results.details' }}
-    - section.questions.each do |question|
-      .border-t.border-grey.border-solid.px-1.md:px-4.py-3{id: "test-question-#{question.id}"}
-        .flex.justify-between.items-center
-          .flex.items-center
-            .w-5.md:w-8
-              .w-5.h-5.md:w-8.md:h-8.text-center.rounded-full.text-xs.md:text-sm.border-1.border-grey.border.solid.flex.items-center.justify-center.font-number.text-center
-                %div #{section.number}.#{question.number}
-            %p.mr-3.ml-2.md:ml-3.md:mr-8.text-xs.md:text-base
-              = question.title
 
-          .flex.pr-5.md:pr-0
-            .test-scores.flex.justify-between.w-20.md:w-40.px-1
-              = render 'score_bar', **colour_bar(question, @agg_answers_overview)
+    -# Render all the likert questions first.
+    - section.questions.order(number: :asc).likert.each do |question|
+      = render 'likert_question', question: question, section: section
 
-            <!-- Placeholder div so the spacing matches up with the section results
-            header, add the button back in when adding individual reps results -->
-            %div.md:ml-10.w-4.md:w-8
+    -# Then the tickbox questions all grouped up.
+    - if section.questions.tick.any?
+      %table
+        %thead
+          %tr
+            %th      
+              - section.questions.tick.each do |question|
+                = question.title
+        %tbody
+          - section.questions.tick.first.options.each do |option|
+            %tr
+              %td= option
+              - section.questions.tick.each do |question|
+                %td Bar

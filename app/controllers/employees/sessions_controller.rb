@@ -26,8 +26,25 @@ class Employees::SessionsController < ApplicationController
     # Sign 'em in
     sign_in_employee employee
 
-    # Get cracking!
-    redirect_to landing_page_employee_assessments_path
+    # If the employee has an in-progress assessment, get them back to it
+    assessment = employee.current_assessment
+    unless assessment
+      # Get cracking!
+      redirect_to landing_page_employee_assessments_path
+      return
+    end
+
+    # If the assessment is complete, but not submitted, they just need to enter
+    # their demographic info
+    if assessment.is_completed?
+      redirect_to edit_employee_assessment_path(assessment)
+      return
+    end
+
+    # What's the first incomplete section?
+    section = assessment.first_incomplete_section
+    # Fairly sure there must be one? Redirect them there.
+    redirect_to employee_assessment_section_path(assessment, section.number)
   end
 
 end

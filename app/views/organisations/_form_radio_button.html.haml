@@ -1,0 +1,13 @@
+.flex.items-center.bg-white.rounded-xmd.md:rounded-lg.pl-2.md:pl-6.mb-4.shadow
+  .flex-initial.md:flex-none.py-2.md:px-3.text-xs.md:text-base{class: 'w-2/3'}
+    = form.label field, local_assigns[:label]
+    %span.text-purple-dark.inline.font-bold.text-lg.md:text-3xl.align-text-bottom.leading-4*
+
+  .flex-none.md:flex-1.rounded-r-lg.py-2.text-xs.md:text-base.text-purple-dark.font-medium
+    = form.radio_button field, local_assigns[:false_value].presence || false, {required: true, class: 'ml-2'}
+    = form.label "#{field}_#{local_assigns[:false_value].presence || false}" do
+      .inline.align-top= local_assigns[:false_label].presence || 'No'
+
+    = form.radio_button field, local_assigns[:true_value].presence || true, {required: true, class: 'ml-2 md:ml-6'}
+    = form.label "#{field}_#{local_assigns[:true_value].presence || true}" do
+      .inline.align-top.mr-2= local_assigns[:true_label].presence || 'Yes'

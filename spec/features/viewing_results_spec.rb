@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe 'Viewing results', type: :feature do
+RSpec.describe 'Viewing self assessment results', type: :feature do
 
   context 'with an answer in the DB' do
     let!(:answer) { create(:answer, :progress) }
@@ -33,84 +33,142 @@ RSpec.describe 'Viewing results', type: :feature do
           visit '/'
         end
 
-        it 'can see an overview of the results on the dashboard' do
-          expect(page).not_to have_content 'Your results will appear here'
-          expect(page).to have_content 'Here are your Self-Assessment results'
-        end
 
-        it 'shows the full results on the results page' do
-          click_link 'View full results'
-          expect(page).to have_content 'Your representatives are finished'
-          expect(page).to have_content 'Take a detailed look at your employer results'
-          expect(page).to have_text(question.title)
-
-          # Get one of the scores
-          answer_count = question.
-            answers.
-            joins('INNER JOIN progress_values ON answers.answer_value_id = progress_values.id').
-            where(progress_values: {chosen_option: ProgressValue.chosen_options[:yes]}).
-            count
-
-          # Find the score area for this question
-          question_area = page.find(
-            :css,
-            "#test-question-#{question.id} .test-scores"
-          )
-
-          # And look for that score. This test relies on there being at least
-          # one 'YES' answer, because if there are none we don't show the number
-          # in the score circle.
-          within(question_area) do
-            section_score = find(:css, ".border-green-score")
-            expect(section_score).to have_text(answer_count)
+        context 'if the organisation profile has not been completed' do
+          it 'cannot see the results' do
+            expect(page).to have_content 'Your results will appear here'
+            expect(page).to have_link 'Complete profile'
+            expect(page).to_not have_content 'Here are your Self-Assessment results'
           end
         end
 
-        context 'filtering results' do
-          let!(:locations) { FactoryBot.create_list :location, 2, organisation: assessment.organisation }
+        context 'after the organisation profile has been completed' do
+          let(:industry) { Industry.names.sample }
+          let(:gender_pay_gap) { 0 }
+          let(:reason_for_signup) { FFaker::Company.catch_phrase }
 
-          it 'does not work without representatives' do
-            visit '/'
+          before do
+            click_link 'Complete profile'
+            select industry, from: 'organisation_industry'
+            fill_in 'assessment[gender_pay_gap]', with: gender_pay_gap
+            fill_in 'organisation[reason_for_signup]', with: reason_for_signup
+            choose 'assessment_female_led_true'
+            choose 'assessment_equal_leadership_true'
+            choose 'assessment_equal_management_true'
+            click_button 'Confirm'
+          end
+
+          it 'can see an overview of the results on the dashboard' do
+            expect(page).not_to have_content 'Your results will appear here'
+            expect(page).to have_content 'Here are your Self-Assessment results'
+          end
+
+          it 'shows the full results on the results page' do
             click_link 'View full results'
-            expect(page).to_not have_button 'Filter results'
+            expect(page).to have_content 'Your representatives are finished'
+            expect(page).to have_content 'Take a detailed look at your employer results'
+            expect(page).to have_text(question.title)
+
+            # Get one of the scores
+            answer_count = question.
+              answers.
+              joins('INNER JOIN progress_values ON answers.answer_value_id = progress_values.id').
+              where(progress_values: {chosen_option: ProgressValue.chosen_options[:yes]}).
+              count
+
+            # Find the score area for this question
+            question_area = page.find(
+              :css,
+              "#test-question-#{question.id} .test-scores"
+            )
+
+            # And look for that score. This test relies on there being at least
+            # one 'YES' answer, because if there are none we don't show the number
+            # in the score circle.
+            within(question_area) do
+              section_score = find(:css, ".border-green-score")
+              expect(section_score).to have_text(answer_count)
+            end
           end
 
-          context 'with representatives' do
-            let!(:rep) { create :user }
-            let!(:answer_2) { create(:answer, :progress, question: answer.question) }
-
+          context 'with a "do now" question' do
             before do
-              # Set the two reps
-              locations.first.update(representative: user)
-              locations.second.update(representative: rep)
-              answer.submission.update(location: locations.first)
-              answer_2.submission.update(location: locations.second, submitted_at: Time.now, assessment: assessment)
-              answer_2.answer_value.update!(chosen_option: :yes)
+              question.update!(do_now: true)
+              answer.answer_value.update!(chosen_option: :no)
             end
 
-            it 'can filter results', js: true do
+            it 'shows a flag' do
+              click_link 'View full results'
+              expect(page).to have_css('.test-flag')
+            end
+          end
+
+          context 'filtering results' do
+            let!(:locations) { FactoryBot.create_list :location, 2, organisation: assessment.organisation }
+
+            it 'does not work without representatives' do
               visit '/'
               click_link 'View full results'
-              expect(page).to have_content 'Filter Results'
-              expect(page).to_not have_link 'Clear filters'
+              expect(page).to_not have_button 'Filter results'
+            end
 
-              section_score = find(:css, ".border-green-score")
+            context 'with representatives' do
+              let!(:rep) { create :user }
+              let!(:answer_2) { create(:answer, :progress, question: answer.question) }
 
-              # Check we have both answers visible first
-              expect(section_score).to have_text('2')
-
-              # Apply a filter.
-              click_button 'Filter results'
-              click_button 'Location'
-              check locations.first.name
-              within ('.modal') do
-                click_button 'Filter results'
+              before do
+                # Set the two reps
+                locations.first.update(representative: user)
+                locations.second.update(representative: rep)
+                answer.submission.update(location: locations.first)
+                answer_2.submission.update(location: locations.second, submitted_at: Time.now, assessment: assessment)
+                answer_2.answer_value.update!(chosen_option: :yes)
               end
-              expect(section_score).to have_text('1')
 
-              # And clear the filters.
-              click_link 'Clear filters'
-              expect(section_score).to have_text('2')
+              it 'can filter results', js: true do
+                visit '/'
+                click_link 'View full results'
+                expect(page).to have_content 'Filter Results'
+                expect(page).to_not have_link 'Clear filters'
+
+                section_score = find(:css, ".border-green-score")
+
+                # Check we have both answers visible first
+                expect(section_score).to have_text('2')
+
+                # Apply a filter.
+                click_button 'Filter results'
+                click_button 'Location'
+                check locations.first.name
+                within ('.modal') do
+                  click_button 'Filter results'
+                end
+                expect(section_score).to have_text('1')
+
+                # And clear the filters.
+                click_link 'Clear filters'
+                expect(section_score).to have_text('2')
+              end
+
+              context 'with a do now question' do
+                before do
+                  answer.question.update!(do_now: true)
+                  answer.answer_value.update!(chosen_option: :no)
+                end
+
+                it 'has a tooltip showing the location that gave a bad answer', js: true do
+                  visit '/'
+                  click_link 'View full results'
+                  find('.expand-button').click
+                  within "#test-question-#{answer.question.id}" do
+                    location = locations.first.name
+                    expect(page).to_not have_text(location)
+                    find("[data-target='tooltip.trigger']").click
+                    expect(page).to have_text(location)
+                  end
+                end
+
+              end
             end
           end
         end

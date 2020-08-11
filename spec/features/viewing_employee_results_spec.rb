@@ -4,13 +4,14 @@ RSpec.describe 'Viewing employee results', type: :feature do
   let!(:answer) { create(:answer, :progress) }
   let(:user) { answer.submission.result.user }
   let(:assessment) { answer.submission.assessment }
+  let(:organisation) { create(:organisation, :complete_with_info, owner: user) }
   let(:question) { answer.question }
 
   before do
     # The user has the name 'Cat'
     user.update!(name: "Cat")
-    # The user must be the organisation owner.
-    assessment.organisation.update(owner: user)
+    # The user must be the organisation owner for that assessment.
+    assessment.update(organisation: organisation)
     # The assessment is in the employee assessment state
     assessment.transition_to! :self_assessment_launched
     answer.submission.update(submitted_at: Time.now)
@@ -24,16 +25,10 @@ RSpec.describe 'Viewing employee results', type: :feature do
       visit '/'
     end
 
-    it 'trying to close the assessment redirects with a nice flash message' do
-      click_link 'Close Assessment'
-      expect(page).to have_content "You cannot close the assessment. No employees have responded yet."
-      expect(page).to have_content 'Close Assessment'
-    end
-
     it 'trying to view the results redirects with a nice flash message' do
       visit "/assessments/#{assessment.id}/employee_results"
       expect(page).to have_content "You cannot view the assessment results. No employees have responded yet."
-      expect(page).to have_content 'Close Assessment'
+      expect(page).to have_content 'You have launched your employee assessments'
     end
   end
 
@@ -54,14 +49,19 @@ RSpec.describe 'Viewing employee results', type: :feature do
       expect(page).to have_content 'Close Assessment'
     end
 
-    it 'closing the assessment takes you to the results' do
+    it 'closing the assessment displays the "Assessment Processing" widget' do
       click_link 'Close Assessment'
-      expect(page).to have_content "Your employees are finished."
-      expect(page).to have_content "Hey #{user.reload.name}"
+      expect(page).to have_content "Your employee assessment is being processed."
+    end
+
+    it 'if the Answers have been aggregated, the dashboard shows the results summary' do
+      Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+      expect(page).to have_link "View full results"
     end
 
     it 'the results page has the section and question titles' do
-      click_link 'Close Assessment'
+      Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+      visit "/assessments/#{assessment.id}/employee_results"
       expect(page).to have_content employee_answer.question.title
       expect(page).to have_content employee_answer.question.section.title
       expect(page).to have_content employee_answer2.question.title
@@ -77,12 +77,12 @@ RSpec.describe 'Viewing employee results', type: :feature do
       end
 
       it 'the assessment is not transitioned' do
-        click_link 'Close Assessment'
+        Sidekiq::Testing.inline! { click_link 'Close Assessment' }
         expect(assessment.in_state? :employee_assessment_launched).to be true
       end
 
       it 'the user is redirected to the dashboard with an error message' do
-        click_link 'Close Assessment'
+        Sidekiq::Testing.inline! { click_link 'Close Assessment' }
         expect(page).to have_content "Oops, something went wrong. Please try again."
         expect(page).to have_content 'Close Assessment'
       end
@@ -90,7 +90,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
     
     context "closing the assessment and then visiting the dashbaord" do
       it 'the dashboard shows the employee results summary widget' do
-        click_link 'Close Assessment'
+        Sidekiq::Testing.inline! { click_link 'Close Assessment' }
         visit '/'
         expect(page).to have_content "Here are your employee results"
         expect(page).to have_content "Your employee assessment results are ready to view."
@@ -102,8 +102,10 @@ RSpec.describe 'Viewing employee results', type: :feature do
           return page.find(element_id).find("#test-colour-bar").text
         end
 
+        Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+
         # Visit the Results page
-        click_link 'Close Assessment'
+        visit "/assessments/#{assessment.id}/employee_results"
         colour_ratios_on_results_page = find_colour_ratios
 
         # Visit the dashboard
@@ -114,64 +116,172 @@ RSpec.describe 'Viewing employee results', type: :feature do
       end
     end
 
-    context 'with two "women" employees' do
+    context 'if one answer was bad' do
       before do
-        employee_answer.submission.result.update(gender: :woman)
-        employee_answer2.submission.result.update(gender: :woman)
-        click_link 'Close Assessment'
+        employee_answer.answer_value.update!(chosen_option: 0)
+
+        # Let's give the question a flag too
+        employee_answer.question.update do_now: true
+
+        Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+        visit "/assessments/#{assessment.id}/employee_results"
       end
 
-      it 'can filter away the results', js: true do
-        expect(page).to have_content 'Filter Results'
-        expect(page).to_not have_link 'Clear filters'
-        expect(page).to_not have_link 'No results matching those filters.'
+      it 'shows a flag for the section, with a number' do
+        within '.test-flag' do
+          expect(page).to have_css('svg')
+          expect(page).to have_text(1)
+        end
+      end
 
-        # Apply a filter.
-        click_button 'Filter results'
-        click_button 'Gender'
-        check 'Man'
-        within ('.modal') do
-          click_button 'Filter results'
+      it 'shows a flag next to the question, which shows a tooltip', js: true do
+        first('.expand-button').click
+        within "#test-question-#{employee_answer.question.id}" do
+          expect(page).to_not have_text("gave a negative response")
+          find("[data-target='tooltip.trigger']").click
+          expect(page).to have_text("gave a negative response")
         end
 
-        expect(page).to have_link 'Clear filters'
-        expect(page).to have_content 'No results matching those filters.'
       end
     end
 
-    context 'with one "women" employee and one "man" employee' do
-      let!(:employee_answer3) { create(:answer, :likert) }
-      let!(:employee_answer4) { create(:answer, :likert, question: employee_answer3.question) }
+    context 'with two similar employees' do
       before do
-        # Set the answer values
-        employee_answer3.answer_value.update!(chosen_option: :strongly_disagree)
-        employee_answer4.answer_value.update!(chosen_option: :strongly_agree)
-        employee_answer3.submission.update!(assessment: assessment, submitted_at: Time.now)
-        employee_answer4.submission.update!(assessment: assessment, submitted_at: Time.now)
-        # Set the employee genders
-        employee_answer3.submission.result.update!(gender: :man)
-        employee_answer4.submission.result.update!(gender: :woman)
-        click_link 'Close Assessment'
+        demographic_data = {
+          gender: :woman,
+          sex: :female,
+          ethnic_group: :white_british,
+          sexuality: :heterosexual,
+          religion: :christian,
+          parental_status: :parent,
+          disability: :no,
+          belief_in_equal_opportunities: :yes
+        }
+        employee_answer.submission.result.update(demographic_data)
+        employee_answer2.submission.result.update(demographic_data)
+        Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+        visit "/assessments/#{assessment.id}/employee_results"
       end
 
-      it 'can filter away some of the results', js: true do
-        colour_bar = page.find("#test-section-number-#{employee_answer4.question.section.id}")
-        # This text is what you expect when you have 1 strongly agree response
-        # and 1 strongly disagree response.
-        expect(colour_bar).to have_css("#test-colour-bar", visible: :hidden, text: "100-50-50")
+      shared_examples 'filter_away' do |field, value|
+        it "can filter away the results by #{field}", js: true do
+          expect(page).to have_content 'Filter Results'
+          expect(page).to_not have_link 'Clear filters'
+          expect(page).to_not have_content 'No results matching those filters.'
 
-        # Apply a filter.
-        click_button 'Filter results'
-        click_button 'Gender'
-        check 'Woman'
-        within ('.modal') do
+          # Apply a filter.
           click_button 'Filter results'
-        end
+          click_button field
+          check value
+          within ('.modal') do
+            click_button 'Filter results'
+          end
 
-        colour_bar = page.find("#test-section-number-#{employee_answer4.question.section.id}")
-        # Having filtered away the strongly disagree response, the colour bar
-        # shows only the strongly agree.
-        expect(colour_bar).to have_css("#test-colour-bar", visible: :hidden, text: "100-0-0")
+          expect(page).to have_link 'Clear filters'
+          expect(page).to have_content 'No results matching those filters.'
+        end
+      end
+
+      it_should_behave_like 'filter_away', 'Gender', 'Man'
+      it_should_behave_like 'filter_away', 'Sex', 'Male'
+      it_should_behave_like 'filter_away', 'Ethnic Group', 'Chinese'
+      it_should_behave_like 'filter_away', 'Sexuality', 'LGBTQ+'
+      it_should_behave_like 'filter_away', 'Religion', 'Muslim'
+      it_should_behave_like 'filter_away', 'Parental Status', 'Carer'
+      it_should_behave_like 'filter_away', 'Disability', 'Yes'
+      it_should_behave_like 'filter_away', 'Belief in Equal Opportunities', 'No'
+    end
+  end
+
+  context 'with two dissimilar employees' do
+    let!(:employee_answer3) { create(:answer, :likert) }
+    let!(:employee_answer4) { create(:answer, :likert, question: employee_answer3.question) }
+    before do
+      # Set the answer values
+      employee_answer3.answer_value.update!(chosen_option: :strongly_agree)
+      employee_answer4.answer_value.update!(chosen_option: :strongly_disagree)
+      employee_answer3.submission.update!(assessment: assessment, submitted_at: Time.now)
+      employee_answer4.submission.update!(assessment: assessment, submitted_at: Time.now)
+      # Set the employee genders
+      employee_answer3.submission.result.update!({
+        gender: :woman,
+        sex: :female,
+        ethnic_group: :asian_chinese,
+        sexuality: :lgbtq,
+        religion: :muslim,
+        parental_status: :carer,
+        disability: :yes,
+        belief_in_equal_opportunities: :no
+      })
+      employee_answer4.submission.result.update!({
+        gender: :man,
+        sex: :male,
+        ethnic_group: :white_british,
+        sexuality: :heterosexual,
+        religion: :christian,
+        parental_status: :parent,
+        disability: :no,
+        belief_in_equal_opportunities: :yes
+      })
+
+      sign_in user
+      visit '/'
+    end
+
+    context "with default minmum granularity set to 0" do
+      before do
+        Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+        visit "/assessments/#{assessment.id}/employee_results"
+      end
+
+      shared_examples 'filterable' do |field, value|
+        it "can filter the results by #{field}", js: true do
+          colour_bar = page.find("#test-section-number-#{employee_answer4.question.section.id}")
+          # This text is what you expect when you have 1 strongly agree response
+          # and 1 strongly disagree response.
+          expect(colour_bar).to have_css("#test-colour-bar", visible: :hidden, text: "100-50-50")
+
+          # Apply a filter.
+          click_button 'Filter results'
+          click_button field
+          check value
+          within ('.modal') do
+            click_button 'Filter results'
+          end
+
+          colour_bar = page.find("#test-section-number-#{employee_answer4.question.section.id}")
+          # Having filtered away the strongly disagree response, the colour bar
+          # shows only the strongly agree.
+          expect(colour_bar).to have_css("#test-colour-bar", visible: :hidden, text: "100-0-0")
+        end
+      end
+
+      it_should_behave_like 'filterable', 'Gender', 'Woman'
+      it_should_behave_like 'filterable', 'Sex', 'Female'
+      it_should_behave_like 'filterable', 'Ethnic Group', 'Chinese'
+      it_should_behave_like 'filterable', 'Sexuality', 'LGBTQ+'
+      it_should_behave_like 'filterable', 'Religion', 'Muslim'
+      it_should_behave_like 'filterable', 'Parental Status', 'Carer'
+      it_should_behave_like 'filterable', 'Disability', 'Yes'
+      it_should_behave_like 'filterable', 'Belief in Equal Opportunities', 'No'
+    end
+
+    context "if the minimum granularity is over 2" do
+      let!(:original_minimum_granularity) { Rails.configuration.minimum_granularity }
+
+      before do
+        Rails.configuration.minimum_granularity = 3
+        Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+        visit "/assessments/#{assessment.id}/employee_results"
+      end
+
+      after do
+        Rails.configuration.minimum_granularity = original_minimum_granularity
+      end
+
+      it "shows the filtered away the results page" do
+        expect(page).to have_content 'Filter results'
+        expect(page).to have_content 'No results matching those filters.'
       end
     end
   end

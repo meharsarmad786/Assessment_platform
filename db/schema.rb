@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_07_23_114812) do
+ActiveRecord::Schema.define(version: 2020_08_10_154759) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -21,7 +21,13 @@ ActiveRecord::Schema.define(version: 2020_07_23_114812) do
     t.integer "answer_value_chosen_option"
     t.integer "gender"
     t.integer "religion"
-    t.integer "count"
+    t.integer "num_of_responses"
+    t.integer "sex"
+    t.integer "ethnic_group"
+    t.integer "sexuality"
+    t.integer "parental_status"
+    t.integer "disability"
+    t.integer "belief_in_equal_opportunities"
     t.index ["assessment_id"], name: "index_aggregated_answers_on_assessment_id"
     t.index ["question_id"], name: "index_aggregated_answers_on_question_id"
   end
@@ -33,6 +39,7 @@ ActiveRecord::Schema.define(version: 2020_07_23_114812) do
     t.string "answer_value_type"
     t.integer "answer_value_id"
     t.bigint "submission_id", null: false
+    t.text "comment"
     t.index ["question_id"], name: "index_answers_on_question_id"
     t.index ["submission_id"], name: "index_answers_on_submission_id"
   end
@@ -58,6 +65,7 @@ ActiveRecord::Schema.define(version: 2020_07_23_114812) do
     t.boolean "female_led"
     t.boolean "equal_leadership"
     t.boolean "equal_management"
+    t.integer "mark"
     t.index ["organisation_id"], name: "index_assessments_on_organisation_id"
   end
 
@@ -72,6 +80,7 @@ ActiveRecord::Schema.define(version: 2020_07_23_114812) do
   create_table "employee_assessments", force: :cascade do |t|
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.integer "employee_id"
     t.integer "sex"
     t.integer "gender"
     t.integer "sexuality"
@@ -79,7 +88,6 @@ ActiveRecord::Schema.define(version: 2020_07_23_114812) do
     t.integer "parental_status"
     t.integer "disability"
     t.integer "belief_in_equal_opportunities"
-    t.integer "employee_id"
     t.integer "ethnic_group"
     t.index ["employee_id"], name: "index_employee_assessments_on_employee_id"
   end
@@ -120,6 +128,12 @@ ActiveRecord::Schema.define(version: 2020_07_23_114812) do
     t.datetime "updated_at", precision: 6, null: false
     t.boolean "has_locations", default: false
     t.boolean "has_departments"
+    t.integer "organisation_type", null: false
+    t.string "urn"
+    t.string "educational_setting_type"
+    t.string "website"
+    t.string "cluster_chain_or_mat"
+    t.integer "student_body_makeup"
     t.index ["owner_id"], name: "index_organisations_on_owner_id"
   end
 
@@ -137,6 +151,10 @@ ActiveRecord::Schema.define(version: 2020_07_23_114812) do
     t.text "help"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.string "options", array: true
+    t.boolean "reverse_score", default: false, null: false
+    t.boolean "do_now", default: false, null: false
+    t.boolean "do_next", default: false, null: false
     t.index ["section_id"], name: "index_questions_on_section_id"
   end
 
@@ -157,6 +175,15 @@ ActiveRecord::Schema.define(version: 2020_07_23_114812) do
     t.index ["user_id"], name: "index_self_assessments_on_user_id"
   end
 
+  create_table "sessions", force: :cascade do |t|
+    t.string "session_id", null: false
+    t.text "data"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["session_id"], name: "index_sessions_on_session_id", unique: true
+    t.index ["updated_at"], name: "index_sessions_on_updated_at"
+  end
+
   create_table "submissions", force: :cascade do |t|
     t.datetime "submitted_at"
     t.integer "result_id"
@@ -170,6 +197,12 @@ ActiveRecord::Schema.define(version: 2020_07_23_114812) do
     t.index ["department_id"], name: "index_submissions_on_department_id"
     t.index ["location_id"], name: "index_submissions_on_location_id"
     t.index ["result_id", "result_type"], name: "index_submissions_on_result_id_and_result_type"
+  end
+
+  create_table "tick_values", force: :cascade do |t|
+    t.jsonb "options"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
   end
 
   create_table "users", force: :cascade do |t|
