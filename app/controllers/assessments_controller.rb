@@ -127,7 +127,7 @@ class AssessmentsController < ApplicationController
       ActiveRecord::Base.transaction do
         @assessment.transition_to! :employee_assessment_closed
 
-        AggregateAnswersWorker.perform_async(@assessment.id)
+        ProcessAssessmentWorker.perform_async(@assessment.id)
         redirect_to root_path
       end
     rescue Exception => e
