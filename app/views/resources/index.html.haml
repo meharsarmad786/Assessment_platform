@@ -4,10 +4,10 @@
 
   .rounded-lg.bg-white.px-4.md:px-8.py-6
     %h2.font-medium.text-black.text-lg.lg:text-xl.mb-6 Or browse our full suite
-    #resources-grid-test.grid.gap-3.grid-flow-row-dense.text-sm.font-medium.grid-rows-4
+    #resources-grid-test.grid.gap-3.grid-flow-row-dense.grid-rows-4
       - @resources.each do |resource|
-        = link_to resource_path(resource.id), class: 'resource rounded-md bg-pink' do
-          .p-2.md:p-3.w-full.h-full.flex.flex-col.justify-between
+        = link_to resource_path(resource.id), class: "resource rounded-md bg-#{theme_colour_from_dato(resource.background_colour)} text-#{theme_colour_from_dato(resource.title_colour)}" do
+          .p-2.w-full.h-full.flex.flex-col.justify-between
             = inline_svg_tag 'icons/gec-mark.svg', class: 'w-3'
-            %h3.text-left.font-semibold.leading-tight.mt-3
+            %h3.text-left.font-semibold.leading-none.mt-3
               = resource.title

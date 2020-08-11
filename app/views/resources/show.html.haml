@@ -1,7 +1,7 @@
-.rounded-lg.bg-yellow-dark.leading-tight
+.rounded-lg.leading-tight{ class: "bg-#{theme_colour_from_dato(@resource.background_colour)}" }
   .p-4.lg:py-5.lg:px-8.lg:px-10
     = inline_svg_tag "icons/gec-mark.svg", class: "object-scale-down h-4 md:h-5 lg:h-6 fill-current text-black"
-    %h1.text-red.font-bold.text-xl.lg:text-4xl.mt-5.mb-3{class: 'md:w-1/2'}= @resource.title
+    %h1.font-bold.text-xl.lg:text-4xl.mt-5.mb-3{class: "md:w-1/2 text-#{theme_colour_from_dato(@resource.title_colour)}"}= @resource.title
 
   .rounded-lg.bg-white.shadow-section-questions
     .p-4.md:p-8.lg:px-10
@@ -14,7 +14,7 @@
           .mb-6
             - case block._model_api_key
             - when 'section_heading'
-              %span.text-3xl.md:text-4xl.lg:text-6xl.leading-none.text-red= block.section_number
+              %span.text-3xl.md:text-4xl.lg:text-6xl.leading-none{class: "text-#{theme_colour_from_dato(@resource.background_colour)}"}= block.section_number
               %h2.text-lg.md:text-xl.lg:text-3xl.font-bold.mt-1.md:mt-4.lg:mt-6.mb-6.lg:mb-10= block.heading
 
             - when 'section'
