@@ -95,8 +95,6 @@ class ColourBar
 
   # Returns the total number of responses for the @agg_answers_and_questions.
   def total_num_responses
-    count_responses_for(@agg_answers_and_questions, [
-      :very_positive, :positive, :neutral, :negative, :very_negative
-    ])
+    count_responses_for(@agg_answers_and_questions, options_map.keys)
   end
 end
