@@ -15,7 +15,7 @@ class Assessments::SelfAssessmentResultsController < ApplicationController
       @self_assessments = @self_assessments.includes(:submission).where(submissions: {location_id: ids})
     end
 
-    @self_assessment_overview = SelfAssessmentOverview.new @self_assessments
+    @self_assessment_overview = SelfAssessmentOverview.new @self_assessments, @assessment
   end
 
   private

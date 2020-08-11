@@ -1,63 +1,63 @@
-# A class to provide some useful methods for reporting on a bunch of
-# aggregated answers. Takes in a set of aggregated answers (as an
-# ActiveRecord::Relation).
+# A class to provide some useful methods for reporting on a assessment.
+# Takes an assessment.
 class EmployeeAnswersOverview
 
-  def initialize(aggregated_answers)
-    @aggregated_answers = aggregated_answers
+  def initialize(assessment)
+    @assessment = assessment
   end
 
-  # Number of people that answered `range_option` for a question
-  # in `section`.
-  def overall_score_for(section, range_option)
-    # if there are no aggregated answers return 0	
-    return 0 if @aggregated_answers.none?
+  # Returns the number of 'do now' questions for the section that are
+  # 'flagged', based on their overall score being 'bad'.
+  def questions_flagged_as(section, flag_type)
+    query = <<-SQL.squish
+      SELECT
+        question_id AS id,
+        gender,
+        SUM(CASE WHEN answer_value_chosen_option IN (0, 1) THEN num_of_responses ELSE 0 END) AS negative_answers,
+        SUM(SUM(num_of_responses)) OVER (partition by question_id) AS total_answers
+      FROM
+        aggregated_answers
+        JOIN questions ON question_id = questions.id
+      WHERE assessment_id = #{@assessment.id}
+        AND questions.section_id = #{section.id}
+        AND questions.#{flag_type} IS TRUE
+      GROUP BY question_id, gender
+    SQL
 
-    agg_answers_and_questions = @aggregated_answers
-      .joins(:question)
-      .where(questions: {section_id: section.id})
+    # Count up any situations where a gender group has a bad score for
+    # a question. Don't double-count a question
+    flagged_question_ids = []
+    ActiveRecord::Base.connection.exec_query(query).each do |result|
+      next if flagged_question_ids.include?(result['id'])
+      if (result['negative_answers'].to_f / result['total_answers'].to_f) > 0.3
+        flagged_question_ids.push(result['id'])
+      end
+    end
 
-    count_responses_for(agg_answers_and_questions, range_option)
+    flagged_question_ids.length
   end
 
-  # As above, but for a particular question
-  def question_score_for(question, range_option)
-    # if there are no aggregated answers return 0	
-    return 0 if @aggregated_answers.none?
+  # Returns a breakdown of whether the question has a bad score for a
+  # particular gender. 
+  def question_flag_percentages_for(question)
+    return nil unless question.do_now? || question.do_next?
 
-    agg_answers_and_questions = @aggregated_answers
-      .joins(:question)
-      .where(question_id: question.id)
+    query = <<-SQL.squish
+      SELECT
+        gender,
+        SUM(CASE WHEN answer_value_chosen_option IN (0, 1) THEN num_of_responses ELSE 0 END) AS negative_answers,
+        SUM(num_of_responses) AS total_answers
+      FROM
+        aggregated_answers
+      WHERE assessment_id = #{@assessment.id}
+      AND question_id = #{question.id}
+      GROUP BY gender
+    SQL
 
-    count_responses_for(agg_answers_and_questions, range_option)
+    ActiveRecord::Base.connection.exec_query(query).inject([]) do |acc, row|
+      acc.push(row) if row['negative_answers'] > 0
+      acc
+    end
   end
 
-  private
-  # Returns a hash of the possible options with the corresponding enum value for
-  # questions where `reverse_score` is false or true.
-  def options
-    {
-      very_positive: { normal: 4, reverse: 0 },
-      positive:      { normal: 3, reverse: 1 },
-      neutral:       { normal: 2, reverse: 2 },
-      negative:      { normal: 1, reverse: 3 },
-      very_negative: { normal: 0, reverse: 4 }
-    }
-  end
-
-  # Returns the number of responses for a given range_option, e.g. `:positive`.
-  # Takes a range_option and a joined table of aggregated answers and questions.
-  def count_responses_for(agg_answers_and_questions, range_option)
-    agg_answers_and_questions.where(
-        'answer_value_chosen_option = ? AND questions.reverse_score = ?',
-        options[range_option][:normal],
-        false
-      )
-      .or(agg_answers_and_questions.where(
-        'answer_value_chosen_option = ? AND questions.reverse_score = ?',
-        options[range_option][:reverse],
-        true
-      ))
-      .sum(:num_of_responses)
-  end
 end
