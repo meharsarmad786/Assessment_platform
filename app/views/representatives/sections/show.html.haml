@@ -1,38 +1,39 @@
+- content_for :page_title do
+  Employer 
+  %br
+  self assessment
+
 - content_for :header_content do
-  = render 'progress_header', total_sections: @total_sections, current_section_number: @section.number, about_you: true
+  = render 'progress_header', total_sections: @sections, current_section_number: @current_section.number
+
+- content_for :section_title do
+  = @current_section.title
 
 - content_for :questions_content do
   = form_with url: self_assessment_answers_url, method: "post", local: true do
-    = hidden_field_tag :section_number, @section.number
-    .flex.justify-between
-      %h1.title.text-lg.md:text-xl.lg:text-2xl= @section.title
+    = hidden_field_tag :section_number, @current_section.number
+    .flex.justify-end
       .hidden.md:flex.items-end.justify-end.text-xs.text-grey{ class: "md:w-2/5 lg:w-1/4" }
         - ProgressValue.chosen_options.keys.each do |option|
           .ml-auto= t("progress_value.chosen_option.#{option}")
 
     - @questions.each do |question|
-      .md:flex.items-center.bg-white.rounded-lg.px-2.md:px-6.py-2.my-4.shadow-emboss
-        %p.w-full.text-sm.md:text-base{:class => "md:w-3/5 lg:w-3/4"}= question.title
+      .md:flex.items-center.bg-white.rounded-lg.px-2.md:px-6.py-2.mb-2.md:my-4.shadow-emboss
+        %p.w-full.text-sm.md:text-base.font-medium.leading-tight{:class => "md:w-3/5 lg:w-3/4"}= question.title
         .flex.items-center.justify-end.pt-3.md:pt-0.w-full{:class => "md:w-2/5 lg:w-1/4"}
           - ProgressValue.chosen_options.each do |option, value|
             .text-center.md:w-auto.md:ml-auto{class: 'w-1/4'}
               .-mx-1.text-xs.text-grey.mb-1.md:hidden= t("progress_value.chosen_option.#{option}")
               = render "radio_button", i: question.id, value: option, selected: question.answer_value == value
 
-    .flex.justify-between.flex-row-reverse.py-5
-      %div
-        = render 'components/save_progress_button'
-        
-        - if @section.number == @total_sections
-          = button_tag type: 'submit', class: "inline-block px-4 lg:px-8 py-3 lg:py-4 rounded-xmd shadow-button font-semibold text-sm lg:text-base bg-purple-dark text-white capitalize" do
-            Submit Assessment
-        
-        - else
-          = button_tag type: 'submit', class: "inline-block px-4 lg:px-8 py-3 lg:py-4 rounded-xmd shadow-button font-semibold text-sm lg:text-base bg-green text-white capitalize" do
-            Next
-            = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 lg:h-5 inline ml-2")
-
-      - if @section.number > 1
-        = link_to self_assessment_section_url(@self_assessment, @section.number - 1), class: "inline-block px-4 lg:px-8 py-3 lg:py-4 rounded-xmd shadow-button font-semibold text-sm lg:text-base text-white capitalize bg-grey" do
-          = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 lg:h-5 transform rotate-180 inline mr-2")
-          Back
+    .flex.justify-between.py-5
+      = render 'components/save_progress_button'
+    
+      - if @current_section.number == @sections.size
+        = button_tag type: 'submit', class: "inline-block px-2 md:px-4 lg:px-8 py-3 lg:py-4 rounded-xmd shadow-button font-semibold text-sm lg:text-base bg-purple-dark text-white capitalize" do
+          Submit Assessment
+      
+      - else
+        = button_tag type: 'submit', class: "inline-block px-3 md:px-4 lg:px-8 py-3 lg:py-4 rounded-xmd shadow-button font-semibold text-sm lg:text-base bg-green text-white capitalize" do
+          Next
+          = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 lg:h-5 inline ml-2")

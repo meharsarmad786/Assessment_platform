@@ -42,9 +42,12 @@ class EmployeeAssessments::AnswersController < ApplicationController
     if submission.is_completed?
       redirect_to edit_employee_assessment_path(assessment)
     else
+      # Either go to the next section, or if this one's the last one, go to the
+      # first incomplete one.
       # TODO: Confirm this behaviour is OK even if the user just clicked
       # 'Save progress'
-      redirect_to employee_assessment_section_path(assessment, section.number + 1) 
+      next_section = Section.employee.find_by(number: section.number + 1) || assessment.first_incomplete_section
+      redirect_to employee_assessment_section_path(assessment, next_section.number) 
     end
   end
 
