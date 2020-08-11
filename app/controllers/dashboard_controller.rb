@@ -4,7 +4,10 @@ class DashboardController < ApplicationController
   def show
     @self_assessments_sections = Section.representative.order(number: :asc)
     begin
-      @resources = Resource.all
+      # TODO: these could be just sample resources, or they could be a preview
+      # of the actual resources for this user. Check which we want to use for
+      # sample resources (e.g. for not logged-in, or not organisation-owner users)
+      @resources = Resource.all('business')
     rescue Graphlient::Errors::FaradayServerError => e
       Rollbar.warn e
       @resources = []
