@@ -27,4 +27,6 @@
 
     -# Then the tickbox questions all grouped up.
     - if section.questions.tick.any?
-      = render 'tick_questions', questions: section.questions.tick
+      = render 'tick_questions',
+               questions: section.questions.tick,
+               table: TickboxPivotTable.new(@aggregated_answers.where(question: section.questions.tick))

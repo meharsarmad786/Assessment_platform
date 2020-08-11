@@ -1,12 +1,12 @@
 %table
   %thead
     %tr
-      %th      
-        - questions.each do |question|
-          = question.title
+      %th
+      - questions.each do |question|
+        %th= question.title
   %tbody
     - questions.first.options.each do |option|
       %tr
         %td= option
         - questions.each do |question|
-          %td Bar
+          %td= table.percentage_for option, question

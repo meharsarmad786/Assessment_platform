@@ -42,7 +42,7 @@ class EmployeeAnswersOverview
       SELECT
         question_id AS id,
         gender,
-        SUM(CASE WHEN answer_value_chosen_option IN (0, 1) THEN num_of_responses ELSE 0 END) AS negative_answers,
+        SUM(CASE WHEN answer_value_chosen_option IN (to_jsonb(0), to_jsonb(1)) THEN num_of_responses ELSE 0 END) AS negative_answers,
         SUM(SUM(num_of_responses)) OVER (partition by question_id) AS total_answers
       FROM
         aggregated_answers
@@ -75,7 +75,7 @@ class EmployeeAnswersOverview
     query = <<-SQL.squish
       SELECT
         gender,
-        SUM(CASE WHEN answer_value_chosen_option IN (0, 1) THEN num_of_responses ELSE 0 END) AS negative_answers,
+        SUM(CASE WHEN answer_value_chosen_option IN (to_jsonb(0), to_jsonb(1)) THEN num_of_responses ELSE 0 END) AS negative_answers,
         SUM(num_of_responses) AS total_answers
       FROM
         aggregated_answers

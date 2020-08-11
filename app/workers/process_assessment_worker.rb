@@ -5,6 +5,7 @@ class ProcessAssessmentWorker
     @assessment = Assessment.find assessment_id
     ActiveRecord::Base.transaction do
       aggregate_likert_answers!
+      aggregate_tick_answers!
       calculate_mark!
       # ... then change the state of the assessment
       @assessment.transition_to! :employee_assessment_processed
@@ -12,7 +13,108 @@ class ProcessAssessmentWorker
   end
 
   def aggregate_tick_answers!
+    # This query works as follows:
+    #
+    # 1. For each answer to a tickbox question, spin out all the ticked/
+    #    unticked options into their own rows. This is why we make sure 
+    #    each answer contains all the options, not just the ticked ones.
+    #
+    # 2. Aggregate up tickbox question option answers to give the percentages
+    #    of ticked/unticked for each combination of demographics.
+    #
+    # 3. Aggregate those results up into AggregatedAnswer rows, where the
+    #    answer_value_chosen_option is a jsonb object of tickbox options
+    #    and the percentage they were chosen.
+    #
+    # It's pretty long, but only really because of the amount of points we
+    # group by. There's one piece of weirdness, and that's the
+    # sum(total)/count(*) to give num_of_responses. This is my weird workaround
+    # for the fact that we can only calculate the total further up, by then we
+    # need to do more grouping. In MySQL, you'd do ANY(total). I hate queries
+    # that need this because it feels like you've not architected it the way
+    # the RDBMS wants you to, but I couldn't think of a different way of doing
+    # it.
+    query = <<~SQL.squish
+      WITH
+        results AS (
+          SELECT
+            submissions.assessment_id,
+            questions.id as question_id,
+            (jsonb_each(tick_values.options)).key AS option,
+            (jsonb_each(tick_values.options)).value AS value,
+            employee_assessments.gender,
+            employee_assessments.sex,
+            employee_assessments.ethnic_group,
+            employee_assessments.sexuality,
+            employee_assessments.religion,
+            employee_assessments.parental_status,
+            employee_assessments.disability,
+            employee_assessments.belief_in_equal_opportunities,
+            COUNT(*)
+          FROM
+            submissions
+            JOIN employee_assessments
+                 ON submissions.result_id = employee_assessments.id
+            JOIN answers ON submissions.id = answers.submission_id
+            JOIN questions ON answers.question_id = questions.id
+            JOIN tick_values ON answers.answer_value_id = tick_values.id
+            JOIN sections ON questions.section_id = sections.id
+          WHERE sections.survey = 0
+            AND answers.answer_value_type = 'TickValue'
+            AND submissions.assessment_id = #{@assessment.id}
+          GROUP BY
+            submissions.assessment_id, questions.id, option, value, gender,
+            sex, ethnic_group, sexuality, religion, parental_status,
+            disability, belief_in_equal_opportunities
+        ),
+        percentages AS (
+          SELECT
+            assessment_id,
+            question_id,
+            gender,
+            sex,
+            ethnic_group,
+            sexuality,
+            religion,
+            parental_status,
+            disability,
+            belief_in_equal_opportunities,
+            option,
+            sum(value::integer * count) / sum(count) AS value,
+            sum(count) AS total
+          FROM
+            results
+          GROUP BY
+            assessment_id, question_id, option, gender, sex, ethnic_group,
+            sexuality, religion, parental_status, disability,
+            belief_in_equal_opportunities
+        )
+      INSERT INTO aggregated_answers (
+        assessment_id, question_id, answer_value_chosen_option, gender, sex,
+        ethnic_group, sexuality, religion, parental_status, disability,
+        belief_in_equal_opportunities, num_of_responses
+      )
+      SELECT
+        assessment_id,
+        question_id,
+        jsonb_object_agg(option, value) AS answer_value_chosen_option,
+        gender,
+        sex,
+        ethnic_group,
+        sexuality,
+        religion,
+        parental_status,
+        disability,
+        belief_in_equal_opportunities,
+        sum(total) / count(*) AS num_of_responses
+      FROM
+        percentages
+      GROUP BY
+        assessment_id, question_id, gender, sex, ethnic_group, sexuality,
+        religion, parental_status, disability, belief_in_equal_opportunities
+    SQL
 
+    ActiveRecord::Base.connection.execute(query)
   end
 
   def aggregate_likert_answers!
@@ -62,9 +164,10 @@ class ProcessAssessmentWorker
     ActiveRecord::Base.connection.execute(query)
   end
 
-  # This method adds an integer mark to an assessment.
-  # If 60% of answers to a question are positive, the question is marked as Positive.
-  # The assessment's mark is the percentage of questions in the assessment that are Positive.
+  # This method adds an integer mark to an assessment. If 60% of answers to a
+  # question are positive, the question is marked as Positive. The
+  # assessment's mark is the percentage of questions in the assessment that are
+  # Positive.
   def calculate_mark!
     # Update the assessment with a mark
     query = <<~SQL.squish
