@@ -35,7 +35,8 @@
     },
     {
       "plan": "heroku-redis"
-    }
+    },
+    "scheduler"
   ],
   "environments": {
     "review": {
@@ -46,7 +47,9 @@
       "scripts": {
         "postdeploy": "bundle exec rake bootstrap"
       },
-      "addons": ["heroku-redis"]
+      "addons": [
+        "heroku-redis"
+      ]
     }
   }
 }

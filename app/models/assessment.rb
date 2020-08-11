@@ -6,6 +6,7 @@ class Assessment < ApplicationRecord
   has_many :submissions
   has_many :self_assessments, through: :submissions, source: :result, source_type: 'SelfAssessment'
   has_many :employee_assessments, through: :submissions, source: :result, source_type: 'EmployeeAssessment'
+  has_many :aggregated_answers, dependent: :destroy
 
   include Statesman::Adapters::ActiveRecordQueries[
     transition_class: AssessmentTransition,

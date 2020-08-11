@@ -62,6 +62,15 @@ en:
       trans_man: Trans-man
       trans_woman: Trans-woman
       woman: Woman
+    # Used on tooltips for flagged questions e.g.
+    # 50% of x
+    groups_of_gender:
+      man: men
+      non_binary: non-binary or non-conforming
+      prefer_not_to_say: people who didn't disclose their gender
+      trans_man: trans-men
+      trans_woman: trans-women
+      woman: women
     parental_status:
       carer: Carer
       guardian: Guardian
