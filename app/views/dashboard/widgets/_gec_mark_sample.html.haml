@@ -1,8 +1,8 @@
 = render 'dashboard/utility/card_container', classes: 'bg-blue-light-pastel out-of-focus' do
   .grid.md:grid-cols-2.gap-1.items-center
     %div
-      %h2.title.text-2xl.md:w-48 Your GEC mark will appear here
-      %p.text-xs.md:text-sm As soon as you've completed your Self Assessment you will be able to download your membership mark
+      %h2.title.text-2xl.md:w-48.pr-8.md:p-0 Your GEC mark will appear here
+      %p.text-sm.md:text-sm As soon as you've completed your Self Assessment you will be able to download your membership mark
       %div.text-center.md:hidden
         .inline-block.mt-4.mx-auto.rounded-full.shadow-emboss-light-bg
           = image_tag 'badges/official-member-badge.png', alt: 'GEC official member badge', class: 'w-40 md:w-full'

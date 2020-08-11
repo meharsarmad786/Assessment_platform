@@ -1,14 +1,14 @@
 = render 'dashboard/utility/card_container', classes: mark_background_for(@assessment) do
   .grid.md:grid-cols-2.gap-1.items-center
     .leading-tight
-      %h2.title.text-5xl.md:w-64{class: mark_title_colour_for(@assessment) } You did it!
-      .font-semibold.text-2xl.mb-2.lg:w-48.xl:w-64{class: mark_award_text_colour_for(@assessment) }= mark_award_text_for(@assessment)
-      .text-sm.md:text-base Click below to find out more about your mark and download assets
+      %h2.title.text-2xl.md:text-3xl.lg:text-5xl.md:w-64{class: mark_title_colour_for(@assessment) } You did it!
+      .font-semibold.text-lg.lg:text-2xl.mb-2.md:mb-3.lg:w-48.xl:w-64{class: mark_award_text_colour_for(@assessment) }= mark_award_text_for(@assessment)
+      .text-sm.lg:text-base Click below to find out more about your mark and download assets
       .text-center.md:hidden
         .inline-block.mt-4.mx-auto.rounded-full.shadow-emboss-light-bg
           = mark_badge_for(@assessment)
       .text-center.md:text-left.w-64.m-auto
-        = link_to nil, class: 'button white small mt-6 text-sm md:text-base shadow-emboss-light-bg p-5' do
+        = link_to nil, class: 'button white small mt-6 text-xs shadow-emboss-light-bg' do
           Your mark explained
           = inline_svg_tag "icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2"
 
