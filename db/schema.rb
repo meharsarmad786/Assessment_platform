@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_07_30_160757) do
+ActiveRecord::Schema.define(version: 2020_08_10_154759) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -21,7 +21,7 @@ ActiveRecord::Schema.define(version: 2020_07_30_160757) do
     t.integer "answer_value_chosen_option"
     t.integer "gender"
     t.integer "religion"
-    t.integer "count"
+    t.integer "num_of_responses"
     t.integer "sex"
     t.integer "ethnic_group"
     t.integer "sexuality"
@@ -151,6 +151,9 @@ ActiveRecord::Schema.define(version: 2020_07_30_160757) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.string "options", array: true
+    t.boolean "reverse_score", default: false, null: false
+    t.boolean "do_now", default: false, null: false
+    t.boolean "do_next", default: false, null: false
     t.index ["section_id"], name: "index_questions_on_section_id"
   end
 
@@ -169,6 +172,15 @@ ActiveRecord::Schema.define(version: 2020_07_30_160757) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.index ["user_id"], name: "index_self_assessments_on_user_id"
+  end
+
+  create_table "sessions", force: :cascade do |t|
+    t.string "session_id", null: false
+    t.text "data"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["session_id"], name: "index_sessions_on_session_id", unique: true
+    t.index ["updated_at"], name: "index_sessions_on_updated_at"
   end
 
   create_table "submissions", force: :cascade do |t|

@@ -116,6 +116,35 @@ RSpec.describe 'Viewing employee results', type: :feature do
       end
     end
 
+    context 'if one answer was bad' do
+      before do
+        employee_answer.answer_value.update!(chosen_option: 0)
+
+        # Let's give the question a flag too
+        employee_answer.question.update do_now: true
+
+        Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+        visit "/assessments/#{assessment.id}/employee_results"
+      end
+
+      it 'shows a flag for the section, with a number' do
+        within '.test-flag' do
+          expect(page).to have_css('svg')
+          expect(page).to have_text(1)
+        end
+      end
+
+      it 'shows a flag next to the question, which shows a tooltip', js: true do
+        first('.expand-button').click
+        within "#test-question-#{employee_answer.question.id}" do
+          expect(page).to_not have_text("gave a negative response")
+          find("[data-target='tooltip.trigger']").click
+          expect(page).to have_text("gave a negative response")
+        end
+
+      end
+    end
+
     context 'with two similar employees' do
       before do
         demographic_data = {
@@ -162,94 +191,97 @@ RSpec.describe 'Viewing employee results', type: :feature do
       it_should_behave_like 'filter_away', 'Disability', 'Yes'
       it_should_behave_like 'filter_away', 'Belief in Equal Opportunities', 'No'
     end
+  end
 
-    context 'with two dissimilar employees' do
-      let!(:employee_answer3) { create(:answer, :likert) }
-      let!(:employee_answer4) { create(:answer, :likert, question: employee_answer3.question) }
+  context 'with two dissimilar employees' do
+    let!(:employee_answer3) { create(:answer, :likert) }
+    let!(:employee_answer4) { create(:answer, :likert, question: employee_answer3.question) }
+    before do
+      # Set the answer values
+      employee_answer3.answer_value.update!(chosen_option: :strongly_agree)
+      employee_answer4.answer_value.update!(chosen_option: :strongly_disagree)
+      employee_answer3.submission.update!(assessment: assessment, submitted_at: Time.now)
+      employee_answer4.submission.update!(assessment: assessment, submitted_at: Time.now)
+      # Set the employee genders
+      employee_answer3.submission.result.update!({
+        gender: :woman,
+        sex: :female,
+        ethnic_group: :asian_chinese,
+        sexuality: :lgbtq,
+        religion: :muslim,
+        parental_status: :carer,
+        disability: :yes,
+        belief_in_equal_opportunities: :no
+      })
+      employee_answer4.submission.result.update!({
+        gender: :man,
+        sex: :male,
+        ethnic_group: :white_british,
+        sexuality: :heterosexual,
+        religion: :christian,
+        parental_status: :parent,
+        disability: :no,
+        belief_in_equal_opportunities: :yes
+      })
+
+      sign_in user
+      visit '/'
+    end
+
+    context "with default minmum granularity set to 0" do
       before do
-        # Set the answer values
-        employee_answer3.answer_value.update!(chosen_option: :strongly_agree)
-        employee_answer4.answer_value.update!(chosen_option: :strongly_disagree)
-        employee_answer3.submission.update!(assessment: assessment, submitted_at: Time.now)
-        employee_answer4.submission.update!(assessment: assessment, submitted_at: Time.now)
-        # Set the employee genders
-        employee_answer3.submission.result.update!({
-          gender: :woman,
-          sex: :female,
-          ethnic_group: :asian_chinese,
-          sexuality: :lgbtq,
-          religion: :muslim,
-          parental_status: :carer,
-          disability: :yes,
-          belief_in_equal_opportunities: :no
-        })
-        employee_answer4.submission.result.update!({
-          gender: :man,
-          sex: :male,
-          ethnic_group: :white_british,
-          sexuality: :heterosexual,
-          religion: :christian,
-          parental_status: :parent,
-          disability: :no,
-          belief_in_equal_opportunities: :yes
-        })
+        Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+        visit "/assessments/#{assessment.id}/employee_results"
       end
 
-      context "with default minmum granularity set to 0" do
-        before do
-          Sidekiq::Testing.inline! { click_link 'Close Assessment' }
-          visit "/assessments/#{assessment.id}/employee_results"
-        end
+      shared_examples 'filterable' do |field, value|
+        it "can filter the results by #{field}", js: true do
+          colour_bar = page.find("#test-section-number-#{employee_answer4.question.section.id}")
+          # This text is what you expect when you have 1 strongly agree response
+          # and 1 strongly disagree response.
+          expect(colour_bar).to have_css("#test-colour-bar", visible: :hidden, text: "100-50-50")
 
-        shared_examples 'filterable' do |field, value|
-          it "can filter the results by #{field}", js: true do
-            colour_bar = page.find("#test-section-number-#{employee_answer4.question.section.id}")
-            # This text is what you expect when you have 1 strongly agree response
-            # and 1 strongly disagree response.
-            expect(colour_bar).to have_css("#test-colour-bar", visible: :hidden, text: "100-50-50")
-
-            # Apply a filter.
+          # Apply a filter.
+          click_button 'Filter results'
+          click_button field
+          check value
+          within ('.modal') do
             click_button 'Filter results'
-            click_button field
-            check value
-            within ('.modal') do
-              click_button 'Filter results'
-            end
-
-            colour_bar = page.find("#test-section-number-#{employee_answer4.question.section.id}")
-            # Having filtered away the strongly disagree response, the colour bar
-            # shows only the strongly agree.
-            expect(colour_bar).to have_css("#test-colour-bar", visible: :hidden, text: "100-0-0")
           end
-        end
 
-        it_should_behave_like 'filterable', 'Gender', 'Woman'
-        it_should_behave_like 'filterable', 'Sex', 'Female'
-        it_should_behave_like 'filterable', 'Ethnic Group', 'Chinese'
-        it_should_behave_like 'filterable', 'Sexuality', 'LGBTQ+'
-        it_should_behave_like 'filterable', 'Religion', 'Muslim'
-        it_should_behave_like 'filterable', 'Parental Status', 'Carer'
-        it_should_behave_like 'filterable', 'Disability', 'Yes'
-        it_should_behave_like 'filterable', 'Belief in Equal Opportunities', 'No'
+          colour_bar = page.find("#test-section-number-#{employee_answer4.question.section.id}")
+          # Having filtered away the strongly disagree response, the colour bar
+          # shows only the strongly agree.
+          expect(colour_bar).to have_css("#test-colour-bar", visible: :hidden, text: "100-0-0")
+        end
       end
 
-      context "if the minimum granularity is over 2" do
-        let!(:original_minimum_granularity) { Rails.configuration.minimum_granularity }
+      it_should_behave_like 'filterable', 'Gender', 'Woman'
+      it_should_behave_like 'filterable', 'Sex', 'Female'
+      it_should_behave_like 'filterable', 'Ethnic Group', 'Chinese'
+      it_should_behave_like 'filterable', 'Sexuality', 'LGBTQ+'
+      it_should_behave_like 'filterable', 'Religion', 'Muslim'
+      it_should_behave_like 'filterable', 'Parental Status', 'Carer'
+      it_should_behave_like 'filterable', 'Disability', 'Yes'
+      it_should_behave_like 'filterable', 'Belief in Equal Opportunities', 'No'
+    end
 
-        before do
-          Rails.configuration.minimum_granularity = 3
-          Sidekiq::Testing.inline! { click_link 'Close Assessment' }
-          visit "/assessments/#{assessment.id}/employee_results"
-        end
+    context "if the minimum granularity is over 2" do
+      let!(:original_minimum_granularity) { Rails.configuration.minimum_granularity }
 
-        after do
-          Rails.configuration.minimum_granularity = original_minimum_granularity
-        end
+      before do
+        Rails.configuration.minimum_granularity = 3
+        Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+        visit "/assessments/#{assessment.id}/employee_results"
+      end
 
-        it "shows the filtered away the results page" do
-          expect(page).to have_content 'Filter results'
-          expect(page).to have_content 'No results matching those filters.'
-        end
+      after do
+        Rails.configuration.minimum_granularity = original_minimum_granularity
+      end
+
+      it "shows the filtered away the results page" do
+        expect(page).to have_content 'Filter results'
+        expect(page).to have_content 'No results matching those filters.'
       end
     end
   end

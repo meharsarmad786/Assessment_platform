@@ -98,6 +98,7 @@ module.exports = {
         lg: '1.25rem'
       },
       spacing: {
+        '2px': '2px',
         '5px': '5px',
         '15px': '15px',
         '18px': '18px',

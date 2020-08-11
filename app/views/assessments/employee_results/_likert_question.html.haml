@@ -1,0 +1,27 @@
+.border-t.border-grey.border-solid.px-1.md:px-4.py-3{id: "test-question-#{question.id}"}
+  .flex.justify-between.items-center
+    .flex.items-center
+      .w-5.md:w-6
+        - if  question.do_now? || question.do_next?
+          = render 'flag',
+                   flagged_genders: @agg_answers_overview.question_flag_percentages_for(question),
+                   question: question
+
+
+        - else
+          -# This is just so the distance from the edge stays the same for non-flagged questions.
+          .w-5.h-5.md:w-6.md:h-6
+
+      .w-5.md:w-8.ml-1.md:ml-2
+        .w-5.h-5.md:w-8.md:h-8.text-center.rounded-full.text-xs.md:text-sm.border-1.border-grey.border.solid.flex.items-center.justify-center.font-number.text-center
+          %div #{section.number}.#{question.number}
+      %p.mr-3.ml-2.md:ml-3.md:mr-8.text-xs.md:text-base.leading-snug
+        = question.title
+
+    .flex.pr-5.md:pr-0
+      .test-scores.flex.justify-between.w-20.md:w-40.px-1
+        = render 'score_bar', **colour_bar(question, @agg_answers_overview)
+
+      <!-- Placeholder div so the spacing matches up with the section results
+      header, add the button back in when adding individual reps results -->
+      %div.md:ml-10.w-4.md:w-8
