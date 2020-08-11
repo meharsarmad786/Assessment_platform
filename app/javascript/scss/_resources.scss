@@ -2,7 +2,7 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
 
   > .resource {
-    @apply col-span-2 flex items-end;
+    @apply col-span-2 flex items-end text-sm;
 
     &:nth-of-type(2) {
       @apply col-span-2 row-span-1 text-sm; 
@@ -22,7 +22,7 @@
     grid-template-columns: repeat(9, minmax(0, 1fr));
 
     > .resource {
-      @apply col-span-2;
+      @apply col-span-2 text-sm;
 
       &:nth-of-type(2) {
         @apply col-span-2 row-span-1 text-sm; 
@@ -43,7 +43,7 @@
     grid-template-columns: repeat(14, minmax(0, 1fr));
 
     > .resource {
-      @apply col-span-2;
+      @apply col-span-2 text-sm;
 
       &:nth-of-type(2) {
         @apply col-span-2 row-span-1 text-sm;

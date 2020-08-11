@@ -1,7 +1,7 @@
 .rounded-lg.leading-tight{ class: "bg-#{theme_colour_from_dato(@resource.background_colour)}" }
   .p-4.lg:py-5.lg:px-8.lg:px-10
     = inline_svg_tag "icons/gec-mark.svg", class: "object-scale-down h-4 md:h-5 lg:h-6 fill-current text-black"
-    %h1.font-bold.text-xl.lg:text-4xl.mt-5.mb-3{class: "md:w-1/2 text-#{theme_colour_from_dato(@resource.title_colour)}"}= @resource.title
+    %h1.font-bold.text-xl.lg:text-4xl.mt-5.mb-3.leading-none{class: "md:w-1/2 text-#{theme_colour_from_dato(@resource.title_colour)}"}= @resource.title
 
   .rounded-lg.bg-white.shadow-section-questions
     .p-4.md:p-8.lg:px-10
