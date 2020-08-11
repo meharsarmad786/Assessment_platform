@@ -1,0 +1,12 @@
+%table
+  %thead
+    %tr
+      %th      
+        - questions.each do |question|
+          = question.title
+  %tbody
+    - questions.first.options.each do |option|
+      %tr
+        %td= option
+        - questions.each do |question|
+          %td Bar

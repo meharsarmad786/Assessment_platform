@@ -2,18 +2,26 @@ class ProcessAssessmentWorker
   include Sidekiq::Worker
 
   def perform(assessment_id)
+    @assessment = Assessment.find assessment_id
     ActiveRecord::Base.transaction do
-      aggregated_answers(assessment_id)
-      calculate_mark(assessment_id)
+      aggregate_likert_answers!
+      calculate_mark!
       # ... then change the state of the assessment
-      Assessment.find(assessment_id).transition_to! :employee_assessment_processed
+      @assessment.transition_to! :employee_assessment_processed
     end
   end
 
-  def aggregated_answers(assessment_id)
+  def aggregate_tick_answers!
+
+  end
+
+  def aggregate_likert_answers!
     # Create a load of AggregatedAnswers
     query = <<~SQL.squish
-      INSERT INTO aggregated_answers ( assessment_id, question_id, answer_value_chosen_option, gender, sex, ethnic_group, sexuality, religion, parental_status, disability, belief_in_equal_opportunities, num_of_responses )
+      INSERT INTO aggregated_answers ( assessment_id, question_id,
+        answer_value_chosen_option, gender, sex, ethnic_group, sexuality,
+        religion, parental_status, disability, belief_in_equal_opportunities,
+        num_of_responses )
       SELECT
         submissions.assessment_id,
         questions.id as question_id,
@@ -35,7 +43,7 @@ class ProcessAssessmentWorker
       JOIN sections ON questions.section_id = sections.id
       WHERE sections.survey = 0
       AND submissions.submitted_at IS NOT NULL
-      AND submissions.assessment_id = #{assessment_id}
+      AND submissions.assessment_id = #{@assessment.id}
       AND answers.answer_value_type = 'LikertValue'
       GROUP BY
         submissions.assessment_id,
@@ -57,7 +65,7 @@ class ProcessAssessmentWorker
   # This method adds an integer mark to an assessment.
   # If 60% of answers to a question are positive, the question is marked as Positive.
   # The assessment's mark is the percentage of questions in the assessment that are Positive.
-  def calculate_mark(assessment_id)
+  def calculate_mark!
     # Update the assessment with a mark
     query = <<~SQL.squish
       WITH question_totals AS (
@@ -71,7 +79,7 @@ class ProcessAssessmentWorker
         JOIN likert_values ON answers.answer_value_id = likert_values.id
         JOIN sections ON questions.section_id = sections.id
         WHERE sections.survey = 0
-        AND submissions.assessment_id = #{assessment_id}
+        AND submissions.assessment_id = #{@assessment.id}
         GROUP BY questions.id
       ),
       question_marks AS (
@@ -97,7 +105,7 @@ class ProcessAssessmentWorker
       UPDATE assessments
       SET mark = overall_mark.mark
       FROM overall_mark
-      WHERE id = #{assessment_id}
+      WHERE id = #{@assessment.id}
     SQL
 
     ActiveRecord::Base.connection.execute(query)

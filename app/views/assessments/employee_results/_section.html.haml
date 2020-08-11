@@ -27,15 +27,4 @@
 
     -# Then the tickbox questions all grouped up.
     - if section.questions.tick.any?
-      %table
-        %thead
-          %tr
-            %th      
-              - section.questions.tick.each do |question|
-                = question.title
-        %tbody
-          - section.questions.tick.first.options.each do |option|
-            %tr
-              %td= option
-              - section.questions.tick.each do |question|
-                %td Bar
+      = render 'tick_questions', questions: section.questions.tick
