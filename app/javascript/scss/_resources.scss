@@ -1,3 +1,4 @@
+// The main resources grid, on the the index page.
 #resources-grid-test {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 
@@ -15,6 +16,22 @@
     }
   }
 
+}
+
+// The smaller sample grid that appears on the dashboard.
+#sample-resources-grid-test {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  > .resource {
+    @apply col-span-2 flex items-end text-sm;
+
+    &:nth-of-type(2) {
+      @apply col-span-2 row-span-1 text-sm; 
+    }
+    &:nth-of-type(3) {
+      @apply col-span-4 row-span-2 text-base pr-4;
+    }
+  }
 }
 
 @screen md {
@@ -65,6 +82,26 @@
       }
       &:nth-of-type(7) {
         @apply col-span-2 row-span-1 text-sm;
+      }
+    }
+  }
+}
+
+@screen xl {
+  #sample-resources-grid-test {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    > .resource {
+      @apply col-span-1 flex items-end text-sm;
+
+      &:nth-of-type(2) {
+        @apply col-span-2 row-span-2 text-lg pr-4; 
+      }
+      &:nth-of-type(3) {
+        @apply col-span-1 row-span-1 text-sm;
+      }
+      &:nth-of-type(4) {
+        @apply col-span-1 row-span-1 text-sm;
       }
     }
   }

@@ -7,7 +7,7 @@ class DashboardController < ApplicationController
       # TODO: these could be just sample resources, or they could be a preview
       # of the actual resources for this user. Check which we want to use for
       # sample resources (e.g. for not logged-in, or not organisation-owner users)
-      @resources = Resource.all('business')
+      @resources = Resource.all('business').take(5)
     rescue Graphlient::Errors::FaradayServerError => e
       Rollbar.warn e
       @resources = []
