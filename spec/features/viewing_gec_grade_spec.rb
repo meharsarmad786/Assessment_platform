@@ -37,7 +37,7 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
 
       it 'the user can visit the Mark information page and download assets' do
         click_link 'Your mark explained'
-        expect(page).to have_content('ou have been granted a lifetime license to display your mark')
+        expect(page).to have_content('You have been granted a lifetime license to display your mark')
         click_link 'Download Assets'
       end
     end
@@ -57,7 +57,7 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
 
       it 'the user can visit the Mark information page and download assets' do
         click_link 'Your mark explained'
-        expect(page).to have_content('ou have been granted a lifetime license to display your mark')
+        expect(page).to have_content('You have been granted a lifetime license to display your mark')
         click_link 'Download Assets'
       end
     end
@@ -85,7 +85,7 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
 
         it 'the user can visit the Mark information page and download assets' do
           click_link 'Your mark explained'
-          expect(page).to have_content('ou have been granted a lifetime license to display your mark')
+          expect(page).to have_content('You have been granted a lifetime license to display your mark')
           within("#default-mark-test") do
            expect(page).to have_link 'Download Assets'
           end
@@ -117,7 +117,7 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
 
         it 'the user can visit the Mark information page and download assets' do
           click_link 'Your mark explained'
-          expect(page).to have_content('ou have been granted a lifetime license to display your mark')
+          expect(page).to have_content('You have been granted a lifetime license to display your mark')
           within("#default-mark-test") do
             expect(page).to have_link 'Download Assets'
           end
@@ -148,7 +148,7 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
 
         it 'the user can visit the Mark information page and download assets' do
           click_link 'Your mark explained'
-          expect(page).to have_content('ou have been granted a lifetime license to display your mark')
+          expect(page).to have_content('You have been granted a lifetime license to display your mark')
           within("#default-mark-test") do
             expect(page).to have_link 'Download Assets'
           end
@@ -175,7 +175,7 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
 
         it 'the user can visit the Mark information page and download assets' do
           click_link 'Your mark explained'
-          expect(page).to have_content('ou have been granted a lifetime license to display your mark')
+          expect(page).to have_content('You have been granted a lifetime license to display your mark')
           click_link 'Download Assets'
         end
       end
