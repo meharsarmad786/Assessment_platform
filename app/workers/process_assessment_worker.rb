@@ -25,7 +25,7 @@ class ProcessAssessmentWorker
       SELECT
         submissions.assessment_id,
         questions.id as question_id,
-        likert_values.chosen_option as answer_value_value,
+        to_jsonb(likert_values.chosen_option) as answer_value_value,
         employee_assessments.gender,
         employee_assessments.sex,
         employee_assessments.ethnic_group,
