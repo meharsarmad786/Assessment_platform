@@ -84,9 +84,8 @@ class EmployeeAnswersOverview
       GROUP BY gender
     SQL
 
-    ActiveRecord::Base.connection.exec_query(query).inject([]) do |acc, row|
+    ActiveRecord::Base.connection.exec_query(query).each_with_object([]) do |row, acc|
       acc.push(row) if row['negative_answers'] > 0
-      acc
     end
   end
 
