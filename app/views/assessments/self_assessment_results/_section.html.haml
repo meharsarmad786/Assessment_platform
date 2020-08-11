@@ -1,10 +1,14 @@
 .bg-white.rounded-lg.shadow-results.my-4.text-grey-text{ data: { controller: 'results', target: 'results.section' }}
   .results-section-header.flex.justify-between.items-center.px-1.md:px-4.py-3.font-semibold
     .flex.items-center
-      .w-5.md:w-8.text-right
-        %span.section-number.inline-block.w-5.h-5.md:w-6.md:h-6.p-px.text-center.rounded-full.bg-grey-main.text-white.font-semibold.text-xs.md:text-sm= section[:number]
-      %p.mr-3.ml-2.md:ml-3.md:mr-8.text-xs.md:text-base.leading-tight
+      .w-5.md:w-6.lg:w-7.text-right
+        %span.section-number.inline-block.w-5.h-5.md:w-6.md:h-6.lg:w-7.lg:h-7.lg:leading-7.font-number.p-px.text-center.rounded-full.bg-grey-main.text-white.font-semibold.text-xs.md:text-sm= section[:number]
+      %p.mr-3.ml-2.md:mx-3.text-xs.md:text-base.leading-tight
         = section.title
+        .flex
+          = render 'assessments/section_flag', do_now: true, count: @self_assessment_overview.questions_flagged_as(section, :do_now)
+          = render 'assessments/section_flag', do_now: false, count: @self_assessment_overview.questions_flagged_as(section, :do_next)
+
 
     .flex.items-center
       .flex.justify-between.items-center.w-20.md:w-40
@@ -13,19 +17,25 @@
                    colour: colour_for(answer),
                    score: @self_assessment_overview.overall_score_for(section, enum_value)
 
-      %button.ml-1.md:ml-10.w-4.md:w-8{ aria: { label: 'Expand question scores' }, data: {action: 'click->results#expandDetails' } }
-        .hidden.md:block
-          = render 'assessments/down_arrow', fill: '#D4D4D4', width: '1.5rem', height: '1.5rem'
-        .md:hidden
-          = render 'assessments/down_arrow', fill: '#D4D4D4', width: '1rem', height: '1rem'
+      %button.expand-button.text-grey-light.ml-1.md:ml-10.w-4.md:w-6{ aria: { label: 'Expand question scores' }, data: {action: 'click->results#expandDetails' } }
+        = inline_svg_tag('icons/arrow-down.svg', class: 'w-4 h-4 md:w-6 md:h-6 fill-current')
 
 
   .hidden{ data: { target: 'results.details' }}
-    - section.questions.each do |question|
+    - section.questions.order(number: :asc).each do |question|
       .border-t.border-grey.border-solid.px-1.md:px-4.py-3{id: "test-question-#{question.id}"}
         .flex.justify-between.items-center
           .flex.items-center
-            .w-5.md:w-8
+            .w-5.md:w-6
+              - if question.do_now? || question.do_next?
+                = render 'flag', 
+                         flagged_locations: @self_assessment_overview.flagged_locations_for(question),
+                         question: question
+              - else
+                -# This is just so the distance from the edge stays the same for non-flagged questions.
+                .w-5.h-5.md:w-6.md:h-6
+
+            .w-5.md:w-8.ml-1.md:ml-2
               .w-5.h-5.md:w-8.md:h-8.text-center.rounded-full.text-xs.md:text-sm.border-1.border-grey.border.solid.flex.items-center.justify-center.font-number.text-center
                 %div #{section.number}.#{question.number}
             %p.mr-3.ml-2.md:ml-3.md:mr-8.text-xs.md:text-base
