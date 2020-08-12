@@ -168,6 +168,9 @@ class ProcessAssessmentWorker
   # question are positive, the question is marked as Positive. The
   # assessment's mark is the percentage of questions in the assessment that are
   # Positive.
+  #
+  # Caution! Strange things will happen to the mark score if you have no 
+  # likert answers in the submissions, e.g. in a v. limited test case.
   def calculate_mark!
     # Update the assessment with a mark
     query = <<~SQL.squish
@@ -189,7 +192,7 @@ class ProcessAssessmentWorker
         SELECT
           question_totals.question_id,
           (CASE
-            WHEN CAST(question_totals.good_total AS FLOAT) / CAST(question_totals.total AS FLOAT) >= 0.6
+            WHEN CAST(question_totals.good_total AS FLOAT) / NULLIF(CAST(question_totals.total AS FLOAT), 0) >= 0.6
             THEN True
             ELSE False
           END) AS good
@@ -199,7 +202,7 @@ class ProcessAssessmentWorker
         SELECT
           CAST(
             ROUND(
-              (CAST((COUNT(*) FILTER (WHERE question_marks.good)) AS FLOAT) / CAST(COUNT(*) AS FLOAT)) * 100
+              (CAST((COUNT(*) FILTER (WHERE question_marks.good)) AS FLOAT) / NULLIF(CAST(COUNT(*) AS FLOAT), 0)) * 100
             ) AS INT
           ) AS mark
         FROM question_marks

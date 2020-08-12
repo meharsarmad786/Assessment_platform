@@ -5,10 +5,10 @@
       - questions.each do |question|
         %th{style: "width:#{60/questions.length}%"}= question.title
   %tbody
-    - questions.first.options.each do |option|
+    - questions.first.options.each_with_index do |option, index|
       %tr
         %td= option
         - questions.each do |question|
-          %td
+          %td{id: "test-question-#{question.id}-option-#{index}"}
             = render 'tick_bar', percentage: table.percentage_for(option, question)*100
 
