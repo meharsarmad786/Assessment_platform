@@ -22,7 +22,7 @@ class Assessments::EmployeeResultsController < ApplicationController
 
     # Fetch the aggregrated answers
     @agg_answers = AggregatedAnswer.where filters
-    @employee_assessment_overview = EmployeeAnswersOverview.new @assessment
+    @indicator_questions_overview = IndicatorQuestionsOverview.new @assessment
 
     # Stop the user filtering too granularly
     unless @agg_answers.none?

@@ -1,0 +1,71 @@
+#resources-grid-test {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  > .resource {
+    @apply col-span-2 flex items-end text-sm;
+
+    &:nth-of-type(2) {
+      @apply col-span-2 row-span-1 text-sm; 
+    }
+    &:nth-of-type(3) {
+      @apply col-span-4 row-span-1 text-lg pr-4;
+    }
+    &:nth-of-type(4) {
+      @apply col-span-4 row-span-1 text-lg pr-4;
+    }
+  }
+
+}
+
+@screen md {
+  #resources-grid-test {
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+
+    > .resource {
+      @apply col-span-2 text-sm;
+
+      &:nth-of-type(2) {
+        @apply col-span-2 row-span-1 text-sm; 
+      }
+      &:nth-of-type(3) {
+        @apply col-span-3 row-span-2 text-lg;
+      }
+      &:nth-of-type(4) {
+        @apply col-span-4 row-span-1 text-base pr-4;
+      }
+    }
+
+  }
+}
+
+@screen lg {
+  #resources-grid-test {
+    grid-template-columns: repeat(14, minmax(0, 1fr));
+
+    > .resource {
+      @apply col-span-2 text-sm;
+
+      &:nth-of-type(2) {
+        @apply col-span-2 row-span-1 text-sm;
+      }
+      &:nth-of-type(2) {
+        @apply col-span-3 row-span-2 text-lg;
+      }
+      &:nth-of-type(3) {
+        @apply col-span-2 row-span-1 text-sm pr-0;
+      }
+      &:nth-of-type(4) {
+        @apply col-span-2 row-span-1 text-sm pr-0;
+      }
+      &:nth-of-type(5) {
+        @apply col-span-3 row-span-2 text-lg;
+      }
+      &:nth-of-type(6) {
+        @apply col-span-4 row-span-1 text-base pr-8;
+      }
+      &:nth-of-type(7) {
+        @apply col-span-2 row-span-1 text-sm;
+      }
+    }
+  }
+}

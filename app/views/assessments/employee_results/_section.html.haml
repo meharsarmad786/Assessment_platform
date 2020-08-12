@@ -7,8 +7,8 @@
         = section.title
 
         .flex
-          = render 'assessments/section_flag', do_now: true, count: @employee_assessment_overview.questions_flagged_as(section, :do_now)
-          = render 'assessments/section_flag', do_now: false, count: @employee_assessment_overview.questions_flagged_as(section, :do_next)
+          = render 'assessments/section_flag', do_now: true, count: @indicator_questions_overview.flagged_as(section, :do_now)
+          = render 'assessments/section_flag', do_now: false, count: @indicator_questions_overview.flagged_as(section, :do_next)
 
     .flex.items-center
       -# Philip asked this dot to be hidden for the demo
@@ -17,7 +17,7 @@
         = render 'score_bar', colour_bar: ColourBar.with_answers(@agg_answers).for_section(section)
 
       %button.expand-button.ml-1.md:ml-5.w-4.md:w-6.text-grey-light{ aria: { label: 'Expand question scores' }, data: {action: 'click->results#expandDetails' } }
-        = inline_svg_tag('icons/arrow-down', class: 'w-4 h-4 md:w-6 md:h-6 fill-current')
+        = inline_svg_tag('icons/arrow-down.svg', class: 'w-4 h-4 md:w-6 md:h-6 fill-current')
 
   .hidden{ data: { target: 'results.details' }}
 

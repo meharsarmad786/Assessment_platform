@@ -4,7 +4,7 @@
       .w-5.md:w-6
         - if  question.do_now? || question.do_next?
           = render 'flag',
-                   flagged_genders: @employee_assessment_overview.question_flag_percentages_for(question),
+                   flagged_genders: @indicator_questions_overview.flag_percentages_for(question),
                    question: question
 
 
