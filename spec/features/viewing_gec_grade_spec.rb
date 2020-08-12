@@ -29,9 +29,16 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
         assessment.transition_to! :self_assessment_closed
         visit '/'
       end
+
       it 'the dashboard shows the Membership widget' do
         expect(page).to_not have_content('Your GEC mark will appear here')
         expect(page).to have_content('You can now display your GEC membership Mark for 2020')
+      end
+
+      it 'the user can visit the Mark information page and download assets' do
+        click_link 'Your mark explained'
+        expect(page).to have_content('You have been granted a lifetime license to display your mark')
+        click_link 'Download Assets'
       end
     end
 
@@ -42,9 +49,16 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
         assessment.transition_to! :employee_assessment_launched
         visit '/'
       end
+
       it 'the dashboard shows the Membership widget' do
         expect(page).to_not have_content('Your GEC mark will appear here')
         expect(page).to have_content('You can now display your GEC membership Mark for 2020')
+      end
+
+      it 'the user can visit the Mark information page and download assets' do
+        click_link 'Your mark explained'
+        expect(page).to have_content('You have been granted a lifetime license to display your mark')
+        click_link 'Download Assets'
       end
     end
 
@@ -67,6 +81,15 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
         it 'the dashboard shows the GEC DISTINCTION widget' do
           expect(page).to_not have_content('You can now display your GEC membership Mark for 2020')
           expect(page).to have_content('You have been awarded a DISTINCTION for 2020')
+        end
+
+        it 'the user can visit the Mark information page and download assets' do
+          click_link 'Your mark explained'
+          expect(page).to have_content('You have been granted a lifetime license to display your mark')
+          within("#default-mark-test") do
+           expect(page).to have_link 'Download Assets'
+          end
+          within("#distinction-mark-test") { click_link 'Download Assets' }
         end
       end
 
@@ -91,6 +114,15 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
           expect(page).to_not have_content('You can now display your GEC membership Mark for 2020')
           expect(page).to have_content('You have been awarded a MERIT for 2020')
         end
+
+        it 'the user can visit the Mark information page and download assets' do
+          click_link 'Your mark explained'
+          expect(page).to have_content('You have been granted a lifetime license to display your mark')
+          within("#default-mark-test") do
+            expect(page).to have_link 'Download Assets'
+          end
+          within("#merit-mark-test") { click_link 'Download Assets' }
+        end
       end
 
       context 'with only a mark of 67%' do
@@ -113,6 +145,15 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
           expect(page).to_not have_content('You can now display your GEC membership Mark for 2020')
           expect(page).to have_content('You have been awarded a PASS for 2020')
         end
+
+        it 'the user can visit the Mark information page and download assets' do
+          click_link 'Your mark explained'
+          expect(page).to have_content('You have been granted a lifetime license to display your mark')
+          within("#default-mark-test") do
+            expect(page).to have_link 'Download Assets'
+          end
+          within("#pass-mark-test") { click_link 'Download Assets' }
+        end
       end
 
       context 'with only a mark of 50%' do
@@ -130,6 +171,12 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
   
         it 'the dashboard shows the Membership widget' do
           expect(page).to have_content('You can now display your GEC membership Mark for 2020')
+        end
+
+        it 'the user can visit the Mark information page and download assets' do
+          click_link 'Your mark explained'
+          expect(page).to have_content('You have been granted a lifetime license to display your mark')
+          click_link 'Download Assets'
         end
       end
     end

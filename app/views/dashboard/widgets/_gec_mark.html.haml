@@ -8,7 +8,7 @@
         .inline-block.mt-4.mx-auto.rounded-full.shadow-emboss-light-bg
           = mark_badge_for(@assessment)
       .text-center.md:text-left.w-64.m-auto
-        = link_to nil, class: 'button white small mt-6 text-sm md:text-base shadow-emboss-light-bg p-5' do
+        = link_to mark_information_assessment_path(@assessment), class: 'button white small mt-6 text-sm md:text-base shadow-emboss-light-bg p-5' do
           Your mark explained
           = inline_svg_tag "icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2"
 

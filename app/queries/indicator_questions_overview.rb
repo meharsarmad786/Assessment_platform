@@ -1,43 +1,14 @@
-# A class to provide some useful methods for reporting on a bunch of
-# aggregated answers. Takes in a set of aggregated answers (as an
-# ActiveRecord::Relation).
-class EmployeeAnswersOverview
-
-  def initialize(aggregated_answers, assessment)
-    @aggregated_answers = aggregated_answers
+# A class to provide some useful methods for flagging important issues
+# discovered during the assessment. Indicator questions have either `do_now` or 
+# `do_next` set to true. Takes an assessment.
+class IndicatorQuestionsOverview
+  def initialize(assessment)
     @assessment = assessment
-  end
-
-  # Number of people that answered `chosen_option` for a question
-  # in `section`.
-  def overall_score_for(section, chosen_option)
-    # if there are no aggregated answers return 0	
-    return 0 if @aggregated_answers.none?
-
-    @aggregated_answers
-      .joins(:question)
-      .where(questions: {section_id: section.id})
-      .where(answer_value_chosen_option: chosen_option)
-      .sum(:num_of_responses)
-  end
-
-  # As above, but for a particular question
-  def question_score_for(question, chosen_option)
-    # if there are no aggregated answers return 0	
-    return 0 if @aggregated_answers.none?
-
-    @aggregated_answers
-      .where(question_id: question.id)
-      .where(answer_value_chosen_option: chosen_option)
-      .sum(:num_of_responses)
   end
 
   # Returns the number of 'do now' questions for the section that are
   # 'flagged', based on their overall score being 'bad'.
-  def questions_flagged_as(section, flag_type)
-    # Because these are 'overall', we don't use the filtered
-    # @aggregated_answers. If this needs to change, nae bother, just
-    # drop #{@aggregated_answers.to_sql} in the FROM as a subquery.
+  def flagged_as(section, flag_type)
     query = <<-SQL.squish
       SELECT
         question_id AS id,
@@ -68,10 +39,9 @@ class EmployeeAnswersOverview
 
   # Returns a breakdown of whether the question has a bad score for a
   # particular gender. 
-  def question_flag_percentages_for(question)
+  def flag_percentages_for(question)
     return nil unless question.do_now? || question.do_next?
 
-    # As above; this is 'overall' so ignore @aggregated_answers.
     query = <<-SQL.squish
       SELECT
         gender,

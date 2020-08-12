@@ -1,0 +1,100 @@
+# This class is used to construct the colour bars for questions or sections.
+class ColourBar
+  # Initializes the ColourBar with a collection of AggregatedAnswers
+  def self.with_answers(aggregated_answers)
+    self.new(aggregated_answers)
+  end
+
+  # This method is needed if the colour bar is for a section.
+  # Takes a section and sets @aggregated_answers and return the ColourBar instance.
+  def for_section(section)
+    @agg_answers_and_questions = @aggregated_answers
+      .joins(:question)
+      .where(questions: {section_id: section.id})
+    return self
+  end
+
+  # This method is needed if the colour bar is for a question.
+  # Takes a question and sets @aggregated_answers and return the ColourBar instance.
+  def for_question(question)
+    @agg_answers_and_questions = @aggregated_answers
+      .joins(:question)
+      .where(question_id: question.id)
+    return self
+  end
+
+  # Returns the percentage width of the red section of the colour bar.
+  def red
+    # if there are no aggregated answers return 0	
+    return 0 if @aggregated_answers.none?
+
+    red_width = count_responses_for(@agg_answers_and_questions, [
+      :negative, :very_negative
+    ])
+
+    return (100 * red_width.to_f / total_num_responses).to_i
+  end
+
+  # Returns the percentage width of the amber section of the colour bar.
+  # (Because red bar is layered **on top of** the amber, this width is actually
+  # red + amber).
+  def amber
+    # if there are no aggregated answers return 0	
+    return 0 if @aggregated_answers.none?
+
+    amber_width = count_responses_for(@agg_answers_and_questions, [
+      :neutral, :negative, :very_negative
+    ])
+
+    return (100 * amber_width.to_f / total_num_responses).to_i
+  end
+
+  # Returns the percentage width of the green section of the colour bar.
+  # (Always 100%)
+  def green; 100 end
+
+  private
+  # I've tucked this down here to encourage the use of `.with_answers()`
+  def initialize(aggregated_answers)
+    @aggregated_answers = aggregated_answers
+  end
+
+  # Returns a hash of the possible options with the corresponding enum value for
+  # questions where `reverse_score` is false or true.
+  def options_map
+    {
+      very_positive: { normal: 4, reverse: 0 },
+      positive:      { normal: 3, reverse: 1 },
+      neutral:       { normal: 2, reverse: 2 },
+      negative:      { normal: 1, reverse: 3 },
+      very_negative: { normal: 0, reverse: 4 }
+    }
+  end
+
+  # Returns the number of responses for an array of response options,
+  # e.g. [:very_positive, :positive]. Takes an array of response options and
+  # a joined table of aggregated answers and questions.
+  def count_responses_for(agg_answers_and_questions, options)
+    # Likert questions can have reverse_score `true` or `false`.
+    # We need the correct enum values for both.
+    normal_values = options.map{ |option| options_map[option][:normal] }
+    reverse_values = options.map{ |option| options_map[option][:reverse] }
+
+    agg_answers_and_questions.where(
+        'answer_value_chosen_option IN (?) AND questions.reverse_score = ?',
+        normal_values,
+        false
+      )
+      .or(agg_answers_and_questions.where(
+        'answer_value_chosen_option IN (?) AND questions.reverse_score = ?',
+        reverse_values,
+        true
+      ))
+      .sum(:num_of_responses)
+  end
+
+  # Returns the total number of responses for the @agg_answers_and_questions.
+  def total_num_responses
+    count_responses_for(@agg_answers_and_questions, options_map.keys)
+  end
+end

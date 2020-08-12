@@ -33,6 +33,7 @@ Rails.application.routes.draw do
       post 'launch'
       post 'launch_employee_assessments'
       post 'close_employee_assessments'
+      get  'mark_information'
     end
     resources :representatives, only: [:new, :create], module: 'assessments'
     resources :employee_results, only: :index, module: 'assessments'
