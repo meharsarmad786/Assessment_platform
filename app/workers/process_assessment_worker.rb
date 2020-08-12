@@ -177,7 +177,12 @@ class ProcessAssessmentWorker
       WITH question_totals AS (
         SELECT
           questions.id AS question_id,
-          COUNT(*) FILTER (WHERE likert_values.chosen_option > #{LikertValue.chosen_options["neutral"]}) AS good_total,
+          COUNT(*) FILTER (
+            WHERE (
+              (likert_values.chosen_option > #{LikertValue.chosen_options["neutral"]} AND questions.reverse_score = False)
+              OR (likert_values.chosen_option < #{LikertValue.chosen_options["neutral"]} AND questions.reverse_score = True)
+            )
+          ) AS good_total,
           COUNT(*) AS total
         FROM submissions
         JOIN answers ON submissions.id = answers.submission_id

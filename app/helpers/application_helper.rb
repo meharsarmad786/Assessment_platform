@@ -22,6 +22,25 @@ module ApplicationHelper
     ]
   end
 
+  # Takes a colour from a Dato resource and returns the matching Tailwind theme
+  # colour so that it can be used for backgrounds & text.
+  def theme_colour_from_dato(dato_colour)
+    case dato_colour
+    when 'dark blue'
+      'blue-dark-sky'
+    when 'light blue'
+      'blue-light-pastel'
+    when 'purple'
+      'purple-dark'
+    when 'yellow'
+      'yellow-dark'
+    when 'orange'
+      'orange-dark'
+    else
+      dato_colour
+    end
+  end
+
   def markdown(text)
     Markdown.new(text).to_html.html_safe
   end

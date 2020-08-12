@@ -8,6 +8,10 @@ FactoryBot.define do
       association(:section, :employee_survey)
     end
 
+    trait :reverse do
+      reverse_score { true }
+    end
+
     trait :progress do
       response_type { :progress }
       association(:section, :representative_survey)
