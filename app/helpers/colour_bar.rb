@@ -57,6 +57,8 @@ class ColourBar
   # I've tucked this down here to encourage the use of `.with_answers()`
   def initialize(aggregated_answers)
     @aggregated_answers = aggregated_answers
+      # Safety check, only numeric (likert) aggregations
+      .where("jsonb_typeof(answer_value_chosen_option) = 'number'")
   end
 
   # Returns a hash of the possible options with the corresponding enum value for
@@ -80,16 +82,19 @@ class ColourBar
     normal_values = options.map{ |option| options_map[option][:normal] }
     reverse_values = options.map{ |option| options_map[option][:reverse] }
 
-    agg_answers_and_questions.where(
+    agg_answers_and_questions.
+      where(
         'answer_value_chosen_option::int IN (?) AND questions.reverse_score = ?',
         normal_values,
         false
       )
-      .or(agg_answers_and_questions.where(
-        'answer_value_chosen_option::int IN (?) AND questions.reverse_score = ?',
-        reverse_values,
-        true
-      ))
+      .or(agg_answers_and_questions.
+          where(
+            'answer_value_chosen_option::int IN (?) AND questions.reverse_score = ?',
+            reverse_values,
+            true
+          )
+      )
       .sum(:num_of_responses)
   end
 
