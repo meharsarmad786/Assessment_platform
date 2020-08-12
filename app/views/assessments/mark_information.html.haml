@@ -1,0 +1,39 @@
+- content_for :page_header_right do
+  = render 'application/sign_in_out_button'
+
+.mx-4
+  %h1.title.text-3xl Your GEC Mark
+  .md:flex
+    .grid.md:grid-cols-2.gap-5.md:gap-10.text-xl.leading-tight
+      %div You have been granted a lifetime license to display your mark, when downloaded in its original form, on its website and printed marketing materials.
+      %div
+        .mb-2 Downloadable copies of this mark and the rules for reproduction are available below.
+        .text-base Read the full terms, conditions and permissions for displaying your mark here--ADD LINK.
+    .mt-4.md:ml-16.md:mt-0
+      = link_to root_path, class: 'button black shadow-emboss-dark-bg px-8 py-4 w-32' do
+        Back
+        = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 lg:h-5 inline ml-2")
+
+- mark = @assessment.mark
+.bg-white.rounded-lg.my-12
+  .lg:flex
+    .flex-grow.bg-red-score.rounded-t-lg.lg:rounded-l-lg.lg:rounded-tr-none#default-mark-test
+      .text-center.mx-auto.mt-6.lg:mb-20.block.md:flex.lg:block.items-center
+        .inline-block.my-8.mx-auto.rounded-full.shadow-emboss-light-bg
+          = image_tag 'badges/gec-official-member-badge.png', alt: 'GEC official member badge', class: 'w-40'
+        = render 'download_assets_button', mark_string: 'Official Member', mark_value: 'official_member', active: true
+    .flex-grow.bg-pink#pass-mark-test
+      .text-center.mx-auto.lg:mt-6.lg:mb-20.block.md:flex.lg:block.items-center
+        .inline-block.my-8.mx-auto.rounded-full.shadow-emboss-light-bg
+          = image_tag 'badges/gec-mark-pass-badge.png', alt: 'GEC official Pass badge', class: 'w-40'
+        = render 'download_assets_button', mark_string: 'Equality Pass', mark_value: 'pass', active: mark_within_bounds(mark, 60, 70)
+    .flex-grow.bg-yellow-dark#merit-mark-test
+      .text-center.mx-auto.lg:mt-6.lg:mb-20.block.md:flex.lg:block.items-center
+        .inline-block.my-8.mx-auto.rounded-full.shadow-emboss-light-bg
+          = image_tag 'badges/gec-mark-merit-badge.png', alt: 'GEC official Merit badge', class: 'w-40'
+        = render 'download_assets_button', mark_string: 'Equality Merit', mark_value: 'merit', active: mark_within_bounds(mark, 70, 80)
+    .flex-grow.bg-blue-dark-sky.rounded-b-lg.lg:rounded-r-lg.lg:rounded-bl-none#distinction-mark-test
+      .text-center.mx-auto.lg:mt-6.lg:mb-20.block.md:flex.lg:block.items-center
+        .inline-block.my-8.mx-auto.rounded-full.shadow-emboss-light-bg
+          = image_tag 'badges/gec-mark-distinction-badge.png', alt: 'GEC official Distinction badge', class: 'w-40'
+        = render 'download_assets_button', mark_string: 'Equality Distinction', mark_value: 'distinction', active: mark_within_bounds(mark, 80)

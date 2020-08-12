@@ -1,0 +1,10 @@
+.mx-auto
+  .mx-auto.mb-6.font-bold.text-2xl.lg:text-lg= mark_string
+  - if active
+    = link_to "/downloadable_assets/#{mark_value}.zip", download: 'GEC Downloadable Assets', class: 'button white small m-auto mt-6 text-sm md:text-base shadow-emboss-light-bg px-5 mb-8 md:mb-0' do
+      Download Assets
+      = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
+  - else
+    .opacity-25.bg-gray-600.button.small.m-auto.mt-6.text-sm.md:text-base.shadow-none.px-5.mb-8.md:mb-0
+      Download Assets
+      = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")

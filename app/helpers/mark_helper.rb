@@ -1,6 +1,14 @@
 # These are a collection of helpers needed for the mark widget
 module MarkHelper
 
+  # Takes a mark and some upper and lower bounds and returns a bool showing
+  # if the mark is within the bounds.
+  # Note: The upper_bound default is 101 because Assessments can
+  # have a mark of 100.
+  def mark_within_bounds(mark, lower_bound, upper_bound = 101)
+    mark && mark >= lower_bound && mark < upper_bound
+  end
+
   # Returns the background colour for the mark widget.
   def mark_background_for(assessment)
     case assessment.mark
