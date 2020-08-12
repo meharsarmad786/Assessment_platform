@@ -27,10 +27,11 @@
 
     -# Then the tickbox questions all grouped up.
     - if section.questions.tick.any?
-      -#
-        Not super happy with this section.questions.tick being used twice,
-        and doing another `where`. Buuuut maybe this will be able to be moved
-        to a controller when expanding a section becomes an AJAX request? 😇
-      = render 'tick_questions',
-               questions: section.questions.tick,
-               table: TickboxPivotTable.new(@aggregated_answers.where(question: section.questions.tick))
+      .ml-9.md:ml-10
+        -#
+          Not super happy with this section.questions.tick being used twice,
+          and doing another `where`. Buuuut maybe this will be able to be moved
+          to a controller when expanding a section becomes an AJAX request? 😇
+        = render 'tick_questions',
+                 questions: section.questions.tick,
+                 table: TickboxPivotTable.new(@aggregated_answers.where(question: section.questions.tick))
