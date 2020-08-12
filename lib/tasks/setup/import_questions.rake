@@ -17,13 +17,12 @@ namespace :setup do
       end
 
       QuestionImporter.new(file).import!
-      exit
-    end
-
-    %w(db/seeds/employee-questions.csv
-       db/seeds/representative-questions.csv).each do |file|
-      
-      QuestionImporter.new(file).import!
+    else
+      %w(db/seeds/employee-questions.csv
+         db/seeds/representative-questions.csv).each do |file|
+        
+        QuestionImporter.new(file).import!
+      end
     end
   end
 end

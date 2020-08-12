@@ -6,7 +6,7 @@ class Resource
       {
         resources: allResources(
           filter: {
-            resourceType: {eq: "#{resource_type.capitalize}"}
+            resourceType: {eq: "#{resource_type}"}
           }
         ) #{content_query_snippet}
       }
