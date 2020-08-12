@@ -6,8 +6,8 @@
       %p.mr-3.ml-2.md:mx-3.text-xs.md:text-base.leading-tight
         = section.title
         .flex
-          = render 'assessments/section_flag', do_now: true, count: @self_assessment_overview.questions_flagged_as(section, :do_now)
-          = render 'assessments/section_flag', do_now: false, count: @self_assessment_overview.questions_flagged_as(section, :do_next)
+          = render 'assessments/section_flag', do_now: true, count: @self_assessment_overview.flagged_as(section, :do_now)
+          = render 'assessments/section_flag', do_now: false, count: @self_assessment_overview.flagged_as(section, :do_next)
 
 
     .flex.items-center

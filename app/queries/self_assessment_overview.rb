@@ -27,7 +27,7 @@ class SelfAssessmentOverview
       count	
   end	
 
-  def questions_flagged_as(section, flag_type)
+  def flagged_as(section, flag_type)
     query = <<-SQL.squish
       SELECT DISTINCT question_id
       FROM

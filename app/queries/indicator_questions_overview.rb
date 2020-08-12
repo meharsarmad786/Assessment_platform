@@ -1,14 +1,14 @@
-# A class to provide some useful methods for reporting on a assessment.
-# Takes an assessment.
-class EmployeeAnswersOverview
-
+# A class to provide some useful methods for flagging important issues
+# discovered during the assessment. Indicator questions have either `do_now` or 
+# `do_next` set to true. Takes an assessment.
+class IndicatorQuestionsOverview
   def initialize(assessment)
     @assessment = assessment
   end
 
   # Returns the number of 'do now' questions for the section that are
   # 'flagged', based on their overall score being 'bad'.
-  def questions_flagged_as(section, flag_type)
+  def flagged_as(section, flag_type)
     query = <<-SQL.squish
       SELECT
         question_id AS id,
@@ -39,7 +39,7 @@ class EmployeeAnswersOverview
 
   # Returns a breakdown of whether the question has a bad score for a
   # particular gender. 
-  def question_flag_percentages_for(question)
+  def flag_percentages_for(question)
     return nil unless question.do_now? || question.do_next?
 
     query = <<-SQL.squish

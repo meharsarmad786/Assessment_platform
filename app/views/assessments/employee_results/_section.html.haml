@@ -7,8 +7,8 @@
         = section.title
 
         .flex
-          = render 'assessments/section_flag', do_now: true, count: @employee_assessment_overview.questions_flagged_as(section, :do_now)
-          = render 'assessments/section_flag', do_now: false, count: @employee_assessment_overview.questions_flagged_as(section, :do_next)
+          = render 'assessments/section_flag', do_now: true, count: @indicator_questions_overview.flagged_as(section, :do_now)
+          = render 'assessments/section_flag', do_now: false, count: @indicator_questions_overview.flagged_as(section, :do_next)
 
     .flex.items-center
       -# Philip asked this dot to be hidden for the demo
