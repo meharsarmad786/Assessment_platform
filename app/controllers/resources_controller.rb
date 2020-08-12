@@ -9,9 +9,9 @@ class ResourcesController < ApplicationController
     end
 
     if current_user.owner_of.business?
-      @resources = Resource.all('business')
+      @resources = Resource.all('Business')
     else
-      @resources = Resource.all('education')
+      @resources = Resource.all('Education')
     end
   end
 
