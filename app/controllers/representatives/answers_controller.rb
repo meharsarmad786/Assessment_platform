@@ -54,7 +54,12 @@ class Representatives::AnswersController < ApplicationController
       flash[:notice] = 'Thank you for completing your self-assessment'
       redirect_to root_path
     else
-      redirect_to self_assessment_section_path(self_assessment, section.number + 1) 
+      # Either go to the next section, or if this one's the last one, go to the
+      # first incomplete one.
+      # TODO: Confirm this behaviour is OK even if the user just clicked
+      # 'Save progress'
+      next_section = Section.employee.find_by(number: section.number + 1) || submission.first_incomplete_section
+      redirect_to self_assessment_section_path(self_assessment, next_section.number) 
     end
   end
 

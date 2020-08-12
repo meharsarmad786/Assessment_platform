@@ -2,13 +2,14 @@
 %html{lang: 'en'}
   = render 'application/head'
 
-  %body.bg-grey-main-bg
+  %body.bg-grey-main-bg.relative
     = render 'application/header'
 
-    %main.my-8.md:my-12.container
-      = render 'application/flash'
+    .py-24.lg:py-32
+      %main.py-5.md:py-8.lg:py-10.container
+        = render 'application/flash'
 
-      - if content_for?(:content)
-        = yield(:content)
-      - else
-        = yield
+        - if content_for?(:content)
+          = yield(:content)
+        - else
+          = yield

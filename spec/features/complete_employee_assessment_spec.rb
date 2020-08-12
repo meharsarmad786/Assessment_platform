@@ -89,13 +89,30 @@ RSpec.describe 'Completing the Employee Assessment' do
         end
       end
 
+      context 'using the navigation to go to a different section' do
+        before do
+          click_link '2'
+        end
+
+        it 'works' do
+          expect(page).to have_content section_2.title
+        end
+
+        context 'if the user completes the final section' do
+          before do
+            complete_likert_section(section_2)
+            click_button 'Continue'
+          end
+
+          it 'takes them back to the first incomplete section' do
+            expect(page).to have_content section.title
+          end
+        end
+      end
+
       context 'if the user completes the form' do
         before do
-          page.choose("answers_#{section.questions.first.id}_value_agree")
-          page.choose("answers_#{section.questions.second.id}_value_agree")
-          page.choose("answers_#{section.questions.third.id}_value_agree")
-          page.choose("answers_#{section.questions.fourth.id}_value_agree")
-          page.choose("answers_#{section.questions.fifth.id}_value_agree")
+          complete_likert_section(section)
           click_button 'Continue'
         end
 
@@ -106,11 +123,7 @@ RSpec.describe 'Completing the Employee Assessment' do
 
         context 'if the user completes the whole assessment' do
           before do
-            page.choose("answers_#{section_2.questions.first.id}_value_agree")
-            page.choose("answers_#{section_2.questions.second.id}_value_agree")
-            page.choose("answers_#{section_2.questions.third.id}_value_agree")
-            page.choose("answers_#{section_2.questions.fourth.id}_value_agree")
-            page.choose("answers_#{section_2.questions.fifth.id}_value_agree")
+            complete_likert_section(section_2)
             click_button 'Continue'
           end
 
