@@ -15,14 +15,16 @@ class Resource
     data.resources
   end
 
-  # Fetches a sample of 5 resources. This is useful for the dashboard, where we
-  # show just a small number of resources.
+  # Fetches the resources to show on the dashboard. Resources to show there are
+  # marked with a flag in Dato, and we also limit the number here to 5 for
+  # display reasons.
   def self.sample(resource_type)
     data = query <<~GRAPHQL
       {
         resources: allResources(
           filter: {
-            resourceType: {eq: "#{resource_type.capitalize}"}
+            resourceType: {eq: "#{resource_type.capitalize}"},
+            showOnDashboard: {eq: "true"}
           },
           first: "5"
         ) #{content_query_snippet}
