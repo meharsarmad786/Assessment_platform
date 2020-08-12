@@ -80,7 +80,6 @@ ActiveRecord::Schema.define(version: 2020_08_10_154759) do
   create_table "employee_assessments", force: :cascade do |t|
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.integer "employee_id"
     t.integer "sex"
     t.integer "gender"
     t.integer "sexuality"
@@ -88,6 +87,7 @@ ActiveRecord::Schema.define(version: 2020_08_10_154759) do
     t.integer "parental_status"
     t.integer "disability"
     t.integer "belief_in_equal_opportunities"
+    t.integer "employee_id"
     t.integer "ethnic_group"
     t.index ["employee_id"], name: "index_employee_assessments_on_employee_id"
   end
@@ -152,7 +152,7 @@ ActiveRecord::Schema.define(version: 2020_08_10_154759) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.string "options", array: true
-    t.boolean "reverse_score", default: false, null: false
+    t.boolean "reverse_score", default: false
     t.boolean "do_now", default: false, null: false
     t.boolean "do_next", default: false, null: false
     t.index ["section_id"], name: "index_questions_on_section_id"

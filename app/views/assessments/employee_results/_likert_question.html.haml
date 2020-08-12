@@ -4,7 +4,7 @@
       .w-5.md:w-6
         - if  question.do_now? || question.do_next?
           = render 'flag',
-                   flagged_genders: @agg_answers_overview.question_flag_percentages_for(question),
+                   flagged_genders: @indicator_questions_overview.flag_percentages_for(question),
                    question: question
 
 
@@ -20,7 +20,7 @@
 
     .flex.pr-5.md:pr-0
       .test-scores.flex.justify-between.w-20.md:w-40.px-1
-        = render 'score_bar', **colour_bar(question, @agg_answers_overview)
+        = render 'score_bar', colour_bar: ColourBar.with_answers(@agg_answers).for_question(question)
 
       <!-- Placeholder div so the spacing matches up with the section results
       header, add the button back in when adding individual reps results -->
