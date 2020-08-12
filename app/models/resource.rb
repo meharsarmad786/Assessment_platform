@@ -34,6 +34,8 @@ class Resource
       {
         id
         title
+        backgroundColour
+        titleColour
         intro
         blocks {
           ... on SectionRecord {
