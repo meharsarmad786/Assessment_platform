@@ -2,12 +2,12 @@
   = render 'application/sign_in_out_button'
 
 %div
-  %h1.title.text-3xl Welcome
+  %h1.title.text-3xl Welcome #{current_user.name}
 
   .grid.md:grid-cols-2.md:gap-6.lg:gap-8.mt-6
     %div
       - if !(@organisation.about_information_complete? && @assessment.gender_information_complete?)
-        = render 'dashboard/widgets/complete_profile'
+        = render 'dashboard/widgets/actions/complete_profile'
       - if @representatives.any?
         %div
           = render 'dashboard/widgets/representatives'
@@ -19,11 +19,11 @@
     %div
       - if @representatives.any?
         - @self_assessment_locations.each do |location|
-          = render 'dashboard/widgets/complete_location_self_assessment_cta', location: location
+          = render 'dashboard/widgets/actions/complete_location_self_assessment_cta', location: location
       - else
         -# The organisation owner completes one self-assessment for the whole
         -# organisation
-        = render 'dashboard/widgets/complete_organisation_self_assessment_cta'
+        = render 'dashboard/widgets/actions/complete_organisation_self_assessment_cta'
 
-      = render 'dashboard/widgets/launch_employee_assessment', active: false
+      = render 'dashboard/widgets/actions/launch_employee_assessment', active: false
       = render 'dashboard/widgets/resources_sample'
