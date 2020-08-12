@@ -1,10 +1,14 @@
 class Resource
 
   # Fetch the resources data from Dato CMS.
-  def self.all
+  def self.all(resource_type)
     data = query <<~GRAPHQL
       {
-        resources: allResources #{content_query_snippet}
+        resources: allResources(
+          filter: {
+            resourceType: {eq: "#{resource_type}"}
+          }
+        ) #{content_query_snippet}
       }
     GRAPHQL
 
