@@ -3,7 +3,7 @@
   %p.mb-8.leading-5.text-sm.md:text-base Your employee assessment results are ready to view.
   - @employee_sections.each do |section|
     .border-dotted.border-b-2.flex.justify-between
-      %p.font-semibold.py-1.flex-grow.pr-2.text-xs.md:text-sm.lg:text-base.leading-snug #{section.number}. #{section.title}
+      %p.font-semibold.py-1.md:py-2.flex-grow.pr-2.text-xs.md:text-sm.lg:text-base.leading-tight #{section.number}. #{section.title}
       .flex-shrink.flex.justify-between.items-center{ id: "test-section-number-#{section.id}" }
         = render 'dashboard/utility/score_bar', colour_bar: ColourBar.with_answers(@agg_answers).for_section(section)
 
