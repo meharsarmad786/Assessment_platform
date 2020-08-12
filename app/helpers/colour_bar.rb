@@ -81,12 +81,12 @@ class ColourBar
     reverse_values = options.map{ |option| options_map[option][:reverse] }
 
     agg_answers_and_questions.where(
-        'answer_value_chosen_option IN (?) AND questions.reverse_score = ?',
+        'answer_value_chosen_option::int IN (?) AND questions.reverse_score = ?',
         normal_values,
         false
       )
       .or(agg_answers_and_questions.where(
-        'answer_value_chosen_option IN (?) AND questions.reverse_score = ?',
+        'answer_value_chosen_option::int IN (?) AND questions.reverse_score = ?',
         reverse_values,
         true
       ))
