@@ -3,7 +3,7 @@ require 'rails_helper'
 RSpec.describe 'Viewing the resource hub' do
   let(:business_resource_title) { "How to Recruit for Equality and Retain Female Talent" }
   # TODO: this test will break once we add real education resources...
-  let(:education_resource_title) { "Education resource" }
+  let(:education_resource_title) { "TEST Dashboard - Education resource" }
 
   it "doesn't work if you're not signed in" do
     visit '/resources'
