@@ -1,4 +1,10 @@
 = render 'dashboard/utility/card_container', classes: 'out-of-focus' do
   %h2.title.text-lg Your eLearning modules will appear here
-  - @resources.each do |resource|
-    = resource.title
+
+  #sample-resources-grid-test.grid.gap-3.grid-flow-row-dense
+    - @resources.each do |resource|
+      .resource.rounded-md{ class: "bg-#{theme_colour_from_dato(resource.background_colour)} text-#{theme_colour_from_dato(resource.title_colour)}"}
+        .p-2.md:py-3.w-full.h-full.flex.flex-col.justify-between
+          = inline_svg_tag 'icons/gec-mark.svg', class: 'w-3 md:w-4'
+          %h3.text-left.font-semibold.leading-none.mt-3
+            = resource.title

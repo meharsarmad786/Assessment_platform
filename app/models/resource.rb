@@ -15,6 +15,25 @@ class Resource
     data.resources
   end
 
+  # Fetches the resources to show on the dashboard. Resources to show there are
+  # marked with a flag in Dato, and we also limit the number here to 5 for
+  # display reasons.
+  def self.sample(resource_type)
+    data = query <<~GRAPHQL
+      {
+        resources: allResources(
+          filter: {
+            resourceType: {eq: "#{resource_type.capitalize}"},
+            showOnDashboard: {eq: "true"}
+          },
+          first: "5"
+        ) #{content_query_snippet}
+      }
+    GRAPHQL
+
+    data.resources
+  end
+
   # Fetch a resource by its Dato model ID, which is a string. We get this when
   # we query all the resources.
   def self.fetch_by_id(id)

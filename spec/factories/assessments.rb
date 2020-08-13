@@ -14,5 +14,6 @@ FactoryBot.define do
         assessment.transition_to! :self_assessment_launched
       end
     end
+
   end
 end
