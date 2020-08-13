@@ -65,6 +65,7 @@ Rails.application.routes.draw do
     confirmations: 'confirmations',
     invitations: 'invitations',
     registrations: 'registrations',
+    sessions: 'sessions',
     passwords: 'passwords'
   }
 
