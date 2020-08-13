@@ -1,6 +1,9 @@
+- content_for :page_title do
+  Manage
+  %br
+  account
+
 .max-w-sm.mx-auto
-  %h2.title.text-2xl
-    Edit #{resource_name.to_s.humanize}
   = form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put, class: 'devise-form' }) do |f|
     = render "devise/shared/error_messages", resource: resource
     .field
