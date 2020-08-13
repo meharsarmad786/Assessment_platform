@@ -3,7 +3,7 @@ require 'rails_helper'
 RSpec.describe 'Using the save button', type: :feature do
   context 'as a rep/admin' do
     let!(:section) { FactoryBot.create(:section, :representative_survey, :with_questions, number: 1)}
-    let!(:assessment) { FactoryBot.create :assessment, :self_assessment_launched }
+    let!(:assessment) { FactoryBot.create :assessment, :self_assessment_launched, :paid }
     let(:user) { FactoryBot.create :user, :confirmed }
 
     it 'saves your progress, brings you back to the section' do

@@ -48,6 +48,10 @@ class DashboardController < ApplicationController
       render 'show' and return
     end
 
+    unless @assessment.paid
+      render 'dashboard/owners/assessment_unpaid' and return
+    end
+
     # We already fetch some resources above for the logged-out sample, but at
     # this point we may need to fetch a different sample if the user has a school
     # type organisation.

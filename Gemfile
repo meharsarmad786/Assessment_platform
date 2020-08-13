@@ -69,6 +69,9 @@ gem 'rack-mini-profiler'
 # A lil' better than the default cookie store for a few reasons.
 gem 'activerecord-session_store'
 
+# Stripe for payments
+gem 'stripe'
+
 group :development, :test do
   # Call 'byebug' anywhere in the code to stop execution and get a debugger console
   gem 'byebug', platforms: [:mri, :mingw, :x64_mingw]

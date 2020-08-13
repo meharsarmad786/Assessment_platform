@@ -13,7 +13,7 @@ RSpec.describe 'Viewing the resources' do
 
   context 'signed in as an organisation owner' do
     let(:organisation) { create :organisation, :complete_with_info }
-    let!(:assessment) { create :assessment, :self_assessment_launched, organisation: organisation }
+    let!(:assessment) { create :assessment, :self_assessment_launched, :paid, organisation: organisation }
 
     before do
       sign_in assessment.organisation.owner

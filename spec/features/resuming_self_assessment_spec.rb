@@ -3,7 +3,7 @@ require 'rails_helper'
 RSpec.describe 'Resuming a self assessment' do
   let!(:section) { FactoryBot.create(:section, :representative_survey, :with_questions, number: 1)}
   let!(:section_2) { FactoryBot.create(:section, :representative_survey, :with_questions, number: 2)}
-  let!(:assessment) { FactoryBot.create :assessment, :self_assessment_launched }
+  let!(:assessment) { FactoryBot.create :assessment, :self_assessment_launched, :paid }
   let(:user) { FactoryBot.create :user, :confirmed }
 
   context 'as a rep with a location and a completed section' do

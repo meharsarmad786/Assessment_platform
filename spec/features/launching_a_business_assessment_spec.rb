@@ -3,7 +3,7 @@ require 'rails_helper'
 RSpec.feature "Launching a business assessment", type: :feature do
   let(:user) { FactoryBot.create :user, :confirmed }
   let!(:organisation) { FactoryBot.create :organisation, owner: user}
-  let!(:assessment) { FactoryBot.create :assessment, organisation: organisation}
+  let!(:assessment) { FactoryBot.create :assessment, :paid, organisation: organisation}
 
   context 'as a confirmed user' do
     before do

@@ -15,5 +15,8 @@ FactoryBot.define do
       end
     end
 
+    trait :paid do
+      paid { true }
+    end
   end
 end

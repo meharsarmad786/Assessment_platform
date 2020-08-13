@@ -59,19 +59,94 @@ RSpec.describe 'Signup', type: :feature, js: true do
         User.last.update(confirmed_at: Time.now)
       end
 
-      it 'the created assessment stores the number of respondents' do
-        visit '/'
-        click_link 'Sign in'
-        fill_in 'user_email', with: email
-        fill_in 'user_password', with: password
-        click_button 'Log in'
-        click_link 'Start assessment'
-        expect(page).to have_content 'We want to display your results in a way that makes sense for your organisation.'
-        choose 'locations_no'
-        choose 'departments_no'
-        click_button 'Continue'
-        element = page.find("#test-num-of-respondents")
-        expect(element).to have_content number_of_respondents
+      context "User can make payment" do
+        let!(:expected_price) {
+          sprintf(
+            '%.2f',
+            PriceCalculator
+              .cost(number_of_respondents)
+              .fdiv(100)
+          )
+        }
+
+        let(:fill_in_card_details) {
+          # NOTE: This method is flakey. If run with LOAD_CHROME_BROWSER=true,
+          # the card numbers are sometimes entered incorrectly.
+          fill_in 'cardNumber', with: '4242 4242 4242 4242'
+          fill_in 'cardExpiry', with: '09 40'
+          fill_in 'cardCvc', with: '999'
+          fill_in 'billingName', with: organisation_name
+          fill_in 'billingPostalCode', with: 'EC1Y 1AA'
+        }
+
+        before do
+          visit '/'
+          click_link 'Sign in'
+          fill_in 'user_email', with: email
+          fill_in 'user_password', with: password
+          click_button 'Log in'
+          visit new_payment_path
+        end
+
+        it 'accepts payment through Stipe Checkout portal', js: true do
+          expect(page).to have_css("#ProductSummary-totalAmount", text: "£#{expected_price}")
+          expect(page).to have_content(email)
+          fill_in_card_details
+          click_button "Pay £#{expected_price}"
+          expect(page).to have_content('Thank you for your payment', wait: 10)
+          expect(page).to have_content 'Ready to jump in?'
+        end
+
+        it 'rejects payment through Stipe Checkout portal', js: true do
+          expect(page).to have_css("#ProductSummary-totalAmount", text: "£#{expected_price}")
+          expect(page).to have_content(email)
+          fill_in_card_details
+          fill_in 'cardNumber', with: '4000 0000 0000 9995'
+          click_button "Pay £#{expected_price}"
+          expect(page).to have_content('Your card has insufficient funds', wait: 10)
+          fill_in 'cardNumber', with: '4242 4242 4242 4242'
+          click_button "Pay £#{expected_price}"
+          expect(page).to have_content('Thank you for your payment', wait: 10 )
+          expect(page).to have_content 'Ready to jump in?'
+        end
+
+        context 'after no paying and visiting the dashboard' do
+          before do
+            expect(page).to have_css("#ProductSummary-totalAmount", text: "£#{expected_price}")
+            expect(page).to have_content(email)
+            # Click the cancel link. (I cannot add a helpfull id to the page
+            # because it is the Stripe Checkout page.)
+            click_on(class: 'Header-BusinessLink')
+          end
+
+          it 'accepts payment through Stipe Checkout portal', js: true do
+            expect(page).to have_content('To begin your assessment, we need to take payment.')
+            click_link 'Make Payment'
+            fill_in_card_details
+            click_button "Pay £#{expected_price}"
+            expect(page).to have_content('Thank you for your payment', wait: 10)
+            expect(page).to have_content 'Ready to jump in?'
+          end
+        end
+      end
+
+      context 'After users have made payment' do
+        before { Assessment.last.update(paid: true) }
+
+        it 'the created assessment stores the number of respondents' do
+          visit '/'
+          click_link 'Sign in'
+          fill_in 'user_email', with: email
+          fill_in 'user_password', with: password
+          click_button 'Log in'
+          click_link 'Start assessment'
+          expect(page).to have_content 'We want to display your results in a way that makes sense for your organisation.'
+          choose 'locations_no'
+          choose 'departments_no'
+          click_button 'Continue'
+          element = page.find("#test-num-of-respondents")
+          expect(element).to have_content number_of_respondents
+        end
       end
     end
 

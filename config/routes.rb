@@ -60,6 +60,10 @@ Rails.application.routes.draw do
     end
   end
 
+  resources :payments, only: :new do
+    get 'success', on: :collection
+  end
+
   devise_for :users, controllers: {
     confirmations: 'confirmations',
     invitations: 'invitations',

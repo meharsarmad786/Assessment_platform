@@ -5,7 +5,7 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
   let!(:section_2) { FactoryBot.create(:section, :representative_survey, :with_questions, number: 2)}
   let(:user) { FactoryBot.create :user, :confirmed }
   let(:organisation) { FactoryBot.create :organisation, :complete_with_info, owner: user }
-  let!(:assessment) { FactoryBot.create :assessment }
+  let!(:assessment) { FactoryBot.create :assessment, :paid }
 
   context 'as an organisation owner' do
     before do

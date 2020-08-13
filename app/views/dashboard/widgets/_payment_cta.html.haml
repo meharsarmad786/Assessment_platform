@@ -1,0 +1,8 @@
+= render 'dashboard/utility/card_container', classes: 'bg-gradient-purple' do
+  %h2.title.text-white.text-2xl.md:text-3xl Payment
+  %p.mb-4.text-white.text-xs.md:text-base
+    To begin your assessment, we need to take payment.
+  .text-center.md:text-left
+    = link_to new_payment_path, class: 'button white text-xs shadow-emboss-dark-bg' do
+      Make Payment
+      = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
