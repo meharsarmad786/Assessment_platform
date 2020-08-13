@@ -1,6 +1,6 @@
 .relative.mb-4.md:mb-8.lg:mb-10
   .absolute.z-0.w-full.h-full.pt-15px.md:pt-18px
     .bg-grey-signup-steps-bg.h-5px.mx-auto{class: 'w-10/12'}
-  .flex.capitalize.justify-between.z-20.relative
+  .flex.capitalize.justify-between.z-10.relative
     - ["Purchase assessment", "Custom filters", "Custom locations", "Custom departments", "Add representatives", "Final check"].each_with_index do |step, i|
       = render 'assessments/signup_steps', number: i+1, title: step, unstarted: current_step < i+1
