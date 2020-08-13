@@ -10,5 +10,6 @@
             = yield(:page_title)
 
     - if content_for? :page_header_right
-      = yield :page_header_right
+      %div
+        = yield :page_header_right
 
