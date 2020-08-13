@@ -1,7 +1,8 @@
 %li.mb-2.text-sm
-  .flex.items-center
-    .w-5.mr-1
-      %span.inline-block.w-5.h-5.mr-3.text-center.rounded-full.bg-gray-900.text-white.font-number.font-semibold.leading-5= number
-    .leading-tight.pl-1= title
+  .flex.items-center.justify-between
+    .flex.items-center
+      .w-5.mr-1
+        %span.inline-block.w-5.h-5.mr-3.text-center.rounded-full.bg-gray-900.text-white.font-number.font-semibold.leading-5= number
+      %p.leading-tight.px-1.md:pr-2.lg:pr-3= title
     = render 'dashboard/utility/score_bar_sample'
 
