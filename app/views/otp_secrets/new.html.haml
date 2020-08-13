@@ -1,0 +1,7 @@
+= form_tag otp_secrets_path, method: :post do
+  = hidden_field_tag :otp_secret, @otp_secret
+  = image_tag @qr_code
+  = label_tag "Verify (enter a one-time password)"
+  = text_field_tag :otp_attempt
+
+  = submit_tag 'Submit'

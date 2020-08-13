@@ -45,6 +45,7 @@ Rails.application.routes.draw do
       post :calculate_cost
     end
   end
+
   resources :locations, only: [:new, :edit] do
     collection do
       post :bulk_modify
@@ -72,6 +73,8 @@ Rails.application.routes.draw do
     # their email.
     get '/confirm_email', to: 'devise/registrations#awaiting_confirmation'
   end
+
+  resources :otp_secrets, only: [:new, :create]
 
   # Use Balrog for Sidekiq. This clashes _slightly_ with our staging/PR app
   # use of Balrog, they share the same password. There's not really a way

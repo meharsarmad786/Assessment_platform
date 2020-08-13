@@ -65,11 +65,15 @@
 
 .devise-form {
   .field {
-    @apply mb-4 mx-4;
+    @apply mb-4 leading-tight;
   }
 
-  input:not(.button) {
-    @apply p-2 shadow-inner rounded-md w-full;
+  label {
+    @apply font-semibold mb-1;
+  }
+
+  input[type="text"], input[type="password"], input[type="email"] {
+    @apply p-2 shadow-inner rounded-md w-full my-1;
   }
 
   .rainbow-layout & {
