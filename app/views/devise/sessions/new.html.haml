@@ -9,11 +9,11 @@
       .field
         = f.label :email
         %br/
-        = f.email_field :email, autofocus: true, autocomplete: false
+        = f.email_field :email, autofocus: true, autocomplete: 'off'
       .field
         = f.label :password
         %br/
-        = f.password_field :password, autocomplete: false
+        = f.password_field :password, autocomplete: 'off'
 
       .-mt-4.mb-4
         = render "devise/shared/links"
