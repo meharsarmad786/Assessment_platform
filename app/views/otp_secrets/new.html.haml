@@ -1,7 +1,11 @@
-= form_tag otp_secrets_path, method: :post do
-  = hidden_field_tag :otp_secret, @otp_secret
-  = image_tag @qr_code
-  = label_tag "Verify (enter a one-time password)"
-  = text_field_tag :otp_attempt
+.max-w-sm.mx-auto.text-center
+  = form_with url: otp_secrets_path, local: true do |f|
+    = hidden_field_tag :otp_secret, @otp_secret
 
-  = submit_tag 'Submit'
+    = image_tag @qr_code, class: 'mx-auto my-4'
+
+    = f.label :otp_attempt, "Verify (enter a one-time password)", class: 'font-semibold lg:text-lg'
+    = f.text_field :otp_attempt, autofocus: true, class: 'my-4 p-2 rounded-full shadow-inner'
+
+    %div
+      = f.submit 'Submit', class: 'button green'

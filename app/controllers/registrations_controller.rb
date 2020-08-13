@@ -75,6 +75,6 @@ class RegistrationsController < Devise::RegistrationsController
   end
 
   def after_update_path_for(resource)
-    resource.otp_enabled? ? new_otp_secret_path : signed_in_root_path(resource)
+    resource.otp_enabled? && resource.otp_secret.nil? ? new_otp_secret_path : signed_in_root_path(resource)
   end
 end
