@@ -4,9 +4,9 @@
   .grid.md:grid-cols-2.gap-6.lg:gap-8.mt-6
     %div
       - if user_signed_in?
-        = render 'dashboard/widgets/get_started'
+        = render 'dashboard/widgets/actions/get_started'
       - else
-        = render 'dashboard/widgets/jump_in'
+        = render 'dashboard/widgets/actions/jump_in'
 
       = render 'dashboard/widgets/results_sample'
 

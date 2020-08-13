@@ -1,5 +1,5 @@
 %div
-  %h1.title.text-3xl Welcome
+  %h1.title.text-3xl Welcome #{current_user.name}
 
   .grid.md:grid-cols-2.md:gap-6.lg:gap-8.mt-6
     %div
@@ -8,5 +8,5 @@
 
     %div
       = render 'dashboard/widgets/gec_mark'
-      = render 'dashboard/widgets/resources_sample'
+      = render 'dashboard/widgets/recommended_resources'
 

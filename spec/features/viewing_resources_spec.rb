@@ -1,9 +1,10 @@
 require 'rails_helper'
 
-RSpec.describe 'Viewing the resource hub' do
-  let(:business_resource_title) { "How to Recruit for Equality and Retain Female Talent" }
-  # TODO: this test will break once we add real education resources...
-  let(:education_resource_title) { "TEST Dashboard - Education resource" }
+RSpec.describe 'Viewing the resources' do
+  let(:dashboard_business_resource_title) { "TEST Dashboard - Business resource" }
+  let(:not_dashboard_business_resource_title) { "TEST Not dashboard - Business resource" }
+  let(:dashboard_education_resource_title) { "TEST Dashboard - Education resource" }
+  let(:not_dashboard_education_resource_title) { "TEST Not dashboard - Education resource" }
 
   it "doesn't work if you're not signed in" do
     visit '/resources'
@@ -11,40 +12,82 @@ RSpec.describe 'Viewing the resource hub' do
   end
 
   context 'signed in as an organisation owner' do
-    let!(:organisation) { create :organisation }
+    let(:organisation) { create :organisation, :complete_with_info }
+    let!(:assessment) { create :assessment, :self_assessment_launched, organisation: organisation }
 
     before do
-      sign_in organisation.owner
-      visit '/resources'
+      sign_in assessment.organisation.owner
+      visit '/'
     end
 
     context 'for a school' do
       before do
-        organisation.update!(organisation_type: :school)
+        assessment.organisation.update!(organisation_type: :school)
         visit '/resources'
       end
 
-      it 'works' do
+      it 'can view the resource hub' do
         expect(page).to have_content 'eLearning Hub'
-        expect(page).to have_link education_resource_title
+        expect(page).to have_link dashboard_education_resource_title
+        expect(page).to have_link not_dashboard_education_resource_title
       end
 
       it 'can view a single resource' do
-        click_link education_resource_title
-        expect(page).to have_content education_resource_title
+        click_link dashboard_education_resource_title
+        expect(page).to have_content dashboard_education_resource_title
         expect(page).to have_content 'This is the intro copy for the education resource'
       end
     end
 
     context 'for a business' do
-      it 'works' do
+
+      context 'on the dashboard' do
+        it 'shows a sample of resources' do
+          expect(page).to have_content 'Your eLearning modules will appear here'
+          expect(page).to have_content dashboard_business_resource_title
+        end
+
+        context 'once the self assessment is complete' do
+          let!(:submission) { FactoryBot.create :submission, :representative, assessment: assessment }
+
+          before do
+            assessment.organisation.update!(
+              industry: Industry.names.sample,
+              reason_for_signup: 'I love the GEC'
+            )
+            submission.result.update(user: assessment.organisation.owner)
+            submission.update(submitted_at: Time.now)
+            assessment.transition_to! :self_assessment_closed
+          end
+
+          it 'links to the recommended resources' do
+            visit '/'
+            expect(page).to have_content 'Here are some recommended resources'
+            expect(page).to have_link dashboard_business_resource_title
+            expect(page).to have_link 'View all resources'
+          end
+
+          it 'does not show resources that are not marked to be shown' do
+            expect(page).to_not have_content not_dashboard_business_resource_title
+          end
+
+          it 'does not show education resources' do
+            expect(page).to_not have_content dashboard_education_resource_title
+          end
+
+        end
+      end
+
+      it 'can see the resources hub' do
+        visit '/resources'
         expect(page).to have_content 'eLearning Hub'
-        expect(page).to have_link business_resource_title
+        expect(page).to have_link dashboard_business_resource_title
       end
 
       it 'can view a single resource' do
-        click_link business_resource_title
-        expect(page).to have_content business_resource_title
+        visit '/resources'
+        click_link dashboard_business_resource_title
+        expect(page).to have_content dashboard_business_resource_title
         expect(page).to have_content '1'
         expect(page).to have_content 'Assess and Address Your Biases'
       end

@@ -7,7 +7,7 @@ class DashboardController < ApplicationController
       # TODO: these could be just sample resources, or they could be a preview
       # of the actual resources for this user. Check which we want to use for
       # sample resources (e.g. for not logged-in, or not organisation-owner users)
-      @resources = Resource.all('Business')
+      @resources = Resource.sample('Business')
     rescue Graphlient::Errors::FaradayServerError => e
       Rollbar.warn e
       @resources = []
@@ -16,6 +16,7 @@ class DashboardController < ApplicationController
 
     # Show a sample dashboard if the user isn't signed in
     render 'show' and return unless user_signed_in?
+
     # If the user isn't a rep, has no org & org assessment, then also show
     # a sample
     if current_user.representative_for.none? && current_user.owner_of&.assessments&.none?
@@ -45,6 +46,13 @@ class DashboardController < ApplicationController
       Rollbar.error 'User in an invalid state', user: current_user
       flash.now[:alert] = 'Sorry, your account is not valid, please contact support.'
       render 'show' and return
+    end
+
+    # We already fetch some resources above for the logged-out sample, but at
+    # this point we may need to fetch a different sample if the user has a school
+    # type organisation.
+    if @organisation.school?
+      @resources = Resource.sample('Education')
     end
 
     @self_assessment_launched = @assessment&.in_state? :self_assessment_launched
