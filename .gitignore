@@ -47,5 +47,3 @@ yarn-debug.log*
 
 # Ignore Redis dump
 dump.rdb
-
-/config/credentials/production.key
