@@ -12,12 +12,3 @@
     %div
       = render 'dashboard/widgets/gec_mark_sample'
       = render 'dashboard/widgets/resources_sample'
-
-  .wizard.hidden{ data: { target: 'dashboard.wizard' } }
-    .modal-container
-      .modal.clearfix.mx-2.md:mx-auto{ data: { target: 'dashboard.step1' } }
-        %p.text-gray-400 1 of 6
-        %p.mt-4.mb-3.mr-3
-          Welcome to your dashboard, let us show you around to make you familiar with
-          what's going on here
-        %button.button.black.float-right{data: {action: 'click->dashboard#closeWizard'}} Next
