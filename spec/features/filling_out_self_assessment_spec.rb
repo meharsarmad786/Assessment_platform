@@ -5,7 +5,7 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
   let!(:section_2) { FactoryBot.create(:section, :representative_survey, :with_questions, number: 2)}
   let(:user) { FactoryBot.create :user, :confirmed }
   let(:organisation) { FactoryBot.create :organisation, :complete_with_info, owner: user }
-  let!(:assessment) { FactoryBot.create :assessment, :self_assessment_launched, :paid }
+  let!(:assessment) { FactoryBot.create :assessment, :self_assessment_launched }
 
   context 'without signing in' do
     scenario 'cannot launch a self assessment' do

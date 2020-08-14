@@ -8,15 +8,12 @@ FactoryBot.define do
     female_led { true }
     equal_leadership { true }
     equal_management { true }
+    paid { true }
 
     trait :self_assessment_launched do
       after(:create) do |assessment, evaluator|
         assessment.transition_to! :self_assessment_launched
       end
-    end
-
-    trait :paid do
-      paid { true }
     end
   end
 end

@@ -18,7 +18,7 @@ RSpec.feature "ViewingDashboard", type: :feature do
   context 'as a logged in user' do
     let(:user) { create(:user, :confirmed) }
     let!(:organisation) { FactoryBot.create :organisation, owner: user}
-    let!(:assessment) { FactoryBot.create :assessment, :paid, organisation: organisation}
+    let!(:assessment) { FactoryBot.create :assessment, organisation: organisation}
 
     before do
       sign_in user

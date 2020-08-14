@@ -5,7 +5,7 @@ RSpec.describe 'Completing the organisation profile', type: :feature do
   let(:reason_for_signup) { FFaker::Company.catch_phrase }
 
   context 'signed in as a business owner' do
-    let(:assessment) { create :assessment, :paid }
+    let(:assessment) { create :assessment }
     let(:organisation) { assessment.organisation }
     let(:industry) { Industry.names.sample }
 
@@ -50,7 +50,7 @@ RSpec.describe 'Completing the organisation profile', type: :feature do
 
   context 'signed in as a school admin' do
     let(:organisation) { create :organisation, :school }
-    let!(:assessment) { create :assessment, :self_assessment_launched, :paid, organisation: organisation }
+    let!(:assessment) { create :assessment, :self_assessment_launched, organisation: organisation }
     let(:educational_setting_type) { EducationalSettingType.names.sample }
 
     before do

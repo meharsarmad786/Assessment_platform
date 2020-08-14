@@ -11,7 +11,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
     # The user has the name 'Cat'
     user.update!(name: "Cat")
     # The user must be the organisation owner for that assessment.
-    assessment.update!(organisation: organisation, paid: true)
+    assessment.update!(organisation: organisation)
     # The assessment is in the employee assessment state
     assessment.transition_to! :self_assessment_launched
     answer.submission.update!(submitted_at: Time.now)
