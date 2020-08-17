@@ -4,6 +4,9 @@ class PaymentsController < ApplicationController
   protect_from_forgery except: :success_webhook
   skip_before_action :authenticate_with_balrog!, only: :success_webhook if ENV["BALROG"]
 
+  # Schools are charged £150.
+  FIXED_SCHOOL_PRICE = 15000
+
   def new; end
 
   # Creates a Checkout session in Stripe and renders the `new` page which
@@ -16,8 +19,8 @@ class PaymentsController < ApplicationController
       # If the organisation is a business, use the PriceCalculator.
       cost = PriceCalculator.cost(@assessment.num_of_respondents)
     else
-      # If the organisation is a school, the cost is £150.
-      cost = 15000
+      # If the organisation is a school, the cost is fixed.
+      cost = FIXED_SCHOOL_PRICE
     end
 
     session = Stripe::Checkout::Session.create(
@@ -49,7 +52,6 @@ class PaymentsController < ApplicationController
     endpoint_secret = Rails.application.credentials.stripe[:webhook_key]
     payload = request.body.read
     sig_header = request.env['HTTP_STRIPE_SIGNATURE']
-    # puts sig_header
     begin
       event = Stripe::Webhook.construct_event(
         payload, sig_header, endpoint_secret
