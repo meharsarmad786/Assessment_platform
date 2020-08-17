@@ -3,6 +3,8 @@ class LocationsController < ApplicationController
   layout 'application'
   before_action :authenticate_user!
   before_action :find_organisation
+  before_action :find_assessment
+  before_action :ensure_application_is_paid
 
   def new
     @locations = @organisation.locations
@@ -56,6 +58,10 @@ class LocationsController < ApplicationController
 
   def find_organisation
     @organisation = current_user.owner_of
+  end
+
+  def find_assessment
+    @assessment = @organisation.current_assessment
   end
 
   def location_params

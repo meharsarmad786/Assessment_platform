@@ -5,6 +5,7 @@ class AssessmentsController < ApplicationController
   layout 'application'
   before_action :authenticate_user!
   before_action :find_organisation_and_assessment
+  before_action :ensure_application_is_paid
 
   def edit
     # TODO: at some point, we might mark assessments as complete so that users

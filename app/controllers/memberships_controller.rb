@@ -10,6 +10,7 @@ class MembershipsController < ApplicationController
     redirect_to root_path and return unless @organisation_type.present?
 
     if @organisation_type == 'school'
+      @price = Rails.configuration.fixed_school_price / 100
       render 'new_school'
       return
     else

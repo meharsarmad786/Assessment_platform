@@ -1,11 +1,8 @@
 # Responsible for directing owners to and receiving them from Stripe Checkout.
 class PaymentsController < ApplicationController
   before_action :find_assessment, except: :success_webhook
-  protect_from_forgery except: :success_webhook
+  skip_before_action :verify_authenticity_token, only: :success_webhook
   skip_before_action :authenticate_with_balrog!, only: :success_webhook if ENV["BALROG"]
-
-  # Schools are charged £150.
-  FIXED_SCHOOL_PRICE = 15000
 
   def new; end
 
@@ -20,7 +17,7 @@ class PaymentsController < ApplicationController
       cost = PriceCalculator.cost(@assessment.num_of_respondents)
     else
       # If the organisation is a school, the cost is fixed.
-      cost = FIXED_SCHOOL_PRICE
+      cost = Rails.configuration.fixed_school_price
     end
 
     session = Stripe::Checkout::Session.create(
@@ -51,7 +48,7 @@ class PaymentsController < ApplicationController
   def success_webhook
     endpoint_secret = Rails.application.credentials.stripe[:webhook_key]
     payload = request.body.read
-    sig_header = request.env['HTTP_STRIPE_SIGNATURE']
+    sig_header = request.headers['HTTP_STRIPE_SIGNATURE']
     begin
       event = Stripe::Webhook.construct_event(
         payload, sig_header, endpoint_secret
@@ -69,8 +66,8 @@ class PaymentsController < ApplicationController
     # Handle the checkout.session.completed event
     if event['type'] == 'checkout.session.completed'
       customer_email = event['data']['object']['customer_email']
-      assessment = User.find_by(email: customer_email).owner_of.current_assessment
-      assessment.update(paid: true)
+      assessment = User.find_by!(email: customer_email).owner_of.current_assessment
+      assessment.update!(paid: true)
     end
 
     render json: { status: 200 }

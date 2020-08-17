@@ -3,6 +3,8 @@ class DepartmentsController < ApplicationController
   layout 'application'
   before_action :authenticate_user!
   before_action :find_or_initialize_organisation
+  before_action :find_assessment
+  before_action :ensure_application_is_paid
 
   def new
     @departments = @organisation.departments
@@ -52,6 +54,10 @@ class DepartmentsController < ApplicationController
 
   def find_or_initialize_organisation
     @organisation = current_user.owner_of || current_user.build_owner_of
+  end
+
+  def find_assessment
+    @assessment = @organisation.current_assessment
   end
 
   def department_params

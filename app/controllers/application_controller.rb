@@ -1,5 +1,6 @@
 class ApplicationController < ActionController::Base
   before_action :authenticate_with_balrog! if ENV["BALROG"]
+  protect_from_forgery
 
   # Show rack-mini-profiler in review apps, or in any app if the current
   # user is a developer
@@ -39,5 +40,9 @@ class ApplicationController < ActionController::Base
   # So that Rollbar can report on either the user or the employee.
   def current_rollbar_user
     current_user || current_employee
+  end
+
+  def ensure_application_is_paid
+    redirect_to root_path unless @assessment.paid
   end
 end

@@ -1,6 +1,4 @@
 class DashboardController < ApplicationController
-  before_action :authenticate_user!, only: :launch_assessment
-
   def show
     @self_assessments_sections = Section.representative.order(number: :asc)
     begin

@@ -189,7 +189,7 @@ RSpec.describe 'Signup', type: :feature, js: true do
     end
 
     it 'works' do
-      expect(page).to have_content 'Membership for all educational settings is £150 per setting annually.'
+      expect(page).to have_content "Membership for all educational settings is £#{Rails.configuration.fixed_school_price / 100} per setting annually."
       fill_in 'num_of_respondents', with: 25
       click_button 'Continue'
       expect(page).to have_content 'Great!'
@@ -221,14 +221,14 @@ RSpec.describe 'Signup', type: :feature, js: true do
 
       it 'accepts payment through Stipe Checkout portal', js: true do
         visit new_payment_path
-        expect(page).to have_css("#ProductSummary-totalAmount", text: "£150", wait: 15 )
+        expect(page).to have_css("#ProductSummary-totalAmount", text: "£#{Rails.configuration.fixed_school_price / 100}", wait: 15 )
         expect(page).to have_content(email)
         fill_in 'cardNumber', with: '4242 4242 4242 4242'
         fill_in 'cardExpiry', with: '09 40'
         fill_in 'cardCvc', with: '999'
         fill_in 'billingName', with: organisation_name
         fill_in 'billingPostalCode', with: 'EC1Y 1AA'
-        click_button "Pay £150"
+        click_button "Pay £#{Rails.configuration.fixed_school_price / 100}"
         expect(page).to have_content('Thank you for your payment', wait: 10)
         expect(page).to have_content 'We want to display your results in a way that makes sense for your organisation.'
       end
