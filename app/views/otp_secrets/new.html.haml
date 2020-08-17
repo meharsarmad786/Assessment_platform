@@ -1,5 +1,5 @@
 .max-w-sm.mx-auto.text-center
-  %h1.title.text-3xl Set up two-factor authentication
+  %h1.title.text-xl.md:text-2xl.lg:text-3xl Set up two-factor authentication
 
   = form_with url: otp_secrets_path, local: true, html: { autocomplete: 'off' } do |f|
     = hidden_field_tag :otp_secret, @otp_secret
@@ -8,7 +8,8 @@
       = @qr_code.html_safe
 
     = f.label :otp_attempt, class: 'font-semibold' do
-      Scan the QR code with your authenticator app and enter the code to set up two-factor authentication
+      %p
+        Scan the QR code with your authenticator app and enter the code to set up two-factor authentication
     = f.text_field :otp_attempt, autofocus: true, class: 'my-4 p-2 rounded-md shadow-inner'
 
     %div
