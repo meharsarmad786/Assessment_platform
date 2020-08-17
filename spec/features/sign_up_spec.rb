@@ -44,6 +44,36 @@ RSpec.describe 'Signup', type: :feature, js: true do
       expect(page).to have_content 'Ready to jump in?'
     end
 
+    context 'if I fail to configure two-factor authentication' do
+      before do
+        fill_in 'num_of_respondents', with: 300
+        click_link 'Calculate'
+        click_button 'Continue'
+        fill_in 'organisation_name', with: organisation_name
+        fill_in 'user_email', with: email
+        fill_in 'user_password', with: password
+        fill_in 'user_password_confirmation', with: password
+        click_button 'Send confirmation'
+        expect(page).to have_content 'A message with a confirmation link has been sent to your email address. Please follow the link to activate your account'
+        open_email(email)
+        visit_in_email('Confirm my account')
+        fill_in :otp_attempt, with: 'wrong otp'
+        click_button 'Submit'
+      end
+
+      it 'lets me try again' do
+        expect(page).to have_content 'The code you provided was invalid, please try again.'
+        expect(page).to have_content 'Upgrade your security'
+      end
+
+      it 'does not let me start the assessment' do
+        visit '/'
+        click_link 'Start assessment'
+        expect(page).to have_content 'Upgrade your security'
+        expect(page).to have_content "You must finish setting up two-factor authentication before continuing."
+      end
+    end
+
     context 'by signing up' do
       let(:number_of_respondents) { 12 }
 

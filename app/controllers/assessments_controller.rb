@@ -154,7 +154,7 @@ class AssessmentsController < ApplicationController
   # Redirect users back to 2FA setup if they haven't yet completed that step.
   def check_otp_secrets_setup!
     if current_user.otp_enabled && current_user.last_otp_at.nil?
-      flash[:alert] = "Oops! You haven't yet set up two-factor authentication"
+      flash[:alert] = "You must finish setting up two-factor authentication before continuing."
       redirect_to new_otp_secret_path and return
     end
   end

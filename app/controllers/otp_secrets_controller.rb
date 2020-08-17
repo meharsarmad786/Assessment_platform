@@ -37,7 +37,7 @@ class OtpSecretsController < ApplicationController
       # We need this to render :new
       @organisation_type = current_user.owner_of.organisation_type
 
-      flash.now[:alert] = 'The code you provided was invalid!'
+      flash.now[:alert] = 'The code you provided was invalid, please try again.'
       @qr_code = RQRCode::QRCode
         .new(totp.provisioning_uri(current_user.email))
         .as_svg(module_size: 3)
