@@ -43,7 +43,5 @@
       = f.password_field :current_password, autocomplete: "current-password"
 
     .actions
+      = link_to "Back", :back, class: 'button black'
       = f.submit "Update", class: 'button green'
-
-  .my-3
-    = link_to "Back", :back, class: 'button black'

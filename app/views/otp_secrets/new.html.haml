@@ -1,10 +1,14 @@
 .max-w-sm.mx-auto.text-center
-  = form_with url: otp_secrets_path, local: true do |f|
+  %h1.title.text-3xl Set up two-factor authentication
+
+  = form_with url: otp_secrets_path, local: true, html: { autocomplete: 'off' } do |f|
     = hidden_field_tag :otp_secret, @otp_secret
 
-    = image_tag @qr_code, class: 'mx-auto my-4'
+    .qr-code.mx-auto.my-4.text-center
+      = @qr_code.html_safe
 
-    = f.label :otp_attempt, "Verify (enter a one-time password)", class: 'font-semibold lg:text-lg'
+    = f.label :otp_attempt, class: 'font-semibold' do
+      Scan the QR code with your authenticator app and enter the code to set up two-factor authentication
     = f.text_field :otp_attempt, autofocus: true, class: 'my-4 p-2 rounded-md shadow-inner'
 
     %div

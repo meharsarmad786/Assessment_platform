@@ -36,6 +36,11 @@
   }
 }
 
+// QR code
+.qr-code svg {
+  @apply mx-auto;
+}
+
 // For responsive embedded videos.
 .video-container {
   @apply relative h-0 max-w-full overflow-hidden;
