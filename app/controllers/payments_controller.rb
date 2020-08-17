@@ -48,7 +48,7 @@ class PaymentsController < ApplicationController
   def success_webhook
     endpoint_secret = Rails.application.credentials.stripe[:webhook_key]
     payload = request.body.read
-    sig_header = request.headers['HTTP_STRIPE_SIGNATURE']
+    sig_header = request.headers['Stripe-Signature']
     begin
       event = Stripe::Webhook.construct_event(
         payload, sig_header, endpoint_secret
