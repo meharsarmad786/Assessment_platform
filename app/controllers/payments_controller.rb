@@ -54,12 +54,14 @@ class PaymentsController < ApplicationController
         payload, sig_header, endpoint_secret
       )
     rescue JSON::ParserError => e
+      Rollbar.error e, 'Stripe::Webhook.construct_event returned JSON::ParserError'
       # Invalid payload
-      render json: { status: 400 }
+      render json: { error: e, status: 400 }, status: 400
       return
     rescue Stripe::SignatureVerificationError => e
+      Rollbar.error e, 'Stripe::Webhook.construct_event returned Stripe::SignatureVerificationError'
       # Invalid signature
-      render json: { status: 400 }
+      render json: { error: e, status: 400 }, status: 400
       return
     end
 
@@ -70,7 +72,7 @@ class PaymentsController < ApplicationController
       assessment.update!(paid: true)
     end
 
-    render json: { status: 200 }
+    render json: { status: 200 }, status: 200
   end
 
   # After sucessful payment, the user is redirected to the dashboard.

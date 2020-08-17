@@ -15,5 +15,9 @@ FactoryBot.define do
         assessment.transition_to! :self_assessment_launched
       end
     end
+
+    trait :unpaid do
+      paid { false }
+    end
   end
 end
