@@ -5,7 +5,7 @@ RSpec.describe 'Signup', type: :feature, js: true do
   let(:password) { FFaker::Internet.password }
   let(:organisation_name) { FFaker::Company.name }
 
-  let(:mock_stipe_checkout) {
+  let(:mock_stripe_checkout) {
     Assessment.last.update!(paid: true)
     visit success_payments_path
   }
@@ -83,10 +83,10 @@ RSpec.describe 'Signup', type: :feature, js: true do
           visit new_payment_path
         end
 
-        it 'accepts payment through Stipe Checkout portal', js: true do
+        it 'accepts payment through stripe Checkout portal', js: true do
           expect(page).to have_css("#ProductSummary-totalAmount", text: "£#{expected_price}", wait: 15 )
           expect(page).to have_content(email)
-          mock_stipe_checkout
+          mock_stripe_checkout
           expect(page).to have_content('Thank you for your payment', wait: 10)
           expect(page).to have_content 'We want to display your results in a way that makes sense for your organisation.'
         end
@@ -100,11 +100,11 @@ RSpec.describe 'Signup', type: :feature, js: true do
             click_on(class: 'Header-BusinessLink')
           end
 
-          it 'accepts payment through Stipe Checkout portal', js: true do
+          it 'accepts payment through stripe Checkout portal', js: true do
             expect(page).to have_content('To begin your assessment, we need to take payment.')
             click_button 'Make Payment'
             expect(page).to have_css("#ProductSummary-totalAmount", text: "£#{expected_price}", wait: 15 )
-            mock_stipe_checkout
+            mock_stripe_checkout
             expect(page).to have_content('Thank you for your payment', wait: 10)
             expect(page).to have_content 'We want to display your results in a way that makes sense for your organisation.'
           end
@@ -199,11 +199,11 @@ RSpec.describe 'Signup', type: :feature, js: true do
         click_button 'Log in'
       end
 
-      it 'accepts payment through Stipe Checkout portal', js: true do
+      it 'accepts payment through stripe Checkout portal', js: true do
         visit new_payment_path
         expect(page).to have_css("#ProductSummary-totalAmount", text: "£#{Rails.configuration.fixed_school_price / 100}", wait: 15 )
         expect(page).to have_content(email)
-        mock_stipe_checkout
+        mock_stripe_checkout
         expect(page).to have_content('Thank you for your payment', wait: 15)
         expect(page).to have_content 'We want to display your results in a way that makes sense for your organisation.'
       end
