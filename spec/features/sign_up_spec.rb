@@ -12,7 +12,6 @@ RSpec.describe 'Signup', type: :feature, js: true do
     end
 
     it 'works' do
-      expect(page).to have_content 'How much will membership cost?'
       fill_in 'num_of_respondents', with: 25
       click_link 'Calculate'
       click_button 'Continue'
@@ -23,7 +22,8 @@ RSpec.describe 'Signup', type: :feature, js: true do
       fill_in 'user_password_confirmation', with: password
       click_button 'Send confirmation'
       expect(page).to have_content 'A message with a confirmation link has been sent to your email address. Please follow the link to activate your account'
-      expect(current_path).to eq confirm_email_path
+      open_email(email)
+      visit_in_email('Confirm my account')
     end
 
     it 'I can preview the cost' do
@@ -56,15 +56,12 @@ RSpec.describe 'Signup', type: :feature, js: true do
         fill_in 'user_password', with: password
         fill_in 'user_password_confirmation', with: password
         click_button 'Send confirmation'
-        User.last.update(confirmed_at: Time.now)
+        expect(page).to have_content 'A message with a confirmation link has been sent to your email address. Please follow the link to activate your account'
+        open_email(email)
+        visit_in_email('Confirm my account')
       end
 
       it 'the created assessment stores the number of respondents' do
-        visit '/'
-        click_link 'Sign in'
-        fill_in 'user_email', with: email
-        fill_in 'user_password', with: password
-        click_button 'Sign in'
         click_link 'Start assessment'
         expect(page).to have_content 'We want to display your results in a way that makes sense for your organisation.'
         choose 'locations_no'

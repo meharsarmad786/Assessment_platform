@@ -1,6 +1,8 @@
 # Manages 2FA for admins and reps.
 class OtpSecretsController < ApplicationController
   def new
+    @organisation_type = current_user.owner_of.organisation_type
+
     @otp_secret = ROTP::Base32.random
     totp = ROTP::TOTP.new(
       @otp_secret, issuer: 'The GEC'
@@ -25,10 +27,14 @@ class OtpSecretsController < ApplicationController
         otp_secret: @otp_secret, last_otp_at: last_otp_at
       )
       redirect_to(
-        edit_user_registration_path(current_user),
+        # Once payments are in, this should redirect to there.
+        root_path,
         notice: 'Successfully configured two-factor authentication for your account'
       )
     else
+      # We need this to render :new
+      @organisation_type = current_user.owner_of.organisation_type
+
       flash.now[:alert] = 'The code you provided was invalid!'
       @qr_code = RQRCode::QRCode
         .new(totp.provisioning_uri(current_user.email))
