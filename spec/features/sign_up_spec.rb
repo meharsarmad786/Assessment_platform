@@ -89,16 +89,16 @@ RSpec.describe 'Signup', type: :feature, js: true do
         end
 
         it 'accepts payment through Stipe Checkout portal', js: true do
-          expect(page).to have_css("#ProductSummary-totalAmount", text: "£#{expected_price}")
+          expect(page).to have_css("#ProductSummary-totalAmount", text: "£#{expected_price}", wait: 15 )
           expect(page).to have_content(email)
           fill_in_card_details
           click_button "Pay £#{expected_price}"
           expect(page).to have_content('Thank you for your payment', wait: 10)
-          expect(page).to have_content 'Ready to jump in?'
+          expect(page).to have_content 'We want to display your results in a way that makes sense for your organisation.'
         end
 
         it 'rejects payment through Stipe Checkout portal', js: true do
-          expect(page).to have_css("#ProductSummary-totalAmount", text: "£#{expected_price}")
+          expect(page).to have_css("#ProductSummary-totalAmount", text: "£#{expected_price}", wait: 15 )
           expect(page).to have_content(email)
           fill_in_card_details
           fill_in 'cardNumber', with: '4000 0000 0000 9995'
@@ -107,12 +107,12 @@ RSpec.describe 'Signup', type: :feature, js: true do
           fill_in 'cardNumber', with: '4242 4242 4242 4242'
           click_button "Pay £#{expected_price}"
           expect(page).to have_content('Thank you for your payment', wait: 10 )
-          expect(page).to have_content 'Ready to jump in?'
+          expect(page).to have_content 'We want to display your results in a way that makes sense for your organisation.'
         end
 
         context 'after no paying and visiting the dashboard' do
           before do
-            expect(page).to have_css("#ProductSummary-totalAmount", text: "£#{expected_price}")
+            expect(page).to have_css("#ProductSummary-totalAmount", text: "£#{expected_price}", wait: 15 )
             expect(page).to have_content(email)
             # Click the cancel link. (I cannot add a helpfull id to the page
             # because it is the Stripe Checkout page.)
@@ -121,11 +121,12 @@ RSpec.describe 'Signup', type: :feature, js: true do
 
           it 'accepts payment through Stipe Checkout portal', js: true do
             expect(page).to have_content('To begin your assessment, we need to take payment.')
-            click_link 'Make Payment'
+            click_button 'Make Payment'
+            expect(page).to have_css("#ProductSummary-totalAmount", text: "£#{expected_price}", wait: 15 )
             fill_in_card_details
             click_button "Pay £#{expected_price}"
             expect(page).to have_content('Thank you for your payment', wait: 10)
-            expect(page).to have_content 'Ready to jump in?'
+            expect(page).to have_content 'We want to display your results in a way that makes sense for your organisation.'
           end
         end
       end
@@ -199,6 +200,39 @@ RSpec.describe 'Signup', type: :feature, js: true do
       click_button 'Send confirmation'
       expect(page).to have_content 'A message with a confirmation link has been sent to your email address. Please follow the link to activate your account'
       expect(current_path).to eq confirm_email_path
+    end
+
+    context 'takes payment' do
+      before do
+        fill_in 'num_of_respondents', with: 25
+        click_button 'Continue'
+        fill_in 'organisation_name', with: FFaker::Education.school
+        fill_in 'user_email', with: email
+        fill_in 'user_password', with: password
+        fill_in 'user_password_confirmation', with: password
+        click_button 'Send confirmation'
+        User.last.update(confirmed_at: Time.now)
+        visit '/'
+        click_link 'Sign in'
+        fill_in 'user_email', with: email
+        fill_in 'user_password', with: password
+        click_button 'Log in'
+      end
+
+      it 'accepts payment through Stipe Checkout portal', js: true do
+        visit new_payment_path
+        sleep 10
+        expect(page).to have_css("#ProductSummary-totalAmount", text: "£150", wait: 15 )
+        expect(page).to have_content(email)
+        fill_in 'cardNumber', with: '4242 4242 4242 4242'
+        fill_in 'cardExpiry', with: '09 40'
+        fill_in 'cardCvc', with: '999'
+        fill_in 'billingName', with: organisation_name
+        fill_in 'billingPostalCode', with: 'EC1Y 1AA'
+        click_button "Pay £150"
+        expect(page).to have_content('Thank you for your payment', wait: 10)
+        expect(page).to have_content 'We want to display your results in a way that makes sense for your organisation.'
+      end
     end
   end
 end

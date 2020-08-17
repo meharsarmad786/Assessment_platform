@@ -1,13 +1,25 @@
 # Responsible for directing owners to and receiving them from Stripe Checkout.
 class PaymentsController < ApplicationController
-  before_action :find_assessment
+  before_action :find_assessment, except: :success_webhook
+  protect_from_forgery except: :success_webhook
+
+  def new; end
 
   # Creates a Checkout session in Stripe and renders the `new` page which
   # immediately redirects users to a Stripe checkout page.
-  def new
+  def create_checkout_session
     Stripe.api_key = Rails.application.credentials.stripe[:secret_key]
 
-    @session = Stripe::Checkout::Session.create(
+    organisation_type = current_user.owner_of.organisation_type
+    if organisation_type == 'business'
+      # If the organisation is a business, use the PriceCalculator.
+      cost = PriceCalculator.cost(@assessment.num_of_respondents)
+    else
+      # If the organisation is a school, the cost is £150.
+      cost = 15000
+    end
+
+    session = Stripe::Checkout::Session.create(
       payment_method_types: ['card'],
       line_items: [{
         price_data: {
@@ -15,7 +27,7 @@ class PaymentsController < ApplicationController
           product_data: {
             name: 'Membership',
           },
-          unit_amount: PriceCalculator.cost(@assessment.num_of_respondents),
+          unit_amount: cost,
         },
         quantity: 1,
       }],
@@ -24,14 +36,47 @@ class PaymentsController < ApplicationController
       success_url: success_payments_url,
       cancel_url: root_url,
     )
+
+    render json: { 
+      session: session,
+      public_key: Rails.application.credentials.stripe[:public_key]
+    }
   end
 
-  # After sucessful payment, the assessment's paid attribute is updated and
-  # the user is redirected to the dashboard.
+  # After sucessful payment, the assessment's paid attribute is updated
+  def success_webhook
+    endpoint_secret = Rails.application.credentials.stripe[:webhook_key]
+    payload = request.body.read
+    sig_header = request.env['HTTP_STRIPE_SIGNATURE']
+    # puts sig_header
+    begin
+      event = Stripe::Webhook.construct_event(
+        payload, sig_header, endpoint_secret
+      )
+    rescue JSON::ParserError => e
+      # Invalid payload
+      render json: { status: 400 }
+      return
+    rescue Stripe::SignatureVerificationError => e
+      # Invalid signature
+      render json: { status: 400 }
+      return
+    end
+
+    # Handle the checkout.session.completed event
+    if event['type'] == 'checkout.session.completed'
+      customer_email = event['data']['object']['customer_email']
+      assessment = User.find_by(email: customer_email).owner_of.current_assessment
+      assessment.update(paid: true)
+    end
+
+    render json: { status: 200 }
+  end
+
+  # After sucessful payment, the user is redirected to the dashboard.
   def success
-    @assessment.update(paid: true)
     flash[:notice] = 'Thank you for your payment'
-    redirect_to root_path
+    redirect_to edit_assessment_path(@assessment)
   end
 
   private

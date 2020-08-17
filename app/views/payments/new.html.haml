@@ -3,5 +3,5 @@
 .text-lg.mb-8 If you have been waiting more that 10 seconds click the button below.
 
 .button.green{ data: { controller: 'stripe'}}
-  %button#checkout-button{ data: { target: 'stripe.checkout', 'public-key': Rails.application.credentials.stripe[:public_key], 'checkout-session': @session.id, action: "stripe#visitCheckout" } }
+  %button#checkout-button{ data: { target: 'stripe.autoredirect', action: "stripe#visitCheckout" } }
     Checkout

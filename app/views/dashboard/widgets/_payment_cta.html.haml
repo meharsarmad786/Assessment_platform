@@ -3,6 +3,6 @@
   %p.mb-4.text-white.text-xs.md:text-base
     To begin your assessment, we need to take payment.
   .text-center.md:text-left
-    = link_to new_payment_path, class: 'button white text-xs shadow-emboss-dark-bg' do
+    %button.button.white.text-xs.shadow-emboss-dark-bg.font-semibold#checkout-button{ data: { controller: 'stripe', action: "stripe#visitCheckout" } }
       Make Payment
       = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
