@@ -30,12 +30,6 @@
       %br/
       = f.password_field :password_confirmation, autocomplete: "new-password"
 
-
-    .field
-      = f.label :otp_enabled do
-        Enable 2FA?
-      = f.check_box :otp_enabled
-
     .field
       = f.label :current_password
       %i (we need your current password to confirm your changes)

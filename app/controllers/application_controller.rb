@@ -1,8 +1,6 @@
 class ApplicationController < ActionController::Base
   before_action :authenticate_with_balrog! if ENV["BALROG"]
 
-  before_action :configure_permitted_parameters, if: :devise_controller?
-
   # Show rack-mini-profiler in review apps, or in any app if the current
   # user is a developer
   before_action do
@@ -43,8 +41,4 @@ class ApplicationController < ActionController::Base
     current_user || current_employee
   end
 
-  # Allow users to update their 2FA settings through the account update page.
-  def configure_permitted_parameters
-    devise_parameter_sanitizer.permit(:account_update, keys: [:otp_enabled])
-  end
 end
