@@ -2,6 +2,7 @@
 class PaymentsController < ApplicationController
   before_action :find_assessment, except: :success_webhook
   protect_from_forgery except: :success_webhook
+  skip_before_action :authenticate_with_balrog!, only: :success_webhook
 
   def new; end
 
