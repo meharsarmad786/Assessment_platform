@@ -14,7 +14,7 @@ class TickboxPivotTable
     process!
   end
 
-  # Get the percentage (between 0 and 1) of poeple that ticked this option
+  # Get the percentage (between 0 and 1) of people that ticked this option
   # for that question.
   def percentage_for(option, question)
     @results[[question.id, option]]
