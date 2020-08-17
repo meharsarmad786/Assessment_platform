@@ -66,6 +66,9 @@ class PaymentsController < ApplicationController
     end
 
     # Handle the checkout.session.completed event
+    # Stripe can send a lot of different events but either Stripe handles
+    # them for us or we don't care. https://stripe.com/docs/api/events/types
+    # Currently, we only do something for 'checkout.session.completed'.
     if event['type'] == 'checkout.session.completed'
       customer_email = event['data']['object']['customer_email']
       assessment = User.find_by!(email: customer_email).owner_of.current_assessment
