@@ -21,17 +21,16 @@ class Assessments::EmployeeResultsController < ApplicationController
     end
 
     # Fetch the aggregrated answers
-    @agg_answers = AggregatedAnswer.where filters
+    @aggregated_answers = AggregatedAnswer.where filters
     @indicator_questions_overview = IndicatorQuestionsOverview.new @assessment
 
     # Stop the user filtering too granularly
-    unless @agg_answers.none?
-      # TODO: This is just temporary until we work out what we want to do with
-      # too granular data.
-      question_id = @agg_answers.last.question_id
-      answers_for_question = @agg_answers.select { |agg_answer| agg_answer.question_id == question_id }
+    unless @aggregated_answers.none?
+      # TODO: Now this is more permanent, this might need tidying up
+      question_id = @aggregated_answers.last.question_id
+      answers_for_question = @aggregated_answers.select { |agg_answer| agg_answer.question_id == question_id }
       total = answers_for_question.sum { |agg_answer| agg_answer.num_of_responses }
-      @agg_answers = AggregatedAnswer.none if total < Rails.configuration.minimum_granularity
+      @aggregated_answers = AggregatedAnswer.none if total < Rails.configuration.minimum_granularity
     end
 
     # Fetch the sections

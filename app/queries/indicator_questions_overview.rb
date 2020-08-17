@@ -13,7 +13,7 @@ class IndicatorQuestionsOverview
       SELECT
         question_id AS id,
         gender,
-        SUM(CASE WHEN answer_value_chosen_option IN (0, 1) THEN num_of_responses ELSE 0 END) AS negative_answers,
+        SUM(CASE WHEN answer_value_chosen_option IN (to_jsonb(0), to_jsonb(1)) THEN num_of_responses ELSE 0 END) AS negative_answers,
         SUM(SUM(num_of_responses)) OVER (partition by question_id) AS total_answers
       FROM
         aggregated_answers
@@ -45,7 +45,7 @@ class IndicatorQuestionsOverview
     query = <<-SQL.squish
       SELECT
         gender,
-        SUM(CASE WHEN answer_value_chosen_option IN (0, 1) THEN num_of_responses ELSE 0 END) AS negative_answers,
+        SUM(CASE WHEN answer_value_chosen_option IN (to_jsonb(0), to_jsonb(1)) THEN num_of_responses ELSE 0 END) AS negative_answers,
         SUM(num_of_responses) AS total_answers
       FROM
         aggregated_answers
@@ -54,9 +54,8 @@ class IndicatorQuestionsOverview
       GROUP BY gender
     SQL
 
-    ActiveRecord::Base.connection.exec_query(query).inject([]) do |acc, row|
+    ActiveRecord::Base.connection.exec_query(query).each_with_object([]) do |row, acc|
       acc.push(row) if row['negative_answers'] > 0
-      acc
     end
   end
 
