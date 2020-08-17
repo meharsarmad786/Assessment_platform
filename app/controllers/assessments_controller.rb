@@ -5,6 +5,7 @@ class AssessmentsController < ApplicationController
   layout 'application'
   before_action :authenticate_user!
   before_action :find_organisation_and_assessment
+  before_action :check_otp_secrets_setup!, only: [:edit, :show]
 
   def edit
     # TODO: at some point, we might mark assessments as complete so that users
@@ -148,6 +149,14 @@ class AssessmentsController < ApplicationController
   def find_organisation_and_assessment
     @organisation = current_user.owner_of
     @assessment = @organisation.assessments.find params[:id]
+  end
+
+  # Redirect users back to 2FA setup if they haven't yet completed that step.
+  def check_otp_secrets_setup!
+    if current_user.otp_enabled && current_user.last_otp_at.nil?
+      flash[:alert] = "Oops! You haven't yet set up two-factor authentication"
+      redirect_to new_otp_secret_path and return
+    end
   end
 
   def after_create_path

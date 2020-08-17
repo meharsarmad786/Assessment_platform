@@ -1,5 +1,6 @@
 class ApplicationController < ActionController::Base
   before_action :authenticate_with_balrog! if ENV["BALROG"]
+  before_action :authenticate_with_otp!
 
   # Show rack-mini-profiler in review apps, or in any app if the current
   # user is a developer
@@ -11,6 +12,14 @@ class ApplicationController < ActionController::Base
 
 
   protected
+
+  # Ask a user to input a one-time password, if they have them enabled (i.e. if
+  # they are an admin) and haven't entered one in a while.
+  def authenticate_with_otp!
+    if current_user&.otp_enabled? && current_user.last_otp_at && current_user.last_otp_at < 6.hours.ago.to_i
+      redirect_to one_time_password_path and return
+    end
+  end
 
   # TODO: Might want to move all this employee stuff into a file.
 

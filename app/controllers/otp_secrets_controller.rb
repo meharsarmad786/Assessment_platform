@@ -1,5 +1,7 @@
-# Manages 2FA for admins and reps.
+# Manages setting up 2FA for admins.
 class OtpSecretsController < ApplicationController
+  skip_before_action :authenticate_with_otp!
+
   def new
     @organisation_type = current_user.owner_of.organisation_type
 

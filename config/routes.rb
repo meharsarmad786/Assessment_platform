@@ -73,6 +73,8 @@ Rails.application.routes.draw do
     # Interstitial page for after a user signs up, but before they've confirmed
     # their email.
     get '/confirm_email', to: 'devise/registrations#awaiting_confirmation'
+    get '/one_time_password', to: 'sessions#one_time_password'
+    post '/one_time_password', to: 'sessions#sign_in_with_one_time_password'
   end
 
   resources :otp_secrets, only: [:new, :create]
