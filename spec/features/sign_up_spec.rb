@@ -221,7 +221,6 @@ RSpec.describe 'Signup', type: :feature, js: true do
 
       it 'accepts payment through Stipe Checkout portal', js: true do
         visit new_payment_path
-        sleep 10
         expect(page).to have_css("#ProductSummary-totalAmount", text: "£150", wait: 15 )
         expect(page).to have_content(email)
         fill_in 'cardNumber', with: '4242 4242 4242 4242'
