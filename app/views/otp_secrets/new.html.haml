@@ -5,7 +5,7 @@
     = image_tag @qr_code, class: 'mx-auto my-4'
 
     = f.label :otp_attempt, "Verify (enter a one-time password)", class: 'font-semibold lg:text-lg'
-    = f.text_field :otp_attempt, autofocus: true, class: 'my-4 p-2 rounded-full shadow-inner'
+    = f.text_field :otp_attempt, autofocus: true, class: 'my-4 p-2 rounded-md shadow-inner'
 
     %div
       = f.submit 'Submit', class: 'button green'

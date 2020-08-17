@@ -27,7 +27,7 @@ class OtpSecretsController < ApplicationController
       )
       redirect_to(
         edit_user_registration_path(current_user),
-        notice: 'Successfully configured OTP protection for your account'
+        notice: 'Successfully configured two-factor authentication for your account'
       )
     else
       flash.now[:alert] = 'The code you provided was invalid!'
