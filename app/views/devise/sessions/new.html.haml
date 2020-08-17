@@ -15,13 +15,6 @@
         %br/
         = f.password_field :password
 
-      .field
-        = label_tag :otp_attempt, "One-time password"
-        %br/
-        %i (only if you have 2FA enabled)
-        %br/
-        = text_field_tag :otp_attempt
-
       .-mt-4.mb-4
         = render "devise/shared/links"
 
