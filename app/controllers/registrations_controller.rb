@@ -76,8 +76,4 @@ class RegistrationsController < Devise::RegistrationsController
     # We redirect them to an interstitial page in the meantime.
     confirm_email_path
   end
-
-  def after_update_path_for(resource)
-    resource.otp_enabled? && resource.otp_secret.nil? ? new_otp_secret_path : signed_in_root_path(resource)
-  end
 end
