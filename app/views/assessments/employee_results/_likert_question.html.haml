@@ -20,7 +20,7 @@
 
     .flex.pr-5.md:pr-0
       .test-scores.flex.justify-between.w-20.md:w-40.px-1
-        = render 'score_bar', colour_bar: ColourBar.with_answers(@agg_answers).for_question(question)
+        = render 'score_bar', colour_bar: ColourBar.with_answers(@aggregated_answers).for_question(question)
 
       <!-- Placeholder div so the spacing matches up with the section results
       header, add the button back in when adding individual reps results -->

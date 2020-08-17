@@ -97,7 +97,7 @@ class DashboardController < ApplicationController
 
     @employee_assessment_closed = @assessment&.in_state? :employee_assessment_closed
 
-    @agg_answers = AggregatedAnswer.where(assessment_id: @assessment.id)
+    @aggregated_answers = AggregatedAnswer.where(assessment_id: @assessment.id)
     @indicator_questions_overview = IndicatorQuestionsOverview.new @assessment
     @employee_sections = Section.employee.order(number: :asc)
     render 'dashboard/owners/employee_assessment_closed' and return if @employee_assessment_closed
