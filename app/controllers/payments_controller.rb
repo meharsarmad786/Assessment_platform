@@ -69,7 +69,7 @@ class PaymentsController < ApplicationController
     if event['type'] == 'checkout.session.completed'
       customer_email = event['data']['object']['customer_email']
       assessment = User.find_by!(email: customer_email).owner_of.current_assessment
-      assessment.update!(paid: true)
+      assessment.update!(paid_at: Time.now)
     end
 
     render json: { status: 200 }, status: 200

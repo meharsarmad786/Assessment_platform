@@ -8,7 +8,7 @@ FactoryBot.define do
     female_led { true }
     equal_leadership { true }
     equal_management { true }
-    paid { true }
+    paid_at { Time.now }
 
     trait :self_assessment_launched do
       after(:create) do |assessment, evaluator|
@@ -17,7 +17,7 @@ FactoryBot.define do
     end
 
     trait :unpaid do
-      paid { false }
+      paid_at { nil }
     end
   end
 end

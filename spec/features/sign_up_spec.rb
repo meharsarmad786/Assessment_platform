@@ -6,7 +6,7 @@ RSpec.describe 'Signup', type: :feature, js: true do
   let(:organisation_name) { FFaker::Company.name }
 
   let(:mock_stripe_checkout) {
-    Assessment.last.update!(paid: true)
+    Assessment.last.update!(paid_at: Time.now)
     visit success_payments_path
   }
 
@@ -112,7 +112,7 @@ RSpec.describe 'Signup', type: :feature, js: true do
       end
 
       context 'After users have made payment' do
-        before { Assessment.last.update(paid: true) }
+        before { Assessment.last.update(paid_at: Time.now) }
 
         it 'the created assessment stores the number of respondents' do
           visit '/'

@@ -66,7 +66,7 @@ ActiveRecord::Schema.define(version: 2020_08_12_163103) do
     t.boolean "equal_leadership"
     t.boolean "equal_management"
     t.integer "mark"
-    t.boolean "paid", default: false, null: false
+    t.datetime "paid_at"
     t.index ["organisation_id"], name: "index_assessments_on_organisation_id"
   end
 
