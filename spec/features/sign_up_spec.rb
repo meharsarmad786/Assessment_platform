@@ -59,6 +59,13 @@ RSpec.describe 'Signup', type: :feature, js: true do
         expect(page).to have_content 'A message with a confirmation link has been sent to your email address. Please follow the link to activate your account'
         open_email(email)
         visit_in_email('Confirm my account')
+        # Get the secret from the hidden input field. It's a bit sneaky but easier
+        # than scanning the QR code...
+        otp_secret = page.find('#otp_secret', visible: false).value
+        totp = ROTP::TOTP.new(otp_secret)
+        otp = totp.now
+        fill_in :otp_attempt, with: otp
+        click_button 'Submit'
       end
 
       it 'the created assessment stores the number of respondents' do
