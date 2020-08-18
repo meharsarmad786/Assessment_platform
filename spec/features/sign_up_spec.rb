@@ -119,7 +119,7 @@ RSpec.describe 'Signup', type: :feature, js: true do
           click_link 'Sign in'
           fill_in 'user_email', with: email
           fill_in 'user_password', with: password
-          click_button 'Log in'
+          click_button 'Sign in'
           visit new_payment_path
         end
 

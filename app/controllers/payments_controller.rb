@@ -85,6 +85,7 @@ class PaymentsController < ApplicationController
   end
 
   private
+
   def find_assessment
     @assessment = current_user.owner_of.current_assessment
   end
