@@ -18,7 +18,7 @@ ActiveRecord::Schema.define(version: 2020_08_13_105038) do
   create_table "aggregated_answers", force: :cascade do |t|
     t.bigint "assessment_id", null: false
     t.bigint "question_id", null: false
-    t.integer "answer_value_chosen_option"
+    t.jsonb "answer_value_chosen_option"
     t.integer "gender"
     t.integer "religion"
     t.integer "num_of_responses"

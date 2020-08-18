@@ -77,15 +77,8 @@ class EmployeeAssessments::AnswersController < ApplicationController
     # nothing is checked, that counts as an answer. TODO we might not be 
     # happy with this fact, but solving right now is out of scope.
     answer.answer_value&.destroy
-    # Convert array into hash of all possible answers. I'm not super fond
-    # of this, but I'm gonna keep running with it for now, might be able to
-    # make this a bit neater.
-    options = question.options.inject({}) do |acc, option|
-      acc[option] = 0
-      acc[option] += 1 if answer_params['options']&.include?(option)
-      acc
-    end
-    answer.answer_value = TickValue.create(options: options)
+    answer_value = TickValue.from_submitted_options(question, answer_params['options'])
+    answer.answer_value = answer_value
   end
 
 end

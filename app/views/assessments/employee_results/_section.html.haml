@@ -14,7 +14,7 @@
       -# Philip asked this dot to be hidden for the demo
       .hidden.w-4.h-4.mr-2.md:mr-8.md:w-8.md:h-8.rounded-full.border-solid.text-white.text-center.text-shadow.flex.items-center.justify-center{class: "#{section_score_classes_for(1, 'green')} #{false ? 'md:border-4' : ''}"}
       %div{ id: "test-section-number-#{section.id}" }
-        = render 'score_bar', colour_bar: ColourBar.with_answers(@agg_answers).for_section(section)
+        = render 'score_bar', colour_bar: ColourBar.with_answers(@aggregated_answers).for_section(section)
 
       %button.expand-button.ml-1.md:ml-5.w-4.md:w-6.text-grey-light{ aria: { label: 'Expand question scores' }, data: {action: 'click->results#expandDetails' } }
         = inline_svg_tag('icons/arrow-down.svg', class: 'w-4 h-4 md:w-6 md:h-6 fill-current')
@@ -27,15 +27,11 @@
 
     -# Then the tickbox questions all grouped up.
     - if section.questions.tick.any?
-      %table
-        %thead
-          %tr
-            %th      
-              - section.questions.tick.each do |question|
-                = question.title
-        %tbody
-          - section.questions.tick.first.options.each do |option|
-            %tr
-              %td= option
-              - section.questions.tick.each do |question|
-                %td Bar
+      .ml-9.md:ml-10
+        -#
+          Not super happy with this section.questions.tick being used twice,
+          and doing another `where`. Buuuut maybe this will be able to be moved
+          to a controller when expanding a section becomes an AJAX request? 😇
+        = render 'tick_questions',
+                 questions: section.questions.tick,
+                 table: TickboxPivotTable.new(@aggregated_answers.where(question: section.questions.tick))

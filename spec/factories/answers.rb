@@ -17,5 +17,16 @@ FactoryBot.define do
       association :submission, :representative
       association :answer_value, factory: :progress_value
     end
+
+    trait :tick do
+      association :question, :tick
+      association :submission, :employee
+
+      before(:create) do |answer, evaluator|
+        question = evaluator.question
+        # Answer no to everything.
+        answer.answer_value = TickValue.from_submitted_options(question, nil)
+      end
+    end
   end
 end
