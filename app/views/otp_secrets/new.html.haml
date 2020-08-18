@@ -16,7 +16,7 @@
         Once your authenticator app is installed, scan the QR code with your authenticator app and enter the code to set up two factor authentication
 
     .max-w-sm.mx-auto.text-center
-      = f.text_field :otp_attempt, autofocus: true, class: 'my-4 p-2 rounded-md shadow-inner'
+      = f.text_field :otp_attempt, class: 'my-4 p-2 rounded-md shadow-inner'
 
       %div
         = f.submit 'Submit', class: 'button green'
