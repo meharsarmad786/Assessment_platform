@@ -107,6 +107,10 @@ module.exports = {
       },
       backgroundOpacity: {
         '5': '0.05'
+      },
+      transitionProperty: {
+       'left': 'left',
+       'right': 'right'
       }
     },
   },
