@@ -4,7 +4,7 @@ class LocationsController < ApplicationController
   before_action :authenticate_user!
   before_action :find_organisation
   before_action :find_assessment
-  before_action :ensure_assessment_is_paid
+  before_action :ensure_assessment_is_paid!
 
   def new
     @locations = @organisation.locations

@@ -4,7 +4,7 @@ class DepartmentsController < ApplicationController
   before_action :authenticate_user!
   before_action :find_or_initialize_organisation
   before_action :find_assessment
-  before_action :ensure_assessment_is_paid
+  before_action :ensure_assessment_is_paid!
 
   def new
     @departments = @organisation.departments

@@ -2,7 +2,7 @@
 class Assessments::EmployeeResultsController < ApplicationController
   # TODO: This is v. similar to Assessments::SelfAssessmentResultsController
   before_action :authenticate_user!, :find_organisation!, :find_assessment!
-  before_action :ensure_assessment_is_paid
+  before_action :ensure_assessment_is_paid!
 
   # Display the employee results
   def index
