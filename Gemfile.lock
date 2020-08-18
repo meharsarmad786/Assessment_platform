@@ -82,6 +82,7 @@ GEM
       regexp_parser (~> 1.5)
       xpath (~> 3.2)
     childprocess (3.0.0)
+    chunky_png (1.3.12)
     codecov (0.1.17)
       json
       simplecov
@@ -230,6 +231,11 @@ GEM
       actionpack (>= 5.0)
       railties (>= 5.0)
     rollbar (2.25.0)
+    rotp (6.1.0)
+    rqrcode (1.1.2)
+      chunky_png (~> 1.0)
+      rqrcode_core (~> 0.1)
+    rqrcode_core (0.1.2)
     rspec-core (3.9.2)
       rspec-support (~> 3.9.3)
     rspec-expectations (3.9.2)
@@ -344,6 +350,8 @@ DEPENDENCIES
   rails (~> 6.0.3, >= 6.0.3.1)
   redcarpet
   rollbar
+  rotp
+  rqrcode
   rspec-rails
   sass-rails (>= 6)
   selenium-webdriver

@@ -1,0 +1,53 @@
+require 'rails_helper'
+
+RSpec.describe 'Signin', type: :feature do
+  let!(:assessment) { create :assessment }
+  let(:user) { assessment.organisation.owner }
+
+  it 'works' do
+    visit '/'
+    click_link 'Sign in'
+    expect(page).to have_content 'Welcome'
+    expect(page).to have_content 'Please sign in'
+    fill_in 'user_email', with: user.email
+    fill_in 'user_password', with: user.password
+    click_button 'Sign in'
+    expect(page).to have_content 'Signed in successfully'
+  end
+
+  context 'with no recent one-time password' do
+    before do
+      user.update(last_otp_at: 7.days.ago.to_i)
+      visit '/'
+      click_link 'Sign in'
+      expect(page).to have_content 'Welcome'
+      expect(page).to have_content 'Please sign in'
+      fill_in 'user_email', with: user.email
+      fill_in 'user_password', with: user.password
+      click_button 'Sign in'
+    end
+
+    it 'asks for a one-time password' do
+      expect(page).to_not have_content 'Signed in successfully'
+      expect(page).to have_content 'Please enter a one-time password'
+    end
+
+    it 'can log in with a one-time password' do
+      totp = ROTP::TOTP.new(user.otp_secret)
+      otp = totp.now
+      fill_in 'otp_attempt', with: otp
+      click_button 'Verify'
+      expect(page).to have_content 'Signed in successfully'
+      expect(page).to have_content "Welcome #{user.name}"
+    end
+
+    context 'providing an incorrect one-time password' do
+      it 'does not work' do
+        fill_in 'otp_attempt', with: 'wrong_otp'
+        click_button 'Verify'
+        expect(page).to have_content 'Please enter a one-time password'
+        expect(page).to have_content 'The code you provided was invalid'
+      end
+    end
+  end
+end

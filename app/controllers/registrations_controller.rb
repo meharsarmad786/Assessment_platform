@@ -32,6 +32,9 @@ class RegistrationsController < Devise::RegistrationsController
       # `resource` in this method is a new User.
       build_resource(sign_up_params)
       
+      # Admins must have 2FA enabled.
+      resource.otp_enabled = true
+
       resource.save
       yield resource if block_given?
       if resource.persisted?
@@ -73,5 +76,4 @@ class RegistrationsController < Devise::RegistrationsController
     # We redirect them to an interstitial page in the meantime.
     confirm_email_path
   end
-
 end

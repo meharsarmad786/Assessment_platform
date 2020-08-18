@@ -1,0 +1,22 @@
+.max-w-lg.lg:max-w-xl.mx-auto.text-center
+  = render "assessments/#{@organisation_type}_signup_header", current_step: 1
+
+  %h1.title.text-xl.md:text-2xl.lg:text-3xl Upgrade your security
+  %p
+    You’ll need a 2FA authenticator app on your phone. If you don’t have one, or you aren’t sure, we recommend Microsoft Authenticator. You can download it free on the Apple App Store for iPhone, or Google Play Store for Android. Please grab your phone, search the store, and install it now.
+
+  = form_with url: otp_secrets_path, local: true, html: { autocomplete: 'off' } do |f|
+    = hidden_field_tag :otp_secret, @otp_secret
+
+    .qr-code.mx-auto.my-4.text-center
+      = @qr_code.html_safe
+
+    = f.label :otp_attempt, class: 'font-semibold' do
+      %p
+        Once your authenticator app is installed, scan the QR code with your authenticator app and enter the code to set up two factor authentication
+
+    .max-w-sm.mx-auto.text-center
+      = f.text_field :otp_attempt, class: 'my-4 p-2 rounded-md shadow-inner'
+
+      %div
+        = f.submit 'Submit', class: 'button green'
