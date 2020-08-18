@@ -1,6 +1,6 @@
 class SelfAssessmentsController < ApplicationController
-  before_action :authenticate_user!, :find_assessment_and_organisation, :check_user_authorised!
-  before_action :ensure_assessment_is_paid
+  before_action :authenticate_user!, :find_assessment_and_organisation,
+    :check_user_authorised!, :ensure_assessment_is_paid!
 
   # Kick-off a self-assessment.
   def create

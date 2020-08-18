@@ -5,7 +5,7 @@ class AssessmentsController < ApplicationController
   layout 'application'
   before_action :authenticate_user!
   before_action :find_organisation_and_assessment
-  before_action :ensure_assessment_is_paid
+  before_action :ensure_assessment_is_paid!
   before_action :check_otp_secrets_setup!, only: [:edit, :show]
 
   def edit

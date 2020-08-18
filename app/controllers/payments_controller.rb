@@ -3,6 +3,7 @@ class PaymentsController < ApplicationController
   before_action :find_assessment, except: :success_webhook
   skip_before_action :verify_authenticity_token, only: :success_webhook
   skip_before_action :authenticate_with_balrog!, only: :success_webhook if ENV["BALROG"]
+  skip_before_action :authenticate_with_otp!
 
   def new; end
 
@@ -81,7 +82,7 @@ class PaymentsController < ApplicationController
   # After sucessful payment, the user is redirected to the dashboard.
   def success
     flash[:notice] = 'Thank you for your payment'
-    redirect_to edit_assessment_path(@assessment)
+    redirect_to new_otp_secret_path
   end
 
   private

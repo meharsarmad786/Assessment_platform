@@ -51,7 +51,7 @@ class ApplicationController < ActionController::Base
     current_user || current_employee
   end
 
-  def ensure_assessment_is_paid
+  def ensure_assessment_is_paid!
     redirect_to root_path unless @assessment.paid
   end
 end
