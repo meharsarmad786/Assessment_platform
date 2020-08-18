@@ -3,11 +3,11 @@
     %tr
       %th{class: 'w-2/5'}
       - questions.each do |question|
-        %th{style: "width:#{60/questions.length}%"}= question.title
+        %th.text-xs.md:text-base{style: "width:#{60/questions.length}%"}= question.title
   %tbody
     - questions.first.options.each_with_index do |option, index|
       %tr
-        %td= option
+        %td.text-xs.md:text-base= option
         - questions.each do |question|
           %td{id: "test-question-#{question.id}-option-#{index}"}
             = render 'tick_bar', percentage: table.percentage_for(option, question)*100

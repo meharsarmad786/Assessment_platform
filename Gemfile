@@ -38,7 +38,11 @@ gem 'redcarpet'
 gem 'devise'
 # For inviting reps to complete Self-Assessments
 gem 'devise_invitable', '~> 2.0.0'
+# 2FA for admins & reps
+gem 'rotp'
+gem 'rqrcode'
 
+# For styling SVGs with CSS
 gem 'inline_svg'
 
 # GraphQL client, for DatoCMS
