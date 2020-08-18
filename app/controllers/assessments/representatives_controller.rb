@@ -2,7 +2,7 @@
 class Assessments::RepresentativesController < ApplicationController
   before_action :authenticate_user!
   before_action :find_assessment, :find_organisation, :find_locations, :check_if_representatives_added
-  before_action :ensure_application_is_paid
+  before_action :ensure_assessment_is_paid
 
   def new; end
 

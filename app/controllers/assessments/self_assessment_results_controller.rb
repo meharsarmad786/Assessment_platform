@@ -1,6 +1,6 @@
 class Assessments::SelfAssessmentResultsController < ApplicationController
   before_action :authenticate_user!, :find_organisation!, :find_assessment!
-  before_action :ensure_application_is_paid
+  before_action :ensure_assessment_is_paid
 
   def index
     @sections = Section.representative

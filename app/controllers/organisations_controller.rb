@@ -3,7 +3,7 @@
 class OrganisationsController < ApplicationController
   before_action :authenticate_user!
   before_action :find_organisation_and_assessment, :redirect_unless_owner!
-  before_action :ensure_application_is_paid
+  before_action :ensure_assessment_is_paid
 
   # For organisation owners this is a chance to tell us a bit about their
   # organisation and some other information (e.g. whether they are female led).
