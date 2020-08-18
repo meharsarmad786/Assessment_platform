@@ -159,7 +159,7 @@ RSpec.describe 'Signup', type: :feature, js: true do
           click_link 'Sign in'
           fill_in 'user_email', with: email
           fill_in 'user_password', with: password
-          click_button 'Log in'
+          click_button 'Sign in'
           click_link 'Start assessment'
           expect(page).to have_content 'We want to display your results in a way that makes sense for your organisation.'
           choose 'locations_no'
@@ -237,7 +237,7 @@ RSpec.describe 'Signup', type: :feature, js: true do
         click_link 'Sign in'
         fill_in 'user_email', with: email
         fill_in 'user_password', with: password
-        click_button 'Log in'
+        click_button 'Sign in'
       end
 
       it 'accepts payment through stripe Checkout portal', js: true do
