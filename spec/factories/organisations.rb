@@ -1,6 +1,6 @@
 FactoryBot.define do
   factory :organisation do
-    association :owner, :confirmed, factory: :user
+    association :owner, :confirmed, :with_otp_enabled, factory: :user
 
     name { FFaker::Company.name }
     organisation_type { :business }
