@@ -27,7 +27,7 @@ class QuestionImporter
 
         # All the easy stuff 
         question = current_section.questions.new(row.to_hash.slice(
-          'number', 'title', 'response_type', 'help'
+          'number', 'title', 'response_type', 'help', 'resource_one', 'resource_two', 'resource_three' 
         ))
 
         %w(reverse_score do_now do_next).each do |col|
