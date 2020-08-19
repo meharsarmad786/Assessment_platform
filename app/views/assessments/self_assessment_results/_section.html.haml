@@ -23,8 +23,8 @@
 
   .hidden{ data: { target: 'results.details' }}
     - section.questions.order(number: :asc).each do |question|
-      .border-t.border-grey.border-solid.px-1.md:px-4.py-3{id: "test-question-#{question.id}"}
-        .flex.justify-between.items-center
+      .border-t.border-grey.border-solid.px-1.md:px-4.py-3{ data: { target: 'results.question', 'question-number': "#{section.number}.#{question.number}" }, id: "test-question-#{question.id}" }
+        .results-question-header.flex.justify-between.items-center
           .flex.items-center
             .w-5.md:w-6
               - if question.do_now? || question.do_next?
@@ -36,18 +36,38 @@
                 .w-5.h-5.md:w-6.md:h-6
 
             .w-5.md:w-8.ml-1.md:ml-2
-              .w-5.h-5.md:w-8.md:h-8.text-center.rounded-full.text-xs.md:text-sm.border-1.border-grey.border.solid.flex.items-center.justify-center.font-number.text-center
+              .question-number.w-5.h-5.md:w-8.md:h-8.text-center.rounded-full.text-xs.md:text-sm.border-1.border-grey.border.solid.flex.items-center.justify-center.font-number.text-center
                 %div #{section.number}.#{question.number}
             %p.mr-3.ml-2.md:ml-3.md:mr-8.text-xs.md:text-base
               = question.title
 
-          .flex
-            .test-scores.flex.justify-between.w-20.md:w-40.px-1
-              - ProgressValue.chosen_options.each do |answer, enum_value|
-                = render 'question_score',
-                         colour: colour_for(answer),
-                         score: @self_assessment_overview.question_score_for(question, enum_value)
+          .flex.h-full
+            .flex.items-center
+              .test-scores.flex.justify-between.w-20.md:w-40.px-1
+                - ProgressValue.chosen_options.each do |answer, enum_value|
+                  = render 'question_score',
+                          colour: colour_for(answer),
+                          score: @self_assessment_overview.question_score_for(question, enum_value)
 
-            <!-- Placeholder div so the spacing matches up with the section results
-            header, add the button back in when adding individual reps results -->
-            %div.md:ml-10.w-4.md:w-8
+            .expand-button.w-5.h-5.md:w-10.md:h-10.ml-1.md:ml-10.rounded-full.border-solid.text-center.text-shadow.flex.items-center.justify-center.md:border-2
+              %button.text-grey-light.w-3.md:w-4{ aria: { label: 'Expand single question' }, data: {action: 'click->results#expandQuestionDetails', 'question-number': "#{section.number}.#{question.number}" } }
+                = inline_svg_tag('icons/arrow-down.svg', class: 'w-2 h-2 md:w-5 md:h-5 fill-current')
+
+      .hidden{ data: { target: 'results.questionDetails', 'question-number': "#{section.number}.#{question.number}" }}
+        .m-2.p-4.bg-grey-light-bg.rounded-lg.shadow-inner
+          .mx-10
+            %div{ class: "w-1/2"}
+              .grid.grid-cols-3.mb-1
+                .mx-auto.font-bold Response
+                .mx-auto.font-bold Location
+                .mx-auto.font-bold Name
+              - @locations.each do |location|
+                .grid.grid-cols-3.mb-1
+                  .m-auto
+                    = render 'representative_response', answer_colour: representative_response_colour(location, question)
+                  .m-auto
+                    = location.representative.name
+                  .m-auto
+                    = location.name
+            = render 'question_resources'
+

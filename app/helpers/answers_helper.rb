@@ -22,4 +22,17 @@ module AnswersHelper
     end
   end
 
+  # Takes a location and a question and returns a string for
+  # correct colour in the UI.
+  def representative_response_colour(location, question)
+    representative_value = ProgressValue.find(
+      location.self_assessment_submission
+        .answers
+        .find_by(question_id: question.id)
+        .answer_value_id
+    ).chosen_option
+
+    colour_for(representative_value)
+  end
+
 end
