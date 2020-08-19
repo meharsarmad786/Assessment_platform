@@ -78,7 +78,7 @@ class Representatives::AnswersController < ApplicationController
 
   def create_progress_value_for!(answer_params, answer)
     answer.answer_value&.destroy
-    answer.answer_value = ProgressValue.create(chosen_option: answer_params["value"])
+    answer.answer_value = ProgressValue.create(chosen_option: answer_params)
   end
 
   def create_tick_value_for!(question, answer_params, answer)
