@@ -17,6 +17,8 @@ class Assessments::SelfAssessmentResultsController < ApplicationController
     end
 
     @self_assessment_overview = SelfAssessmentOverview.new @self_assessments, @assessment
+
+    @resources = Resource.sample('Business')
   end
 
   private
