@@ -17,7 +17,7 @@
                    colour: colour_for(answer),
                    score: @self_assessment_overview.overall_score_for(section, enum_value)
 
-      %button.expand-button.text-grey-light.ml-1.md:ml-10.w-4.md:w-6{ aria: { label: 'Expand question scores' }, data: {action: 'click->results#expandDetails' } }
+      %button.expand-button.text-grey-light.ml-1.md:ml-10.w-4.md:w-6{ aria: { label: 'Expand question scores' }, data: {action: 'click->results#expandDetails' }, id: 'js-test-reveal-questions' }
         = inline_svg_tag('icons/arrow-down.svg', class: 'w-4 h-4 md:w-6 md:h-6 fill-current')
 
 
@@ -51,7 +51,7 @@
 
             - if @representatives.any?
               .expand-button.w-5.h-5.md:w-10.md:h-10.ml-1.md:ml-10.rounded-full.border-solid.text-center.text-shadow.flex.items-center.justify-center.md:border-2
-                %button.text-grey-light.w-3.md:w-4{ aria: { label: 'Expand single question' }, data: {action: 'click->results#expandQuestionDetails', 'question-number': "#{section.number}.#{question.number}" } }
+                %button.text-grey-light.w-3.md:w-4{ aria: { label: 'Expand single question' }, data: {action: 'click->results#expandQuestionDetails', 'question-number': "#{section.number}.#{question.number}" }, id: 'js-test-reveal-representatives' }
                   = inline_svg_tag('icons/arrow-down.svg', class: 'w-4 h-4 md:w-5 md:h-5 fill-current')
             - else
               <!-- Placeholder div so the spacing matches up with the section results
@@ -68,7 +68,7 @@
                   .text-left.font-bold Location
                   .text-left.font-bold Name
                 - @locations.each do |location|
-                  .grid.grid-cols-3.mb-1
+                  .grid.grid-cols-3.mb-1{id: "js-test-location_id-#{location.id}"}
                     .ml-6.my-auto
                       = render 'representative_response', answer_colour: representative_response_colour(location, question)
                     .text-left.my-auto
