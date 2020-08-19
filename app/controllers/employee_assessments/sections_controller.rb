@@ -6,7 +6,7 @@ class EmployeeAssessments::SectionsController < ApplicationController
 
   def show
     @employee_assessment = current_employee.employee_assessments.find params[:employee_assessment_id]
-    @organisation_type = @employee_assessment.assessment.organisation.organisation_type
+    @organisation_type = @employee_assessment.submission.assessment.organisation.organisation_type
 
     submission = @employee_assessment.submission
 
