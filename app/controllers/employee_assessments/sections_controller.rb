@@ -6,6 +6,7 @@ class EmployeeAssessments::SectionsController < ApplicationController
 
   def show
     @employee_assessment = current_employee.employee_assessments.find params[:employee_assessment_id]
+    @organisation_type = @employee_assessment.assessment.organisation.organisation_type
 
     submission = @employee_assessment.submission
 
@@ -19,8 +20,9 @@ class EmployeeAssessments::SectionsController < ApplicationController
         FROM sections
         LEFT JOIN questions ON sections.id = questions.section_id
         LEFT JOIN answers ON answers.question_id = questions.id AND answers.submission_id = #{submission.id}
-        WHERE sections.survey = 0
+        WHERE sections.survey = 0 AND sections.organisation_type = #{Section.organisation_types[@organisation_type]}
         GROUP BY sections.id
+        ORDER BY sections.number
       ) sections
     SQL
     )

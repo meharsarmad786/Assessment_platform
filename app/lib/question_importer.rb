@@ -17,12 +17,14 @@ class QuestionImporter
 
         if !current_section || row['section_number'] != current_section.number
           current_section = Section.find_or_create_by!(
+            organisation_type: Section.organisation_types[row['organisation_type']],
             number: row['section_number'],
             title: row['section_title'],
             duration: row['duration'],
             survey: row['survey']
           )
         end
+
         # All the easy stuff 
         question = current_section.questions.new(row.to_hash.slice(
           'number', 'title', 'response_type', 'help'
