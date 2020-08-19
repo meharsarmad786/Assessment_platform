@@ -9,7 +9,7 @@ class Representatives::AnswersController < ApplicationController
   def create
     self_assessment = current_user.self_assessments.find params[:self_assessment_id]
     submission = self_assessment.submission
-    section = Section.representative.find_by(number: params[:section_number])
+    section = Section.representative.find_by(number: params[:section_number], organisation_type: submission.assessment.organisation_type)
 
     # Note; this isn't in a transaction because we actually want to save
     # answers even if they don't all save e.g. if they miss one.

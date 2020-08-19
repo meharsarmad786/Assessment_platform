@@ -7,7 +7,7 @@ class EmployeeAssessments::AnswersController < ApplicationController
   def create
     assessment = current_employee.employee_assessments.find params[:employee_assessment_id]
     submission = assessment.submission
-    section = Section.employee.find_by(number: params[:section_number])
+    section = Section.employee.find_by(number: params[:section_number], organisation_type: submission.assessment.organisation_type)
 
     # Note; this isn't in a transaction because we actually want to save
     # answers even if they don't all save e.g. if they miss one.

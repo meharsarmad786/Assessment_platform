@@ -4,7 +4,7 @@ class Representatives::SectionsController < ApplicationController
 
   def show
     @self_assessment = current_user.self_assessments.find params[:self_assessment_id]
-    @organisation_type = @self_assessment.submission.assessment.organisation.organisation_type
+    @organisation_type = @self_assessment.submission.assessment.organisation_type
 
     # Fetch all the self assessment sections, and for each one determine
     # whether the current user has completed the section. This is so that
@@ -23,7 +23,7 @@ class Representatives::SectionsController < ApplicationController
     SQL
     )
 
-    @current_section = Section.representative.find_by!(number: params[:number])
+    @current_section = @sections.find_by!(number: params[:number])
 
     @questions = @current_section.questions.select <<~SQL.squish
       id, title,

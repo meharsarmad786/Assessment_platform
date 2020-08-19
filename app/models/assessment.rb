@@ -1,5 +1,6 @@
 class Assessment < ApplicationRecord
   belongs_to :organisation
+  delegate :organisation_type, to: :organisation
 
   has_many :assessment_transitions, autosave: false, dependent: :destroy
 
