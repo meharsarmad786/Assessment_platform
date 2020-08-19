@@ -51,23 +51,23 @@
 
             .expand-button.w-5.h-5.md:w-10.md:h-10.ml-1.md:ml-10.rounded-full.border-solid.text-center.text-shadow.flex.items-center.justify-center.md:border-2
               %button.text-grey-light.w-3.md:w-4{ aria: { label: 'Expand single question' }, data: {action: 'click->results#expandQuestionDetails', 'question-number': "#{section.number}.#{question.number}" } }
-                = inline_svg_tag('icons/arrow-down.svg', class: 'w-2 h-2 md:w-5 md:h-5 fill-current')
+                = inline_svg_tag('icons/arrow-down.svg', class: 'w-4 h-4 md:w-5 md:h-5 fill-current')
 
       .hidden{ data: { target: 'results.questionDetails', 'question-number': "#{section.number}.#{question.number}" }}
         .m-2.p-4.bg-grey-light-bg.rounded-lg.shadow-inner
-          .mx-10
-            %div{ class: "w-1/2"}
+          .text-xs.md:text-base.md:mx-10
+            %div
               .grid.grid-cols-3.mb-1
-                .mx-auto.font-bold Response
-                .mx-auto.font-bold Location
-                .mx-auto.font-bold Name
+                .text-left.font-bold Response
+                .text-left.font-bold Location
+                .text-left.font-bold Name
               - @locations.each do |location|
                 .grid.grid-cols-3.mb-1
-                  .m-auto
+                  .ml-6.my-auto
                     = render 'representative_response', answer_colour: representative_response_colour(location, question)
-                  .m-auto
+                  .text-left.my-auto
                     = location.representative.name
-                  .m-auto
+                  .text-left.my-auto
                     = location.name
             = render 'question_resources'
 
