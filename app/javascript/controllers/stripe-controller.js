@@ -5,12 +5,13 @@ import {loadStripe} from '@stripe/stripe-js';
 export default class extends Controller {
   static targets = ["autoredirect", "redirectButton"]
 
-  connect() {
-    // If the autodirect autoredirect target is on the page,
-    // automatically redirect.
-    if (this.autoredirectTarget) {
-      this.visitCheckout();
-    }
+  async connect() {
+    // We intentionally delay the user 2 seconds before the redirect
+    await new Promise(_ => setTimeout(_, 2000));
+
+    // If the autoredirect target is on the page,
+    // automatically redirect the user to the payment page.
+    if (this.hasAutoredirectTarget) { this.visitCheckout() }
   }
 
   async visitCheckout() {
