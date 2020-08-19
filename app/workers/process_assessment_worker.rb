@@ -60,6 +60,7 @@ class ProcessAssessmentWorker
             JOIN tick_values ON answers.answer_value_id = tick_values.id
             JOIN sections ON questions.section_id = sections.id
           WHERE sections.survey = 0
+            AND sections.organisation_type = #{Section.organisation_types[@assessment.organisation_type]}
             AND answers.answer_value_type = 'TickValue'
             AND submissions.assessment_id = #{@assessment.id}
           GROUP BY

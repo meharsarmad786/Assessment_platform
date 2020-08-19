@@ -1,6 +1,6 @@
 class DashboardController < ApplicationController
   def show
-    @self_assessments_sections = Section.representative.order(number: :asc)
+    @self_assessments_sections = Section.representative.business.order(number: :asc)
     begin
       # TODO: these could be just sample resources, or they could be a preview
       # of the actual resources for this user. Check which we want to use for
@@ -55,6 +55,7 @@ class DashboardController < ApplicationController
     # type organisation.
     if @organisation.school?
       @resources = Resource.sample('Education')
+      @self_assessments_sections = Section.representative.school.order(number: :asc)
     end
 
     @self_assessment_launched = @assessment&.in_state? :self_assessment_launched
@@ -85,12 +86,12 @@ class DashboardController < ApplicationController
     render 'dashboard/owners/self_assessment_closed' and return if @self_assessment_closed
 
     @employee_assessment_launched = @assessment&.in_state? :employee_assessment_launched
+    @employee_assessments_sections = Section.employee.where(organisation_type: @organisation.organisation_type).order(number: :asc)
 
     if @employee_assessment_launched
       @percentage_employees_submitted = @assessment.employee_assessments.submitted.count / @assessment.num_of_respondents.to_f
       @launch_date = @assessment.last_transition.created_at
       @new_magic_link_url = new_magic_link_url(current_user.owner_of)
-      @employee_assessments_sections = Section.employee.order(number: :asc)
     end
 
     render 'dashboard/owners/employee_assessment_launched' and return if @employee_assessment_launched
@@ -99,7 +100,6 @@ class DashboardController < ApplicationController
 
     @aggregated_answers = AggregatedAnswer.where(assessment_id: @assessment.id)
     @indicator_questions_overview = IndicatorQuestionsOverview.new @assessment
-    @employee_sections = Section.employee.order(number: :asc)
     render 'dashboard/owners/employee_assessment_closed' and return if @employee_assessment_closed
 
     @employee_assessment_processed = @assessment&.in_state? :employee_assessment_processed
