@@ -22,6 +22,26 @@ data) you can also bootstrap your DB:
 rake bootstrap
 ```
 
+### Stripe
+
+On payment, Stripe sends a webhook with the `checkout.session.completed` to the
+app. You need to configure stripe to send this webhook to the correct endpoint.
+
+Login to Stripe with the test account in 1Password.
+
+Go to Developers, then Webhooks.
+
+The Staging webhook should be pointing at `https://gec-assessment-staging.herokuapp.com/payments/success_webhook`
+
+TODO: We don't have a production environment at the moment, but it will need to
+be configured as well.
+
+Finally, you will need to add the webhook signing secret from the same page to
+the Rails credentials for the production/staging environment.
+```
+EDITOR=vim rails credentials:edit
+```
+
 ## Running the development server
 
 Login to the Stripe CLI using the test account in 1Password, then run:
