@@ -29,8 +29,7 @@ class OtpSecretsController < ApplicationController
         otp_secret: @otp_secret, last_otp_at: last_otp_at
       )
       redirect_to(
-        # Once payments are in, this should redirect to there.
-        root_path,
+        after_create_path,
         notice: 'Successfully configured two-factor authentication for your account'
       )
     else
@@ -45,4 +44,19 @@ class OtpSecretsController < ApplicationController
     end
   end
 
+
+  private
+
+  # Decide where to go once 2FA is enabled. If the assessment is a business,
+  # go to the custom filters part of the signup journey (Assessments#edit), or if
+  # it's a school go straight to the final check (Assessments#show).
+  def after_create_path
+    assessment = current_user.owner_of.current_assessment
+
+    if current_user.owner_of.business?
+      edit_assessment_path(assessment)
+    else
+      assessment_path(assessment)
+    end
+  end
 end

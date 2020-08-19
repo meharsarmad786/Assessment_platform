@@ -46,4 +46,8 @@ class Assessment < ApplicationRecord
       organisation.locations.size == submitted_assessments.size
     end
   end
+
+  def paid
+    !!paid_at
+  end
 end

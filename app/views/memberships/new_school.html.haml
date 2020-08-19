@@ -1,8 +1,8 @@
 .max-w-lg.lg:max-w-xl.mx-auto.text-center
   = render 'assessments/school_signup_header', current_step: 1
 
-  .text-xl.md:text-2xl.lg:text-3xl.font-bold.leading-tight.mb-4.md:mb-8.lg:mb-10
-    Membership for all educational settings is £150 per setting annually.
+  .text-xl.md:text-2xl.lg:text-3xl.font-bold.leading-tight.mb-4.md:mb-8.lg:mb-10 
+    Membership for all educational settings is £#{@price} per setting annually.
 
   .mx-auto.mb-3.text-sm.md:text-base{class: 'w-5/6'}
     How many staff do you have at your setting (including support staff)?

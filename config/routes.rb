@@ -61,6 +61,14 @@ Rails.application.routes.draw do
     end
   end
 
+  resources :payments, only: :new do
+    collection do
+      post 'create_checkout_session'
+      post 'success_webhook'
+      get  'success'
+    end
+  end
+
   devise_for :users, controllers: {
     confirmations: 'confirmations',
     invitations: 'invitations',

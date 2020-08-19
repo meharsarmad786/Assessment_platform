@@ -1,6 +1,4 @@
 class DashboardController < ApplicationController
-  before_action :authenticate_user!, only: :launch_assessment
-
   def show
     @self_assessments_sections = Section.representative.order(number: :asc)
     begin
@@ -46,6 +44,10 @@ class DashboardController < ApplicationController
       Rollbar.error 'User in an invalid state', user: current_user
       flash.now[:alert] = 'Sorry, your account is not valid, please contact support.'
       render 'show' and return
+    end
+
+    unless @assessment.paid
+      render 'dashboard/owners/assessment_unpaid' and return
     end
 
     # We already fetch some resources above for the logged-out sample, but at

@@ -1,0 +1,7 @@
+.text-xl.mb-8 Please wait while we redirect you to the payment page.
+
+.text-lg.mb-8 If you have been waiting more that 10 seconds click the button below.
+
+.button.green{ data: { controller: 'stripe', target: 'stripe.autoredirect' }}
+  %button#checkout-button{ data: { target: 'stripe.redirectButton', action: "stripe#visitCheckout", checkout_session_url: create_checkout_session_payments_path } }
+    Checkout
