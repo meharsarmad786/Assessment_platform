@@ -8,7 +8,6 @@ class OrganisationsController < ApplicationController
   # For organisation owners this is a chance to tell us a bit about their
   # organisation and some other information (e.g. whether they are female led).
   def edit
-    @total_sections = Section.where(survey: :representative).count
     if @organisation.business?
       @industries = Industry.names
     else
