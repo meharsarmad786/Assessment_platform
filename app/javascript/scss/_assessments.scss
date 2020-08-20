@@ -36,9 +36,18 @@ input[type='checkbox']:checked + .swanky-switch {
   div {
     // Magic number! Using 'left' positioning here rather than flex so that we
     // can animate the transition with a nice smooth sliding effect.
-    left: calc(100% - 2rem);
+    left: calc(100% - 1.5rem);
   }
 }
+
+@screen md {
+  input[type='checkbox']:checked + .swanky-switch {
+    div {
+      left: calc(100% - 2rem);
+    }
+  }
+}
+
 
 // For the purple radio buttons in the Employee Assessment Likert questions.
 .likert-inputs {
