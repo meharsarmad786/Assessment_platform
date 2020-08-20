@@ -26,7 +26,9 @@ Rails.application.routes.draw do
     resources :answers, only: [:create], module: 'employee_assessments'
   end
 
-  resources :organisations, only: [:edit, :update]
+  resources :organisations, only: [:edit, :update] do
+    get 'edit_permitted_domains', to: 'organisations/permitted_domains#edit'
+  end
 
   resources :assessments, only: [:edit, :update, :show] do
     member do
