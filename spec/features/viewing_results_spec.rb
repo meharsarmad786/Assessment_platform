@@ -52,9 +52,6 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
             select industry, from: 'organisation_industry'
             fill_in 'assessment[gender_pay_gap]', with: gender_pay_gap
             fill_in 'organisation[reason_for_signup]', with: reason_for_signup
-            choose 'assessment_female_led_true'
-            choose 'assessment_equal_leadership_true'
-            choose 'assessment_equal_management_true'
             click_button 'Confirm'
           end
 
