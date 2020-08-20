@@ -64,4 +64,8 @@ Rails.application.configure do
 
   # Set the minimum number of respondents allowed after filtering the results.
   config.minimum_granularity = (ENV["MINIMUM_GRANULARITY"].presence || 0).to_i
+
+  # Set the fixed cost of an assessment for a school.
+  # Defaults to £150 in pence.
+  config.fixed_school_price = (ENV["FIXED_SCHOOL_PRICE"].presence || 15000).to_i
 end

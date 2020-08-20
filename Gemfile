@@ -38,7 +38,11 @@ gem 'redcarpet'
 gem 'devise'
 # For inviting reps to complete Self-Assessments
 gem 'devise_invitable', '~> 2.0.0'
+# 2FA for admins & reps
+gem 'rotp'
+gem 'rqrcode'
 
+# For styling SVGs with CSS
 gem 'inline_svg'
 
 # GraphQL client, for DatoCMS
@@ -68,6 +72,9 @@ gem 'rack-mini-profiler'
 
 # A lil' better than the default cookie store for a few reasons.
 gem 'activerecord-session_store'
+
+# Stripe for payments
+gem 'stripe'
 
 group :development, :test do
   # Call 'byebug' anywhere in the code to stop execution and get a debugger console

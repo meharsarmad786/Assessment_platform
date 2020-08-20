@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_08_11_133451) do
+ActiveRecord::Schema.define(version: 2020_08_13_105038) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -66,6 +66,7 @@ ActiveRecord::Schema.define(version: 2020_08_11_133451) do
     t.boolean "equal_leadership"
     t.boolean "equal_management"
     t.integer "mark"
+    t.datetime "paid_at"
     t.index ["organisation_id"], name: "index_assessments_on_organisation_id"
   end
 
@@ -225,6 +226,9 @@ ActiveRecord::Schema.define(version: 2020_08_11_133451) do
     t.string "invited_by_type"
     t.bigint "invited_by_id"
     t.integer "invitations_count", default: 0
+    t.boolean "otp_enabled", default: false, null: false
+    t.string "otp_secret"
+    t.integer "last_otp_at"
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["invitation_token"], name: "index_users_on_invitation_token", unique: true

@@ -167,10 +167,9 @@ RSpec.feature "Adding representatives to an assessment", type: :feature , js: tr
         click_link 'Sign out'
         open_email(email, with_subject: "GEC Self-Assessment for #{second_location.name}")
         visit_in_email 'Follow this link'
-        expect(page).to have_content 'Log in'
         fill_in 'user_email', with: email
         fill_in 'user_password', with: 'password'
-        click_button 'Log in'
+        click_button 'Sign in'
         expect(page).to have_content "Welcome #{name}"
         expect(page).to have_content "#{location.name} Self-Assessment"
         expect(page).to have_content "#{second_location.name} Self-Assessment"

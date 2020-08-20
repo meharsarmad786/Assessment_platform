@@ -1,5 +1,7 @@
 class ApplicationController < ActionController::Base
   before_action :authenticate_with_balrog! if ENV["BALROG"]
+  before_action :authenticate_with_otp!
+  protect_from_forgery
 
   # Show rack-mini-profiler in review apps, or in any app if the current
   # user is a developer
@@ -11,6 +13,12 @@ class ApplicationController < ActionController::Base
 
 
   protected
+
+  # Ask a user to input a one-time password, if they have them enabled (i.e. if
+  # they are an admin) and haven't entered one in a while.
+  def authenticate_with_otp!
+    redirect_to one_time_password_path if current_user&.should_sign_in_with_2fa?
+  end
 
   # TODO: Might want to move all this employee stuff into a file.
 
@@ -39,5 +47,9 @@ class ApplicationController < ActionController::Base
   # So that Rollbar can report on either the user or the employee.
   def current_rollbar_user
     current_user || current_employee
+  end
+
+  def ensure_assessment_is_paid!
+    redirect_to root_path unless @assessment.paid
   end
 end

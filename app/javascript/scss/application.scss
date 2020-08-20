@@ -8,7 +8,7 @@
 }
 
 .button {
-  @apply inline-block px-4 py-3 my-1 rounded-md shadow-button-sm font-semibold text-sm;
+  @apply inline-block px-4 py-3 my-1 rounded-md shadow-button-sm font-semibold text-sm cursor-pointer;
   &.green {
     @apply bg-green text-white;
   }
@@ -27,6 +27,9 @@
   &.disabled {
     @apply text-opacity-50;
   }
+  .rainbow-layout & {
+    @apply bg-black text-white shadow-emboss-dark-bg;
+  }
 }
 
 @screen lg {
@@ -34,6 +37,11 @@
   .button {
     @apply shadow-button;
   }
+}
+
+// QR code
+.qr-code svg {
+  @apply mx-auto;
 }
 
 // For responsive embedded videos.
@@ -65,11 +73,15 @@
 
 .devise-form {
   .field {
-    @apply mb-4 mx-4;
+    @apply mb-4 leading-tight;
   }
 
-  input:not(.button) {
-    @apply p-2 shadow-inner rounded-md w-full;
+  label {
+    @apply font-semibold mb-1;
+  }
+
+  input[type="text"], input[type="password"], input[type="email"] {
+    @apply p-2 shadow-inner rounded-md w-full my-1;
   }
 
   .rainbow-layout & {
@@ -104,6 +116,10 @@
 
 .bg-gradient-blue {
   background-image: linear-gradient(#a2dbe8, #50c2dc);
+}
+
+.bg-gradient-purple {
+  background-image: linear-gradient(#9f74d9, #674792);
 }
 
 // For the engagement thermometer on the launched assessment dashboard.

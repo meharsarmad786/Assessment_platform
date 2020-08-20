@@ -123,4 +123,12 @@ Rails.application.configure do
 
   # Set the minimum number of respondents allowed after filtering the results.
   config.minimum_granularity = (ENV["MINIMUM_GRANULARITY"].presence || 6).to_i
+
+  # Set the fixed cost of an assessment for a school.
+  # Defaults to £150 in pence.
+  config.fixed_school_price = (ENV["FIXED_SCHOOL_PRICE"].presence || 15000).to_i
+
+  # In production environments, you can use production Stripe keys by
+  # setting an environment variable (to 'live')
+  config.stripe_environment = ENV['STRIPE_ENVIRONMENT'].presence&.to_sym || :test
 end

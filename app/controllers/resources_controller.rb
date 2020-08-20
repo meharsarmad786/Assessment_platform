@@ -3,12 +3,19 @@ class ResourcesController < ApplicationController
   before_action :authenticate_user!
 
   def index
-    unless current_user.owner_of
+    organisation = current_user.owner_of
+
+    unless organisation
       redirect_to root_path, alert: 'You must be signed in as an organisation owner to view resources'
       return
     end
 
-    if current_user.owner_of.business?
+    unless organisation.current_assessment.paid
+      redirect_to root_path, alert: 'You must have paid for an assessment to view resources'
+      return
+    end
+
+    if organisation.business?
       @resources = Resource.all('Business')
     else
       @resources = Resource.all('Education')

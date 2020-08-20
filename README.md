@@ -1,6 +1,19 @@
 # README
 
+## Requirements
+
+* Rails 6
+* Ruby 2.7.1
+* [Stripe CLI](https://stripe.com/docs/stripe-cli)
+* A copy of `config/credentials/development.key` and `config/master.key` from
+  a developer.
+
 ## Getting started
+
+You don't need a `.env` file for this platform; there are defaults configured
+within the app, and otherwise everything is in encrypted credentials. But
+we do use environment variables on Heroku. You can find out about all the
+available environment variables inside `app.json`.
 
 ```
 bundle
@@ -13,4 +26,61 @@ data) you can also bootstrap your DB:
 
 ```
 rake bootstrap
+```
+
+## Deploying to a phresh environment
+
+1. Create a new Heroku app in the assessment-platform pipeline
+2. Add the required addons (see `app.json` for a list)
+3. Set up your environment variables as per `app.json`.
+4. Deploy the code!
+5. Run `rails bootstrap` on the new environment to set it up.
+6. Configure the Heroku Scheduler tasks. Copy from another environment; it's
+   the session trimmer. Configure this after first deploy so it correctly
+   uses hobby dynos (if necessary), otherwise it defaults to expensive
+   Standard-1X.
+
+You'll also need to set up a Stripe account, webhook etc.
+
+### Stripe
+
+On payment, Stripe sends a webhook with the `checkout.session.completed` to the
+app. You need to configure stripe to send this webhook to the correct endpoint.
+
+Login to Stripe with the test account in 1Password.
+
+Go to Developers, then Webhooks.
+
+The Staging webhook should be pointing at `https://gec-assessment-staging.herokuapp.com/payments/success_webhook`
+
+TODO: We don't have a production environment at the moment, but it will need to
+be configured as well.
+
+Finally, you will need to add the webhook signing secret from the same page to
+the Rails credentials for the production/staging environment.
+```
+EDITOR=vim rails credentials:edit
+```
+
+## Running the development server
+
+Login to the Stripe CLI using the test account in 1Password, then run:
+
+```
+stripe listen --forward-to localhost:5000/payments/success_webhook
+```
+
+This will give you webhook signing secret. This secret should be in the Rails
+dev credentials, and if it's not already there you'll need to add it.
+
+Then in a separate terminal run:
+
+```
+heroku local
+```
+
+## Running tests
+
+```
+bundle exec rspec
 ```

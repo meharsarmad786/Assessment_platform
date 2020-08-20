@@ -18,13 +18,18 @@
           .ml-auto= t("progress_value.chosen_option.#{option}")
 
     - @questions.each do |question|
-      .md:flex.items-center.bg-white.rounded-lg.px-2.md:px-6.py-2.mb-2.md:my-4.shadow-emboss
-        %p.w-full.text-sm.md:text-base.font-medium.leading-tight{:class => "md:w-3/5 lg:w-3/4"}= question.title
-        .flex.items-center.justify-end.pt-3.md:pt-0.w-full{:class => "md:w-2/5 lg:w-1/4"}
-          - ProgressValue.chosen_options.each do |option, value|
-            .text-center.md:w-auto.md:ml-auto{class: 'w-1/4'}
-              .-mx-1.text-xs.text-grey.mb-1.md:hidden= t("progress_value.chosen_option.#{option}")
-              = render "radio_button", i: question.id, value: option, selected: question.answer_value == value
+      - case question.response_type
+      - when 'tick'
+        = render 'employee_assessments/sections/tick_question', question: question
+
+      - when 'progress'
+        .md:flex.items-center.bg-white.rounded-lg.px-2.md:px-6.py-2.mb-2.md:my-4.shadow-emboss
+          %p.w-full.text-sm.md:text-base.font-medium.leading-tight{:class => "md:w-3/5 lg:w-3/4"}= question.title
+          .flex.items-center.justify-end.pt-3.md:pt-0.w-full{:class => "md:w-2/5 lg:w-1/4"}
+            - ProgressValue.chosen_options.each do |option, value|
+              .text-center.md:w-auto.md:ml-auto{class: 'w-1/4'}
+                .-mx-1.text-xs.text-grey.mb-1.md:hidden= t("progress_value.chosen_option.#{option}")
+                = render "radio_button", i: question.id, value: option, selected: question.progress_value == value
 
     .flex.justify-between.py-5
       = render 'components/save_progress_button'
