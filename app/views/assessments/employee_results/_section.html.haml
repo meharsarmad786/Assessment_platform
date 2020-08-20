@@ -7,8 +7,8 @@
         = section.title
 
         .flex
-          = render 'assessments/section_flag', do_now: true, count: @indicator_questions_overview.flagged_as(section, :do_now)
-          = render 'assessments/section_flag', do_now: false, count: @indicator_questions_overview.flagged_as(section, :do_next)
+          = render 'assessments/shared/results/section_flag', do_now: true, count: @indicator_questions_overview.flagged_as(section, :do_now)
+          = render 'assessments/shared/results/section_flag', do_now: false, count: @indicator_questions_overview.flagged_as(section, :do_next)
 
     .flex.items-center
       -# Philip asked this dot to be hidden for the demo
@@ -32,6 +32,6 @@
           Not super happy with this section.questions.tick being used twice,
           and doing another `where`. Buuuut maybe this will be able to be moved
           to a controller when expanding a section becomes an AJAX request? 😇
-        = render 'tick_questions',
+        = render 'assessments/shared/results/tick_questions',
                  questions: section.questions.tick,
                  table: TickboxPivotTable.new(@aggregated_answers.where(question: section.questions.tick))

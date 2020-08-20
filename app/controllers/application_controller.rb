@@ -17,9 +17,7 @@ class ApplicationController < ActionController::Base
   # Ask a user to input a one-time password, if they have them enabled (i.e. if
   # they are an admin) and haven't entered one in a while.
   def authenticate_with_otp!
-    if current_user&.otp_enabled? && current_user.last_otp_at && current_user.last_otp_at < 6.hours.ago.to_i
-      redirect_to one_time_password_path and return
-    end
+    redirect_to one_time_password_path if current_user&.should_sign_in_with_2fa?
   end
 
   # TODO: Might want to move all this employee stuff into a file.

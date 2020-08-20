@@ -10,5 +10,5 @@
         %td.text-xs.md:text-base= option
         - questions.each do |question|
           %td{id: "test-question-#{question.id}-option-#{index}"}
-            = render 'tick_bar', percentage: table.percentage_for(option, question)*100
+            = render 'assessments/shared/results/tick_bar', percentage: table.percentage_for(option, question)*100
 

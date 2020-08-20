@@ -1,16 +1,15 @@
 require 'rails_helper'
 
 RSpec.describe 'Answering tickbox questions' do
-  let!(:submission) { create :submission, :employee }
 
   context 'as an employee' do
-    let(:email) { FFaker::Internet.email }
     let(:assessment) { create(:assessment) }
-    let(:organisation) { assessment.organisation }
-    let!(:section) { create(:section, :tick, number: 1)}
+    let!(:section) { create(:section, :tick, :employee_survey, number: 1)}
+    let!(:submission) { create :submission, :employee }
+    let(:email) { FFaker::Internet.email }
+    let(:token) { MagicLink.for(email, assessment.organisation) }
 
     it 'saves your answers' do
-      token = MagicLink.for(email, organisation)
       visit employees_sign_in_path(token: token)
       click_link "Let's do this!"
       option = section.questions.first.options.first
@@ -18,7 +17,21 @@ RSpec.describe 'Answering tickbox questions' do
       click_button 'Save progress'
       expect(page).to have_checked_field(option)
     end
+  end
 
+  context 'as a representative' do
+    let(:assessment) { create(:assessment, :self_assessment_launched) }
+    let!(:section) { create(:section, :tick, :representative_survey,  number: 1)}
+
+    it 'saves your answers' do
+      sign_in assessment.organisation.owner
+      visit '/'
+      click_link 'Complete self-assessment'
+      option = section.questions.first.options.first
+      check option
+      click_button 'Save progress'
+      expect(page).to have_checked_field(option)
+    end
   end
 
 end
