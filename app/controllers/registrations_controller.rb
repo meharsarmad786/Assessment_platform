@@ -52,7 +52,15 @@ class RegistrationsController < Devise::RegistrationsController
         return
       end
 
-      @organisation = resource.build_owner_of(name: params[:organisation_name], organisation_type: params[:organisation_type])
+      # Parse the user's email address to add it to the permitted domains for the
+      # organisation.
+      parsed_email = Mail::Address.new(resource.email)
+
+      @organisation = resource.build_owner_of(
+        name: params[:organisation_name],
+        organisation_type: params[:organisation_type],
+        permitted_domains: parsed_email.domain)
+
       @organisation.save!
 
       @assessment = @organisation.assessments.create!(num_of_respondents: @num_of_respondents)
