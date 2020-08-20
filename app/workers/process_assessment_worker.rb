@@ -42,6 +42,8 @@ class ProcessAssessmentWorker
             questions.id as question_id,
             (jsonb_each(tick_values.options)).key AS option,
             (jsonb_each(tick_values.options)).value AS value,
+            locations.id AS location_id,
+            departments.id AS department_id,
             employee_assessments.gender,
             employee_assessments.sex,
             employee_assessments.ethnic_group,
@@ -59,18 +61,22 @@ class ProcessAssessmentWorker
             JOIN questions ON answers.question_id = questions.id
             JOIN tick_values ON answers.answer_value_id = tick_values.id
             JOIN sections ON questions.section_id = sections.id
+            LEFT JOIN locations ON submissions.location_id = locations.id
+            LEFT JOIN departments ON submissions.department_id = departments.id
           WHERE sections.survey = 0
             AND answers.answer_value_type = 'TickValue'
             AND submissions.assessment_id = #{@assessment.id}
           GROUP BY
-            submissions.assessment_id, questions.id, option, value, gender,
-            sex, ethnic_group, sexuality, religion, parental_status,
-            disability, belief_in_equal_opportunities
+            submissions.assessment_id, questions.id, option, value,
+            locations.id, departments.id, gender, sex, ethnic_group, sexuality,
+            religion, parental_status, disability, belief_in_equal_opportunities
         ),
         percentages AS (
           SELECT
             assessment_id,
             question_id,
+            location_id,
+            department_id,
             gender,
             sex,
             ethnic_group,
@@ -85,19 +91,22 @@ class ProcessAssessmentWorker
           FROM
             results
           GROUP BY
-            assessment_id, question_id, option, gender, sex, ethnic_group,
-            sexuality, religion, parental_status, disability,
-            belief_in_equal_opportunities
+            assessment_id, question_id, option, location_id, department_id,
+            gender, sex, ethnic_group, sexuality, religion, parental_status,
+            disability, belief_in_equal_opportunities
         )
       INSERT INTO aggregated_answers (
-        assessment_id, question_id, answer_value_chosen_option, gender, sex,
-        ethnic_group, sexuality, religion, parental_status, disability,
-        belief_in_equal_opportunities, num_of_responses
+        assessment_id, question_id, answer_value_chosen_option, location_id,
+        department_id, gender, sex, ethnic_group, sexuality, religion,
+        parental_status, disability, belief_in_equal_opportunities,
+        num_of_responses
       )
       SELECT
         assessment_id,
         question_id,
         jsonb_object_agg(option, value) AS answer_value_chosen_option,
+        location_id,
+        department_id,
         gender,
         sex,
         ethnic_group,
@@ -110,8 +119,9 @@ class ProcessAssessmentWorker
       FROM
         percentages
       GROUP BY
-        assessment_id, question_id, gender, sex, ethnic_group, sexuality,
-        religion, parental_status, disability, belief_in_equal_opportunities
+        assessment_id, question_id, location_id, department_id, gender, sex,
+        ethnic_group, sexuality, religion, parental_status, disability,
+        belief_in_equal_opportunities
     SQL
 
     ActiveRecord::Base.connection.execute(query)
@@ -121,13 +131,15 @@ class ProcessAssessmentWorker
     # Create a load of AggregatedAnswers
     query = <<~SQL.squish
       INSERT INTO aggregated_answers ( assessment_id, question_id,
-        answer_value_chosen_option, gender, sex, ethnic_group, sexuality,
-        religion, parental_status, disability, belief_in_equal_opportunities,
-        num_of_responses )
+        answer_value_chosen_option, location_id, department_id, gender, sex,
+        ethnic_group, sexuality, religion, parental_status, disability,
+        belief_in_equal_opportunities, num_of_responses )
       SELECT
         submissions.assessment_id,
-        questions.id as question_id,
-        to_jsonb(likert_values.chosen_option) as answer_value_value,
+        questions.id AS question_id,
+        to_jsonb(likert_values.chosen_option) AS answer_value_value,
+        locations.id AS location_id,
+        departments.id AS department_id,
         employee_assessments.gender,
         employee_assessments.sex,
         employee_assessments.ethnic_group,
@@ -136,13 +148,15 @@ class ProcessAssessmentWorker
         employee_assessments.parental_status,
         employee_assessments.disability,
         employee_assessments.belief_in_equal_opportunities,
-        COUNT(*) as num_of_responses
+        COUNT(*) AS num_of_responses
       FROM submissions
       JOIN employee_assessments ON submissions.result_id = employee_assessments.id
       JOIN answers ON submissions.id = answers.submission_id
       JOIN questions ON answers.question_id = questions.id
       JOIN likert_values ON answers.answer_value_id = likert_values.id
       JOIN sections ON questions.section_id = sections.id
+      LEFT JOIN locations ON submissions.location_id = locations.id
+      LEFT JOIN departments ON submissions.department_id = departments.id
       WHERE sections.survey = 0
       AND submissions.submitted_at IS NOT NULL
       AND submissions.assessment_id = #{@assessment.id}
@@ -151,6 +165,8 @@ class ProcessAssessmentWorker
         submissions.assessment_id,
         questions.id,
         likert_values.chosen_option,
+        locations.id,
+        departments.id,
         employee_assessments.gender,
         employee_assessments.sex,
         employee_assessments.ethnic_group,
