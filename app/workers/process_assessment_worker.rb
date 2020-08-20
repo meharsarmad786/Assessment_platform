@@ -64,6 +64,7 @@ class ProcessAssessmentWorker
             LEFT JOIN locations ON submissions.location_id = locations.id
             LEFT JOIN departments ON submissions.department_id = departments.id
           WHERE sections.survey = 0
+            AND sections.organisation_type = #{Section.organisation_types[@assessment.organisation_type]}
             AND answers.answer_value_type = 'TickValue'
             AND submissions.assessment_id = #{@assessment.id}
           GROUP BY

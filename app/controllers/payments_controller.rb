@@ -10,8 +10,6 @@ class PaymentsController < ApplicationController
   # Creates a Checkout session in Stripe and renders the `new` page which
   # immediately redirects users to a Stripe checkout page.
   def create_checkout_session
-    Stripe.api_key = Rails.application.credentials.stripe[:secret_key]
-
     organisation_type = current_user.owner_of.organisation_type
     if organisation_type == 'business'
       # If the organisation is a business, use the PriceCalculator.
@@ -41,13 +39,13 @@ class PaymentsController < ApplicationController
 
     render json: { 
       session: session,
-      public_key: Rails.application.credentials.stripe[:public_key]
+      public_key: Rails.application.credentials.stripe[:public_key][Rails.application.config.stripe_environment]
     }
   end
 
   # After sucessful payment, the assessment's paid attribute is updated
   def success_webhook
-    endpoint_secret = Rails.application.credentials.stripe[:webhook_key]
+    endpoint_secret = Rails.application.credentials.stripe[:webhook_key][Rails.application.config.stripe_environment]
     payload = request.body.read
     sig_header = request.headers['Stripe-Signature']
     begin

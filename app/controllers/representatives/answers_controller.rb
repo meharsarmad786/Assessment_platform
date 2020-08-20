@@ -9,7 +9,8 @@ class Representatives::AnswersController < ApplicationController
   def create
     self_assessment = current_user.self_assessments.find params[:self_assessment_id]
     submission = self_assessment.submission
-    section = Section.representative.find_by(number: params[:section_number])
+    sections = Section.representative.where(organisation_type: submission.assessment.organisation_type)
+    section = sections.find_by(number: params[:section_number])
 
     # Note; this isn't in a transaction because we actually want to save
     # answers even if they don't all save e.g. if they miss one.
@@ -57,7 +58,7 @@ class Representatives::AnswersController < ApplicationController
       # first incomplete one.
       # TODO: Confirm this behaviour is OK even if the user just clicked
       # 'Save progress'
-      next_section = Section.employee.find_by(number: section.number + 1) || submission.first_incomplete_section
+      next_section = sections.find_by(number: section.number + 1) || submission.first_incomplete_section
       redirect_to self_assessment_section_path(self_assessment, next_section.number) 
     end
   end

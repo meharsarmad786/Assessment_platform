@@ -3,6 +3,7 @@ class Section < ApplicationRecord
   has_many :answers, through: :questions
 
   enum survey: { employee: 0, representative: 1 }
+  enum organisation_type: { business: 0, school: 1 }
 
-  validates_uniqueness_of :number, scope: :survey
+  validates_uniqueness_of :number, scope: [:survey, :organisation_type]
 end

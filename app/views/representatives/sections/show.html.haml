@@ -1,5 +1,5 @@
 - content_for :page_title do
-  Employer 
+  #{@organisation_type == 'business' ? 'Employer' : 'Champion'}
   %br
   self assessment
 
