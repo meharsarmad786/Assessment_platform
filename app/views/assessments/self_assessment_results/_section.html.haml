@@ -58,19 +58,9 @@
               %div.ml-1.md:ml-8.w-4.md:w-6
 
       - if @representatives.any?
-        .hidden.px-1.md:px-4.pb-4{ data: { target: 'results.questionDetails', 'question-number': "#{section.number}.#{question.number}" }}
-          = render 'representatives', question: question
+        .hidden.mx-1.md:mx-4.mb-4.p-2.md:p-8.lg:p-10.bg-grey-light-bg.rounded-lg.shadow-inner-lg{ data: { target: 'results.questionDetails', 'question-number': "#{section.number}.#{question.number}" }}
+          .mb-2.md:mb-4.lg:mb-8
+            = render 'representatives', question: question
 
+          = render 'recommended_resources', question: question
 
-          .ml-6.md:ml-8.my-2.md:flex.items-center.p-3
-            %div.mb-3.md:m-0{class: 'md:w-1/3'}
-              %p.text-xs.md:text-sm.lg:text-base.text-black.font-semibold.pr-2.md:pr-3.lg:pr-4
-                There is a recommended resource for this question that would be worth looking at
-            %div{class: 'md:w-2/3'}
-              #results-recommended-resources-grid.gap-2.md:gap-3.grid.md:grid-cols-3
-                - if question.resource_one && @resources.find{|r| r.title.include? question.resource_one}
-                  = render 'assessments/shared/results/resource', resource: @resources.find{|r| r.title.include? question.resource_one}
-                - if question.resource_two && @resources.find{|r| r.title.include? question.resource_two}
-                  = render 'assessments/shared/results/resource', resource: @resources.find{|r| r.title.include? question.resource_two}
-                - if question.resource_three && @resources.find{|r| r.title.include? question.resource_three}
-                  = render 'assessments/shared/results/resource', resource: @resources.find{|r| r.title.include? question.resource_three}
