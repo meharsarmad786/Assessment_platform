@@ -39,3 +39,7 @@
     .actions
       = link_to "Back", :back, class: 'button black'
       = f.submit "Update", class: 'button green'
+
+      %p.my-4
+        Unhappy?
+        = mail_to 'cat@thegec.org', "Get in touch to cancel your account", subject: "I'd like to cancel my account", class: 'underline'
