@@ -19,7 +19,6 @@ class QuestionImporter
 
         if !current_section || row['section_number'] != current_section.number
           # Quite important that the sections are all in order in the CSVs...
-          current_section_questions = []
           current_section = Section.find_or_create_by!(
             organisation_type: Section.organisation_types[row['organisation_type']],
             number: row['section_number'],
