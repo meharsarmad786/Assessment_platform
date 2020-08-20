@@ -17,6 +17,7 @@ class Representatives::SectionsController < ApplicationController
         LEFT JOIN answers ON answers.question_id = questions.id AND answers.submission_id = #{@self_assessment.submission.id}
         WHERE sections.survey = 1
         GROUP BY sections.id
+        ORDER BY sections.number
       ) sections
     SQL
     )
@@ -24,16 +25,31 @@ class Representatives::SectionsController < ApplicationController
     @current_section = Section.representative.find_by!(number: params[:number])
 
     @questions = @current_section.questions.select <<~SQL.squish
-      id, title,
-      (
-        SELECT
-          chosen_option
-        FROM answers
-        JOIN progress_values ON answers.answer_value_id = progress_values.id
-        WHERE
-          question_id = questions.id AND
-          submission_id = #{@self_assessment.submission.id}
-      ) AS answer_value
+      questions.*,
+      CASE
+        WHEN questions.response_type = #{Question.response_types['progress']} THEN
+          (
+            SELECT
+              chosen_option
+            FROM answers
+            JOIN progress_values ON answers.answer_value_id = progress_values.id
+            WHERE
+              question_id = questions.id AND
+              submission_id = #{@self_assessment.submission.id}
+          )
+      END as progress_value,
+      CASE
+        WHEN questions.response_type = #{Question.response_types['tick']} THEN
+          (
+            SELECT
+              tick_values.options
+            FROM answers
+            JOIN tick_values ON answers.answer_value_id = tick_values.id
+            WHERE
+              question_id = questions.id AND
+              submission_id = #{@self_assessment.submission.id}
+          )
+      END AS tick_value
     SQL
   end
 end
