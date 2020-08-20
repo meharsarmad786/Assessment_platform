@@ -6,10 +6,11 @@ export default class extends Controller {
   static targets = ["autoredirect", "redirectButton"]
 
   connect() {
-    // If the autodirect autoredirect target is on the page,
-    // automatically redirect.
-    if (this.autoredirectTarget) {
-      this.visitCheckout();
+    // If the autoredirect target is on the page,
+    // automatically redirect the user to the payment page.
+    if (this.hasAutoredirectTarget) {
+      // We intentionally delay the user 2 seconds before the redirect.
+      setTimeout(() => this.visitCheckout(), 2000)
     }
   }
 

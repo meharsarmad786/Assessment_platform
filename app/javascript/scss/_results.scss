@@ -1,7 +1,7 @@
 .results {
 
   // Modifier for expanded results sections
-  .expanded {
+  .section-expanded {
     .results-section-header {
       @apply text-black;
 
@@ -13,6 +13,29 @@
         // Flip the arrow
         transform: scaleY(-1);
         @apply text-black;
+      }
+    }
+
+    // Modifier for expanded results of a question
+    .question-expanded {
+      .results-question-header {
+        @apply text-black;
+
+        .question-title {
+          @apply font-bold;
+        }
+
+        .question-number {
+          @apply bg-black border-black text-white;
+        }
+
+        .expand-button {
+          button {
+            // Flip the arrow
+            transform: scaleY(-1);
+            @apply text-black border-black;
+          }
+        }
       }
     }
   }

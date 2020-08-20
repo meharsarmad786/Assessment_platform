@@ -13,14 +13,13 @@ class Representatives::AnswersController < ApplicationController
 
     # Note; this isn't in a transaction because we actually want to save
     # answers even if they don't all save e.g. if they miss one.
-    (params[:answers] || {}).each do |question_id, answer_value|
+    (params[:answers] || {}).each do |question_id, answer|
       question = section.questions.find question_id
       current_answer = submission.answers.find_or_initialize_by(
         question: question
       )
 
-      current_answer.answer_value&.destroy
-      current_answer.answer_value = ProgressValue.create(chosen_option: answer_value)
+      create_value_for! question, answer, current_answer
 
       # TODO: One day we probably need to handle these errors properly, but
       # for now we'll just silently ignore it because you have to complete
@@ -61,6 +60,33 @@ class Representatives::AnswersController < ApplicationController
       next_section = Section.employee.find_by(number: section.number + 1) || submission.first_incomplete_section
       redirect_to self_assessment_section_path(self_assessment, next_section.number) 
     end
+  end
+
+  private
+
+  # Create the right type of AnswerValue for the question answer submitted,
+  # e.g. for a likert question handle saving what the user chose, for a tick
+  # question handle saving all the options they chose, etc.
+  def create_value_for!(question, answer_params, answer)
+    case question.response_type
+    when 'progress'
+      create_progress_value_for! answer_params, answer
+    when 'tick'
+      create_tick_value_for! question, answer_params, answer
+    end
+  end
+
+  def create_progress_value_for!(answer_params, answer)
+    answer.answer_value&.destroy
+    answer.answer_value = ProgressValue.create(chosen_option: answer_params)
+  end
+
+  def create_tick_value_for!(question, answer_params, answer)
+    # Always delete the existing answer, because an empty submission means
+    # nothing is checked, that counts as an answer. TODO we might not be
+    # happy with this fact, but solving right now is out of scope.
+    answer.answer_value&.destroy
+    answer.answer_value = TickValue.from_submitted_options(question, answer_params['options'])
   end
 
 end

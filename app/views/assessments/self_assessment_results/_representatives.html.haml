@@ -1,0 +1,16 @@
+.p-2.md:p-4.bg-grey-light-bg.rounded-lg.shadow-inner-lg
+  .text-xs.md:text-base.md:mx-10
+    .bg-white.rounded-lg.shadow-emboss.p-2.md:p-4
+      .grid.grid-cols-5.mb-1.font-semibold.text-xs
+        .col-span-1
+        .col-span-2 Name
+        .col-span-2 Location
+      - @locations.each do |location|
+        .grid.grid-cols-5.mb-1.font-bold.text-black.border-dotted.border-b-2{id: "js-test-location_id-#{location.id}"}
+          .col-span-1.p-1
+            = render 'representative_response', answer_colour: representative_response_colour(location, question)
+          .col-span-2.my-auto
+            = location.representative.name
+          .col-span-2.my-auto
+            = location.name
+
