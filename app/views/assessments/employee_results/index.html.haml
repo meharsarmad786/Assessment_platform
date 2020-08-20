@@ -32,15 +32,17 @@
             = form_with url: assessment_employee_results_path(@assessment.id), method: :get, local: true do
               .my-8.lg:flex
                 .lg:mr-8{class: 'lg:w-1/2'}
-                  = render 'filter_section', type: 'gender', title: 'Gender'
-                  = render 'filter_section', type: 'sex', title: 'Sex'
-                  = render 'filter_section', type: 'ethnic_group', title: 'Ethnic Group'
-                  = render 'filter_section', type: 'sexuality', title: 'Sexuality'
+                  = render 'organisation_filter_section', options: @locations, type: 'location', title: 'Location'
+                  = render 'demographic_filter_section', type: 'gender', title: 'Gender'
+                  = render 'demographic_filter_section', type: 'sex', title: 'Sex'
+                  = render 'demographic_filter_section', type: 'ethnic_group', title: 'Ethnic Group'
+                  = render 'demographic_filter_section', type: 'sexuality', title: 'Sexuality'
                 .lg:ml-8{class: 'lg:w-1/2'}
-                  = render 'filter_section', type: 'religion', title: 'Religion'
-                  = render 'filter_section', type: 'parental_status', title: 'Parental Status'
-                  = render 'filter_section', type: 'disability', title: 'Disability'
-                  = render 'filter_section', type: 'belief_in_equal_opportunities', title: 'Belief in Equal Opportunities'
+                  = render 'organisation_filter_section', options: @departments, type: 'department', title: 'Department'
+                  = render 'demographic_filter_section', type: 'religion', title: 'Religion'
+                  = render 'demographic_filter_section', type: 'parental_status', title: 'Parental Status'
+                  = render 'demographic_filter_section', type: 'disability', title: 'Disability'
+                  = render 'demographic_filter_section', type: 'belief_in_equal_opportunities', title: 'Belief in Equal Opportunities'
 
               = button_tag class: "button capitalize mt-4 lg:mb-4 py-4 px-5 block mx-auto shadow-none green disabled:bg-grey-light text-white", disabled: true, data: { target: 'filters.submit' } do
                 Filter results
