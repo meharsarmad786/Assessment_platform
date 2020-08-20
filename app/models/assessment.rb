@@ -51,4 +51,5 @@ class Assessment < ApplicationRecord
   def paid
     !!paid_at
   end
+
 end

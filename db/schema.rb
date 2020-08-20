@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_08_19_120124) do
+ActiveRecord::Schema.define(version: 2020_08_20_163009) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -135,6 +135,7 @@ ActiveRecord::Schema.define(version: 2020_08_19_120124) do
     t.string "website"
     t.string "cluster_chain_or_mat"
     t.integer "student_body_makeup"
+    t.string "permitted_domains", null: false
     t.index ["owner_id"], name: "index_organisations_on_owner_id"
   end
 

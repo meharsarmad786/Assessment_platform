@@ -8,7 +8,7 @@ RSpec.describe 'Signing in with a magic link' do
 
   let(:assessment) { create(:assessment) }
   let(:organisation) { assessment.organisation }
-  let(:domain) { organisation.domain }
+  let(:domain) { organisation.permitted_domains }
 
   context 'with a work email' do
     let(:email) { FFaker::Internet.email.gsub(/@.+$/, "@#{domain}") }
@@ -53,7 +53,7 @@ RSpec.describe 'Signing in with a magic link' do
       visit new_magic_link_path(organisation)
       fill_in 'email', with: email
       click_button 'Send me a link'
-      expect(page).to have_text("Sorry, your email address does not match")
+      expect(page).to have_text("You need an organisational email address in order to complete this assessment")
       # This isn't the _greatest_ way of testing an email isn't sent, but
       # I think it'll do for now, as this is just a safety check.
       expect {

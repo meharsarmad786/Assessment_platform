@@ -12,8 +12,8 @@ class MagicLinksController < ApplicationController
     parsed_email = Mail::Address.new(@email)
     domain = parsed_email.domain
 
-    unless domain == @organisation.domain
-      flash.now[:alert] = 'Sorry, your email address does not match the organisation owner'
+    unless @organisation.permitted_domains.include? domain
+      flash.now[:alert] = 'You need an organisational email address in order to complete this assessment'
       render :new
       return
     end
