@@ -167,7 +167,7 @@ ActiveRecord::Schema.define(version: 2020_08_19_120124) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.integer "organisation_type", null: false
-    t.index ["number", "organisation_type"], name: "index_sections_on_number_and_organisation_type"
+    t.index ["number", "organisation_type", "survey"], name: "index_sections_on_number_and_organisation_type_and_survey"
   end
 
   create_table "self_assessments", force: :cascade do |t|
