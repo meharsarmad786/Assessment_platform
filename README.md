@@ -28,6 +28,20 @@ data) you can also bootstrap your DB:
 rake bootstrap
 ```
 
+## Deploying to a phresh environment
+
+1. Create a new Heroku app in the assessment-platform pipeline
+2. Add the required addons (see `app.json` for a list)
+3. Set up your environment variables as per `app.json`.
+4. Deploy the code!
+5. Run `rails bootstrap` on the new environment to set it up.
+6. Configure the Heroku Scheduler tasks. Copy from another environment; it's
+   the session trimmer. Configure this after first deploy so it correctly
+   uses hobby dynos (if necessary), otherwise it defaults to expensive
+   Standard-1X.
+
+You'll also need to set up a Stripe account, webhook etc.
+
 ### Stripe
 
 On payment, Stripe sends a webhook with the `checkout.session.completed` to the
