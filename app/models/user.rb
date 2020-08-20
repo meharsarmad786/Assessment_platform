@@ -31,4 +31,8 @@ class User < ApplicationRecord
     organisation.representatives.include?(self) ||
       organisation.representatives.none? && owner_of == organisation
   end
+
+  def should_sign_in_with_2fa?
+    otp_enabled? && last_otp_at && last_otp_at < 6.hours.ago.to_i
+  end
 end
