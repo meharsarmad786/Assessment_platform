@@ -38,7 +38,7 @@
 
             .w-5.md:w-8.ml-1.md:ml-2
               .question-number.w-5.h-5.md:w-8.md:h-8.text-center.rounded-full.text-xs.md:text-sm.border-1.border-grey.border.solid.flex.items-center.justify-center.font-number #{section.number}.#{question.number}
-            %p.question-title.mr-3.ml-2.md:ml-3.md:mr-8.text-xs.md:text-base
+            %p.question-title.mr-3.ml-2.md:ml-3.md:mr-8.text-xs.md:text-base.leading-tight
               = question.title
 
           .flex.h-full
@@ -50,7 +50,7 @@
                           score: @self_assessment_overview.question_score_for(question, enum_value)
 
             - if @representatives.any?
-              .expand-button.ml-1.md:ml-8.-mr-1
+              .expand-button.ml-1.md:ml-8.md:-mr-1
                 %button.w-5.h-5.md:w-8.md:h-8.text-grey-light.rounded-full.border-solid.md:border-2.flex.items-center.justify-center.ml-1{ aria: { label: 'Expand single question' }, data: {action: 'click->results#expandQuestionDetails', 'question-number': "#{section.number}.#{question.number}" }, id: 'js-test-reveal-representatives' }
                   = inline_svg_tag('icons/arrow-down.svg', class: 'w-4 h-4 md:w-4 md:h-4 fill-current')
             - else
@@ -60,19 +60,5 @@
 
       - if @representatives.any?
         .hidden.px-1.md:px-4.pb-4{ data: { target: 'results.questionDetails', 'question-number': "#{section.number}.#{question.number}" }}
-          .p-4.bg-grey-light-bg.rounded-lg.shadow-inner
-            .text-xs.md:text-base.md:mx-10
-              %div
-                .grid.grid-cols-3.mb-1
-                  .text-left.font-bold Response
-                  .text-left.font-bold Location
-                  .text-left.font-bold Name
-                - @locations.each do |location|
-                  .grid.grid-cols-3.mb-1{id: "js-test-location_id-#{location.id}"}
-                    .ml-6.my-auto
-                      = render 'representative_response', answer_colour: representative_response_colour(location, question)
-                    .text-left.my-auto
-                      = location.representative.name
-                    .text-left.my-auto
-                      = location.name
-              = render 'question_resources'
+          = render 'representatives', question: question
+
