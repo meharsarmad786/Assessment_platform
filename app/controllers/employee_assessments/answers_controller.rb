@@ -7,7 +7,8 @@ class EmployeeAssessments::AnswersController < ApplicationController
   def create
     assessment = current_employee.employee_assessments.find params[:employee_assessment_id]
     submission = assessment.submission
-    section = Section.employee.find_by(number: params[:section_number], organisation_type: submission.assessment.organisation_type)
+    sections = Section.employee.where(organisation_type: submission.assessment.organisation_type)
+    section = sections.find_by(number: params[:section_number])
 
     # Note; this isn't in a transaction because we actually want to save
     # answers even if they don't all save e.g. if they miss one.
@@ -46,7 +47,7 @@ class EmployeeAssessments::AnswersController < ApplicationController
       # first incomplete one.
       # TODO: Confirm this behaviour is OK even if the user just clicked
       # 'Save progress'
-      next_section = Section.employee.find_by(number: section.number + 1) || assessment.first_incomplete_section
+      next_section = sections.find_by(number: section.number + 1) || assessment.first_incomplete_section
       redirect_to employee_assessment_section_path(assessment, next_section.number) 
     end
   end

@@ -21,6 +21,22 @@
     "FIXED_SCHOOL_PRICE": {
       "description": "This is the fixed cost of an assessment for a school.",
       "required": true
+    },
+    "ROLLBAR_ENV": {
+      "description": "Environment for this app reported to Rollbar. HEROKU_APP_NAME takes precedence, and if blank defaults to Rails.env",
+      "required": false
+    },
+    "RAILS_MASTER_KEY": {
+      "description": "Key for decrypting Rails secrets",
+      "required": true
+    },
+    "ROLLBAR_ACCESS_TOKEN": {
+      "description": "Server-side access token for reporting to Rollbar",
+      "required": true
+    },
+    "ROLLBAR_CLIENT_ITEM_ACCESS_TOKEN": {
+      "description": "Client-side (JS) access token for reporting to Rollbar",
+      "required": true
     }
   },
   "formation": {
@@ -39,6 +55,9 @@
     },
     {
       "plan": "heroku-redis"
+    },
+    {
+      "plan": "scout:eldorab-db"
     },
     "scheduler"
   ],

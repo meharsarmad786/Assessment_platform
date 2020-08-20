@@ -19,6 +19,10 @@ module ApplicationHelper
       # in the longest assessment.
       { background: 'white', icon: 'black'},
       { background: 'pink', icon: 'red'},
+      { background: 'yellow-dark', icon: 'green'},
+      { background: 'blue-light-pastel', icon: 'purple-dark'},
+      { background: 'orange-dark', icon: 'pink'},
+      { background: 'green', icon: 'blue-light-pastel'},
     ]
   end
 

@@ -29,11 +29,12 @@ class MagicLink
     result = JWT.decode token, secret, true, DECODE_OPTIONS
     result[0]
   rescue => e
-    # TODO: Rollbar
+    Rollbar.warn e
     # TODO: May want to separately rescue JWT::ExpiredSignature and handle
     # via frindlier error. Or maybe we just have a generic error message that
     # mentions the link may have expired.
     warn e
+    warn e.backtrace
     return nil
   end
 

@@ -31,5 +31,8 @@ module AssessmentPlatform
 
     # Don't generate system test files.
     config.generators.system_tests = nil
+
+    # By default, use test keys for Stripe.
+    config.stripe_environment = :test
   end
 end
