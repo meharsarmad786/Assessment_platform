@@ -5,9 +5,15 @@
 * Rails 6
 * Ruby 2.7.1
 * [Stripe CLI](https://stripe.com/docs/stripe-cli)
-
+* A copy of `config/credentials/development.key` and `config/master.key` from
+  a developer.
 
 ## Getting started
+
+You don't need a `.env` file for this platform; there are defaults configured
+within the app, and otherwise everything is in encrypted credentials. But
+we do use environment variables on Heroku. You can find out about all the
+available environment variables inside `app.json`.
 
 ```
 bundle
