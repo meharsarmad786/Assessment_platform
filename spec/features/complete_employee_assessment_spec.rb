@@ -1,7 +1,6 @@
 require 'rails_helper'
 
 RSpec.describe 'Completing the Employee Assessment' do
-  let!(:section) { FactoryBot.create :section, survey: :employee }
   let!(:submission) { FactoryBot.create :submission, :employee }
 
   context 'with a new employee' do
@@ -10,6 +9,7 @@ RSpec.describe 'Completing the Employee Assessment' do
     let(:organisation) { assessment.organisation }
     let!(:section) { FactoryBot.create(:section, :employee_survey, :with_questions, number: 1)}
     let!(:section_2) { FactoryBot.create(:section, :employee_survey, :with_questions, number: 2)}
+    let!(:school_section) { FactoryBot.create :section, :school, :employee_survey, :with_questions, number: 1 }
 
     # DB setup order is important in these tests, but the starting journey is
     # the same.
@@ -68,10 +68,24 @@ RSpec.describe 'Completing the Employee Assessment' do
       end
     end
 
+    context 'if the organisation is a school' do
+      before do
+        organisation.update(organisation_type: :school)
+        get_started
+      end
+
+      it 'shows the employee the correct questions' do
+        expect(page).to have_content 'Staff assessment'
+        expect(page).to have_content school_section.questions.first.title
+        expect(page).to have_content school_section.title
+        expect(page).to_not have_content section.title
+      end
+    end
+
     context 'if the organisation has no location or departments' do
 
       before { get_started }
-      
+
       context "if the user doesn't complete the form" do
         scenario 'the user is prompted to complete the form' do
           click_button 'Continue'

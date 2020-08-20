@@ -1,6 +1,7 @@
 require 'rails_helper'
 
 RSpec.describe 'Filling out a self-assessment', type: :feature do
+  let!(:school_section) { FactoryBot.create(:section, :school, :representative_survey, :with_questions, number: 1)}
   let!(:section) { FactoryBot.create(:section, :representative_survey, :with_questions, number: 1)}
   let!(:section_2) { FactoryBot.create(:section, :representative_survey, :with_questions, number: 2)}
   let(:user) { FactoryBot.create :user, :confirmed }
@@ -22,12 +23,29 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
       visit '/'
     end
 
+    context 'for a school' do
+
+      before do
+        organisation.update(organisation_type: :school)
+        visit '/'
+        click_link 'Complete self-assessment'
+      end
+
+      it 'shows me the correct questions' do
+        expect(page).to have_content 'Champion self assessment'
+        expect(page).to have_content school_section.questions.first.title
+        expect(page).to have_content school_section.title
+        expect(page).to_not have_content section.title
+      end
+    end
+
     context 'without locations' do
       before do
         click_link 'Complete self-assessment'
       end
 
       it 'shows me a section' do
+        expect(page).to have_content 'Employer self assessment'
         expect(page).to have_content section.title
         expect(page).to have_content('Yes')
         expect(page).to have_content('In progress')
