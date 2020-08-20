@@ -17,6 +17,7 @@ class Representatives::SectionsController < ApplicationController
         LEFT JOIN answers ON answers.question_id = questions.id AND answers.submission_id = #{@self_assessment.submission.id}
         WHERE sections.survey = 1
         GROUP BY sections.id
+        ORDER BY sections.number
       ) sections
     SQL
     )
