@@ -13,8 +13,6 @@ FactoryBot.define do
     end
 
     trait :tick do
-      employee_survey
-
       after :create do |section, evaluator|
         create_list(:question, 5, :tick, section: section)
       end

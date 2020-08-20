@@ -6,8 +6,8 @@
       %p.mr-3.ml-2.md:mx-3.text-xs.md:text-base.leading-tight
         = section.title
         .flex
-          = render 'assessments/section_flag', do_now: true, count: @self_assessment_overview.questions_flagged_as(section, :do_now)
-          = render 'assessments/section_flag', do_now: false, count: @self_assessment_overview.questions_flagged_as(section, :do_next)
+          = render 'assessments/shared/results/section_flag', do_now: true, count: @self_assessment_overview.questions_flagged_as(section, :do_now)
+          = render 'assessments/shared/results/section_flag', do_now: false, count: @self_assessment_overview.questions_flagged_as(section, :do_next)
 
 
     .flex.items-center
@@ -22,6 +22,7 @@
 
 
   .hidden{ data: { target: 'results.details' }}
+
     - section.questions.order(number: :asc).each do |question|
       .border-t.border-grey.border-solid.px-1.md:px-4.py-3{ data: { target: 'results.question', 'question-number': "#{section.number}.#{question.number}" }, id: "test-question-#{question.id}" }
         .results-question-header.flex.justify-between.items-center
@@ -76,4 +77,3 @@
                     .text-left.my-auto
                       = location.name
               = render 'question_resources'
-
