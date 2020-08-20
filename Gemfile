@@ -105,5 +105,10 @@ group :test do
   gem 'email_spec'
 end
 
+group :production do
+  # APM and DB monitoring
+  gem 'scout_apm'
+end
+
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem 'tzinfo-data', platforms: [:mingw, :mswin, :x64_mingw, :jruby]
