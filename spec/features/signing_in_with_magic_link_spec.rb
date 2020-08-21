@@ -26,8 +26,29 @@ RSpec.describe 'Signing in with a magic link' do
       expect(page).to have_button('Continue')
     end
 
-    context 'if you take a while to click the link' do
+    context 'when there is more than one permitted domain' do
+      let(:other_domain) { FFaker::Internet.domain_name }
+      let(:email) { FFaker::Internet.email.gsub(/@.+$/, "@#{other_domain}") }
 
+      before do
+        organisation.update!(permitted_domains: "#{domain},#{other_domain}")
+      end
+
+      it 'works' do
+        visit new_magic_link_path(organisation)
+        fill_in 'email', with: email
+        click_button 'Send me a link'
+        open_email(email)
+        visit_in_email('Sign in to the GEC')
+        expect(page).to have_text("You have been invited by your company")
+        click_link "Let's do this!"
+        # Make sure we're on an assessment
+        expect(page).to have_content 'Employee assessment'
+        expect(page).to have_button('Continue')
+      end
+    end
+
+    context 'if you take a while to click the link' do
       it 'shows an error' do
         visit new_magic_link_path(organisation)
         fill_in 'email', with: email
@@ -42,8 +63,8 @@ RSpec.describe 'Signing in with a magic link' do
         visit new_employee_assessment_path
         expect(page).to have_text("You must be signed in as an employee")
       end
-
     end
+
   end
 
   context 'with some other email' do
