@@ -16,7 +16,7 @@
       %div{ id: "test-section-number-#{section.id}" }
         = render 'score_bar', colour_bar: ColourBar.with_answers(@aggregated_answers).for_section(section)
 
-      %button.expand-button.ml-1.md:ml-5.w-4.md:w-6.text-grey-light{ aria: { label: 'Expand question scores' }, data: {action: 'click->results#expandDetails' } }
+      %button.expand-button.ml-1.md:ml-5.w-4.md:w-6.text-grey-light{ aria: { label: 'Expand question scores' }, data: {action: 'click->results#expandDetails' }, id: 'test-expand-results-details' }
         = inline_svg_tag('icons/arrow-down.svg', class: 'w-4 h-4 md:w-6 md:h-6 fill-current')
 
   .hidden{ data: { target: 'results.details' }}
