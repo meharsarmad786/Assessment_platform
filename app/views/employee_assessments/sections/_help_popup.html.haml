@@ -1,0 +1,6 @@
+%div.ml-2.md:ml-3{data: {controller: 'tooltip'}}
+  %div{data: {target: 'tooltip.trigger', action: 'mouseenter->tooltip#show click->tooltip#show mouseleave->tooltip#hide'}}
+    = inline_svg_tag("icons/chat.svg", class: "object-scale-down fill-current h-6 inline")
+    .tooltip-content.z-10.hidden.bg-black.text-white.p-3.rounded-sm.max-w-xs{data: {target: 'tooltip.content'}}
+      .tooltip-arrow{"data-popper-arrow" => 'true'}
+      %p= help

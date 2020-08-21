@@ -1,14 +1,10 @@
 .bg-white.rounded-lg.shadow-results.mb-2.md:mx-0.md:my-4.relative{ data: { controller: 'comments' } }
   .md:flex.md:justify-between.items-center.px-2.md:px-0
     .md:mr-5.lg:mr-24.flex.justify-between.items-start.md:items-center.md:justify-start.pt-3.md:pb-3.md:pl-4
-      %p.font-medium.leading-tight.text-sm.md:text-base= question.title
+      %p.font-medium.leading-tight.text-sm.md:text-base.mr-2.md:mr-3= question.title
       - if question.help.present?
-        %div.ml-2.md:ml-3{data: {controller: 'tooltip'}}
-          %div{data: {target: 'tooltip.trigger', action: 'mouseenter->tooltip#show click->tooltip#show mouseleave->tooltip#hide'}}
-            = inline_svg_tag("icons/chat.svg", class: "object-scale-down fill-current h-6 inline")
-            .tooltip-content.z-10.hidden.bg-black.text-white.p-3.rounded-sm.max-w-xs{data: {target: 'tooltip.content'}}
-              .tooltip-arrow{"data-popper-arrow" => 'true'}
-              %p= question.help
+        = render 'help_popup', help: question.help
+
 
     .flex.justify-between.items-end.relative.md:px-0.py-3.md:py-0
       %div.flex-grow.max-w-xs
