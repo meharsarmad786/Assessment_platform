@@ -113,7 +113,7 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
             end
 
             context 'with representatives' do
-              let!(:rep) { create :user }
+              let!(:rep) { create :user, name: FFaker::Name.name }
               let!(:answer_2) { create(:answer, :progress, question: answer.question) }
 
               before do
@@ -148,6 +148,54 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
                 # And clear the filters.
                 click_link 'Clear filters'
                 expect(section_score).to have_text('2')
+              end
+
+              it 'shows the responses of the reps', js: true do
+                visit '/'
+                click_link 'View full results'
+                find('#js-test-reveal-questions').click
+                find('#js-test-reveal-representatives').click
+                location_row = find("#js-test-location_id-#{locations.second.id}")
+                expect(location_row).to have_text locations.second.representative.name
+                expect(location_row).to have_text locations.second.name
+                expect(location_row).to have_css '#test-response-green'
+              end
+
+              it 'can filter away representatives responses', js: true do
+                visit '/'
+                click_link 'View full results'
+                expect(page).to have_content 'Filter Results'
+                expect(page).to_not have_link 'Clear filters'
+
+                find('#js-test-reveal-questions').click
+                find('#js-test-reveal-representatives').click
+
+                expect(page).to have_css "#js-test-location_id-#{locations.first.id}"
+
+                # Apply a filter.
+                click_button 'Filter results'
+                click_button 'Location'
+                check locations.second.name
+                within ('.modal') do
+                  click_button 'Filter results'
+                end
+
+                find('#js-test-reveal-questions').click
+                find('#js-test-reveal-representatives').click
+
+                expect(page).to_not have_css "#js-test-location_id-#{locations.first.id}"
+                expect(page).to have_css "#js-test-location_id-#{locations.second.id}"
+
+                # And clear the filters.
+                click_link 'Clear filters'
+
+                # This sleep is needed. TODO: Find out why the test fails without the sleep.
+                sleep 0.1
+                find('#js-test-reveal-questions').click
+                find('#js-test-reveal-representatives').click
+
+                expect(page).to have_css "#js-test-location_id-#{locations.first.id}"
+                expect(page).to have_css "#js-test-location_id-#{locations.second.id}"
               end
 
               context 'with a do now question' do
