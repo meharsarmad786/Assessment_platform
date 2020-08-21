@@ -8,7 +8,7 @@ class Organisations::PermittedDomainsController < ApplicationController
 
   def update
     if @organisation.update(organisation_params)
-      redirect_to assessment_path(@assessment), notice: 'Permitted domains saved'
+      redirect_to after_update_path, notice: 'Permitted domains saved'
     else
       render :edit
     end
@@ -32,4 +32,11 @@ class Organisations::PermittedDomainsController < ApplicationController
     end
   end
 
+  def after_update_path
+    if @organisation.current_assessment.in_state? :setting_up
+      assessment_path(@assessment)
+    else
+      edit_user_registration_path(@organisation.owner)
+    end
+  end
 end

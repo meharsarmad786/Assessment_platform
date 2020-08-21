@@ -5,6 +5,8 @@
 
 .max-w-sm.mx-auto
   = form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put, class: 'devise-form' }) do |f|
+    %h2.font-semibold.text-2xl.mb-4 Account settings
+
     = render "devise/shared/error_messages", resource: resource
     .field
       = f.label :email
@@ -36,6 +38,18 @@
       %br/
       = f.password_field :current_password, autocomplete: "current-password"
 
+
     .actions
       = link_to "Back", :back, class: 'button black'
       = f.submit "Update", class: 'button green'
+
+    - if resource.owner_of
+      .mt-4.lg:mt-6
+        %h2.font-semibold.text-2xl.mb-4 Organisation settings
+
+        %p.font-semibold.mb-1 Permitted email addresses
+        - resource.owner_of.permitted_domains.split(',').each do |domain|
+          %p @#{domain}
+
+        = link_to 'Edit permitted domains', organisation_edit_permitted_domains_path(resource.owner_of), class: 'button black mt-4'
+
