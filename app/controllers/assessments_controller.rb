@@ -18,19 +18,19 @@ class AssessmentsController < ApplicationController
   end
 
   def update
-    has_locations = params['locations'] == 'yes'
-    has_departments = params['departments'] == 'yes'
+    has_locations = params['assessment']['locations'] == '1'
+    has_departments = params['assessment']['departments'] == '1'
 
     @organisation.update(
-      has_locations: has_locations,
-      has_departments: has_departments
+      has_locations: params['assessment']['locations'],
+      has_departments: params['assessment']['departments']
     )
 
     # Remove unwanted locations and departments
     @organisation.locations.destroy_all unless has_locations
     @organisation.departments.destroy_all unless has_departments
 
-    redirect_to after_create_path
+    redirect_to after_update_path
   end
 
   # This `show` page corresponds to the final check page, before a user launches
@@ -160,10 +160,10 @@ class AssessmentsController < ApplicationController
     end
   end
 
-  def after_create_path
-    if @assessment.organisation.has_locations
+  def after_update_path
+    if @organisation.has_locations
       new_location_path
-    elsif @assessment.organisation.has_departments
+    elsif @organisation.has_departments
       new_department_path
     else
       assessment_path(@assessment)
