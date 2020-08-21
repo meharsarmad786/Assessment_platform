@@ -23,6 +23,16 @@ RSpec.describe "Editing an organisation's permitted domains", type: :feature do
     expect(page).to have_content "@#{new_domain}"
   end
 
+  context 'not entering any domains' do
+    it 'shows an error' do
+      click_link 'Edit permitted domains'
+      fill_in 'organisation_permitted_domains', with: ""
+      click_button 'Update'
+      expect(page).to_not have_content "Permitted domains saved"
+      expect(page).to have_content "Permitted domains can't be blank"
+    end
+  end
+
   context 'once the assessment has been launched' do
     before do
       click_link 'Launch self assessment'
