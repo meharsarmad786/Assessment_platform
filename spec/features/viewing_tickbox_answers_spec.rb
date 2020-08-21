@@ -5,6 +5,10 @@ RSpec.describe 'Viewing tickbox answers' do
   let(:assessment) { answer.submission.assessment }
   let(:organisation) { create(:organisation, :complete_with_info) }
   let(:question) { answer.question }
+  let!(:location1) { create(:location, organisation: organisation) }
+  let!(:location2) { create(:location, organisation: organisation) }
+  let!(:department1) { create(:department, organisation: organisation) }
+  let!(:department2) { create(:department, organisation: organisation) }
 
   before do
     # The user must be the organisation owner for that assessment.
@@ -53,6 +57,72 @@ RSpec.describe 'Viewing tickbox answers' do
         expect(page).to have_text('50%')
       end
     end
-  end
 
+    context 'if employee sumbissions have locations and departments' do
+      before do
+        answer.submission.update!(
+          assessment: assessment,
+          location_id: location1.id,
+          department_id: department1.id,
+          submitted_at: Time.now
+        )
+        answer2.submission.update!(
+          assessment: assessment,
+          location_id: location2.id,
+          department_id: department2.id,
+          submitted_at: Time.now
+        )
+        Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+        visit "/assessments/#{assessment.id}/employee_results"
+      end
+
+      it "can filter the results by location", js: true do
+        expect(page).to have_content 'Filter Results'
+        expect(page).to_not have_link 'Clear filters'
+        expect(page).to_not have_content 'No results matching those filters.'
+        find('#test-expand-results-details').click
+
+        within("#test-question-#{question.id}-option-0") do
+          expect(page).to have_text('50%')
+        end
+
+        # Apply a filter.
+        click_button 'Filter results'
+        click_button 'Location'
+        check location1.name
+        within ('.modal') do
+          click_button 'Filter results'
+        end
+        find('#test-expand-results-details').click
+
+        within("#test-question-#{question.id}-option-0") do
+          expect(page).to have_text('0%')
+        end
+      end
+
+      it "can filter the results by department", js: true do
+        expect(page).to have_content 'Filter Results'
+        expect(page).to_not have_link 'Clear filters'
+        expect(page).to_not have_content 'No results matching those filters.'
+        find('#test-expand-results-details').click
+
+        within("#test-question-#{question.id}-option-0") do
+          expect(page).to have_text('50%')
+        end
+
+        # Apply a filter.
+        click_button 'Filter results'
+        click_button 'Department'
+        check department1.name
+        within ('.modal') do
+          click_button 'Filter results'
+        end
+        find('#test-expand-results-details').click
+
+        within("#test-question-#{question.id}-option-0") do
+          expect(page).to have_text('0%')
+        end
+      end
+    end
+  end
 end
