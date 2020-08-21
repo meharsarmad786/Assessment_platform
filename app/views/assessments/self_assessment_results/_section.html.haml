@@ -49,7 +49,7 @@
                           colour: colour_for(answer),
                           score: @self_assessment_overview.question_score_for(question, enum_value)
 
-            - if @representatives.any?
+            - if @representatives.any? && question.is_progress?
               .expand-button.ml-1.md:ml-8.md:-mr-1
                 %button.w-5.h-5.md:w-8.md:h-8.text-grey-light.rounded-full.border-solid.md:border-2.flex.items-center.justify-center.ml-1{ aria: { label: 'Expand single question' }, data: {action: 'click->results#expandQuestionDetails', 'question-number': "#{section.number}.#{question.number}" }, id: 'js-test-reveal-representatives' }
                   = inline_svg_tag('icons/arrow-down.svg', class: 'w-4 h-4 md:w-4 md:h-4 fill-current')
@@ -58,7 +58,7 @@
               header, add the button back in when adding individual reps results -->
               %div.ml-1.md:ml-8.w-4.md:w-6
 
-      - if @representatives.any?
+      - if @representatives.any? && question.is_progress?
         .hidden.px-1.md:px-4.pb-4{ data: { target: 'results.questionDetails', 'question-number': "#{section.number}.#{question.number}" }}
           = render 'representatives', question: question
 
