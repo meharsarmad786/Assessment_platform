@@ -6,9 +6,8 @@
   - @locations.each do |location|
     .grid.grid-cols-5.mb-1.font-bold.text-black.border-dotted.border-b-2{id: "js-test-location_id-#{location.id}"}
       .col-span-1.p-1
-        = render 'representative_response', answer_colour: representative_response_colour(location, question)
+        = render 'representative_response', answer_colour: @self_assessment_overview.question_response_for_location(location, question)
       .col-span-2.my-auto
         = location.representative.name
       .col-span-2.my-auto
         = location.name
-

@@ -11,4 +11,8 @@ class Question < ApplicationRecord
   def has_recommended_resources?
     resource_one.present? || resource_two.present? || resource_three.present?
   end
+
+  def is_progress?
+    response_type.to_sym == :progress
+  end
 end
