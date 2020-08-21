@@ -6,6 +6,8 @@ class SessionsController < Devise::SessionsController
   
   # Show the one time password page to users who have 2FA.
   def one_time_password
+    redirect_to new_user_session_path and return unless current_user
+
     # Don't show the 'signed in successfully' flash, it's confusing!
     if flash[:notice] == I18n.t('devise.sessions.signed_in')
       flash.delete(:notice)

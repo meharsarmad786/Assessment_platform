@@ -3,6 +3,11 @@ FactoryBot.define do
     sequence(:number, 1)
     title { FFaker::Lorem.phrase }
     duration { 5 }
+    organisation_type { :business }
+
+    trait :school do
+      organisation_type { :school }
+    end
 
     trait :representative_survey do
       survey { :representative }

@@ -35,7 +35,7 @@ class Assessments::EmployeeResultsController < ApplicationController
     end
 
     # Fetch the sections
-    @sections = Section.employee
+    @sections = Section.employee.where(organisation_type: @organisation.organisation_type)
   end
 
   private

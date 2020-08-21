@@ -6,6 +6,7 @@ class EmployeeAssessments::SectionsController < ApplicationController
 
   def show
     @employee_assessment = current_employee.employee_assessments.find params[:employee_assessment_id]
+    @organisation_type = @employee_assessment.submission.assessment.organisation_type
 
     submission = @employee_assessment.submission
 
@@ -19,13 +20,14 @@ class EmployeeAssessments::SectionsController < ApplicationController
         FROM sections
         LEFT JOIN questions ON sections.id = questions.section_id
         LEFT JOIN answers ON answers.question_id = questions.id AND answers.submission_id = #{submission.id}
-        WHERE sections.survey = 0
+        WHERE sections.survey = 0 AND sections.organisation_type = #{Section.organisation_types[@organisation_type]}
         GROUP BY sections.id
+        ORDER BY sections.number
       ) sections
     SQL
     )
 
-    @current_section = Section.employee.find_by!(number: params[:number])
+    @current_section = @sections.find_by!(number: params[:number])
 
     # Depending on the question type, the user's saved answer will either be
     # under likert_value or tick_value. Use the right one when rendering the

@@ -24,7 +24,7 @@ class Submission < ApplicationRecord
     end
 
     # Order them by number
-    sections.order(number: :asc).find_each do |section|
+    sections.where(organisation_type: assessment.organisation_type).order(number: :asc).find_each do |section|
       unless has_completed(section)
         return section
       end
@@ -42,7 +42,7 @@ class Submission < ApplicationRecord
   def is_completed?
     total_questions = Question.
       joins(:section).
-      where(sections: {survey: survey_type}).
+      where(sections: {survey: survey_type, organisation_type: assessment.organisation_type}).
       count
     
     total_questions == self.answers.count

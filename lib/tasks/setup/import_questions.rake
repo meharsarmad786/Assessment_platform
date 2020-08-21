@@ -18,8 +18,10 @@ namespace :setup do
 
       QuestionImporter.new(file).import!
     else
-      %w(db/seeds/employee-questions.csv
-         db/seeds/representative-questions.csv).each do |file|
+      %w(db/seeds/school-employee-questions.csv
+         db/seeds/school-representative-questions.csv
+         db/seeds/business-employee-questions.csv
+         db/seeds/business-representative-questions.csv).each do |file|
         
         QuestionImporter.new(file).import!
       end
