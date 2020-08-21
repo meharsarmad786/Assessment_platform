@@ -28,6 +28,7 @@ Rails.application.routes.draw do
 
   resources :organisations, only: [:edit, :update] do
     get 'edit_permitted_domains', to: 'organisations/permitted_domains#edit'
+    patch 'update_permitted_domains', to: 'organisations/permitted_domains#update'
   end
 
   resources :assessments, only: [:edit, :update, :show] do

@@ -48,16 +48,19 @@
 
 
   .bg-white.rounded-lg.p-2.text-left.md:p-4.lg:px-6.mb-4.md:mb-6.lg:mb-8.shadow-emboss
-    %h2.text-base.md:text-lg.font-semibold.mb-4 Employees
+    .flex.justify-between
+      %h2.text-base.md:text-lg.font-semibold.mb-4 Employees
+      %div
+        = link_to 'Edit permitted domains', organisation_edit_permitted_domains_path(@organisation), class: 'rounded bg-black text-white font-semibold py-1 px-2 text-xs'
 
     .md:flex.md:items-stretch
       .md:flex-1.mb-4.md:mb-0
         %p.mb-1.text-sm.md:mr-px.border-dotted.border-gray-400.border-b-2.py-1 Permitted email addresses
-        %p.font-semibold @#{@assessment.organisation.domain}
+        - @assessment.organisation.permitted_domains.split(',').each do |domain|
+          %p.font-semibold @#{domain}
       .md:flex-1
         %p.mb-1.text-sm.border-dotted.border-gray-400.border-b-2.py-1 Number of respondents
         %p.font-semibold#test-num-of-respondents= @assessment.num_of_respondents
-    = link_to 'Edit permitted domains', organisation_edit_permitted_domains_path(@organisation), class: 'button black mt-4'
 
   = link_to launch_assessment_path(assessment_id: @assessment.id), method: :post, class: "button green px-8 mt-4 text-base" do
     Launch self assessment

@@ -19,6 +19,8 @@ class Organisation < ApplicationRecord
   validates :industry, presence: true, allow_nil: true
   validates :reason_for_signup, :educational_setting_type, :urn, :website, :cluster_chain_or_mat, presence: true, allow_nil: true
 
+  validates :permitted_domains, presence: true
+
   # For friendly landing pages. By putting the ID at the start, it'll always
   # get converted to just an ID when looking up by ID.
   def to_param
