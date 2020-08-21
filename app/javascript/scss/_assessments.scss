@@ -31,17 +31,34 @@
 }
 
 // Swanky sliding switches.
-input[type='checkbox']:checked + .swanky-switch {
-  @apply bg-purple-dark;
-  div {
-    // Magic number! Using 'left' positioning here rather than flex so that we
-    // can animate the transition with a nice smooth sliding effect.
-    left: calc(100% - 1.5rem);
+.swanky-switch {
+  .switch {
+    @apply bg-grey-main-bg;
+  }
+
+  input[type="checkbox"] {
+    &:checked + .switch {
+      @apply bg-purple-dark;
+
+      div {
+        // Magic number! Using 'left' positioning here rather than flex so that we
+        // can animate the transition with a nice smooth sliding effect.
+        left: calc(100% - 1.5rem);
+      }
+    }
+
+    &:focus + .switch {
+      @apply bg-grey-main;
+    }
+
+    &:checked:focus + .switch {
+      @apply bg-purple-darker;
+    }
   }
 }
 
 @screen md {
-  input[type='checkbox']:checked + .swanky-switch {
+  .swanky-switch input[type='checkbox']:checked + .switch {
     div {
       left: calc(100% - 2rem);
     }
