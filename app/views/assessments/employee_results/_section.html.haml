@@ -11,8 +11,8 @@
           = render 'assessments/shared/results/section_flag', do_now: false, count: @indicator_questions_overview.flagged_as(section, :do_next)
 
     .flex.items-center
-      -# Philip asked this dot to be hidden for the demo
-      .hidden.w-4.h-4.mr-2.md:mr-8.md:w-8.md:h-8.rounded-full.border-solid.text-white.text-center.text-shadow.flex.items-center.justify-center{class: "#{section_score_classes_for(1, 'green')} #{false ? 'md:border-4' : ''}"}
+      - combined_score = @self_assessment_overview.combined_score_for(section)
+      .w-4.h-4.mr-2.md:mr-8.md:w-8.md:h-8.rounded-full.border-solid.text-white.text-center.text-shadow.flex.items-center.justify-center{class: "bg-gradient-#{colour_for(combined_score)}"}
       %div{ id: "test-section-number-#{section.id}" }
         = render 'score_bar', colour_bar: ColourBar.with_answers(@aggregated_answers).for_section(section)
 

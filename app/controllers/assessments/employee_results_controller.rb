@@ -36,6 +36,10 @@ class Assessments::EmployeeResultsController < ApplicationController
 
     # Fetch the sections
     @sections = Section.employee.where(organisation_type: @organisation.organisation_type)
+
+    # Fetch SelfAssessmentOverview
+    self_assessments = @assessment.self_assessments.submitted
+    @self_assessment_overview = SelfAssessmentOverview.new self_assessments, @assessment
   end
 
   private
