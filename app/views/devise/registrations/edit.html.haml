@@ -11,7 +11,7 @@
     .field
       = f.label :email
       %br/
-      = f.email_field :email, autofocus: true, autocomplete: "email"
+      = f.email_field :email, autofocus: true, autocomplete: "email", disabled: true
     - if devise_mapping.confirmable? && resource.pending_reconfirmation?
       %div
         Currently waiting confirmation for: #{resource.unconfirmed_email}
@@ -44,7 +44,7 @@
       = f.submit "Update", class: 'button green'
 
     - if resource.owner_of
-      .mt-4.lg:mt-6
+      .mt-8.lg:mt-10
         %h2.font-semibold.text-2xl.mb-4 Organisation settings
 
         %p.font-semibold.mb-1 Permitted email addresses
@@ -53,3 +53,6 @@
 
         = link_to 'Edit permitted domains', organisation_edit_permitted_domains_path(resource.owner_of), class: 'button black mt-4'
 
+    %p.mt-8.lg:mt-10
+      Unhappy?
+      = mail_to 'office@thegec.org', "Get in touch to cancel your account", subject: "I'd like to cancel my account", class: 'underline'
