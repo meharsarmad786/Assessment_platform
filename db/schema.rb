@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_08_19_120124) do
+ActiveRecord::Schema.define(version: 2020_08_20_120619) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -28,7 +28,11 @@ ActiveRecord::Schema.define(version: 2020_08_19_120124) do
     t.integer "parental_status"
     t.integer "disability"
     t.integer "belief_in_equal_opportunities"
+    t.bigint "location_id"
+    t.bigint "department_id"
     t.index ["assessment_id"], name: "index_aggregated_answers_on_assessment_id"
+    t.index ["department_id"], name: "index_aggregated_answers_on_department_id"
+    t.index ["location_id"], name: "index_aggregated_answers_on_location_id"
     t.index ["question_id"], name: "index_aggregated_answers_on_question_id"
   end
 
@@ -81,7 +85,6 @@ ActiveRecord::Schema.define(version: 2020_08_19_120124) do
   create_table "employee_assessments", force: :cascade do |t|
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.integer "employee_id"
     t.integer "sex"
     t.integer "gender"
     t.integer "sexuality"
@@ -89,6 +92,7 @@ ActiveRecord::Schema.define(version: 2020_08_19_120124) do
     t.integer "parental_status"
     t.integer "disability"
     t.integer "belief_in_equal_opportunities"
+    t.integer "employee_id"
     t.integer "ethnic_group"
     t.index ["employee_id"], name: "index_employee_assessments_on_employee_id"
   end
@@ -153,9 +157,9 @@ ActiveRecord::Schema.define(version: 2020_08_19_120124) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.string "options", array: true
+    t.boolean "reverse_score", default: false
     t.boolean "do_now", default: false, null: false
     t.boolean "do_next", default: false, null: false
-    t.boolean "reverse_score", default: false, null: false
     t.index ["section_id"], name: "index_questions_on_section_id"
   end
 
@@ -240,6 +244,8 @@ ActiveRecord::Schema.define(version: 2020_08_19_120124) do
   end
 
   add_foreign_key "aggregated_answers", "assessments"
+  add_foreign_key "aggregated_answers", "departments"
+  add_foreign_key "aggregated_answers", "locations"
   add_foreign_key "aggregated_answers", "questions"
   add_foreign_key "answers", "questions"
   add_foreign_key "assessment_transitions", "assessments"
