@@ -21,5 +21,4 @@ module AnswersHelper
       'bg-gradient-green'
     end
   end
-
 end

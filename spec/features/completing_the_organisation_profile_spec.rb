@@ -28,9 +28,7 @@ RSpec.describe 'Completing the organisation profile', type: :feature do
         select industry, from: 'organisation_industry'
         fill_in 'assessment[gender_pay_gap]', with: gender_pay_gap
         fill_in 'organisation[reason_for_signup]', with: reason_for_signup
-        choose 'assessment_female_led_false'
-        choose 'assessment_equal_leadership_false'
-        choose 'assessment_equal_management_false'
+        check 'assessment_female_led'
         click_button 'Confirm'
         expect(page).to have_content 'Profile complete'
         expect(page).to_not have_link 'Complete profile'
@@ -71,7 +69,6 @@ RSpec.describe 'Completing the organisation profile', type: :feature do
       choose 'organisation_student_body_makeup_mixed_sex'
       fill_in 'assessment[gender_pay_gap]', with: gender_pay_gap
       fill_in 'organisation[reason_for_signup]', with: reason_for_signup
-      choose 'assessment_equal_leadership_false'
       click_button 'Confirm'
       expect(page).to have_content 'Profile complete'
       expect(page).to_not have_link 'Complete profile'

@@ -30,6 +30,41 @@
   }
 }
 
+// Swanky sliding switches.
+.swanky-switch {
+  .switch {
+    @apply bg-grey-main-bg;
+  }
+
+  input[type="checkbox"] {
+    &:checked + .switch {
+      @apply bg-purple-dark;
+
+      div {
+        // Magic number! Using 'left' positioning here rather than flex so that we
+        // can animate the transition with a nice smooth sliding effect.
+        left: calc(100% - 1.5rem);
+      }
+    }
+
+    &:focus + .switch {
+      @apply bg-grey-main;
+    }
+
+    &:checked:focus + .switch {
+      @apply bg-purple-darker;
+    }
+  }
+}
+
+@screen md {
+  .swanky-switch input[type='checkbox']:checked + .switch {
+    div {
+      left: calc(100% - 2rem);
+    }
+  }
+}
+
 
 // For the purple radio buttons in the Employee Assessment Likert questions.
 .likert-inputs {
@@ -42,7 +77,7 @@
   }
 }
 
-.self-assessment-about-you {
+.about-the-organisation {
   input, select, textarea {
     @apply text-purple-dark font-semibold;
   }
