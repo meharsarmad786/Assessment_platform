@@ -12,7 +12,7 @@ class MagicLinksController < ApplicationController
     parsed_email = Mail::Address.new(@email)
     domain = parsed_email.domain
 
-    unless @organisation.permitted_domains.split(',').include? domain
+    unless @organisation.permitted_domains_array.include? domain
       flash.now[:alert] = 'You need an organisational email address in order to complete this assessment'
       render :new
       return

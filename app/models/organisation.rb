@@ -37,4 +37,8 @@ class Organisation < ApplicationRecord
     end
   end
 
+  # Returns the permitted domains as an array of strings, stripped of whitespace.
+  def permitted_domains_array
+    permitted_domains.split(',').map(&:strip)
+  end
 end
