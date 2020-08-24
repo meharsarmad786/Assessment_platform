@@ -2,6 +2,7 @@ require 'rails_helper'
 
 RSpec.describe 'Viewing employee results', type: :feature do
   let!(:answer) { create(:answer, :progress) }
+  let!(:answer2) { create(:answer, :progress) }
   let(:user) { answer.submission.result.user }
   let(:assessment) { answer.submission.assessment }
   let(:organisation) { create(:organisation, :complete_with_info, owner: user) }
@@ -14,6 +15,8 @@ RSpec.describe 'Viewing employee results', type: :feature do
   before do
     # The user has the name 'Cat'
     user.update!(name: "Cat")
+    # Set answer2's submission answer's sumbission
+    answer2.update!(submission_id: answer.submission.id)
     # The user must be the organisation owner for that assessment.
     assessment.update!(organisation: organisation)
     # The assessment is in the employee assessment state
@@ -41,6 +44,12 @@ RSpec.describe 'Viewing employee results', type: :feature do
     let(:employee_answer2) { create(:answer, :likert) }
 
     before do
+      # Pair the self assessment answers with the employee answers.
+      # (Representative questions have corresponding employee assessment questions)
+      employee_answer.question.update!(number: answer.question.number)
+      employee_answer.question.section.update!(number: answer.question.section.number)
+      employee_answer2.question.update!(number: answer2.question.number)
+      employee_answer2.question.section.update!(number: answer2.question.section.number)
       # The employees have submitted their responses
       employee_answer.submission.update!(assessment: assessment, submitted_at: Time.now)
       employee_answer2.submission.update!(assessment: assessment, submitted_at: Time.now)
@@ -202,6 +211,12 @@ RSpec.describe 'Viewing employee results', type: :feature do
     let!(:employee_answer4) { create(:answer, :likert, question: employee_answer3.question) }
 
     before do
+      # Pair the self assessment answers with the employee answers.
+      # (Representative questions have corresponding employee assessment questions)
+      employee_answer3.question.update!(number: answer.question.number)
+      employee_answer3.question.section.update!(number: answer.question.section.number)
+      employee_answer4.question.update!(number: answer2.question.number)
+      employee_answer4.question.section.update!(number: answer2.question.section.number)
       # Set the answer values
       employee_answer3.answer_value.update!(chosen_option: :strongly_agree)
       employee_answer4.answer_value.update!(chosen_option: :strongly_disagree)
@@ -264,6 +279,8 @@ RSpec.describe 'Viewing employee results', type: :feature do
             click_button 'Filter results'
           end
 
+          # TODO: Find out why these tests are flakey without a sleep :(
+          sleep 0.1
           colour_bar = page.find("#test-section-number-#{employee_answer4.question.section.id}")
           # Having filtered away the strongly disagree response, the colour bar
           # shows only the strongly agree.
@@ -308,6 +325,12 @@ RSpec.describe 'Viewing employee results', type: :feature do
       let!(:employee_answer3) { create(:answer, :reverse_likert) }
       let!(:employee_answer4) { create(:answer, :reverse_likert, question: employee_answer3.question) }
       before do
+        # Pair the self assessment answers with the employee answers.
+        # (Representative questions have corresponding employee assessment questions)
+        employee_answer3.question.update!(number: answer.question.number)
+        employee_answer3.question.section.update!(number: answer.question.section.number)
+        employee_answer4.question.update!(number: answer2.question.number)
+        employee_answer4.question.section.update!(number: answer2.question.section.number)
         # Set the answer values
         employee_answer3.answer_value.update!(chosen_option: :strongly_disagree)
         employee_answer4.answer_value.update!(chosen_option: :strongly_agree)
@@ -370,6 +393,8 @@ RSpec.describe 'Viewing employee results', type: :feature do
               click_button 'Filter results'
             end
 
+            # TODO: Find out why these tests are flakey without a sleep :(
+            sleep 0.1
             colour_bar = page.find("#test-section-number-#{employee_answer4.question.section.id}")
             # Having filtered away the strongly disagree response, the colour bar
             # shows only the strongly disagree.
