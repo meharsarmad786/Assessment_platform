@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_08_20_163009) do
+ActiveRecord::Schema.define(version: 2020_08_24_105302) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -28,7 +28,11 @@ ActiveRecord::Schema.define(version: 2020_08_20_163009) do
     t.integer "parental_status"
     t.integer "disability"
     t.integer "belief_in_equal_opportunities"
+    t.bigint "location_id"
+    t.bigint "department_id"
     t.index ["assessment_id"], name: "index_aggregated_answers_on_assessment_id"
+    t.index ["department_id"], name: "index_aggregated_answers_on_department_id"
+    t.index ["location_id"], name: "index_aggregated_answers_on_location_id"
     t.index ["question_id"], name: "index_aggregated_answers_on_question_id"
   end
 
@@ -40,6 +44,7 @@ ActiveRecord::Schema.define(version: 2020_08_20_163009) do
     t.integer "answer_value_id"
     t.bigint "submission_id", null: false
     t.text "comment"
+    t.index ["answer_value_id", "answer_value_type"], name: "index_answers_on_answer_value_id_and_answer_value_type"
     t.index ["question_id"], name: "index_answers_on_question_id"
     t.index ["submission_id"], name: "index_answers_on_submission_id"
   end
@@ -154,9 +159,9 @@ ActiveRecord::Schema.define(version: 2020_08_20_163009) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.string "options", array: true
+    t.boolean "reverse_score", default: false, null: false
     t.boolean "do_now", default: false, null: false
     t.boolean "do_next", default: false, null: false
-    t.boolean "reverse_score", default: false, null: false
     t.index ["section_id"], name: "index_questions_on_section_id"
   end
 
@@ -168,7 +173,7 @@ ActiveRecord::Schema.define(version: 2020_08_20_163009) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.integer "organisation_type", null: false
-    t.index ["number", "organisation_type", "survey"], name: "index_sections_on_number_and_organisation_type_and_survey"
+    t.index ["number", "organisation_type"], name: "index_sections_on_number_and_organisation_type"
   end
 
   create_table "self_assessments", force: :cascade do |t|
@@ -241,6 +246,8 @@ ActiveRecord::Schema.define(version: 2020_08_20_163009) do
   end
 
   add_foreign_key "aggregated_answers", "assessments"
+  add_foreign_key "aggregated_answers", "departments"
+  add_foreign_key "aggregated_answers", "locations"
   add_foreign_key "aggregated_answers", "questions"
   add_foreign_key "answers", "questions"
   add_foreign_key "assessment_transitions", "assessments"

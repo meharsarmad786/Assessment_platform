@@ -6,7 +6,9 @@ class AggregatedAnswer < ApplicationRecord
   belongs_to :question
 
   def self.filterable_attributes
-    [ :gender,
+    [ :location_id,
+      :department_id,
+      :gender,
       :sex,
       :ethnic_group,
       :sexuality,
