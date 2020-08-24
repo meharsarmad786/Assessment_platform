@@ -76,7 +76,7 @@ RSpec.feature "Launching a business assessment", type: :feature do
         click_button 'Continue'
         # Skip adding reps
         expect(page).to have_content "Now let's think about completing the Self Assessment"
-        choose 'representatives_no'
+        page.find('#test-representatives-no').click
         click_button 'Final check'
         expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
         expect(page).to have_content 'The Big Smoke'
