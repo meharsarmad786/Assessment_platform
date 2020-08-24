@@ -49,8 +49,7 @@ RSpec.feature "Launching a business assessment", type: :feature do
 
     context 'choosing to add locations', js: true do
       before do
-        locations_checkbox = page.find('.swanky-switch', match: :first)
-        locations_checkbox.click
+        page.find('#test-has_locations').click
         click_button 'Continue'
       end
 

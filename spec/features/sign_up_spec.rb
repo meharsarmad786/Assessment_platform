@@ -117,8 +117,6 @@ RSpec.describe 'Signup', type: :feature do
 
             it 'I can see the correct number of respondents' do
               expect(page).to have_content 'We want to display your results in a way that makes sense for your organisation.'
-              choose 'locations_no'
-              choose 'departments_no'
               click_button 'Continue'
               element = page.find("#test-num-of-respondents")
               expect(element).to have_content number_of_respondents
