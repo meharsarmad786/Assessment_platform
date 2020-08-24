@@ -19,20 +19,13 @@ class Organisation < ApplicationRecord
   validates :industry, presence: true, allow_nil: true
   validates :reason_for_signup, :educational_setting_type, :urn, :website, :cluster_chain_or_mat, presence: true, allow_nil: true
 
+  validates :permitted_domains, presence: true
+
   # For friendly landing pages. By putting the ID at the start, it'll always
   # get converted to just an ID when looking up by ID.
   def to_param
     return "#{id}-#{name.parameterize}" if name.present?
     super
-  end
-
-  # One day this'll be a permitted list, configured and stored in the DB, for
-  # now we infer it from the owner.
-  def domain
-    # Needs to match MagicLinksController#create parsing.
-    parsed_email = Mail::Address.new(owner.email)
-
-    parsed_email.domain
   end
 
   def about_information_complete?
@@ -44,4 +37,8 @@ class Organisation < ApplicationRecord
     end
   end
 
+  # Returns the permitted domains as an array of strings, stripped of whitespace.
+  def permitted_domains_array
+    permitted_domains.split(',').map(&:strip)
+  end
 end
