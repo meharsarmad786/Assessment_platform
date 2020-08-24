@@ -98,7 +98,7 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
           it 'can view recommended resources for a question', js: true do
             click_link 'View full results'
             find('#js-test-reveal-questions').click
-            find('#js-test-reveal-representatives').click
+            find('#js-test-reveal-question-details').click
             expect(page).to have_content resource_title
           end
         end
