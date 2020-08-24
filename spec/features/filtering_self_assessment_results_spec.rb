@@ -101,7 +101,7 @@ RSpec.describe 'Filtering self assessment results', type: :feature do
       click_link 'Clear filters'
 
       # This sleep is needed. TODO: Find out why the test fails without the sleep.
-      sleep 0.1
+      sleep 0.2
       find('#js-test-reveal-questions').click
       find('#js-test-reveal-question-details').click
 
