@@ -28,6 +28,12 @@ Rails.application.routes.draw do
 
   resources :organisations, only: [:edit, :update]
 
+  resources :permitted_domains, only: [:index] do
+    collection do
+      post :update_all
+    end
+  end
+
   resources :assessments, only: [:edit, :update, :show] do
     member do
       post 'launch'

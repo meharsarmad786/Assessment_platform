@@ -28,7 +28,11 @@ ActiveRecord::Schema.define(version: 2020_08_24_105302) do
     t.integer "parental_status"
     t.integer "disability"
     t.integer "belief_in_equal_opportunities"
+    t.bigint "location_id"
+    t.bigint "department_id"
     t.index ["assessment_id"], name: "index_aggregated_answers_on_assessment_id"
+    t.index ["department_id"], name: "index_aggregated_answers_on_department_id"
+    t.index ["location_id"], name: "index_aggregated_answers_on_location_id"
     t.index ["question_id"], name: "index_aggregated_answers_on_question_id"
   end
 
@@ -136,6 +140,7 @@ ActiveRecord::Schema.define(version: 2020_08_24_105302) do
     t.string "website"
     t.string "cluster_chain_or_mat"
     t.integer "student_body_makeup"
+    t.string "permitted_domains", null: false
     t.index ["owner_id"], name: "index_organisations_on_owner_id"
   end
 
@@ -241,6 +246,8 @@ ActiveRecord::Schema.define(version: 2020_08_24_105302) do
   end
 
   add_foreign_key "aggregated_answers", "assessments"
+  add_foreign_key "aggregated_answers", "departments"
+  add_foreign_key "aggregated_answers", "locations"
   add_foreign_key "aggregated_answers", "questions"
   add_foreign_key "answers", "questions"
   add_foreign_key "assessment_transitions", "assessments"
