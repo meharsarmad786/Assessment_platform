@@ -28,7 +28,8 @@ class AssessmentsController < ApplicationController
 
       redirect_to after_update_path
     else
-      render :edit, alert: 'Something went wrong, please try again'
+      flash.now[:alert] = 'Something went wrong, please try again'
+      render :edit
     end
   end
 
