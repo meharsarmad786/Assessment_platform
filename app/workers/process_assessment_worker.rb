@@ -4,6 +4,9 @@ class ProcessAssessmentWorker
   def perform(assessment_id)
     @assessment = Assessment.find assessment_id
     ActiveRecord::Base.transaction do
+      # Clear 'em out, in case this is being run twice for some reason
+      @assessment.aggregated_answers.delete_all
+
       aggregate_likert_answers!
       aggregate_tick_answers!
       calculate_mark!
@@ -134,7 +137,7 @@ class ProcessAssessmentWorker
       INSERT INTO aggregated_answers ( assessment_id, question_id,
         answer_value_chosen_option, location_id, department_id, gender, sex,
         ethnic_group, sexuality, religion, parental_status, disability,
-        belief_in_equal_opportunities, num_of_responses )
+        belief_in_equal_opportunities, num_of_responses, comments )
       SELECT
         submissions.assessment_id,
         questions.id AS question_id,
@@ -149,7 +152,8 @@ class ProcessAssessmentWorker
         employee_assessments.parental_status,
         employee_assessments.disability,
         employee_assessments.belief_in_equal_opportunities,
-        COUNT(*) AS num_of_responses
+        COUNT(*) AS num_of_responses,
+        array_agg(comment) FILTER (WHERE comment IS NOT NULL)
       FROM submissions
       JOIN employee_assessments ON submissions.result_id = employee_assessments.id
       JOIN answers ON submissions.id = answers.submission_id

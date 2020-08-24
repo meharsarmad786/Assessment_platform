@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_08_20_163009) do
+ActiveRecord::Schema.define(version: 2020_08_24_144553) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -30,6 +30,7 @@ ActiveRecord::Schema.define(version: 2020_08_20_163009) do
     t.integer "belief_in_equal_opportunities"
     t.bigint "location_id"
     t.bigint "department_id"
+    t.string "comments", array: true
     t.index ["assessment_id"], name: "index_aggregated_answers_on_assessment_id"
     t.index ["department_id"], name: "index_aggregated_answers_on_department_id"
     t.index ["location_id"], name: "index_aggregated_answers_on_location_id"
