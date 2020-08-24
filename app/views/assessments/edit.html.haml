@@ -4,7 +4,7 @@
   .text-lg.md:text-xl.lg:text-2xl.font-semibold.leading-tight.mb-4.md:mb-8.lg-mb-10
     We want to display your results in a way that makes sense for your organisation.
 
-  = form_with model: @assessment, url: assessment_path(@assessment), class: 'text-sm md:text-base'  do |form|
+  = form_with model: @organisation, url: assessment_path(@assessment), class: 'text-sm md:text-base'  do |form|
     = render 'form_field' do
       .pr-2.md:pr-6{class: 'w-4/5'}
         %p
@@ -13,7 +13,7 @@
           that you'd like to be able to view separately?
       .w-24
         .pr-1
-          = render 'components/swanky_checkbox_switch', form: form, field: 'locations'
+          = render 'components/swanky_checkbox_switch', form: form, field: :has_locations
 
     = render 'form_field' do
       .pr-2.md:pr-6{class: 'w-4/5'}
@@ -23,7 +23,7 @@
           that you'd like to be able to view separately?
       .w-24
         .pr-1
-          = render 'components/swanky_checkbox_switch', form: form, field: 'departments'
+          = render 'components/swanky_checkbox_switch', form: form, field: :has_departments
 
     = button_tag type: 'submit', class: "button green px-8 mt-4 text-base" do
       Continue

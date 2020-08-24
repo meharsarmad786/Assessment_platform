@@ -17,20 +17,19 @@ class AssessmentsController < ApplicationController
     end
   end
 
+  # This doesn't actually update the assessment at all anymore, only the
+  # organisation.
+  # TODO: refactor this into the organisation controller!
   def update
-    has_locations = params['assessment']['locations'] == '1'
-    has_departments = params['assessment']['departments'] == '1'
+    if @organisation.update(organisation_params)
+      # Remove unwanted locations and departments
+      @organisation.locations.destroy_all unless @organisation.has_locations
+      @organisation.departments.destroy_all unless @organisation.has_departments
 
-    @organisation.update(
-      has_locations: params['assessment']['locations'],
-      has_departments: params['assessment']['departments']
-    )
-
-    # Remove unwanted locations and departments
-    @organisation.locations.destroy_all unless has_locations
-    @organisation.departments.destroy_all unless has_departments
-
-    redirect_to after_update_path
+      redirect_to after_update_path
+    else
+      render :edit, alert: 'Something went wrong, please try again'
+    end
   end
 
   # This `show` page corresponds to the final check page, before a user launches
@@ -146,6 +145,10 @@ class AssessmentsController < ApplicationController
   end
 
   private
+
+  def organisation_params
+    params.require(:organisation).permit(:has_locations, :has_departments)
+  end
 
   def find_organisation_and_assessment
     @organisation = current_user.owner_of
