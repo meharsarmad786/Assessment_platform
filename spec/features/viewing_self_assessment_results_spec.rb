@@ -101,6 +101,32 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
             find('#js-test-reveal-question-details').click
             expect(page).to have_content resource_title
           end
+
+          context 'if the organisation is a school' do
+            let(:resource_title) { 'TEST Dashboard - Education resource' }
+            let(:resource_id) { '5827990' }
+
+            before do
+              answer.question.update(resource_one: resource_id)
+              answer.question.section.update(organisation_type: :school)
+              answer.submission.assessment.organisation.update(
+                organisation_type: :school,
+                urn: '1234',
+                educational_setting_type: EducationalSettingType.names.sample,
+                website: FFaker::Internet.http_url,
+                cluster_chain_or_mat: 'no',
+                student_body_makeup: :mixed_sex
+              )
+              visit '/'
+            end
+
+            it 'can view recommended resources for a question', js: true do
+              click_link 'View full results'
+              find('#js-test-reveal-questions').click
+              find('#js-test-reveal-question-details').click
+              expect(page).to have_content resource_title
+            end
+          end
         end
 
         context 'with a "do now" question' do
