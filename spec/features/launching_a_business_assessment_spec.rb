@@ -95,7 +95,7 @@ RSpec.feature "Launching a business assessment", type: :feature do
         first("input[placeholder='e.g. London']").fill_in with: 'The Big Apple'
         click_button 'Continue'
         # Skip adding reps
-        choose 'representatives_no'
+        page.find('#test-representatives-no').click
         click_button 'Final check'
         expect(page).to have_text('The Big Smoke').once
       end
@@ -104,7 +104,7 @@ RSpec.feature "Launching a business assessment", type: :feature do
         fill_in placeholder: "e.g. London", with: 'The Big Smoke'
         click_button 'Continue'
         # Skip adding reps
-        choose 'representatives_no'
+        page.find('#test-representatives-no').click
         click_button 'Final check'
         expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
         expect(page).to have_content 'The Big Smoke'
@@ -112,7 +112,7 @@ RSpec.feature "Launching a business assessment", type: :feature do
         fill_in placeholder: "e.g. London", with: 'The Big Apple'
         click_button 'Continue'
         # Skip adding reps
-        choose 'representatives_no'
+        page.find('#test-representatives-no').click
         click_button 'Final check'
         expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
         expect(page).to have_content 'The Big Apple'
@@ -124,7 +124,7 @@ RSpec.feature "Launching a business assessment", type: :feature do
         fill_in placeholder: "e.g. London", currently_with: "", with: 'The Big Apple'
         click_button 'Continue'
         # Skip adding reps
-        choose 'representatives_no'
+        page.find('#test-representatives-no').click
         click_button 'Final check'
         expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
         expect(page).to have_content 'The Big Smoke'
@@ -132,7 +132,7 @@ RSpec.feature "Launching a business assessment", type: :feature do
         first(:link, 'Delete').click
         click_button 'Continue'
         # Skip adding reps
-        choose 'representatives_no'
+        page.find('#test-representatives-no').click
         click_button 'Final check'
         expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
         expect(page).to_not have_content 'The Big Smoke'
