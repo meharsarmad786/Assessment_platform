@@ -10,7 +10,10 @@ class SelfAssessmentTickboxPivotTable
   end
 
   def percentage_for(option, question)
-    @results[[question.id, option]]
+    # We accept partial results for reps, so we might not have a value for
+    # this question if no one answered it. That's pretty unlikely, but it
+    # does come up in one of our tests.
+    @results[[question.id, option]] || 0
   end
 
   private
