@@ -116,6 +116,22 @@ RSpec.describe 'Viewing employee results', type: :feature do
       end
     end
 
+    context 'with a recommended resource for a question' do
+      let(:resource_title) { 'TEST Dashboard - Business resource' }
+      let(:resource_id) { '5827983' }
+
+      before do
+        employee_answer.question.update(resource_one: resource_id)
+      end
+
+      it 'can view recommended resources for a question', js: true do
+        click_link 'View full results'
+        find('#js-test-reveal-questions').click
+        find('#js-test-reveal-question-details').click
+        expect(page).to have_content resource_title
+      end
+    end
+
     context 'if one answer was bad' do
       before do
         employee_answer.answer_value.update!(chosen_option: 0)
