@@ -23,6 +23,12 @@ FactoryBot.define do
       options { 5.times.map { FFaker::Lorem.phrase } }
     end
 
+    trait :rep_tick do
+      response_type { :tick }
+      association(:section, :representative_survey)
+      options { 5.times.map { FFaker::Lorem.phrase } }
+    end
+
     trait :with_answers do
       after(:create) do |question, evaluator|
         create_list :answer, 5, question.response_type, question: question

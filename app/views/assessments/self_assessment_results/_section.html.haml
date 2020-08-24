@@ -23,42 +23,14 @@
 
   .hidden{ data: { target: 'results.details' }}
 
-    - section.questions.order(number: :asc).each do |question|
-      .border-t.border-grey.border-solid.px-1.md:px-4.py-3{ data: { target: 'results.question', 'question-number': "#{section.number}.#{question.number}" }, id: "test-question-#{question.id}" }
-        .results-question-header.flex.justify-between.items-center
-          .flex.items-center
-            .w-5.md:w-6
-              - if question.do_now? || question.do_next?
-                = render 'flag', 
-                         flagged_locations: @self_assessment_overview.flagged_locations_for(question),
-                         question: question
-              - else
-                -# This is just so the distance from the edge stays the same for non-flagged questions.
-                .w-5.h-5.md:w-6.md:h-6
+    - section.questions.order(number: :asc).progress.each do |question|
+      = render 'progress_question', question: question, section: section
 
-            .w-5.md:w-8.ml-1.md:ml-2
-              .question-number.w-5.h-5.md:w-8.md:h-8.text-center.rounded-full.text-xs.md:text-sm.border-1.border-grey.border.solid.flex.items-center.justify-center.font-number #{section.number}.#{question.number}
-            %p.question-title.mr-3.ml-2.md:ml-3.md:mr-8.text-xs.md:text-base.leading-tight
-              = question.title
+    - if section.questions.tick.any?
+      .mb-4.mx-9.md:mx-10
+        = render 'assessments/shared/results/tick_questions',
+                 questions: section.questions.tick,
+                 table: SelfAssessmentTickboxPivotTable.new(@self_assessments, @assessment)
 
-          .flex.h-full
-            .flex.items-center
-              .test-scores.flex.justify-between.w-20.md:w-40.px-1
-                - ProgressValue.chosen_options.each do |answer, enum_value|
-                  = render 'question_score',
-                          colour: colour_for(answer),
-                          score: @self_assessment_overview.question_score_for(question, enum_value)
 
-            - if @representatives.any? && question.is_progress?
-              .expand-button.ml-1.md:ml-8.md:-mr-1
-                %button.w-5.h-5.md:w-8.md:h-8.text-grey-light.rounded-full.border-solid.md:border-2.flex.items-center.justify-center.ml-1{ aria: { label: 'Expand single question' }, data: {action: 'click->results#expandQuestionDetails', 'question-number': "#{section.number}.#{question.number}" }, id: 'js-test-reveal-representatives' }
-                  = inline_svg_tag('icons/arrow-down.svg', class: 'w-4 h-4 md:w-4 md:h-4 fill-current')
-            - else
-              <!-- Placeholder div so the spacing matches up with the section results
-              header, add the button back in when adding individual reps results -->
-              %div.ml-1.md:ml-8.w-4.md:w-6
-
-      - if @representatives.any? && question.is_progress?
-        .hidden.px-1.md:px-4.pb-4{ data: { target: 'results.questionDetails', 'question-number': "#{section.number}.#{question.number}" }}
-          = render 'representatives', question: question
 
