@@ -1,14 +1,13 @@
-%table.table-fixed
-  %thead
-    %tr
-      %th{class: 'w-2/5'}
-      - questions.each do |question|
-        %th.text-xs.md:text-base{style: "width:#{60/questions.length}%"}= question.title
-  %tbody
-    - questions.first.options.each_with_index do |option, index|
-      %tr
-        %td.text-xs.md:text-base= option
-        - questions.each do |question|
-          %td{id: "test-question-#{question.id}-option-#{index}"}
-            = render 'assessments/shared/results/tick_bar', percentage: table.percentage_for(option, question)*100
+.overflow-x-auto.pb-4
+  .flex.my-1.justify-center
+    %div{class: 'w-2/5'}
+    - questions.each do |question|
+      -# Max 3 questions, based on these widths.
+      %div.text-xs.md:text-base.mx-2{class: 'w-1/5'}= question.title
 
+  - questions.first.options.each_with_index do |option, index|
+    .flex.my-1.justify-center
+      .text-xs.md:text-base{class: 'w-2/5'}= option
+      - questions.each do |question|
+        %div{class: 'mx-2 w-1/5', id: "test-question-#{question.id}-option-#{index}"}
+          = render 'assessments/shared/results/tick_bar', percentage: table.percentage_for(option, question)*100
