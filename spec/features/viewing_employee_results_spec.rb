@@ -6,6 +6,10 @@ RSpec.describe 'Viewing employee results', type: :feature do
   let(:assessment) { answer.submission.assessment }
   let(:organisation) { create(:organisation, :complete_with_info, owner: user) }
   let(:question) { answer.question }
+  let!(:location1) { create(:location, name: 'London', organisation: organisation) }
+  let!(:location2) { create(:location, organisation: organisation) }
+  let!(:department1) { create(:department, name: 'Sales', organisation: organisation) }
+  let!(:department2) { create(:department, organisation: organisation) }
 
   before do
     # The user has the name 'Cat'
@@ -209,12 +213,23 @@ RSpec.describe 'Viewing employee results', type: :feature do
   context 'with two dissimilar employees' do
     let!(:employee_answer3) { create(:answer, :likert) }
     let!(:employee_answer4) { create(:answer, :likert, question: employee_answer3.question) }
+
     before do
       # Set the answer values
       employee_answer3.answer_value.update!(chosen_option: :strongly_agree)
       employee_answer4.answer_value.update!(chosen_option: :strongly_disagree)
-      employee_answer3.submission.update!(assessment: assessment, submitted_at: Time.now)
-      employee_answer4.submission.update!(assessment: assessment, submitted_at: Time.now)
+      employee_answer3.submission.update!(
+        assessment: assessment,
+        location_id: location1.id,
+        department_id: department1.id,
+        submitted_at: Time.now
+      )
+      employee_answer4.submission.update!(
+        assessment: assessment,
+        location_id: location2.id,
+        department_id: department2.id,
+        submitted_at: Time.now
+      )
       # Set the employee genders
       employee_answer3.submission.result.update!({
         gender: :woman,
@@ -269,6 +284,8 @@ RSpec.describe 'Viewing employee results', type: :feature do
         end
       end
 
+      it_should_behave_like 'filterable', 'Location', 'London'
+      it_should_behave_like 'filterable', 'Department', 'Sales'
       it_should_behave_like 'filterable', 'Gender', 'Woman'
       it_should_behave_like 'filterable', 'Sex', 'Female'
       it_should_behave_like 'filterable', 'Ethnic Group', 'Chinese'
@@ -307,8 +324,18 @@ RSpec.describe 'Viewing employee results', type: :feature do
         # Set the answer values
         employee_answer3.answer_value.update!(chosen_option: :strongly_disagree)
         employee_answer4.answer_value.update!(chosen_option: :strongly_agree)
-        employee_answer3.submission.update!(assessment: assessment, submitted_at: Time.now)
-        employee_answer4.submission.update!(assessment: assessment, submitted_at: Time.now)
+        employee_answer3.submission.update!(
+          assessment: assessment,
+          location_id: location1.id,
+          department_id: department1.id,
+          submitted_at: Time.now
+        )
+        employee_answer4.submission.update!(
+          assessment: assessment,
+          location_id: location2.id,
+          department_id: department2.id,
+          submitted_at: Time.now
+        )
         # Set the employee genders
         employee_answer3.submission.result.update!({
           gender: :woman,
@@ -363,6 +390,8 @@ RSpec.describe 'Viewing employee results', type: :feature do
           end
         end
 
+        it_should_behave_like 'filterable', 'Location', 'London'
+        it_should_behave_like 'filterable', 'Department', 'Sales'
         it_should_behave_like 'filterable', 'Gender', 'Woman'
         it_should_behave_like 'filterable', 'Sex', 'Female'
         it_should_behave_like 'filterable', 'Ethnic Group', 'Chinese'

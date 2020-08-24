@@ -8,7 +8,7 @@ RSpec.describe 'Signing in with a magic link' do
 
   let(:assessment) { create(:assessment) }
   let(:organisation) { assessment.organisation }
-  let(:domain) { organisation.domain }
+  let(:domain) { organisation.permitted_domains }
 
   context 'with a work email' do
     let(:email) { FFaker::Internet.email.gsub(/@.+$/, "@#{domain}") }
@@ -26,8 +26,49 @@ RSpec.describe 'Signing in with a magic link' do
       expect(page).to have_button('Continue')
     end
 
-    context 'if you take a while to click the link' do
+    context 'when there is more than one permitted domain' do
+      let(:other_domain) { FFaker::Internet.domain_name }
+      let(:email) { FFaker::Internet.email.gsub(/@.+$/, "@#{other_domain}") }
 
+      before do
+        organisation.update!(permitted_domains: "#{domain},#{other_domain}")
+      end
+
+      it 'works' do
+        visit new_magic_link_path(organisation)
+        fill_in 'email', with: email
+        click_button 'Send me a link'
+        open_email(email)
+        visit_in_email('Sign in to the GEC')
+        expect(page).to have_text("You have been invited by your company")
+        click_link "Let's do this!"
+        # Make sure we're on an assessment
+        expect(page).to have_content 'Employee assessment'
+        expect(page).to have_button('Continue')
+      end
+
+      context 'when there is whitespace in the permitted domains' do
+        before do
+          organisation.update!(permitted_domains: "#{domain}, #{other_domain}")
+        end
+
+        it 'works' do
+          visit new_magic_link_path(organisation)
+          fill_in 'email', with: email
+          click_button 'Send me a link'
+          open_email(email)
+          visit_in_email('Sign in to the GEC')
+          expect(page).to have_text("You have been invited by your company")
+          click_link "Let's do this!"
+          # Make sure we're on an assessment
+          expect(page).to have_content 'Employee assessment'
+          expect(page).to have_button('Continue')
+        end
+
+      end
+    end
+
+    context 'if you take a while to click the link' do
       it 'shows an error' do
         visit new_magic_link_path(organisation)
         fill_in 'email', with: email
@@ -42,8 +83,8 @@ RSpec.describe 'Signing in with a magic link' do
         visit new_employee_assessment_path
         expect(page).to have_text("You must be signed in as an employee")
       end
-
     end
+
   end
 
   context 'with some other email' do
@@ -53,7 +94,7 @@ RSpec.describe 'Signing in with a magic link' do
       visit new_magic_link_path(organisation)
       fill_in 'email', with: email
       click_button 'Send me a link'
-      expect(page).to have_text("Sorry, your email address does not match")
+      expect(page).to have_text("You need an organisational email address in order to complete this assessment")
       # This isn't the _greatest_ way of testing an email isn't sent, but
       # I think it'll do for now, as this is just a safety check.
       expect {

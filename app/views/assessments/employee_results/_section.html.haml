@@ -32,7 +32,7 @@
           Not super happy with this section.questions.tick being used twice,
           and doing another `where`. Buuuut maybe this will be able to be moved
           to a controller when expanding a section becomes an AJAX request? 😇
-        - group_tick_questions_by_options?(section.questions.tick).each do |question_set|
+        - group_tick_questions_by_options(section.questions.tick).each do |question_set|
           = render 'assessments/shared/results/tick_questions',
                   questions: question_set,
                   table: TickboxPivotTable.new(@aggregated_answers.where(question: question_set))

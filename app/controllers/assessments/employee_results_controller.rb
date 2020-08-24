@@ -14,6 +14,8 @@ class Assessments::EmployeeResultsController < ApplicationController
     end
 
     @filter_fields = AggregatedAnswer.filterable_attributes
+    @locations = @assessment.organisation.locations
+    @departments = @assessment.organisation.departments
 
     # Build the filters
     filters = { assessment_id: @assessment.id }

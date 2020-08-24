@@ -71,7 +71,8 @@
   }
 }
 
-.devise-form {
+// Simple form styles, e.g. for Devise forms.
+.devise-form, .simple-form {
   .field {
     @apply mb-4 leading-tight;
   }

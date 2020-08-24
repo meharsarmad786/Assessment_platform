@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_08_19_161555) do
+ActiveRecord::Schema.define(version: 2020_08_20_163009) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -28,7 +28,11 @@ ActiveRecord::Schema.define(version: 2020_08_19_161555) do
     t.integer "parental_status"
     t.integer "disability"
     t.integer "belief_in_equal_opportunities"
+    t.bigint "location_id"
+    t.bigint "department_id"
     t.index ["assessment_id"], name: "index_aggregated_answers_on_assessment_id"
+    t.index ["department_id"], name: "index_aggregated_answers_on_department_id"
+    t.index ["location_id"], name: "index_aggregated_answers_on_location_id"
     t.index ["question_id"], name: "index_aggregated_answers_on_question_id"
   end
 
@@ -135,6 +139,7 @@ ActiveRecord::Schema.define(version: 2020_08_19_161555) do
     t.string "website"
     t.string "cluster_chain_or_mat"
     t.integer "student_body_makeup"
+    t.string "permitted_domains", null: false
     t.index ["owner_id"], name: "index_organisations_on_owner_id"
   end
 
@@ -170,7 +175,7 @@ ActiveRecord::Schema.define(version: 2020_08_19_161555) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.integer "organisation_type", null: false
-    t.index ["number", "organisation_type", "survey"], name: "index_sections_on_number_and_organisation_type_and_survey"
+    t.index ["number", "organisation_type"], name: "index_sections_on_number_and_organisation_type"
   end
 
   create_table "self_assessments", force: :cascade do |t|
@@ -243,6 +248,8 @@ ActiveRecord::Schema.define(version: 2020_08_19_161555) do
   end
 
   add_foreign_key "aggregated_answers", "assessments"
+  add_foreign_key "aggregated_answers", "departments"
+  add_foreign_key "aggregated_answers", "locations"
   add_foreign_key "aggregated_answers", "questions"
   add_foreign_key "answers", "questions"
   add_foreign_key "assessment_transitions", "assessments"

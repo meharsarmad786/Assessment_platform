@@ -1,0 +1,8 @@
+.pb-8
+  .border-dotted.border-gray-400.border-b-2.py-1
+    = button_tag type: :button, data: { action: 'click->filters#showFilters', type: type }, class: 'w-full' do
+      .flex.justify-between.item-center
+        %p.font-bold.text-base.lg:text-lg= title
+        %div
+          = inline_svg_tag("icons/arrow-down.svg", class: "object-scale-down fill-current h-3 inline-block")
+  = yield
