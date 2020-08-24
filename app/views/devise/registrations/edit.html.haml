@@ -51,7 +51,7 @@
         - resource.owner_of.permitted_domains.split(',').each do |domain|
           %p @#{domain}
 
-        = link_to 'Edit permitted domains', organisation_edit_permitted_domains_path(resource.owner_of), class: 'button black mt-4'
+        = link_to 'Edit permitted domains', permitted_domains_path, class: 'button black mt-4'
 
     %p.mt-8.lg:mt-10
       Unhappy?
