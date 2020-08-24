@@ -1,5 +1,5 @@
 = form.label field do
-  .swanky-switch
+  .swanky-switch{ id: "test-#{field}" }
     = form.check_box field, class: 'opacity-0 absolute'
     .switch.shadow-inner.w-12.md:w-16.h-6.md:h-8.rounded-full.flex.items-center.relative.mx-auto.md:m-0.cursor-pointer
       .w-4.h-4.md:w-6.md:h-6.rounded-full.bg-white.shadow-radio.left-0.transition-left.duration-75.absolute.mx-1
