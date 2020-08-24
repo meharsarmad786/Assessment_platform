@@ -132,7 +132,7 @@ class SelfAssessmentOverview
     # Calculate the scores for each response option
     scores = Hash.new
     ProgressValue.chosen_options.each do | enum_key, enum_value |
-      scores[enum_key] = get_score.call(enum_value)
+      scores[enum_key.to_sym] = get_score.call(enum_value)
     end
 
     # Return the combined value.
