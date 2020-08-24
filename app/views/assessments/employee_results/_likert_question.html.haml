@@ -17,6 +17,7 @@
           %div #{section.number}.#{question.number}
       %p.mr-3.ml-2.md:ml-3.md:mr-8.text-xs.md:text-base.leading-snug
         = question.title
+        = render 'comment_link', comments: @aggregated_answers.comments_for(question), question: question
 
     .flex.pr-5.md:pr-0
       .test-scores.flex.justify-between.w-20.md:w-40.px-1

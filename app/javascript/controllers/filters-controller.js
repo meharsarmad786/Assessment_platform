@@ -31,9 +31,9 @@ export default class extends Controller {
     const actualModalHeight = document.getElementById('inner-modal-container').clientHeight;
 
     if (modalHeight < actualModalHeight) {
-      this.modalBgTarget.classList.remove('lg:h-full');
+      this.modalBgTarget.classList.remove('h-full');
     } else {
-      this.modalBgTarget.classList.add('lg:h-full');
+      this.modalBgTarget.classList.add('h-full');
     }
   }
 }

@@ -1,0 +1,20 @@
+-#
+  TODO: This belongs alongside recommended resources, eventually. I just
+  wanted to write the code for the modal.
+
+- if comments.any?
+  %div{data: {controller: 'modal'}}
+    = link_to "View comments", '#', data: {action: 'click->modal#toggle'}
+
+    .modal-container.hidden{data: {target: 'modal.container'}}
+      .absolute.inset-0.z-0{data: {action: 'click->modal#toggle'}}
+      .bg-black.bg-opacity-50.h-full{data: {target: 'modal.bg'}}
+        .container.py-20.lg:py-36{data: {target: 'modal.innerContainer'}}
+          .modal.relative{data: {target: 'modal.content'}}
+            .absolute.top-0.right-0.p-2.md:py-3.lg:p-6
+              = button_tag class: "bg-grey-light text-white rounded-full w-7 h-7 flex items-center justify-center", data: { action: 'modal#toggle' }, aria: { label: 'Close comments' } do
+                = inline_svg_tag("icons/plus-symbol.svg", class: "object-scale-down fill-current w-6 h-6 transform rotate-45")
+            .md:px-10.lg:py-8.lg:px-16
+              - comments.each do |comment|
+                %p.my-2{class: 'md:w-2/3'}
+                  = comment
