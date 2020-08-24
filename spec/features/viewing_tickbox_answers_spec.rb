@@ -58,7 +58,7 @@ RSpec.describe 'Viewing tickbox answers' do
       end
     end
 
-    context 'if employee sumbissions have locations and departments' do
+    context 'if employee submissions have locations and departments' do
       before do
         answer.submission.update!(
           assessment: assessment,
