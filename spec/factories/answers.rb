@@ -28,5 +28,16 @@ FactoryBot.define do
         answer.answer_value = TickValue.from_submitted_options(question, nil)
       end
     end
+
+    trait :rep_tick do
+      association :question, :rep_tick
+      association :submission, :representative
+
+      before(:create) do |answer, evaluator|
+        question = evaluator.question
+        # Answer no to everything.
+        answer.answer_value = TickValue.from_submitted_options(question, nil)
+      end
+    end
   end
 end
