@@ -27,7 +27,7 @@ class PermittedDomainsController < ApplicationController
     if @assessment.in_state? :setting_up
       assessment_path(@assessment)
     else
-      edit_user_registration_path(@organisation.owner)
+      edit_user_registration_path
     end
   end
 end
