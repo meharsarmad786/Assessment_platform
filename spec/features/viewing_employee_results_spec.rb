@@ -54,11 +54,6 @@ RSpec.describe 'Viewing employee results', type: :feature do
       expect(page).to have_content "Your employee assessment is being processed."
     end
 
-    it 'if the Answers have been aggregated, the dashboard shows the results summary' do
-      Sidekiq::Testing.inline! { click_link 'Close Assessment' }
-      expect(page).to have_link "View full results"
-    end
-
     it 'the results page has the section and question titles' do
       Sidekiq::Testing.inline! { click_link 'Close Assessment' }
       visit "/assessments/#{assessment.id}/employee_results"
