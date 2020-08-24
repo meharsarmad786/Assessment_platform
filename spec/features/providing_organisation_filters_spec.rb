@@ -20,7 +20,6 @@ RSpec.describe 'Providing organisation filters', type: :feature do
   context 'when entering information about locations' do
     before do
       choose 'locations_yes'
-      choose 'departments_no'
       click_button 'Continue'
     end
 
@@ -30,7 +29,7 @@ RSpec.describe 'Providing organisation filters', type: :feature do
       click_link 'Add'
       fill_in placeholder: "e.g. London", currently_with: "", with: 'The Big Apple'
       click_button 'Continue'
-      choose 'representatives_no'
+      page.find('#test-representatives-no').click
       click_button 'Final check'
       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
       expect(page).to have_content 'The Big Smoke'
