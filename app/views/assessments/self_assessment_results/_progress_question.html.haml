@@ -28,15 +28,12 @@
         header -->
         %div.ml-1.md:ml-8.w-4.md:w-8
 
-- if @representatives.any? && question.is_progress?
+- if @representatives.any? && question.is_progress? || question.has_recommended_resources?
   .hidden.px-1.md:px-4.pb-4{ data: { target: 'results.questionDetails', 'question-number': "#{section.number}.#{question.number}" }}
     .py-1.px-2.md:px-8.lg:px-10.bg-grey-light-bg.rounded-lg.shadow-inner-lg
       - if @representatives.any? && question.is_progress?
         .my-2.md:my-4.lg:my-6
           = render 'representatives', question: question
 
-      - if question.has_recommended_resources?
-        .my-2.md:my-4.lg:my-6
-          = render 'assessments/shared/results/recommended_resources', question: question
-
-
+      .my-2.md:my-4.lg:my-6
+        = render 'assessments/shared/results/recommended_resources', question: question
