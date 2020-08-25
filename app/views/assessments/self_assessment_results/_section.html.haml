@@ -27,10 +27,9 @@
       = render 'progress_question', question: question, section: section
 
     - if section.questions.tick.any?
-      .mb-4.mx-9.md:mx-10
-        = render 'assessments/shared/results/tick_questions',
-                 questions: section.questions.tick,
-                 table: SelfAssessmentTickboxPivotTable.new(@self_assessments, @assessment)
+      = render 'assessments/shared/results/tick_questions',
+               questions: section.questions.tick,
+               table: SelfAssessmentTickboxPivotTable.new(@self_assessments, @assessment)
 
 
 
