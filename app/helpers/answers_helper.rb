@@ -11,7 +11,7 @@ module AnswersHelper
     COLOUR_MAPPING[answer_value]
   end
 
-  def colour_for_tick_bar_width(percentage)
+  def colour_for_tick_bar(percentage)
     case percentage
     when 0..33
       'bg-gradient-red'
@@ -21,5 +21,4 @@ module AnswersHelper
       'bg-gradient-green'
     end
   end
-
 end

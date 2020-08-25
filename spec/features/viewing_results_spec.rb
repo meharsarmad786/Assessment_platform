@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.describe 'Viewing self assessment results', type: :feature do
 
-  context 'with an answer in the DB' do
+  context 'with answers in the DB' do
     let!(:answer) { create(:answer, :progress) }
     let(:user) { answer.submission.result.user }
     let!(:assessment) { answer.submission.assessment }
@@ -52,15 +52,49 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
             select industry, from: 'organisation_industry'
             fill_in 'assessment[gender_pay_gap]', with: gender_pay_gap
             fill_in 'organisation[reason_for_signup]', with: reason_for_signup
-            choose 'assessment_female_led_true'
-            choose 'assessment_equal_leadership_true'
-            choose 'assessment_equal_management_true'
             click_button 'Confirm'
           end
 
           it 'can see an overview of the results on the dashboard' do
             expect(page).not_to have_content 'Your results will appear here'
             expect(page).to have_content 'Here are your Self-Assessment results'
+          end
+
+          context 'with a tickbox question answered' do
+            let!(:tick_answer) { create(:answer, :rep_tick) }
+            
+            before do
+              # tie it into the assessment we're looking at
+              tick_answer.submission.update!(submitted_at: Time.now, assessment: assessment)
+            end
+
+            it 'shows those results' do
+              click_link 'View full results'
+              within("#test-question-#{tick_answer.question.id}-option-0") do
+                expect(page).to have_text('0%')
+              end
+            end
+
+            context 'if someone gives positive answers' do
+              let!(:tick_answer2) { create(:answer, :rep_tick, question: tick_answer.question) }
+
+              before do
+                # Submit it! And tie it to this assessment.
+                tick_answer2.submission.update!(submitted_at: Time.now, assessment: assessment)
+                options = tick_answer2.answer_value.options
+                options.each do |key, _|
+                  options[key] = 1
+                end
+                tick_answer2.answer_value.update!(options: options)
+              end
+
+              it 'shows the percentage result' do
+                click_link 'View full results'
+                within("#test-question-#{tick_answer.question.id}-option-0") do
+                  expect(page).to have_text('50%')
+                end
+              end
+            end
           end
 
           it 'shows the full results on the results page' do
@@ -113,7 +147,7 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
             end
 
             context 'with representatives' do
-              let!(:rep) { create :user }
+              let!(:rep) { create :user, name: FFaker::Name.name }
               let!(:answer_2) { create(:answer, :progress, question: answer.question) }
 
               before do
@@ -148,6 +182,54 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
                 # And clear the filters.
                 click_link 'Clear filters'
                 expect(section_score).to have_text('2')
+              end
+
+              it 'shows the responses of the reps', js: true do
+                visit '/'
+                click_link 'View full results'
+                find('#js-test-reveal-questions').click
+                find('#js-test-reveal-representatives').click
+                location_row = find("#js-test-location_id-#{locations.second.id}")
+                expect(location_row).to have_text locations.second.representative.name
+                expect(location_row).to have_text locations.second.name
+                expect(location_row).to have_css '#test-response-green'
+              end
+
+              it 'can filter away representatives responses', js: true do
+                visit '/'
+                click_link 'View full results'
+                expect(page).to have_content 'Filter Results'
+                expect(page).to_not have_link 'Clear filters'
+
+                find('#js-test-reveal-questions').click
+                find('#js-test-reveal-representatives').click
+
+                expect(page).to have_css "#js-test-location_id-#{locations.first.id}"
+
+                # Apply a filter.
+                click_button 'Filter results'
+                click_button 'Location'
+                check locations.second.name
+                within ('.modal') do
+                  click_button 'Filter results'
+                end
+
+                find('#js-test-reveal-questions').click
+                find('#js-test-reveal-representatives').click
+
+                expect(page).to_not have_css "#js-test-location_id-#{locations.first.id}"
+                expect(page).to have_css "#js-test-location_id-#{locations.second.id}"
+
+                # And clear the filters.
+                click_link 'Clear filters'
+
+                # This sleep is needed. TODO: Find out why the test fails without the sleep.
+                sleep 0.1
+                find('#js-test-reveal-questions').click
+                find('#js-test-reveal-representatives').click
+
+                expect(page).to have_css "#js-test-location_id-#{locations.first.id}"
+                expect(page).to have_css "#js-test-location_id-#{locations.second.id}"
               end
 
               context 'with a do now question' do

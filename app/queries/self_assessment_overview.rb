@@ -6,7 +6,7 @@ class SelfAssessmentOverview
   def initialize(self_assessments, assessment)	
     @self_assessments = self_assessments	
     @assessment = assessment
-  end	
+  end
 
   # Number of people that answered `chosen_option` for a question	
   # in `section`.	
@@ -87,4 +87,14 @@ class SelfAssessmentOverview
     flagged_submissions.map(&:location)
   end
 
+  # Takes a self assessment question and a location and returns the selected
+  # option.
+  def question_response_for_location(location, question)
+    ProgressValue.find(
+      location.self_assessment_submission
+        .answers
+        .find_by(question_id: question.id)
+        .answer_value_id
+    ).chosen_option
+  end
 end
