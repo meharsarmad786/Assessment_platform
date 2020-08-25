@@ -433,28 +433,18 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
     context 'and two dissimilar employees' do
       let!(:employee_answer3) { create(:answer, :likert) }
-      let!(:employee_answer4) { create(:answer, :likert) }
 
       before do
         # Pair the self assessment answers with the employee answers.
         # (Representative questions have corresponding employee assessment questions)
         employee_answer3.question.update!(number: answer.question.number)
         employee_answer3.question.section.update!(number: answer.question.section.number)
-        temp_section_store = employee_answer4.question.section
-        employee_answer4.update!(question: employee_answer3.question)
-        temp_section_store.destroy
 
         # Set the answer values
         employee_answer3.answer_value.update!(chosen_option: :strongly_agree)
-        employee_answer4.answer_value.update!(chosen_option: :strongly_disagree)
         employee_answer3.submission.update!(
           assessment: assessment,
           location_id: location1.id,
-          submitted_at: Time.now
-        )
-        employee_answer4.submission.update!(
-          assessment: assessment,
-          location_id: location2.id,
           submitted_at: Time.now
         )
 
