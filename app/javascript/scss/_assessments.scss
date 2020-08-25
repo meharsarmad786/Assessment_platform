@@ -36,7 +36,7 @@
     @apply bg-grey-main-bg;
   }
 
-  input[type="checkbox"] {
+  input[type="checkbox"], input[type="radio"] {
     &:checked + .switch {
       @apply bg-purple-dark;
 
@@ -58,9 +58,11 @@
 }
 
 @screen md {
-  .swanky-switch input[type='checkbox']:checked + .switch {
-    div {
-      left: calc(100% - 2rem);
+  .swanky-switch {
+    input[type='checkbox'], input[type="radio"] {
+      &:checked + .switch div {
+        left: calc(100% - 2rem);
+      }
     }
   }
 }

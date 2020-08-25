@@ -1,5 +1,8 @@
 # Handle employees signing in (via magic link)
 class Employees::SessionsController < ApplicationController
+  # Make sure we don't try and verify some kind of rep/admin with OTP; 
+  # we'll sign them out in a minute.
+  skip_before_action :authenticate_with_otp!
 
   # Employees come to this via a magic link in an email. It signs them in
   # and gets them going on their assessment.

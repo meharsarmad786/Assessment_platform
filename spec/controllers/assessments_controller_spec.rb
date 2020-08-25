@@ -1,19 +1,26 @@
 require 'rails_helper'
 
 RSpec.describe AssessmentsController do
-  let!(:user) { FactoryBot.create :user, :confirmed }
+  let!(:assessment) { FactoryBot.create :assessment }
+  let!(:user) { assessment.organisation.owner }
 
   before do
     sign_in user
   end
 
-  context 'with locations' do
-    let!(:assessment) { FactoryBot.create :assessment }
-
+  context '#update' do
     before do
-      assessment.organisation.update!(owner: user)
+      allow_any_instance_of(Organisation).to receive(:valid?).and_return false
     end
 
+    it 'shows an error when something goes wrong' do
+      patch :update, params: { id: assessment.id, organisation: {has_locations: false, has_departments: false} }
+      expect(flash.now[:alert]).to include('Something went wrong')
+    end
+
+  end
+
+  context 'with locations' do
     let!(:location) { FactoryBot.create :location, :with_temp_rep, organisation: assessment.organisation }
 
     context 'launching an assessment' do
