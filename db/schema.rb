@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_08_20_120619) do
+ActiveRecord::Schema.define(version: 2020_08_24_105302) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -44,6 +44,7 @@ ActiveRecord::Schema.define(version: 2020_08_20_120619) do
     t.integer "answer_value_id"
     t.bigint "submission_id", null: false
     t.text "comment"
+    t.index ["answer_value_id", "answer_value_type"], name: "index_answers_on_answer_value_id_and_answer_value_type"
     t.index ["question_id"], name: "index_answers_on_question_id"
     t.index ["submission_id"], name: "index_answers_on_submission_id"
   end
@@ -85,6 +86,7 @@ ActiveRecord::Schema.define(version: 2020_08_20_120619) do
   create_table "employee_assessments", force: :cascade do |t|
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.integer "employee_id"
     t.integer "sex"
     t.integer "gender"
     t.integer "sexuality"
@@ -92,7 +94,6 @@ ActiveRecord::Schema.define(version: 2020_08_20_120619) do
     t.integer "parental_status"
     t.integer "disability"
     t.integer "belief_in_equal_opportunities"
-    t.integer "employee_id"
     t.integer "ethnic_group"
     t.index ["employee_id"], name: "index_employee_assessments_on_employee_id"
   end
@@ -139,6 +140,7 @@ ActiveRecord::Schema.define(version: 2020_08_20_120619) do
     t.string "website"
     t.string "cluster_chain_or_mat"
     t.integer "student_body_makeup"
+    t.string "permitted_domains", null: false
     t.index ["owner_id"], name: "index_organisations_on_owner_id"
   end
 
@@ -157,9 +159,9 @@ ActiveRecord::Schema.define(version: 2020_08_20_120619) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.string "options", array: true
-    t.boolean "reverse_score", default: false
     t.boolean "do_now", default: false, null: false
     t.boolean "do_next", default: false, null: false
+    t.boolean "reverse_score", default: false, null: false
     t.index ["section_id"], name: "index_questions_on_section_id"
   end
 
