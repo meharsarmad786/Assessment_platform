@@ -463,10 +463,6 @@ RSpec.describe 'Viewing employee results', type: :feature do
         it 'shows the combined self-assessment section score as blue' do
           expect(page).to have_css("#test-self-assessment-section-blue")
         end
-
-        it 'shows the combined self-assessment question score as blue' do
-          expect(page).to have_css("#test-self-assessment-question-blue")
-        end
       end
 
       context "if both self-assessment answers are :yes" do
@@ -478,10 +474,6 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
         it 'shows the combined self-assessment section score as green' do
           expect(page).to have_css("#test-self-assessment-section-green")
-        end
-
-        it 'shows the combined self-assessment question score as green' do
-          expect(page).to have_css("#test-self-assessment-question-green")
         end
       end
 
@@ -495,10 +487,6 @@ RSpec.describe 'Viewing employee results', type: :feature do
         it 'shows the combined self-assessment section score as red' do
           expect(page).to have_css("#test-self-assessment-section-red")
         end
-
-        it 'shows the combined self-assessment question score as red' do
-          expect(page).to have_css("#test-self-assessment-question-red")
-        end
       end
 
       context "if both self-assessment answers are :in_progress" do
@@ -510,10 +498,6 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
         it 'shows the combined self-assessment section score as orange' do
           expect(page).to have_css("#test-self-assessment-section-orange")
-        end
-
-        it 'shows the combined self-assessment question score as orange' do
-          expect(page).to have_css("#test-self-assessment-question-orange")
         end
       end
 
@@ -528,14 +512,9 @@ RSpec.describe 'Viewing employee results', type: :feature do
           expect(page).to have_css("#test-self-assessment-section-orange")
         end
 
-        it 'shows the combined self-assessment question score as orange' do
-          expect(page).to have_css("#test-self-assessment-question-orange")
-        end
-
         it "can filter the results by location", js: true do
           find('#test-expand-results-details').click
           expect(page).to have_css("#test-self-assessment-section-orange")
-          expect(page).to have_css("#test-self-assessment-question-orange")
 
           # Apply a filter.
           click_button 'Filter results'
@@ -547,7 +526,6 @@ RSpec.describe 'Viewing employee results', type: :feature do
           
           find('#test-expand-results-details').click
           expect(page).to have_css("#test-self-assessment-section-red")
-          expect(page).to have_css("#test-self-assessment-question-red")
         end
       end
     end

@@ -98,41 +98,21 @@ class SelfAssessmentOverview
     ).chosen_option
   end
 
-  # Takes a **Employee** Section or Question and returns the combined score for
-  # the equivalent **Representative** section or question
-  def combined_score_for(data)
-    if data.class.name == "Section"
-      # Find correct Self-assessment Section
-      section = Section
-        .find_by(
-          number: data.number,
-          survey: :representative,
-          organisation_type: data.organisation_type
-        )
-
-      get_score = lambda { |enum_value| overall_score_for(section, enum_value) }
-    elsif data.class.name == "Question"
-      # Find correct Self-assessment Question
-      question = Question
-        .joins(:section)
-        .find_by(
-          number: data.number,
-          sections: {
-            number: data.section.number,
-            survey: :representative,
-            organisation_type: data.section.organisation_type
-          }
-        )
-
-      get_score = lambda { |enum_value| question_score_for(question, enum_value) }
-    else
-      raise "You need to pass in a Section or a Question"
-    end
+  # Takes a **Employee** Section and returns the combined score for
+  # the equivalent **Representative** section.
+  def combined_score_for(employee_section)
+    # Find correct Self-assessment Section
+    representative_section = Section
+      .find_by(
+        number: employee_section.number,
+        survey: :representative,
+        organisation_type: employee_section.organisation_type
+      )
 
     # Calculate the scores for each response option
     scores = Hash.new
     ProgressValue.chosen_options.each do | enum_key, enum_value |
-      scores[enum_key.to_sym] = get_score.call(enum_value)
+      scores[enum_key.to_sym] = overall_score_for(representative_section, enum_value)
     end
 
     # Return the combined value.

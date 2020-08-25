@@ -19,8 +19,6 @@
         = question.title
 
     .flex.pr-5.md:pr-0
-      - combined_score_colour = colour_for(@self_assessment_overview.combined_score_for(question))
-      .w-4.h-4.mr-2.md:mr-8.md:w-8.md:h-8.rounded-full.border-solid.text-white.text-center.text-shadow.flex.items-center.justify-center{class: "bg-gradient-#{combined_score_colour}", id: "test-self-assessment-question-#{combined_score_colour}"}
       .test-scores.flex.justify-between.w-20.md:w-40.px-1
         = render 'score_bar', colour_bar: ColourBar.with_answers(@aggregated_answers).for_question(question)
 
