@@ -279,8 +279,6 @@ RSpec.describe 'Viewing employee results', type: :feature do
             click_button 'Filter results'
           end
 
-          # TODO: Find out why these tests are flakey without a sleep :(
-          sleep 0.1
           colour_bar = page.find("#test-section-number-#{employee_answer4.question.section.id}")
           # Having filtered away the strongly disagree response, the colour bar
           # shows only the strongly agree.
@@ -393,8 +391,6 @@ RSpec.describe 'Viewing employee results', type: :feature do
               click_button 'Filter results'
             end
 
-            # TODO: Find out why these tests are flakey without a sleep :(
-            sleep 0.1
             colour_bar = page.find("#test-section-number-#{employee_answer4.question.section.id}")
             # Having filtered away the strongly disagree response, the colour bar
             # shows only the strongly disagree.
@@ -412,6 +408,133 @@ RSpec.describe 'Viewing employee results', type: :feature do
         it_should_behave_like 'filterable', 'Parental Status', 'Carer'
         it_should_behave_like 'filterable', 'Disability', 'Yes'
         it_should_behave_like 'filterable', 'Belief in Equal Opportunities', 'No'
+      end
+    end
+  end
+
+  context 'with two dissimilar self assessment submissions' do
+    let!(:answer3) { create(:answer, :progress, question: answer.question)  }
+
+    before do
+      answer3.question.update!(section_id: answer.question.section.id)
+      answer.submission.update!(
+        assessment: assessment,
+        location_id: location1.id,
+        department_id: department1.id,
+        submitted_at: Time.now
+      )
+      answer3.submission.update!(
+        assessment: assessment,
+        location_id: location2.id,
+        department_id: department2.id,
+        submitted_at: Time.now
+      )
+    end
+
+    context 'and two dissimilar employees' do
+      let!(:employee_answer3) { create(:answer, :likert) }
+      let!(:employee_answer4) { create(:answer, :likert) }
+
+      before do
+        # Pair the self assessment answers with the employee answers.
+        # (Representative questions have corresponding employee assessment questions)
+        employee_answer3.question.update!(number: answer.question.number)
+        employee_answer3.question.section.update!(number: answer.question.section.number)
+        temp_section_store = employee_answer4.question.section
+        employee_answer4.update!(question: employee_answer3.question)
+        temp_section_store.destroy
+
+        # Set the answer values
+        employee_answer3.answer_value.update!(chosen_option: :strongly_agree)
+        employee_answer4.answer_value.update!(chosen_option: :strongly_disagree)
+        employee_answer3.submission.update!(
+          assessment: assessment,
+          location_id: location1.id,
+          submitted_at: Time.now
+        )
+        employee_answer4.submission.update!(
+          assessment: assessment,
+          location_id: location2.id,
+          submitted_at: Time.now
+        )
+
+        sign_in user
+        visit '/'
+        Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+      end
+
+      context "if both self-assessment answers are :dont_know" do
+        before do
+          answer.answer_value.update!(chosen_option: :dont_know)
+          answer3.answer_value.update!(chosen_option: :dont_know)
+          visit "/assessments/#{assessment.id}/employee_results"
+        end
+
+        it 'shows the combined self-assessment score as blue' do
+          expect(page).to have_css("#test-self-assessment-blue")
+        end
+      end
+
+      context "if both self-assessment answers are :yes" do
+        before do
+          answer.answer_value.update!(chosen_option: :yes)
+          answer3.answer_value.update!(chosen_option: :yes)
+          visit "/assessments/#{assessment.id}/employee_results"
+        end
+
+        it 'shows the combined self-assessment score as green' do
+          expect(page).to have_css("#test-self-assessment-green")
+        end
+      end
+
+      context "if both self-assessment answers are :no" do
+        before do
+          answer.answer_value.update!(chosen_option: :no)
+          answer3.answer_value.update!(chosen_option: :no)
+          visit "/assessments/#{assessment.id}/employee_results"
+        end
+
+        it 'shows the combined self-assessment score as red' do
+          expect(page).to have_css("#test-self-assessment-red")
+        end
+      end
+
+      context "if both self-assessment answers are :in_progress" do
+        before do
+          answer.answer_value.update!(chosen_option: :in_progress)
+          answer3.answer_value.update!(chosen_option: :in_progress)
+          visit "/assessments/#{assessment.id}/employee_results"
+        end
+
+        it 'shows the combined self-assessment score as orange' do
+          expect(page).to have_css("#test-self-assessment-orange")
+        end
+      end
+
+      context "if the self-assessment answers mixed" do
+        before do
+          answer.answer_value.update!(chosen_option: :no)
+          answer3.answer_value.update!(chosen_option: :dont_know)
+          visit "/assessments/#{assessment.id}/employee_results"
+        end
+
+        it 'shows the combined self-assessment score as orange' do
+          expect(page).to have_css("#test-self-assessment-orange")
+        end
+
+        it "can filter the results by location", js: true do
+          expect(page).to have_css("#test-self-assessment-orange")
+
+          # Apply a filter.
+          click_button 'Filter results'
+          click_button 'Location'
+          check 'London'
+          within ('.modal') do
+            click_button 'Filter results'
+          end
+          
+          expect(page).to have_css("#test-self-assessment-red")
+        end
       end
     end
   end
