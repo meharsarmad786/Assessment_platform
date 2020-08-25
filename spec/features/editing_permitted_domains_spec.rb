@@ -8,8 +8,6 @@ RSpec.describe "Editing an organisation's permitted domains", type: :feature do
     sign_in assessment.organisation.owner
     visit '/'
     click_link 'Start assessment'
-    choose 'locations_no'
-    choose 'departments_no'
     click_button 'Continue'
   end
 

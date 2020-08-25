@@ -100,8 +100,9 @@ RSpec.describe 'Filtering self assessment results', type: :feature do
       # And clear the filters.
       click_link 'Clear filters'
 
-      # This sleep is needed. TODO: Find out why the test fails without the sleep.
-      sleep 0.2
+      # This sleep is needed because the page already has this stuff on it
+      # so Capybara tries to interact before the page reloads
+      sleep 2
       find('#js-test-reveal-questions').click
       find('#js-test-reveal-question-details').click
 

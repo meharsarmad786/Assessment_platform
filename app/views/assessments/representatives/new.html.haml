@@ -23,7 +23,7 @@
               = label_tag 'representatives_no' do
                 I will complete one assessment for the whole organisation
           .w-10.md:w-24
-            = radio_button_tag 'representatives', :no, nil, required: true, data: { action: "click->representatives#selectOption" }
+            = render 'components/swanky_radio_switch', field: 'representatives', value: :no, current_value: nil, required: true, data: { action: "click->representatives#selectOption" }
 
         = render 'assessments/form_field' do
           .pr-2.md:pr-6{class: 'w-4/5'}
@@ -31,7 +31,7 @@
               = label_tag 'representatives_yes' do
                 I need to add representatives to help me complete the assessment
           .w-10.md:w-24
-            = radio_button_tag 'representatives', :yes, @representatives_added, required: true, data: { action: "click->representatives#selectOption" }
+            = render 'components/swanky_radio_switch', field: 'representatives', value: :yes, current_value: @representatives_added, required: true, data: { action: "click->representatives#selectOption" }
 
       %div{ data: { target: 'representatives.form' }, class: "#{@representatives_added ? nil : 'hidden'}" }
         - @locations.each do |location|
