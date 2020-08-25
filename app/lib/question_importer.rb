@@ -23,6 +23,7 @@ class QuestionImporter
             organisation_type: Section.organisation_types[row['organisation_type']],
             number: row['section_number'],
             title: row['section_title'],
+            lead: row['section_lead'],
             duration: row['duration'],
             survey: row['survey']
           )
