@@ -34,5 +34,6 @@
         .my-2.md:my-4.lg:my-6
           = render 'representatives', question: question
 
-      .my-2.md:my-4.lg:my-6
-        = render 'assessments/shared/results/recommended_resources', resources: @resources.for_question(question)
+      - if question.has_recommended_resources?
+        .my-2.md:my-4.lg:my-6
+          = render 'assessments/shared/results/recommended_resources', resources: @resources.for_question(question)
