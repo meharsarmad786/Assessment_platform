@@ -58,11 +58,6 @@ RSpec.describe 'Viewing employee results', type: :feature do
       expect(page).to have_content "Your employee assessment is being processed."
     end
 
-    it 'if the Answers have been aggregated, the dashboard shows the results summary' do
-      Sidekiq::Testing.inline! { click_link 'Close Assessment' }
-      expect(page).to have_link "View full results"
-    end
-
     it 'the results page has the section and question titles' do
       Sidekiq::Testing.inline! { click_link 'Close Assessment' }
       visit "/assessments/#{assessment.id}/employee_results"
@@ -81,7 +76,6 @@ RSpec.describe 'Viewing employee results', type: :feature do
       end
 
       it 'the assessment is not transitioned' do
-        Sidekiq::Testing.inline! { click_link 'Close Assessment' }
         expect(assessment.in_state? :employee_assessment_launched).to be true
       end
 
@@ -93,8 +87,11 @@ RSpec.describe 'Viewing employee results', type: :feature do
     end
     
     context "closing the assessment and then visiting the dashbaord" do
-      it 'the dashboard shows the employee results summary widget' do
+      before do
         Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+      end
+
+      it 'the dashboard shows the employee results summary widget' do
         visit '/'
         expect(page).to have_content "Here are your employee results"
         expect(page).to have_content "Your employee assessment results are ready to view."
@@ -106,8 +103,6 @@ RSpec.describe 'Viewing employee results', type: :feature do
           return page.find(element_id).find("#test-colour-bar").text
         end
 
-        Sidekiq::Testing.inline! { click_link 'Close Assessment' }
-
         # Visit the Results page
         visit "/assessments/#{assessment.id}/employee_results"
         colour_ratios_on_results_page = find_colour_ratios
@@ -117,6 +112,56 @@ RSpec.describe 'Viewing employee results', type: :feature do
         colour_ratios_on_dashboard = find_colour_ratios
 
         expect(colour_ratios_on_dashboard).to eq colour_ratios_on_results_page
+      end
+    end
+
+    context 'with a recommended resource for a question' do
+      before do
+        Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+      end
+
+      context 'if the organisation is a business' do
+        let(:resource_title) { 'TEST Dashboard - Business resource' }
+        let(:resource_id) { '5827983' }
+
+        before do
+          employee_answer.question.update(resource_one: resource_id)
+          visit "/assessments/#{assessment.id}/employee_results"
+        end
+
+        it 'can view recommended resources for a question', js: true do
+          expect(page).to have_content "Your employees are finished"
+          find('#js-test-reveal-questions', match: :first).click
+          find('#js-test-reveal-question-details').click
+          expect(page).to have_content resource_title
+        end
+      end
+
+      context 'if the organisation is a school' do
+        let(:resource_title) { 'TEST Dashboard - Education resource' }
+        let(:resource_id) { '5827990' }
+
+        before do
+          employee_answer.question.update(resource_one: resource_id)
+          employee_answer.question.section.update(organisation_type: :school)
+          employee_answer.submission.assessment.organisation.update(
+            organisation_type: :school,
+            urn: '1234',
+            educational_setting_type: EducationalSettingType.names.sample,
+            website: FFaker::Internet.http_url,
+            cluster_chain_or_mat: 'no',
+            student_body_makeup: :mixed_sex
+          )
+
+          employee_answer.question.update(resource_one: resource_id)
+          visit "/assessments/#{assessment.id}/employee_results"
+        end
+
+        it 'can view recommended resources for a question', js: true do
+          find('#js-test-reveal-questions').click
+          find('#js-test-reveal-question-details').click
+          expect(page).to have_content resource_title
+        end
       end
     end
 

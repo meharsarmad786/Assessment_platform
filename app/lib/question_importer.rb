@@ -19,7 +19,6 @@ class QuestionImporter
 
         if !current_section || row['section_number'] != current_section.number
           # Quite important that the sections are all in order in the CSVs...
-          current_section_questions = []
           current_section = Section.find_or_create_by!(
             organisation_type: Section.organisation_types[row['organisation_type']],
             number: row['section_number'],
@@ -37,7 +36,7 @@ class QuestionImporter
         )
         # Update stuff about it
         question.attributes = row.to_hash.slice(
-          'title', 'response_type', 'help'
+          'title', 'response_type', 'help', 'resource_one', 'resource_two', 'resource_three'
         )
 
         %w(reverse_score do_now do_next).each do |col|

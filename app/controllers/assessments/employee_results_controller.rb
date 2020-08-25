@@ -38,6 +38,12 @@ class Assessments::EmployeeResultsController < ApplicationController
 
     # Fetch the sections
     @sections = Section.employee.where(organisation_type: @organisation.organisation_type)
+
+    if @organisation.school?
+      @resources = Resource.all('Education')
+    else
+      @resources = Resource.all('Business')
+    end
   end
 
   private

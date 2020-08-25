@@ -8,6 +8,10 @@ class Question < ApplicationRecord
   # Tickbox questions must have a set of options
   validates_presence_of :options, if: :tick?
 
+  def has_recommended_resources?
+    resource_one.present? || resource_two.present? || resource_three.present?
+  end
+
   def is_progress?
     response_type.to_sym == :progress
   end

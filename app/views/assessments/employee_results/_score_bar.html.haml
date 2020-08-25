@@ -1,6 +1,5 @@
-.h-4.md:h-8
-  .relative.w-24.md:w-56
-    .absolute.right-0.h-4.md:h-8.rounded-full.border-solid.border-green-score.bg-gradient-green.text-center{ style: "width: #{colour_bar.green}%" }
-    .absolute.right-0.h-4.md:h-8.rounded-full.border-solid.border-orange-score.bg-gradient-orange.text-center{ style: "width: #{colour_bar.amber}%" }
-    .absolute.right-0.h-4.md:h-8.rounded-full.border-solid.border-red-score.bg-gradient-red.text-center{ style: "width: #{colour_bar.red}%" }
-    .hidden#test-colour-bar= "#{colour_bar.green}-#{colour_bar.amber}-#{colour_bar.red}"
+.relative.w-24.md:w-40.lg:w-56{class: "#{local_assigns[:question] ? 'h-3 md:h-5' : 'h-4 md:h-8'}" }
+  .absolute.right-0.rounded-full.h-full.border-solid.border-green-score.bg-gradient-green.text-center{ style: "width: #{colour_bar.green}%"}
+  .absolute.right-0.rounded-full.h-full.border-solid.border-orange-score.bg-gradient-orange.text-center{ style: "width: #{colour_bar.amber}%" }
+  .absolute.right-0.rounded-full.h-full.border-solid.border-red-score.bg-gradient-red.text-center{ style: "width: #{colour_bar.red}%" }
+  .hidden#test-colour-bar= "#{colour_bar.green}-#{colour_bar.amber}-#{colour_bar.red}"
