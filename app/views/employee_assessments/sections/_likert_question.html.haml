@@ -1,9 +1,9 @@
 .bg-white.rounded-lg.shadow-results.mb-2.md:mx-0.md:my-4.relative{ data: { controller: 'comments' } }
   .md:flex.md:justify-between.items-center.px-2.md:px-0
     .md:mr-5.lg:mr-24.flex.justify-between.items-start.md:items-center.md:justify-start.pt-3.md:pb-3.md:pl-4
-      %p.font-medium.leading-tight.text-sm.md:text-base.mr-2.md:mr-3= question.title
+      %p.font-medium.leading-tight.text-sm.md:text-base.mr-2.md:mr-4= question.title
       - if question.help.present?
-        = render 'help_popup', help: question.help, id: question.id
+        = render 'components/help_popup', help: question.help, test_id: question.id
 
 
     .flex.justify-between.items-end.relative.md:px-0.py-3.md:py-0
