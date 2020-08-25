@@ -66,8 +66,8 @@ RSpec.describe 'Filtering self assessment results', type: :feature do
 
     it 'shows the responses of the reps', js: true do
       expect(page).to have_content 'Filter Results'
-      find('#js-test-reveal-questions').click
-      find('#js-test-reveal-question-details').click
+      find('.js-test-reveal-questions').click
+      find('.js-test-reveal-question-details').click
       location_row = find("#js-test-location_id-#{locations.second.id}")
       expect(location_row).to have_text locations.second.representative.name
       expect(location_row).to have_text locations.second.name
@@ -78,8 +78,8 @@ RSpec.describe 'Filtering self assessment results', type: :feature do
       expect(page).to have_content 'Filter Results'
       expect(page).to_not have_link 'Clear filters'
 
-      find('#js-test-reveal-questions').click
-      find('#js-test-reveal-question-details').click
+      find('.js-test-reveal-questions').click
+      find('.js-test-reveal-question-details').click
 
       expect(page).to have_css "#js-test-location_id-#{locations.first.id}"
 
@@ -91,8 +91,8 @@ RSpec.describe 'Filtering self assessment results', type: :feature do
         click_button 'Filter results'
       end
 
-      find('#js-test-reveal-questions').click
-      find('#js-test-reveal-question-details').click
+      find('.js-test-reveal-questions').click
+      find('.js-test-reveal-question-details').click
 
       expect(page).to_not have_css "#js-test-location_id-#{locations.first.id}"
       expect(page).to have_css "#js-test-location_id-#{locations.second.id}"
@@ -103,8 +103,8 @@ RSpec.describe 'Filtering self assessment results', type: :feature do
       # This sleep is needed because the page already has this stuff on it
       # so Capybara tries to interact before the page reloads
       sleep 2
-      find('#js-test-reveal-questions').click
-      find('#js-test-reveal-question-details').click
+      find('.js-test-reveal-questions').click
+      find('.js-test-reveal-question-details').click
 
       expect(page).to have_css "#js-test-location_id-#{locations.first.id}"
       expect(page).to have_css "#js-test-location_id-#{locations.second.id}"

@@ -80,7 +80,7 @@ RSpec.describe 'Viewing tickbox answers' do
         expect(page).to have_content 'Filter Results'
         expect(page).to_not have_link 'Clear filters'
         expect(page).to_not have_content 'No results matching those filters.'
-        find('#js-test-reveal-questions').click
+        find('.js-test-reveal-questions').click
 
         within("#test-question-#{question.id}-option-0") do
           expect(page).to have_text('50%')
@@ -93,7 +93,7 @@ RSpec.describe 'Viewing tickbox answers' do
         within ('.modal') do
           click_button 'Filter results'
         end
-        find('#js-test-reveal-questions').click
+        find('.js-test-reveal-questions').click
 
         within("#test-question-#{question.id}-option-0") do
           expect(page).to have_text('0%')
@@ -104,7 +104,7 @@ RSpec.describe 'Viewing tickbox answers' do
         expect(page).to have_content 'Filter Results'
         expect(page).to_not have_link 'Clear filters'
         expect(page).to_not have_content 'No results matching those filters.'
-        find('#js-test-reveal-questions').click
+        find('.js-test-reveal-questions').click
 
         within("#test-question-#{question.id}-option-0") do
           expect(page).to have_text('50%')
@@ -117,7 +117,7 @@ RSpec.describe 'Viewing tickbox answers' do
         within ('.modal') do
           click_button 'Filter results'
         end
-        find('#js-test-reveal-questions').click
+        find('.js-test-reveal-questions').click
 
         within("#test-question-#{question.id}-option-0") do
           expect(page).to have_text('0%')

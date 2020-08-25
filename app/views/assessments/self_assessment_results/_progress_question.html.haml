@@ -19,21 +19,20 @@
                     colour: colour_for(answer),
                     score: @self_assessment_overview.question_score_for(question, enum_value)
 
-      - if (@representatives.any? && question.is_progress?) || question.has_recommended_resources?
+      - if @representatives.any? || question.has_recommended_resources?
         .expand-button.md:ml-4.lg:ml-8.md:-mr-1
-          %button.w-4.h-4.md:w-8.md:h-8.text-grey-light.rounded-full.border-solid.md:border-2.flex.items-center.justify-center.ml-1{ aria: { label: 'Expand single question' }, data: {action: 'click->results#expandQuestionDetails', 'question-number': "#{section.number}.#{question.number}" }, id: 'js-test-reveal-question-details' }
+          %button.js-test-reveal-question-details.w-4.h-4.md:w-8.md:h-8.text-grey-light.rounded-full.border-solid.md:border-2.flex.items-center.justify-center.ml-1{ aria: { label: 'Expand single question' }, data: {action: 'click->results#expandQuestionDetails', 'question-number': "#{section.number}.#{question.number}" } }
             = inline_svg_tag('icons/arrow-down.svg', class: 'w-4 h-4 md:w-4 md:h-4 fill-current')
       - else
-        <!-- Placeholder div so the spacing matches up with the section results
-        header -->
+        -# Placeholder
         %div.ml-1.md:ml-8.w-4.md:w-8
 
-- if @representatives.any? && question.is_progress? || question.has_recommended_resources?
+- if @representatives.any? || question.has_recommended_resources?
   .hidden.px-1.md:px-4.pb-4{ data: { target: 'results.questionDetails', 'question-number': "#{section.number}.#{question.number}" }}
     .py-1.px-2.md:px-8.lg:px-10.bg-grey-light-bg.rounded-lg.shadow-inner-lg
-      - if @representatives.any? && question.is_progress?
+      - if @representatives.any?
         .my-2.md:my-4.lg:my-6
           = render 'representatives', question: question
 
       .my-2.md:my-4.lg:my-6
-        = render 'assessments/shared/results/recommended_resources', question: question
+        = render 'assessments/shared/results/recommended_resources', resources: @resources.for_question(question)

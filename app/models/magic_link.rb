@@ -33,8 +33,10 @@ class MagicLink
     # TODO: May want to separately rescue JWT::ExpiredSignature and handle
     # via frindlier error. Or maybe we just have a generic error message that
     # mentions the link may have expired.
-    warn e
-    warn e.backtrace
+    unless Rails.env.test?  # These are annoying in test output
+      warn e
+      warn e.backtrace
+    end
     return nil
   end
 

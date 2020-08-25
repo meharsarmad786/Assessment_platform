@@ -9,6 +9,12 @@ class Resource
       find_in_array{|x| x.id == id}
     end
 
+    # Whittle resources down to just ones for this question. A little domain
+    # specific, but it reads nice in the view.
+    def for_question(question)
+      question.resource_ids.map{|id| find_with_id(id)}      
+    end
+
     # Override the inbuilt find method with #find_with_id. This allows us to
     # search over an array of resources using the id, instead of having to
     # fetch from Dato each time.
@@ -28,7 +34,7 @@ class Resource
       }
     GRAPHQL
 
-    Set.new(data.resources)
+    Set.new data.resources
   end
 
   # Fetches the resources to show on the dashboard. Resources to show there are
