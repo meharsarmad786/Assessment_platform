@@ -1,13 +1,20 @@
 require 'rails_helper'
 
 RSpec.describe 'Viewing employee results', type: :feature do
+  # Create an answer to a self-assessment so we can progress the assessment
+  # through all the stages.
   let!(:answer) { create(:answer, :progress) }
+  # The owner of everything
   let(:user) { answer.submission.result.user }
+  # The assessment we'll be tying stuff to
   let(:assessment) { answer.submission.assessment }
+  # We'll move the assessment so it's owned by this org
   let(:organisation) { create(:organisation, :complete_with_info, owner: user) }
-  let(:question) { answer.question }
+
+  # Add some locations for filtering later.
   let!(:location1) { create(:location, name: 'London', organisation: organisation) }
   let!(:location2) { create(:location, organisation: organisation) }
+  # And departments
   let!(:department1) { create(:department, name: 'Sales', organisation: organisation) }
   let!(:department2) { create(:department, organisation: organisation) }
 
@@ -100,7 +107,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
       it 'the dashboard colour bars match the results page'do
         def find_colour_ratios
           element_id = "#test-section-number-#{employee_answer.question.section.id}"
-          return page.find(element_id).find("#test-colour-bar").text
+          return page.find(element_id).find(".test-colour-bar").text
         end
 
         # Visit the Results page
@@ -296,10 +303,11 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
       shared_examples 'filterable' do |field, value|
         it "can filter the results by #{field}", js: true do
-          colour_bar = page.find("#test-section-number-#{employee_answer4.question.section.id}")
-          # This text is what you expect when you have 1 strongly agree response
-          # and 1 strongly disagree response.
-          expect(colour_bar).to have_css("#test-colour-bar", visible: :hidden, text: "100-50-50")
+          within "#test-section-number-#{employee_answer4.question.section.id}" do
+            # This text is what you expect when you have 1 strongly agree response
+            # and 1 strongly disagree response.
+            expect(page).to have_css(".test-colour-bar", visible: :hidden, text: "100-50-50")
+          end
 
           # Apply a filter.
           click_button 'Filter results'
@@ -309,10 +317,11 @@ RSpec.describe 'Viewing employee results', type: :feature do
             click_button 'Filter results'
           end
 
-          colour_bar = page.find("#test-section-number-#{employee_answer4.question.section.id}")
-          # Having filtered away the strongly disagree response, the colour bar
-          # shows only the strongly agree.
-          expect(colour_bar).to have_css("#test-colour-bar", visible: :hidden, text: "100-0-0")
+          within "#test-section-number-#{employee_answer4.question.section.id}" do
+            # Having filtered away the strongly disagree response, the colour bar
+            # shows only the strongly agree.
+            expect(page).to have_css(".test-colour-bar", visible: :hidden, text: "100-0-0")
+          end
         end
       end
 
@@ -402,10 +411,11 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
         shared_examples 'filterable' do |field, value|
           it "can filter the results by #{field}", js: true do
-            colour_bar = page.find("#test-section-number-#{employee_answer4.question.section.id}")
-            # This text is what you expect when you have 1 strongly agree response
-            # and 1 strongly disagree response.
-            expect(colour_bar).to have_css("#test-colour-bar", visible: :hidden, text: "100-50-50")
+            within "#test-section-number-#{employee_answer4.question.section.id}" do
+              # This text is what you expect when you have 1 strongly agree response
+              # and 1 strongly disagree response.
+              expect(page).to have_css(".test-colour-bar", visible: :hidden, text: "100-50-50")
+            end
 
             # Apply a filter.
             click_button 'Filter results'
@@ -415,10 +425,11 @@ RSpec.describe 'Viewing employee results', type: :feature do
               click_button 'Filter results'
             end
 
-            colour_bar = page.find("#test-section-number-#{employee_answer4.question.section.id}")
-            # Having filtered away the strongly disagree response, the colour bar
-            # shows only the strongly disagree.
-            expect(colour_bar).to have_css("#test-colour-bar", visible: :hidden, text: "100-0-0")
+            within "#test-section-number-#{employee_answer4.question.section.id}" do
+              # Having filtered away the strongly disagree response, the colour bar
+              # shows only the strongly disagree.
+              expect(page).to have_css(".test-colour-bar", visible: :hidden, text: "100-0-0")
+            end
           end
         end
 
