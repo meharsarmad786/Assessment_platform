@@ -35,6 +35,7 @@ RSpec.feature "Launching a business assessment", type: :feature do
         click_button 'Continue'
         click_link 'Confirm'
         expect(page).to have_content "Your Dashboard"
+        expect(page).to have_content 'Organisation Self Assessment'
       end
 
       it 'can return to finish setting up an abandoned assessment' do
@@ -81,7 +82,7 @@ RSpec.feature "Launching a business assessment", type: :feature do
         expect(page).to have_content 'The Big Smoke'
         expect(page).to have_content 'The Big Apple'
         click_link 'Confirm'
-        expect(page).to have_content 'Successfully launched assessment'
+        expect(page).to have_content 'Successfully created account'
       end
 
       it 'I cannot provide multiple locations with the same name', js: true do

@@ -26,7 +26,7 @@ RSpec.describe 'Answering tickbox questions' do
     it 'saves your answers' do
       sign_in assessment.organisation.owner
       visit '/'
-      click_link 'Complete self-assessment'
+      click_link 'Complete Self Assessment'
       option = section.questions.first.options.first
       check option
       click_button 'Save progress'
