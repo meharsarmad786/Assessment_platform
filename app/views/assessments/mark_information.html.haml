@@ -5,10 +5,12 @@
   %h1.title.text-3xl Your GEC Mark
   .md:flex
     .grid.md:grid-cols-2.gap-5.md:gap-10.text-xl.leading-tight
-      %div You have been granted a lifetime license to display your mark, when downloaded in its original form, on its website and printed marketing materials.
       %div
-        .mb-2 Downloadable copies of this mark and the rules for reproduction are available below.
-        .text-base Read the full terms, conditions and permissions for displaying your mark here--ADD LINK.
+        %p You can display your GEC Mark, in its original form, on your website and marketing materials.
+      %div
+        %p
+          .mb-2 Downloadable copies of this Mark and the rules for reproduction are available below.
+          = link_to 'Read the full terms, conditions and permissions for displaying your Mark here', 'https://thegec.org/terms-of-use', class: 'text-base hover:underline leading-tight'
     .mt-4.md:ml-16.md:mt-0
       = link_to root_path, class: 'button black shadow-emboss-dark-bg px-8 py-4 w-32' do
         Back
