@@ -32,7 +32,7 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
       end
 
       it 'shows me the correct questions' do
-        expect(page).to have_content 'Champion self assessment'
+        expect(page).to have_content 'Setting self assessment'
         expect(page).to have_content school_section.questions.first.title
         expect(page).to have_content school_section.title
         expect(page).to_not have_content section.title

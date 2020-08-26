@@ -95,8 +95,8 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
 
         it 'shows the full results on the results page' do
           click_link 'View full results'
-          expect(page).to have_content 'Your representatives are finished'
-          expect(page).to have_content 'Take a detailed look at your employer results'
+          expect(page).to have_content 'Your Self Assessment is finished'
+          expect(page).to have_content 'Take a detailed look at your results'
           expect(page).to have_text(question.title)
 
           # Get one of the scores
@@ -210,7 +210,7 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
   context 'if the user is not signed in' do
     it 'does not show any results' do
       visit "assessments/#{assessment.id}/self_assessment_results"
-      expect(page).to_not have_content 'Your representatives are finished'
+      expect(page).to_not have_content 'Your Self Assessment is finished'
     end
   end
 end
