@@ -191,7 +191,9 @@ RSpec.describe 'Viewing employee results', type: :feature do
       end
 
       it 'shows a flag next to the question, which shows a tooltip', js: true do
-        first('.expand-button').click
+        # Expand the section
+        click_on "Expand section #{employee_answer.question.section.number} question scores"
+        # Check for the flag & tooltip
         within "#test-question-#{employee_answer.question.id}" do
           expect(page).to_not have_text("gave a negative response")
           find("[data-target='tooltip.trigger']").click
