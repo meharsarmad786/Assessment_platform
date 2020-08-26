@@ -33,5 +33,5 @@
         to a controller when expanding a section becomes an AJAX request? 😇
       - group_tick_questions_by_options(section.questions.tick).each do |question_set|
         = render 'assessments/shared/results/tick_questions',
-                 questions: question_set,
+                 questions: question_set.sort_by(&:number),
                  table: TickboxPivotTable.new(@aggregated_answers.where(question: question_set))

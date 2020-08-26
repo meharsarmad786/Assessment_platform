@@ -13,7 +13,7 @@
   = form_with url: employee_assessment_answers_url, method: "post", local: true do
     = hidden_field_tag :section_number, @current_section.number
 
-    - @questions.each do |question|
+    - @questions.order(number: :asc).each do |question|
       - case question.response_type
       - when 'likert'
         = render 'likert_question', question: question
