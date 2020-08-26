@@ -3,7 +3,7 @@
     .flex.items-center.justify-start
       %p.mr-2.md:mr-3.pt-3.pb-2.md:pb-3.md:pl-4.leading-tight.font-bold.text-sm.md:text-base= question.title
       - if question.help.present?
-        = render 'help_popup', help: question.help
+        = render 'components/help_popup', help: question.help, test_id: question.id
 
     -#
       Make sure we _get_ this field no matter what, so we process it as a
