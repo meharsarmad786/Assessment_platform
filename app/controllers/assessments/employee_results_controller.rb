@@ -50,6 +50,13 @@ class Assessments::EmployeeResultsController < ApplicationController
       .includes(:submission)
       .where(submissions: filters)
     @self_assessment_overview = SelfAssessmentOverview.new self_assessments, @assessment
+    
+    if @organisation.school?
+      @resources = Resource.all('Education')
+    else
+      @resources = Resource.all('Business')
+    end
+    
   end
 
   private

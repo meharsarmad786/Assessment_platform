@@ -1,4 +1,20 @@
+# Represents the resources that we store in Dato CMS. They consist of text,
+# images, videos, quotes, etc. They're available to paid members once they've
+# completed their first self-assessment, and we also recommend resources for
+# specific questions of the assessment.
 class Resource
+
+  class Set < Array
+    def find_with_id(id)
+      find_in_array{|x| x.id == id}
+    end
+
+    # Override the inbuilt find method with #find_with_id. This allows us to
+    # search over an array of resources using the id, instead of having to
+    # fetch from Dato each time.
+    alias_method :find_in_array, :find
+    alias_method :find, :find_with_id
+  end
 
   # Fetch the resources data from Dato CMS.
   def self.all(resource_type)
@@ -12,7 +28,7 @@ class Resource
       }
     GRAPHQL
 
-    data.resources
+    Set.new(data.resources)
   end
 
   # Fetches the resources to show on the dashboard. Resources to show there are

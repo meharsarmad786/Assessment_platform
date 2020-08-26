@@ -18,6 +18,12 @@ class Assessments::SelfAssessmentResultsController < ApplicationController
     end
 
     @self_assessment_overview = SelfAssessmentOverview.new @self_assessments, @assessment
+
+    if @organisation.school?
+      @resources = Resource.all('Education')
+    else
+      @resources = Resource.all('Business')
+    end
   end
 
   private
