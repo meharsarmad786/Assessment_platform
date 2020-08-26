@@ -27,7 +27,7 @@ RSpec.feature "Adding representatives to an assessment", type: :feature , js: tr
     end
 
     it 'I am not shown any representatives and locations on the dashboard' do
-      click_link 'Launch self assessment'
+      click_link 'Confirm'
       expect(page).to_not have_content "Here you can see how your representatives are getting on with completing the self-assessment."
     end
   end
@@ -112,7 +112,7 @@ RSpec.feature "Adding representatives to an assessment", type: :feature , js: tr
         fill_in "locations[#{location.id}][name]", with: name
         fill_in "locations[#{location.id}][email]", with: email
         click_button 'Final check'
-        click_link 'Launch self assessment'
+        click_link 'Confirm'
       end
 
       it 'redirects me back to the dashboard' do
@@ -154,7 +154,7 @@ RSpec.feature "Adding representatives to an assessment", type: :feature , js: tr
       end
 
       it 'sends two emails' do
-        click_link 'Launch self assessment'
+        click_link 'Confirm'
         # Sign out the organisation owner
         sign_out user
         open_email(email, with_subject: "GEC Self-Assessment for #{location.name}")
