@@ -117,7 +117,7 @@ RSpec.feature "Adding representatives to an assessment", type: :feature , js: tr
 
       it 'redirects me back to the dashboard' do
         expect(current_path).to eq root_path
-        expect(page).to have_content "Successfully launched assessment"
+        expect(page).to have_content "Successfully created account"
       end
 
       it 'invites the representatives' do
