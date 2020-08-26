@@ -1,24 +1,12 @@
-%div{data: {controller: "dashboard"}}
-  %h1.title.text-3xl Welcome
+%div
+  - if user_signed_in?
+    = render 'dashboard/widgets/actions/get_started'
+  - else
+    = render 'dashboard/widgets/actions/jump_in'
 
-  .grid.md:grid-cols-2.gap-6.lg:gap-8.mt-6
-    %div
-      - if user_signed_in?
-        = render 'dashboard/widgets/actions/get_started'
-      - else
-        = render 'dashboard/widgets/actions/jump_in'
+  = render 'dashboard/widgets/results_sample'
 
-      = render 'dashboard/widgets/results_sample'
+%div
+  = render 'dashboard/widgets/gec_mark_sample'
+  = render 'dashboard/widgets/resources_sample'
 
-    %div
-      = render 'dashboard/widgets/gec_mark_sample'
-      = render 'dashboard/widgets/resources_sample'
-
-  .wizard.hidden{ data: { target: 'dashboard.wizard' } }
-    .modal-container
-      .modal.clearfix.mx-2.md:mx-auto{ data: { target: 'dashboard.step1' } }
-        %p.text-gray-400 1 of 6
-        %p.mt-4.mb-3.mr-3
-          Welcome to your dashboard, let us show you around to make you familiar with
-          what's going on here
-        %button.button.black.float-right{data: {action: 'click->dashboard#closeWizard'}} Next

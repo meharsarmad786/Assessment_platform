@@ -16,11 +16,11 @@ RSpec.describe 'Resuming a self assessment' do
     it 'takes me to the next section' do
       sign_in user
       visit '/'
-      click_link 'Complete self-assessment'
+      click_link 'Complete Self Assessment'
       complete_self_assessment_section(section)
       click_button 'Next'
       visit '/'
-      click_link 'Complete self-assessment'
+      click_link 'Complete Self Assessment'
       expect(page).to have_content section_2.title
     end
   end
@@ -30,7 +30,7 @@ RSpec.describe 'Resuming a self assessment' do
       assessment.organisation.update(owner: user)
       sign_in user
       visit '/'
-      click_link 'Complete self-assessment'
+      click_link 'Complete Self Assessment'
     end
     
     context 'with a partially complete section' do
@@ -41,7 +41,7 @@ RSpec.describe 'Resuming a self assessment' do
 
       it 'takes me to that section' do
         visit '/'
-        click_link 'Complete self-assessment'
+        click_link 'Complete Self Assessment'
         expect(page).to have_content section.title
       end
     end
@@ -54,7 +54,7 @@ RSpec.describe 'Resuming a self assessment' do
 
       it 'takes me to the next section' do
         visit '/'
-        click_link 'Complete self-assessment'
+        click_link 'Complete Self Assessment'
         expect(page).to have_content(section_2.title)
       end
     end
@@ -69,7 +69,7 @@ RSpec.describe 'Resuming a self assessment' do
 
       it 'takes you to the last section' do
         visit '/'
-        click_link 'Complete self-assessment'
+        click_link 'Complete Self Assessment'
         expect(page).to have_content(section_2.title)
       end
     end

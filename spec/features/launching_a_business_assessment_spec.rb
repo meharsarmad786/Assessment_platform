@@ -34,7 +34,7 @@ RSpec.feature "Launching a business assessment", type: :feature do
       it 'works, and takes you back to the dashboard' do
         click_button 'Continue'
         click_link 'Confirm'
-        expect(page).to have_content "Welcome"
+        expect(page).to have_content "Your Dashboard"
       end
 
       it 'can return to finish setting up an abandoned assessment' do
@@ -43,7 +43,7 @@ RSpec.feature "Launching a business assessment", type: :feature do
         click_link 'Start assessment'
         click_button 'Continue'
         click_link 'Confirm'
-        expect(page).to have_content "Welcome"
+        expect(page).to have_content "Your Dashboard"
       end
     end
 

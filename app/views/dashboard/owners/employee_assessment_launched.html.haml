@@ -1,17 +1,13 @@
 %div
-  %h1.title.text-3xl Welcome #{current_user.name}
+  - if @percentage_employees_submitted > 0
+    = render 'dashboard/widgets/employee_assessment_launched/engagement_thermometer', engagement_as_percent: @percentage_employees_submitted, launch_date: @launch_date, magic_link_url: @new_magic_link_url
+    = render 'dashboard/widgets/actions/close_employee_assessment'
+  = render 'dashboard/widgets/self_assessment_results'
 
-  .grid.md:grid-cols-2.md:gap-6.lg:gap-8.mt-6
-    %div
-      - if @percentage_employees_submitted > 0
-        = render 'dashboard/widgets/employee_assessment_launched/engagement_thermometer', engagement_as_percent: @percentage_employees_submitted, launch_date: @launch_date, magic_link_url: @new_magic_link_url
-        = render 'dashboard/widgets/actions/close_employee_assessment'
-      = render 'dashboard/widgets/self_assessment_results'
-
-    %div
-      - if @percentage_employees_submitted == 0
-        = render 'dashboard/widgets/employee_assessment_launched/engagement_thermometer_sample', magic_link_url: @new_magic_link_url
-      - else
-        = render 'dashboard/widgets/employee_assessment_launched/results_sample'
-      = render 'dashboard/widgets/gec_mark'
-      = render 'dashboard/widgets/recommended_resources'
+%div
+  - if @percentage_employees_submitted == 0
+    = render 'dashboard/widgets/employee_assessment_launched/engagement_thermometer_sample', magic_link_url: @new_magic_link_url
+  - else
+    = render 'dashboard/widgets/employee_assessment_launched/results_sample'
+  = render 'dashboard/widgets/gec_mark'
+  = render 'dashboard/widgets/recommended_resources'

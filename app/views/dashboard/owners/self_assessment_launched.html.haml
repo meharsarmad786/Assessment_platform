@@ -1,25 +1,21 @@
 %div
-  %h1.title.text-3xl Welcome #{current_user.name}
-
-  .grid.md:grid-cols-2.md:gap-6.lg:gap-8.mt-6
+  - if !(@organisation.about_information_complete? && @assessment.gender_information_complete?)
+    = render 'dashboard/widgets/actions/complete_profile'
+  - if @representatives.any?
     %div
-      - if !(@organisation.about_information_complete? && @assessment.gender_information_complete?)
-        = render 'dashboard/widgets/actions/complete_profile'
-      - if @representatives.any?
-        %div
-          = render 'dashboard/widgets/representatives'
-          = render 'dashboard/widgets/results_sample'
-      - else
-        = render 'dashboard/widgets/results_sample'
+      = render 'dashboard/widgets/representatives'
+      = render 'dashboard/widgets/results_sample'
+  - else
+    = render 'dashboard/widgets/results_sample'
 
-    %div
-      - if @representatives.any?
-        - @self_assessment_locations.each do |location|
-          = render 'dashboard/widgets/actions/complete_location_self_assessment_cta', location: location
-      - else
-        -# The organisation owner completes one self-assessment for the whole
-        -# organisation
-        = render 'dashboard/widgets/actions/complete_organisation_self_assessment_cta'
+%div
+  - if @representatives.any?
+    - @self_assessment_locations.each do |location|
+      = render 'dashboard/widgets/actions/complete_location_self_assessment_cta', location: location
+  - else
+    -# The organisation owner completes one self-assessment for the whole
+    -# organisation
+    = render 'dashboard/widgets/actions/complete_organisation_self_assessment_cta'
 
-      = render 'dashboard/widgets/actions/launch_employee_assessment', active: false
-      = render 'dashboard/widgets/resources_sample'
+  = render 'dashboard/widgets/actions/launch_employee_assessment', active: false
+  = render 'dashboard/widgets/resources_sample'

@@ -16,7 +16,7 @@ RSpec.describe 'Using the save button', type: :feature do
       })
       sign_in user
       visit '/'
-      click_link 'Complete self-assessment'
+      click_link 'Complete Self Assessment'
       complete_self_assessment_section(section)
       click_button 'Save progress'
 

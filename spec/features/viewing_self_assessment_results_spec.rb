@@ -18,7 +18,7 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
     context 'when the assessment has not been closed for self-assessment' do
       it 'cannot see an overview of the results on the dashboard' do
         expect(page).to have_content 'Your results will appear here'
-        expect(page).to_not have_content 'Here are your Self-Assessment results'
+        expect(page).to_not have_content 'Here are your Self Assessment results'
       end
     end
 
@@ -34,7 +34,7 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
         it 'cannot see the results' do
           expect(page).to have_content 'Your results will appear here'
           expect(page).to have_link 'Complete profile'
-          expect(page).to_not have_content 'Here are your Self-Assessment results'
+          expect(page).to_not have_content 'Here are your Self Assessment results'
         end
       end
 
@@ -53,7 +53,7 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
 
         it 'can see an overview of the results on the dashboard' do
           expect(page).not_to have_content 'Your results will appear here'
-          expect(page).to have_content 'Here are your Self-Assessment results'
+          expect(page).to have_content 'Here are your Self Assessment results'
         end
 
         context 'with a tickbox question answered' do

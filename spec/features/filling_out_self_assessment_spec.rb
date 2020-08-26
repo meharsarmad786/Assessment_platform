@@ -12,11 +12,11 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
     scenario 'cannot launch a self assessment' do
       visit '/self_assessments/new'
       expect(page).to have_content 'You need to sign in or sign up before continuing.'
-      expect(page).not_to have_content 'Launch self assessment'
+      expect(page).not_to have_content 'Confirm'
     end
   end
 
-  context 'as an organisation owner' do
+  context 'as an organi ation owner' do
     before do
       assessment.update(organisation: organisation)
       sign_in user
@@ -28,7 +28,7 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
       before do
         organisation.update(organisation_type: :school)
         visit '/'
-        click_link 'Complete self-assessment'
+        click_link 'Complete Self Assessment'
       end
 
       it 'shows me the correct questions' do
@@ -41,7 +41,7 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
 
     context 'without locations' do
       before do
-        click_link 'Complete self-assessment'
+        click_link 'Complete Self Assessment'
       end
 
       it 'shows me a section' do
@@ -83,7 +83,7 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
         end
 
         scenario 'they are taken to the dashboard and shown a thank you message' do
-          expect(page).to have_content 'Thank you for completing your self-assessment'
+          expect(page).to have_content 'Thank you for completing your Self Assessment'
           expect(page).to have_current_path root_path
         end
 
@@ -103,7 +103,7 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
         end
 
         it 'can see the location self-assessment widget on the dashboard' do
-          expect(page).to have_content "#{locations.first.name} Self-Assessment"
+          expect(page).to have_content "#{locations.first.name} Self Assessment"
         end
 
         context 'if the organisation information is complete' do
@@ -112,14 +112,14 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
           end
 
           it 'works' do
-            click_link "Complete self-assessment"
+            click_link "Complete Self Assessment"
             complete_self_assessment_section(section)
             click_button 'Next'
             complete_self_assessment_section(section_2)
             click_button 'Submit Assessment'
             expect(page).to have_current_path root_path
-            expect(page).to have_content 'Thank you for completing your self-assessment'
-            expect(page).to_not have_content "#{locations.first.name} Self-Assessment"
+            expect(page).to have_content 'Thank you for completing your Self Assessment'
+            expect(page).to_not have_content "#{locations.first.name} Self Assessment"
           end
 
           context 'repping for two locations' do
@@ -129,29 +129,29 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
             end
 
             it 'can see two widgets on the dashboard' do
-              expect(page).to have_content "#{locations.first.name} Self-Assessment"
-              expect(page).to have_content "#{locations.second.name} Self-Assessment"
+              expect(page).to have_content "#{locations.first.name} Self Assessment"
+              expect(page).to have_content "#{locations.second.name} Self Assessment"
             end
 
             context 'filling out both self-assessments' do
               it 'works' do
                 within("#test-self-assessment-#{locations.first.id}") do
-                  click_link("Complete self-assessment")
+                  click_link("Complete Self Assessment")
                 end
                 complete_self_assessment_section(section)
                 click_button 'Next'
                 complete_self_assessment_section(section_2)
                 click_button 'Submit Assessment'
-                expect(page).to have_content 'Thank you for completing your self-assessment'
-                expect(page).to_not have_content "#{locations.first.name} Self-Assessment"
-                expect(page).to have_content "#{locations.second.name} Self-Assessment"
-                click_link("Complete self-assessment")
+                expect(page).to have_content 'Thank you for completing your Self Assessment'
+                expect(page).to_not have_content "#{locations.first.name} Self Assessment"
+                expect(page).to have_content "#{locations.second.name} Self Assessment"
+                click_link("Complete Self Assessment")
                 complete_self_assessment_section(section)
                 click_button 'Next'
                 complete_self_assessment_section(section_2)
                 click_button 'Submit Assessment'
-                expect(page).to_not have_content "#{locations.first.name} Self-Assessment"
-                expect(page).to_not have_content "#{locations.second.name} Self-Assessment"
+                expect(page).to_not have_content "#{locations.first.name} Self Assessment"
+                expect(page).to_not have_content "#{locations.second.name} Self Assessment"
               end
             end
           end
@@ -171,12 +171,12 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
     end
 
     it 'can see the self-assessment widget on the dashboard' do
-      expect(page).to have_content "#{rep.representative_for.first.name} Self-Assessment"
+      expect(page).to have_content "#{rep.representative_for.first.name} Self Assessment"
     end
 
     context 'completing the self assessment' do
       before do
-        click_link "Complete self-assessment"
+        click_link "Complete Self Assessment"
         complete_self_assessment_section(section)
         click_button 'Next'
         complete_self_assessment_section(section_2)
@@ -185,12 +185,12 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
 
       it 'works' do
         expect(page).to have_current_path root_path
-        expect(page).to have_content 'Thank you for completing your self-assessment'
+        expect(page).to have_content 'Thank you for completing your Self Assessment'
       end
 
       it 'removes the location self-assessment widget from the dashboard' do
         expect(page).to have_current_path root_path
-        expect(page).to_not have_content "#{locations.first.name} Self-Assessment"
+        expect(page).to_not have_content "#{locations.first.name} Self Assessment"
       end
     end
 
@@ -201,29 +201,29 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
       end
 
       it 'can see two widgets on the dashboard' do
-        expect(page).to have_content "#{locations.first.name} Self-Assessment"
-        expect(page).to have_content "#{locations.second.name} Self-Assessment"
+        expect(page).to have_content "#{locations.first.name} Self Assessment"
+        expect(page).to have_content "#{locations.second.name} Self Assessment"
       end
 
       context 'filling out both self-assessments' do
         it 'works' do
           within("#test-self-assessment-#{locations.first.id}") do
-            click_link("Complete self-assessment")
+            click_link("Complete Self Assessment")
           end
           complete_self_assessment_section(section)
           click_button 'Next'
           complete_self_assessment_section(section_2)
           click_button 'Submit Assessment'
-          expect(page).to have_content 'Thank you for completing your self-assessment'
-          expect(page).to_not have_content "#{locations.first.name} Self-Assessment"
-          expect(page).to have_content "#{locations.second.name} Self-Assessment"
-          click_link("Complete self-assessment")
+          expect(page).to have_content 'Thank you for completing your Self Assessment'
+          expect(page).to_not have_content "#{locations.first.name} Self Assessment"
+          expect(page).to have_content "#{locations.second.name} Self Assessment"
+          click_link("Complete Self Assessment")
           complete_self_assessment_section(section)
           click_button 'Next'
           complete_self_assessment_section(section_2)
           click_button 'Submit Assessment'
-          expect(page).to_not have_content "#{locations.first.name} Self-Assessment"
-          expect(page).to_not have_content "#{locations.second.name} Self-Assessment"
+          expect(page).to_not have_content "#{locations.first.name} Self Assessment"
+          expect(page).to_not have_content "#{locations.second.name} Self Assessment"
         end
       end
     end
