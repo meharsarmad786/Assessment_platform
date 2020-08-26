@@ -498,55 +498,17 @@ RSpec.describe 'Viewing employee results', type: :feature do
         Sidekiq::Testing.inline! { click_link 'Close Assessment' }
       end
 
-      context "if both self-assessment answers are :dont_know" do
+      context "if there are self-assessment answers" do
         before do
-          answer.answer_value.update!(chosen_option: :dont_know)
-          answer3.answer_value.update!(chosen_option: :dont_know)
           visit "/assessments/#{assessment.id}/employee_results"
         end
 
-        it 'shows the combined self-assessment section score as blue' do
-          expect(page).to have_css("#test-self-assessment-section-blue")
+        it 'shows the combined self-assessment section score' do
+          expect(page).to have_css(".test-self-assessment-score")
         end
       end
 
-      context "if both self-assessment answers are :yes" do
-        before do
-          answer.answer_value.update!(chosen_option: :yes)
-          answer3.answer_value.update!(chosen_option: :yes)
-          visit "/assessments/#{assessment.id}/employee_results"
-        end
-
-        it 'shows the combined self-assessment section score as green' do
-          expect(page).to have_css("#test-self-assessment-section-green")
-        end
-      end
-
-      context "if both self-assessment answers are :no" do
-        before do
-          answer.answer_value.update!(chosen_option: :no)
-          answer3.answer_value.update!(chosen_option: :no)
-          visit "/assessments/#{assessment.id}/employee_results"
-        end
-
-        it 'shows the combined self-assessment section score as red' do
-          expect(page).to have_css("#test-self-assessment-section-red")
-        end
-      end
-
-      context "if both self-assessment answers are :in_progress" do
-        before do
-          answer.answer_value.update!(chosen_option: :in_progress)
-          answer3.answer_value.update!(chosen_option: :in_progress)
-          visit "/assessments/#{assessment.id}/employee_results"
-        end
-
-        it 'shows the combined self-assessment section score as orange' do
-          expect(page).to have_css("#test-self-assessment-section-orange")
-        end
-      end
-
-      context "if the self-assessment answers mixed" do
+      context "if the self-assessment answers are mixed" do
         before do
           answer.answer_value.update!(chosen_option: :no)
           answer3.answer_value.update!(chosen_option: :dont_know)
@@ -554,14 +516,11 @@ RSpec.describe 'Viewing employee results', type: :feature do
         end
 
         it 'shows the combined self-assessment section score as orange' do
-          expect(page).to have_css("#test-self-assessment-section-orange")
+          expect(page).to have_css(".test-self-assessment-score.bg-gradient-orange")
         end
 
-        # I cannot tell what this was meant to be testing because the IDs
-        # don't mean anything and due to a merge they don't exist any more.
-        xit "can filter the results by location", js: true do
-          find('#test-expand-results-details').click
-          expect(page).to have_css("#test-self-assessment-section-orange")
+        it "filtering the results by location, changes the self-assessment score", js: true do
+          expect(page).to have_css(".test-self-assessment-score.bg-gradient-orange")
 
           # Apply a filter.
           click_button 'Filter results'
@@ -571,8 +530,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
             click_button 'Filter results'
           end
           
-          find('#test-expand-results-details').click
-          expect(page).to have_css("#test-self-assessment-section-red")
+          expect(page).to have_css(".test-self-assessment-score.bg-gradient-red")
         end
       end
     end
