@@ -140,8 +140,8 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
         it 'can view recommended resources for a question', js: true do
           expect(page).to have_content "Your employees are finished"
-          find('#js-test-reveal-questions', match: :first).click
-          find('#js-test-reveal-question-details').click
+          find('.js-test-reveal-questions', match: :first).click
+          find('.js-test-reveal-question-details').click
           expect(page).to have_content resource_title
         end
       end
@@ -167,8 +167,8 @@ RSpec.describe 'Viewing employee results', type: :feature do
         end
 
         it 'can view recommended resources for a question', js: true do
-          find('#js-test-reveal-questions').click
-          find('#js-test-reveal-question-details').click
+          find('.js-test-reveal-questions').click
+          find('.js-test-reveal-question-details').click
           expect(page).to have_content resource_title
         end
       end

@@ -9,7 +9,11 @@ class Question < ApplicationRecord
   validates_presence_of :options, if: :tick?
 
   def has_recommended_resources?
-    resource_one.present? || resource_two.present? || resource_three.present?
+    [resource_one, resource_two, resource_three].any?(&:present?)
+  end
+
+  def resource_ids
+    [resource_one, resource_two, resource_three].compact
   end
 
   def is_progress?
