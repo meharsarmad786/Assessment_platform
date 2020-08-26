@@ -33,7 +33,7 @@ RSpec.describe "Editing an organisation's permitted domains", type: :feature do
 
   context 'once the assessment has been launched' do
     before do
-      click_link 'Launch self assessment'
+      click_link 'Confirm'
     end
 
     it 'works' do
