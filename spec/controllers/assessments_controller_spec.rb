@@ -1,7 +1,19 @@
 require 'rails_helper'
 
 RSpec.describe AssessmentsController do
-  let!(:assessment) { FactoryBot.create :assessment }
+  let!(:employee_assessment) {
+    create(:employee_assessment, {
+      gender: :man,
+      sex: :male,
+      ethnic_group: :white_british,
+      sexuality: :heterosexual,
+      religion: :christian,
+      parental_status: :parent,
+      disability: :no,
+      belief_in_equal_opportunities: :yes
+    })
+  }
+  let!(:assessment) { employee_assessment.submission.assessment }
   let!(:user) { assessment.organisation.owner }
 
   before do
@@ -60,6 +72,30 @@ RSpec.describe AssessmentsController do
         post :launch, params: { id: assessment.id }
         expect(flash.now[:alert]).to include('something went wrong')
       end
+    end
+  end
+
+  context '#close_employee_assessments' do
+    before do
+      assessment.transition_to! :self_assessment_launched
+      assessment.transition_to! :self_assessment_closed
+      assessment.transition_to! :employee_assessment_launched
+    end
+
+    it 'nils all the demographic data for the employee_assessments' do
+      expect {
+        Sidekiq::Testing.inline! {
+          post :close_employee_assessments, params: { id: assessment.id }
+        }
+        employee_assessment.reload
+      }.to change { employee_assessment.gender }.from('man').to(nil)
+        .and change { employee_assessment.sex }.from('male').to(nil)
+        .and change { employee_assessment.ethnic_group }.from('white_british').to(nil)
+        .and change { employee_assessment.sexuality }.from('heterosexual').to(nil)
+        .and change { employee_assessment.religion }.from('christian').to(nil)
+        .and change { employee_assessment.parental_status }.from('parent').to(nil)
+        .and change { employee_assessment.disability }.from('no').to(nil)
+        .and change { employee_assessment.belief_in_equal_opportunities }.from('yes').to(nil)
     end
   end
 end
