@@ -179,7 +179,7 @@ RSpec.describe 'Signup', type: :feature do
   context 'as a school' do
     before do
       visit '/'
-      click_link 'School membership'
+      click_link 'Education membership'
       fill_in 'num_of_respondents', with: 25
       click_button 'Continue'
       expect(page).to have_content 'Great!'
