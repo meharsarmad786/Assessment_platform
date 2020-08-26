@@ -100,6 +100,8 @@ class SelfAssessmentOverview
 
   # Takes a **Employee** Section and returns the combined score for
   # the equivalent **Representative** section.
+  #
+  # Must have a matching numbered section
   def combined_score_for(employee_section)
     # Find correct Self-assessment Section
     representative_section = Section
@@ -108,6 +110,8 @@ class SelfAssessmentOverview
         survey: :representative,
         organisation_type: employee_section.organisation_type
       )
+
+    return nil unless representative_section
 
     # Calculate the scores for each response option
     scores = Hash.new
