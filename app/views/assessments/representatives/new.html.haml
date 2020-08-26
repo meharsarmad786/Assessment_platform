@@ -7,12 +7,9 @@
 
     .leading-snug.text-sm.mx-2.md:mx-4.mb-2.md:mb-4.lg:mb-6
       %p.mb-1.md:mb-2.lg:mb-3
-        You can invite representatives to complete a Self-Assessment for each of your locations. You'll be able to see all their answers.
+        You can invite representatives to complete a Self Assessment for each of your locations. You'll be able to see all their answers.
       %p.mb-1.md:mb-2.lg:mb-3
-        If you're going to complete the self-assessment for the whole organisation yourself, just tick the box below.
-      %p.mb-1.md:mb-2.lg:mb-3
-        To help you decide who to assign to each location, you can preview the assessment here (link).
-
+        If you're going to complete the Self Assessment for the whole organisation yourself, just tick the box below.
 
   = form_with url: assessment_representatives_path, local: true do |f|
     %div{data: {controller: "representatives"}}
