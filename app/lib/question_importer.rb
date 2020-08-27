@@ -6,6 +6,11 @@ class QuestionImporter
     unless File.exists? @file_path
       throw "#{@file_path} not found."
     end
+
+    # Parse the file; we had trouble with dodgy line endings.
+    csv = File.read(@file_path)
+    # Fix the line endings
+    @csv = csv.encode universal_newline: true
   end
 
   def import!
@@ -13,19 +18,22 @@ class QuestionImporter
       current_section = nil
       question_section_map = {}
 
-      CSV.foreach(@file_path, headers: true) do |row|
+      CSV.parse(@csv, headers: true).each do |row|
         # Skip the row if the section number is blank
         next unless row["section_number"]
 
         if !current_section || row['section_number'] != current_section.number
           # Quite important that the sections are all in order in the CSVs...
-          current_section = Section.find_or_create_by!(
+          current_section = Section.find_or_initialize_by(
             organisation_type: Section.organisation_types[row['organisation_type']],
             number: row['section_number'],
-            title: row['section_title'],
-            duration: row['duration'],
             survey: row['survey']
-          )
+          ).tap do |section|
+            section.title = row['section_title']
+            section.lead = row['section_lead']
+            section.duration = row['duration']
+            section.save!
+          end
 
           question_section_map[current_section] ||= []
         end

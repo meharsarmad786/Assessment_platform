@@ -39,11 +39,24 @@ class Assessments::EmployeeResultsController < ApplicationController
     # Fetch the sections
     @sections = Section.employee.where(organisation_type: @organisation.organisation_type)
 
+    # Check for Location filters when fetching self-assessments
+    filters = { assessment_id: @assessment.id }
+    filters[:location_id] = params["location_id"] if params["location_id"].present?
+
+    # Fetch SelfAssessmentOverview
+    self_assessments = @assessment
+      .self_assessments
+      .submitted
+      .includes(:submission)
+      .where(submissions: filters)
+    @self_assessment_overview = SelfAssessmentOverview.new self_assessments, @assessment
+    
     if @organisation.school?
       @resources = Resource.all('Education')
     else
       @resources = Resource.all('Business')
     end
+    
   end
 
   private

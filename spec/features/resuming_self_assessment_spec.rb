@@ -21,7 +21,7 @@ RSpec.describe 'Resuming a self assessment' do
       click_button 'Next'
       visit '/'
       click_link 'Complete Self Assessment'
-      expect(page).to have_content section_2.title
+      expect(page).to have_content section_2.lead
     end
   end
 
@@ -42,7 +42,7 @@ RSpec.describe 'Resuming a self assessment' do
       it 'takes me to that section' do
         visit '/'
         click_link 'Complete Self Assessment'
-        expect(page).to have_content section.title
+        expect(page).to have_content section.lead
       end
     end
 
@@ -55,7 +55,7 @@ RSpec.describe 'Resuming a self assessment' do
       it 'takes me to the next section' do
         visit '/'
         click_link 'Complete Self Assessment'
-        expect(page).to have_content(section_2.title)
+        expect(page).to have_content(section_2.lead)
       end
     end
 
@@ -70,7 +70,7 @@ RSpec.describe 'Resuming a self assessment' do
       it 'takes you to the last section' do
         visit '/'
         click_link 'Complete Self Assessment'
-        expect(page).to have_content(section_2.title)
+        expect(page).to have_content(section_2.lead)
       end
     end
   end

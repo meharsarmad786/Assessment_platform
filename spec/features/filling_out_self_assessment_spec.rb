@@ -34,8 +34,8 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
       it 'shows me the correct questions' do
         expect(page).to have_content 'Setting self assessment'
         expect(page).to have_content school_section.questions.first.title
-        expect(page).to have_content school_section.title
-        expect(page).to_not have_content section.title
+        expect(page).to have_content school_section.lead
+        expect(page).to_not have_content section.lead
       end
     end
 
@@ -46,7 +46,7 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
 
       it 'shows me a section' do
         expect(page).to have_content 'Employer self assessment'
-        expect(page).to have_content section.title
+        expect(page).to have_content section.lead
         expect(page).to have_content('Yes')
         expect(page).to have_content('In progress')
         expect(page).to have_content('No') 
@@ -59,7 +59,7 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
         end
 
         it 'works' do
-          expect(page).to have_content section_2.title
+          expect(page).to have_content section_2.lead
         end
 
         context 'if the user completes the final section' do
@@ -69,7 +69,7 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
           end
 
           it 'takes them back to the first incomplete section' do
-            expect(page).to have_content section.title
+            expect(page).to have_content section.lead
           end
         end
       end

@@ -22,6 +22,8 @@ namespace :setup do
          db/seeds/school-representative-questions.csv
          db/seeds/business-employee-questions.csv
          db/seeds/business-representative-questions.csv).each do |file|
+
+        puts "\nImporting #{file}..."
         
         QuestionImporter.new(file).import!
       end
