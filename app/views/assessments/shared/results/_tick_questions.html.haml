@@ -3,7 +3,7 @@
     %div{class: 'w-2/5'}
     - questions.each do |question|
       -# Max 3 questions, based on these widths.
-      %div.text-xs.md:text-base.mx-2.text-center{class: 'w-1/5'}= question.title
+      %div.text-xs.md:text-base.mx-2.text-center.leading-tight{class: 'w-1/5'}= question.title
 
   - questions.first.options.each_with_index do |option, index|
     .flex.py-1{class: "#{index > 0 ? 'border-solid border-t' : ''}"}

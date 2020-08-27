@@ -14,6 +14,7 @@
               = button_tag class: "bg-grey-light text-white rounded-full w-7 h-7 flex items-center justify-center", data: { action: 'modal#toggle' }, aria: { label: 'Close comments' } do
                 = inline_svg_tag("icons/plus-symbol.svg", class: "object-scale-down fill-current w-6 h-6 transform rotate-45")
             .md:px-10.lg:py-8.lg:px-16
+              %h2.text-black.font-bold.text-sm.md:text-base.lg:text-xl Comments
               - comments.each do |comment|
-                %p.my-2{class: 'md:w-2/3'}
+                %p.my-2.md:my-4{class: 'md:w-2/3'}
                   = comment

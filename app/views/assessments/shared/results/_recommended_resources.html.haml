@@ -5,6 +5,6 @@
       = t('assessment.shared.results.recommended_resources', count: resources.length)
 
   %div{class: 'md:w-2/3'}
-    #results-recommended-resources-grid.gap-2.md:gap-3.grid.md:grid-cols-3
+    #results-recommended-resources-grid.gap-2.md:gap-3.grid.md:grid-cols-3.h-full
       - resources.each do |resource|
         = render 'assessments/shared/results/resource', resource: resource
