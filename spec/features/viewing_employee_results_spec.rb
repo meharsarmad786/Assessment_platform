@@ -524,7 +524,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
       context "if the self-assessment answers are mixed" do
         before do
           answer.answer_value.update!(chosen_option: :no)
-          answer3.answer_value.update!(chosen_option: :dont_know)
+          answer3.answer_value.update!(chosen_option: :yes)
           visit "/assessments/#{assessment.id}/employee_results"
         end
 
