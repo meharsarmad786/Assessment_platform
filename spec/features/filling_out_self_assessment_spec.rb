@@ -45,7 +45,7 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
       before do
         section.questions.first.update(help: help_text)
         visit '/'
-        click_link 'Complete self-assessment'
+        click_link 'Complete Self Assessment'
       end
 
       it 'can view the help text', js: true do
