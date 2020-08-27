@@ -6,6 +6,7 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
   let(:user) { FactoryBot.create :user, :confirmed }
   let(:organisation) { FactoryBot.create :organisation, :complete_with_info, owner: user }
   let!(:assessment) { FactoryBot.create :assessment }
+  let(:mark_license_copy) { 'You can display your GEC Mark, in its original form, on your website and marketing materials.' }
 
   context 'as an organisation owner' do
     before do
@@ -18,8 +19,8 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
         visit '/'
       end
       it 'the dashboard shows the placeholder mark widget' do
-        expect(page).to have_content('Your GEC mark will appear here')
-        expect(page).to_not have_content('You can now display your GEC membership Mark for 2020')
+        expect(page).to have_content('Your GEC Mark will appear here')
+        expect(page).to_not have_content mark_license_copy
       end
     end
 
@@ -32,12 +33,12 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
 
       it 'the dashboard shows the Membership widget' do
         expect(page).to_not have_content('Your GEC mark will appear here')
-        expect(page).to have_content('You can now display your GEC membership Mark for 2020')
+        expect(page).to have_content('You can now display your GEC Membership Mark for 2020')
       end
 
       it 'the user can visit the Mark information page and download assets' do
-        click_link 'Your mark explained'
-        expect(page).to have_content('You have been granted a lifetime license to display your mark')
+        click_link 'Your Mark explained'
+        expect(page).to have_content mark_license_copy
         click_link 'Download Assets'
       end
     end
@@ -51,13 +52,13 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
       end
 
       it 'the dashboard shows the Membership widget' do
-        expect(page).to_not have_content('Your GEC mark will appear here')
-        expect(page).to have_content('You can now display your GEC membership Mark for 2020')
+        expect(page).to_not have_content('Your GEC Mark will appear here')
+        expect(page).to have_content('You can now display your GEC Membership Mark for 2020')
       end
 
       it 'the user can visit the Mark information page and download assets' do
-        click_link 'Your mark explained'
-        expect(page).to have_content('You have been granted a lifetime license to display your mark')
+        click_link 'Your Mark explained'
+        expect(page).to have_content mark_license_copy
         click_link 'Download Assets'
       end
     end
@@ -79,13 +80,13 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
         end
   
         it 'the dashboard shows the GEC DISTINCTION widget' do
-          expect(page).to_not have_content('You can now display your GEC membership Mark for 2020')
+          expect(page).to_not have_content('You can now display your GEC Membership Mark for 2020')
           expect(page).to have_content('You have been awarded a DISTINCTION for 2020')
         end
 
         it 'the user can visit the Mark information page and download assets' do
-          click_link 'Your mark explained'
-          expect(page).to have_content('You have been granted a lifetime license to display your mark')
+          click_link 'Your Mark explained'
+          expect(page).to have_content mark_license_copy
           within("#default-mark-test") do
            expect(page).to have_link 'Download Assets'
           end
@@ -111,13 +112,13 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
         end
   
         it 'the dashboard shows the GEC MERIT widget' do
-          expect(page).to_not have_content('You can now display your GEC membership Mark for 2020')
+          expect(page).to_not have_content('You can now display your GEC Membership Mark for 2020')
           expect(page).to have_content('You have been awarded a MERIT for 2020')
         end
 
         it 'the user can visit the Mark information page and download assets' do
-          click_link 'Your mark explained'
-          expect(page).to have_content('You have been granted a lifetime license to display your mark')
+          click_link 'Your Mark explained'
+          expect(page).to have_content mark_license_copy
           within("#default-mark-test") do
             expect(page).to have_link 'Download Assets'
           end
@@ -142,13 +143,13 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
         end
   
         it 'the dashboard shows the GEC PASS widget' do
-          expect(page).to_not have_content('You can now display your GEC membership Mark for 2020')
+          expect(page).to_not have_content('You can now display your GEC Membership Mark for 2020')
           expect(page).to have_content('You have been awarded a PASS for 2020')
         end
 
         it 'the user can visit the Mark information page and download assets' do
-          click_link 'Your mark explained'
-          expect(page).to have_content('You have been granted a lifetime license to display your mark')
+          click_link 'Your Mark explained'
+          expect(page).to have_content mark_license_copy
           within("#default-mark-test") do
             expect(page).to have_link 'Download Assets'
           end
@@ -170,12 +171,12 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
         end
   
         it 'the dashboard shows the Membership widget' do
-          expect(page).to have_content('You can now display your GEC membership Mark for 2020')
+          expect(page).to have_content('You can now display your GEC Membership Mark for 2020')
         end
 
         it 'the user can visit the Mark information page and download assets' do
-          click_link 'Your mark explained'
-          expect(page).to have_content('You have been granted a lifetime license to display your mark')
+          click_link 'Your Mark explained'
+          expect(page).to have_content mark_license_copy
           click_link 'Download Assets'
         end
       end

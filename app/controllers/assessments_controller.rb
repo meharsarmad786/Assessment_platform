@@ -99,7 +99,7 @@ class AssessmentsController < ApplicationController
     # Now we're out of that transaction, send the emails
     emails.each(&:deliver_now)
 
-    redirect_to root_path, notice: "Successfully launched assessment"
+    redirect_to root_path, notice: "Successfully created account"
 
   rescue ActiveRecord::RecordInvalid => e
     Rollbar.error e, message: "Error creating reps for assessment #{@assessment.id}"

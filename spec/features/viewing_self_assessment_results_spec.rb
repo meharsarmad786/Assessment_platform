@@ -18,7 +18,7 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
     context 'when the assessment has not been closed for self-assessment' do
       it 'cannot see an overview of the results on the dashboard' do
         expect(page).to have_content 'Your results will appear here'
-        expect(page).to_not have_content 'Here are your Self-Assessment results'
+        expect(page).to_not have_content 'Here are your Self Assessment results'
       end
     end
 
@@ -34,7 +34,7 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
         it 'cannot see the results' do
           expect(page).to have_content 'Your results will appear here'
           expect(page).to have_link 'Complete profile'
-          expect(page).to_not have_content 'Here are your Self-Assessment results'
+          expect(page).to_not have_content 'Here are your Self Assessment results'
         end
       end
 
@@ -53,7 +53,7 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
 
         it 'can see an overview of the results on the dashboard' do
           expect(page).not_to have_content 'Your results will appear here'
-          expect(page).to have_content 'Here are your Self-Assessment results'
+          expect(page).to have_content 'Here are your Self Assessment results'
         end
 
         context 'with a tickbox question answered' do
@@ -95,8 +95,8 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
 
         it 'shows the full results on the results page' do
           click_link 'View full results'
-          expect(page).to have_content 'Your representatives are finished'
-          expect(page).to have_content 'Take a detailed look at your employer results'
+          expect(page).to have_content 'Your Self Assessment is finished'
+          expect(page).to have_content 'Take a detailed look at your results'
           expect(page).to have_text(question.title)
 
           # Get one of the scores
@@ -210,7 +210,7 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
   context 'if the user is not signed in' do
     it 'does not show any results' do
       visit "assessments/#{assessment.id}/self_assessment_results"
-      expect(page).to_not have_content 'Your representatives are finished'
+      expect(page).to_not have_content 'Your Self Assessment is finished'
     end
   end
 end

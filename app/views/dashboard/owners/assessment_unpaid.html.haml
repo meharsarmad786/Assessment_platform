@@ -1,11 +1,7 @@
-%div{data: {controller: "dashboard"}}
-  %h1.title.text-3xl Welcome
+%div
+  = render 'dashboard/widgets/actions/payment_cta'
+  = render 'dashboard/widgets/results_sample'
 
-  .grid.md:grid-cols-2.gap-6.lg:gap-8.mt-6
-    %div
-      = render 'dashboard/widgets/payment_cta'
-      = render 'dashboard/widgets/results_sample'
-
-    %div
-      = render 'dashboard/widgets/gec_mark_sample'
-      = render 'dashboard/widgets/resources_sample'
+%div
+  = render 'dashboard/widgets/gec_mark_sample'
+  = render 'dashboard/widgets/resources_sample'

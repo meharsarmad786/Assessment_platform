@@ -51,7 +51,7 @@ class Representatives::AnswersController < ApplicationController
       end
 
 
-      flash[:notice] = 'Thank you for completing your self-assessment'
+      flash[:notice] = 'Thank you for completing your Self Assessment'
       redirect_to root_path
     else
       # Either go to the next section, or if this one's the last one, go to the
