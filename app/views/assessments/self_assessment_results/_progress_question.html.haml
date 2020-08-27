@@ -1,0 +1,39 @@
+.border-t.border-grey.border-solid.px-1.md:px-4.py-3{ data: { target: 'results.question', 'question-number': "#{section.number}.#{question.number}" }, id: "test-question-#{question.id}" }
+  .results-question-header.flex.justify-between.items-center
+    .flex.items-center
+      = render 'flag', 
+        flagged_locations: @self_assessment_overview.flagged_locations_for(question),
+        question: question
+
+      .ml-1.md:ml-2
+        = render 'question_number', section_number: section.number, question_number: question.number
+
+      %p.question-title.mr-3.ml-2.md:ml-3.md:mr-8.text-xs.md:text-sm.lg:text-base.leading-tight
+        = question.title
+
+    .flex.h-full
+      .flex.items-center
+        .test-scores.flex.justify-between.w-20.md:w-40.px-1
+          - ProgressValue.chosen_options.each do |answer, enum_value|
+            = render 'question_score',
+                    colour: colour_for(answer),
+                    score: @self_assessment_overview.question_score_for(question, enum_value)
+
+      - if @representatives.any? || question.has_recommended_resources?
+        .expand-button.md:ml-4.lg:ml-8.md:-mr-1
+          %button.js-test-reveal-question-details.w-4.h-4.md:w-8.md:h-8.text-grey-light.rounded-full.border-solid.md:border-2.flex.items-center.justify-center.ml-1{ aria: { label: 'Expand single question' }, data: {action: 'click->results#expandQuestionDetails', 'question-number': "#{section.number}.#{question.number}" } }
+            = inline_svg_tag('icons/arrow-down.svg', class: 'w-4 h-4 md:w-4 md:h-4 fill-current')
+      - else
+        -# Placeholder
+        %div.ml-1.md:ml-8.w-4.md:w-8
+
+- if @representatives.any? || question.has_recommended_resources?
+  .hidden.px-1.md:px-4.pb-4{ data: { target: 'results.questionDetails', 'question-number': "#{section.number}.#{question.number}" }}
+    .py-1.px-2.md:px-8.lg:px-10.bg-grey-light-bg.rounded-lg.shadow-inner-lg
+      - if @representatives.any?
+        .my-2.md:my-4.lg:my-6
+          = render 'representatives', question: question
+
+      - if question.has_recommended_resources?
+        .my-2.md:my-4.lg:my-6
+          = render 'assessments/shared/results/recommended_resources', resources: @resources.for_question(question)

@@ -1,19 +1,29 @@
 require 'rails_helper'
 
 RSpec.describe 'Viewing employee results', type: :feature do
+  # Create an answer to a self-assessment so we can progress the assessment
+  # through all the stages.
   let!(:answer) { create(:answer, :progress) }
+  let!(:answer2) { create(:answer, :progress) }
+  # The owner of everything
   let(:user) { answer.submission.result.user }
+  # The assessment we'll be tying stuff to
   let(:assessment) { answer.submission.assessment }
+  # We'll move the assessment so it's owned by this org
   let(:organisation) { create(:organisation, :complete_with_info, owner: user) }
-  let(:question) { answer.question }
+
+  # Add some locations for filtering later.
   let!(:location1) { create(:location, name: 'London', organisation: organisation) }
   let!(:location2) { create(:location, organisation: organisation) }
+  # And departments
   let!(:department1) { create(:department, name: 'Sales', organisation: organisation) }
   let!(:department2) { create(:department, organisation: organisation) }
 
   before do
     # The user has the name 'Cat'
     user.update!(name: "Cat")
+    # Set answer2's submission answer's sumbission
+    answer2.update!(submission_id: answer.submission.id)
     # The user must be the organisation owner for that assessment.
     assessment.update!(organisation: organisation)
     # The assessment is in the employee assessment state
@@ -41,6 +51,12 @@ RSpec.describe 'Viewing employee results', type: :feature do
     let(:employee_answer2) { create(:answer, :likert) }
 
     before do
+      # Pair the self assessment answers with the employee answers.
+      # (Representative questions have corresponding employee assessment questions)
+      employee_answer.question.update!(number: answer.question.number)
+      employee_answer.question.section.update!(number: answer.question.section.number)
+      employee_answer2.question.update!(number: answer2.question.number)
+      employee_answer2.question.section.update!(number: answer2.question.section.number)
       # The employees have submitted their responses
       employee_answer.submission.update!(assessment: assessment, submitted_at: Time.now)
       employee_answer2.submission.update!(assessment: assessment, submitted_at: Time.now)
@@ -56,11 +72,6 @@ RSpec.describe 'Viewing employee results', type: :feature do
     it 'closing the assessment displays the "Assessment Processing" widget' do
       click_link 'Close Assessment'
       expect(page).to have_content "Your employee assessment is being processed."
-    end
-
-    it 'if the Answers have been aggregated, the dashboard shows the results summary' do
-      Sidekiq::Testing.inline! { click_link 'Close Assessment' }
-      expect(page).to have_link "View full results"
     end
 
     it 'the results page has the section and question titles' do
@@ -81,7 +92,6 @@ RSpec.describe 'Viewing employee results', type: :feature do
       end
 
       it 'the assessment is not transitioned' do
-        Sidekiq::Testing.inline! { click_link 'Close Assessment' }
         expect(assessment.in_state? :employee_assessment_launched).to be true
       end
 
@@ -93,8 +103,11 @@ RSpec.describe 'Viewing employee results', type: :feature do
     end
     
     context "closing the assessment and then visiting the dashbaord" do
-      it 'the dashboard shows the employee results summary widget' do
+      before do
         Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+      end
+
+      it 'the dashboard shows the employee results summary widget' do
         visit '/'
         expect(page).to have_content "Here are your employee results"
         expect(page).to have_content "Your employee assessment results are ready to view."
@@ -103,10 +116,8 @@ RSpec.describe 'Viewing employee results', type: :feature do
       it 'the dashboard colour bars match the results page'do
         def find_colour_ratios
           element_id = "#test-section-number-#{employee_answer.question.section.id}"
-          return page.find(element_id).find("#test-colour-bar").text
+          return page.find(element_id).find(".test-colour-bar").text
         end
-
-        Sidekiq::Testing.inline! { click_link 'Close Assessment' }
 
         # Visit the Results page
         visit "/assessments/#{assessment.id}/employee_results"
@@ -117,6 +128,56 @@ RSpec.describe 'Viewing employee results', type: :feature do
         colour_ratios_on_dashboard = find_colour_ratios
 
         expect(colour_ratios_on_dashboard).to eq colour_ratios_on_results_page
+      end
+    end
+
+    context 'with a recommended resource for a question' do
+      before do
+        Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+      end
+
+      context 'if the organisation is a business' do
+        let(:resource_title) { 'TEST Dashboard - Business resource' }
+        let(:resource_id) { '5827983' }
+
+        before do
+          employee_answer.question.update(resource_one: resource_id)
+          visit "/assessments/#{assessment.id}/employee_results"
+        end
+
+        it 'can view recommended resources for a question', js: true do
+          expect(page).to have_content "Your employees are finished"
+          find('.js-test-reveal-questions', match: :first).click
+          find('.js-test-reveal-question-details').click
+          expect(page).to have_content resource_title
+        end
+      end
+
+      context 'if the organisation is a school', js: true do
+        let(:resource_title) { 'TEST Dashboard - Education resource' }
+        let(:resource_id) { '5827990' }
+
+        before do
+          employee_answer.question.update(resource_one: resource_id)
+          employee_answer.question.section.update(organisation_type: :school)
+          employee_answer.submission.assessment.organisation.update(
+            organisation_type: :school,
+            urn: '1234',
+            educational_setting_type: EducationalSettingType.names.sample,
+            website: FFaker::Internet.http_url,
+            cluster_chain_or_mat: 'no',
+            student_body_makeup: :mixed_sex
+          )
+
+          employee_answer.question.update(resource_one: resource_id)
+          visit "/assessments/#{assessment.id}/employee_results"
+        end
+
+        it 'can view recommended resources for a question' do
+          find('.js-test-reveal-questions').click
+          find('.js-test-reveal-question-details').click
+          expect(page).to have_content resource_title
+        end
       end
     end
 
@@ -139,7 +200,9 @@ RSpec.describe 'Viewing employee results', type: :feature do
       end
 
       it 'shows a flag next to the question, which shows a tooltip', js: true do
-        first('.expand-button').click
+        # Expand the section
+        click_on "Expand section #{employee_answer.question.section.number} question scores"
+        # Check for the flag & tooltip
         within "#test-question-#{employee_answer.question.id}" do
           expect(page).to_not have_text("gave a negative response")
           find("[data-target='tooltip.trigger']").click
@@ -202,6 +265,12 @@ RSpec.describe 'Viewing employee results', type: :feature do
     let!(:employee_answer4) { create(:answer, :likert, question: employee_answer3.question) }
 
     before do
+      # Pair the self assessment answers with the employee answers.
+      # (Representative questions have corresponding employee assessment questions)
+      employee_answer3.question.update!(number: answer.question.number)
+      employee_answer3.question.section.update!(number: answer.question.section.number)
+      employee_answer4.question.update!(number: answer2.question.number)
+      employee_answer4.question.section.update!(number: answer2.question.section.number)
       # Set the answer values
       employee_answer3.answer_value.update!(chosen_option: :strongly_agree)
       employee_answer4.answer_value.update!(chosen_option: :strongly_disagree)
@@ -251,10 +320,11 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
       shared_examples 'filterable' do |field, value|
         it "can filter the results by #{field}", js: true do
-          colour_bar = page.find("#test-section-number-#{employee_answer4.question.section.id}")
-          # This text is what you expect when you have 1 strongly agree response
-          # and 1 strongly disagree response.
-          expect(colour_bar).to have_css("#test-colour-bar", visible: :hidden, text: "100-50-50")
+          within "#test-section-number-#{employee_answer4.question.section.id}" do
+            # This text is what you expect when you have 1 strongly agree response
+            # and 1 strongly disagree response.
+            expect(page).to have_css(".test-colour-bar", visible: :hidden, text: "100-50-50")
+          end
 
           # Apply a filter.
           click_button 'Filter results'
@@ -264,10 +334,11 @@ RSpec.describe 'Viewing employee results', type: :feature do
             click_button 'Filter results'
           end
 
-          colour_bar = page.find("#test-section-number-#{employee_answer4.question.section.id}")
-          # Having filtered away the strongly disagree response, the colour bar
-          # shows only the strongly agree.
-          expect(colour_bar).to have_css("#test-colour-bar", visible: :hidden, text: "100-0-0")
+          within "#test-section-number-#{employee_answer4.question.section.id}" do
+            # Having filtered away the strongly disagree response, the colour bar
+            # shows only the strongly agree.
+            expect(page).to have_css(".test-colour-bar", visible: :hidden, text: "100-0-0")
+          end
         end
       end
 
@@ -308,6 +379,12 @@ RSpec.describe 'Viewing employee results', type: :feature do
       let!(:employee_answer3) { create(:answer, :reverse_likert) }
       let!(:employee_answer4) { create(:answer, :reverse_likert, question: employee_answer3.question) }
       before do
+        # Pair the self assessment answers with the employee answers.
+        # (Representative questions have corresponding employee assessment questions)
+        employee_answer3.question.update!(number: answer.question.number)
+        employee_answer3.question.section.update!(number: answer.question.section.number)
+        employee_answer4.question.update!(number: answer2.question.number)
+        employee_answer4.question.section.update!(number: answer2.question.section.number)
         # Set the answer values
         employee_answer3.answer_value.update!(chosen_option: :strongly_disagree)
         employee_answer4.answer_value.update!(chosen_option: :strongly_agree)
@@ -357,10 +434,11 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
         shared_examples 'filterable' do |field, value|
           it "can filter the results by #{field}", js: true do
-            colour_bar = page.find("#test-section-number-#{employee_answer4.question.section.id}")
-            # This text is what you expect when you have 1 strongly agree response
-            # and 1 strongly disagree response.
-            expect(colour_bar).to have_css("#test-colour-bar", visible: :hidden, text: "100-50-50")
+            within "#test-section-number-#{employee_answer4.question.section.id}" do
+              # This text is what you expect when you have 1 strongly agree response
+              # and 1 strongly disagree response.
+              expect(page).to have_css(".test-colour-bar", visible: :hidden, text: "100-50-50")
+            end
 
             # Apply a filter.
             click_button 'Filter results'
@@ -370,10 +448,11 @@ RSpec.describe 'Viewing employee results', type: :feature do
               click_button 'Filter results'
             end
 
-            colour_bar = page.find("#test-section-number-#{employee_answer4.question.section.id}")
-            # Having filtered away the strongly disagree response, the colour bar
-            # shows only the strongly disagree.
-            expect(colour_bar).to have_css("#test-colour-bar", visible: :hidden, text: "100-0-0")
+            within "#test-section-number-#{employee_answer4.question.section.id}" do
+              # Having filtered away the strongly disagree response, the colour bar
+              # shows only the strongly disagree.
+              expect(page).to have_css(".test-colour-bar", visible: :hidden, text: "100-0-0")
+            end
           end
         end
 
@@ -387,6 +466,85 @@ RSpec.describe 'Viewing employee results', type: :feature do
         it_should_behave_like 'filterable', 'Parental Status', 'Carer'
         it_should_behave_like 'filterable', 'Disability', 'Yes'
         it_should_behave_like 'filterable', 'Belief in Equal Opportunities', 'No'
+      end
+    end
+  end
+
+  context 'with two dissimilar self assessment submissions' do
+    let!(:answer3) { create(:answer, :progress, question: answer.question)  }
+
+    before do
+      answer3.question.update!(section_id: answer.question.section.id)
+      answer.submission.update!(
+        assessment: assessment,
+        location_id: location1.id,
+        department_id: department1.id,
+        submitted_at: Time.now
+      )
+      answer3.submission.update!(
+        assessment: assessment,
+        location_id: location2.id,
+        department_id: department2.id,
+        submitted_at: Time.now
+      )
+    end
+
+    context 'and two dissimilar employees' do
+      let!(:employee_answer3) { create(:answer, :likert) }
+
+      before do
+        # Pair the self assessment answers with the employee answers.
+        # (Representative questions have corresponding employee assessment questions)
+        employee_answer3.question.update!(number: answer.question.number)
+        employee_answer3.question.section.update!(number: answer.question.section.number)
+
+        # Set the answer values
+        employee_answer3.answer_value.update!(chosen_option: :strongly_agree)
+        employee_answer3.submission.update!(
+          assessment: assessment,
+          location_id: location1.id,
+          submitted_at: Time.now
+        )
+
+        sign_in user
+        visit '/'
+        Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+      end
+
+      context "if there are self-assessment answers" do
+        before do
+          visit "/assessments/#{assessment.id}/employee_results"
+        end
+
+        it 'shows the combined self-assessment section score' do
+          expect(page).to have_css(".test-self-assessment-score")
+        end
+      end
+
+      context "if the self-assessment answers are mixed" do
+        before do
+          answer.answer_value.update!(chosen_option: :no)
+          answer3.answer_value.update!(chosen_option: :dont_know)
+          visit "/assessments/#{assessment.id}/employee_results"
+        end
+
+        it 'shows the combined self-assessment section score as orange' do
+          expect(page).to have_css(".test-self-assessment-score.bg-gradient-orange")
+        end
+
+        it "filtering the results by location, changes the self-assessment score", js: true do
+          expect(page).to have_css(".test-self-assessment-score.bg-gradient-orange")
+
+          # Apply a filter.
+          click_button 'Filter results'
+          click_button 'Location'
+          check 'London'
+          within ('.modal') do
+            click_button 'Filter results'
+          end
+          
+          expect(page).to have_css(".test-self-assessment-score.bg-gradient-red")
+        end
       end
     end
   end

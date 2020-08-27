@@ -5,6 +5,12 @@ en:
         cluster_chain_or_mat: Cluster, chain of organisations or MAT
         urn: URN
 
+  assessment:
+    shared:
+      results:
+        recommended_resources:
+          one: There is a recommended resource for this question that would be worth looking at
+          other: There are recommended resources for this question that would be worth looking at
   dashboard:
     representatives:
       invited:

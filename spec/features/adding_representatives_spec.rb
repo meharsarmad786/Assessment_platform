@@ -9,24 +9,25 @@ RSpec.feature "Adding representatives to an assessment", type: :feature , js: tr
   before do
     sign_in user
     visit edit_assessment_path(assessment)
-    choose 'locations_yes'
-    choose 'departments_no'
+    locations_checkbox = page.find('.swanky-switch', match: :first)
+    locations_checkbox.click
     click_button 'Continue'
     fill_in placeholder: "e.g. London", with: city
     click_button 'Continue'
   end
 
   context 'if I choose to complete just one assessment for the whole organisation' do
-    it 'I can visit the Final check page' do
-      choose 'representatives_no'
+    before do
+      page.find('#test-representatives-no').click
       click_button 'Final check'
+    end
+
+    it 'I can visit the Final check page' do
       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
     end
 
     it 'I am not shown any representatives and locations on the dashboard' do
-      choose 'representatives_no'
-      click_button 'Final check'
-      click_link 'Launch self assessment'
+      click_link 'Confirm'
       expect(page).to_not have_content "Here you can see how your representatives are getting on with completing the self-assessment."
     end
   end
@@ -37,7 +38,7 @@ RSpec.feature "Adding representatives to an assessment", type: :feature , js: tr
     let(:location) { user.reload.owner_of.locations.first }
 
     before do
-      choose 'representatives_yes'
+      page.find('#test-representatives-yes').click
     end
 
     it 'works' do
@@ -98,7 +99,7 @@ RSpec.feature "Adding representatives to an assessment", type: :feature , js: tr
       end
 
       it 'can decide to remove the reps I added' do
-        choose 'representatives_no'
+        page.find('#test-representatives-no').click
         click_button 'Final check'
         expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
         expect(page).to_not have_content name
@@ -111,7 +112,7 @@ RSpec.feature "Adding representatives to an assessment", type: :feature , js: tr
         fill_in "locations[#{location.id}][name]", with: name
         fill_in "locations[#{location.id}][email]", with: email
         click_button 'Final check'
-        click_link 'Launch self assessment'
+        click_link 'Confirm'
       end
 
       it 'redirects me back to the dashboard' do
@@ -153,7 +154,7 @@ RSpec.feature "Adding representatives to an assessment", type: :feature , js: tr
       end
 
       it 'sends two emails' do
-        click_link 'Launch self assessment'
+        click_link 'Confirm'
         # Sign out the organisation owner
         sign_out user
         open_email(email, with_subject: "GEC Self-Assessment for #{location.name}")

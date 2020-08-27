@@ -45,6 +45,7 @@ ActiveRecord::Schema.define(version: 2020_08_24_144553) do
     t.integer "answer_value_id"
     t.bigint "submission_id", null: false
     t.text "comment"
+    t.index ["answer_value_id", "answer_value_type"], name: "index_answers_on_answer_value_id_and_answer_value_type"
     t.index ["question_id"], name: "index_answers_on_question_id"
     t.index ["submission_id"], name: "index_answers_on_submission_id"
   end
@@ -162,6 +163,9 @@ ActiveRecord::Schema.define(version: 2020_08_24_144553) do
     t.boolean "do_now", default: false, null: false
     t.boolean "do_next", default: false, null: false
     t.boolean "reverse_score", default: false, null: false
+    t.string "resource_one"
+    t.string "resource_two"
+    t.string "resource_three"
     t.index ["section_id"], name: "index_questions_on_section_id"
   end
 

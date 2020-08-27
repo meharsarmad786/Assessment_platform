@@ -1,6 +1,7 @@
 require 'rails_helper'
 
 RSpec.describe 'Viewing tickbox answers' do
+  let!(:self_assessment_answer) { create(:answer, :progress) }
   let!(:answer) { create(:answer, :tick) }
   let(:assessment) { answer.submission.assessment }
   let(:organisation) { create(:organisation, :complete_with_info) }
@@ -11,6 +12,10 @@ RSpec.describe 'Viewing tickbox answers' do
   let!(:department2) { create(:department, organisation: organisation) }
 
   before do
+    # Pair the self assessment answers with the employee answers.
+    # (Representative questions have corresponding employee assessment questions)
+    answer.question.update!(number: self_assessment_answer.question.number)
+    answer.question.section.update!(number: self_assessment_answer.question.section.number)
     # The user must be the organisation owner for that assessment.
     assessment.update(organisation: organisation)
     # The assessment is in the employee assessment state
@@ -80,7 +85,7 @@ RSpec.describe 'Viewing tickbox answers' do
         expect(page).to have_content 'Filter Results'
         expect(page).to_not have_link 'Clear filters'
         expect(page).to_not have_content 'No results matching those filters.'
-        find('#test-expand-results-details').click
+        find('.js-test-reveal-questions').click
 
         within("#test-question-#{question.id}-option-0") do
           expect(page).to have_text('50%')
@@ -93,7 +98,7 @@ RSpec.describe 'Viewing tickbox answers' do
         within ('.modal') do
           click_button 'Filter results'
         end
-        find('#test-expand-results-details').click
+        find('.js-test-reveal-questions').click
 
         within("#test-question-#{question.id}-option-0") do
           expect(page).to have_text('0%')
@@ -104,7 +109,7 @@ RSpec.describe 'Viewing tickbox answers' do
         expect(page).to have_content 'Filter Results'
         expect(page).to_not have_link 'Clear filters'
         expect(page).to_not have_content 'No results matching those filters.'
-        find('#test-expand-results-details').click
+        find('.js-test-reveal-questions').click
 
         within("#test-question-#{question.id}-option-0") do
           expect(page).to have_text('50%')
@@ -117,7 +122,7 @@ RSpec.describe 'Viewing tickbox answers' do
         within ('.modal') do
           click_button 'Filter results'
         end
-        find('#test-expand-results-details').click
+        find('.js-test-reveal-questions').click
 
         within("#test-question-#{question.id}-option-0") do
           expect(page).to have_text('0%')
