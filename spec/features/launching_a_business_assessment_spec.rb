@@ -26,15 +26,16 @@ RSpec.feature "Launching a business assessment", type: :feature do
 
     context 'choosing not to add locations or departments' do
       it 'takes you to the final check page' do
-        expect(page).to have_content 'Purchase assessment'
+        expect(page).to have_content 'Purchase membership'
         click_button 'Continue'
         expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
       end
 
       it 'works, and takes you back to the dashboard' do
         click_button 'Continue'
-        click_link 'Launch self assessment'
-        expect(page).to have_content "Welcome"
+        click_link 'Confirm'
+        expect(page).to have_content "Your Dashboard"
+        expect(page).to have_content 'Organisation Self Assessment'
       end
 
       it 'can return to finish setting up an abandoned assessment' do
@@ -42,8 +43,8 @@ RSpec.feature "Launching a business assessment", type: :feature do
         visit '/'
         click_link 'Start assessment'
         click_button 'Continue'
-        click_link 'Launch self assessment'
-        expect(page).to have_content "Welcome"
+        click_link 'Confirm'
+        expect(page).to have_content "Your Dashboard"
       end
     end
 
@@ -80,8 +81,8 @@ RSpec.feature "Launching a business assessment", type: :feature do
         expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
         expect(page).to have_content 'The Big Smoke'
         expect(page).to have_content 'The Big Apple'
-        click_link 'Launch self assessment'
-        expect(page).to have_content 'Successfully launched assessment'
+        click_link 'Confirm'
+        expect(page).to have_content 'Successfully created account'
       end
 
       it 'I cannot provide multiple locations with the same name', js: true do
@@ -143,7 +144,7 @@ RSpec.feature "Launching a business assessment", type: :feature do
   context 'not signed in' do
     it 'does not work' do
       visit edit_assessment_path(assessment)
-      expect(page).to_not have_content 'Purchase assessment'
+      expect(page).to_not have_content 'Purchase membership'
       expect(page).to have_content 'You need to sign in'
     end
   end

@@ -77,8 +77,8 @@ RSpec.describe 'Completing the Employee Assessment' do
       it 'shows the employee the correct questions' do
         expect(page).to have_content 'Staff assessment'
         expect(page).to have_content school_section.questions.first.title
-        expect(page).to have_content school_section.title
-        expect(page).to_not have_content section.title
+        expect(page).to have_content school_section.lead
+        expect(page).to_not have_content section.lead
       end
     end
 
@@ -126,7 +126,7 @@ RSpec.describe 'Completing the Employee Assessment' do
         end
 
         it 'works' do
-          expect(page).to have_content section_2.title
+          expect(page).to have_content section_2.lead
         end
 
         context 'if the user completes the final section' do
@@ -136,7 +136,7 @@ RSpec.describe 'Completing the Employee Assessment' do
           end
 
           it 'takes them back to the first incomplete section' do
-            expect(page).to have_content section.title
+            expect(page).to have_content section.lead
           end
         end
       end
@@ -148,7 +148,7 @@ RSpec.describe 'Completing the Employee Assessment' do
         end
 
         scenario 'they are taken to the next section' do
-          expect(page).to have_content(section_2.title)
+          expect(page).to have_content(section_2.lead)
           expect(page).to have_content(section_2.questions.first.title)
         end
 

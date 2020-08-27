@@ -7,7 +7,7 @@ class RepresentativeMailer < ApplicationMailer
 
     mail(
       to: @representative.email,
-      subject: "GEC Self-Assessment for #{@location.name}"
+      subject: "GEC Self Assessment for #{@location.name}"
     )
   end
 

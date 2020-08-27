@@ -1,10 +1,9 @@
 = render 'dashboard/utility/card_container', classes: 'bg-gradient-orange-dark' do
-  %h2.title.text-2xl.md:text-3xl Organisation Self-Assessment
+  %h2.title.text-2xl.md:text-3xl #{organisation_name_for(@organisation).capitalize} Self Assessment
   %p.mb-8
-    Take the self-assessment to understand how you're performing in each of the
+    Take the Self Assessment to understand how you're performing in each of the
     key areas and what you can do to improve.
   .text-center.md:text-left
-    -# TODO: what if they stopped halfway through the self-assessment?
     = link_to self_assessments_path(assessment_id: @assessment.id), method: :post, class: 'button white text-base py-4 shadow-emboss-dark-bg' do
-      Complete self-assessment
+      Complete Self Assessment
       = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")

@@ -1,11 +1,7 @@
 %div
-  %h1.title.text-3xl Welcome #{current_user.name}
+  = render 'dashboard/widgets/processing_employee_results'
+  = render 'dashboard/widgets/self_assessment_results'
 
-  .grid.md:grid-cols-2.md:gap-6.lg:gap-8.mt-6
-    %div
-      = render 'dashboard/widgets/processing_employee_results'
-      = render 'dashboard/widgets/self_assessment_results'
-
-    %div
-      = render 'dashboard/widgets/gec_mark'
-      = render 'dashboard/widgets/recommended_resources'
+%div
+  = render 'dashboard/widgets/gec_mark'
+  = render 'dashboard/widgets/recommended_resources'

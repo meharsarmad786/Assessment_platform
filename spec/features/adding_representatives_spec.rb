@@ -27,8 +27,8 @@ RSpec.feature "Adding representatives to an assessment", type: :feature , js: tr
     end
 
     it 'I am not shown any representatives and locations on the dashboard' do
-      click_link 'Launch self assessment'
-      expect(page).to_not have_content "Here you can see how your representatives are getting on with completing the self-assessment."
+      click_link 'Confirm'
+      expect(page).to_not have_content "Here you can see how your representatives are getting on with completing the Self Assessment."
     end
   end
 
@@ -112,12 +112,12 @@ RSpec.feature "Adding representatives to an assessment", type: :feature , js: tr
         fill_in "locations[#{location.id}][name]", with: name
         fill_in "locations[#{location.id}][email]", with: email
         click_button 'Final check'
-        click_link 'Launch self assessment'
+        click_link 'Confirm'
       end
 
       it 'redirects me back to the dashboard' do
         expect(current_path).to eq root_path
-        expect(page).to have_content "Successfully launched assessment"
+        expect(page).to have_content "Successfully created account"
       end
 
       it 'invites the representatives' do
@@ -129,12 +129,12 @@ RSpec.feature "Adding representatives to an assessment", type: :feature , js: tr
         fill_in 'user_password', with: 'password'
         fill_in 'user_password_confirmation', with: 'password'
         click_button 'Set my password'
-        expect(page).to have_content "Welcome #{name}"
-        expect(page).to have_content "#{location.name} Self-Assessment"
+        expect(page).to have_content "Your Dashboard"
+        expect(page).to have_content "#{location.name} Self Assessment"
       end
       
       it 'I can see the representatives and locations widget on the dashboard' do
-        expect(page).to have_content "Here you can see how your representatives are getting on with completing the self-assessment."
+        expect(page).to have_content "Here you can see how your representatives are getting on with completing the Self Assessment."
         expect(page).to have_content name
         expect(page).to have_content location.name
         expect(page).to have_content "1\nRepresentative has been invited to complete the assessment"
@@ -154,26 +154,26 @@ RSpec.feature "Adding representatives to an assessment", type: :feature , js: tr
       end
 
       it 'sends two emails' do
-        click_link 'Launch self assessment'
+        click_link 'Confirm'
         # Sign out the organisation owner
         sign_out user
-        open_email(email, with_subject: "GEC Self-Assessment for #{location.name}")
+        open_email(email, with_subject: "GEC Self Assessment for #{location.name}")
         visit_in_email 'Follow this link'
         expect(page).to have_content 'Set your password'
         fill_in 'user_password', with: 'password'
         fill_in 'user_password_confirmation', with: 'password'
         click_button 'Set my password'
-        expect(page).to have_content "Welcome #{name}"
-        expect(page).to have_content "#{location.name} Self-Assessment"
+        expect(page).to have_content "Your Dashboard"
+        expect(page).to have_content "#{location.name} Self Assessment"
         click_link 'Sign out'
-        open_email(email, with_subject: "GEC Self-Assessment for #{second_location.name}")
+        open_email(email, with_subject: "GEC Self Assessment for #{second_location.name}")
         visit_in_email 'Follow this link'
         fill_in 'user_email', with: email
         fill_in 'user_password', with: 'password'
         click_button 'Sign in'
-        expect(page).to have_content "Welcome #{name}"
-        expect(page).to have_content "#{location.name} Self-Assessment"
-        expect(page).to have_content "#{second_location.name} Self-Assessment"
+        expect(page).to have_content "Your Dashboard"
+        expect(page).to have_content "#{location.name} Self Assessment"
+        expect(page).to have_content "#{second_location.name} Self Assessment"
       end
     end
   end

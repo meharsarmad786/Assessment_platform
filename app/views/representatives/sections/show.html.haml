@@ -1,5 +1,5 @@
 - content_for :page_title do
-  #{@organisation_type == 'business' ? 'Employer' : 'Champion'}
+  #{@organisation_type == 'business' ? 'Employer' : 'Setting'}
   %br
   self assessment
 
@@ -7,7 +7,7 @@
   = render 'progress_header', total_sections: @sections, current_section_number: @current_section.number
 
 - content_for :section_title do
-  = @current_section.title
+  = @current_section.lead
 
 - content_for :questions_content do
   = form_with url: self_assessment_answers_url, method: "post", local: true do
@@ -17,7 +17,7 @@
         - ProgressValue.chosen_options.keys.each do |option|
           .ml-auto= t("progress_value.chosen_option.#{option}")
 
-    - @questions.each do |question|
+    - @questions.order(number: :asc).each do |question|
       - case question.response_type
       - when 'tick'
         = render 'components/tick_question', question: question

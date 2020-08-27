@@ -22,10 +22,10 @@ RSpec.feature "Launching a school assessment", type: :feature do
     end
 
     it 'works' do
-      click_link 'Launch self assessment'
-      expect(page).to have_content 'Organisation Self-Assessment'
+      click_link 'Confirm'
+      expect(page).to have_content 'Setting Self Assessment'
       expect(page).to have_link 'Complete profile'
-      expect(page).to have_link 'Complete self-assessment'
+      expect(page).to have_link 'Complete Self Assessment'
     end
   end
 end

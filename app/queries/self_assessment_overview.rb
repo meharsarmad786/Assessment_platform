@@ -97,4 +97,45 @@ class SelfAssessmentOverview
         .answer_value_id
     ).chosen_option
   end
+
+  # Takes a **Employee** Section and returns the combined score for
+  # the equivalent **Representative** section.
+  #
+  # Must have a matching numbered section
+  def combined_score_for(employee_section)
+    # Find correct Self-assessment Section
+    representative_section = Section
+      .find_by(
+        number: employee_section.number,
+        survey: :representative,
+        organisation_type: employee_section.organisation_type
+      )
+
+    return nil unless representative_section
+
+    # Calculate the scores for each response option
+    scores = Hash.new
+    ProgressValue.chosen_options.each do | enum_key, enum_value |
+      scores[enum_key.to_sym] = overall_score_for(representative_section, enum_value)
+    end
+
+    # Return the combined value.
+    case scores.values.sum
+    when scores[:yes]
+      # all responses were :yes
+      return :yes
+    when scores[:no]
+      # all responses were :no
+      return :no
+    when scores[:dont_know]
+      # all responses were :dont_know
+      return :dont_know
+    when scores[:dont_know] + scores[:no]
+      # for a mix of :dont_know and :no
+      return :no
+    else
+      # otherwise return :in_progress
+      return :in_progress
+    end
+  end
 end

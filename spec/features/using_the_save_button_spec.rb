@@ -16,12 +16,12 @@ RSpec.describe 'Using the save button', type: :feature do
       })
       sign_in user
       visit '/'
-      click_link 'Complete self-assessment'
+      click_link 'Complete Self Assessment'
       complete_self_assessment_section(section)
       click_button 'Save progress'
 
       # Still the same section
-      expect(page).to have_text(section.title)
+      expect(page).to have_text(section.lead)
       # With a notice about progress being saved
       expect(page).to have_text('Progress saved')
       # And your submissions still visible
@@ -43,7 +43,7 @@ RSpec.describe 'Using the save button', type: :feature do
       click_button 'Save progress'
 
       # Still the same section
-      expect(page).to have_text(section.title)
+      expect(page).to have_text(section.lead)
       # With a notice about progress being saved
       expect(page).to have_text('Progress saved')
       # And your submissions still visible

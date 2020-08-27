@@ -38,7 +38,7 @@ RSpec.describe 'Signin', type: :feature do
       fill_in 'otp_attempt', with: otp
       click_button 'Verify'
       expect(page).to have_content 'Signed in successfully'
-      expect(page).to have_content "Welcome #{user.name}"
+      expect(page).to have_content "Your Dashboard"
     end
 
     context 'providing an incorrect one-time password' do

@@ -7,6 +7,17 @@ class ProcessAssessmentWorker
       aggregate_likert_answers!
       aggregate_tick_answers!
       calculate_mark!
+      # nil all the demographic data
+      @assessment.employee_assessments.update_all({
+        sex: nil,
+        gender: nil,
+        sexuality: nil,
+        religion: nil,
+        parental_status: nil,
+        disability: nil,
+        belief_in_equal_opportunities: nil,
+        ethnic_group: nil
+      })
       # ... then change the state of the assessment
       @assessment.transition_to! :employee_assessment_processed
     end

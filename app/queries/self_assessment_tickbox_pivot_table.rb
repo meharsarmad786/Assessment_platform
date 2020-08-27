@@ -31,7 +31,8 @@ class SelfAssessmentTickboxPivotTable
         FROM tick_values
         JOIN answers ON answers.answer_value_id = tick_values.id
         JOIN submissions ON answers.submission_id = submissions.id
-        JOIN (#{@self_assessments.to_sql}) self_assessments ON submissions.result_id = self_assessments.id
+        /* requires .select(:id) to force .to_sql to return a table with self_assessments.id */
+        JOIN (#{@self_assessments.select(:id).to_sql}) self_assessments ON submissions.result_id = self_assessments.id
         WHERE answers.answer_value_type = 'TickValue'
           AND submissions.result_type = 'SelfAssessment'
           AND assessment_id = #{@assessment.id}

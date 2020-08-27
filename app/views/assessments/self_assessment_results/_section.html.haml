@@ -3,12 +3,11 @@
     .flex.items-center
       .w-5.md:w-6.lg:w-7.text-right
         %span.section-number.inline-block.w-5.h-5.md:w-6.md:h-6.lg:w-7.lg:h-7.lg:leading-7.font-number.p-px.text-center.rounded-full.bg-grey-main.text-white.font-semibold.text-xs.md:text-sm= section[:number]
-      %p.mr-3.ml-2.md:mx-3.text-xs.md:text-base.leading-tight
+      %p.mr-3.ml-2.md:mx-3.text-xs.md:text-sm.lg:text-base.leading-tight
         = section.title
         .flex
           = render 'assessments/shared/results/section_flag', do_now: true, count: @self_assessment_overview.questions_flagged_as(section, :do_now)
           = render 'assessments/shared/results/section_flag', do_now: false, count: @self_assessment_overview.questions_flagged_as(section, :do_next)
-
 
     .flex.items-center
       .flex.justify-between.items-center.w-20.md:w-40
@@ -17,20 +16,16 @@
                    colour: colour_for(answer),
                    score: @self_assessment_overview.overall_score_for(section, enum_value)
 
-      %button.expand-button.text-grey-light.ml-1.md:ml-10.w-4.md:w-6{ aria: { label: 'Expand question scores' }, data: {action: 'click->results#expandDetails' }, id: 'js-test-reveal-questions' }
+      %button.js-test-reveal-questions.expand-button.text-grey-light.ml-1.md:ml-3.md:ml-6.lg:ml-10.w-4.md:w-6{ aria: { label: 'Expand question scores' }, data: {action: 'click->results#expandDetails' } }
         = inline_svg_tag('icons/arrow-down.svg', class: 'w-4 h-4 md:w-6 md:h-6 fill-current')
 
 
   .hidden{ data: { target: 'results.details' }}
-
     - section.questions.order(number: :asc).progress.each do |question|
       = render 'progress_question', question: question, section: section
 
     - if section.questions.tick.any?
-      .mb-4.mx-9.md:mx-10
-        = render 'assessments/shared/results/tick_questions',
-                 questions: section.questions.tick,
-                 table: SelfAssessmentTickboxPivotTable.new(@self_assessments, @assessment)
-
-
+      = render 'assessments/shared/results/tick_questions',
+               questions: section.questions.tick.order(number: :asc),
+               table: SelfAssessmentTickboxPivotTable.new(@self_assessments, @assessment)
 

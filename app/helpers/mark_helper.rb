@@ -40,7 +40,7 @@ module MarkHelper
   # Returns the award text on the mark widget.
   def mark_award_text_for(assessment)
     if assessment.mark.nil? || assessment.mark < 60
-      return'You can now display your GEC membership Mark for 2020'
+      return'You can now display your GEC Membership Mark for 2020'
     end
 
     mark = case assessment.mark
