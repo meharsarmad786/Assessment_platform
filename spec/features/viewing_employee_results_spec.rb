@@ -4,6 +4,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
   # Create an answer to a self-assessment so we can progress the assessment
   # through all the stages.
   let!(:answer) { create(:answer, :progress) }
+  let!(:answer2) { create(:answer, :progress) }
   # The owner of everything
   let(:user) { answer.submission.result.user }
   # The assessment we'll be tying stuff to
@@ -21,6 +22,8 @@ RSpec.describe 'Viewing employee results', type: :feature do
   before do
     # The user has the name 'Cat'
     user.update!(name: "Cat")
+    # Set answer2's submission answer's sumbission
+    answer2.update!(submission_id: answer.submission.id)
     # The user must be the organisation owner for that assessment.
     assessment.update!(organisation: organisation)
     # The assessment is in the employee assessment state
@@ -48,6 +51,12 @@ RSpec.describe 'Viewing employee results', type: :feature do
     let(:employee_answer2) { create(:answer, :likert) }
 
     before do
+      # Pair the self assessment answers with the employee answers.
+      # (Representative questions have corresponding employee assessment questions)
+      employee_answer.question.update!(number: answer.question.number)
+      employee_answer.question.section.update!(number: answer.question.section.number)
+      employee_answer2.question.update!(number: answer2.question.number)
+      employee_answer2.question.section.update!(number: answer2.question.section.number)
       # The employees have submitted their responses
       employee_answer.submission.update!(assessment: assessment, submitted_at: Time.now)
       employee_answer2.submission.update!(assessment: assessment, submitted_at: Time.now)
@@ -144,7 +153,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
         end
       end
 
-      context 'if the organisation is a school' do
+      context 'if the organisation is a school', js: true do
         let(:resource_title) { 'TEST Dashboard - Education resource' }
         let(:resource_id) { '5827990' }
 
@@ -164,7 +173,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
           visit "/assessments/#{assessment.id}/employee_results"
         end
 
-        it 'can view recommended resources for a question', js: true do
+        it 'can view recommended resources for a question' do
           find('.js-test-reveal-questions').click
           find('.js-test-reveal-question-details').click
           expect(page).to have_content resource_title
@@ -256,6 +265,12 @@ RSpec.describe 'Viewing employee results', type: :feature do
     let!(:employee_answer4) { create(:answer, :likert, question: employee_answer3.question) }
 
     before do
+      # Pair the self assessment answers with the employee answers.
+      # (Representative questions have corresponding employee assessment questions)
+      employee_answer3.question.update!(number: answer.question.number)
+      employee_answer3.question.section.update!(number: answer.question.section.number)
+      employee_answer4.question.update!(number: answer2.question.number)
+      employee_answer4.question.section.update!(number: answer2.question.section.number)
       # Set the answer values
       employee_answer3.answer_value.update!(chosen_option: :strongly_agree)
       employee_answer4.answer_value.update!(chosen_option: :strongly_disagree)
@@ -364,6 +379,12 @@ RSpec.describe 'Viewing employee results', type: :feature do
       let!(:employee_answer3) { create(:answer, :reverse_likert) }
       let!(:employee_answer4) { create(:answer, :reverse_likert, question: employee_answer3.question) }
       before do
+        # Pair the self assessment answers with the employee answers.
+        # (Representative questions have corresponding employee assessment questions)
+        employee_answer3.question.update!(number: answer.question.number)
+        employee_answer3.question.section.update!(number: answer.question.section.number)
+        employee_answer4.question.update!(number: answer2.question.number)
+        employee_answer4.question.section.update!(number: answer2.question.section.number)
         # Set the answer values
         employee_answer3.answer_value.update!(chosen_option: :strongly_disagree)
         employee_answer4.answer_value.update!(chosen_option: :strongly_agree)
@@ -445,6 +466,85 @@ RSpec.describe 'Viewing employee results', type: :feature do
         it_should_behave_like 'filterable', 'Parental Status', 'Carer'
         it_should_behave_like 'filterable', 'Disability', 'Yes'
         it_should_behave_like 'filterable', 'Belief in Equal Opportunities', 'No'
+      end
+    end
+  end
+
+  context 'with two dissimilar self assessment submissions' do
+    let!(:answer3) { create(:answer, :progress, question: answer.question)  }
+
+    before do
+      answer3.question.update!(section_id: answer.question.section.id)
+      answer.submission.update!(
+        assessment: assessment,
+        location_id: location1.id,
+        department_id: department1.id,
+        submitted_at: Time.now
+      )
+      answer3.submission.update!(
+        assessment: assessment,
+        location_id: location2.id,
+        department_id: department2.id,
+        submitted_at: Time.now
+      )
+    end
+
+    context 'and two dissimilar employees' do
+      let!(:employee_answer3) { create(:answer, :likert) }
+
+      before do
+        # Pair the self assessment answers with the employee answers.
+        # (Representative questions have corresponding employee assessment questions)
+        employee_answer3.question.update!(number: answer.question.number)
+        employee_answer3.question.section.update!(number: answer.question.section.number)
+
+        # Set the answer values
+        employee_answer3.answer_value.update!(chosen_option: :strongly_agree)
+        employee_answer3.submission.update!(
+          assessment: assessment,
+          location_id: location1.id,
+          submitted_at: Time.now
+        )
+
+        sign_in user
+        visit '/'
+        Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+      end
+
+      context "if there are self-assessment answers" do
+        before do
+          visit "/assessments/#{assessment.id}/employee_results"
+        end
+
+        it 'shows the combined self-assessment section score' do
+          expect(page).to have_css(".test-self-assessment-score")
+        end
+      end
+
+      context "if the self-assessment answers are mixed" do
+        before do
+          answer.answer_value.update!(chosen_option: :no)
+          answer3.answer_value.update!(chosen_option: :dont_know)
+          visit "/assessments/#{assessment.id}/employee_results"
+        end
+
+        it 'shows the combined self-assessment section score as orange' do
+          expect(page).to have_css(".test-self-assessment-score.bg-gradient-orange")
+        end
+
+        it "filtering the results by location, changes the self-assessment score", js: true do
+          expect(page).to have_css(".test-self-assessment-score.bg-gradient-orange")
+
+          # Apply a filter.
+          click_button 'Filter results'
+          click_button 'Location'
+          check 'London'
+          within ('.modal') do
+            click_button 'Filter results'
+          end
+          
+          expect(page).to have_css(".test-self-assessment-score.bg-gradient-red")
+        end
       end
     end
   end
