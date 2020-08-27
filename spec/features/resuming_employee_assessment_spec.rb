@@ -22,7 +22,7 @@ RSpec.describe 'Resuming an employee assessment' do
     it 'takes you to the first section' do
       # Make a new magic link and visit again
       visit_magic_link
-      expect(page).to have_text(section.title)
+      expect(page).to have_text(section.lead)
     end
   end
 
@@ -53,9 +53,9 @@ RSpec.describe 'Resuming an employee assessment' do
       visit_magic_link
 
       # Not the first section...
-      expect(page).to_not have_content(section.title)
+      expect(page).to_not have_content(section.lead)
       # ...the second one!
-      expect(page).to have_content(section_2.title)
+      expect(page).to have_content(section_2.lead)
     end
   end
 

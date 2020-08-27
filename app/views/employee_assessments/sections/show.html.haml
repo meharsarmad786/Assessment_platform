@@ -7,7 +7,7 @@
   = render 'progress_header', total_sections: @sections, current_section_number: @current_section.number
 
 - content_for :section_title do
-  = @current_section.title
+  = @current_section.lead
 
 - content_for :questions_content do
   = form_with url: employee_assessment_answers_url, method: "post", local: true do

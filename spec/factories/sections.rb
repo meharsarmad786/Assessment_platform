@@ -1,7 +1,8 @@
 FactoryBot.define do
   factory :section do
     sequence(:number, 1)
-    title { FFaker::Lorem.phrase }
+    title { FFaker::Lorem.words(2).map(&:capitalize).join(' & ') }
+    lead { FFaker::Lorem.phrase }
     duration { 5 }
     organisation_type { :business }
 
