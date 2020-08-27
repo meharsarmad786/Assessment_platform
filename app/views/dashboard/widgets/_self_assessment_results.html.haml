@@ -2,7 +2,7 @@
   %h2.title.text-xl.xl:text-2xl Here are your Self Assessment results
   %p.mb-8.leading-5.text-sm.md:text-base
     Whilst your #{pluralized_employee_name_for(@organisation)} are completing
-    their assessment take a look at your #{organisation_name_for(@organisation)} results
+    their assessment take a look at your #{organisation_name_for(@organisation)}'s results
   - @self_assessments_sections.each do |section|
     .border-dotted.border-b-2.flex.justify-between
       %p.font-semibold.py-1.flex-grow.pr-3.lg:pr-4.text-xs.md:text-sm.lg:text-base.leading-tight #{section.number}. #{section.title}
