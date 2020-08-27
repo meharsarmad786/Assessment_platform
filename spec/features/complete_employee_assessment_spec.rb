@@ -82,6 +82,23 @@ RSpec.describe 'Completing the Employee Assessment' do
       end
     end
 
+
+    context 'when the question has some help text' do
+      let(:help_text) { FFaker::Lorem.phrase }
+
+      before do
+        section.questions.first.update(help: help_text)
+        get_started
+      end
+
+      it 'can view the help text', js: true do
+        expect(page).to have_content section.questions.first.title
+        find("#test-help-#{section.questions.first.id}").click
+        expect(page).to have_content help_text
+      end
+    end
+
+
     context 'if the organisation has no location or departments' do
 
       before { get_started }

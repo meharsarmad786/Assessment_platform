@@ -13,19 +13,22 @@
   = form_with url: self_assessment_answers_url, method: "post", local: true do
     = hidden_field_tag :section_number, @current_section.number
     .flex.justify-end
-      .hidden.md:flex.items-end.justify-end.text-xs.text-grey{ class: "md:w-2/5 lg:w-1/4" }
+      .hidden.md:flex.items-end.justify-end.text-xs.text-grey{ class: "md:w-1/3 lg:w-1/4" }
         - ProgressValue.chosen_options.keys.each do |option|
           .ml-auto= t("progress_value.chosen_option.#{option}")
 
     - @questions.order(number: :asc).each do |question|
       - case question.response_type
       - when 'tick'
-        = render 'employee_assessments/sections/tick_question', question: question
+        = render 'components/tick_question', question: question
 
       - when 'progress'
         .md:flex.items-center.bg-white.rounded-lg.px-2.md:px-6.py-2.mb-2.md:my-4.shadow-emboss
-          %p.w-full.text-sm.md:text-base.font-medium.leading-tight{:class => "md:w-3/5 lg:w-3/4"}= question.title
-          .flex.items-center.justify-end.pt-3.md:pt-0.w-full{:class => "md:w-2/5 lg:w-1/4"}
+          .flex.justify-between.md:justify-start.md:items-center.md:pr-4.lg:pr-10{class: "w-full md:w-2/3 lg:w-3/4"}
+            %p.text-sm.md:text-base.font-medium.leading-tight.mr-2.lg:mr-4= question.title
+            - if question.help.present?
+              = render 'components/help_popup', help: question.help, test_id: question.id
+          .flex.items-center.justify-end.pt-3.md:pt-0.w-full{:class => "md:w-1/3 lg:w-1/4"}
             - ProgressValue.chosen_options.each do |option, value|
               .text-center.md:w-auto.md:ml-auto{class: 'w-1/4'}
                 .-mx-1.text-xs.text-grey.mb-1.md:hidden= t("progress_value.chosen_option.#{option}")

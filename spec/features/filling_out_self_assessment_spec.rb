@@ -39,6 +39,22 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
       end
     end
 
+    context 'when a question has some help text' do
+      let(:help_text) { FFaker::Lorem.phrase }
+
+      before do
+        section.questions.first.update(help: help_text)
+        visit '/'
+        click_link 'Complete Self Assessment'
+      end
+
+      it 'can view the help text', js: true do
+        expect(page).to have_content section.questions.first.title
+        find("#test-help-#{section.questions.first.id}").click
+        expect(page).to have_content help_text
+      end
+    end
+
     context 'without locations' do
       before do
         click_link 'Complete Self Assessment'
