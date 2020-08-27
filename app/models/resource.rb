@@ -12,7 +12,7 @@ class Resource
     # Whittle resources down to just ones for this question. A little domain
     # specific, but it reads nice in the view.
     def for_question(question)
-      question.resource_ids.map{|id| find_with_id(id)}      
+      question.resource_ids.map{|id| find_with_id(id)}.compact
     end
 
     # Override the inbuilt find method with #find_with_id. This allows us to
