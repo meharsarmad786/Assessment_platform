@@ -1,6 +1,7 @@
-.md:flex.items-center
+.md:flex.items-stretch
   %div.my-3.md:m-0{class: 'md:w-1/3'}
-    %p.text-xs.md:text-sm.lg:text-base.text-black.font-semibold.pr-2.md:pr-3.lg:pr-5
+    %h5.font-medium.mb-2.text-xs.lg:text-sm Resources
+    %p.text-xs.md:text-sm.lg:text-base.text-black.font-semibold.pr-2.md:pr-3.lg:pr-5.leading-tight
       = t('assessment.shared.results.recommended_resources', count: resources.length)
 
   %div{class: 'md:w-2/3'}

@@ -1,10 +1,9 @@
--#
-  TODO: This belongs alongside recommended resources, eventually. I just
-  wanted to write the code for the modal.
-
 - if comments.any?
   %div{data: {controller: 'modal'}}
-    = link_to "View comments", '#', data: {action: 'click->modal#toggle'}
+    %h5.font-medium.mb-2.text-xs.lg:text-sm Comments
+    %p.text-xs.md:text-sm.lg:text-base.text-black.font-semibold.pr-2.md:pr-3.lg:pr-5.leading-tight
+      You have #{pluralize(comments.count, 'comment')} for this question
+    = link_to "View comments", '#', data: {action: 'click->modal#toggle'}, class: 'button black capitalize py-2 px-4 my-2 md:mt-4 text-xs md:text-sm'
 
     .modal-container.hidden{data: {target: 'modal.container'}}
       .absolute.inset-0.z-0{data: {action: 'click->modal#toggle'}}
