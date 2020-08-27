@@ -74,6 +74,17 @@ RSpec.describe 'SelfAssessmentOverview', type: :unit do
       end
     end
 
+    context 'with 1 :dont_know and 1 :no self assessment response' do
+      before do
+        answer.answer_value.update!(chosen_option: :dont_know)
+        answer2.answer_value.update!(chosen_option: :no)
+      end
+
+      it 'returns :no' do
+        expect(self_assessment_overview.combined_score_for(section)).to equal :no
+      end
+    end
+
     context 'with 1 :yes and 1 :in_progress self assessment response' do
       before do 
         answer.answer_value.update!(chosen_option: :in_progress)

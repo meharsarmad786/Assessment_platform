@@ -130,6 +130,9 @@ class SelfAssessmentOverview
     when scores[:dont_know]
       # all responses were :dont_know
       return :dont_know
+    when scores[:dont_know] + scores[:no]
+      # for a mix of :dont_know and :no
+      return :no
     else
       # otherwise return :in_progress
       return :in_progress
