@@ -10,7 +10,7 @@
           = render 'assessments/shared/results/section_flag', do_now: false, count: @self_assessment_overview.questions_flagged_as(section, :do_next)
 
     .flex.items-center
-      .flex.justify-between.items-center.w-20.md:w-40
+      .flex.justify-between.items-center.w-20.md:w-40.ml-1
         - ProgressValue.chosen_options.each do |answer, enum_value|
           = render 'section_score',
                    colour: colour_for(answer),
