@@ -17,7 +17,7 @@
         - ProgressValue.chosen_options.keys.each do |option|
           .ml-auto= t("progress_value.chosen_option.#{option}")
 
-    - @questions.each do |question|
+    - @questions.order(number: :asc).each do |question|
       - case question.response_type
       - when 'tick'
         = render 'employee_assessments/sections/tick_question', question: question
