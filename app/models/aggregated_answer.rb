@@ -17,4 +17,12 @@ class AggregatedAnswer < ApplicationRecord
       :disability,
       :belief_in_equal_opportunities ]
   end
+
+  def self.comments_for(question)
+    self.
+      where(question: question).
+      where.not(comments: nil).
+      pluck('comments').
+      flatten
+  end
 end

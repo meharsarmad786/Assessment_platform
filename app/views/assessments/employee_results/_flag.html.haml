@@ -1,11 +1,12 @@
-- if flagged_genders.any?
-  %div{data: {controller: 'tooltip'}}
-    .flex.items-center.justify-center.w-5.h-5.md:w-6.md:h-6.rounded-full.cursor-pointer{class: "bg-#{flag_colour_for(question)}", data: {target: 'tooltip.trigger', action: 'mouseenter->tooltip#show click->tooltip#show mouseleave->tooltip#hide'}}
-      = inline_svg_tag 'icons/flag.svg', class: 'w-4'
-    .tooltip-content.hidden.bg-black.text-white.p-3.rounded-sm{data: {target: 'tooltip.content'}}
-      .tooltip-arrow{"data-popper-arrow" => 'true'}
-      %ul
-        = flag_percentages_to_sentence(flagged_genders)
-- else
-  -# Spacing
-  .w-5.h-5.md:w-6.md:h-6
+.w-5.md:w-6
+  - if  (question.do_now? || question.do_next?) && flagged_genders.any?
+    %div{data: {controller: 'tooltip'}}
+      .flex.items-center.justify-center.w-5.h-5.md:w-6.md:h-6.rounded-full.cursor-pointer{class: "bg-#{flag_colour_for(question)}", data: {target: 'tooltip.trigger', action: 'mouseenter->tooltip#show click->tooltip#show mouseleave->tooltip#hide'}}
+        = inline_svg_tag 'icons/flag.svg', class: 'w-4'
+      .tooltip-content.hidden.bg-black.text-white.p-3.rounded-sm{data: {target: 'tooltip.content'}}
+        .tooltip-arrow{"data-popper-arrow" => 'true'}
+        %ul
+          = flag_percentages_to_sentence(flagged_genders)
+  - else
+    -# Spacing
+    .w-5.h-5.md:w-6.md:h-6

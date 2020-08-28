@@ -6,7 +6,7 @@
         question: question
 
       .ml-1.md:ml-2
-        = render 'question_number', section_number: section.number, question_number: question.number
+        = render 'assessments/shared/results/question_number', section_number: section.number, question_number: question.number
 
       %p.question-title.mr-3.ml-2.md:ml-3.md:mr-8.text-xs.md:text-sm.lg:text-base.leading-tight
         = question.title

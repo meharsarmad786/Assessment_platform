@@ -1,8 +1,7 @@
 .bg-white.rounded-lg.shadow-results.my-4.text-grey-text{ data: { controller: 'results', target: 'results.section' }}
   .results-section-header.flex.justify-between.items-center.px-1.md:px-4.py-3.font-semibold
     .flex.items-center
-      .w-5.md:w-6.lg:w-7.text-right
-        %span.section-number.inline-block.w-5.h-5.md:w-6.md:h-6.lg:w-7.lg:h-7.lg:leading-7.font-number.p-px.text-center.rounded-full.bg-grey-main.text-white.font-semibold.text-xs.md:text-sm= section[:number]
+      = render 'assessments/shared/results/section_number', number: section[:number]
       %p.mr-3.ml-2.md:mx-3.text-xs.md:text-sm.lg:text-base.leading-tight
         = section.title
         .flex
@@ -10,7 +9,7 @@
           = render 'assessments/shared/results/section_flag', do_now: false, count: @self_assessment_overview.questions_flagged_as(section, :do_next)
 
     .flex.items-center
-      .flex.justify-between.items-center.w-20.md:w-40
+      .flex.justify-between.items-center.w-20.md:w-40.ml-1
         - ProgressValue.chosen_options.each do |answer, enum_value|
           = render 'section_score',
                    colour: colour_for(answer),

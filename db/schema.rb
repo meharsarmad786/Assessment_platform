@@ -30,6 +30,7 @@ ActiveRecord::Schema.define(version: 2020_08_25_155206) do
     t.integer "belief_in_equal_opportunities"
     t.bigint "location_id"
     t.bigint "department_id"
+    t.string "comments", array: true
     t.index ["assessment_id"], name: "index_aggregated_answers_on_assessment_id"
     t.index ["department_id"], name: "index_aggregated_answers_on_department_id"
     t.index ["location_id"], name: "index_aggregated_answers_on_location_id"
