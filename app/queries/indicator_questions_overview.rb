@@ -15,8 +15,8 @@ class IndicatorQuestionsOverview
         gender,
         SUM(
           CASE
-            WHEN questions.reverse_score = False AND answer_value_chosen_option IN (to_jsonb(0), to_jsonb(1))
-            OR questions.reverse_score = True AND answer_value_chosen_option IN (to_jsonb(3), to_jsonb(4))
+            WHEN ((questions.reverse_score = False) AND (answer_value_chosen_option IN (to_jsonb(0), to_jsonb(1))))
+            OR ((questions.reverse_score = True) AND (answer_value_chosen_option IN (to_jsonb(3), to_jsonb(4))))
             THEN num_of_responses
             ELSE 0
           END
@@ -54,8 +54,8 @@ class IndicatorQuestionsOverview
         gender,
         SUM(
           CASE
-            WHEN questions.reverse_score = False AND answer_value_chosen_option IN (to_jsonb(0), to_jsonb(1))
-            OR questions.reverse_score = True AND answer_value_chosen_option IN (to_jsonb(3), to_jsonb(4))
+            WHEN ((questions.reverse_score = False) AND (answer_value_chosen_option IN (to_jsonb(0), to_jsonb(1))))
+            OR ((questions.reverse_score = True) AND (answer_value_chosen_option IN (to_jsonb(3), to_jsonb(4))))
             THEN num_of_responses
             ELSE 0
           END

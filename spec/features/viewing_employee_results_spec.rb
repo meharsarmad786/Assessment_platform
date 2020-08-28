@@ -186,7 +186,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
         employee_answer.question.update do_now: true
       end
 
-      context 'if one answer was bad' do
+      context 'if the answer was bad' do
         context 'for a reverse_score: false question' do
           before do
             employee_answer.answer_value.update!(chosen_option: 0)
@@ -237,6 +237,33 @@ RSpec.describe 'Viewing employee results', type: :feature do
               find("[data-target='tooltip.trigger']").click
               expect(page).to have_text("gave a negative response")
             end
+          end
+        end
+      end
+
+      context 'if the answer was good' do
+        context 'for a reverse_score: false question' do
+          before do
+            employee_answer.answer_value.update!(chosen_option: 4)
+            Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+            visit "/assessments/#{assessment.id}/employee_results"
+          end
+
+          it 'does not show a flag' do
+            expect(page).to_not have_css('.test-flag')
+          end
+        end
+
+        context 'for a reverse_score: true question' do
+          before do
+            employee_answer.question.update reverse_score: true
+            employee_answer.answer_value.update!(chosen_option: 0)
+            Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+            visit "/assessments/#{assessment.id}/employee_results"
+          end
+
+          it 'does not show a flag' do
+            expect(page).to_not have_css('.test-flag')
           end
         end
       end
