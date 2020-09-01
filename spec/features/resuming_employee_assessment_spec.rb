@@ -39,6 +39,17 @@ RSpec.describe 'Resuming an employee assessment' do
     end
   end
 
+  context 'if the assessment was closed in the meantime' do
+    before do
+      assessment.transition_to! :employee_assessment_closed
+    end
+
+    it 'shows a message to say the assessment is unavailable' do
+      visit_magic_link
+      expect(page).to have_content 'Sorry, that assessment is unavailable'
+    end
+  end
+
   context 'with a complete section' do
     it 'takes you to the next incomplete section' do
       # Complete the first section

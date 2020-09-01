@@ -95,7 +95,7 @@ class EmployeeAssessmentsController < ApplicationController
 
     # The assessment must be in the correct state.
     unless @assessment.in_state? :employee_assessment_launched
-      redirect_to root_path, alert: 'Sorry, that assessment is currently unavailable'
+      redirect_to root_path, alert: 'Sorry, that assessment is unavailable'
     end
   end
 

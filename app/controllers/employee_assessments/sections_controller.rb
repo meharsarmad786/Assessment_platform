@@ -76,7 +76,7 @@ class EmployeeAssessments::SectionsController < ApplicationController
 
   def ensure_assessment_launched!
     unless @submission.assessment.in_state? :employee_assessment_launched
-      redirect_to root_path, alert: 'Sorry, that assessment is currently unavailable'
+      redirect_to root_path, alert: 'Sorry, that assessment is unavailable'
     end
   end
 end

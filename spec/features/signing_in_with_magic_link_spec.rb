@@ -66,6 +66,17 @@ RSpec.describe 'Signing in with a magic link' do
         end
 
       end
+
+      context 'after the assessment has been closed' do
+        before do
+          assessment.transition_to! :employee_assessment_closed
+        end
+
+        it 'shows a message to say the assessment is unavailable' do
+          visit new_magic_link_path(organisation)
+          expect(page).to have_content 'Sorry, that assessment is unavailable'
+        end
+      end
     end
 
     context 'if you take a while to click the link' do
