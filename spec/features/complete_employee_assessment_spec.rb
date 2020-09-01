@@ -98,7 +98,6 @@ RSpec.describe 'Completing the Employee Assessment' do
       end
     end
 
-
     context 'if the organisation has no location or departments' do
 
       before { get_started }
@@ -170,17 +169,33 @@ RSpec.describe 'Completing the Employee Assessment' do
             expect(page).to have_content 'Please complete all the questions'
           end
 
-          scenario 'they can complete their personal details' do
-            choose 'employee_assessment_sex_male'
-            choose 'employee_assessment_gender_man'
-            choose 'employee_assessment_ethnic_group_white_british'
-            choose 'employee_assessment_sexuality_lgbtq'
-            choose 'employee_assessment_religion_hindu'
-            choose 'employee_assessment_parental_status_carer'
-            choose 'employee_assessment_disability_no'
-            choose 'employee_assessment_belief_in_equal_opportunities_yes'
-            click_button 'Confirm and submit assessment'
-            expect(page).to have_content 'Thank you, you did it!'
+          context 'completing their personal details' do
+            before do
+              choose 'employee_assessment_sex_male'
+              choose 'employee_assessment_gender_man'
+              choose 'employee_assessment_ethnic_group_white_british'
+              choose 'employee_assessment_sexuality_lgbtq'
+              choose 'employee_assessment_religion_hindu'
+              choose 'employee_assessment_parental_status_carer'
+              choose 'employee_assessment_disability_no'
+              choose 'employee_assessment_belief_in_equal_opportunities_yes'
+            end
+
+            it 'shows them a thank you page' do
+              click_button 'Confirm and submit assessment'
+              expect(page).to have_content 'Thank you, you did it!'
+            end
+
+            context 'if the assessment is closed before they finish submitting' do
+              before do
+                assessment.transition_to! :employee_assessment_closed
+              end
+
+              scenario 'they are shown an error message' do
+                click_button 'Confirm and submit assessment'
+                expect(page).to have_content 'Sorry, that assessment is unavailable'
+              end
+            end
           end
         end
       end
