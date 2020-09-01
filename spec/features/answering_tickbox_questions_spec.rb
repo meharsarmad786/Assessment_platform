@@ -3,7 +3,7 @@ require 'rails_helper'
 RSpec.describe 'Answering tickbox questions' do
 
   context 'as an employee' do
-    let(:assessment) { create(:assessment) }
+    let(:assessment) { create(:assessment, :employee_assessment_launched) }
     let!(:section) { create(:section, :tick, :employee_survey, number: 1)}
     let!(:submission) { create :submission, :employee }
     let(:email) { FFaker::Internet.email }

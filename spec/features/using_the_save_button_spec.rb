@@ -31,7 +31,7 @@ RSpec.describe 'Using the save button', type: :feature do
 
   context 'as an employee' do
     let(:email) { FFaker::Internet.email }
-    let(:assessment) { create(:assessment) }
+    let(:assessment) { create(:assessment, :employee_assessment_launched) }
     let(:organisation) { assessment.organisation }
     let!(:section) { create(:section, :employee_survey, :with_questions, number: 1) }
 

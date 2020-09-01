@@ -16,6 +16,14 @@ FactoryBot.define do
       end
     end
 
+    trait :employee_assessment_launched do
+      after(:create) do |assessment, evaluator|
+        assessment.transition_to! :self_assessment_launched
+        assessment.transition_to! :self_assessment_closed
+        assessment.transition_to! :employee_assessment_launched
+      end
+    end
+
     trait :unpaid do
       paid_at { nil }
     end
