@@ -73,6 +73,10 @@ RSpec.describe 'Signing in with a magic link' do
           click_button 'Send me a link'
           open_email(email)
           visit_in_email('Sign in to the GEC')
+          click_link "Let's do this!"
+          Employee.find_by(email: email)
+            .employee_assessments.first
+            .submission.update(submitted_at: Time.now)
         end
 
         it 'shows an error the second time and does not change the number of employee records' do
@@ -82,7 +86,7 @@ RSpec.describe 'Signing in with a magic link' do
             click_button 'Send me a link'
             open_email(email)
             visit_in_email('Sign in to the GEC')
-            expect(page).to have_text("Whoops! That email address has already been used.")
+            expect(page).to have_text("An assessment has already been submitted for that email address.")
           }.to_not change {
             organisation.employees.where(email: email).reload.count
           }.from(1)

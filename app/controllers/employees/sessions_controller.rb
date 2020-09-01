@@ -23,13 +23,8 @@ class Employees::SessionsController < ApplicationController
     organisation = Organisation.find token['organisation_id']
     email = token['email']
 
-    if organisation.employees.find_by(email: email)
-      redirect_to root_url, alert: "Whoops! That email address has already been used."
-      return
-    end
-
-    # Create an employee for the organisation
-    employee = organisation.employees.create!(email: email)
+    # Find or create an employee for the organisation
+    employee = organisation.employees.find_or_create_by!(email: email)
 
     # Sign 'em in
     sign_in_employee employee
@@ -37,9 +32,15 @@ class Employees::SessionsController < ApplicationController
     # If the employee has an in-progress assessment, get them back to it
     assessment = employee.current_assessment
     unless assessment
-      # Get cracking!
-      redirect_to landing_page_employee_assessments_path
-      return
+      # If the employee has already submitted an assessment,
+      if employee.employee_assessments.count > 0
+        redirect_to root_url, alert: "An assessment has already been submitted for that email address."
+        return
+      else
+        # Get cracking!
+        redirect_to landing_page_employee_assessments_path
+        return
+      end
     end
 
     # If the assessment is complete, but not submitted, they just need to enter
