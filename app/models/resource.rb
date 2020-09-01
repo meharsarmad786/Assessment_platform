@@ -22,14 +22,17 @@ class Resource
     alias_method :find, :find_with_id
   end
 
-  # Fetch the resources data from Dato CMS.
+  # Fetch the resources data from Dato CMS. Get the first 100 records - this
+  # is to override Dato's default of 20 items, and should be ample in case GEC
+  # want to add more resources. At some point, we might want to add pagination.
   def self.all(resource_type)
     data = query <<~GRAPHQL
       {
         resources: allResources(
           filter: {
             resourceType: {eq: "#{resource_type}"}
-          }
+          },
+          first: "100"
         ) #{content_query_snippet}
       }
     GRAPHQL
