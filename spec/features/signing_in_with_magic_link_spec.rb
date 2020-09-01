@@ -64,7 +64,29 @@ RSpec.describe 'Signing in with a magic link' do
           expect(page).to have_content 'Employee assessment'
           expect(page).to have_button('Continue')
         end
+      end
 
+      context 'trying to sign up twice with the same email' do
+        before do
+          visit new_magic_link_path(organisation)
+          fill_in 'email', with: email
+          click_button 'Send me a link'
+          open_email(email)
+          visit_in_email('Sign in to the GEC')
+        end
+
+        it 'shows an error the second time and does not change the number of employee records' do
+          expect {
+            visit new_magic_link_path(organisation)
+            fill_in 'email', with: email
+            click_button 'Send me a link'
+            open_email(email)
+            visit_in_email('Sign in to the GEC')
+            expect(page).to have_text("Whoops! That email address has already been used.")
+          }.to_not change {
+            organisation.employees.where(email: email).reload.count
+          }.from(1)
+        end
       end
     end
 
@@ -102,5 +124,4 @@ RSpec.describe 'Signing in with a magic link' do
       }.to raise_error(EmailSpec::CouldNotFindEmailError)
     end
   end
-
 end
