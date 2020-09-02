@@ -12,7 +12,7 @@ RSpec.describe 'Signin', type: :feature do
     fill_in 'user_email', with: user.email
     fill_in 'user_password', with: user.password
     click_button 'Sign in'
-    expect(page).to have_content 'Signed in successfully'
+    expect(page).to have_content 'Please enter a one-time password'
   end
 
   context 'with no recent one-time password' do

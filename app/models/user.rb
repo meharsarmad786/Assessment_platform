@@ -1,7 +1,7 @@
 class User < ApplicationRecord
   # Include default devise modules. Others available are:
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
-  devise :invitable, :database_authenticatable, :registerable,
+  devise :invitable, :database_authenticatable, :registerable, :trackable,
          :recoverable, :rememberable, :validatable, :confirmable
 
   has_many :self_assessments, dependent: :destroy
@@ -33,6 +33,6 @@ class User < ApplicationRecord
   end
 
   def should_sign_in_with_2fa?
-    otp_enabled? && last_otp_at && last_otp_at < 6.hours.ago.to_i
+    otp_enabled? && last_otp_at && last_otp_at < current_sign_in_at.to_i
   end
 end
