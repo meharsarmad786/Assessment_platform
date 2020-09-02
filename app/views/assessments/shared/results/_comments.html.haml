@@ -1,6 +1,6 @@
 - if comments.any?
   %div{data: {controller: 'modal'}}
-    %h5.font-medium.mb-2.text-xs.lg:text-sm Questions
+    %h5.font-medium.mb-2.text-xs.lg:text-sm Comments
     %p.text-xs.md:text-sm.lg:text-base.text-black.font-semibold.pr-2.md:pr-3.lg:pr-5.leading-tight
       You have #{pluralize(comments.count, 'comment')} for this question
     = link_to "View comments", '#', data: {action: 'click->modal#toggle'}, class: 'button black capitalize py-2 px-4 my-2 md:mt-4 text-xs md:text-sm'
