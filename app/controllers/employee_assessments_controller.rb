@@ -3,8 +3,7 @@
 # provide some demographic details and the assessment is then decoupled from the
 # employee to safeguard their anonymity.
 class EmployeeAssessmentsController < ApplicationController
-  before_action :authenticate_employee!, :find_first_section
-  before_action :find_assessment, only: [:new, :create, :landing_page]
+  before_action :authenticate_employee!, :find_first_section, :find_assessment
   before_action :find_employee_assessment, only: [:edit, :update]
   before_action :find_departments, :find_locations, except: [:edit, :update]
 
@@ -90,10 +89,14 @@ class EmployeeAssessmentsController < ApplicationController
 
   def find_assessment
     @organisation = current_employee.organisation
-    # This is a bit of a temporary hack for now.
-    @assessment = @organisation.assessments.order(created_at: :desc).first
+    @assessment = @organisation.current_assessment
 
     raise ActiveRecord::RecordNotFound unless @assessment
+
+    # The assessment must be in the correct state.
+    unless @assessment.in_state? :employee_assessment_launched
+      redirect_to root_path, alert: 'Sorry, that assessment is unavailable'
+    end
   end
 
   def find_locations

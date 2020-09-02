@@ -1,20 +1,19 @@
 # Handles answers to the Employee Assessment questions.
 class EmployeeAssessments::AnswersController < ApplicationController
-  before_action :authenticate_employee!
+  before_action :authenticate_employee!, :find_employee_assessment_and_submission!,
+    :ensure_assessment_launched!
 
   # Although it's a create, this actually upserts, and handles an entire
   # section's worth of answers rather than just the one.
   def create
-    assessment = current_employee.employee_assessments.find params[:employee_assessment_id]
-    submission = assessment.submission
-    sections = Section.employee.where(organisation_type: submission.assessment.organisation_type)
+    sections = Section.employee.where(organisation_type: @submission.assessment.organisation_type)
     section = sections.find_by(number: params[:section_number])
 
     # Note; this isn't in a transaction because we actually want to save
     # answers even if they don't all save e.g. if they miss one.
     (params[:answers] || {}).each do |question_id, answer|
       question = section.questions.find question_id
-      current_answer = assessment.answers.find_or_initialize_by(
+      current_answer = @employee_assessment.answers.find_or_initialize_by(
         question: question
       )
 
@@ -30,25 +29,25 @@ class EmployeeAssessments::AnswersController < ApplicationController
 
     if params[:submit_action] == 'save'
       flash[:notice] = 'Progress saved'
-      redirect_to employee_assessment_section_path(assessment, section.number)
+      redirect_to employee_assessment_section_path(@employee_assessment, section.number)
       return
     end
 
-    unless submission.has_completed(section)
+    unless @submission.has_completed(section)
       flash[:alert] = 'Please complete all the questions'
-      redirect_to employee_assessment_section_path(assessment, section.number)
+      redirect_to employee_assessment_section_path(@employee_assessment, section.number)
       return
     end
 
-    if submission.is_completed?
-      redirect_to edit_employee_assessment_path(assessment)
+    if @submission.is_completed?
+      redirect_to edit_employee_assessment_path(@employee_assessment)
     else
       # Either go to the next section, or if this one's the last one, go to the
       # first incomplete one.
       # TODO: Confirm this behaviour is OK even if the user just clicked
       # 'Save progress'
-      next_section = sections.find_by(number: section.number + 1) || assessment.first_incomplete_section
-      redirect_to employee_assessment_section_path(assessment, next_section.number) 
+      next_section = sections.find_by(number: section.number + 1) || @employee_assessment.first_incomplete_section
+      redirect_to employee_assessment_section_path(@employee_assessment, next_section.number) 
     end
   end
 
@@ -82,4 +81,14 @@ class EmployeeAssessments::AnswersController < ApplicationController
     answer.answer_value = answer_value
   end
 
+  def find_employee_assessment_and_submission!
+    @employee_assessment = current_employee.employee_assessments.find params[:employee_assessment_id]
+    @submission = @employee_assessment.submission
+  end
+
+  def ensure_assessment_launched!
+    unless @submission.assessment.in_state? :employee_assessment_launched
+      redirect_to root_path, alert: 'Sorry, that assessment is unavailable'
+    end
+  end
 end

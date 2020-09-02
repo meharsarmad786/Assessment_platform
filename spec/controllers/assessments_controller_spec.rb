@@ -1,85 +1,87 @@
 require 'rails_helper'
 
 RSpec.describe AssessmentsController do
-  let!(:employee_assessment) {
-    create(:employee_assessment, {
-      gender: :man,
-      sex: :male,
-      ethnic_group: :white_british,
-      sexuality: :heterosexual,
-      religion: :christian,
-      parental_status: :parent,
-      disability: :no,
-      belief_in_equal_opportunities: :yes
-    })
-  }
-  let!(:assessment) { employee_assessment.submission.assessment }
-  let!(:user) { assessment.organisation.owner }
+  context 'an assessment in setup phase' do
+    let!(:assessment) { create :assessment }
+    let!(:user) { assessment.organisation.owner }
 
-  before do
-    sign_in user
-  end
-
-  context '#update' do
     before do
-      allow_any_instance_of(Organisation).to receive(:valid?).and_return false
+      sign_in user
     end
 
-    it 'shows an error when something goes wrong' do
-      patch :update, params: { id: assessment.id, organisation: {has_locations: false, has_departments: false} }
-      expect(flash.now[:alert]).to include('Something went wrong')
+    context '#update' do
+      before do
+        allow_any_instance_of(Organisation).to receive(:valid?).and_return false
+      end
+
+      it 'shows an error when something goes wrong' do
+        patch :update, params: { id: assessment.id, organisation: {has_locations: false, has_departments: false} }
+        expect(flash.now[:alert]).to include('Something went wrong')
+      end
     end
 
-  end
+    context 'with locations' do
+      let!(:location) { FactoryBot.create :location, :with_temp_rep, organisation: assessment.organisation }
 
-  context 'with locations' do
-    let!(:location) { FactoryBot.create :location, :with_temp_rep, organisation: assessment.organisation }
-
-    context 'launching an assessment' do
-      it "creates the reps" do
-        expect {
-          post :launch, params: { id: assessment.id }
-        }.to change{ User.count }.by(1)
-      end
-
-      it 'sends the rep an email' do
-        expect {
-          post :launch, params: { id: assessment.id }
-        }.to change{ ActionMailer::Base.deliveries.size }.by(1)
-      end
-
-      context 'if the rep is the organisation owner' do
-        before do
-          location.update!(temp_representative_email: user.email)
-        end
-
-        it 'does not send an email' do
+      context 'launching an assessment' do
+        it "creates the reps" do
           expect {
             post :launch, params: { id: assessment.id }
-          }.to change{ ActionMailer::Base.deliveries.size }.by(0)
+          }.to change{ User.count }.by(1)
+        end
+
+        it 'sends the rep an email' do
+          expect {
+            post :launch, params: { id: assessment.id }
+          }.to change{ ActionMailer::Base.deliveries.size }.by(1)
+        end
+
+        context 'if the rep is the organisation owner' do
+          before do
+            location.update!(temp_representative_email: user.email)
+          end
+
+          it 'does not send an email' do
+            expect {
+              post :launch, params: { id: assessment.id }
+            }.to change{ ActionMailer::Base.deliveries.size }.by(0)
+          end
         end
       end
-    end
 
-    context 'if something goes wrong saving locations' do
-      before do
-        allow_any_instance_of(Location).
-          to receive(:update!).
-          and_raise(ActiveRecord::RecordInvalid)
-      end
+      context 'if something goes wrong saving locations' do
+        before do
+          allow_any_instance_of(Location).
+            to receive(:update!).
+            and_raise(ActiveRecord::RecordInvalid)
+        end
 
-      it 'shows an error' do
-        post :launch, params: { id: assessment.id }
-        expect(flash.now[:alert]).to include('something went wrong')
+        it 'shows an error' do
+          post :launch, params: { id: assessment.id }
+          expect(flash.now[:alert]).to include('something went wrong')
+        end
       end
     end
   end
 
   context '#close_employee_assessments' do
+    let!(:employee_assessment) {
+      create(:employee_assessment, {
+        gender: :man,
+        sex: :male,
+        ethnic_group: :white_british,
+        sexuality: :heterosexual,
+        religion: :christian,
+        parental_status: :parent,
+        disability: :no,
+        belief_in_equal_opportunities: :yes
+      })
+    }
+    let!(:assessment) { employee_assessment.submission.assessment }
+    let!(:user) { assessment.organisation.owner }
+
     before do
-      assessment.transition_to! :self_assessment_launched
-      assessment.transition_to! :self_assessment_closed
-      assessment.transition_to! :employee_assessment_launched
+      sign_in user
     end
 
     it 'nils all the demographic data for the employee_assessments' do

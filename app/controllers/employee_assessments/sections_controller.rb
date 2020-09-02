@@ -2,13 +2,11 @@
 class EmployeeAssessments::SectionsController < ApplicationController
   layout 'assessments'
 
-  before_action :authenticate_employee!
+  before_action :authenticate_employee!, :find_employee_assessment_and_submission!,
+    :ensure_assessment_launched!
 
   def show
-    @employee_assessment = current_employee.employee_assessments.find params[:employee_assessment_id]
-    @organisation_type = @employee_assessment.submission.assessment.organisation_type
-
-    submission = @employee_assessment.submission
+    @organisation_type = @submission.assessment.organisation_type
 
     # Fetch all the employee assessment sections, and for each one determine
     # whether the current employee has completed the section. This is so that
@@ -19,7 +17,7 @@ class EmployeeAssessments::SectionsController < ApplicationController
         SELECT sections.*, SUM(CASE WHEN answers.* IS NULL THEN 1 END) is NULL as is_complete
         FROM sections
         LEFT JOIN questions ON sections.id = questions.section_id
-        LEFT JOIN answers ON answers.question_id = questions.id AND answers.submission_id = #{submission.id}
+        LEFT JOIN answers ON answers.question_id = questions.id AND answers.submission_id = #{@submission.id}
         WHERE sections.survey = 0 AND sections.organisation_type = #{Section.organisation_types[@organisation_type]}
         GROUP BY sections.id
         ORDER BY sections.number
@@ -43,7 +41,7 @@ class EmployeeAssessments::SectionsController < ApplicationController
             JOIN likert_values ON answers.answer_value_id = likert_values.id
             WHERE
               question_id = questions.id AND
-              submission_id = #{@employee_assessment.submission.id}
+              submission_id = #{@submission.id}
           )
       END as likert_value,
       CASE
@@ -55,7 +53,7 @@ class EmployeeAssessments::SectionsController < ApplicationController
             JOIN tick_values ON answers.answer_value_id = tick_values.id
             WHERE
               question_id = questions.id AND
-              submission_id = #{@employee_assessment.submission.id}
+              submission_id = #{@submission.id}
           )        
       END AS tick_value,
       (
@@ -64,8 +62,21 @@ class EmployeeAssessments::SectionsController < ApplicationController
         FROM answers
         WHERE
           question_id = questions.id AND
-          submission_id = #{@employee_assessment.submission.id}
+          submission_id = #{@submission.id}
       ) AS comment
     SQL
+  end
+
+  private
+
+  def find_employee_assessment_and_submission!
+    @employee_assessment = current_employee.employee_assessments.find params[:employee_assessment_id]
+    @submission = @employee_assessment.submission
+  end
+
+  def ensure_assessment_launched!
+    unless @submission.assessment.in_state? :employee_assessment_launched
+      redirect_to root_path, alert: 'Sorry, that assessment is unavailable'
+    end
   end
 end

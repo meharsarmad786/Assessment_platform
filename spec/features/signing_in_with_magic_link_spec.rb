@@ -6,7 +6,7 @@ RSpec.describe 'Signing in with a magic link' do
   # So we can load the first section of the questionnaire.
   let!(:section) { FactoryBot.create :section, survey: :employee, number: 1}
 
-  let(:assessment) { create(:assessment) }
+  let(:assessment) { create(:assessment, :employee_assessment_launched) }
   let(:organisation) { assessment.organisation }
   let(:domain) { organisation.permitted_domains }
 
@@ -65,6 +65,17 @@ RSpec.describe 'Signing in with a magic link' do
           expect(page).to have_button('Continue')
         end
 
+      end
+
+      context 'after the assessment has been closed' do
+        before do
+          assessment.transition_to! :employee_assessment_closed
+        end
+
+        it 'shows a message to say the assessment is unavailable' do
+          visit new_magic_link_path(organisation)
+          expect(page).to have_content 'Sorry, that assessment is unavailable'
+        end
       end
     end
 

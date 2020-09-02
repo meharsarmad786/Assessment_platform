@@ -1,7 +1,7 @@
 # Directs behaviour for creating a magic link which employees can use to
 # complete their assessment.
 class MagicLinksController < ApplicationController
-  before_action :find_organisation!
+  before_action :find_organisation!, :ensure_assessment_launched!
   layout 'rainbow'
 
   def new; end
@@ -29,5 +29,11 @@ class MagicLinksController < ApplicationController
 
   def find_organisation!
     @organisation = Organisation.find params[:organisation_id]
+  end
+
+  def ensure_assessment_launched!
+    unless @organisation.current_assessment.in_state? :employee_assessment_launched
+      redirect_to root_path, alert: 'Sorry, that assessment is unavailable'
+    end
   end
 end
