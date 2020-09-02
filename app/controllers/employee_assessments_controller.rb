@@ -25,10 +25,7 @@ class EmployeeAssessmentsController < ApplicationController
   # of those, too.
   def create
     # If the employee has already submitted an assessment,
-    already_sumbitted = current_employee.employee_assessments.includes(:submission)
-      .where(submissions: { assessment: @organisation.current_assessment })
-      .count > 0
-    if already_sumbitted
+    if current_employee.has_submitted_for?(@organisation.current_assessment)
       redirect_to root_url, alert: "An assessment has already been submitted for that email address."
       return
     end

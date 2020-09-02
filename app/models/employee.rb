@@ -7,4 +7,12 @@ class Employee < ApplicationRecord
     class_name: 'EmployeeAssessment'
 
   validates_presence_of :email
+
+  # Takes an assessment and returns a boolean, for whether the employee has
+  # a submission for the assessment.
+  def has_submitted_for?(assessment)
+    employee_assessments.includes(:submission)
+      .where(submissions: { assessment: assessment })
+      .count > 0
+  end
 end
