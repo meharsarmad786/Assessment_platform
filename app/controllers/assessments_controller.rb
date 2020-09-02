@@ -52,7 +52,7 @@ class AssessmentsController < ApplicationController
       @locations.each do |location|
         next unless location.temp_representative_email.present?
 
-        rep = User.find_or_initialize_by email: location.temp_representative_email
+        rep = User.find_or_initialize_by email: location.temp_representative_email.downcase
         rep.name = location.temp_representative_name
 
         if rep.persisted?
