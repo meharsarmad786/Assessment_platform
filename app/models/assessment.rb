@@ -29,7 +29,7 @@ class Assessment < ApplicationRecord
     when 'business'
       not (gender_pay_gap.blank? || female_led.nil? || equal_leadership.nil? || equal_management.nil?)
     when 'school'
-      not (gender_pay_gap.blank? || equal_leadership.nil?)
+      not (gender_pay_gap.blank? || equal_leadership.nil? || equal_management.nil?)
     end
   end
 
