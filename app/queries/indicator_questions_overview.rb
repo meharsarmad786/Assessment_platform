@@ -13,7 +13,14 @@ class IndicatorQuestionsOverview
       SELECT
         question_id AS id,
         gender,
-        SUM(CASE WHEN answer_value_chosen_option IN (to_jsonb(0), to_jsonb(1)) THEN num_of_responses ELSE 0 END) AS negative_answers,
+        SUM(
+          CASE
+            WHEN ((questions.reverse_score = False) AND (answer_value_chosen_option IN (to_jsonb(0), to_jsonb(1))))
+            OR ((questions.reverse_score = True) AND (answer_value_chosen_option IN (to_jsonb(3), to_jsonb(4))))
+            THEN num_of_responses
+            ELSE 0
+          END
+        ) AS negative_answers,
         SUM(SUM(num_of_responses)) OVER (partition by question_id) AS total_answers
       FROM
         aggregated_answers
@@ -45,10 +52,18 @@ class IndicatorQuestionsOverview
     query = <<-SQL.squish
       SELECT
         gender,
-        SUM(CASE WHEN answer_value_chosen_option IN (to_jsonb(0), to_jsonb(1)) THEN num_of_responses ELSE 0 END) AS negative_answers,
+        SUM(
+          CASE
+            WHEN ((questions.reverse_score = False) AND (answer_value_chosen_option IN (to_jsonb(0), to_jsonb(1))))
+            OR ((questions.reverse_score = True) AND (answer_value_chosen_option IN (to_jsonb(3), to_jsonb(4))))
+            THEN num_of_responses
+            ELSE 0
+          END
+        ) AS negative_answers,
         SUM(num_of_responses) AS total_answers
       FROM
         aggregated_answers
+        JOIN questions ON question_id = questions.id
       WHERE assessment_id = #{@assessment.id}
       AND question_id = #{question.id}
       GROUP BY gender
