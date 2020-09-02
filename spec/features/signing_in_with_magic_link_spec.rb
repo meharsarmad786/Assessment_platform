@@ -91,6 +91,18 @@ RSpec.describe 'Signing in with a magic link' do
             organisation.employees.where(email: email).reload.count
           }.from(1)
         end
+
+        context "by directly re-visiting /employee_assessments/start" do
+          it 'should show the user a error message' do
+            expect {
+              visit landing_page_employee_assessments_path
+              click_link "Let's do this!"
+              expect(page).to have_text("An assessment has already been submitted for that email address.")
+            }.to_not change {
+              organisation.employees.where(email: email).reload.count
+            }.from(1)
+          end
+        end
       end
     end
 

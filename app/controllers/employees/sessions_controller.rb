@@ -33,7 +33,10 @@ class Employees::SessionsController < ApplicationController
     assessment = employee.current_assessment
     unless assessment
       # If the employee has already submitted an assessment,
-      if employee.employee_assessments.count > 0
+      already_sumbitted = employee.employee_assessments.includes(:submission)
+        .where(submissions: { assessment: organisation.current_assessment })
+        .count > 0
+      if already_sumbitted
         redirect_to root_url, alert: "An assessment has already been submitted for that email address."
         return
       else

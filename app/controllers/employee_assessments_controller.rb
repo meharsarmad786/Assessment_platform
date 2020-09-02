@@ -24,6 +24,15 @@ class EmployeeAssessmentsController < ApplicationController
   # If the assessment has locations & departments, they'll have picked one 
   # of those, too.
   def create
+    # If the employee has already submitted an assessment,
+    already_sumbitted = current_employee.employee_assessments.includes(:submission)
+      .where(submissions: { assessment: @organisation.current_assessment })
+      .count > 0
+    if already_sumbitted
+      redirect_to root_url, alert: "An assessment has already been submitted for that email address."
+      return
+    end
+
     employee_assessment = current_employee.employee_assessments.create!
 
     if params[:location_id].present?
