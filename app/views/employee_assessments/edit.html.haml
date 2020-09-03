@@ -1,5 +1,7 @@
 - content_for :page_title do
-  Employee assessment
+  #{employee_name_for(@organisation).capitalize}
+  %br
+  assessment
 
 .max-w-xl.lg:max-w-2xl.mx-auto.text-center
   %p.text-lg.md:text-xl.lg:text-3xl.font-semibold.leading-7.mb-4.md:mb-5.lg:mb-6

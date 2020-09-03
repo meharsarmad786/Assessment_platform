@@ -6,7 +6,7 @@ class EmployeeAssessments::SectionsController < ApplicationController
     :ensure_assessment_launched!
 
   def show
-    @organisation_type = @submission.assessment.organisation_type
+    @organisation = @submission.assessment.organisation
 
     # Fetch all the employee assessment sections, and for each one determine
     # whether the current employee has completed the section. This is so that
@@ -18,7 +18,7 @@ class EmployeeAssessments::SectionsController < ApplicationController
         FROM sections
         LEFT JOIN questions ON sections.id = questions.section_id
         LEFT JOIN answers ON answers.question_id = questions.id AND answers.submission_id = #{@submission.id}
-        WHERE sections.survey = 0 AND sections.organisation_type = #{Section.organisation_types[@organisation_type]}
+        WHERE sections.survey = 0 AND sections.organisation_type = #{Section.organisation_types[@organisation.organisation_type]}
         GROUP BY sections.id
         ORDER BY sections.number
       ) sections
