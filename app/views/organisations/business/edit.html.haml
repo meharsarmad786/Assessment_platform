@@ -21,7 +21,8 @@
                 %div
                   = assessment_form.number_field :gender_pay_gap, required: true, min: 0, max: 100, placeholder: 0, class: "bg-transparent inline my-1 md:my-2 text-right"
                   ='%'
-                = render 'components/help_popup', help: t('helpers.label.assessment.explainer_gender_pay_gap')
+                .-mt-16.md:mt-0
+                  = render 'components/help_popup', help: t('helpers.label.assessment.explainer_gender_pay_gap')
 
         = render 'form_text_area', form: organisation_form, field: :reason_for_signup, label: t('helpers.label.organisation.reason_for_signup.business')
 
