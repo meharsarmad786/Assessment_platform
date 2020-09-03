@@ -66,9 +66,6 @@ class EmployeeAssessmentsController < ApplicationController
       # Mark the submission as submitted
       @employee_assessment.submission.update!(submitted_at: Time.now)
 
-      # Decouple the assessment from the employee for anonymity
-      @employee_assessment.update!(employee_id: nil)
-
       redirect_to thank_you_path and return
     end
 
