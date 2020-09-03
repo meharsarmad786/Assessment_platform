@@ -3,7 +3,7 @@
 # provide some demographic details and the assessment is then decoupled from the
 # employee to safeguard their anonymity.
 class EmployeeAssessmentsController < ApplicationController
-  before_action :authenticate_employee!, :find_first_section, :find_assessment
+  before_action :authenticate_employee!, :find_first_section, :find_assessment_and_organisation
   before_action :find_employee_assessment, only: [:edit, :update]
   before_action :find_departments, :find_locations, except: [:edit, :update]
 
@@ -87,7 +87,7 @@ class EmployeeAssessmentsController < ApplicationController
     @employee_assessment = current_employee.employee_assessments.find params[:id]
   end
 
-  def find_assessment
+  def find_assessment_and_organisation
     @organisation = current_employee.organisation
     @assessment = @organisation.current_assessment
 
