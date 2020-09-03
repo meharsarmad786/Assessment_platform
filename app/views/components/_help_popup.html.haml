@@ -1,5 +1,5 @@
 %div{data: {controller: 'tooltip'}}
-  %div{data: {target: 'tooltip.trigger', action: 'mouseenter->tooltip#show click->tooltip#show mouseleave->tooltip#hide'}, id: "test-help-#{test_id}"}
+  %div{data: {target: 'tooltip.trigger', action: 'mouseenter->tooltip#show click->tooltip#show mouseleave->tooltip#hide'}, id: "test-help-#{local_assigns[:test_id]}"}
     = inline_svg_tag("icons/info.svg", class: "object-scale-down fill-current h-6 w-5 inline")
     .tooltip-content.z-10.hidden.bg-black.text-white.p-3.rounded-sm.max-w-xs.mx-1{data: {target: 'tooltip.content'}}
       .tooltip-arrow{"data-popper-arrow" => 'true'}

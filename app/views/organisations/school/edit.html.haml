@@ -28,9 +28,11 @@
           = render 'form_field_label', form: assessment_form, field: :gender_pay_gap
           = assessment_form.label :gender_pay_gap, class: 'w-full' do
             .flex-1.bg-grey-main-bg.rounded-b-xmd.md:rounded-r-lg.md:rounded-l-none.shadow-inner-field-left#js-number-field-container
-              %span.w-full.text-purple-dark.font-semibold.text-left.px-2.md:px-4.text-sm.md:text-base
-                = assessment_form.number_field :gender_pay_gap, required: true, min: 0, max: 100, placeholder: 0, class: "bg-transparent inline my-1 md:my-2 text-right"
-                ='%'
+              .flex.items-center.justify-between.w-full.text-purple-dark.font-semibold.px-2.md:px-4.text-left.text-sm.md:text-base
+                %div
+                  = assessment_form.number_field :gender_pay_gap, required: true, min: 0, max: 100, placeholder: 0, class: "bg-transparent inline my-1 md:my-2 text-right"
+                  ='%'
+                = render 'components/help_popup', help: "Add helper text here"
 
         = render 'form_checkbox', form: assessment_form, field: :equal_leadership, label: t('helpers.label.assessment.equal_leadership.school')
 
