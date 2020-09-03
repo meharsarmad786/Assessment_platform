@@ -32,7 +32,7 @@
                 %div
                   = assessment_form.number_field :gender_pay_gap, required: true, min: 0, max: 100, placeholder: 0, class: "bg-transparent inline my-1 md:my-2 text-right"
                   ='%'
-                = render 'components/help_popup', help: "Add helper text here"
+                = render 'components/help_popup', help: t('helpers.label.assessment.explainer_gender_pay_gap')
 
         = render 'form_checkbox', form: assessment_form, field: :equal_leadership, label: t('helpers.label.assessment.equal_leadership.school')
 
