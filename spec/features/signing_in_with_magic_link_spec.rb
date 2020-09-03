@@ -19,11 +19,33 @@ RSpec.describe 'Signing in with a magic link' do
       click_button 'Send me a link'
       open_email(email)
       visit_in_email('Sign in to the GEC')
-      expect(page).to have_text("You have been invited by your company")
+      expect(page).to have_text("You have been invited by your organisation")
       click_link "Let's do this!"
       # Make sure we're on an assessment
       expect(page).to have_content 'Employee assessment'
       expect(page).to have_button('Continue')
+    end
+
+    context 'with an education organisation' do
+      let!(:school_section) { FactoryBot.create :section, :school, survey: :employee, number: 1}
+
+      before do
+        organisation.update(organisation_type: 'school')
+      end
+
+      it 'works' do
+        puts organisation.current_assessment.current_state
+        visit new_magic_link_path(organisation)
+        fill_in 'email', with: email
+        click_button 'Send me a link'
+        open_email(email)
+        visit_in_email('Sign in to the GEC')
+        expect(page).to have_text("You have been invited by your organisation")
+        click_link "Let's do this!"
+        # Make sure we're on a school assessment
+        expect(page).to have_content 'Staff assessment'
+        expect(page).to have_button('Continue')
+      end
     end
 
     context 'when there is more than one permitted domain' do
@@ -40,7 +62,7 @@ RSpec.describe 'Signing in with a magic link' do
         click_button 'Send me a link'
         open_email(email)
         visit_in_email('Sign in to the GEC')
-        expect(page).to have_text("You have been invited by your company")
+        expect(page).to have_text("You have been invited by your organisation")
         click_link "Let's do this!"
         # Make sure we're on an assessment
         expect(page).to have_content 'Employee assessment'
@@ -58,7 +80,7 @@ RSpec.describe 'Signing in with a magic link' do
           click_button 'Send me a link'
           open_email(email)
           visit_in_email('Sign in to the GEC')
-          expect(page).to have_text("You have been invited by your company")
+          expect(page).to have_text("You have been invited by your organisation")
           click_link "Let's do this!"
           # Make sure we're on an assessment
           expect(page).to have_content 'Employee assessment'
