@@ -1,5 +1,8 @@
 class ConfirmationsController < Devise::ConfirmationsController
+  layout 'rainbow'
+
   private
+
   def after_confirmation_path_for(resource_name, resource)
     sign_in(resource)
     # This is a workaround to avoid the payment process on review apps.

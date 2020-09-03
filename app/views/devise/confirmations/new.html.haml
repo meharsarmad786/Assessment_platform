@@ -1,0 +1,19 @@
+- content_for :top_content do
+  .text-center
+    %h1.font-bold.text-2xl.md:text-3xl.lg:text-4xl
+      Resend confirmation instructions
+
+- content_for :bottom_content do
+  .text-center.max-w-md.mx-auto.md:text-lg
+    = form_for(resource, as: resource_name, url: confirmation_path(resource_name), html: { class: 'devise-form', method: :post }) do |f|
+      = render "devise/shared/error_messages", resource: resource
+      .field
+        = f.label :email
+        %br/
+        = f.email_field :email, autofocus: true, autocomplete: "email", value: (resource.pending_reconfirmation? ? resource.unconfirmed_email : resource.email)
+
+      .actions
+        = f.submit "Resend confirmation instructions", class: 'button'
+
+    .my-6.text-sm
+      = render "devise/shared/links"
