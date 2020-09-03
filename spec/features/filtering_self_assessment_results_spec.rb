@@ -12,6 +12,7 @@ RSpec.describe 'Filtering self assessment results', type: :feature do
     assessment.update(organisation: organisation)
     # The user must be the organisation owner.
     organisation.update!(owner: user)
+    assessment.transition_to! :setting_up
     assessment.transition_to! :self_assessment_launched
     answer.submission.update(submitted_at: Time.now)
     assessment.transition_to! :self_assessment_closed

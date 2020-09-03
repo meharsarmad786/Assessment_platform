@@ -10,7 +10,7 @@ class ResourcesController < ApplicationController
       return
     end
 
-    unless organisation.current_assessment.paid
+    if organisation.current_assessment.in_state? :unpaid
       redirect_to root_path, alert: 'You must have paid for an assessment to view resources'
       return
     end

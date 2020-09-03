@@ -46,7 +46,7 @@ class DashboardController < ApplicationController
       render 'show' and return
     end
 
-    unless @assessment.paid
+    if @assessment.in_state? :unpaid
       render 'dashboard/owners/assessment_unpaid' and return
     end
 

@@ -3,7 +3,7 @@ require 'rails_helper'
 RSpec.describe PaymentsController do
   let(:user) { FactoryBot.create :user, :confirmed }
   let!(:organisation) { FactoryBot.create :organisation }
-  let!(:assessment) { FactoryBot.create :assessment, :unpaid, organisation: organisation }
+  let!(:assessment) { FactoryBot.create :assessment, organisation: organisation }
 
   let(:event_double) { {
     'type' => 'checkout.session.completed',
@@ -25,8 +25,8 @@ RSpec.describe PaymentsController do
       expect {
         post :success_webhook
       }.to change {
-        assessment.reload.paid
-      }.from(false).to(true)
+        assessment.reload.current_state
+      }.from('unpaid').to('setting_up')
     end
 
     it "returns an :ok" do
@@ -44,7 +44,7 @@ RSpec.describe PaymentsController do
       expect {
         post :success_webhook
       }.to_not change {
-        assessment.reload.paid
+        assessment.reload.current_state
       }
     end
 
@@ -65,7 +65,7 @@ RSpec.describe PaymentsController do
       expect {
         post :success_webhook
       }.to_not change {
-        assessment.reload.paid
+        assessment.reload.current_state
       }
     end
 
