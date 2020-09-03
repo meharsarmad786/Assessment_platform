@@ -26,6 +26,19 @@
           = f.label :password_confirmation, class: 'sr-only'
           = f.password_field :password_confirmation, autocomplete: "new-password", placeholder: 'Re-enter password', required: true
 
+        .flex.items-center
+          .mr-4
+            = 'I agree to The Global Equality Collective '
+            = link_to 'Terms of use', 'https://thegec.org/terms-of-use', target: "_blank", class: 'text-purple-dark hover:underline hover:text-purple-darker'
+            = ' and '
+            = link_to 'Privacy Policy', 'https://thegec.org/privacy-policy', target: "_blank", class: 'text-purple-dark hover:underline hover:text-purple-darker'
+            = '.'
+          = label_tag :terms_and_privacy do
+            .swanky-switch
+              = check_box_tag :terms_and_privacy, nil, false, class: 'opacity-0 absolute', required: true
+              .switch.shadow-inner.w-12.md:w-16.h-6.md:h-8.rounded-full.flex.items-center.relative.mx-auto.md:m-0.cursor-pointer
+                .w-4.h-4.md:w-6.md:h-6.rounded-full.bg-white.shadow-radio.left-0.transition-left.duration-75.absolute.mx-1
+
       %p.my-6.md:mt-8.md:mb-6
         We'll send you an email to confirm confirm your email address and then
         you can finish setting up your Membership.
