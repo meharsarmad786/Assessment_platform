@@ -103,9 +103,11 @@ en:
     label:
       assessment:
         equal_leadership:
-          business: This organisation has equal leadership i.e. the executive leadership level of this business is 50:50 male/female
-          school: This organisation is 50:50 in its leadership - SLT?
-        equal_management: This organisation has equal management i.e. the management level of this business is 50:50 male/female
+          business: This organisation's leadership is gender equal (50/50 m/f) or roughly gender equal (60/40 m/f).
+          school: This setting's leadership is gender equal (50/50 m/f) or roughly gender equal (60/40 m/f).
+        equal_management:
+          business: This organisation's management is gender equal (50/50 m/f) or roughly gender equal (60/40 m/f).
+          school: This setting's management is gender equal (50/50 m/f) or roughly gender equal (60/40 m/f).
         female_led: This organisation is female led i.e. it has female CEO(s) or female founder(s)
         gender_pay_gap: What is your gender pay gap?
       organisation:
