@@ -26,6 +26,6 @@
   .hidden.md:block.lg:hidden
     .font-bold.text-black.mt-2.md:mt-4
       Share this link with your
-      = pluralize_employee_name_for @organisation
+      = pluralized_employee_name_for @organisation
     .mt-2
       = render 'dashboard/utility/copyable_magic_link', url: magic_link_url
