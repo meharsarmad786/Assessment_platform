@@ -74,6 +74,9 @@ RSpec.describe 'Signing in with a magic link' do
           open_email(email)
           visit_in_email('Sign in to the GEC')
           click_link "Let's do this!"
+          # This is a bit of a hack and doesn't represent actually completing
+          # an assessment, so this test is a lil' limited for catching edge
+          # cases, but we were under a bit of time pressure
           Employee.find_by(email: email)
             .employee_assessments.first
             .submission.update(submitted_at: Time.now)
