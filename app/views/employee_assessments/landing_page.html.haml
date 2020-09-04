@@ -1,20 +1,26 @@
 - content_for :page_title do
-  Employee
+  #{employee_name_for(@organisation).capitalize}
   %br
   assessment
 
-%h1
-  Welcome!
+.text-center.max-w-md.lg:max-w-lg.mx-auto
+  %h1.font-bold.text-3xl.lg:text-4xl.mb-4
+    Welcome!
 
-%h2
-  You have been invited by your company to answer the Gender Equality
-  questionnaire.
+  %h2.font-medium.text-xl.lg:text-2xl.mb-4
+    You have been invited by your organisation to answer The GEC #{employee_name_for(@organisation).capitalize} Assessment.
 
-%p
-  Etc. etc.
+  %p.mb-4
+    It should take around 15 - 30 minutes of your time. You can save your progress so you can come back later if you can't do it all in one go.
 
-- if @locations.any? || @departments.any?
-  = link_to "Let's do this!", new_employee_assessment_path, class: 'button green'
-- else
-  -# Skip ahead
-  = link_to "Let's do this!", employee_assessments_path, method: :post, class: 'button green'
+  %p.mb-4
+    You can #{link_to 'learn more about The GEC here', 'https://www.thegec.org/app', class: 'underline text-purple-dark hover:text-purple-darker'}.
+
+  %p.mb-4
+    Ready to get started?
+
+  - if @locations.any? || @departments.any?
+    = link_to "Let's do this!", new_employee_assessment_path, class: 'button green'
+  - else
+    -# Skip ahead
+    = link_to "Let's do this!", employee_assessments_path, method: :post, class: 'button green'

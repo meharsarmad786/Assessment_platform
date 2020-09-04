@@ -110,6 +110,7 @@ en:
           school: This setting's management is gender equal (50/50 m/f) or roughly gender equal (60/40 m/f).
         female_led: This organisation is female led i.e. it has female CEO(s) or female founder(s)
         gender_pay_gap: What is your gender pay gap?
+        explainer_gender_pay_gap: Your gender pay gap is the percentage difference between the average hourly earnings of the males and females in your organisation.
       organisation:
         cluster_chain_or_mat: Are you part of a cluster, chain of organisations or MAT? Please include details
         educational_setting_type: Which type of organisation is this educational setting?

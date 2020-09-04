@@ -26,7 +26,7 @@ gem 'jbuilder', '~> 2.7'
 # gem 'image_processing', '~> 1.2'
 
 # State machine for assessments
-gem 'statesman', '~> 7.1.0'
+gem 'statesman', '~> 7.4.0'
 
 # SideKiq
 gem 'sidekiq', '~> 6.1', '>= 6.1.1'

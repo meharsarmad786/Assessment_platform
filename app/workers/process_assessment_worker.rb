@@ -12,6 +12,7 @@ class ProcessAssessmentWorker
       calculate_mark!
       # nil all the demographic data
       @assessment.employee_assessments.update_all({
+        employee_id: nil,
         sex: nil,
         gender: nil,
         sexuality: nil,

@@ -44,7 +44,7 @@ RSpec.describe 'Viewing the resources' do
     let!(:assessment) { create :assessment, :self_assessment_launched, organisation: organisation }
 
     before do
-      sign_in assessment.organisation.owner
+      sign_in_and_otp assessment.organisation.owner
       visit '/'
     end
 

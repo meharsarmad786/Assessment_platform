@@ -1,6 +1,8 @@
 require 'rails_helper'
 
 RSpec.describe 'Signin', type: :feature do
+  include ActiveSupport::Testing::TimeHelpers
+
   let!(:assessment) { create :assessment }
   let(:user) { assessment.organisation.owner }
 
@@ -12,7 +14,7 @@ RSpec.describe 'Signin', type: :feature do
     fill_in 'user_email', with: user.email
     fill_in 'user_password', with: user.password
     click_button 'Sign in'
-    expect(page).to have_content 'Signed in successfully'
+    expect(page).to have_content 'Please enter a one-time password'
   end
 
   context 'with no recent one-time password' do
@@ -47,6 +49,47 @@ RSpec.describe 'Signin', type: :feature do
         click_button 'Verify'
         expect(page).to have_content 'Please enter a one-time password'
         expect(page).to have_content 'The code you provided was invalid'
+      end
+    end
+  end
+
+  context 'if you sign in twice' do
+    it 'you are asked to OTP both times' do
+      # Devise login
+      visit '/'
+      click_link 'Sign in'
+      expect(page).to have_content 'Welcome'
+      expect(page).to have_content 'Please sign in'
+      fill_in 'user_email', with: user.email
+      fill_in 'user_password', with: user.password
+      click_button 'Sign in'
+
+      # OTP login
+      totp = ROTP::TOTP.new(user.otp_secret)
+      otp = totp.now
+      fill_in 'otp_attempt', with: otp
+      click_button 'Verify'
+
+      # Sign out
+      click_link 'Sign out'
+
+      travel 30.seconds do
+        # Devise login
+        click_link 'Sign in'
+        expect(page).to have_content 'Welcome'
+        expect(page).to have_content 'Please sign in'
+        fill_in 'user_email', with: user.email
+        fill_in 'user_password', with: user.password
+        click_button 'Sign in'
+
+        # OTP login
+        totp = ROTP::TOTP.new(user.otp_secret)
+        otp = totp.now
+        fill_in 'otp_attempt', with: otp
+        click_button 'Verify'
+
+        expect(page).to have_content 'Signed in successfully'
+        expect(page).to have_content "Your Dashboard"
       end
     end
   end

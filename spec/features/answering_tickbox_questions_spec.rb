@@ -24,7 +24,7 @@ RSpec.describe 'Answering tickbox questions' do
     let!(:section) { create(:section, :tick, :representative_survey,  number: 1)}
 
     it 'saves your answers' do
-      sign_in assessment.organisation.owner
+      sign_in_and_otp assessment.organisation.owner
       visit '/'
       click_link 'Complete Self Assessment'
       option = section.questions.first.options.first

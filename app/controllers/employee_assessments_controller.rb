@@ -3,7 +3,7 @@
 # provide some demographic details and the assessment is then decoupled from the
 # employee to safeguard their anonymity.
 class EmployeeAssessmentsController < ApplicationController
-  before_action :authenticate_employee!, :find_first_section, :find_assessment
+  before_action :authenticate_employee!, :find_first_section, :find_assessment_and_organisation
   before_action :find_employee_assessment, only: [:edit, :update]
   before_action :find_departments, :find_locations, except: [:edit, :update]
 
@@ -23,6 +23,12 @@ class EmployeeAssessmentsController < ApplicationController
   # If the assessment has locations & departments, they'll have picked one 
   # of those, too.
   def create
+    # If the employee has already submitted an assessment,
+    if current_employee.has_submitted_for?(@organisation.current_assessment)
+      redirect_to root_url, alert: "An assessment has already been submitted for that email address."
+      return
+    end
+
     employee_assessment = current_employee.employee_assessments.create!
 
     if params[:location_id].present?
@@ -59,9 +65,6 @@ class EmployeeAssessmentsController < ApplicationController
       # Mark the submission as submitted
       @employee_assessment.submission.update!(submitted_at: Time.now)
 
-      # Decouple the assessment from the employee for anonymity
-      @employee_assessment.update!(employee_id: nil)
-
       redirect_to thank_you_path and return
     end
 
@@ -87,7 +90,7 @@ class EmployeeAssessmentsController < ApplicationController
     @employee_assessment = current_employee.employee_assessments.find params[:id]
   end
 
-  def find_assessment
+  def find_assessment_and_organisation
     @organisation = current_employee.organisation
     @assessment = @organisation.current_assessment
 

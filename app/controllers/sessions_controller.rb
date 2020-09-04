@@ -30,7 +30,10 @@ class SessionsController < Devise::SessionsController
     )
 
     if last_otp_at
-      current_user.update(last_otp_at: last_otp_at)
+      # NOTE: last_otp_at is only precise to 30 seconds. We need greater
+      # precision because we compare last_otp_at to current_sign_in_at elsewhere.
+      # This is why I've used `Time.now.to_i`.
+      current_user.update(last_otp_at: Time.now.to_i)
       # Re-use Devise's successful sign-in notice
       redirect_to root_path, notice: I18n.t('devise.sessions.signed_in')
     else

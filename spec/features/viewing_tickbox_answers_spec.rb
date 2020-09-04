@@ -25,7 +25,7 @@ RSpec.describe 'Viewing tickbox answers' do
     assessment.transition_to! :self_assessment_closed
     assessment.transition_to! :employee_assessment_launched
 
-    sign_in organisation.owner
+    sign_in_and_otp organisation.owner
     visit '/'
   end
 
