@@ -10,7 +10,7 @@ FactoryBot.define do
     trait :with_otp_enabled do
       otp_enabled { true }
       otp_secret { 'somesecretstring' }
-      last_otp_at { Time.now }
+      last_otp_at { 1.day.ago }
     end
   end
 end
