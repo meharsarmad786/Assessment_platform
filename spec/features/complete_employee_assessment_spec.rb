@@ -36,6 +36,7 @@ RSpec.describe 'Completing the Employee Assessment' do
       before { get_started }
 
       scenario 'the user is prompted to choose a location' do
+        expect(page).to have_text 'Employee assessment'
         expect(page).to have_text('please choose your location')
         select location.name, from: 'location'
         click_button 'Start assessment'
@@ -55,6 +56,7 @@ RSpec.describe 'Completing the Employee Assessment' do
       before { get_started }
 
       scenario 'the user is prompted to choose a department' do
+        expect(page).to have_text 'Employee assessment'
         expect(page).to have_text('please choose your department')
         select department.name, from: 'department'
         click_button 'Start assessment'
