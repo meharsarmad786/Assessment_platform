@@ -25,14 +25,17 @@
         = render 'form_text_area', form: organisation_form, field: :reason_for_signup, label: t('helpers.label.organisation.reason_for_signup.school')
 
         = render 'form_field' do
-          = render 'form_field_label', form: assessment_form, field: :gender_pay_gap
-          = assessment_form.label :gender_pay_gap, class: 'w-full' do
+          .flex.items-center.justify-between{ class: 'md:w-2/3' }
+            = render 'form_field_label', form: assessment_form, field: :gender_pay_gap
+            .mr-4.md:hidden
+              = render 'components/help_popup', help: t('helpers.label.assessment.explainer_gender_pay_gap')
+          = assessment_form.label :gender_pay_gap, class: 'w-1/3' do
             .flex-1.bg-grey-main-bg.rounded-b-xmd.md:rounded-r-lg.md:rounded-l-none.shadow-inner-field-left#js-number-field-container
               .flex.items-center.justify-between.w-full.text-purple-dark.font-semibold.px-2.md:px-4.text-left.text-sm.md:text-base
                 %div
                   = assessment_form.number_field :gender_pay_gap, required: true, min: 0, max: 100, placeholder: 0, class: "bg-transparent inline my-1 md:my-2 text-right"
                   ='%'
-                .-mt-16.md:mt-0
+                .hidden.md:block
                   = render 'components/help_popup', help: t('helpers.label.assessment.explainer_gender_pay_gap')
 
         = render 'form_checkbox', form: assessment_form, field: :equal_leadership, label: t('helpers.label.assessment.equal_leadership.school')
