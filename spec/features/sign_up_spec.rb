@@ -46,6 +46,7 @@ RSpec.describe 'Signup', type: :feature do
         fill_in 'user_email', with: email
         fill_in 'user_password', with: password
         fill_in 'user_password_confirmation', with: password
+        check('terms_and_privacy', allow_label_click: true)
         click_button 'Send confirmation'
       end
 
@@ -156,6 +157,7 @@ RSpec.describe 'Signup', type: :feature do
         fill_in 'user_email', with: email
         fill_in 'user_password', with: password
         fill_in 'user_password_confirmation', with: 'Not the password'
+        check('terms_and_privacy', allow_label_click: true)
         click_button 'Send confirmation'
       end
 
@@ -169,6 +171,7 @@ RSpec.describe 'Signup', type: :feature do
         fill_in 'organisation_name', with: organisation_name
         fill_in 'user_password', with: password
         fill_in 'user_password_confirmation', with: password
+        check('terms_and_privacy', allow_label_click: true)
         click_button 'Send confirmation'
         expect(page).to have_content 'A message with a confirmation link has been sent to your email address. Please follow the link to activate your account'
         expect(current_path).to eq confirm_email_path
@@ -187,6 +190,7 @@ RSpec.describe 'Signup', type: :feature do
       fill_in 'user_email', with: email
       fill_in 'user_password', with: password
       fill_in 'user_password_confirmation', with: password
+      check('terms_and_privacy', allow_label_click: true)
       click_button 'Send confirmation'
     end
 

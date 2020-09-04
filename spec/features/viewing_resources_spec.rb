@@ -55,7 +55,7 @@ RSpec.describe 'Viewing the resources' do
       end
 
       it 'can view the resource hub' do
-        expect(page).to have_content 'Training Hub'
+        expect(page).to have_content 'eLearning Hub'
         expect(page).to have_link dashboard_education_resource_title
         expect(page).to have_link not_dashboard_education_resource_title
       end
