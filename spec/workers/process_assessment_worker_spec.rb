@@ -24,6 +24,14 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
     }.from(0).to(1)
   end
 
+  it 'decouples the result' do
+    expect {
+      subject.perform assessment.id
+    }.to change {
+      answer.submission.result.reload.employee_id
+    }.to(nil)
+  end
+
   it "transitions the assessment's state to employee_assessment_processed" do
     expect{
       subject.perform(assessment.id)
