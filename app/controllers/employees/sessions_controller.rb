@@ -32,9 +32,15 @@ class Employees::SessionsController < ApplicationController
     # If the employee has an in-progress assessment, get them back to it
     assessment = employee.current_assessment
     unless assessment
-      # Get cracking!
-      redirect_to landing_page_employee_assessments_path
-      return
+      # If the employee has already submitted an assessment,
+      if employee.has_submitted_for?(organisation.current_assessment)
+        redirect_to root_url, alert: "An assessment has already been submitted for that email address."
+        return
+      else
+        # Get cracking!
+        redirect_to landing_page_employee_assessments_path
+        return
+      end
     end
 
     # If the assessment is complete, but not submitted, they just need to enter
