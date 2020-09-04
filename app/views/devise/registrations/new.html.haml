@@ -28,11 +28,11 @@
 
         .flex.items-center
           .mr-4
-            = 'I agree to The Global Equality Collective '
+            I agree to The Global Equality Collective
             = link_to 'Terms of use', 'https://thegec.org/terms-of-use', target: "_blank", class: 'text-purple-dark hover:underline hover:text-purple-darker'
-            = ' and '
-            = link_to 'Privacy Policy', 'https://thegec.org/privacy-policy', target: "_blank", class: 'text-purple-dark hover:underline hover:text-purple-darker'
-            = '.'
+            and
+            = succeed "." do
+              = link_to 'Privacy Policy', 'https://thegec.org/privacy-policy', target: "_blank", class: 'text-purple-dark hover:underline hover:text-purple-darker'
           = label_tag :terms_and_privacy do
             .swanky-switch
               = check_box_tag :terms_and_privacy, nil, false, class: 'opacity-0 absolute', required: true
