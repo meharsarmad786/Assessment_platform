@@ -29,8 +29,8 @@ class ResourcesController < ApplicationController
   end
 
   def ensure_paid!
-    unless @organisation.current_assessment.paid
-      redirect_to root_path, alert: 'You must have paid for an assessment to view resources'
+    if @organisation.current_assessment.in_state? :unpaid
+      redirect_to root_path, alert: 'You need to finish setting up your assessment to view resources'
       return
     end
   end

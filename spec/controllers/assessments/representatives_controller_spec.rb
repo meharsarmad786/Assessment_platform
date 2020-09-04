@@ -1,7 +1,7 @@
 require 'rails_helper'
 
 RSpec.describe Assessments::RepresentativesController do
-  let(:assessment) { FactoryBot.create :assessment }
+  let(:assessment) { FactoryBot.create :assessment, :setting_up }
   let(:user) { assessment.organisation.owner }
   let!(:location) { FactoryBot.create :location, organisation: assessment.organisation }
 

@@ -19,6 +19,7 @@ RSpec.describe 'Viewing tickbox answers' do
     # The user must be the organisation owner for that assessment.
     assessment.update(organisation: organisation)
     # The assessment is in the employee assessment state
+    assessment.transition_to! :setting_up
     assessment.transition_to! :self_assessment_launched
     answer.submission.update(submitted_at: Time.now)
     assessment.transition_to! :self_assessment_closed

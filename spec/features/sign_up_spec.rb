@@ -6,7 +6,7 @@ RSpec.describe 'Signup', type: :feature do
   let(:organisation_name) { FFaker::Company.name }
 
   let(:mock_stripe_checkout) {
-    Assessment.last.update!(paid_at: Time.now)
+    Assessment.last.transition_to! :setting_up
     visit success_payments_path
   }
 
@@ -81,7 +81,7 @@ RSpec.describe 'Signup', type: :feature do
           before do
             expect(page).to have_css("#ProductSummary-totalAmount", text: "£#{expected_price}", wait: 15 )
             expect(page).to have_content(email)
-            # Click the cancel link. (I cannot add a helpfull id to the page
+            # Click the cancel link. (I cannot add a helpful id to the page
             # because it is the Stripe Checkout page.)
             click_on(class: 'Header-BusinessLink')
           end

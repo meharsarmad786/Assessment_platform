@@ -8,24 +8,29 @@ FactoryBot.define do
     female_led { true }
     equal_leadership { true }
     equal_management { true }
-    paid_at { Time.now }
+
+    # Once assessments have been paid for, they are in setting up mode.
+    trait :setting_up do
+      after(:create) do |assessment, evaluator|
+        assessment.transition_to! :setting_up
+      end
+    end
 
     trait :self_assessment_launched do
       after(:create) do |assessment, evaluator|
+        assessment.transition_to! :setting_up
         assessment.transition_to! :self_assessment_launched
       end
     end
 
     trait :employee_assessment_launched do
       after(:create) do |assessment, evaluator|
+        assessment.transition_to! :setting_up
         assessment.transition_to! :self_assessment_launched
         assessment.transition_to! :self_assessment_closed
         assessment.transition_to! :employee_assessment_launched
       end
     end
 
-    trait :unpaid do
-      paid_at { nil }
-    end
   end
 end

@@ -5,6 +5,7 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
 
   before do
     # The assessment is in the employee assessment closed state
+    assessment.transition_to! :setting_up
     assessment.transition_to! :self_assessment_launched
     answer.submission.update(submitted_at: Time.now)
     assessment.transition_to! :self_assessment_closed

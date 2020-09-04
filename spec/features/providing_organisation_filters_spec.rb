@@ -6,7 +6,7 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
   let!(:section) { FactoryBot.create(:section, :representative_survey, :with_questions, number: 1)}
   let!(:section_2) { FactoryBot.create(:section, :representative_survey, :with_questions, number: 2)}
   let!(:organisation) { FactoryBot.create :organisation, owner: user}
-  let!(:assessment) { FactoryBot.create :assessment, organisation: organisation}
+  let!(:assessment) { FactoryBot.create :assessment, :setting_up, organisation: organisation}
 
   let(:organisation_name) { FFaker::Company.name }
   let(:industry) { Industry.names.sample }
