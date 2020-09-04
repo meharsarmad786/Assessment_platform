@@ -51,7 +51,7 @@ module ApplicationHelper
 
   # Get the correct name for employees, based on org type
   def employee_name_for(organisation)
-    organisation.organisation_type == 'business' ? 'employee' : 'staff'
+    organisation.business? ? 'employee' : 'staff'
   end
 
   # No 'staffs'...
