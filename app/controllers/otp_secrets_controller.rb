@@ -25,8 +25,11 @@ class OtpSecretsController < ApplicationController
     )
 
     if last_otp_at
+      # NOTE: last_otp_at is only precise to 30 seconds. We need greater
+      # precision because we compare last_otp_at to current_sign_in_at elsewhere.
+      # This is why I've used `Time.now.to_i`.
       current_user.update(
-        otp_secret: @otp_secret, last_otp_at: last_otp_at
+        otp_secret: @otp_secret, last_otp_at: Time.now.to_i
       )
       redirect_to(
         after_create_path,

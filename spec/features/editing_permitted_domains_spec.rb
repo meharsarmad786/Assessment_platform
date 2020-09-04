@@ -5,7 +5,7 @@ RSpec.describe "Editing an organisation's permitted domains", type: :feature do
   let(:new_domain) { FFaker::Internet.domain_name }
 
   before do
-    sign_in assessment.organisation.owner
+    sign_in_and_otp assessment.organisation.owner
     visit '/'
     click_link 'Start assessment'
     click_button 'Continue'

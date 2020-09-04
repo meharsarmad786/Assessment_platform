@@ -10,7 +10,7 @@ RSpec.describe 'Completing the organisation profile', type: :feature do
     let(:industry) { Industry.names.sample }
 
     before do
-      sign_in organisation.owner
+      sign_in_and_otp organisation.owner
     end
 
     context 'with a launched assessment' do
@@ -52,7 +52,7 @@ RSpec.describe 'Completing the organisation profile', type: :feature do
     let(:educational_setting_type) { EducationalSettingType.names.sample }
 
     before do
-      sign_in organisation.owner
+      sign_in_and_otp organisation.owner
       visit "/"
     end
 
