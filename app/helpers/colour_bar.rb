@@ -94,7 +94,7 @@ class ColourBar
   def initialize(aggregated_answers)
     @aggregated_answers = aggregated_answers
       # Safety check, only numeric (likert) aggregations
-      .where("jsonb_typeof(answer_value_chosen_option) = 'number'")
+      .where("jsonb_typeof(answer_value_chosen_option) = 'number'".freeze)
   end
 
   # Returns the number of responses for an array of response options,
@@ -108,13 +108,13 @@ class ColourBar
 
     agg_answers_and_questions.
       where(
-        'answer_value_chosen_option::int IN (?) AND questions.reverse_score = ?',
+        'answer_value_chosen_option::int IN (?) AND questions.reverse_score = ?'.freeze,
         normal_values,
         false
       )
       .or(agg_answers_and_questions.
           where(
-            'answer_value_chosen_option::int IN (?) AND questions.reverse_score = ?',
+            'answer_value_chosen_option::int IN (?) AND questions.reverse_score = ?'.freeze,
             reverse_values,
             true
           )
