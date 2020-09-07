@@ -132,6 +132,9 @@ RSpec.describe 'Viewing employee results', type: :feature do
     end
 
     context 'with a recommended resource for a question' do
+      let(:section_number) { employee_answer.question.section.number }
+      let(:question_number) { employee_answer.question.number }
+
       before do
         Sidekiq::Testing.inline! { click_link 'Close Assessment' }
       end
@@ -148,8 +151,8 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
         it 'can view recommended resources for a question', js: true do
           expect(page).to have_content "Your employees are finished"
-          find('.js-test-reveal-questions', match: :first).click
-          find('.js-test-reveal-question-details').click
+          click_on "Expand section #{section_number} question scores"
+          click_on "Expand question #{section_number}.#{question_number} score"
           expect(page).to have_content resource_title
         end
       end
@@ -175,8 +178,8 @@ RSpec.describe 'Viewing employee results', type: :feature do
         end
 
         it 'can view recommended resources for a question' do
-          find('.js-test-reveal-questions').click
-          find('.js-test-reveal-question-details').click
+          click_on "Expand section #{section_number} question scores"
+          click_on "Expand question #{section_number}.#{question_number} score"
           expect(page).to have_content resource_title
         end
       end
