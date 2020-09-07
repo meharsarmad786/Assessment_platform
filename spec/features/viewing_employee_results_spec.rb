@@ -76,14 +76,8 @@ RSpec.describe 'Viewing employee results', type: :feature do
     end
 
     it 'the results page has the section and question titles' do
-      Sidekiq::Testing.inline! { click_link 'Close Assessment' }
-      # Definitely seeing a possible race condition here with Sidekiq.
-      visit '/'
-
-      # This is the link title, not the copy. The copy is identical to the
-      # self assessment widget.
+      close_assessment!
       click_link 'View full employee results'
-
       expect(page).to have_content employee_answer.question.title
       expect(page).to have_content employee_answer.question.section.title
       expect(page).to have_content employee_answer2.question.title
@@ -103,19 +97,20 @@ RSpec.describe 'Viewing employee results', type: :feature do
       end
 
       it 'the user is redirected to the dashboard with an error message' do
-        Sidekiq::Testing.inline! { click_link 'Close Assessment' }
-        expect(page).to have_content "Oops, something went wrong. Please try again."
+        Sidekiq::Testing.inline! do
+          click_link 'Close Assessment'
+          expect(page).to have_content "Oops, something went wrong. Please try again."
+        end
         expect(page).to have_content 'Close Assessment'
       end
     end
     
     context "closing the assessment and then visiting the dashbaord" do
       before do
-        Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+        close_assessment!
       end
 
       it 'the dashboard shows the employee results summary widget' do
-        visit '/'
         expect(page).to have_content "Here are your employee results"
         expect(page).to have_content "Your employee assessment results are ready to view."
       end
@@ -140,7 +135,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
     context 'with a recommended resource for a question' do
       before do
-        Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+        close_assessment!
       end
 
       context 'if the organisation is a business' do
@@ -197,7 +192,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
         context 'for a reverse_score: false question' do
           before do
             employee_answer.answer_value.update!(chosen_option: 0)
-            Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+            close_assessment!
             visit "/assessments/#{assessment.id}/employee_results"
           end
 
@@ -224,7 +219,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
           before do
             employee_answer.question.update reverse_score: true
             employee_answer.answer_value.update!(chosen_option: 4)
-            Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+            close_assessment!
             visit "/assessments/#{assessment.id}/employee_results"
           end
 
@@ -252,7 +247,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
         context 'for a reverse_score: false question' do
           before do
             employee_answer.answer_value.update!(chosen_option: 4)
-            Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+            close_assessment!
             visit "/assessments/#{assessment.id}/employee_results"
           end
 
@@ -265,7 +260,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
           before do
             employee_answer.question.update reverse_score: true
             employee_answer.answer_value.update!(chosen_option: 0)
-            Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+            close_assessment!
             visit "/assessments/#{assessment.id}/employee_results"
           end
 
@@ -290,7 +285,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
         }
         employee_answer.submission.result.update(demographic_data)
         employee_answer2.submission.result.update(demographic_data)
-        Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+        close_assessment!
         visit "/assessments/#{assessment.id}/employee_results"
       end
 
@@ -378,7 +373,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
     context "with default minmum granularity set to 0" do
       before do
-        Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+        close_assessment!
         visit "/assessments/#{assessment.id}/employee_results"
       end
 
@@ -423,7 +418,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
       before do
         Rails.configuration.minimum_granularity = 3
-        Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+        close_assessment!
         visit "/assessments/#{assessment.id}/employee_results"
       end
 
@@ -492,8 +487,8 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
       context "with default minmum granularity set to 0" do
         before do
-          Sidekiq::Testing.inline! { click_link 'Close Assessment' }
-          visit "/assessments/#{assessment.id}/employee_results"
+          close_assessment!
+          click_link 'View full employee results'
         end
 
         shared_examples 'filterable' do |field, value|
@@ -572,7 +567,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
         sign_in_and_otp user
         visit '/'
-        Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+        close_assessment!
       end
 
       context "if there are self-assessment answers" do

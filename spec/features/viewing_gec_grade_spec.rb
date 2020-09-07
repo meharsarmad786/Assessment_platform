@@ -76,7 +76,7 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
           answer.submission.update!(assessment: assessment, submitted_at: Time.now)
           answer.answer_value.update!(chosen_option: :agree)
           visit '/'
-          Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+          close_assessment!
         end
   
         it 'the dashboard shows the GEC DISTINCTION widget' do
@@ -108,7 +108,7 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
           answer4.submission.update!(assessment: assessment, submitted_at: Time.now)
           answer4.answer_value.update!(chosen_option: :disagree)
           visit '/'
-          Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+          close_assessment!
         end
   
         it 'the dashboard shows the GEC MERIT widget' do
@@ -139,7 +139,7 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
           answer3.submission.update!(assessment: assessment, submitted_at: Time.now)
           answer3.answer_value.update!(chosen_option: :disagree)
           visit '/'
-          Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+          close_assessment!
         end
   
         it 'the dashboard shows the GEC PASS widget' do
@@ -167,7 +167,7 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
           answer2.submission.update!(assessment: assessment, submitted_at: Time.now)
           answer2.answer_value.update!(chosen_option: :disagree)
           visit '/'
-          Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+          close_assessment!
         end
   
         it 'the dashboard shows the Membership widget' do

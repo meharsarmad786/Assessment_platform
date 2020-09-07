@@ -49,6 +49,20 @@ class ApplicationController < ActionController::Base
     current_user || current_employee
   end
 
+  # Same same.
+  def current_intercom_user
+    current_rollbar_user
+  end
+
+  def current_intercom_company
+    if current_user
+      current_user.owner_of || current_user.representative_for
+    end
+    if current_employee
+      current_employee.organisation
+    end
+  end
+
   def ensure_assessment_is_paid!
     redirect_to root_path if @assessment.in_state? :unpaid
   end
