@@ -1,0 +1,9 @@
+-# Employee score bar for the question details, which includes the percentages
+-# as text. Elsewhere we use .overflow-hidden to make sure the corners are nice
+-# and rounded, but we can't do that here because we show a tooltip, and I couldn't
+-# find a workaround to have both!
+.relative.rounded-full.h-10.md:h-12.lg:h-14.w-full.shadow-emboss-details-sm.lg:shadow-emboss-details
+  = render 'assessments/employee_results/score_bar/single_score_with_text', colour: 'green', width: colour_bar.green_width, score: colour_bar.green_score
+  = render 'assessments/employee_results/score_bar/single_score_with_text', colour: 'orange', width: colour_bar.amber_width, score: colour_bar.amber_score
+  = render 'assessments/employee_results/score_bar/single_score_with_text', colour: 'red', width: colour_bar.red_width, score: colour_bar.red_score
+  .hidden.test-colour-bar= "#{colour_bar.green_width}-#{colour_bar.amber_width}-#{colour_bar.red_width}"

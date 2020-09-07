@@ -10,6 +10,7 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
     before do
       # The user must be the organisation owner.
       assessment.organisation.update!(owner: user)
+      assessment.transition_to! :setting_up
       assessment.transition_to! :self_assessment_launched
       sign_in user
       visit '/'

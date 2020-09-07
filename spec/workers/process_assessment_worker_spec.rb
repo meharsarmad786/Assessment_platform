@@ -5,6 +5,7 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
 
   before do
     # The assessment is in the employee assessment closed state
+    assessment.transition_to! :setting_up
     assessment.transition_to! :self_assessment_launched
     answer.submission.update(submitted_at: Time.now)
     assessment.transition_to! :self_assessment_closed
@@ -22,6 +23,14 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
     }.to change{
       AggregatedAnswer.count
     }.from(0).to(1)
+  end
+
+  it 'decouples the result' do
+    expect {
+      subject.perform assessment.id
+    }.to change {
+      answer.submission.result.reload.employee_id
+    }.to(nil)
   end
 
   it "transitions the assessment's state to employee_assessment_processed" do

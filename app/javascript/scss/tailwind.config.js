@@ -66,6 +66,12 @@ module.exports = {
         sans: ['Raleway', 'sans-serif'],
         number: ['Roboto', 'sans-serif']
       },
+      minWidth: {
+        '5': '1.25rem',
+        '6': '1.5rem',
+        '7': '1.75rem',
+        '8': '2rem'
+      },
       boxShadow: {
         comment: '0px 5px 20px 10px rgba(0, 0, 0, 0.3), 0 5px 10px -2px rgba(0, 0, 0, 0.1)',
         inner: 'inset 0 1px 2px 0 rgba(0, 0, 0, 0.2)',
@@ -91,6 +97,9 @@ module.exports = {
         results: '0 4px 6px 0px rgba(0, 0, 0, 0.1), 0 -4px 6px 0 rgba(255, 255, 255, 0.5)',
         // Shadow styles for the assessment section questions container.
         'section-questions': '0px 10px 20px 10px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
+        // Embossed shadow for smaller details like the employee score bar and recommended resouces.
+        'emboss-details': '-6px -4px 3px 0px rgb(255 255 255), 0px -7px 4px -2px rgb(255 255 255), 8px 3px 8px 0px rgba(0, 0, 0, 0.1), 3px 6px 4px 1px rgba(0, 0, 0, 0.08)',
+        'emboss-details-sm': '-4px -4px 3px 0px rgb(255 255 255), 0px -5px 3px -2px rgb(255 255 255), 5px 3px 8px 0px rgba(0, 0, 0, 0.1), 1px 4px 4px 1px rgba(0, 0, 0, 0.08)'
       },
       borderRadius: {
         default: '0.375rem',

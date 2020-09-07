@@ -23,8 +23,9 @@ class ColourBar
     return self
   end
 
-  # Returns the percentage width of the red section of the colour bar.
-  def red
+  # Returns the percentage score of the red (negative) answers, rounded to the
+  # nearest whole number.
+  def red_score
     # if there are no aggregated answers return 0	
     return 0 if @aggregated_answers.none?
 
@@ -32,26 +33,51 @@ class ColourBar
       :negative, :very_negative
     ])
 
-    return (100 * red_width.to_f / total_num_responses).to_i
+    return (100 * red_width.to_f / total_num_responses).round
+  end
+
+  # Returns the percentage width of the red section of the colour bar. This is
+  # just the same as the red score.
+  def red_width
+    red_score
+  end
+
+  # Returns the percentage score of the amber section of the colour bar (neutral
+  # answers), rounded to the nearest whole number.
+  def amber_score
+    # if there are no aggregated answers return 0	
+    return 0 if @aggregated_answers.none?
+
+    amber_width = count_responses_for(@agg_answers_and_questions, [
+      :neutral
+    ])
+
+    return (100 * amber_width.to_f / total_num_responses).round
   end
 
   # Returns the percentage width of the amber section of the colour bar.
   # (Because red bar is layered **on top of** the amber, this width is actually
   # red + amber).
-  def amber
+  def amber_width
+    red_score + amber_score
+  end
+
+  # Returns the percentage score of the green (positive) answers, rounded to the
+  # nearest whole number.
+  def green_score
     # if there are no aggregated answers return 0	
     return 0 if @aggregated_answers.none?
 
-    amber_width = count_responses_for(@agg_answers_and_questions, [
-      :neutral, :negative, :very_negative
+    green_width = count_responses_for(@agg_answers_and_questions, [
+      :very_positive, :positive
     ])
 
-    return (100 * amber_width.to_f / total_num_responses).to_i
+    return (100 * green_width.to_f / total_num_responses).round
   end
 
   # Returns the percentage width of the green section of the colour bar.
   # (Always 100%)
-  def green; 100 end
+  def green_width; 100 end
 
   private
   # I've tucked this down here to encourage the use of `.with_answers()`

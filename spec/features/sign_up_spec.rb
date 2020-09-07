@@ -6,7 +6,7 @@ RSpec.describe 'Signup', type: :feature do
   let(:organisation_name) { FFaker::Company.name }
 
   let(:mock_stripe_checkout) {
-    Assessment.last.update!(paid_at: Time.now)
+    Assessment.last.transition_to! :setting_up
     visit success_payments_path
   }
 
@@ -46,6 +46,7 @@ RSpec.describe 'Signup', type: :feature do
         fill_in 'user_email', with: email
         fill_in 'user_password', with: password
         fill_in 'user_password_confirmation', with: password
+        check('terms_and_privacy', allow_label_click: true)
         click_button 'Send confirmation'
       end
 
@@ -80,7 +81,7 @@ RSpec.describe 'Signup', type: :feature do
           before do
             expect(page).to have_css("#ProductSummary-totalAmount", text: "£#{expected_price}", wait: 15 )
             expect(page).to have_content(email)
-            # Click the cancel link. (I cannot add a helpfull id to the page
+            # Click the cancel link. (I cannot add a helpful id to the page
             # because it is the Stripe Checkout page.)
             click_on(class: 'Header-BusinessLink')
           end
@@ -156,6 +157,7 @@ RSpec.describe 'Signup', type: :feature do
         fill_in 'user_email', with: email
         fill_in 'user_password', with: password
         fill_in 'user_password_confirmation', with: 'Not the password'
+        check('terms_and_privacy', allow_label_click: true)
         click_button 'Send confirmation'
       end
 
@@ -169,6 +171,7 @@ RSpec.describe 'Signup', type: :feature do
         fill_in 'organisation_name', with: organisation_name
         fill_in 'user_password', with: password
         fill_in 'user_password_confirmation', with: password
+        check('terms_and_privacy', allow_label_click: true)
         click_button 'Send confirmation'
         expect(page).to have_content 'A message with a confirmation link has been sent to your email address. Please follow the link to activate your account'
         expect(current_path).to eq confirm_email_path
@@ -187,6 +190,7 @@ RSpec.describe 'Signup', type: :feature do
       fill_in 'user_email', with: email
       fill_in 'user_password', with: password
       fill_in 'user_password_confirmation', with: password
+      check('terms_and_privacy', allow_label_click: true)
       click_button 'Send confirmation'
     end
 

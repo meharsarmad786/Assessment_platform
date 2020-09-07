@@ -50,6 +50,6 @@ class ApplicationController < ActionController::Base
   end
 
   def ensure_assessment_is_paid!
-    redirect_to root_path unless @assessment.paid
+    redirect_to root_path if @assessment.in_state? :unpaid
   end
 end

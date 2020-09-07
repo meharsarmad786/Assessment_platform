@@ -39,13 +39,5 @@ RSpec.describe EmployeeAssessmentsController do
         expect(flash[:alert]).to include("Oops! Something went wrong submitting your assessment. Please try again.")
       end
     end
-
-    it 'decouples the employee from their assessment' do
-      sign_in_employee employee
-      expect {
-        patch :update, params: params
-      }.to change { employee_assessment.reload.employee }.from(employee).to(nil)
-    end
-
   end
 end

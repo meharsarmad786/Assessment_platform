@@ -11,6 +11,34 @@ RSpec.describe 'Viewing the resources' do
     expect(page).to have_content "You need to sign in or sign up before continuing"
   end
 
+  context 'signed in as an organisation owner who has not yet launched their assessment' do
+    let(:organisation) { create :organisation, :complete_with_info }
+    let!(:assessment) { create :assessment, organisation: organisation }
+
+    before do
+      sign_in_and_otp assessment.organisation.owner
+      visit '/resources'
+    end
+
+    it 'does not let you view resources' do
+      expect(page).to_not have_content 'Training Hub'
+      expect(page).to have_content 'You need to finish setting up your assessment'
+    end
+
+    context 'after launching' do
+      before do
+        assessment.transition_to! :setting_up
+        assessment.transition_to! :self_assessment_launched
+        visit '/resources'
+      end
+
+      it 'lets you view resources' do
+        expect(page).to have_content 'Training Hub'
+        expect(page).to have_link dashboard_business_resource_title
+      end
+    end
+  end
+
   context 'signed in as an organisation owner' do
     let(:organisation) { create :organisation, :complete_with_info }
     let!(:assessment) { create :assessment, :self_assessment_launched, organisation: organisation }
@@ -27,7 +55,7 @@ RSpec.describe 'Viewing the resources' do
       end
 
       it 'can view the resource hub' do
-        expect(page).to have_content 'Training Hub'
+        expect(page).to have_content 'eLearning Hub'
         expect(page).to have_link dashboard_education_resource_title
         expect(page).to have_link not_dashboard_education_resource_title
       end

@@ -40,33 +40,3 @@
     }
   }
 }
-
-.tooltip-content[data-popper-placement^='top'] > .tooltip-arrow {
-  bottom: -4px;
-}
-
-.tooltip-content[data-popper-placement^='bottom'] > .tooltip-arrow {
-  top: -4px;
-}
-
-.tooltip-content[data-popper-placement^='left'] > .tooltip-arrow {
-  right: -4px;
-}
-
-.tooltip-content[data-popper-placement^='right'] > .tooltip-arrow {
-  left: -4px;
-}
-
-// For our tooltip arrows
-.tooltip-arrow, .tooltip-arrow::before {
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  z-index: -1;
-}
-
-.tooltip-arrow::before {
-  content: '';
-  transform: rotate(45deg);
-  @apply bg-black;
-}
