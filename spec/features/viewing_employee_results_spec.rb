@@ -5,12 +5,11 @@ RSpec.describe 'Viewing employee results', type: :feature do
   # through all the stages.
   let!(:answer) { create(:answer, :progress) }
   let!(:answer2) { create(:answer, :progress) }
-  # The owner of everything
-  let(:user) { answer.submission.result.user }
   # The assessment we'll be tying stuff to
   let(:assessment) { answer.submission.assessment }
   # We'll move the assessment so it's owned by this org
-  let(:organisation) { create(:organisation, :complete_with_info, owner: user) }
+  let(:organisation) { create(:organisation, :complete_with_info) }
+  let(:user) { organisation.owner }
 
   # Add some locations for filtering later.
   let!(:location1) { create(:location, name: 'London', organisation: organisation) }
@@ -20,6 +19,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
   let!(:department2) { create(:department, organisation: organisation) }
 
   before do
+    answer.submission.result.update!(user: user)
     # The user has the name 'Cat'
     user.update!(name: "Cat")
     # Set answer2's submission answer's sumbission
@@ -36,7 +36,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
   context 'before the employees have submitted their responses' do
     before do 
-      sign_in user
+      sign_in_and_otp user
       visit '/'
     end
 
@@ -62,7 +62,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
       employee_answer.submission.update!(assessment: assessment, submitted_at: Time.now)
       employee_answer2.submission.update!(assessment: assessment, submitted_at: Time.now)
 
-      sign_in user
+      sign_in_and_otp user
       visit '/'
     end
 
@@ -77,7 +77,13 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
     it 'the results page has the section and question titles' do
       Sidekiq::Testing.inline! { click_link 'Close Assessment' }
-      visit "/assessments/#{assessment.id}/employee_results"
+      # Definitely seeing a possible race condition here with Sidekiq.
+      visit '/'
+
+      # This is the link title, not the copy. The copy is identical to the
+      # self assessment widget.
+      click_link 'View full employee results'
+
       expect(page).to have_content employee_answer.question.title
       expect(page).to have_content employee_answer.question.section.title
       expect(page).to have_content employee_answer2.question.title
@@ -366,7 +372,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
         belief_in_equal_opportunities: :yes
       })
 
-      sign_in user
+      sign_in_and_otp user
       visit '/'
     end
 
@@ -480,7 +486,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
           belief_in_equal_opportunities: :yes
         })
 
-        sign_in user
+        sign_in_and_otp user
         visit '/'
       end
 
@@ -564,7 +570,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
           submitted_at: Time.now
         )
 
-        sign_in user
+        sign_in_and_otp user
         visit '/'
         Sidekiq::Testing.inline! { click_link 'Close Assessment' }
       end

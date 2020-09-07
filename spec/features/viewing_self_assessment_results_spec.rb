@@ -87,6 +87,7 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
 
             it 'shows the percentage result' do
               click_link 'View full results'
+
               within("#test-question-#{tick_answer.question.id}-option-0") do
                 expect(page).to have_text('50%')
               end
@@ -94,10 +95,13 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
           end
         end
 
-        it 'shows the full results on the results page' do
+        it 'shows the full results on the results page', js: true do
           click_link 'View full results'
           expect(page).to have_content 'Your Self Assessment is finished'
           expect(page).to have_content 'Take a detailed look at your results'
+
+          click_on "Expand section #{question.section.number} questions"
+
           expect(page).to have_text(question.title)
 
           # Get one of the scores

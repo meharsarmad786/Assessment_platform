@@ -4,7 +4,7 @@ class Location < ApplicationRecord
 
   validates :name, uniqueness: { scope: :organisation }, presence: true
 
-  has_many :submissions
+  has_many :submissions, dependent: :destroy
 
   has_one :self_assessment_submission, 
     ->(location) { location.submissions.where(result_type: 'SelfAssessment') },

@@ -6,12 +6,18 @@ require File.expand_path('../config/environment', __dir__)
 abort("The Rails environment is running in production mode!") if Rails.env.production?
 require 'rspec/rails'
 # Add additional requires below this line. Rails is not loaded until this point!
+require 'percy'
 
 # Setup sidekiq testing
 require 'sidekiq/testing'
 Sidekiq::Testing.fake!
 
 Capybara.javascript_driver = :selenium_chrome_headless
+
+# Click on labels if the input is hidden; easy way of dealing with our swanky
+# checkboxes and radio button.
+Capybara.automatic_label_click = true
+
 # If you need to visually inspect what's happening:
 if ENV["LOAD_CHROME_BROWSER"]
   Capybara.javascript_driver = :selenium_chrome
@@ -67,4 +73,14 @@ RSpec.configure do |config|
 
   # So we can just do create() and build()
   config.include FactoryBot::Syntax::Methods
+
+  config.before(:each, :visual) do
+    # Visual tests should use an identical FFaker seed so that they are always
+    # visually identical.
+    FFaker::Random.seed = 1337
+
+    # They also need a reset FactoryBot so the sequences (e.g. numbers)
+    # are always the same
+    FactoryBot.reload
+  end
 end

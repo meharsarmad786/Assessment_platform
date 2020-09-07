@@ -15,7 +15,7 @@
                    colour: colour_for(answer),
                    score: @self_assessment_overview.overall_score_for(section, enum_value)
 
-      %button.js-test-reveal-questions.expand-button.text-grey-light.ml-1.md:ml-3.md:ml-6.lg:ml-10.w-4.md:w-6{ aria: { label: 'Expand question scores' }, data: {action: 'click->results#expandDetails' } }
+      %button.js-test-reveal-questions.expand-button.text-grey-light.ml-1.md:ml-3.md:ml-6.lg:ml-10.w-4.md:w-6{ title: "Expand section #{section[:number]} questions", aria: { label: 'Expand question scores' }, data: {action: 'click->results#expandDetails' } }
         = inline_svg_tag('icons/arrow-down.svg', class: 'w-4 h-4 md:w-6 md:h-6 fill-current')
 
 

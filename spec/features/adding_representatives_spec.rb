@@ -1,13 +1,13 @@
 require 'rails_helper'
 
 RSpec.feature "Adding representatives to an assessment", type: :feature , js: true do
-  let(:user) { FactoryBot.create :user, :confirmed }
   let(:city) { FFaker::Address.city }
-  let!(:organisation) { FactoryBot.create :organisation, owner: user}
+  let!(:organisation) { FactoryBot.create :organisation}
+  let(:user) { organisation.owner }
   let!(:assessment) { FactoryBot.create :assessment, :setting_up, organisation: organisation}
   
   before do
-    sign_in user
+    sign_in_and_otp user
     visit edit_assessment_path(assessment)
     locations_checkbox = page.find('.swanky-switch', match: :first)
     locations_checkbox.click

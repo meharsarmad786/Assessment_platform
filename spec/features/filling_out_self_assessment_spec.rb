@@ -16,7 +16,7 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
     end
   end
 
-  context 'as an organi ation owner' do
+  context 'as an organisation owner' do
     before do
       assessment.update(organisation: organisation)
       sign_in user
@@ -32,7 +32,8 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
       end
 
       it 'shows me the correct questions' do
-        expect(page).to have_content 'Setting self assessment'
+        expect(page).to have_content "Setting self assessment"
+
         expect(page).to have_content school_section.questions.first.title
         expect(page).to have_content school_section.lead
         expect(page).to_not have_content section.lead
@@ -61,7 +62,8 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
       end
 
       it 'shows me a section' do
-        expect(page).to have_content 'Employer self assessment'
+        expect(page).to have_content "Employer self assessment"
+
         expect(page).to have_content section.lead
         expect(page).to have_content('Yes')
         expect(page).to have_content('In progress')

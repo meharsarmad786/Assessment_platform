@@ -105,6 +105,8 @@ group :test do
   gem 'ffaker'
   # For nicer email matchers than accessing ActionMailer by hand
   gem 'email_spec'
+  # For visual testing
+  gem 'percy-capybara'
 end
 
 group :production do

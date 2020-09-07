@@ -38,6 +38,7 @@ RSpec.describe 'Completing the Employee Assessment' do
       scenario 'the user is prompted to choose a location' do
         expect(page).to have_text 'Employee assessment'
         expect(page).to have_text('please choose your location')
+
         select location.name, from: 'location'
         click_button 'Start assessment'
         expect(page).to have_content section.questions.first.title
@@ -58,6 +59,7 @@ RSpec.describe 'Completing the Employee Assessment' do
       scenario 'the user is prompted to choose a department' do
         expect(page).to have_text 'Employee assessment'
         expect(page).to have_text('please choose your department')
+
         select department.name, from: 'department'
         click_button 'Start assessment'
         expect(page).to have_content section.questions.first.title
@@ -185,7 +187,7 @@ RSpec.describe 'Completing the Employee Assessment' do
 
             it 'shows them a thank you page' do
               click_button 'Confirm and submit assessment'
-              expect(page).to have_content 'Thank you, you did it!'
+              expect(page).to have_content "Thank you, you did it!"
             end
 
             context 'if the assessment is closed before they finish submitting' do

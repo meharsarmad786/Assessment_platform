@@ -58,7 +58,15 @@ RSpec.describe 'Viewing tickbox answers' do
 
     it 'shows the percentage result' do
       Sidekiq::Testing.inline! { click_link 'Close Assessment' }
-      visit "/assessments/#{assessment.id}/employee_results"
+      # Definitely seeing a possible race condition here with Sidekiq.
+      visit '/'
+
+      # This is the link title, not the copy. The copy is identical to the
+      # self assessment widget.
+      click_link 'View full employee results'
+
+      click_on "Expand section #{question.section.number} question scores"
+
       within("#test-question-#{question.id}-option-0") do
         expect(page).to have_text('50%')
       end

@@ -68,4 +68,8 @@ jobs:
         yarn install
 
     - name: Run tests
-      run: bundle exec rspec
+      uses: percy/exec-action@v0.3.0
+      with:
+        command: bundle exec rspec
+      env:
+        PERCY_TOKEN: ${{ secrets.PERCY_TOKEN }}
