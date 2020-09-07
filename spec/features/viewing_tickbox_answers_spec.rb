@@ -30,7 +30,7 @@ RSpec.describe 'Viewing tickbox answers' do
   end
 
   it 'works' do
-    Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+    close_assessment!
     visit "/assessments/#{assessment.id}/employee_results"
 
     question.options.each do |option|
@@ -57,8 +57,13 @@ RSpec.describe 'Viewing tickbox answers' do
     end
 
     it 'shows the percentage result' do
-      Sidekiq::Testing.inline! { click_link 'Close Assessment' }
-      visit "/assessments/#{assessment.id}/employee_results"
+      close_assessment!
+      # This is the link title, not the copy. The copy is identical to the
+      # self assessment widget.
+      click_link 'View full employee results'
+
+      click_on "Expand section #{question.section.number} question scores"
+
       within("#test-question-#{question.id}-option-0") do
         expect(page).to have_text('50%')
       end
@@ -78,7 +83,7 @@ RSpec.describe 'Viewing tickbox answers' do
           department_id: department2.id,
           submitted_at: Time.now
         )
-        Sidekiq::Testing.inline! { click_link 'Close Assessment' }
+        close_assessment!
         visit "/assessments/#{assessment.id}/employee_results"
       end
 

@@ -1,0 +1,60 @@
+require 'rails_helper'
+
+RSpec.describe 'Self assessment results', :js, :visual, type: :feature do
+  let!(:answer) { create(:answer, :progress) }
+  let(:user) { answer.submission.result.user }
+  let!(:assessment) { answer.submission.assessment }
+  let(:question) { answer.question }
+  let(:industry) { Industry.names.sample }
+  let(:gender_pay_gap) { 0 }
+  let(:reason_for_signup) { FFaker::Company.catch_phrase }
+  let!(:tick_answer) { create(:answer, :rep_tick) }
+  let!(:tick_answer2) { create(:answer, :rep_tick, question: tick_answer.question) }
+  let(:resource_title) { 'TEST Dashboard - Business resource' }
+  let(:resource_id) { '5827983' }
+
+  scenario 'is visually consistent' do
+    # Add a flag
+    question.update!(do_now: true)
+    answer.answer_value.update!(chosen_option: :no)
+
+    # Add a resource
+    answer.question.update(resource_one: resource_id)
+
+    # Add some tick answers
+    tick_answer.submission.update!(submitted_at: Time.now, assessment: assessment)
+    tick_answer2.submission.update!(submitted_at: Time.now, assessment: assessment)
+    options = tick_answer2.answer_value.options
+    options.each do |key, _|
+      options[key] = 1
+    end
+    tick_answer2.answer_value.update!(options: options)
+
+    # Transition and set up
+    assessment.organisation.update!(owner: user)
+    assessment.transition_to! :setting_up
+    assessment.transition_to! :self_assessment_launched
+    answer.submission.update(submitted_at: Time.now)
+    assessment.transition_to! :self_assessment_closed
+    answer.answer_value.update!(chosen_option: :yes)
+    sign_in user
+    visit '/'
+
+    # Fill in company profile so we can get to results
+    click_link 'Complete profile'
+    select industry, from: 'organisation_industry'
+    fill_in 'assessment[gender_pay_gap]', with: gender_pay_gap
+    fill_in 'organisation[reason_for_signup]', with: reason_for_signup
+    click_button 'Confirm'
+
+    # Go and view the results
+    click_link 'View full results'
+
+    # Expand stuff
+    click_on "Expand section #{tick_answer.question.section.number} questions"
+    click_on "Expand section #{answer.question.section.number} questions"
+
+    Percy.snapshot page, name: 'Viewing self assessment results'
+  end
+
+end

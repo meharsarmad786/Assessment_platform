@@ -1,0 +1,42 @@
+require 'rails_helper'
+
+RSpec.describe 'Resources', :js, :visual, type: :feature do
+  let(:dashboard_business_resource_title) { "TEST Dashboard - Business resource" }
+  let(:not_dashboard_business_resource_title) { "TEST Not dashboard - Business resource" }
+  let(:dashboard_education_resource_title) { "TEST Dashboard - Education resource" }
+  let(:not_dashboard_education_resource_title) { "TEST Not dashboard - Education resource" }
+  let(:organisation) { create :organisation, :complete_with_info }
+  let!(:assessment) { create :assessment, :self_assessment_launched, organisation: organisation }
+
+  context 'for a school' do
+    before do
+      assessment.organisation.update!(organisation_type: :school)
+    end
+
+    scenario 'is visually consistent' do
+      sign_in_and_otp assessment.organisation.owner
+      visit '/resources'
+      expect(page).to have_content 'eLearning Hub'
+      Percy.snapshot page, name: 'Education resources hub'
+      click_link dashboard_education_resource_title
+      expect(page).to have_text "This is the intro copy"
+      Percy.snapshot page, name: 'Education single resource'
+    end
+  end
+
+  context 'for a business' do
+
+    scenario 'is visually consistent' do
+      sign_in_and_otp assessment.organisation.owner
+      visit '/resources'
+      expect(page).to have_content 'Training Hub'
+      Percy.snapshot page, name: 'Business resources hub'
+      click_link dashboard_business_resource_title
+      expect(page).to have_content "Assess and Address"
+      Percy.snapshot page, name: 'Single business resource'
+
+    end
+
+  end
+
+end

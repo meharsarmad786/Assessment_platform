@@ -76,6 +76,9 @@ gem 'activerecord-session_store'
 # Stripe for payments
 gem 'stripe'
 
+# For chatting to customers
+gem 'intercom-rails'
+
 group :development, :test do
   # Call 'byebug' anywhere in the code to stop execution and get a debugger console
   gem 'byebug', platforms: [:mri, :mingw, :x64_mingw]
@@ -105,6 +108,8 @@ group :test do
   gem 'ffaker'
   # For nicer email matchers than accessing ActionMailer by hand
   gem 'email_spec'
+  # For visual testing
+  gem 'percy-capybara'
 end
 
 group :production do
