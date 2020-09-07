@@ -134,13 +134,17 @@ RSpec.describe 'Viewing employee results', type: :feature do
     end
 
     context 'with a recommended resource for a question' do
+      let(:section_number) { employee_answer.question.section.number }
+      let(:question_number) { employee_answer.question.number }
+
       before do
         close_assessment!
       end
 
       context 'if the organisation is a business' do
+        # These live in our test Dato project.
         let(:resource_title) { 'TEST Dashboard - Business resource' }
-        let(:resource_id) { '5827983' }
+        let(:resource_id) { '6402214' }
 
         before do
           employee_answer.question.update(resource_one: resource_id)
@@ -149,15 +153,15 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
         it 'can view recommended resources for a question', js: true do
           expect(page).to have_content "Your employees are finished"
-          find('.js-test-reveal-questions', match: :first).click
-          find('.js-test-reveal-question-details').click
+          click_on "Expand section #{section_number} question scores"
+          click_on "Expand question #{section_number}.#{question_number} score"
           expect(page).to have_content resource_title
         end
       end
 
       context 'if the organisation is a school', js: true do
         let(:resource_title) { 'TEST Dashboard - Education resource' }
-        let(:resource_id) { '5827990' }
+        let(:resource_id) { '6402216' }
 
         before do
           employee_answer.question.update(resource_one: resource_id)
@@ -176,8 +180,8 @@ RSpec.describe 'Viewing employee results', type: :feature do
         end
 
         it 'can view recommended resources for a question' do
-          find('.js-test-reveal-questions').click
-          find('.js-test-reveal-question-details').click
+          click_on "Expand section #{section_number} question scores"
+          click_on "Expand question #{section_number}.#{question_number} score"
           expect(page).to have_content resource_title
         end
       end

@@ -16,7 +16,7 @@
         = render 'assessments/employee_results/score_bar/question_overview', colour_bar: ColourBar.with_answers(@aggregated_answers).for_question(question)
 
       .expand-button.md:ml-4.lg:ml-8.md:-mr-1
-        %button.js-test-reveal-question-details.w-4.h-4.md:w-8.md:h-8.text-grey-light.rounded-full.border-solid.md:border-2.flex.items-center.justify-center.ml-1{ aria: { label: 'Expand single question' }, data: {action: 'click->results#expandQuestionDetails', 'question-number': "#{section.number}.#{question.number}" } }
+        %button.js-test-reveal-question-details.w-4.h-4.md:w-8.md:h-8.text-grey-light.rounded-full.border-solid.md:border-2.flex.items-center.justify-center.ml-1{ title: "Expand question #{section.number}.#{question.number} score", aria: { label: "Expand question #{section.number}.#{question.number} score" }, data: {action: 'click->results#expandQuestionDetails', 'question-number': "#{section.number}.#{question.number}" } }
           = inline_svg_tag('icons/arrow-down.svg', class: 'w-4 h-4 md:w-4 md:h-4 fill-current')
 
 .hidden.px-1.md:px-4.pb-4{ data: { target: 'results.questionDetails', 'question-number': "#{section.number}.#{question.number}" }}

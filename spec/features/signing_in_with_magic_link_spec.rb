@@ -34,7 +34,6 @@ RSpec.describe 'Signing in with a magic link' do
       end
 
       it 'works' do
-        puts organisation.current_assessment.current_state
         visit new_magic_link_path(organisation)
         fill_in 'email', with: email
         click_button 'Send me a link'

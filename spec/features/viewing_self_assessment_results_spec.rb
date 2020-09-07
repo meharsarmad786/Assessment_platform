@@ -128,7 +128,7 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
 
         context 'with a recommended resource for a question' do
           let(:resource_title) { 'TEST Dashboard - Business resource' }
-          let(:resource_id) { '5827983' }
+          let(:resource_id) { '6402214' }
 
           before do
             answer.question.update(resource_one: resource_id)
@@ -143,7 +143,7 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
 
           context 'if the organisation is a school' do
             let(:resource_title) { 'TEST Dashboard - Education resource' }
-            let(:resource_id) { '5827990' }
+            let(:resource_id) { '6402216' }
 
             before do
               answer.question.update(resource_one: resource_id)
