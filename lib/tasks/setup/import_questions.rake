@@ -18,14 +18,22 @@ namespace :setup do
 
       QuestionImporter.new(file).import!
     else
-      %w(db/seeds/school-employee-questions.csv
-         db/seeds/school-representative-questions.csv
-         db/seeds/business-employee-questions.csv
-         db/seeds/business-representative-questions.csv).each do |file|
+      if ENV["USE_LIVE_QUESTIONS"]
+        base_path = "db/seeds/live"
+      else
+        base_path = "db/seeds"
+      end
 
-        puts "\nImporting #{file}..."
+      %w(school-employee-questions.csv
+         school-representative-questions.csv
+         business-employee-questions.csv
+         business-representative-questions.csv).each do |file|
+
+        path = Rails.root.join base_path, file
+
+        puts "\nImporting #{path}..."
         
-        QuestionImporter.new(file).import!
+        QuestionImporter.new(path).import!
       end
     end
   end
