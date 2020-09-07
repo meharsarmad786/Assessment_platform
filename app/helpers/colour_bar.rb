@@ -1,5 +1,15 @@
 # This class is used to construct the colour bars for questions or sections.
 class ColourBar
+  # Returns a hash of the possible options with the corresponding enum value for
+  # questions where `reverse_score` is false or true.
+  OPTIONS_MAP = {
+    very_positive: { normal: 4, reverse: 0 },
+    positive:      { normal: 3, reverse: 1 },
+    neutral:       { normal: 2, reverse: 2 },
+    negative:      { normal: 1, reverse: 3 },
+    very_negative: { normal: 0, reverse: 4 }
+  }.freeze
+
   # Initializes the ColourBar with a collection of AggregatedAnswers
   def self.with_answers(aggregated_answers)
     self.new(aggregated_answers)
@@ -84,19 +94,7 @@ class ColourBar
   def initialize(aggregated_answers)
     @aggregated_answers = aggregated_answers
       # Safety check, only numeric (likert) aggregations
-      .where("jsonb_typeof(answer_value_chosen_option) = 'number'")
-  end
-
-  # Returns a hash of the possible options with the corresponding enum value for
-  # questions where `reverse_score` is false or true.
-  def options_map
-    {
-      very_positive: { normal: 4, reverse: 0 },
-      positive:      { normal: 3, reverse: 1 },
-      neutral:       { normal: 2, reverse: 2 },
-      negative:      { normal: 1, reverse: 3 },
-      very_negative: { normal: 0, reverse: 4 }
-    }
+      .where("jsonb_typeof(answer_value_chosen_option) = 'number'".freeze)
   end
 
   # Returns the number of responses for an array of response options,
@@ -105,18 +103,18 @@ class ColourBar
   def count_responses_for(agg_answers_and_questions, options)
     # Likert questions can have reverse_score `true` or `false`.
     # We need the correct enum values for both.
-    normal_values = options.map{ |option| options_map[option][:normal] }
-    reverse_values = options.map{ |option| options_map[option][:reverse] }
+    normal_values = options.map{ |option| OPTIONS_MAP[option][:normal] }
+    reverse_values = options.map{ |option| OPTIONS_MAP[option][:reverse] }
 
     agg_answers_and_questions.
       where(
-        'answer_value_chosen_option::int IN (?) AND questions.reverse_score = ?',
+        'answer_value_chosen_option::int IN (?) AND questions.reverse_score = ?'.freeze,
         normal_values,
         false
       )
       .or(agg_answers_and_questions.
           where(
-            'answer_value_chosen_option::int IN (?) AND questions.reverse_score = ?',
+            'answer_value_chosen_option::int IN (?) AND questions.reverse_score = ?'.freeze,
             reverse_values,
             true
           )
@@ -126,6 +124,6 @@ class ColourBar
 
   # Returns the total number of responses for the @agg_answers_and_questions.
   def total_num_responses
-    count_responses_for(@agg_answers_and_questions, options_map.keys)
+    count_responses_for(@agg_answers_and_questions, OPTIONS_MAP.keys)
   end
 end
