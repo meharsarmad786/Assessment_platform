@@ -4,6 +4,9 @@ class Assessments::EmployeeResultsController < ApplicationController
   before_action :authenticate_user!, :find_organisation!, :find_assessment!
   before_action :ensure_assessment_is_paid!
 
+  # This logs a _lot_. Until we reduce the SQL, silence the SQL.
+  around_action :silence_logs
+
   # Display the employee results
   def index
     # Redirect the user if their employees have not responded.
@@ -70,5 +73,12 @@ class Assessments::EmployeeResultsController < ApplicationController
 
   def find_assessment!
     @assessment = @organisation.assessments.find params[:assessment_id]
+  end
+
+  def silence_logs
+    puts "Supressing noisy SQL logs..."
+    ActiveRecord::Base.logger.silence do
+      yield
+    end
   end
 end
