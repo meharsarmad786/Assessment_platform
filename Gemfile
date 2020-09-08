@@ -29,7 +29,7 @@ gem 'jbuilder', '~> 2.7'
 gem 'statesman', '~> 7.4.0'
 
 # SideKiq
-gem 'sidekiq', '~> 6.1', '>= 6.1.1'
+gem 'sidekiq', '~> 6.1'
 
 gem "haml-rails", "~> 2.0"
 # For rendering markdown
