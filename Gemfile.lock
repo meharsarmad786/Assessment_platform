@@ -151,7 +151,7 @@ GEM
       nokogiri (>= 1.6)
     intercom-rails (0.4.1)
       activesupport (> 3.0)
-    jbuilder (2.10.0)
+    jbuilder (2.10.1)
       activesupport (>= 5.0.0)
     json (2.3.1)
     jwt (2.2.2)
@@ -352,7 +352,7 @@ DEPENDENCIES
   haml-rails (~> 2.0)
   inline_svg
   intercom-rails
-  jbuilder (~> 2.7)
+  jbuilder (~> 2.10)
   jwt
   launchy
   listen (~> 3.2)
