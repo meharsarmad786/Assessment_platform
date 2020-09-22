@@ -82,7 +82,7 @@ class Resource
     # Cache a raw GraphQL response for this particular query.
     result = Rails.cache.fetch(cache_key, expires_in: 1.hour) do 
       # Log something so we can spot cache misses.
-      puts "[DATOCMS] Query #{query.gsub("\n", " ").truncate(50)}"
+      puts "[DATOCMS] Query #{query.gsub("\n", " ").truncate(50)}" unless Rails.env.test?
 
       response = $datocms.query(query)
 
