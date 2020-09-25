@@ -275,6 +275,8 @@ GEM
       sprockets (> 3.0)
       sprockets-rails
       tilt
+    scan-suppressing-logger (0.1.0.pre.alpha2)
+      rails (>= 4.2)
     scout_apm (2.6.9)
       parser
     selenium-webdriver (3.142.7)
@@ -370,6 +372,7 @@ DEPENDENCIES
   rqrcode
   rspec-rails
   sass-rails (>= 6)
+  scan-suppressing-logger
   scout_apm
   selenium-webdriver
   sidekiq (~> 6.1)
