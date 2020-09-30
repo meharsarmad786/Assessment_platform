@@ -305,7 +305,7 @@ GEM
       sprockets (>= 3.0.0)
     stackprof (0.2.15)
     statesman (7.4.0)
-    stripe (5.25.0)
+    stripe (5.26.0)
     temple (0.8.2)
     thor (1.0.1)
     thread_safe (0.3.6)
