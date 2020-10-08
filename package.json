@@ -16,7 +16,7 @@
   },
   "version": "0.1.0",
   "devDependencies": {
-    "@percy/agent": "^0.28.2",
+    "@percy/agent": "^0.28.3",
     "webpack-dev-server": "^3.11.0"
   }
 }
