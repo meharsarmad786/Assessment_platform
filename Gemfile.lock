@@ -149,7 +149,7 @@ GEM
     inline_svg (1.7.1)
       activesupport (>= 3.0)
       nokogiri (>= 1.6)
-    intercom-rails (0.4.1)
+    intercom-rails (0.4.2)
       activesupport (> 3.0)
     jbuilder (2.10.1)
       activesupport (>= 5.0.0)
