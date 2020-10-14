@@ -54,7 +54,7 @@ class Assessment < ApplicationRecord
   def grade
     return :pass if is_pass?
     return :merit if is_merit?
-    return :is_distinction? if is_distinction?
+    return :distinction if is_distinction?
   end
 
   def is_pass?

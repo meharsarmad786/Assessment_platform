@@ -34,7 +34,7 @@ module MarkHelper
       return 'You can now display your GEC Membership Mark for 2020'
     end
 
-    "You have been awarded a #{assessment.grade.to_s.uppercase} for 2020"
+    "You have been awarded a #{assessment.grade.to_s.upcase} for 2020"
   end
 
   # Returns the award text colour on the mark widget.
