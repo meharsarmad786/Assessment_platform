@@ -54,12 +54,11 @@ module MarkHelper
   # Returns the mark badge on the mark widget.
   def mark_badge_for(assessment)
     unless assessment.grade
-      image_tag(
+      return image_tag(
         'badges/gec-official-member-badge.png',
         alt: 'GEC official member badge',
         class: 'w-40 md:w-full'
       )
-      return
     end
 
     image_tag(
