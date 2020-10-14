@@ -5,9 +5,9 @@ module MarkHelper
     case assessment.grade
     when nil
       'bg-red-score'
-    when :pass
+    when 'pass'
       'bg-pink'
-    when :merit
+    when 'merit'
       'bg-yellow-dark'
     else
       'bg-blue-dark-sky'
@@ -16,12 +16,12 @@ module MarkHelper
 
   # Returns the title text colour for the mark widget.
   def mark_title_colour_for(assessment)
-    case assessment.mark
+    case assessment.grade
     when nil
       'text-white'
-    when :pass
+    when 'pass'
       'text-black'
-    when :merit
+    when 'merit'
       'text-blue-dark-sky'
     else
       'text-yellow-dark'
@@ -34,7 +34,7 @@ module MarkHelper
       return 'You can now display your GEC Membership Mark for 2020'
     end
 
-    "You have been awarded a #{assessment.grade.to_s.upcase} for 2020"
+    "You have been awarded a #{assessment.grade.upcase} for 2020"
   end
 
   # Returns the award text colour on the mark widget.
@@ -42,9 +42,9 @@ module MarkHelper
     case assessment.grade
     when nil
       'text-white'
-    when :pass
+    when 'pass'
       'text-black'
-    when :merit
+    when 'merit'
       'text-black'
     else
       'text-white'
@@ -64,7 +64,7 @@ module MarkHelper
 
     image_tag(
       "badges/gec-mark-#{assessment.grade}-badge.png",
-      alt: "GEC official #{assessment.grade.to_s.capitalize} badge",
+      alt: "GEC official #{assessment.grade.capitalize} badge",
       class: 'w-40 md:w-full'
     )
   end

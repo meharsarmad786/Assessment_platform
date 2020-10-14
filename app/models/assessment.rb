@@ -52,9 +52,9 @@ class Assessment < ApplicationRecord
   # Nice accessor methods for determining whether a mark falls into a pass,
   # merit, or distinction category.
   def grade
-    return :pass if is_pass?
-    return :merit if is_merit?
-    return :distinction if is_distinction?
+    return 'pass' if is_pass?
+    return 'merit' if is_merit?
+    return 'distinction' if is_distinction?
   end
 
   def is_pass?
