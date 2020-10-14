@@ -27,15 +27,16 @@ class Assessment < ApplicationRecord
   def gender_information_complete?
     case organisation.organisation_type
     when 'business'
-      not (gender_pay_gap.blank? || female_led.nil? || equal_leadership.nil? || equal_management.nil?)
+      !(gender_pay_gap.blank? || female_led.nil? || equal_leadership.nil? || equal_management.nil?)
     when 'school'
-      not (gender_pay_gap.blank? || equal_leadership.nil? || equal_management.nil?)
+      !(gender_pay_gap.blank? || equal_leadership.nil? || equal_management.nil?)
     end
   end
 
-  # Check whether all the self-assessments have been submitted for this assessment.
-  # If there are no reps, then there should only be one self-assessment for the
-  # entire organisation. Otherwise there should be one per rep.
+  # Check whether all the self-assessments have been submitted for this
+  # assessment. If there are no reps, then there should only be one
+  # self-assessment for the entire organisation. Otherwise there should be one
+  # per rep.
   def self_assessment_complete?
     submitted_assessments = self_assessments.submitted
 
@@ -48,8 +49,34 @@ class Assessment < ApplicationRecord
     end
   end
 
+  # Nice accessor methods for determining whether a mark falls into a pass,
+  # merit, or distinction category.
+  def grade
+    return :pass if is_pass?
+    return :merit if is_merit?
+    return :is_distinction? if is_distinction?
+  end
+
+  def is_pass?
+    mark_within_bounds(60, 70)
+  end
+
+  def is_merit?
+    mark_within_bounds(70, 80)
+  end
+
+  # Using 101 due to the strict less than condition in #mark_within_bounds.
+  def is_distinction?
+    mark_within_bounds(80, 101)
+  end
+
   def paid
     !!paid_at
   end
 
+  private
+
+  def mark_within_bounds(lower_bound, upper_bound)
+    mark && mark >= lower_bound && mark < upper_bound
+  end
 end

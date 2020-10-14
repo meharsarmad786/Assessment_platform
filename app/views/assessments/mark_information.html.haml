@@ -22,19 +22,22 @@
       .text-center.mx-auto.mt-6.lg:mb-20.block.md:flex.lg:block.items-center
         .inline-block.my-8.mx-auto.rounded-full.shadow-emboss-light-bg
           = image_tag 'badges/gec-official-member-badge.png', alt: 'GEC official member badge', class: 'w-40'
-        = render 'download_assets_button', mark_string: 'Official Member', mark_value: 'official_member', active: true
+        = render 'download_assets_button', mark_string: 'Official Member', mark_value: :official_member
+
     .flex-grow.bg-pink#pass-mark-test
       .text-center.mx-auto.lg:mt-6.lg:mb-20.block.md:flex.lg:block.items-center
         .inline-block.my-8.mx-auto.rounded-full.shadow-emboss-light-bg
           = image_tag 'badges/gec-mark-pass-badge.png', alt: 'GEC official Pass badge', class: 'w-40'
-        = render 'download_assets_button', mark_string: 'Equality Pass', mark_value: 'pass', active: mark_within_bounds(@mark, 60, 70)
+        = render 'download_assets_button', mark_string: 'Equality Pass', mark_value: :pass
+
     .flex-grow.bg-yellow-dark#merit-mark-test
       .text-center.mx-auto.lg:mt-6.lg:mb-20.block.md:flex.lg:block.items-center
         .inline-block.my-8.mx-auto.rounded-full.shadow-emboss-light-bg
           = image_tag 'badges/gec-mark-merit-badge.png', alt: 'GEC official Merit badge', class: 'w-40'
-        = render 'download_assets_button', mark_string: 'Equality Merit', mark_value: 'merit', active: mark_within_bounds(@mark, 70, 80)
+        = render 'download_assets_button', mark_string: 'Equality Merit', mark_value: :merit
+
     .flex-grow.bg-blue-dark-sky.rounded-b-lg.lg:rounded-r-lg.lg:rounded-bl-none#distinction-mark-test
       .text-center.mx-auto.lg:mt-6.lg:mb-20.block.md:flex.lg:block.items-center
         .inline-block.my-8.mx-auto.rounded-full.shadow-emboss-light-bg
           = image_tag 'badges/gec-mark-distinction-badge.png', alt: 'GEC official Distinction badge', class: 'w-40'
-        = render 'download_assets_button', mark_string: 'Equality Distinction', mark_value: 'distinction', active: mark_within_bounds(@mark, 80)
+        = render 'download_assets_button', mark_string: 'Equality Distinction', mark_value: :distinction

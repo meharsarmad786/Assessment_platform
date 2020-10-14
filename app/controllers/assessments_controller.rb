@@ -141,9 +141,7 @@ class AssessmentsController < ApplicationController
   end
 
   # Page for users to download Assessment Mark assets
-  def mark_information
-    @mark = @assessment.mark
-  end
+  def mark_information; end
 
   private
 
