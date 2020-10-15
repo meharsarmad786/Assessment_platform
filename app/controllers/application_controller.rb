@@ -3,14 +3,13 @@ class ApplicationController < ActionController::Base
   before_action :authenticate_with_otp!
   protect_from_forgery
 
-  # Show rack-mini-profiler in review apps, or in any app if the current
-  # user is a developer
+  # Show rack-mini-profiler in review apps, or in any app if the current user is
+  # a developer
   before_action do
     if ENV["HEROKU_PR_NUMBER"].present? || current_user&.developer?
       Rack::MiniProfiler.authorize_request
     end
   end
-
 
   protected
 
@@ -37,6 +36,7 @@ class ApplicationController < ActionController::Base
     return @current_employee if @current_employee
 
     return nil unless session[:current_employee_id]
+
     @current_employee = Employee.find_by id: session[:current_employee_id]
   end
 
