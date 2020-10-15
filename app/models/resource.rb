@@ -74,7 +74,45 @@ class Resource
   private
   
   def self.query(query)
-    $datocms.query(query).data
+    # Generate a suitable cache key; we're not doing key-based expiry so the
+    # same query always gives the same cache key. Make sure you're expiring
+    # the cache otherwise edits in DatoCMS will never appear.
+    cache_key = Digest::MD5.hexdigest(query)
+
+    # Cache a raw GraphQL response for this particular query.
+    result = Rails.cache.fetch(cache_key, expires_in: 1.hour) do 
+      # Log something so we can spot cache misses.
+      puts "[DATOCMS] Query #{query.gsub("\n", " ").truncate(50)}" unless Rails.env.test?
+
+      response = $datocms.query(query)
+
+      # Very crude error handling for now to avoid having to rehydrate these.
+      # We never properly handled them anyway
+      raise if response.errors.any?
+
+      response.to_h
+    end
+
+    # Re-hydrate cached result. I basically peeled apart the end of the
+    # graphlient `#query` method, with a bit of guessing.
+    # <https://github.com/github/graphql-client/blob/master/lib/graphql/client.rb#L357>
+
+    # First, create the object definition. This is why we couldn't just cache
+    # the result from #query, because these are anonymous classes.
+    definition = $datocms.parse query
+
+    # Pull out the data, and extensions. Probably don't care about extensions
+    # anyway. Note that I've skipped any kind of re-hydrating of errors, on
+    # the assumption that it'd be weird if we cached an error response.
+    data, extensions = result.values_at("data", "extensions")
+
+    # Create a response object just like #query does.
+    GraphQL::Client::Response.new(
+      result,
+      data: definition.new(data),
+      errors: nil,
+      extensions: extensions
+    ).data
   end
 
   def self.content_query_snippet

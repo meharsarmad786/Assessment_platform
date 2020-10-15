@@ -42,9 +42,10 @@ RSpec.describe 'Employee results', :js, :visual, type: :feature do
     sign_in user
     visit '/'
 
-    Sidekiq::Testing.inline! { click_link 'Close Assessment' }
-    # Definitely seeing a possible race condition here with Sidekiq.
-    visit '/'
+    Sidekiq::Testing.inline! do
+      click_link 'Close Assessment'
+      visit '/'
+    end
   end
 
   scenario 'downloading a mark' do

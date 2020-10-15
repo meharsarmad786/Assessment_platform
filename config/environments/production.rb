@@ -53,8 +53,7 @@ Rails.application.configure do
   # Prepend all log lines with the following tags.
   config.log_tags = [ :request_id ]
 
-  # Use a different cache store in production.
-  # config.cache_store = :mem_cache_store
+  config.cache_store = :memory_store
 
   # Use a real queuing backend for Active Job (and separate queues per environment).
   # config.active_job.queue_adapter     = :resque
@@ -131,4 +130,23 @@ Rails.application.configure do
   # In production environments, you can use production Stripe keys by
   # setting an environment variable (to 'live')
   config.stripe_environment = ENV['STRIPE_ENVIRONMENT'].presence&.to_sym || :test
+
+  if ENV['ROLLBAR_ENV'] == 'staging'
+    # EdgeScan perform automated security scans from these IP addresses.
+    #
+    config.middleware.swap Rails::Rack::Logger, ScanSuppressingLogger::Middleware, {
+      networks: [
+        '34.251.247.191',
+        '34.253.63.54',
+        '52.18.4.40',
+        '52.31.67.171',
+        '54.154.163.183',
+        '54.171.51.133',
+        '185.58.18.208/29',
+        '213.79.33.104',
+        '213.79.61.205',
+        '213.79.61.206'
+      ]
+    }
+  end
 end
