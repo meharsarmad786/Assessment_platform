@@ -70,5 +70,5 @@ Rails.application.configure do
   config.fixed_school_price = (ENV["FIXED_SCHOOL_PRICE"].presence || 15000).to_i
 
   # Usually an environment variable
-  config.stripe_tax_rate_id = "txr_1HPmfHD1MSntJKdbgdGgzbJf"
+  config.stripe_tax_rate_id = "txr_1HPmQvCTMoBp3yHRYg0sMPqo"
 end

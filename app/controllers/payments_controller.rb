@@ -32,7 +32,7 @@ class PaymentsController < ApplicationController
 
     # Add tax, if defined.
     if Rails.configuration.stripe_tax_rate_id
-      line_item[:tax_rates] = [ Rails.configuration.stripe_tax_rate_id ]
+      line_item[:dynamic_tax_rates] = [ Rails.configuration.stripe_tax_rate_id ]
     end
 
     session = Stripe::Checkout::Session.create(
