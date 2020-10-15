@@ -125,19 +125,17 @@ class AssessmentsController < ApplicationController
       return
     end
 
-    begin
-      ActiveRecord::Base.transaction do
-        @assessment.transition_to! :employee_assessment_closed
+    ActiveRecord::Base.transaction do
+      @assessment.transition_to! :employee_assessment_closed
 
-        ProcessAssessmentWorker.perform_async(@assessment.id)
-        redirect_to root_path
-      end
-    rescue Exception => e
-      Rollbar.error e, "Error closing assessment #{@assessment.id}"
-      flash[:alert] = "Oops, something went wrong. Please try again."
-
-      redirect_to root_path
+      ProcessAssessmentWorker.perform_async(@assessment.id)
     end
+    redirect_to root_path
+  rescue => e
+    Rollbar.error e, "Error closing assessment #{@assessment.id}"
+    flash[:alert] = "Oops, something went wrong. Please try again."
+
+    redirect_to root_path
   end
 
   # Page for users to download Assessment Mark assets
