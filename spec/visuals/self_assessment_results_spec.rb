@@ -36,7 +36,6 @@ RSpec.describe 'Self assessment results', :js, :visual, type: :feature do
     assessment.transition_to! :self_assessment_launched
     answer.submission.update(submitted_at: Time.now)
     assessment.transition_to! :self_assessment_closed
-    answer.answer_value.update!(chosen_option: :yes)
     sign_in user
     visit '/'
 
