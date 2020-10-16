@@ -1,0 +1,20 @@
+.max-w-sm.mx-auto
+  = form_with model: @organisation, url: bulk_create_viewers_path, method: :post, html: { class: 'simple-form' } do |f|
+    -# - if @organisation.errors.any?
+    -#   #error_explanation.mb-4.text-red
+    -#     %h2
+    -#       = I18n.t("errors.messages.not_saved",                      |
+    -#         count: @organisation.errors.count,                       |
+    -#         resource: @organisation.class.model_name.human.downcase) |
+    -#     %ul
+    -#       - @organisation.errors.full_messages.each do |message|
+    -#         %li= message
+
+    .field
+      = f.label :viewers, "Permitted result viewers for #{@organisation.name}"
+      = f.text_field :viewers
+      %i This should be a comma-separated list of email addresses.
+
+    .actions
+      = link_to "Back", back_url, class: 'button black'
+      = f.submit "Update", class: 'button green'

@@ -28,6 +28,10 @@ Rails.application.routes.draw do
 
   resources :organisations, only: [:edit, :update]
 
+  resources :viewers, only: [:new] do
+    post :bulk_create, on: :collection
+  end
+
   resources :permitted_domains, only: [:index] do
     collection do
       post :update_all
