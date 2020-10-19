@@ -32,7 +32,27 @@ class DashboardController < ApplicationController
       return
     end
 
-    # At this point, let's assume the user has an organisation...I think 
+    # :( ... and if they're not an org owner, but they are a viewer, show a
+    # dashboard which lets them view results.
+    if !current_user.owner_of && current_user.viewable_organisation
+      Rails.logger.info "[Dashboard] User looks like a viewer, rendering show"
+      @organisation = current_user.viewable_organisation
+      @assessment = @organisation.current_assessment
+      @self_assessments = @assessment.self_assessments.submitted
+      @self_assessment_overview = SelfAssessmentOverview.new(
+        @self_assessments, @assessment
+      )
+      @employee_assessments_sections = Section.employee.where(
+        organisation_type: @organisation.organisation_type
+      ).order(number: :asc)
+      @aggregated_answers = AggregatedAnswer.where(
+        assessment_id: @assessment.id
+      )
+      render 'viewers'
+      return
+    end
+
+    # At this point, let's assume the user has an organisation...I think
     # that's safe!
     Rails.logger.info "[Dashboard] User is an organisation owner"
     @organisation = current_user.owner_of
