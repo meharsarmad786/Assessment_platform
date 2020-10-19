@@ -41,7 +41,7 @@ class ViewersController < ApplicationController
 
     # Send all the emails
     emails.each(&:deliver_now)
-    redirect_back fallback_location: root_path, alert: 'sdfiofj'
+    redirect_to root_path, notice: 'Viewers successfully added!'
   rescue ActiveRecord::RecordInvalid => e
     handle_error e and return
   end

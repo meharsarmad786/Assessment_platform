@@ -100,7 +100,6 @@ class AssessmentsController < ApplicationController
     emails.each(&:deliver_now)
 
     redirect_to root_path, notice: "Successfully created account"
-
   rescue ActiveRecord::RecordInvalid => e
     Rollbar.error e, message: "Error creating reps for assessment #{@assessment.id}"
     flash.now[:alert] = "Oops, something went wrong. Please try again"
