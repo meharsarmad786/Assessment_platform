@@ -3,20 +3,20 @@
   "private": true,
   "license": "Copyright 2020 The Gender Equality Collective",
   "dependencies": {
-    "@popperjs/core": "^2.4.4",
+    "@popperjs/core": "^2.5.3",
     "@rails/actioncable": "^6.0.0",
     "@rails/activestorage": "^6.0.0",
-    "@rails/ujs": "^6.0.3-3",
+    "@rails/ujs": "^6.0.3-4",
     "@rails/webpacker": "5.2.1",
-    "@stripe/stripe-js": "^1.9.0",
+    "@stripe/stripe-js": "^1.10.0",
     "jquery": "^3.5.1",
     "stimulus": "^1.1.1",
-    "tailwindcss": "^1.8.10",
+    "tailwindcss": "^1.9.4",
     "turbolinks": "^5.2.0"
   },
   "version": "0.1.0",
   "devDependencies": {
-    "@percy/agent": "^0.28.2",
+    "@percy/agent": "^0.28.3",
     "webpack-dev-server": "^3.11.0"
   }
 }

@@ -1,4 +1,7 @@
 module ApplicationHelper
+  def back_url
+    referer_url || 'javascript:history.back()'
+  end
 
   # Returns an array of colour combinations, which are used for the
   # Section nodules
@@ -63,4 +66,17 @@ module ApplicationHelper
     organisation.organisation_type == 'business' ? 'organisation' : 'setting'
   end
 
+  private
+
+  # Rails doesn't sanitise HTTP_REFERER header used in `link_to :back` (it only
+  # checks that the scheme isn't JavaScript (but it could be a nasty `data:`).
+  # Let's do it ourselves.
+  def referer_url
+    if controller.respond_to?(:request)
+      referer = controller.request.env['HTTP_REFERER']
+      return referer if referer && %w[http https].include?(URI(referer).scheme)
+    end
+  rescue URI::InvalidURIError
+    nil
+  end
 end

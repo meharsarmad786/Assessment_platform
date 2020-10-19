@@ -55,4 +55,6 @@ Rails.application.configure do
   # Set the fixed cost of an assessment for a school.
   # Defaults to £150 in pence.
   config.fixed_school_price = (ENV["FIXED_SCHOOL_PRICE"].presence || 15000).to_i
+
+  config.stripe_environment = :test
 end

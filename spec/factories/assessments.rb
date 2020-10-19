@@ -11,26 +11,25 @@ FactoryBot.define do
 
     # Once assessments have been paid for, they are in setting up mode.
     trait :setting_up do
-      after(:create) do |assessment, evaluator|
+      after(:create) do |assessment, _|
         assessment.transition_to! :setting_up
       end
     end
 
     trait :self_assessment_launched do
-      after(:create) do |assessment, evaluator|
+      after(:create) do |assessment, _|
         assessment.transition_to! :setting_up
         assessment.transition_to! :self_assessment_launched
       end
     end
 
     trait :employee_assessment_launched do
-      after(:create) do |assessment, evaluator|
+      after(:create) do |assessment, _|
         assessment.transition_to! :setting_up
         assessment.transition_to! :self_assessment_launched
         assessment.transition_to! :self_assessment_closed
         assessment.transition_to! :employee_assessment_launched
       end
     end
-
   end
 end
