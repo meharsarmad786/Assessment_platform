@@ -5,7 +5,7 @@ require 'sidekiq/web'
 Sidekiq::Web.disable(:sessions)
 
 Rails.application.routes.draw do
-  resources :self_assessments, only: [:create] do
+  resources :self_assessments, only: [:new, :create] do
     resources :sections, only: [:show], param: :number, module: 'representatives'
     resources :answers, only: [:create], module: 'representatives'
   end
