@@ -19,6 +19,7 @@ class User < ApplicationRecord
     foreign_key: :representative_id
 
   belongs_to :viewable_organisation,
+             optional: true,
              class_name: 'Organisation',
              foreign_key: :viewable_organisation_id
 
