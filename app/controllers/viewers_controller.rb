@@ -4,13 +4,25 @@ class ViewersController < ApplicationController
 
   def new; end
 
+  # Iterate over provided emails, find or create a new user, and set the
+  # `viewable_organisation_id` foreign key.
   def bulk_create
     emails = []
-    emails_addresses = organisation_params['viewers'].split(',').uniq
+    addresses = organisation_params['viewers'].split(',').uniq
 
-    # Validate the emails here - are they all permitted domains?
+    unless addresses.any?
+      flash.now[:alert] = 'Please provide at least one email.'
+      render :new and return
+    end
+
+    unless valid? addresses
+      flash.now[:alert] = 'An error occurred - all emails must end with one '\
+                          "of your organisation's permitted domains."
+      render :new and return
+    end
+
     ActiveRecord::Base.transaction do
-      emails_addresses.each do |email|
+      addresses.each do |email|
         viewer = User.find_or_initialize_by email: email
         viewer.viewable_organisation_id = @organisation.id
         # Check whether viewers that are already users should be sent an email?
@@ -29,11 +41,18 @@ class ViewersController < ApplicationController
 
     # Send all the emails
     emails.each(&:deliver_now)
+    redirect_back fallback_location: root_path, alert: 'sdfiofj'
   rescue ActiveRecord::RecordInvalid => e
-    handle e and return
+    handle_error e and return
   end
 
   private
+
+  def valid?(addresses)
+    addresses.all? do |e|
+      @organisation.permitted_domains_array.include? Mail::Address.new(e).domain
+    end
+  end
 
   def invite(viewer)
     viewer.skip_invitation = true
@@ -45,7 +64,7 @@ class ViewersController < ApplicationController
     message = "Error creating viewers for organisation #{@organisation.id}"
     Rollbar.error err, message: message
     flash.now[:alert] = 'Oops, something went wrong. Please try again.'
-    render :new
+    render :new and return
   end
 
   def find_organisation!
