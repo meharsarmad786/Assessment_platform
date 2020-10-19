@@ -16,12 +16,14 @@ class ViewersController < ApplicationController
         # Check whether viewers that are already users should be sent an email?
         if viewer.persisted?
           viewer.save!
-          emails.push('An email I will send')
+          emails.push ViewerMailer.invite(viewer.id, @organisation.id)
         end
         # Don't send the default Devise Invitable invitation email
         invite(viewer)
         # Add their email to be sent
-        emails.push 'An email I will send'
+        emails.push ViewerMailer.invite(
+          viewer.id, @organisation.id, viewer.raw_invitation_token
+        )
       end
     end
 
