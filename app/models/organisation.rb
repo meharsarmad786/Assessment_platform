@@ -15,6 +15,8 @@ class Organisation < ApplicationRecord
 
   has_many :representatives, through: :locations
 
+  has_many :viewers, class_name: 'User', foreign_key: :viewable_organisation_id
+
   validates :name, presence: true
   validates :industry, presence: true, allow_nil: true
   validates :reason_for_signup, :educational_setting_type, :urn, :website, :cluster_chain_or_mat, presence: true, allow_nil: true

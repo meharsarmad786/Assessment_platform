@@ -18,6 +18,10 @@ class User < ApplicationRecord
     inverse_of: :representative,
     foreign_key: :representative_id
 
+  belongs_to :viewable_organisation,
+             class_name: 'Organisation',
+             foreign_key: :viewable_organisation_id
+
   # Use this to enable certain features for devs (like rack-mini-profiler)
   def developer?
     email.ends_with?('@pixielabs.io')

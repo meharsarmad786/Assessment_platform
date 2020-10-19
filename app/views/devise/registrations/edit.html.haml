@@ -53,6 +53,12 @@
 
         = link_to 'Edit permitted domains', permitted_domains_path, class: 'button black mt-4'
 
+        %p.font-semibold.mb-1.mt-4 Permitted viewers
+        - resource.owner_of.viewers.each do |viewer|
+          %p= viewer.email
+
+        = link_to 'Manage viewers', new_viewer_path, class: 'button black mt-4', aria: { label: 'Manage viewers' }
+
     %p.mt-8.lg:mt-10
       Unhappy?
       = mail_to 'office@thegec.org', "Get in touch to cancel your account", subject: "I'd like to cancel my account", class: 'underline'

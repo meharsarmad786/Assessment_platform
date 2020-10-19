@@ -5,6 +5,7 @@
       %p.text-xs.md:text-lg.leading-tight Take a detailed look at their results
 
     %div.my-2
+      = link_to 'Manage viewers', new_viewer_path, class: 'button black capitalize text-xs lg:text-sm', aria: { label: 'Manage viewers' }
       - if @filter_fields.any? { |field| params[field].present? }
         = link_to 'Clear filters', assessment_employee_results_path(@assessment.id), class: 'button black capitalize text-xs lg:text-sm mr-1'
       = button_tag 'Filter results', data: {action: 'click->filters#toggleFilterModal' }, class: 'button black capitalize text-xs lg:text-sm ', aria: { label: 'Filter results' }
