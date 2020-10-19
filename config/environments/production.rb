@@ -53,7 +53,9 @@ Rails.application.configure do
   # Prepend all log lines with the following tags.
   config.log_tags = [ :request_id ]
 
-  unless ENV["DISABLE_CACHING"]
+  if ENV["DISABLE_CACHING"]
+    config.cache_store = :null_store
+  else
     config.cache_store = :memory_store
   end
 
