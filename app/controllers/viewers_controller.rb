@@ -1,24 +1,25 @@
 # Responsible creating viewers for an organisation.
 class ViewersController < ApplicationController
   before_action :find_organisation!
+  before_action :find_emails!, only: :index
 
-  def new; end
+  def index; end
 
   # Iterate over provided emails, find or create a new user, and set the
   # `viewable_organisation_id` foreign key.
-  def bulk_create
+  def bulk_update
     emails = []
     addresses = organisation_params['viewers'].split(',').uniq
 
     unless addresses.any?
       flash.now[:alert] = 'Please provide at least one email.'
-      render :new and return
+      render_index and return
     end
 
     unless valid? addresses
       flash.now[:alert] = 'An error occurred - all emails must end with one '\
                           "of your organisation's permitted domains."
-      render :new and return
+      render_index and return
     end
 
     ActiveRecord::Base.transaction do
@@ -64,7 +65,18 @@ class ViewersController < ApplicationController
     message = "Error creating viewers for organisation #{@organisation.id}"
     Rollbar.error err, message: message
     flash.now[:alert] = 'Oops, something went wrong. Please try again.'
-    render :new and return
+    render_index and return
+  end
+
+  # Re-exposes the instance variable for the organisation emails before
+  # re-rendering.
+  def render_index
+    find_emails!
+    render :index
+  end
+
+  def find_emails!
+    @emails = @organisation.viewers.map(&:email).join(',')
   end
 
   def find_organisation!

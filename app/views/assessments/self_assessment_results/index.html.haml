@@ -5,7 +5,7 @@
       %p.text-xs.md:text-lg.leading-tight Take a detailed look at your results
 
     %div.my-2
-      = link_to 'Manage viewers', new_viewer_path, class: 'button black capitalize text-xs lg:text-sm', aria: { label: 'Manage viewers' }
+      = link_to 'Manage viewers', viewers_path, class: 'button black capitalize text-xs lg:text-sm', aria: { label: 'Manage viewers' }
       - if @representatives.any?
         - if params[:locations].present?
           = link_to 'Clear filters', assessment_self_assessment_results_path(@assessment.id), class: 'button black capitalize text-xs lg:text-sm mr-1'

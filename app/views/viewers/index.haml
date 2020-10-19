@@ -1,8 +1,8 @@
 .max-w-sm.mx-auto
-  = form_with model: @organisation, url: bulk_create_viewers_path, method: :post, local: true, html: { class: 'simple-form' } do |f|
+  = form_with model: @organisation, url: bulk_update_viewers_path, method: :post, local: true, html: { class: 'simple-form' } do |f|
     .field
       = f.label :viewers, "Permitted result viewers for #{@organisation.name}"
-      = f.text_field :viewers
+      = f.text_field :viewers, value: @emails
       %i This should be a comma-separated list of email addresses.
 
     .actions

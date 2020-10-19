@@ -57,7 +57,7 @@
         - resource.owner_of.viewers.each do |viewer|
           %p= viewer.email
 
-        = link_to 'Manage viewers', new_viewer_path, class: 'button black mt-4', aria: { label: 'Manage viewers' }
+        = link_to 'Manage viewers', viewers_path, class: 'button black mt-4', aria: { label: 'Manage viewers' }
 
     %p.mt-8.lg:mt-10
       Unhappy?
