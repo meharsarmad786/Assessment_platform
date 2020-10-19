@@ -37,6 +37,10 @@
     "ROLLBAR_CLIENT_ITEM_ACCESS_TOKEN": {
       "description": "Client-side (JS) access token for reporting to Rollbar",
       "required": true
+    },
+    "STRIPE_TAX_RATE_ID": {
+      "description": "If present, will apply a tax to Stripe checkout payments",
+      "required": false
     }
   },
   "formation": {
@@ -66,7 +70,8 @@
       "env": {
         "BALROG": "true",
         "MINIMUM_GRANULARITY": 0,
-        "FIXED_SCHOOL_PRICE": 15000
+        "FIXED_SCHOOL_PRICE": 15000,
+        "STRIPE_TAX_RATE_ID": "txr_1HPmQvCTMoBp3yHRYg0sMPqo"
       },
       "scripts": {
         "postdeploy": "bundle exec rake bootstrap"

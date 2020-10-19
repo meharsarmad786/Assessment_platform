@@ -133,7 +133,9 @@ Rails.application.configure do
 
   # In production environments, you can use production Stripe keys by
   # setting an environment variable (to 'live')
-  config.stripe_environment = ENV['STRIPE_ENVIRONMENT'].presence&.to_sym || :test
+  config.stripe_environment = ENV['STRIPE_ENVIRONMENT'].presence&.to_sym || :uat
+
+  config.stripe_tax_rate_id = ENV['STRIPE_TAX_RATE_ID']
 
   if ENV['ROLLBAR_ENV'] == 'staging'
     # EdgeScan perform automated security scans from these IP addresses.
