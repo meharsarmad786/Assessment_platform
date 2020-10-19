@@ -14,8 +14,10 @@ class ViewersController < ApplicationController
         viewer = User.find_or_initialize_by email: email
         viewer.viewable_organisation_id = @organisation.id
         # Check whether viewers that are already users should be sent an email?
-        return viewer.save! if viewer.persisted?
-
+        if viewer.persisted?
+          viewer.save!
+          emails.push('An email I will send')
+        end
         # Don't send the default Devise Invitable invitation email
         invite(viewer)
         # Add their email to be sent
@@ -37,9 +39,9 @@ class ViewersController < ApplicationController
     viewer.save!
   end
 
-  def handle_error(e)
+  def handle_error(err)
     message = "Error creating viewers for organisation #{@organisation.id}"
-    Rollbar.error e, message: message
+    Rollbar.error err, message: message
     flash.now[:alert] = 'Oops, something went wrong. Please try again.'
     render :new
   end
