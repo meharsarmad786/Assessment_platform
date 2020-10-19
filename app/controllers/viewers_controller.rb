@@ -8,8 +8,7 @@ class ViewersController < ApplicationController
   # Iterate over provided emails, find or create a new user, and set the
   # `viewable_organisation_id` foreign key.
   def bulk_update
-    return render_failure(:empty) unless addresses.any?
-    return render_failure(:invalid) unless all_valid?
+    return render_failure!(:invalid) unless all_valid?
 
     ActiveRecord::Base.transaction do
       delete_old_viewers!
@@ -21,14 +20,12 @@ class ViewersController < ApplicationController
   rescue ActiveRecord::RecordInvalid => e
     message = "Error creating viewers for organisation #{organisation.id}"
     Rollbar.error e, message: message
-    flash.now[:alert] = 'Oops, something went wrong. Please try again.'
-    current_viewers
-    render :index and return
+    render_failure!(:generic)
   end
 
   private
 
-  def render_failure(type)
+  def render_failure!(type)
     flash.now[:alert] = errors[type]
     current_viewers
     render :index
@@ -36,9 +33,9 @@ class ViewersController < ApplicationController
 
   def errors
     {
-      empty: 'Please provide at least one email.',
-      invalid: 'An error occurred - all emails must end with one '\
-              "of your organisation's permitted domains."
+      generic: 'Oops, something went wrong. Please try again.',
+      invalid: 'An error occurred - all emails must end with one of your '\
+               "organisation's permitted domains."
     }
   end
 
