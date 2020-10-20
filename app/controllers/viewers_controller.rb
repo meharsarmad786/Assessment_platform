@@ -1,5 +1,8 @@
 # Responsible creating viewers for an organisation.
 class ViewersController < ApplicationController
+  before_action :authenticate_user!
+  before_action :check_user_authorised!
+
   def index
     organisation
     current_viewers
@@ -24,6 +27,13 @@ class ViewersController < ApplicationController
   end
 
   private
+
+  def check_user_authorised!
+    unless organisation
+      flash[:alert] = 'You do not have permission to do that'
+      redirect_to :root
+    end
+  end
 
   def render_failure!(type)
     flash.now[:alert] = errors[type]
