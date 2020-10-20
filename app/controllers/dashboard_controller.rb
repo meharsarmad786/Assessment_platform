@@ -38,26 +38,24 @@ class DashboardController < ApplicationController
       Rails.logger.info '[Dashboard] User looks like a viewer, rendering show'
       @organisation = current_user.viewable_organisation
       @assessment = @organisation.current_assessment
-
-      @self_assessments = @assessment.self_assessments.submitted
+      @self_assessments = @assessment&.self_assessments&.submitted
       @self_assessment_overview = SelfAssessmentOverview.new(
         @self_assessments, @assessment
       )
-
+      @show_employee_assessment = @assessment&.in_state?(
+        :employee_assessment_processed
+      )
       @employee_assessments_sections = Section.employee.where(
         organisation_type: @organisation.organisation_type
       ).order(number: :asc)
-
       @aggregated_answers = AggregatedAnswer.where(
-        assessment_id: @assessment.id
+        assessment_id: @assessment&.id
       )
-
       if @organisation.school?
         @resources = Resource.sample('Education')
         @self_assessments_sections = Section.representative
                                             .school.order(number: :asc)
       end
-
       render 'viewers' and return
     end
 

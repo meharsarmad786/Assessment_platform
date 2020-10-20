@@ -1,6 +1,13 @@
 %div
-  = render 'dashboard/widgets/employee_assessment_results'
-  = render 'dashboard/widgets/self_assessment_results'
+  - if @show_employee_assessment
+    = render 'dashboard/widgets/employee_assessment_results'
+  - else
+    = render 'dashboard/widgets/employee_assessment_launched/results_sample'
+
+  - if @self_assessments.any?
+    = render 'dashboard/widgets/self_assessment_results'
+  - else
+    = render 'dashboard/widgets/results_sample'
 
 %div
   = render 'dashboard/widgets/recommended_resources'
