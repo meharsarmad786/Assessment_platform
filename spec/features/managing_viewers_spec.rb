@@ -4,62 +4,78 @@ RSpec.describe 'Managing organisation viewers', type: :feature do
   let!(:assessment) { create :assessment, :employee_assessment_launched }
   let!(:org) { assessment.organisation }
 
-  before do
-    sign_in_and_otp org.owner
-    visit assessment_self_assessment_results_path(assessment)
-    click_link 'Manage viewers'
-  end
+  context 'with an organisation owner' do
+    before do
+      sign_in_and_otp org.owner
+      visit assessment_self_assessment_results_path(assessment)
+      click_link 'Manage viewers'
+    end
 
-  context 'with a permitted email' do
-    let!(:email) { "abigail@#{org.permitted_domains}" }
+    context 'with a permitted email' do
+      let!(:email) { "abigail@#{org.permitted_domains}" }
 
-    context 'not already associated with a user' do
-      it 'creates the organisation viewer and sends an email' do
-        fill_in 'organisation_viewers', with: email
-        click_button 'Update'
-        expect(page).to have_text 'Viewers successfully updated!'
-        expect(org.viewers.pluck(:email)).to include(email)
-        sign_out org.owner
-        open_email(email)
-        visit_in_email 'Follow this link'
-        expect(page).to have_content 'Set your password'
+      context 'not already associated with a user' do
+        it 'creates the organisation viewer and sends an email' do
+          fill_in 'organisation_viewers', with: email
+          click_button 'Update'
+          expect(page).to have_text 'Viewers successfully updated!'
+          expect(org.viewers.pluck(:email)).to include(email)
+          sign_out org.owner
+          open_email(email)
+          visit_in_email 'Follow this link'
+          expect(page).to have_content 'Set your password'
+        end
+      end
+
+      context 'aleady associated with a user' do
+        let!(:user) { create :user, :confirmed, email: email }
+
+        it 'updates the user and sends an email' do
+          fill_in 'organisation_viewers', with: email
+          click_button 'Update'
+          expect(page).to have_text 'Viewers successfully updated!'
+          expect(org.viewers).to include(user)
+          sign_out org.owner
+          open_email(email)
+          visit_in_email 'Sign in to the GEC'
+        end
       end
     end
 
-    context 'aleady associated with a user' do
-      let!(:user) { create :user, :confirmed, email: email }
+    context 'removing a viewer' do
+      let!(:viewer) { create :user, viewable_organisation_id: org.id }
 
-      it 'updates the user and sends an email' do
-        fill_in 'organisation_viewers', with: email
+      it 'works' do
+        expect(org.viewers).to include(viewer)
+        fill_in 'organisation_viewers', with: ''
         click_button 'Update'
         expect(page).to have_text 'Viewers successfully updated!'
-        expect(org.viewers).to include(user)
-        sign_out org.owner
-        open_email(email)
-        visit_in_email 'Sign in to the GEC'
+        expect(org.viewers).to_not include(viewer)
+      end
+    end
+
+    context 'entering an email with an invalid domain' do
+      it 'shows an error' do
+        fill_in 'organisation_viewers', with: 'abigail@randomdomain.com'
+        click_button 'Update'
+        error = 'An error occurred - all emails must end with one of your '\
+                "organisation's permitted domains."
+        expect(page).to have_text error
       end
     end
   end
 
-  context 'removing a viewer' do
-    let!(:viewer) { create :user, viewable_organisation_id: org.id }
+  context 'as a viewer' do
+    let(:viewer) { create :user, :confirmed, viewable_organisation_id: org.id }
 
-    it 'works' do
-      expect(org.viewers).to include(viewer)
-      fill_in 'organisation_viewers', with: ''
-      click_button 'Update'
-      expect(page).to have_text 'Viewers successfully updated!'
-      expect(org.viewers).to_not include(viewer)
+    before do
+      sign_in viewer
+      visit viewers_path
     end
-  end
 
-  context 'entering an email with an invalid domain' do
-    it 'shows an error' do
-      fill_in 'organisation_viewers', with: 'abigail@randomdomain.com'
-      click_button 'Update'
-      error = 'An error occurred - all emails must end with one of your '\
-              "organisation's permitted domains."
-      expect(page).to have_text error
+    it 'redirects and shows an error' do
+      expect(page).to_not have_text 'Permitted result viewers'
+      expect(page).to have_text 'You do not have permission to do that'
     end
   end
 end
