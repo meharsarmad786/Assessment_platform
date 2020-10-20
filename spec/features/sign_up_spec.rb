@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.describe 'Signup', type: :feature do
   let(:email) { FFaker::Internet.email }
-  let(:password) { FFaker::Internet.password(12) }
+  let(:password) { FFaker::Internet.password(15) }
   let(:organisation_name) { FFaker::Company.name }
 
   let(:mock_stripe_checkout) {
