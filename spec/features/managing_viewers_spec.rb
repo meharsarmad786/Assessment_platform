@@ -63,6 +63,24 @@ RSpec.describe 'Managing organisation viewers', type: :feature do
         expect(page).to have_text error
       end
     end
+
+    context 'entering an email of a viewer of another organisation' do
+      let(:email) { "abigail@#{org.permitted_domains}" }
+      let(:another_org) do
+        create :organisation, permitted_domains: org.permitted_domains
+      end
+      let(:viewer) do
+        create :user, email: email, viewable_organisation_id: another_org.id
+      end
+
+      it 'shows an error' do
+        fill_in 'organisation_viewers', with: viewer.email
+        click_button 'Update'
+        error = "#{viewer.email} is already a viewer of another viewer for "\
+                'another organisation. Please remove them from the list.'
+        expect(page).to have_text error
+      end
+    end
   end
 
   context 'as a viewer' do
