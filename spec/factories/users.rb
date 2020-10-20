@@ -1,7 +1,9 @@
 FactoryBot.define do
   factory :user do
     email { FFaker::Internet.email }
-    password { FFaker::Internet.password }
+    # A high min-char ensures we don't hit zxcvbn. Raise this if zxcvbn is 
+    # giving you problems.
+    password { FFaker::Internet.password(12) }
 
     trait :confirmed do
       confirmed_at { Time.now }
