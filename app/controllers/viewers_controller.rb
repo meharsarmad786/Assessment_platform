@@ -1,5 +1,7 @@
 # Responsible creating viewers for an organisation.
 class ViewersController < ApplicationController
+  class DupeViewerError < StandardError; end
+
   def index
     organisation
     current_viewers
@@ -17,6 +19,11 @@ class ViewersController < ApplicationController
 
     emails_to_send.each(&:deliver_now)
     redirect_to root_path, notice: 'Viewers successfully updated!'
+  rescue DupeViewerError => e
+    Rollbar.error e, message: "Error adding viewer: #{e.message}"
+    flash.now[:alert] = "#{e.message} Please remove them from the list."
+    current_viewers
+    render :index
   rescue ActiveRecord::RecordInvalid => e
     message = "Error creating viewers for organisation #{organisation.id}"
     Rollbar.error e, message: message
@@ -61,6 +68,14 @@ class ViewersController < ApplicationController
       next if current_viewer_emails.include? email
 
       viewer = User.find_or_initialize_by email: email
+
+      if viewer.viewable_organisation_id &&
+         viewer.viewable_organisation_id != organisation.id
+        message = "#{email} is already a viewer of another viewer for "\
+                  'another organisation.'
+        raise DupeViewerError, message
+      end
+
       viewer.viewable_organisation_id = organisation.id
 
       if viewer.persisted?
