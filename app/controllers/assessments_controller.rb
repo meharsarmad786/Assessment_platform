@@ -147,7 +147,7 @@ class AssessmentsController < ApplicationController
   end
 
   def find_organisation_and_assessment
-    @organisation = current_user.owner_of || current_user.viewable_organisation
+    @organisation = current_user.owner_of
     @assessment = @organisation.assessments.find params[:id]
   end
 
