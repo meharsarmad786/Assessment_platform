@@ -56,9 +56,13 @@ class OtpSecretsController < ApplicationController
   def after_create_path
     return root_path if current_user.viewable_organisation
 
-    assessment = current_user.owner_of.current_assessment
-    return edit_assessment_path(assessment) if current_user.owner_of.business?
+    assessment = organisation.current_assessment
+    return edit_assessment_path(assessment) if organisation.business?
 
     assessment_path(assessment)
+  end
+
+  def organisation
+    @organisation ||= current_user.owner_of || current_user.viewable_organisation
   end
 end
