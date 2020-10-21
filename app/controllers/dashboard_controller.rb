@@ -35,6 +35,8 @@ class DashboardController < ApplicationController
     # :( ... and if they're not an org owner, but they are a viewer, show a
     # dashboard which lets them view results.
     if !current_user.owner_of && current_user.viewable_organisation
+      check_otp_secrets_setup! and return
+
       Rails.logger.info '[Dashboard] User looks like a viewer, rendering show'
       @organisation = current_user.viewable_organisation
       @assessment = @organisation.current_assessment
@@ -93,7 +95,7 @@ class DashboardController < ApplicationController
     if @self_assessment_launched && @representatives.any?
       # For displaying where the reps are at with filling in the assessment
       submissions = @locations.joins(:submissions).where(submissions: {result_type: 'SelfAssessment'})
-      # This will double-count representatives for multiple locations. 
+      # This will double-count representatives for multiple locations.
       # That's OK!
       @unstarted_count = @locations.size - submissions.size
       @in_progress_count = submissions.where(submissions: {submitted_at: nil}).size
@@ -131,5 +133,16 @@ class DashboardController < ApplicationController
 
     @employee_assessment_processed = @assessment&.in_state? :employee_assessment_processed
     render 'dashboard/owners/employee_assessment_processed' and return if @employee_assessment_processed
+  end
+
+  private
+
+  def check_otp_secrets_setup!
+    if current_user.viewable_organisation_id &&
+       current_user.otp_enabled &&
+       current_user.last_otp_at.nil?
+
+      redirect_to new_otp_secret_path
+    end
   end
 end

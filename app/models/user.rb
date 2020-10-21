@@ -37,7 +37,7 @@ class User < ApplicationRecord
       organisation.representatives.none? && owner_of == organisation
   end
 
-  # last_otp_at only accurate to 30 seconds.
+  # last_otp_at only accurate to 30 seconds.
   def last_otp_was_at_sign_in?
     last_otp_at >= current_sign_in_at.to_i - 30
   end
