@@ -137,7 +137,7 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
       expect(page).to have_content 'Sales'
     end
 
-    it "I am told if I don't provied any departments" do
+    it "I am told if I don't provide any departments" do
       expect(page).to have_content "First let's add the different departments that you'd like to be able to view separately in your results."
       click_button 'Continue'
       expect(page).to have_content "You wanted to view the results by department, but you haven't added any departments here."
