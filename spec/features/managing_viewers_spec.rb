@@ -23,7 +23,15 @@ RSpec.describe 'Managing organisation viewers', type: :feature do
           sign_out org.owner
           open_email(email)
           visit_in_email 'Follow this link'
-          expect(page).to have_content 'Set your password'
+          expect(page).to have_text 'Set your password'
+          fill_in 'user_password', with: 'password'
+          fill_in 'user_password_confirmation', with: 'password'
+          click_button 'Set my password'
+          otp_secret = page.find('#otp_secret', visible: false).value
+          totp = ROTP::TOTP.new(otp_secret)
+          otp = totp.now
+          fill_in :otp_attempt, with: otp
+          click_button 'Submit'
         end
       end
 
