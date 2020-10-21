@@ -3,9 +3,8 @@
 # email and instructing the user to follow the link within a certain time
 # period.
 class MagicLink
-
   ALGORITHM = 'HS256'.freeze
-  EXPIRES_IN = 5.minutes
+  EXPIRES_IN = 24.hours
 
   DECODE_OPTIONS = {
     verify_iat: true,
