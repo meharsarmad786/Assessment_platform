@@ -11,4 +11,8 @@
         .text-xs.md:text-base{class: 'w-2/5'}= option
         - questions.each do |question|
           %div{class: 'mx-2 w-1/5 flex align-center items-center', id: "test-question-#{question.id}-option-#{index}"}
-            = render 'assessments/shared/results/tick_bar', percentage: table.percentage_for(option, question)*100
+            - if table.percentage_for(option, question)
+              = render 'assessments/shared/results/tick_bar', percentage: table.percentage_for(option, question)*100
+            - else
+              .px-4.text-xs.md:text-base.text-black.mx-auto
+                \-
