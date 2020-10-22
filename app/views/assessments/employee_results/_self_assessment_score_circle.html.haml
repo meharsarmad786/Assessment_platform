@@ -1,2 +1,6 @@
 - if score
-  .w-4.h-4.mx-1.md:mx-4.lg:mx-8.md:w-8.md:h-8.rounded-full.border-solid.text-white.text-center.text-shadow.flex.items-center.justify-center.test-self-assessment-score{class: "bg-gradient-#{colour_for(score)}"}
+  %div{ data: { controller: 'tooltip' } }
+    .w-4.h-4.mx-1.md:mx-4.lg:mx-8.md:w-8.md:h-8.rounded-full.border-solid.text-white.text-center.text-shadow.flex.items-center.justify-center.test-self-assessment-score{ class: "bg-gradient-#{colour_for(score)}", data: { target: 'tooltip.trigger', action: 'mouseenter->tooltip#show click->tooltip#show mouseleave->tooltip#hide' } }
+    .tooltip-content.hidden.bg-black.text-white.p-3.rounded-sm{ data: { target: 'tooltip.content' } }
+      .tooltip-arrow{"data-popper-arrow" => 'true'}
+      This is a reminder of your aggregated Self Assessment result for this section
