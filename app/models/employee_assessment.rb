@@ -9,7 +9,8 @@ class EmployeeAssessment < Result
   }, _prefix: true
   enum religion: {
     none: 0, muslim: 1, hindu: 2, buddhist: 3, christian: 4, jewish: 5,
-    prefer_not_to_say: 6, other: 7
+    # Care! These are reversed because we added 'Other' after release.
+    other: 7, prefer_not_to_say: 6
   }, _prefix: true
   enum parental_status: {
     parent: 0, carer: 1, guardian: 2, none: 3, prefer_not_to_say: 4
