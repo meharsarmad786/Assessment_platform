@@ -1,6 +1,7 @@
 class DashboardController < ApplicationController
   def show
     @self_assessments_sections = Section.representative.business.order(number: :asc)
+
     begin
       # TODO: these could be just sample resources, or they could be a preview
       # of the actual resources for this user. Check which we want to use for
@@ -32,7 +33,29 @@ class DashboardController < ApplicationController
       return
     end
 
-    # At this point, let's assume the user has an organisation...I think 
+    # ...and if they're not an org owner, but they are a viewer, show a
+    # dashboard which lets them view results.
+    if !current_user.owner_of && current_user.viewable_organisation
+      Rails.logger.info '[Dashboard] User looks like a viewer, rendering show'
+      @organisation = current_user.viewable_organisation
+      @assessment = @organisation.current_assessment
+
+      load_employee_assessment_sections!
+      load_education_data! if @organisation.school?
+
+      if !@assessment
+        flash.now[:alert] = "Sorry, there's no assessment to view yet"
+        render 'viewers'
+        return
+      end
+
+      load_self_assessment_results!
+      load_employee_assessment_results!
+
+      render 'viewers' and return
+    end
+
+    # At this point, let's assume the user has an organisation...I think
     # that's safe!
     Rails.logger.info "[Dashboard] User is an organisation owner"
     @organisation = current_user.owner_of
@@ -41,9 +64,7 @@ class DashboardController < ApplicationController
     if !@organisation || !@assessment
       # User is in an invalid state; you can't be a user without an
       # organisation and assessment; they get created on sign-up
-      Rollbar.error 'User in an invalid state', user: current_user
-      flash.now[:alert] = 'Sorry, your account is not valid, please contact support.'
-      render 'show' and return
+      handle_invalid_state!
     end
 
     if @assessment.in_state? :unpaid
@@ -53,20 +74,28 @@ class DashboardController < ApplicationController
     # We already fetch some resources above for the logged-out sample, but at
     # this point we may need to fetch a different sample if the user has a school
     # type organisation.
-    if @organisation.school?
-      @resources = Resource.sample('Education')
-      @self_assessments_sections = Section.representative.school.order(number: :asc)
+    load_education_data! if @organisation.school?
+
+    # Handle the various states of assessment progress
+    if respond_to?(@assessment.current_state, true)
+      send(@assessment.current_state)
     end
 
-    @self_assessment_launched = @assessment&.in_state? :self_assessment_launched
+    # Fall back on rendering show. I think the only remaining state is an
+    # assessment that hasn't finished being set up yet.
+  end
 
+  private
+
+  def self_assessment_launched
+    # Load in locations & reps for this organisation.
     @locations = @organisation.locations.includes(:submissions, :representative).order(name: :asc)
     @representatives = @organisation.representatives
 
-    if @self_assessment_launched && @representatives.any?
+    if @representatives.any?
       # For displaying where the reps are at with filling in the assessment
       submissions = @locations.joins(:submissions).where(submissions: {result_type: 'SelfAssessment'})
-      # This will double-count representatives for multiple locations. 
+      # This will double-count representatives for multiple locations.
       # That's OK!
       @unstarted_count = @locations.size - submissions.size
       @in_progress_count = submissions.where(submissions: {submitted_at: nil}).size
@@ -77,32 +106,65 @@ class DashboardController < ApplicationController
     # are any.
     @self_assessment_locations = current_user.incomplete_self_assessments
 
-    render 'dashboard/owners/self_assessment_launched' and return if @self_assessment_launched
+    render 'dashboard/owners/self_assessment_launched'
+  end
 
-    @self_assessment_closed = @assessment&.in_state? :self_assessment_closed
+  def self_assessment_closed
+    load_self_assessment_results!
+
+    render 'dashboard/owners/self_assessment_closed'
+  end
+
+  def employee_assessment_launched
+    load_self_assessment_results!
+    load_employee_assessment_sections!
+
+    @percentage_employees_submitted = @assessment.employee_assessments.submitted.count / @assessment.num_of_respondents.to_f
+    @launch_date = @assessment.last_transition.created_at
+    @new_magic_link_url = new_magic_link_url(current_user.owner_of)
+    render 'dashboard/owners/employee_assessment_launched'
+  end
+
+  def employee_assessment_closed
+    load_self_assessment_results!
+    load_employee_assessment_sections!
+
+    render 'dashboard/owners/employee_assessment_closed'
+  end
+
+  def employee_assessment_processed
+    load_self_assessment_results!
+    load_employee_assessment_sections!
+    load_employee_assessment_results!
+
+    render 'dashboard/owners/employee_assessment_processed'
+  end
+
+  def load_employee_assessment_sections!
+    @employee_assessments_sections = Section.employee.where(organisation_type: @organisation.organisation_type).order(number: :asc)
+  end
+
+  def load_self_assessment_results!
     @self_assessments = @assessment.self_assessments.submitted
     @self_assessment_overview = SelfAssessmentOverview.new @self_assessments, @assessment
+  end
 
-    render 'dashboard/owners/self_assessment_closed' and return if @self_assessment_closed
-
-    @employee_assessment_launched = @assessment&.in_state? :employee_assessment_launched
-    @employee_assessments_sections = Section.employee.where(organisation_type: @organisation.organisation_type).order(number: :asc)
-
-    if @employee_assessment_launched
-      @percentage_employees_submitted = @assessment.employee_assessments.submitted.count / @assessment.num_of_respondents.to_f
-      @launch_date = @assessment.last_transition.created_at
-      @new_magic_link_url = new_magic_link_url(current_user.owner_of)
-    end
-
-    render 'dashboard/owners/employee_assessment_launched' and return if @employee_assessment_launched
-
-    @employee_assessment_closed = @assessment&.in_state? :employee_assessment_closed
-
+  def load_employee_assessment_results!
     @aggregated_answers = AggregatedAnswer.where(assessment_id: @assessment.id)
     @indicator_questions_overview = IndicatorQuestionsOverview.new @assessment
-    render 'dashboard/owners/employee_assessment_closed' and return if @employee_assessment_closed
+  end
 
-    @employee_assessment_processed = @assessment&.in_state? :employee_assessment_processed
-    render 'dashboard/owners/employee_assessment_processed' and return if @employee_assessment_processed
+  def handle_invalid_state!
+    Rollbar.error 'User in an invalid state', user: current_user
+    flash.now[:alert] = 'Sorry, your account is not valid, please contact support.'
+    render 'show'
+  end
+
+  def load_education_data!
+    @resources = Resource.sample('Education')
+    @self_assessments_sections = Section
+      .representative
+      .school
+      .order(number: :asc)
   end
 end

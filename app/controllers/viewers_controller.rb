@@ -1,7 +1,7 @@
 # Responsible creating viewers for an organisation.
 class ViewersController < ApplicationController
-  before_action :find_organisation!
-  before_action :find_current_viewers!
+  before_action :authenticate_user!, :find_organisation!,
+                :check_user_authorised!, :find_current_viewers!
 
   class DupeViewerError < StandardError; end
 
@@ -37,6 +37,13 @@ class ViewersController < ApplicationController
   end
 
   private
+
+  def check_user_authorised!
+    unless @organisation
+      flash[:alert] = 'You do not have permission to do that'
+      redirect_to :root
+    end
+  end
 
   def all_valid?
     addresses.all? do |e|
