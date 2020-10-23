@@ -417,7 +417,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
       it_should_behave_like 'filterable', 'Belief in Equal Opportunities', 'No'
     end
 
-    context "if the minimum granularity is over 2" do
+    context "if the minimum granularity is over 2", js: true do
       let!(:original_minimum_granularity) { Rails.configuration.minimum_granularity }
 
       before do
@@ -430,9 +430,8 @@ RSpec.describe 'Viewing employee results', type: :feature do
         Rails.configuration.minimum_granularity = original_minimum_granularity
       end
 
-      it "shows the filtered away the results page" do
-        expect(page).to have_content 'Filter results'
-        expect(page).to have_content 'No results matching those filters.'
+      it "doesn't allow you to filter" do
+        expect(page).to_not have_text 'Filter results'
       end
     end
   end
