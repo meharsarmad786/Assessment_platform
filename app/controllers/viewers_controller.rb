@@ -76,6 +76,7 @@ class ViewersController < ApplicationController
       end
 
       viewer.viewable_organisation_id = @organisation.id
+      viewer.otp_enabled = true
 
       if viewer.persisted?
         viewer.save!

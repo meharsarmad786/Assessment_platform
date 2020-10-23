@@ -36,6 +36,7 @@ class DashboardController < ApplicationController
     # ...and if they're not an org owner, but they are a viewer, show a
     # dashboard which lets them view results.
     if !current_user.owner_of && current_user.viewable_organisation
+      check_otp_secrets_setup! and return
       Rails.logger.info '[Dashboard] User looks like a viewer, rendering show'
       @organisation = current_user.viewable_organisation
       @assessment = @organisation.current_assessment
@@ -166,5 +167,16 @@ class DashboardController < ApplicationController
       .representative
       .school
       .order(number: :asc)
+  end
+
+  private
+
+  def check_otp_secrets_setup!
+    if current_user.viewable_organisation_id &&
+       current_user.otp_enabled &&
+       current_user.last_otp_at.nil?
+
+      redirect_to new_otp_secret_path
+    end
   end
 end
