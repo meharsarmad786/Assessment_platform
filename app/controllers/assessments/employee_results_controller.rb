@@ -17,32 +17,22 @@ class Assessments::EmployeeResultsController < ApplicationController
       return
     end
 
-    @filter_fields = AggregatedAnswer.filterable_attributes
     @locations = @assessment.organisation.locations
     @departments = @assessment.organisation.departments
+    @filter_fields = AggregatedAnswer.filterable_attributes
+    @aggregated_answers = AggregatedAnswer.where assessment_id: @assessment.id
 
-    # Build the filters
-    filters = { assessment_id: @assessment.id }
-    @filter_fields.each do |field|
-      filters[field] = params[field] if params[field].present?
+    @filtering_available = total > Rails.configuration.minimum_granularity
+
+    if @filtering_available
+      filters = {}
+      @filter_fields.each do |field|
+        filters[field] = params[field] if params[field].present?
+      end
+      @aggregated_answers = @aggregated_answer.where filters
     end
 
-    # Fetch the aggregrated answers
-    @aggregated_answers = AggregatedAnswer.where filters
     @indicator_questions_overview = IndicatorQuestionsOverview.new @assessment
-
-    # Stop the user filtering too granularly
-    unless @aggregated_answers.none?
-      # TODO: Now this is more permanent, this might need tidying up
-      question_id = @aggregated_answers.last.question_id
-      answers_for_question = @aggregated_answers.select do |agg_answer|
-        agg_answer.question_id == question_id
-      end
-      total = answers_for_question.sum(&:num_of_responses)
-      if total < Rails.configuration.minimum_granularity
-        @aggregated_answers = AggregatedAnswer.none
-      end
-    end
 
     # Fetch the sections
     @sections = Section.employee.where(
@@ -57,10 +47,10 @@ class Assessments::EmployeeResultsController < ApplicationController
 
     # Fetch SelfAssessmentOverview
     self_assessments = @assessment
-      .self_assessments
-      .submitted
-      .includes(:submission)
-      .where(submissions: filters)
+                       .self_assessments
+                       .submitted
+                       .includes(:submission)
+                       .where(submissions: filters)
 
     @self_assessment_overview = SelfAssessmentOverview.new(
       self_assessments, @assessment
@@ -71,6 +61,14 @@ class Assessments::EmployeeResultsController < ApplicationController
   end
 
   private
+
+  def total
+    question_id = @aggregated_answers.last.question_id
+    answers_for_question = @aggregated_answers.select do |agg_answer|
+      agg_answer.question_id == question_id
+    end
+    answers_for_question.sum(&:num_of_responses)
+  end
 
   def find_organisation!
     @organisation = current_user.owner_of || current_user.viewable_organisation
