@@ -29,7 +29,7 @@ class Assessments::EmployeeResultsController < ApplicationController
       @filter_fields.each do |field|
         filters[field] = params[field] if params[field].present?
       end
-      @aggregated_answers = @aggregated_answer.where filters
+      @aggregated_answers = @aggregated_answers.where filters
     end
 
     @indicator_questions_overview = IndicatorQuestionsOverview.new @assessment
