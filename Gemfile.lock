@@ -307,7 +307,7 @@ GEM
       actionpack (>= 4.0)
       activesupport (>= 4.0)
       sprockets (>= 3.0.0)
-    stackprof (0.2.15)
+    stackprof (0.2.16)
     statesman (7.4.0)
     stripe (5.28.0)
     temple (0.8.2)
