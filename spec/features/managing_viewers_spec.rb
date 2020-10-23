@@ -3,6 +3,7 @@ require 'rails_helper'
 RSpec.describe 'Managing organisation viewers', type: :feature do
   let!(:assessment) { create :assessment, :employee_assessment_launched }
   let!(:org) { assessment.organisation }
+  let(:password) { FFaker::Internet.password(20) }
 
   context 'with an organisation owner' do
     before do
@@ -24,9 +25,11 @@ RSpec.describe 'Managing organisation viewers', type: :feature do
           open_email(email)
           visit_in_email 'Follow this link'
           expect(page).to have_text 'Set your password'
-          fill_in 'user_password', with: 'password'
-          fill_in 'user_password_confirmation', with: 'password'
+          fill_in 'user_password', with: password
+          fill_in 'user_password_confirmation', with: password
           click_button 'Set my password'
+          # Make Capybara wait for the page to load...
+          expect(page).to have_text 'Upgrade your security'
           otp_secret = page.find('#otp_secret', visible: false).value
           totp = ROTP::TOTP.new(otp_secret)
           otp = totp.now
