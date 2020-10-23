@@ -2,9 +2,6 @@ require 'rails_helper'
 
 RSpec.describe 'Viewing dashboard as a viewer', type: :feature do
   let(:organisation) { create :organisation, :complete_with_info }
-  let!(:assessment) do
-    create :assessment, :self_assessment_launched, organisation: organisation
-  end
   let(:viewer) do
     create(
       :user,
@@ -14,15 +11,19 @@ RSpec.describe 'Viewing dashboard as a viewer', type: :feature do
     )
   end
 
-  it 'requires otp' do
+  it "shows a message if no assessment has been started" do
     sign_in viewer
     visit '/'
-    expect(page).to_not have_text 'Your Dashboard'
+    expect(page).to have_text 'no assessment'
   end
 
-  context 'with otp' do
+  context 'with an assessment' do
+    let!(:assessment) do
+      create :assessment, :self_assessment_launched, organisation: organisation
+    end
+
     before do
-      sign_in_and_otp viewer
+      sign_in viewer
       visit '/'
     end
 

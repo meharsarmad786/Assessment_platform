@@ -57,10 +57,10 @@ class Assessments::EmployeeResultsController < ApplicationController
 
     # Fetch SelfAssessmentOverview
     self_assessments = @assessment
-                       .self_assessments
-                       .submitted
-                       .includes(:submission)
-                       .where(submissions: filters)
+      .self_assessments
+      .submitted
+      .includes(:submission)
+      .where(submissions: filters)
 
     @self_assessment_overview = SelfAssessmentOverview.new(
       self_assessments, @assessment

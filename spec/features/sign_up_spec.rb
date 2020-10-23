@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.describe 'Signup', type: :feature do
   let(:email) { FFaker::Internet.email }
-  let(:password) { FFaker::Internet.password }
+  let(:password) { FFaker::Internet.password(15) }
   let(:organisation_name) { FFaker::Company.name }
 
   let(:mock_stripe_checkout) {
@@ -14,6 +14,19 @@ RSpec.describe 'Signup', type: :feature do
     visit '/users/sign_up'
     expect(page).to_not have_content "Before you can make payment we need to set up your organisation's account."
     expect(page).to have_content 'Ready to jump in?'
+  end
+
+  it "doesn't let me use a weak password" do
+    weedy_password = 'thegec'
+
+    visit '/users/sign_up?num_of_respondents=10&organisation_type=business'
+    fill_in 'organisation_name', with: organisation_name
+    fill_in 'user_email', with: email
+    fill_in 'user_password', with: weedy_password
+    fill_in 'user_password_confirmation', with: weedy_password
+    check('terms_and_privacy', allow_label_click: true)
+    click_button 'Send confirmation'
+    expect(page).to have_text 'Password not strong enough'
   end
 
   context 'as a business', js: true do

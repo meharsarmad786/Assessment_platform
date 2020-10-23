@@ -17,9 +17,9 @@ class Assessments::SelfAssessmentResultsController < ApplicationController
     if params[:locations].present?
       ids = params[:locations]
       @self_assessments = @self_assessments
-                          .includes(:submission)
-                          .where(submissions: { location_id: ids })
-      @locations = @locations.select {|location| ids.include? location.id.to_s }
+        .includes(:submission)
+        .where(submissions: { location_id: ids })
+      @locations = @locations.select { |location| ids.include? location.id.to_s }
     end
 
     @self_assessment_overview = SelfAssessmentOverview.new(

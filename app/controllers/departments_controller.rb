@@ -44,7 +44,11 @@ class DepartmentsController < ApplicationController
       @organisation.departments = @departments
     end
 
-    redirect_to new_assessment_representative_path(@organisation.assessments.last)
+    if @organisation.has_locations
+      redirect_to new_assessment_representative_path(@organisation.assessments.last)
+    else
+      redirect_to assessment_path(@assessment)
+    end
   rescue StandardError => e
     flash[:alert] = e.message
     redirect_to new_department_url

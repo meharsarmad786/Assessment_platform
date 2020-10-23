@@ -1,10 +1,10 @@
 %div
-  - if @show_employee_assessment
+  - if @assessment&.in_state?(:employee_assessment_processed)
     = render 'dashboard/widgets/employee_assessment_results'
   - else
     = render 'dashboard/widgets/employee_assessment_launched/results_sample'
 
-  - if @self_assessments.any?
+  - if @self_assessments&.any?
     = render 'dashboard/widgets/self_assessment_results'
   - else
     = render 'dashboard/widgets/results_sample'

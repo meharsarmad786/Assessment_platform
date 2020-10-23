@@ -53,7 +53,11 @@ Rails.application.configure do
   # Prepend all log lines with the following tags.
   config.log_tags = [ :request_id ]
 
-  config.cache_store = :memory_store
+  if ENV["DISABLE_CACHING"]
+    config.cache_store = :null_store
+  else
+    config.cache_store = :memory_store
+  end
 
   # Use a real queuing backend for Active Job (and separate queues per environment).
   # config.active_job.queue_adapter     = :resque
@@ -129,7 +133,9 @@ Rails.application.configure do
 
   # In production environments, you can use production Stripe keys by
   # setting an environment variable (to 'live')
-  config.stripe_environment = ENV['STRIPE_ENVIRONMENT'].presence&.to_sym || :test
+  config.stripe_environment = ENV['STRIPE_ENVIRONMENT'].presence&.to_sym || :uat
+
+  config.stripe_tax_rate_id = ENV['STRIPE_TAX_RATE_ID']
 
   if ENV['ROLLBAR_ENV'] == 'staging'
     # EdgeScan perform automated security scans from these IP addresses.

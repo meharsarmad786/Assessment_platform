@@ -106,8 +106,6 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
       click_link 'Add'
       fill_in placeholder: "e.g. Marketing", currently_with: "", with: 'Sales'
       click_button 'Continue'
-      page.find('#test-representatives-no').click
-      click_button 'Final check'
       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
       expect(page).to have_content 'Finance'
       expect(page).to have_content 'Sales'
@@ -122,8 +120,6 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
       expect(page).to have_text("You've provided multiple departments with the same name.")
       first("input[placeholder='e.g. Marketing']").fill_in with: 'Sales'
       click_button 'Continue'
-      page.find('#test-representatives-no').click
-      click_button 'Final check'
       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
       expect(page).to have_text('Finance').once
       expect(page).to have_text('Sales').once
@@ -132,20 +128,16 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
     it 'I can edit a department name' do
       fill_in placeholder: "e.g. Marketing", with: 'Finance'
       click_button 'Continue'
-      page.find('#test-representatives-no').click
-      click_button 'Final check'
       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
       expect(page).to have_content 'Finance'
       click_link 'Edit'
       fill_in placeholder: "e.g. Marketing", with: 'Sales'
       click_button 'Continue'
-      page.find('#test-representatives-no').click
-      click_button 'Final check'
       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
       expect(page).to have_content 'Sales'
     end
 
-    it "I am told if I don't provied any locations" do
+    it "I am told if I don't provide any departments" do
       expect(page).to have_content "First let's add the different departments that you'd like to be able to view separately in your results."
       click_button 'Continue'
       expect(page).to have_content "You wanted to view the results by department, but you haven't added any departments here."
@@ -157,16 +149,12 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
       click_link 'Add'
       fill_in placeholder: "e.g. Marketing", currently_with: "", with: 'Sales'
       click_button 'Continue'
-      page.find('#test-representatives-no').click
-      click_button 'Final check'
       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
       expect(page).to have_content 'Finance'
       expect(page).to have_content 'Sales'
       click_link 'Edit'
       first(:link, 'Delete').click
       click_button 'Continue'
-      page.find('#test-representatives-no').click
-      click_button 'Final check'
       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
       expect(page).to_not have_content 'Finance'
       expect(page).to have_content 'Sales'

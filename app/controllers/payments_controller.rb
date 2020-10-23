@@ -19,18 +19,25 @@ class PaymentsController < ApplicationController
       cost = Rails.configuration.fixed_school_price
     end
 
+    line_item = {
+      price_data: {
+        currency: 'gbp',
+        product_data: {
+          name: 'Membership',
+        },
+        unit_amount: cost,
+      },
+      quantity: 1,
+    }
+
+    # Add tax, if defined.
+    if Rails.configuration.stripe_tax_rate_id
+      line_item[:dynamic_tax_rates] = [ Rails.configuration.stripe_tax_rate_id ]
+    end
+
     session = Stripe::Checkout::Session.create(
       payment_method_types: ['card'],
-      line_items: [{
-        price_data: {
-          currency: 'gbp',
-          product_data: {
-            name: 'Membership',
-          },
-          unit_amount: cost,
-        },
-        quantity: 1,
-      }],
+      line_items: [ line_item ],
       mode: 'payment',
       customer_email: current_user.email,
       success_url: success_payments_url,

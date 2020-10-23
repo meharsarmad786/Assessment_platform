@@ -22,7 +22,7 @@ class ViewersController < ApplicationController
     end
 
     emails_to_send.each(&:deliver_now)
-    redirect_to root_path, notice: 'Viewers successfully updated!'
+    redirect_to edit_user_registration_path, notice: 'Viewers successfully updated!'
   rescue DupeViewerError => e
     message = "Error adding viewer for organisation #{@organisation.id}: "\
               "#{e.message}"
