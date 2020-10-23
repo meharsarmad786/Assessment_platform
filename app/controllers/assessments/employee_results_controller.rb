@@ -22,7 +22,7 @@ class Assessments::EmployeeResultsController < ApplicationController
     @filter_fields = AggregatedAnswer.filterable_attributes
     @aggregated_answers = AggregatedAnswer.where assessment_id: @assessment.id
 
-    @filtering_available = total > Rails.configuration.minimum_granularity
+    @filtering_available = total >= Rails.configuration.minimum_granularity
 
     if @filtering_available
       filters = {}
