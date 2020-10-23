@@ -1,0 +1,72 @@
+require 'rails_helper'
+
+RSpec.describe 'Viewing dashboard as a viewer', type: :feature do
+  let(:organisation) { create :organisation, :complete_with_info }
+  let(:viewer) do
+    create :user, :confirmed, viewable_organisation_id: organisation.id
+  end
+
+  it "shows a message if no assessment has been started" do
+    sign_in viewer
+    visit '/'
+    expect(page).to have_text 'no assessment'
+  end
+
+  context 'with an assessment' do
+    let!(:assessment) do
+      create :assessment, :self_assessment_launched, organisation: organisation
+    end
+
+    before do
+      sign_in viewer
+      visit '/'
+    end
+
+    context 'before the self assessment is complete' do
+      it 'doesnt break' do
+        expect(page).to have_text 'Your results will appear here once you have '\
+                                  'closed the assessments'
+        expect(page).to have_text 'Your results will appear here once you have '\
+                                  'completed your assessments'
+      end
+    end
+
+    context 'when a self assessment is complete' do
+      let!(:self_assessment) { create :self_assessment }
+      let!(:submission) do
+        create :submission,
+               :submitted,
+               result: self_assessment,
+               assessment: assessment,
+               result_type: 'SelfAssessment'
+      end
+      let!(:answer) { create :answer, :progress, submission: submission }
+
+      before do
+        answer.submission.update submitted_at: Time.now
+        assessment.transition_to! :self_assessment_closed
+        visit '/'
+      end
+
+      it 'shows the self assessment and the employee assessment placeholder' do
+        expect(page).to have_text 'Your results will appear here once you have '\
+                                  'closed the assessments'
+        expect(page).to have_text 'Here are your Self Assessment results'
+      end
+
+      context 'when employee results are processed' do
+        before do
+          assessment.transition_to! :employee_assessment_launched
+          assessment.transition_to! :employee_assessment_closed
+          assessment.transition_to! :employee_assessment_processed
+          visit '/'
+        end
+
+        it 'shows the self assessment and the employee assessment' do
+          expect(page).to have_text 'Here are your employee results'
+          expect(page).to have_text 'Here are your Self Assessment results'
+        end
+      end
+    end
+  end
+end

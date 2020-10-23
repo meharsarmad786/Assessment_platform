@@ -3,11 +3,8 @@ class ResourcesController < ApplicationController
   before_action :authenticate_user!, :find_organisation!, :ensure_paid!
 
   def index
-    if @organisation.business?
-      @resources = Resource.all('Business')
-    else
-      @resources = Resource.all('Education')
-    end
+    resource_type = @organisation.school? ? 'Education' : 'Business'
+    @resources = Resource.all resource_type
   end
 
   def show
@@ -20,18 +17,18 @@ class ResourcesController < ApplicationController
   private
 
   def find_organisation!
-    @organisation = current_user.owner_of
+    @organisation = current_user.owner_of || current_user.viewable_organisation
 
     unless @organisation
-      redirect_to root_path, alert: 'You must be signed in as an organisation owner to view resources'
-      return
+      redirect_to root_path, alert: 'You must be signed in as an organisation '\
+                                    'owner to view resources'
     end
   end
 
   def ensure_paid!
     if @organisation.current_assessment.in_state? :unpaid
-      redirect_to root_path, alert: 'You need to finish setting up your assessment to view resources'
-      return
+      redirect_to root_path, alert: 'You need to finish setting up your '\
+                                    'assessment to view resources'
     end
   end
 end

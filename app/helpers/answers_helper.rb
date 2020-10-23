@@ -1,5 +1,4 @@
 module AnswersHelper
-
   COLOUR_MAPPING = {
     yes: 'green',
     in_progress: 'orange',
@@ -14,11 +13,11 @@ module AnswersHelper
   def colour_for_tick_bar(percentage)
     case percentage
     when 0..33
-      'bg-gradient-red'
+      'bg-gradient-light-purple text-black'
     when 33..66
-      'bg-gradient-orange'
+      'bg-gradient-mid-purple text-black'
     when 66..100
-      'bg-gradient-green'
+      'bg-gradient-purple text-white'
     end
   end
 end

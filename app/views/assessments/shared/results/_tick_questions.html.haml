@@ -4,8 +4,10 @@
       %div{class: 'w-2/5'}
       - questions.each do |question|
         -# Max 3 questions, based on these widths.
-        %div.text-xs.md:text-base.mx-2.text-center.leading-tight.mb-2{class: 'w-1/5'}= question.title
-
+        .flex.flex-col.items-center.text-xs.md:text-base.mx-2.text-center.leading-tight.mb-2{class: 'w-1/5'}
+          .question-number.mb-4.min-w-5.h-5.md:w-8.md:h-8.rounded-full.text-xs.md:text-sm.border-1.border-grey.border.flex.items-center.justify-center.font-number
+            #{question.section.number}.#{question.number}
+          = question.title
     - questions.first.options.each_with_index do |option, index|
       .flex.py-1{class: "#{index > 0 ? 'border-solid border-t' : ''}"}
         .text-xs.md:text-base{class: 'w-2/5'}= option
