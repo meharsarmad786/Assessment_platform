@@ -417,7 +417,33 @@ RSpec.describe 'Viewing employee results', type: :feature do
       it_should_behave_like 'filterable', 'Belief in Equal Opportunities', 'No'
     end
 
-    context "if the minimum granularity is over 2" do
+    context 'if the minimum granularity is 2', js: true do
+      let!(:original_minimum_granularity) { Rails.configuration.minimum_granularity }
+      before do
+        Rails.configuration.minimum_granularity = 2
+        close_assessment!
+        visit "/assessments/#{assessment.id}/employee_results"
+      end
+
+      after do
+        Rails.configuration.minimum_granularity = original_minimum_granularity
+      end
+
+      it 'returns empty results after filtering, because you are filtering too fine-grained' do
+        # Apply a filter.
+        click_button 'Filter results'
+        click_button 'Gender'
+        check 'Woman'
+        within ('.modal') do
+          click_button 'Filter results'
+        end
+
+        expect(page).to have_text 'Filter Results'
+        expect(page).to have_text 'No results matching those filters.'
+      end
+    end
+
+    context "if the minimum granularity is over 2", js: true do
       let!(:original_minimum_granularity) { Rails.configuration.minimum_granularity }
 
       before do
@@ -430,9 +456,11 @@ RSpec.describe 'Viewing employee results', type: :feature do
         Rails.configuration.minimum_granularity = original_minimum_granularity
       end
 
-      it "shows the filtered away the results page" do
-        expect(page).to have_content 'Filter results'
-        expect(page).to have_content 'No results matching those filters.'
+      it "doesn't allow you to filter" do
+        expect(page).to_not have_text 'Filter results'
+        # But still shows you the results; we had a regression
+        # where we also stopped showing the results, oops.
+        expect(page).to have_text employee_answer3.question.section.title
       end
     end
   end

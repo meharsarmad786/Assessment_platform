@@ -9,7 +9,8 @@
         = link_to 'Manage viewers', viewers_path, class: 'button black capitalize text-xs lg:text-sm', aria: { label: 'Manage viewers' }
       - if @filter_fields.any? { |field| params[field].present? }
         = link_to 'Clear filters', assessment_employee_results_path(@assessment.id), class: 'button black capitalize text-xs lg:text-sm mr-1'
-      = button_tag 'Filter results', data: {action: 'click->filters#toggleFilterModal' }, class: 'button black capitalize text-xs lg:text-sm ', aria: { label: 'Filter results' }
+      - if @filtering_available
+        = button_tag 'Filter results', data: {action: 'click->filters#toggleFilterModal' }, class: 'button black capitalize text-xs lg:text-sm ', aria: { label: 'Filter results' }
 
   - if @aggregated_answers.none?
     .text-base.md:text-3xl.mb-0.md:my-16 No results matching those filters.
