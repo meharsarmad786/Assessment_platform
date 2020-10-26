@@ -31,14 +31,14 @@ class Assessments::EmployeeResultsController < ApplicationController
         filters[field] = params[field] if params[field].present?
       end
       @aggregated_answers = @aggregated_answers.where filters
+
+      # Check again that they've not found the needle in the haystack
+      if @aggregated_answers.any? && total < Rails.configuration.minimum_granularity
+        @aggregated_answers = AggregatedAnswer.none
+      end
     end
 
     @indicator_questions_overview = IndicatorQuestionsOverview.new @assessment
-
-    # Check again that they've not found the needle in the haystack
-    if @aggregated_answers.any? && total < Rails.configuration.minimum_granularity
-      @aggregated_answers = AggregatedAnswer.none
-    end
 
     # Fetch the sections
     @sections = Section.employee.where(
@@ -53,10 +53,10 @@ class Assessments::EmployeeResultsController < ApplicationController
 
     # Fetch SelfAssessmentOverview
     self_assessments = @assessment
-                       .self_assessments
-                       .submitted
-                       .includes(:submission)
-                       .where(submissions: filters)
+      .self_assessments
+      .submitted
+      .includes(:submission)
+      .where(submissions: filters)
 
     @self_assessment_overview = SelfAssessmentOverview.new(
       self_assessments, @assessment
