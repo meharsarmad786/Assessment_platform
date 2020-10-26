@@ -458,6 +458,9 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
       it "doesn't allow you to filter" do
         expect(page).to_not have_text 'Filter results'
+        # But still shows you the results; we had a regression
+        # where we also stopped showing the results, oops.
+        expect(page).to have_text employee_answer3.question.section.title
       end
     end
   end
