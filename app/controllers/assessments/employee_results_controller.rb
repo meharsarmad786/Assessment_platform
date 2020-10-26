@@ -22,6 +22,7 @@ class Assessments::EmployeeResultsController < ApplicationController
     @filter_fields = AggregatedAnswer.filterable_attributes
     @aggregated_answers = AggregatedAnswer.where assessment_id: @assessment.id
 
+    # Check that there are enough results to even allow filtering.
     @filtering_available = total >= Rails.configuration.minimum_granularity
 
     if @filtering_available
@@ -33,6 +34,11 @@ class Assessments::EmployeeResultsController < ApplicationController
     end
 
     @indicator_questions_overview = IndicatorQuestionsOverview.new @assessment
+
+    # Check again that they've not found the needle in the haystack
+    if @aggregated_answers.any? && total < Rails.configuration.minimum_granularity
+      @aggregated_answers = AggregatedAnswer.none
+    end
 
     # Fetch the sections
     @sections = Section.employee.where(

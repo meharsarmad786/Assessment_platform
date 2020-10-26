@@ -417,6 +417,32 @@ RSpec.describe 'Viewing employee results', type: :feature do
       it_should_behave_like 'filterable', 'Belief in Equal Opportunities', 'No'
     end
 
+    context 'if the minimum granularity is 2', js: true do
+      let!(:original_minimum_granularity) { Rails.configuration.minimum_granularity }
+      before do
+        Rails.configuration.minimum_granularity = 2
+        close_assessment!
+        visit "/assessments/#{assessment.id}/employee_results"
+      end
+
+      after do
+        Rails.configuration.minimum_granularity = original_minimum_granularity
+      end
+
+      it 'returns empty results after filtering, because you are filtering too fine-grained' do
+        # Apply a filter.
+        click_button 'Filter results'
+        click_button 'Gender'
+        check 'Woman'
+        within ('.modal') do
+          click_button 'Filter results'
+        end
+
+        expect(page).to have_text 'Filter Results'
+        expect(page).to have_text 'No results matching those filters.'
+      end
+    end
+
     context "if the minimum granularity is over 2", js: true do
       let!(:original_minimum_granularity) { Rails.configuration.minimum_granularity }
 
