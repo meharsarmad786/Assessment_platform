@@ -2,7 +2,7 @@ class User < ApplicationRecord
   # Include default devise modules. Others available are:
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
   devise :invitable, :database_authenticatable, :registerable, :trackable,
-         :recoverable, :rememberable, :validatable, :confirmable
+         :recoverable, :rememberable, :validatable, :confirmable, :zxcvbnable
 
   has_many :self_assessments, dependent: :destroy
 
@@ -18,6 +18,11 @@ class User < ApplicationRecord
     inverse_of: :representative,
     foreign_key: :representative_id
 
+  belongs_to :viewable_organisation,
+             optional: true,
+             class_name: 'Organisation',
+             foreign_key: :viewable_organisation_id
+
   # Use this to enable certain features for devs (like rack-mini-profiler)
   def developer?
     email.ends_with?('@pixielabs.io')
@@ -32,7 +37,7 @@ class User < ApplicationRecord
       organisation.representatives.none? && owner_of == organisation
   end
 
-  # last_otp_at only accurate to 30 seconds.
+  # last_otp_at only accurate to 30 seconds.
   def last_otp_was_at_sign_in?
     last_otp_at >= current_sign_in_at.to_i - 30
   end

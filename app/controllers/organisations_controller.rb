@@ -6,7 +6,7 @@ class OrganisationsController < ApplicationController
   before_action :ensure_assessment_is_paid!
 
   # For organisation owners this is a chance to tell us a bit about their
-  # organisation and some other information (e.g. whether they are female led).
+  # organisation and some other information (e.g. whether they are female led).
   def edit
     if @organisation.business?
       @industries = Industry.names

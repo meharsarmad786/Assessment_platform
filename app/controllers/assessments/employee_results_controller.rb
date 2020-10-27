@@ -11,40 +11,45 @@ class Assessments::EmployeeResultsController < ApplicationController
   def index
     # Redirect the user if their employees have not responded.
     if @assessment.employee_assessments.none?
-      flash[:alert] = "You cannot view the assessment results. No employees have responded yet."
+      flash[:alert] = 'You cannot view the assessment results. No employees '\
+                      'have responded yet.'
       redirect_to root_path
       return
     end
 
-    @filter_fields = AggregatedAnswer.filterable_attributes
     @locations = @assessment.organisation.locations
     @departments = @assessment.organisation.departments
+    @filter_fields = AggregatedAnswer.filterable_attributes
+    @aggregated_answers = AggregatedAnswer.where assessment_id: @assessment.id
 
-    # Build the filters
-    filters = { assessment_id: @assessment.id }
-    @filter_fields.each do |field|
-      filters[field] = params[field] if params[field].present?
+    # Check that there are enough results to even allow filtering.
+    @filtering_available = total >= Rails.configuration.minimum_granularity
+
+    if @filtering_available
+      filters = {}
+      @filter_fields.each do |field|
+        filters[field] = params[field] if params[field].present?
+      end
+      @aggregated_answers = @aggregated_answers.where filters
+
+      # Check again that they've not found the needle in the haystack
+      if @aggregated_answers.any? && total < Rails.configuration.minimum_granularity
+        @aggregated_answers = AggregatedAnswer.none
+      end
     end
 
-    # Fetch the aggregrated answers
-    @aggregated_answers = AggregatedAnswer.where filters
     @indicator_questions_overview = IndicatorQuestionsOverview.new @assessment
 
-    # Stop the user filtering too granularly
-    unless @aggregated_answers.none?
-      # TODO: Now this is more permanent, this might need tidying up
-      question_id = @aggregated_answers.last.question_id
-      answers_for_question = @aggregated_answers.select { |agg_answer| agg_answer.question_id == question_id }
-      total = answers_for_question.sum { |agg_answer| agg_answer.num_of_responses }
-      @aggregated_answers = AggregatedAnswer.none if total < Rails.configuration.minimum_granularity
-    end
-
     # Fetch the sections
-    @sections = Section.employee.where(organisation_type: @organisation.organisation_type)
+    @sections = Section.employee.where(
+      organisation_type: @organisation.organisation_type
+    )
 
     # Check for Location filters when fetching self-assessments
     filters = { assessment_id: @assessment.id }
-    filters[:location_id] = params["location_id"] if params["location_id"].present?
+    if params['location_id'].present?
+      filters[:location_id] = params['location_id']
+    end
 
     # Fetch SelfAssessmentOverview
     self_assessments = @assessment
@@ -52,21 +57,31 @@ class Assessments::EmployeeResultsController < ApplicationController
       .submitted
       .includes(:submission)
       .where(submissions: filters)
-    @self_assessment_overview = SelfAssessmentOverview.new self_assessments, @assessment
-    
-    if @organisation.school?
-      @resources = Resource.all('Education')
-    else
-      @resources = Resource.all('Business')
-    end
-    
+
+    @self_assessment_overview = SelfAssessmentOverview.new(
+      self_assessments, @assessment
+    )
+
+    resource_type = @organisation.school? ? 'Education' : 'Business'
+    @resources = Resource.all resource_type
   end
 
   private
+
+  def total
+    question_id = @aggregated_answers.last.question_id
+    answers_for_question = @aggregated_answers.select do |agg_answer|
+      agg_answer.question_id == question_id
+    end
+    answers_for_question.sum(&:num_of_responses)
+  end
+
   def find_organisation!
-    @organisation = current_user.owner_of
+    @organisation = current_user.owner_of || current_user.viewable_organisation
+
     unless @organisation
-      flash[:alert] = 'You must be signed in as the owner of an organisation in order to view assessment results'
+      flash[:alert] = 'You must be signed in as the owner of an organisation '\
+                      'in order to view assessment results'
       redirect_to root_path
     end
   end
@@ -76,9 +91,7 @@ class Assessments::EmployeeResultsController < ApplicationController
   end
 
   def silence_logs
-    puts "Supressing noisy SQL logs..."
-    ActiveRecord::Base.logger.silence do
-      yield
-    end
+    logger.debug 'Supressing noisy SQL logs...'
+    ActiveRecord::Base.logger.silence { yield }
   end
 end

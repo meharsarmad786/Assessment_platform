@@ -126,8 +126,9 @@ RSpec.feature "Adding representatives to an assessment", type: :feature , js: tr
         open_email(email)
         visit_in_email 'Follow this link'
         expect(page).to have_content 'Set your password'
-        fill_in 'user_password', with: 'password'
-        fill_in 'user_password_confirmation', with: 'password'
+        password = FFaker::Internet.password(15)
+        fill_in 'user_password', with: password
+        fill_in 'user_password_confirmation', with: password
         click_button 'Set my password'
         expect(page).to have_content "Your Dashboard"
         expect(page).to have_content "#{location.name} Self Assessment"
@@ -160,8 +161,9 @@ RSpec.feature "Adding representatives to an assessment", type: :feature , js: tr
         open_email(email, with_subject: "GEC Self Assessment for #{location.name}")
         visit_in_email 'Follow this link'
         expect(page).to have_content 'Set your password'
-        fill_in 'user_password', with: 'password'
-        fill_in 'user_password_confirmation', with: 'password'
+        password = FFaker::Internet.password(15)
+        fill_in 'user_password', with: password
+        fill_in 'user_password_confirmation', with: password
         click_button 'Set my password'
         expect(page).to have_content "Your Dashboard"
         expect(page).to have_content "#{location.name} Self Assessment"
@@ -169,7 +171,7 @@ RSpec.feature "Adding representatives to an assessment", type: :feature , js: tr
         open_email(email, with_subject: "GEC Self Assessment for #{second_location.name}")
         visit_in_email 'Follow this link'
         fill_in 'user_email', with: email
-        fill_in 'user_password', with: 'password'
+        fill_in 'user_password', with: password
         click_button 'Sign in'
         expect(page).to have_content "Your Dashboard"
         expect(page).to have_content "#{location.name} Self Assessment"

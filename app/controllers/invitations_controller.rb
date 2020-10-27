@@ -13,4 +13,12 @@ class InvitationsController < Devise::InvitationsController
       redirect_to new_user_session_path 
     end
   end
+
+  def after_accept_path_for(resource)
+    if resource.viewable_organisation_id && resource.otp_enabled
+      return new_otp_secret_path
+    end
+
+    super
+  end
 end

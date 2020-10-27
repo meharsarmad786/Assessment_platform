@@ -51,8 +51,8 @@ This question is asking if, at your organisation, comments like this would be in
 A gender stereotype is a widely held but fixed and oversimplified image or idea of a gender. E.g. ""women can't handle pressure as they become emotional"" or ""men are born leaders because it comes more naturally to them"". ",,,,5838087,5838123,,This section indicates employees experience related to gender (i.e. unfair treatment)
 3,Leadership & Values,Thinking about leadership and values at this organisation,2,employee,business,1,Gender equality (or similar e.g. Diversity/Inclusion) is one of the values of this organisation.,likert,,"This organisation has a set of values, one of which is gender equality (or similar e.g. Diversity/ Inclusion). ",,x,,5838103,5809280,5815496,
 3,Leadership & Values,Thinking about leadership and values at this organisation,2,employee,business,2,Diversity is valued at this organisation.,likert,,I believe that this organisation understands and values diversity. ,,,x,5809280,5838103,5815496,
-3,Leadership & Values,Thinking about leadership and values at this organisation,2,employee,business,3,The leadership of this organisation work hard to embody its gender equal values.,likert,,I feel that the leadership of this organisation make a significant effort to personally exemplify its gender equal values.,,x,,5838130,5809280,,
-3,Leadership & Values,Thinking about leadership and values at this organisation,2,employee,business,4,"I would describe the leadership of this organisation is ""diverse"".",likert,,"Diversity is difference - not just visible external characteristics (like gender, race, ethnicity, religious dress) but also in ways of thinking, background, education and perspective. ",,,,5815496,5815497,5838130,
+3,Leadership & Values,Thinking about leadership and values at this organisation,2,employee,business,3,The leadership of this organisation works hard to embody its gender equal values.,likert,,I feel that the leadership of this organisation make a significant effort to personally exemplify its gender equal values.,,x,,5838130,5809280,,
+3,Leadership & Values,Thinking about leadership and values at this organisation,2,employee,business,4,"I would describe the leadership of this organisation as ""diverse"".",likert,,"Diversity is difference - not just visible external characteristics (like gender, race, ethnicity, religious dress) but also in ways of thinking, background, education and perspective. ",,,,5815496,5815497,5838130,
 3,Leadership & Values,Thinking about leadership and values at this organisation,2,employee,business,5,I think that this organisation has a gender pay gap at board/senior leadership level.,likert,,You don't need to know the senior leadership level gender pay gap at your organisation to answer this - this is about what you believe.  ,x,,,5838081,5838103,5809280,
 3,Leadership & Values,Thinking about leadership and values at this organisation,2,employee,business,6,I believe that this organisation is working on closing any gender pay gap at board/senior leadership level.,likert,,You don't need to know the senior leadership level gender pay gap at your organisation to answer this - this is about what you believe.  ,,,,5838081,5838103,5809280,
 3,Leadership & Values,Thinking about leadership and values at this organisation,2,employee,business,7,The leadership of this organisation take tangible actions to create an inclusive workplace.,likert,,"Inclusion is feeling a sense of belonging, ""Being inclusive"" is invoking a feeling of belonging in others. ",,,,5815496,5838130,5809280,
@@ -186,14 +186,14 @@ Phased retirement","Tick all the types of flexible working that suit you. You ca
 This questionnaire is completely anonymous - so this is not a flexible working request. 
 
 This is a good opportunity to let your organisation know which types of flexible working might appeal to you.",,,x,5838125,,,
-8,Flexible Working,Thinking about flexible working at this organisation ,1,employee,business,6,What do you think this organisation needs to improve to support flexible working?,tick,"Job sharing
-Working from home
-Part time
-Compressed hours
-Flexi time
-Annualised hours
-Staggered hours
-Phased retirement","What do you think this organisation could address or improve in order to better support flexible working?
+8,Flexible Working,Thinking about flexible working at this organisation ,1,employee,business,6,What do you think this organisation needs to improve to support flexible working?,tick,"No improvements necessary
+Manager attitudes towards flexible working
+Culture
+Senior leaders taking up flexible working
+Use of technology
+Ways of working
+The clients/ customers you work with
+Something else","What do you think this organisation could address or improve in order to better support flexible working?
 
 More to say? Consider leaving a comment on this question for your organisation. ",,,x,5838125,,,
 8,Flexible Working,Thinking about flexible working at this organisation ,1,employee,business,7,I understand how to make a flexible working request.,likert,,I understand the process I'd need to go through in order to request flexible working.,,,,5838125,,,

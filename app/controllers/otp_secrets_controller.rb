@@ -3,7 +3,7 @@ class OtpSecretsController < ApplicationController
   skip_before_action :authenticate_with_otp!
 
   def new
-    @organisation_type = current_user.owner_of.organisation_type
+    @organisation_type = organisation.organisation_type
 
     @otp_secret = ROTP::Base32.random
     totp = ROTP::TOTP.new(
@@ -37,7 +37,7 @@ class OtpSecretsController < ApplicationController
       )
     else
       # We need this to render :new
-      @organisation_type = current_user.owner_of.organisation_type
+      @organisation_type = organisation.organisation_type
 
       flash.now[:alert] = 'The code you provided was invalid, please try again.'
       @qr_code = RQRCode::QRCode
@@ -54,12 +54,15 @@ class OtpSecretsController < ApplicationController
   # go to the custom filters part of the signup journey (Assessments#edit), or if
   # it's a school go straight to the final check (Assessments#show).
   def after_create_path
-    assessment = current_user.owner_of.current_assessment
+    return root_path if current_user.viewable_organisation
 
-    if current_user.owner_of.business?
-      edit_assessment_path(assessment)
-    else
-      assessment_path(assessment)
-    end
+    assessment = organisation.current_assessment
+    return edit_assessment_path(assessment) if organisation.business?
+
+    assessment_path(assessment)
+  end
+
+  def organisation
+    @organisation ||= current_user.owner_of || current_user.viewable_organisation
   end
 end

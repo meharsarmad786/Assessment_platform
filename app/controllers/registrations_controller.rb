@@ -26,6 +26,7 @@ class RegistrationsController < Devise::RegistrationsController
   def create
     @num_of_respondents = params[:num_of_respondents].to_i
     @organisation_type = params[:organisation_type]
+    @organisation_name = params[:organisation_name]
 
     ActiveRecord::Base.transaction do
       # A lot of the code below has been lifted out of Devise.
