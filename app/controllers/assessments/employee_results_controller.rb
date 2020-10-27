@@ -87,7 +87,7 @@ class Assessments::EmployeeResultsController < ApplicationController
   end
 
   def silence_logs
-    puts 'Supressing noisy SQL logs...'
+    logger.debug 'Supressing noisy SQL logs...'
     ActiveRecord::Base.logger.silence { yield }
   end
 end
