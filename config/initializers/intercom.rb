@@ -15,9 +15,11 @@ IntercomRails.config do |config|
   # == Enabled Environments
   # Which environments is auto inclusion of the Javascript enabled for
   #
+  # Just enable it in production.
+  #
   # Sure, I'm just re-using ROLLBAR_ENV here - it returns 'staging' in staging
   # and 'production' in production.
-  envs = ENV['ROLLBAR_ENV'] == 'staging' ? [] : ['development', 'production']
+  envs = ENV['ROLLBAR_ENV'] == 'production' ? ['production'] : []
   config.enabled_environments = envs
 
   # == Current user method/variable
