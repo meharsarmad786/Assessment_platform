@@ -1,5 +1,6 @@
 # Responsible for directing owners to and receiving them from Stripe Checkout.
 class PaymentsController < ApplicationController
+  before_action :authenticate_user!, except: :success_webhook
   before_action :find_assessment, except: :success_webhook
   skip_before_action :verify_authenticity_token, only: :success_webhook
   skip_before_action :authenticate_with_balrog!, only: :success_webhook if ENV["BALROG"]
