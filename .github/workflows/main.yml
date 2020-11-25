@@ -68,7 +68,7 @@ jobs:
         yarn install
 
     - name: Run tests
-      uses: percy/exec-action@v0.3.0
+      uses: percy/exec-action@v0.3.1
       with:
         command: bundle exec rspec
       env:
