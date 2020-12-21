@@ -43,7 +43,7 @@ class Assessments::EmployeeResultsController < ApplicationController
     # Fetch the sections
     @sections = Section.employee.where(
       organisation_type: @organisation.organisation_type
-    )
+    ).order(number: :asc)
 
     # Check for Location filters when fetching self-assessments
     filters = { assessment_id: @assessment.id }
