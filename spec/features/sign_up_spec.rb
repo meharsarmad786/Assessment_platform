@@ -39,10 +39,10 @@ RSpec.describe 'Signup', type: :feature do
       expect(page).to have_content 'How much will Membership cost?'
       fill_in 'num_of_respondents', with: 12
       click_link 'Calculate'
-      expect(page).to have_content '306'
+      expect(page).to have_content '336'
       fill_in 'num_of_respondents', with: 14_999
       click_link 'Calculate'
-      expect(page).to have_content '44997'
+      expect(page).to have_content '44998'
       click_button 'Continue'
       expect(page).to have_content 'Great!'
     end
