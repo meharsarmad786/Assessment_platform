@@ -99,7 +99,7 @@ RSpec.describe 'Signup', type: :feature do
             click_on(class: 'Header-BusinessLink')
           end
 
-          it 'accepts payment through stripe Checkout portal' do
+          xit 'accepts payment through stripe Checkout portal' do
             expect(page).to have_content('To begin your assessment, we need to take payment.')
             click_button 'Make Payment'
             expect(page).to have_css("#ProductSummary-totalAmount", text: "£#{expected_price}", wait: 15 )

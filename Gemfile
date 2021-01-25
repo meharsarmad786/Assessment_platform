@@ -121,6 +121,9 @@ end
 group :production do
   # APM and DB monitoring
   gem 'scout_apm'
+
+  # Timeout slow requests
+  gem 'rack-timeout'
 end
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
