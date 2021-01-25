@@ -20,6 +20,10 @@ default: &default
   # For details on connection pooling, see Rails configuration guide
   # https://guides.rubyonrails.org/configuring.html#database-pooling
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  <% if ENV["PSQL_STATEMENT_TIMEOUT"].present? %>
+  variables:
+    statement_timeout: <%= ENV["PSQL_STATEMENT_TIMEOUT"] %>
+  <% end %>
 
 development:
   <<: *default
