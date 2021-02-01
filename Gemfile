@@ -122,8 +122,9 @@ group :production do
   # APM and DB monitoring
   gem 'scout_apm'
 
-  # Timeout slow requests
-  gem 'rack-timeout'
+  # Timeout slow requests. Require rack/timeout/base so we can insert it
+  # ourselves in config/initializers/rack_timeout.rb
+  gem "rack-timeout", require: "rack/timeout/base"
 end
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
