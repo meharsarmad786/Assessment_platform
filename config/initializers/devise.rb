@@ -4,8 +4,8 @@
 # Many of these configuration options can be set straight in your model.
 Devise.setup do |config|
   # Not quite as strict password requirements as default.
-  # 3 = 'Mostly unguessable'
-  config.min_password_score = 3
+  # The score must be between 0 and 4. The lower the number the less secure.
+  config.min_password_score = 2
 
   # The secret key used by Devise. Devise uses this key to generate
   # random tokens. Changing this key will render invalid all existing
