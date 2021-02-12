@@ -1,0 +1,8 @@
+- content_for :page_header_right do
+  = link_to 'Sign out of Admin', destroy_admin_session_path, method: :delete, class: 'button bg-black text-white my-0'
+
+
+- content_for :content do
+  = yield
+
+= render template: "layouts/application"

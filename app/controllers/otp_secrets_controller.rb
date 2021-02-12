@@ -1,16 +1,18 @@
-# Manages setting up 2FA for admins.
+# Manages setting up 2FA.
 class OtpSecretsController < ApplicationController
   skip_before_action :authenticate_with_otp!
 
   def new
-    @organisation_type = organisation.organisation_type
+    unless admin_signed_in?
+      @organisation_type = organisation.organisation_type
+    end
 
     @otp_secret = ROTP::Base32.random
     totp = ROTP::TOTP.new(
       @otp_secret, issuer: 'The GEC'
     )
     @qr_code = RQRCode::QRCode
-      .new(totp.provisioning_uri(current_user.email))
+      .new(totp.provisioning_uri(current_resource.email))
       .as_svg(module_size: 3)
   end
 
@@ -28,7 +30,7 @@ class OtpSecretsController < ApplicationController
       # NOTE: last_otp_at is only precise to 30 seconds. We need greater
       # precision because we compare last_otp_at to current_sign_in_at elsewhere.
       # This is why I've used `Time.now.to_i`.
-      current_user.update(
+      current_resource.update(
         otp_secret: @otp_secret, last_otp_at: Time.now.to_i
       )
       redirect_to(
@@ -37,7 +39,9 @@ class OtpSecretsController < ApplicationController
       )
     else
       # We need this to render :new
-      @organisation_type = organisation.organisation_type
+      unless admin_signed_in?
+        @organisation_type = organisation.organisation_type
+      end
 
       flash.now[:alert] = 'The code you provided was invalid, please try again.'
       @qr_code = RQRCode::QRCode
@@ -54,6 +58,8 @@ class OtpSecretsController < ApplicationController
   # go to the custom filters part of the signup journey (Assessments#edit), or if
   # it's a school go straight to the final check (Assessments#show).
   def after_create_path
+    return admins_users_path if admin_signed_in?
+
     return root_path if current_user.viewable_organisation
 
     assessment = organisation.current_assessment
@@ -64,5 +70,9 @@ class OtpSecretsController < ApplicationController
 
   def organisation
     @organisation ||= current_user.owner_of || current_user.viewable_organisation
+  end
+
+  def current_resource
+    current_user || current_admin
   end
 end

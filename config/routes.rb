@@ -100,6 +100,12 @@ Rails.application.routes.draw do
 
   resources :otp_secrets, only: [:new, :create]
 
+  devise_for :admins, controllers: {
+    sessions: 'admins/sessions'
+  }
+
+  get '/admins/users', to: 'admins/users#index'
+
   # Use Balrog for Sidekiq. This clashes _slightly_ with our staging/PR app
   # use of Balrog, they share the same password. There's not really a way
   # around this for the time being.

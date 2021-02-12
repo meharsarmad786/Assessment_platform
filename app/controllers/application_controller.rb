@@ -1,7 +1,7 @@
 class ApplicationController < ActionController::Base
   before_action :authenticate_with_balrog! if ENV["BALROG"]
   before_action :authenticate_with_otp!
-  protect_from_forgery
+  protect_from_forgery prepend: true
 
   # Show rack-mini-profiler in review apps, or in any app if the current user is
   # a developer
@@ -16,7 +16,9 @@ class ApplicationController < ActionController::Base
   # Ask a user to input a one-time password, if they have them enabled (i.e. if
   # they are an admin) and haven't entered one in a while.
   def authenticate_with_otp!
-    redirect_to one_time_password_path if current_user&.should_sign_in_with_2fa?
+    if current_user&.should_sign_in_with_2fa? || current_admin&.should_sign_in_with_2fa?
+      redirect_to one_time_password_path
+    end
   end
 
   # TODO: Might want to move all this employee stuff into a file.
