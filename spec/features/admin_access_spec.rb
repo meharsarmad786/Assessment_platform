@@ -1,7 +1,8 @@
 require 'rails_helper'
 
 RSpec.feature "Admin access", type: :feature do
-  let!(:user) { FactoryBot.create :user }
+  let!(:user) { FactoryBot.create :user, email: 'jonathan@example.com' }
+  let!(:user2) { FactoryBot.create :user, email: 'lizzie@example.com' }
 
   context 'signing in as an admin' do
     let!(:admin) { FactoryBot.create :admin, :peviously_signed_in }
@@ -13,6 +14,15 @@ RSpec.feature "Admin access", type: :feature do
 
     it 'shows you a list of users' do
       expect(page).to have_content user.email
+    end
+
+    it 'list of users can be filterd' do
+      expect(page).to have_content user.email
+      expect(page).to have_content user2.email
+      fill_in 'q', with: 'lizzie'
+      click_button 'Search'
+      expect(page).to_not have_content user.email
+      expect(page).to have_content user2.email
     end
   end
 
