@@ -20,3 +20,4 @@
           %td.p-1= user.representative_for&.map(&:name)&.join(", ")
           %td.p-1
             %button.button.bg-green.text-white Impersonate
+  = paginate @users

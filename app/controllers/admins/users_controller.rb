@@ -9,5 +9,7 @@ class Admins::UsersController < ApplicationController
     if params[:q].present?
       @users = @users.where("email LIKE ?", "%#{params[:q]}%")
     end
+
+    @users = @users.page(params[:page])
   end
 end
