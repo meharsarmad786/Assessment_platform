@@ -27,10 +27,16 @@ class DashboardController < ApplicationController
     # If they're not an org owner, but they are a rep, show a 'show' dashboard
     # which lets them complete their self assessments
     if !current_user.owner_of && current_user.representative_for.any?
-      Rails.logger.info "[Dashboard] User looks like a rep, rendering show"
       @self_assessment_locations = current_user.incomplete_self_assessments
-      render 'representatives'
-      return
+      if @self_assessment_locations.none? && !current_user.viewable_organisation
+        Rails.logger.info "[Dashboard] User looks like a rep but has no incomplete self assessments nor can view an organisation, rendering empty page"
+        render 'representatives'
+        return
+      elsif @self_assessment_locations.any? 
+        Rails.logger.info "[Dashboard] User looks like a rep and has assessments to complete, rendering show"
+        render 'representatives'
+        return
+      end # This will fall through to viewer, below.
     end
 
     # ...and if they're not an org owner, but they are a viewer, show a
