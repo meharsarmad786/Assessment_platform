@@ -66,6 +66,20 @@ RSpec.describe 'Viewing dashboard as a viewer', type: :feature do
           expect(page).to have_text 'Here are your Self Assessment results'
         end
 
+        context 'when the self-assessment was for a location the viewer represents' do
+          let(:location) { create :location, organisation: organisation, representative: viewer }
+          before do
+            self_assessment.update! user: viewer
+            submission.update! location: location
+          end
+
+          # Catching a regression where reps that are viewers couldn't see the results
+          it 'shows the results still' do
+            visit '/'
+            expect(page).to have_text 'Here are your Self Assessment results'
+          end
+        end
+
         context 'when employee results are processed' do
           before do
             assessment.transition_to! :employee_assessment_launched
