@@ -20,7 +20,7 @@ RSpec.feature "Admin access", type: :feature do
       expect(page).to have_content 'You are in Admin mode.'
     end
 
-    it 'list of users can be filterd' do
+    it 'list of users can be filtered' do
       expect(page).to have_content user.email
       expect(page).to have_content user2.email
       fill_in 'q', with: 'lizzie'
@@ -55,6 +55,12 @@ RSpec.feature "Admin access", type: :feature do
         expect(page).to_not have_content "You (#{admin.email}) are signed in as #{user3.email}"
         expect(page).to have_content user.email
         expect(page).to have_content user2.email
+      end
+
+      it 'the admins cannot view the admin page while impersonating a user' do
+        find("a[href='#{impersonate_user_path(user3)}']").click
+        visit admins_users_path
+        expect(page).to have_content 'You cannot visit the Admin page while impersonating a User.'
       end
     end
   end
