@@ -7,7 +7,7 @@ class Location < ApplicationRecord
   has_many :submissions, dependent: :destroy
 
   has_one :self_assessment_submission, 
-    ->(location) { location.submissions.where(result_type: 'SelfAssessment') },
+    -> { where(result_type: 'SelfAssessment') },
     class_name: 'Submission'
 
   def has_temp_representative?
