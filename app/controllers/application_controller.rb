@@ -17,7 +17,7 @@ class ApplicationController < ActionController::Base
   # they are an admin) and haven't entered one in a while.
   def authenticate_with_otp!
     # If there is a current_admin, we assume the Admin is impersonating the user.
-    return if current_admin
+    return if admin_signed_in?
 
     if current_user&.should_sign_in_with_2fa?
       redirect_to one_time_password_path

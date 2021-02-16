@@ -38,8 +38,8 @@ class OtpSecretsController < ApplicationController
         notice: 'Successfully configured two-factor authentication for your account'
       )
     else
-      # We need this to render :new
       unless admin_signed_in?
+        # We need this to render :new
         @organisation_type = organisation.organisation_type
       end
 
