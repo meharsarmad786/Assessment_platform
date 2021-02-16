@@ -1,6 +1,6 @@
 # Module to contain common routes between Admins::SessionsController
 # and SessionsController.
-module OtpRoutes
+module Otp::AuthenticationRoutes
   # Show the one time password page to users who have 2FA.
   def one_time_password
     redirect_to new_user_session_path and return unless current_resource

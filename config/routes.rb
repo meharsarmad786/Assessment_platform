@@ -105,9 +105,13 @@ Rails.application.routes.draw do
   }
 
   scope :admins do
-    get '/users', to: 'admins/users#index', as: :admins_users
     post '/users/:id/impersonate', to: 'admins/users#impersonate', as: :impersonate_user
     post '/users/:id/stop_impersonating', to: 'admins/users#stop_impersonating', as: :stop_impersonating_user
+  end
+
+  namespace :admins do
+    get '/users', to: 'users#index', as: :users
+    resources :otp_secrets, only: [:new, :create]
   end
 
   devise_scope :admin do

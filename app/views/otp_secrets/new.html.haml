@@ -1,6 +1,5 @@
 .max-w-lg.lg:max-w-xl.mx-auto.text-center
-  - unless admin_signed_in?
-    = render "assessments/#{@organisation_type}_signup_header", current_step: 1
+  = render "assessments/#{@organisation_type}_signup_header", current_step: 1
 
   %h1.title.text-xl.md:text-2xl.lg:text-3xl Upgrade your security
   %p
