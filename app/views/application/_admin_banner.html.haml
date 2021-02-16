@@ -1,10 +1,9 @@
 - if admin_signed_in?
-  .bg-purple-dark.min-h-20.py-4
-    .flex.flex-col.justify-center.items-center.font-medium.text-white
+  .flex.flex-col.justify-center.items-center.font-medium.text-white
+    %div
+      = I18n.t('admin_access.banner_title')
+    - if user_signed_in? && admin_signed_in?
       %div
-        You are in Admin mode.
-      - if user_signed_in? && admin_signed_in?
-        %div
-          = "You (#{current_admin.email}) are signed in as #{current_user.email}"
-        %div
-          = link_to "Stop impersonating user", stop_impersonating_user_path(current_user), method: :post, class: 'text-yellow-dark underline'
+        = I18n.t('admin_access.impersonating_message', admin: current_admin.email, user: current_user.email)
+      %div
+        = link_to I18n.t('admin_access.stop_impersonating_user'), stop_impersonating_user_path(current_user), method: :post, class: 'text-yellow-dark underline'

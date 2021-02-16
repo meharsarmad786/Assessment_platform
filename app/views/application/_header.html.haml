@@ -1,6 +1,5 @@
 %header.fixed.w-full.z-20
-  = render 'application/admin_banner'
-  .bg-white.shadow-header.py-6.md:py-5.lg:py-6.md:px-4
+  .shadow-header.py-6.md:py-5.lg:py-6.md:px-4{ class: "#{admin_signed_in? ? 'bg-purple-dark' : 'bg-white' }" }
     .container.flex.justify-between.items-center
       .flex
         .mr-3.md:mr-8
@@ -10,8 +9,9 @@
           .self-end
             %h1.text-sm.md:text-xl.lg:text-2xl.font-bold.leading-none.capitalize.w-28.md:w-40.lg:w-48
               = yield(:page_title)
+      = render 'application/admin_banner'
 
-      - if content_for? :page_header_right
-        %div
+      %div
+        - if content_for? :page_header_right
           = yield :page_header_right
 

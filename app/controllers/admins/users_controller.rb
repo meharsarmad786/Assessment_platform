@@ -6,6 +6,11 @@ class Admins::UsersController < Admins::BaseController
   layout "admins"
 
   def index
+    if user_signed_in?
+      flash[:alert] = I18n.t('admin_access.user_signed_in')
+      redirect_to root_path
+    end
+
     @users = User.all
 
     if params[:q].present?
