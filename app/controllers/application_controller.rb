@@ -1,4 +1,5 @@
 class ApplicationController < ActionController::Base
+  skip_after_action :intercom_rails_auto_include if admin_signed_in?
   before_action :authenticate_with_balrog! if ENV["BALROG"]
   before_action :authenticate_with_otp!
   protect_from_forgery prepend: true
