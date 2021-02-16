@@ -1,7 +1,7 @@
 # Manages setting up 2FA.
-class Admins::OtpSecretsController < ApplicationController
+class Admins::OtpSecretsController < Admins::BaseController
   include ::Otp::SetUpRoutes
-  skip_before_action :authenticate_with_otp!
+  before_action :authenticate_admin!
 
   private
 
