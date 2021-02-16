@@ -18,6 +18,7 @@
           %td.p-1= user.owner_of ? "Owner" : "Representative"
           %td.p-1= user.owner_of&.name
           %td.p-1= user.representative_for&.map(&:name)&.join(", ")
-          %td.p-1
-            %button.button.bg-green.text-white Impersonate
+          %td.p-1.flex.justify-end
+            .button.bg-green.text-white
+              = link_to 'Impersonate', impersonate_user_path(user), method: :post
   = paginate @users

@@ -1,0 +1,10 @@
+- if admin_signed_in?
+  .bg-purple-dark.min-h-20.py-4
+    .flex.flex-col.justify-center.items-center.font-medium.text-white
+      %div
+        You are in Admin mode.
+      - if user_signed_in? && admin_signed_in?
+        %div
+          = "You (#{current_admin.email}) are signed in as #{current_user.email}"
+        %div
+          = link_to "Stop impersonating user", stop_impersonating_user_path(current_user), method: :post, class: 'text-yellow-dark underline'

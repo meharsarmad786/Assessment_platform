@@ -104,7 +104,16 @@ Rails.application.routes.draw do
     sessions: 'admins/sessions'
   }
 
-  get '/admins/users', to: 'admins/users#index'
+  scope :admins do
+    get '/users', to: 'admins/users#index', as: :admins_users
+    post '/users/:id/impersonate', to: 'admins/users#impersonate', as: :impersonate_user
+    post '/users/:id/stop_impersonating', to: 'admins/users#stop_impersonating', as: :stop_impersonating_user
+  end
+
+  devise_scope :admin do
+    get '/admins/one_time_password', to: 'admins/sessions#one_time_password'
+    post '/admins/one_time_password', to: 'admins/sessions#sign_in_with_one_time_password'
+  end
 
   # Use Balrog for Sidekiq. This clashes _slightly_ with our staging/PR app
   # use of Balrog, they share the same password. There's not really a way

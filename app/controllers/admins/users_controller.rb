@@ -1,6 +1,8 @@
-# Responsible showing a list of Users.
-class Admins::UsersController < ApplicationController
+# Controller responsible for allowing Admins to impersonate Users
+class Admins::UsersController < Admins::BaseController
   before_action :authenticate_admin!
+  before_action :authenticate_with_otp!
+
   layout "admins"
 
   def index
@@ -11,5 +13,17 @@ class Admins::UsersController < ApplicationController
     end
 
     @users = @users.page(params[:page])
+  end
+
+  def impersonate
+    user = User.find(params[:id])
+    sign_in user
+    redirect_to root_path
+  end
+
+  def stop_impersonating
+    user = User.find(params[:id])
+    sign_out user
+    redirect_to admins_users_path
   end
 end
