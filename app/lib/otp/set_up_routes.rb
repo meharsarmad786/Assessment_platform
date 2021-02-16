@@ -1,4 +1,4 @@
-# Module to contain common routes Admin::OtpSecretsController
+# Module to contain common routes between Admin::OtpSecretsController
 # and OtpSecretsController.
 module Otp::SetUpRoutes
   def new

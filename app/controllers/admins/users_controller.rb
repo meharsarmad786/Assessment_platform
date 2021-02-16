@@ -20,12 +20,14 @@ class Admins::UsersController < Admins::BaseController
     @users = @users.page(params[:page])
   end
 
+  # Allows an Admin is impersonate a User
   def impersonate
     user = User.find(params[:id])
     sign_in user
     redirect_to root_path
   end
 
+  # Allows an Admin to stop impersonating a User
   def stop_impersonating
     user = User.find(params[:id])
     sign_out user
