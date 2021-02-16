@@ -29,7 +29,7 @@ class User < ApplicationRecord
   end
 
   def incomplete_self_assessments
-    representative_for.includes(:submissions).where(submissions: {submitted_at: nil})
+    representative_for.includes(:self_assessment_submission).where(submissions: {submitted_at: nil})
   end
 
   def can_complete_self_assessment_for?(organisation)
