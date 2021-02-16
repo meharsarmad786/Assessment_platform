@@ -1,5 +1,4 @@
 class ApplicationController < ActionController::Base
-  skip_after_action :intercom_rails_auto_include if admin_signed_in?
   before_action :authenticate_with_balrog! if ENV["BALROG"]
   before_action :authenticate_with_otp!
   protect_from_forgery prepend: true
@@ -67,6 +66,12 @@ class ApplicationController < ActionController::Base
     if current_employee
       current_employee.organisation
     end
+  end
+
+  # intercom_rails_auto_include is called by the intercom gem, but we don't
+  # want to call the callback if the requests are from an admin.
+  def intercom_rails_auto_include
+    super if admin_signed_in?
   end
 
   def ensure_assessment_is_paid!
