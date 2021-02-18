@@ -50,3 +50,6 @@ dump.rdb
 
 # Headless testing downloads this
 /GEC Downloadable Assets.zip
+
+# Jalada uses direnv & asdf
+/.envrc

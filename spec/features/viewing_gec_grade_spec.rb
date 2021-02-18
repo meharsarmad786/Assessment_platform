@@ -33,7 +33,7 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
 
       it 'the dashboard shows the Membership widget' do
         expect(page).to_not have_content('Your GEC mark will appear here')
-        expect(page).to have_content('You can now display your GEC Membership Mark for 2020')
+        expect(page).to have_content("You can now display your GEC Membership Mark for #{Date.today.year}")
       end
 
       it 'the user can visit the Mark information page and download assets' do
@@ -53,7 +53,7 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
 
       it 'the dashboard shows the Membership widget' do
         expect(page).to_not have_content('Your GEC Mark will appear here')
-        expect(page).to have_content('You can now display your GEC Membership Mark for 2020')
+        expect(page).to have_content("You can now display your GEC Membership Mark for #{Date.today.year}")
       end
 
       it 'the user can visit the Mark information page and download assets' do
@@ -80,8 +80,8 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
         end
   
         it 'the dashboard shows the GEC DISTINCTION widget' do
-          expect(page).to_not have_content('You can now display your GEC Membership Mark for 2020')
-          expect(page).to have_content('You have been awarded a DISTINCTION for 2020')
+          expect(page).to_not have_content("You can now display your GEC Membership Mark for #{Date.today.year}")
+          expect(page).to have_content("You have been awarded a DISTINCTION for #{Date.today.year}")
         end
 
         it 'the user can visit the Mark information page and download assets' do
@@ -112,8 +112,8 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
         end
   
         it 'the dashboard shows the GEC MERIT widget' do
-          expect(page).to_not have_content('You can now display your GEC Membership Mark for 2020')
-          expect(page).to have_content('You have been awarded a MERIT for 2020')
+          expect(page).to_not have_content("You can now display your GEC Membership Mark for #{Date.today.year}")
+          expect(page).to have_content("You have been awarded a MERIT for #{Date.today.year}")
         end
 
         it 'the user can visit the Mark information page and download assets' do
@@ -143,8 +143,8 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
         end
   
         it 'the dashboard shows the GEC PASS widget' do
-          expect(page).to_not have_content('You can now display your GEC Membership Mark for 2020')
-          expect(page).to have_content('You have been awarded a PASS for 2020')
+          expect(page).to_not have_content("You can now display your GEC Membership Mark for #{Date.today.year}")
+          expect(page).to have_content("You have been awarded a PASS for #{Date.today.year}")
         end
 
         it 'the user can visit the Mark information page and download assets' do
@@ -171,7 +171,7 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
         end
   
         it 'the dashboard shows the Membership widget' do
-          expect(page).to have_content('You can now display your GEC Membership Mark for 2020')
+          expect(page).to have_content("You can now display your GEC Membership Mark for #{Date.today.year}")
         end
 
         it 'the user can visit the Mark information page and download assets' do
