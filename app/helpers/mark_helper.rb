@@ -31,10 +31,10 @@ module MarkHelper
   # Returns the award text on the mark widget.
   def mark_award_text_for(assessment)
     unless assessment.grade
-      return 'You can now display your GEC Membership Mark for 2020'
+      return "You can now display your GEC Membership Mark for #{Date.today.year}"
     end
 
-    "You have been awarded a #{assessment.grade.upcase} for 2020"
+    "You have been awarded a #{assessment.grade.upcase} for #{Date.today.year}"
   end
 
   # Returns the award text colour on the mark widget.
