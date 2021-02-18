@@ -38,7 +38,7 @@ module Otp::SetUpRoutes
 
       flash.now[:alert] = 'The code you provided was invalid, please try again.'
       @qr_code = RQRCode::QRCode
-        .new(totp.provisioning_uri(current_user.email))
+        .new(totp.provisioning_uri(current_resource.email))
         .as_svg(module_size: 3)
       render :new
     end

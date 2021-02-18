@@ -89,5 +89,26 @@ RSpec.feature "Admin access", type: :feature do
 
       expect(page).to have_content user.email
     end
+
+    it 'the admin is prompted again if they fail to setup their OTP correctly' do
+      fill_in 'admin_email', with: admin.email
+      fill_in 'admin_password', with: admin.password
+      click_button 'Log in'
+
+      expect(page).to have_content 'Set up an OTP for your Admin account'
+
+      fill_in :otp_attempt, with: 'Not a OTP'
+      click_button 'Submit'
+
+      expect(page).to have_content 'Set up an OTP for your Admin account'
+
+      otp_secret = page.find('#otp_secret', visible: false).value
+      totp = ROTP::TOTP.new(otp_secret)
+      otp = totp.now
+      fill_in :otp_attempt, with: otp
+      click_button 'Submit'
+
+      expect(page).to have_content user.email
+    end
   end
 end
