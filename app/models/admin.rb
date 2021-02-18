@@ -1,8 +1,7 @@
 class Admin < ApplicationRecord
   # Include default devise modules. Others available are:
   # :confirmable, :lockable, :timeoutable and :omniauthable
-  devise :database_authenticatable, :registerable, :trackable,
-         :recoverable, :rememberable, :validatable
+  devise :database_authenticatable, :trackable, :rememberable, :validatable
 
   # last_otp_at only accurate to 30 seconds.
   def last_otp_was_at_sign_in?
