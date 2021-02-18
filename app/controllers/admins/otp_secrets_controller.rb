@@ -2,7 +2,7 @@
 class Admins::OtpSecretsController < Admins::BaseController
   include ::Otp::SetUpRoutes
   before_action :authenticate_admin!
-
+  layout 'application'
   private
 
   def after_create_path
