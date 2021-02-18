@@ -28,6 +28,16 @@ data) you can also bootstrap your DB:
 rake bootstrap
 ```
 
+## Creating an admin user
+
+Admins can impersonate representatives and organisation owners allowing them
+to snoop on the state of an assessment.
+
+To create an admin, locally or in production, run
+```
+rake setup:create_admin
+```
+
 ## Deploying to a phresh environment
 
 1. Create a new Heroku app in the assessment-platform pipeline
