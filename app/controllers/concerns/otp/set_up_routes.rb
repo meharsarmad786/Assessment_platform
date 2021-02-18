@@ -1,6 +1,8 @@
 # Module to contain common routes between Admin::OtpSecretsController
 # and OtpSecretsController.
 module Otp::SetUpRoutes
+  extend ActiveSupport::Concern
+
   def new
     @otp_secret = ROTP::Base32.random
     totp = ROTP::TOTP.new(
