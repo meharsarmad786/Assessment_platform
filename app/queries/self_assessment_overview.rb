@@ -3,9 +3,26 @@
 # ActiveRecord::Relation).	
 class SelfAssessmentOverview	
 
-  def initialize(self_assessments, assessment)	
+  def initialize(self_assessments, assessment)
     @self_assessments = self_assessments	
     @assessment = assessment
+
+    # Precalculate a matrix of <location, question> tuples for this
+    # self assessment. It's our biggest cause of N+1.
+    #
+    # Ideally you'd pass these in as they were already calculated somewhere
+    # but I'm hotfixing this and two queries is better than 200.
+    locations = @assessment.organisation.locations
+    Rails.logger.info "Preloading <location, question, chosen_option> tuples..."
+    @location_questions = locations.each_with_object({}) do |location, lacc|
+      values = ProgressValue.
+        includes(:answer => [:submission, :question]).
+        where(submissions: {id: location.self_assessment_submission})
+
+      lacc[location.id] = values.each_with_object({}) do |value, qacc|
+        qacc[value.answer.question.id] = value.chosen_option
+      end
+    end
   end
 
   # Number of people that answered `chosen_option` for a question	
@@ -89,13 +106,10 @@ class SelfAssessmentOverview
 
   # Takes a self assessment question and a location and returns the selected
   # option.
+  #
+  # This used to do a simple find, so I'm not doing any error checking
   def question_response_for_location(location, question)
-    ProgressValue.find(
-      location.self_assessment_submission
-        .answers
-        .find_by(question_id: question.id)
-        .answer_value_id
-    ).chosen_option
+    @location_questions[location.id][question.id]
   end
 
   # Takes a **Employee** Section and returns the combined score for
