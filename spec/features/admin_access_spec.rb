@@ -110,5 +110,18 @@ RSpec.feature "Admin access", type: :feature do
 
       expect(page).to have_content user.email
     end
+
+    it 'the admin cannot skip past the OTP setup' do
+      fill_in 'admin_email', with: admin.email
+      fill_in 'admin_password', with: admin.password
+      click_button 'Log in'
+
+      expect(page).to have_content 'Set up an OTP for your Admin account'
+
+      visit admins_users_path
+
+      expect(page).to have_content 'Set up an OTP for your Admin account'
+      expect(page).to have_current_path new_admins_otp_secret_path
+    end
   end
 end

@@ -42,6 +42,11 @@ module Otp::AuthenticationRoutes
       # Re-use Devise's successful sign-in notice
       redirect_to root_path, notice: I18n.t('devise.sessions.signed_in')
     else
+      if admin_signed_in?
+        redirect_to admins_one_time_password_path, alert: 'The code you provided was invalid!'
+        return
+      end
+
       redirect_to one_time_password_path, alert: 'The code you provided was invalid!'
     end
   end

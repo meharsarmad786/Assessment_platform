@@ -4,6 +4,10 @@ class Admins::BaseController < ActionController::Base
   protect_from_forgery
 
   def authenticate_with_otp!
+    if current_admin.last_otp_at.nil?
+      redirect_to new_admins_otp_secret_path
+    end
+
     if current_admin&.should_sign_in_with_2fa?
       redirect_to admins_one_time_password_path
     end
