@@ -100,6 +100,29 @@ Rails.application.routes.draw do
 
   resources :otp_secrets, only: [:new, :create]
 
+  get '/admin', to: redirect('/admins/users')
+  # NOTE: This route is just for Cat.
+  get '/god', to: redirect('/admins/users')
+
+  devise_for :admins, controllers: {
+    sessions: 'admins/sessions'
+  }
+
+  scope :admins do
+    post '/users/:id/impersonate', to: 'admins/users#impersonate', as: :impersonate_user
+    post '/users/:id/stop_impersonating', to: 'admins/users#stop_impersonating', as: :stop_impersonating_user
+  end
+
+  namespace :admins do
+    get '/users', to: 'users#index', as: :users
+    resources :otp_secrets, only: [:new, :create]
+  end
+
+  devise_scope :admin do
+    get '/admins/one_time_password', to: 'admins/sessions#one_time_password'
+    post '/admins/one_time_password', to: 'admins/sessions#sign_in_with_one_time_password'
+  end
+
   # Use Balrog for Sidekiq. This clashes _slightly_ with our staging/PR app
   # use of Balrog, they share the same password. There's not really a way
   # around this for the time being.

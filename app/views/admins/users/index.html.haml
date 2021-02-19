@@ -1,0 +1,24 @@
+%form{method: 'GET', action: admins_users_path}
+  .w-full.mb-5
+    %input.bg-white.rounded-lg.text-purple-dark.p-2.ml-2{class: 'w-1/2', name: 'q', type: 'search', placeholder: 'Search for a user by email', value: params[:q]}
+    %button.button.bg-black.text-white.ml-5 Search
+.bg-white.border.rounded-lg.p-5
+  %table.table-auto.w-full.divide-y-4.divide-solid
+    %thead
+      %tr.font-bold.text-xl
+        %td Email:
+        %td Position:
+        %td Organisation:
+        %td Location:
+        %td
+    %tbody.divide-y-4.divide-solid
+      - @users.each do |user|
+        %tr
+          %td.p-1= user.email
+          %td.p-1= user.owner_of ? "Owner" : "Representative"
+          %td.p-1= user.owner_of&.name
+          %td.p-1= user.representative_for&.map(&:name)&.join(", ")
+          %td.p-1.flex.justify-end
+            .button.bg-green.text-white
+              = link_to 'Impersonate', impersonate_user_path(user), method: :post
+  = paginate @users
