@@ -2,6 +2,7 @@
 class OtpSecretsController < ApplicationController
   include ::Otp::SetUpRoutes
   skip_before_action :authenticate_with_otp!
+  before_action :authenticate_user!
 
   def new
     @organisation_type = organisation.organisation_type
