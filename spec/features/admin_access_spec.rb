@@ -46,6 +46,20 @@ RSpec.feature "Admin access", type: :feature do
         expect(page).to have_link("Launch Assessment", href: href )
       end
 
+      it 'the banner changes based on context' do
+        visit root_path
+        expect(page).to have_content 'You are in Admin mode.'
+        click_link 'Visit the admin users page'
+        find("a[href='#{impersonate_user_path(user3)}']").click
+        expect(page).to have_content "You (#{admin.email}) are signed in as #{user3.email}"
+        href = launch_employee_assessments_assessment_path(user3.owner_of.current_assessment)
+        expect(page).to have_link("Launch Assessment", href: href )
+        click_link 'Stop impersonating this user'
+        expect(page).to_not have_content 'Visit the admin users page'
+        expect(page).to_not have_content "You (#{admin.email}) are signed in as #{user3.email}"
+        expect(current_path).to eq admins_users_path
+      end
+
       it 'the admin can stop impersonating a user' do
         find("a[href='#{impersonate_user_path(user3)}']").click
         expect(page).to have_content 'You are in Admin mode.'
