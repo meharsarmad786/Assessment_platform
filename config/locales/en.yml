@@ -142,4 +142,5 @@ en:
     impersonating_message: "You (%{admin}) are signed in as %{user}"
     stop_impersonating_user: Stop impersonating this user
     user_signed_in: You cannot visit the Admin page while impersonating a User.
-    visit_admin_users : Visit the admin users page
+    visit_admin_users : Manage users
+    sign_out: Sign out of admin

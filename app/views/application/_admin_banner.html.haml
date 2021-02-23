@@ -12,3 +12,4 @@
         - unless current_page? admins_users_path
           %div
             = link_to I18n.t('admin_access.visit_admin_users'), admins_users_path, class: 'text-yellow-dark underline'
+            = link_to t('admin_access.sign_out'), destroy_admin_session_path, method: :delete, class: 'text-yellow-dark underline'

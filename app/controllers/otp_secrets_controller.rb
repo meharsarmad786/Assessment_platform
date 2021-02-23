@@ -17,7 +17,6 @@ class OtpSecretsController < ApplicationController
     super
   end
 
-
   private
 
   # Decide where to go once 2FA is enabled. If the assessment is a business,
