@@ -2,14 +2,14 @@
   .sticky.top-0.bg-purple-dark.flex.items-center.h-10
     .container.flex.justify-between.items-center.font-medium.text-white
       %div
-        = I18n.t('admin_access.banner_title')
+        = t('admin_access.banner_title')
       - if user_signed_in?
         %div
-          = I18n.t('admin_access.impersonating_message', admin: current_admin.email, user: current_user.email)
+          = t('admin_access.impersonating_message', admin: current_admin.email, user: current_user.email)
         %div
-          = link_to I18n.t('admin_access.stop_impersonating_user'), stop_impersonating_user_path(current_user), method: :post, class: 'text-yellow-dark underline'
+          = link_to t('admin_access.stop_impersonating_user'), stop_impersonating_user_path(current_user), method: :post, class: 'text-yellow-dark underline'
       - else
         - unless current_page? admins_users_path
           %div
-            = link_to I18n.t('admin_access.visit_admin_users'), admins_users_path, class: 'text-yellow-dark underline'
+            = link_to t('admin_access.visit_admin_users'), admins_users_path, class: 'text-yellow-dark underline'
             = link_to t('admin_access.sign_out'), destroy_admin_session_path, method: :delete, class: 'text-yellow-dark underline'
