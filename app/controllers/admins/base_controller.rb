@@ -1,5 +1,7 @@
 # Contains helper methods used in the Admin controllers
 class Admins::BaseController < ActionController::Base
+  # intercom_rails_auto_include is a built in before action in the intercom gem.
+  # We want to skip it for admins.
   skip_after_action :intercom_rails_auto_include
   protect_from_forgery
 
