@@ -39,7 +39,7 @@ RSpec.feature "Admin access", type: :feature do
       end
 
       it 'the admin can impersonate users' do
-        find("a[href='#{impersonate_user_path(user3)}']").click
+        click_link(href: impersonate_user_path(user3))
         expect(page).to have_content 'You are in Admin mode.'
         expect(page).to have_content "You (#{admin.email}) are signed in as #{user3.email}"
         href = launch_employee_assessments_assessment_path(user3.owner_of.current_assessment)
@@ -49,22 +49,22 @@ RSpec.feature "Admin access", type: :feature do
       it 'the banner changes based on context' do
         visit root_path
         expect(page).to have_content 'You are in Admin mode.'
-        click_link 'Visit the admin users page'
-        find("a[href='#{impersonate_user_path(user3)}']").click
+        click_link 'Manage users'
+        click_link(href: impersonate_user_path(user3))
         expect(page).to have_content "You (#{admin.email}) are signed in as #{user3.email}"
         href = launch_employee_assessments_assessment_path(user3.owner_of.current_assessment)
         expect(page).to have_link("Launch Assessment", href: href )
         click_link 'Stop impersonating this user'
-        expect(page).to_not have_content 'Visit the admin users page'
+        expect(page).to_not have_content 'Manage users'
         expect(page).to_not have_content "You (#{admin.email}) are signed in as #{user3.email}"
         expect(current_path).to eq admins_users_path
       end
 
       it 'the admin can stop impersonating a user' do
-        find("a[href='#{impersonate_user_path(user3)}']").click
+        click_link(href: impersonate_user_path(user3))
         expect(page).to have_content 'You are in Admin mode.'
         expect(page).to have_content "You (#{admin.email}) are signed in as #{user3.email}"
-        find("a[href='#{stop_impersonating_user_path(user3)}']").click
+        click_link(href: stop_impersonating_user_path(user3))
         expect(page).to have_content 'You are in Admin mode.'
         expect(page).to_not have_content "You (#{admin.email}) are signed in as #{user3.email}"
         expect(page).to have_content user.email
@@ -72,7 +72,7 @@ RSpec.feature "Admin access", type: :feature do
       end
 
       it 'the admins cannot view the admin page while impersonating a user' do
-        find("a[href='#{impersonate_user_path(user3)}']").click
+        click_link(href: impersonate_user_path(user3))
         visit admins_users_path
         expect(page).to have_content 'You cannot visit the Admin page while impersonating a User.'
       end
