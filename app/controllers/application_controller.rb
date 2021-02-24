@@ -1,7 +1,7 @@
 class ApplicationController < ActionController::Base
   before_action :authenticate_with_balrog! if ENV["BALROG"]
   before_action :authenticate_with_otp!
-  protect_from_forgery
+  protect_from_forgery prepend: true
 
   # Show rack-mini-profiler in review apps, or in any app if the current user is
   # a developer
@@ -16,7 +16,12 @@ class ApplicationController < ActionController::Base
   # Ask a user to input a one-time password, if they have them enabled (i.e. if
   # they are an admin) and haven't entered one in a while.
   def authenticate_with_otp!
-    redirect_to one_time_password_path if current_user&.should_sign_in_with_2fa?
+    # If there is a current_admin, we assume the Admin is impersonating the user.
+    return if admin_signed_in?
+
+    if current_user&.should_sign_in_with_2fa?
+      redirect_to one_time_password_path
+    end
   end
 
   # TODO: Might want to move all this employee stuff into a file.
@@ -61,6 +66,12 @@ class ApplicationController < ActionController::Base
     if current_employee
       current_employee.organisation
     end
+  end
+
+  # intercom_rails_auto_include is called by the intercom gem, but we don't
+  # want to call the callback if the requests are from an admin.
+  def intercom_rails_auto_include
+    super if admin_signed_in?
   end
 
   def ensure_assessment_is_paid!
