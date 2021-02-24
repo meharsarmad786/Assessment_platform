@@ -61,9 +61,28 @@ class Assessments::EmployeeResultsController < ApplicationController
     @self_assessment_overview = SelfAssessmentOverview.new(
       self_assessments, @assessment
     )
+  end
+
+  # This route is used to fetch the employee results for a section,
+  # using hotwire. 
+  def section
+    @section = Section.find(params[:section_id])
+
+    filters = {
+      assessment_id: @assessment.id,
+      question_id: @section.questions
+    }
+    AggregatedAnswer.filterable_attributes.each do |field|
+      filters[field] = params[field] if params[field].present?
+    end
+
+    @aggregated_answers = AggregatedAnswer.where filters
+
+    @indicator_questions_overview = IndicatorQuestionsOverview.new @assessment
 
     resource_type = @organisation.school? ? 'Education' : 'Business'
     @resources = Resource.all resource_type
+    render 'section_frame'
   end
 
   private
