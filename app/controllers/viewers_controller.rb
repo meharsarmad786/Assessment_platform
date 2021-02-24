@@ -26,7 +26,6 @@ class ViewersController < ApplicationController
   rescue DupeViewerError => e
     message = "Error adding viewer for organisation #{@organisation.id}: "\
               "#{e.message}"
-    Rollbar.error e, message: message
     flash.now[:alert] = "#{e.message} Please remove them from the list."
     render :index
   rescue ActiveRecord::RecordInvalid => e
