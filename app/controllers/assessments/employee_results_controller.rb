@@ -64,7 +64,7 @@ class Assessments::EmployeeResultsController < ApplicationController
   end
 
   # This route is used to fetch the employee results for a section,
-  # using hotwire. 
+  # using hotwire.
   def section
     @section = Section.find(params[:section_id])
 
