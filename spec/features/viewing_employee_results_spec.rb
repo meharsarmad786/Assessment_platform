@@ -75,9 +75,12 @@ RSpec.describe 'Viewing employee results', type: :feature do
       expect(page).to have_content "Your employee assessment is being processed."
     end
 
-    it 'the results page has the section and question titles' do
+    it 'the results page has the section and question titles', js: true do
       close_assessment!
       click_link 'View full employee results'
+      click_button "Expand section #{employee_answer.question.section.number} question scores"
+      click_button "Expand section #{employee_answer2.question.section.number} question scores"
+
       expect(page).to have_content employee_answer.question.title
       expect(page).to have_content employee_answer.question.section.title
       expect(page).to have_content employee_answer2.question.title

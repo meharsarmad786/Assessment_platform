@@ -38,5 +38,11 @@ module AssessmentPlatform
     # By default, use an environment variable for our Stripe tax rate ID,
     # that allows us to configure it easily in different Heroku environments
     config.stripe_tax_rate_id = ENV["STRIPE_TAX_RATE_ID"]
+
+    # Rails UJS includes helpers for sending links and forms over
+    # XMLHttpRequest, so you can respond with Ajax. Turbo supersedes this
+    # functionality, so we have to configure it here manually.
+    # https://github.com/hotwired/turbo-rails#compatibility-with-rails-ujs
+    config.action_view.form_with_generates_remote_forms = false
   end
 end

@@ -8,7 +8,7 @@
     account.
 
   .my-6
-    = form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: 'devise-form' }) do |f|
+    = form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: 'devise-form', data: { turbo:"false" }}) do |f|
       = render "devise/shared/error_messages", resource: resource
       = hidden_field_tag :num_of_respondents, @num_of_respondents
       = hidden_field_tag :organisation_type, @organisation_type

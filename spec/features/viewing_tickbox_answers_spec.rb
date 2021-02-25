@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe 'Viewing tickbox answers' do
+RSpec.describe 'Viewing tickbox answers', js: true do
   let!(:self_assessment_answer) { create(:answer, :progress) }
   let!(:answer) { create(:answer, :tick) }
   let(:assessment) { answer.submission.assessment }
@@ -32,6 +32,7 @@ RSpec.describe 'Viewing tickbox answers' do
   it 'works' do
     close_assessment!
     visit "/assessments/#{assessment.id}/employee_results"
+    click_button "Expand section #{question.section.number} question scores"
 
     question.options.each do |option|
       expect(page).to have_text(option)
@@ -87,7 +88,7 @@ RSpec.describe 'Viewing tickbox answers' do
         visit "/assessments/#{assessment.id}/employee_results"
       end
 
-      it "can filter the results by location", js: true do
+      it "can filter the results by location" do
         expect(page).to have_content 'Filter Results'
         expect(page).to_not have_link 'Clear filters'
         expect(page).to_not have_content 'No results matching those filters.'
@@ -111,7 +112,7 @@ RSpec.describe 'Viewing tickbox answers' do
         end
       end
 
-      it "can filter the results by department", js: true do
+      it "can filter the results by department" do
         expect(page).to have_content 'Filter Results'
         expect(page).to_not have_link 'Clear filters'
         expect(page).to_not have_content 'No results matching those filters.'
