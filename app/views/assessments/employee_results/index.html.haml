@@ -32,7 +32,7 @@
           .md:px-10.lg:py-8.lg:px-16
             %h2.font-bold.text-2xl.lg:text-3xl Filter results
 
-            = form_with url: assessment_employee_results_path(@assessment.id), method: :get, local: true do
+            = form_with url: assessment_employee_results_path(@assessment.id), method: :get, data: { turbo: false } do
               .my-8.lg:flex
                 .lg:mr-8{class: 'lg:w-1/2'}
                   - if @locations.any?

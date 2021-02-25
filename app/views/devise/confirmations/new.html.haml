@@ -5,7 +5,7 @@
 
 - content_for :bottom_content do
   .text-center.max-w-md.mx-auto.md:text-lg
-    = form_for(resource, as: resource_name, url: confirmation_path(resource_name), html: { class: 'devise-form', method: :post }) do |f|
+    = form_for(resource, as: resource_name, url: confirmation_path(resource_name), html: { class: 'devise-form', method: :post, data: { turbo: false } }) do |f|
       = render "devise/shared/error_messages", resource: resource
       .field
         = f.label :email

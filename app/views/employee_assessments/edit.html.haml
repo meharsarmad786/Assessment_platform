@@ -20,7 +20,7 @@
       too specific with your demographic information.
 
   .bg-white.rounded-lg.shadow-results.my-4.lg:my-8.px-1.md:px-4.pt-4.md:pt-5.lg:pt-6.pb-6.md:pb-8.lg:pb-12
-    = form_with  url: employee_assessment_path(@employee_assessment), method: :patch, scope: :employee_assessment, local: true do |f|
+    = form_with  url: employee_assessment_path(@employee_assessment), method: :patch, scope: :employee_assessment, data: { turbo: false } do |f|
       -# This is so that the params submitted are never empty, even if the user submits an empty form.
       = f.hidden_field :sex
 

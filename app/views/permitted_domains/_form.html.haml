@@ -1,4 +1,4 @@
-= form_with model: @organisation, url: update_all_permitted_domains_path, local: true, method: :post, html: { class: 'simple-form' } do |f|
+= form_with model: @organisation, url: update_all_permitted_domains_path, data: { turbo: false }, method: :post, html: { class: 'simple-form' } do |f|
   - if @organisation.errors.any?
     #error_explanation.mb-4.text-red
       %h2

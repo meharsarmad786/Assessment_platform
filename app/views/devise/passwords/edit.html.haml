@@ -8,7 +8,7 @@
 
 - content_for :bottom_content do
   .text-center.max-w-md.mx-auto.md:text-lg
-    = form_for(resource, as: resource_name, url: password_path(resource_name), html: { class: 'devise-form', method: :put }) do |f|
+    = form_for(resource, as: resource_name, url: password_path(resource_name), html: { class: 'devise-form', method: :put, data: { turbo: false } }) do |f|
       = render "devise/shared/error_messages", resource: resource
       = f.hidden_field :reset_password_token
       .field
