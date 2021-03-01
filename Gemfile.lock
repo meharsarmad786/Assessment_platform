@@ -342,9 +342,6 @@ GEM
     tilt (2.0.10)
     turbo-rails (0.5.9)
       rails (>= 6.0.0)
-    turbolinks (5.2.1)
-      turbolinks-source (~> 5.2)
-    turbolinks-source (5.2.0)
     tzinfo (1.2.9)
       thread_safe (~> 0.1)
     warden (1.2.9)
@@ -420,7 +417,6 @@ DEPENDENCIES
   stackprof
   statesman (~> 7.4.0)
   stripe
-  turbolinks (~> 5)
   tzinfo-data
   web-console (>= 3.3.0)
   webpacker (~> 5.2)
