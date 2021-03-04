@@ -5,7 +5,7 @@
 
   = render 'errors'
 
-  = form_with model: @organisation, local: true do |organisation_form|
+  = form_with model: @organisation, data: { turbo: false } do |organisation_form|
     = fields_for :assessment, @assessment do |assessment_form|
       .about-the-organisation.px-2.md:px-5.lg:px-10.pt-0.pb-3.md:py-3.lg:py-4
         = render 'form_field' do

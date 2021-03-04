@@ -19,18 +19,7 @@
         = inline_svg_tag('icons/arrow-down.svg', class: 'w-4 h-4 md:w-6 md:h-6 fill-current')
 
   .hidden{ data: { target: 'results.details' }}
-
-    -# Render all the likert questions first.
-    - section.questions.order(number: :asc).likert.each do |question|
-      = render 'likert_question', question: question, section: section
-
-    -# Then the tickbox questions all grouped up.
-    - if section.questions.tick.any?
-      -#
-        Not super happy with this section.questions.tick being used twice,
-        and doing another `where`. Buuuut maybe this will be able to be moved
-        to a controller when expanding a section becomes an AJAX request? 😇
-      - group_tick_questions_by_options(section.questions.tick).each do |question_set|
-        = render 'assessments/shared/results/tick_questions',
-                 questions: question_set.sort_by(&:number),
-                 table: TickboxPivotTable.new(@aggregated_answers.where(question: question_set))
+    %turbo-frame{ id: "section_responses", src: section_assessment_employee_results_path(@assessment, section) }
+      .flex.justify-center
+        .font-bold.my-20
+          Fetching results ...

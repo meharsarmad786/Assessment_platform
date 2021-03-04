@@ -14,7 +14,7 @@ class MagicLinksController < ApplicationController
 
     unless @organisation.permitted_domains_array.include? domain
       flash.now[:alert] = 'You need an organisational email address in order to complete this assessment'
-      render :new
+      render :new, status: 422
       return
     end
 

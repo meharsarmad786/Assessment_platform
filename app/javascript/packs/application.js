@@ -28,8 +28,9 @@ if (!Element.prototype.closest) {
 // Polyfill fetch too
 import 'whatwg-fetch';
 
+import { Turbo, cable } from "@hotwired/turbo-rails";
+
 require("@rails/ujs").start();
-require("turbolinks").start();
 require("@rails/activestorage").start();
 require("channels");
 require("self-assessments.js");
