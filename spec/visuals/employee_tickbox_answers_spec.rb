@@ -31,13 +31,10 @@ RSpec.describe 'Employee tickbox answers', :js, :visual, type: :feature do
 
     sign_in_and_otp organisation.owner
     visit '/'
+    close_assessment!
   end
 
   scenario 'Employee results with tickbox answers' do
-    Sidekiq::Testing.inline! { click_link 'Close Assessment' }
-    # Definitely seeing a possible race condition here with Sidekiq.
-    visit '/'
-
     # This is the link title, not the copy. The copy is identical to the
     # self assessment widget.
     click_link 'View full employee results'

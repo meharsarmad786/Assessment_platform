@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.feature "Adding representatives to an assessment", type: :feature , js: true do
+RSpec.feature "Adding representatives to an assessment", type: :feature, js: true do
   let(:city) { FFaker::Address.city }
   let!(:organisation) { FactoryBot.create :organisation}
   let(:user) { organisation.owner }
@@ -112,7 +112,11 @@ RSpec.feature "Adding representatives to an assessment", type: :feature , js: tr
         fill_in "locations[#{location.id}][name]", with: name
         fill_in "locations[#{location.id}][email]", with: email
         click_button 'Final check'
-        click_link 'Confirm'
+        Sidekiq::Testing.inline! do
+          click_link 'Confirm'
+          # Wait for page to transition whilst still running Sidekiq inline.
+          expect(page).to have_content 'Your Dashboard'
+        end
       end
 
       it 'redirects me back to the dashboard' do
@@ -155,7 +159,11 @@ RSpec.feature "Adding representatives to an assessment", type: :feature , js: tr
       end
 
       it 'sends two emails' do
-        click_link 'Confirm'
+        Sidekiq::Testing.inline! do
+          click_link 'Confirm'
+          # Wait for page to transition whilst still running Sidekiq inline.
+          expect(page).to have_content 'Your Dashboard'
+        end
         # Sign out the organisation owner
         sign_out user
         open_email(email, with_subject: "GEC Self Assessment for #{location.name}")

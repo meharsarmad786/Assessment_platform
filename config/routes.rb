@@ -49,7 +49,11 @@ Rails.application.routes.draw do
       end
     end
     resources :representatives, only: [:new, :create], module: 'assessments'
-    resources :employee_results, only: :index, module: 'assessments'
+    resources :employee_results, only: :index, module: 'assessments' do
+      collection do
+        get 'section/:section_id', to: 'employee_results#section' , as: :section
+      end
+    end
     resources :self_assessment_results, only: :index, module: 'assessments'
   end
 

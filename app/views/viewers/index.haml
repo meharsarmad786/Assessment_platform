@@ -1,5 +1,5 @@
 .max-w-sm.mx-auto
-  = form_with model: @organisation, url: bulk_update_viewers_path, method: :post, local: true, html: { class: 'simple-form' } do |f|
+  = form_with model: @organisation, url: bulk_update_viewers_path, method: :post, data: { turbo: false }, html: { class: 'simple-form' } do |f|
     .field
       = f.label :viewers, "Permitted result viewers for #{@organisation.name}"
       = f.text_field :viewers, value: @addresses&.join(',') || @current_viewers

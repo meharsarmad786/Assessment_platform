@@ -75,9 +75,12 @@ RSpec.describe 'Viewing employee results', type: :feature do
       expect(page).to have_content "Your employee assessment is being processed."
     end
 
-    it 'the results page has the section and question titles' do
+    it 'the results page has the section and question titles', js: true do
       close_assessment!
       click_link 'View full employee results'
+      click_button "Expand section #{employee_answer.question.section.number} question scores"
+      click_button "Expand section #{employee_answer2.question.section.number} question scores"
+
       expect(page).to have_content employee_answer.question.title
       expect(page).to have_content employee_answer.question.section.title
       expect(page).to have_content employee_answer2.question.title
@@ -293,33 +296,35 @@ RSpec.describe 'Viewing employee results', type: :feature do
         visit "/assessments/#{assessment.id}/employee_results"
       end
 
-      shared_examples 'filter_away' do |field, value|
-        it "can filter away the results by #{field}", js: true do
-          expect(page).to have_content 'Filter Results'
-          expect(page).to_not have_link 'Clear filters'
-          expect(page).to_not have_content 'No results matching those filters.'
+      it "can filter away the results", js: true do
+        [['Gender', 'Man'],
+         ['Sex', 'Male'],
+         ['Ethnic Group', 'Chinese'],
+         ['Sexuality', 'LGBTQ+'],
+         ['Religion', 'Muslim'],
+         ['Parental Status', 'Carer'],
+         ['Disability', 'Yes'],
+         ['Belief in Equal Opportunities', 'No']].each do |pair|
+           field = pair[0]
+           value = pair[1]
 
-          # Apply a filter.
-          click_button 'Filter results'
-          click_button field
-          check value
-          within ('.modal') do
-            click_button 'Filter results'
-          end
+           expect(page).to have_content 'Filter Results'
+           expect(page).to_not have_link 'Clear filters'
+           expect(page).to_not have_content 'No results matching those filters.'
 
-          expect(page).to have_link 'Clear filters'
-          expect(page).to have_content 'No results matching those filters.'
+           # Apply a filter.
+           click_button 'Filter results'
+           click_button field
+           check value
+           within('.modal') do
+             click_button 'Filter results'
+           end
+
+           expect(page).to have_link 'Clear filters'
+           expect(page).to have_content 'No results matching those filters.'
+           click_link 'Clear filters'
         end
       end
-
-      it_should_behave_like 'filter_away', 'Gender', 'Man'
-      it_should_behave_like 'filter_away', 'Sex', 'Male'
-      it_should_behave_like 'filter_away', 'Ethnic Group', 'Chinese'
-      it_should_behave_like 'filter_away', 'Sexuality', 'LGBTQ+'
-      it_should_behave_like 'filter_away', 'Religion', 'Muslim'
-      it_should_behave_like 'filter_away', 'Parental Status', 'Carer'
-      it_should_behave_like 'filter_away', 'Disability', 'Yes'
-      it_should_behave_like 'filter_away', 'Belief in Equal Opportunities', 'No'
     end
   end
 

@@ -5,7 +5,7 @@
 
 - content_for :bottom_content do
   .text-center.max-w-sm.mx-auto
-    = form_for(resource, as: resource_name, url: session_path(resource_name), html: {class: 'devise-form', autocomplete: 'off'}) do |f|
+    = form_for(resource, as: resource_name, url: session_path(resource_name), html: {class: 'devise-form', autocomplete: 'off', data: { turbo: false }}) do |f|
       .field
         = f.label :email
         %br/

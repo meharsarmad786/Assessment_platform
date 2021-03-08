@@ -11,7 +11,7 @@
       %p.mb-1.md:mb-2.lg:mb-3
         If you're going to complete the Self Assessment for the whole organisation yourself, just tick the box below.
 
-  = form_with url: assessment_representatives_path, local: true do |f|
+  = form_with url: assessment_representatives_path, data: { turbo: false } do |f|
     %div{data: {controller: "representatives"}}
       .md:mx-1.lg:mx-16
         = render 'assessments/form_field' do

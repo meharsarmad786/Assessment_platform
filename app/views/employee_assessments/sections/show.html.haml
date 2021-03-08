@@ -10,7 +10,7 @@
   = @current_section.lead
 
 - content_for :questions_content do
-  = form_with url: employee_assessment_answers_url, method: "post", local: true do
+  = form_with url: employee_assessment_answers_url, method: "post", data: { turbo: false } do
     = hidden_field_tag :section_number, @current_section.number
 
     - @questions.order(number: :asc).each do |question|
