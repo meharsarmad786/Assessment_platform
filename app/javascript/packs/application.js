@@ -27,6 +27,8 @@ if (!Element.prototype.closest) {
 
 // We need the customElements polyfill for Edge 18.
 import '@webcomponents/custom-elements';
+// CSS.escape polyfill for Edge 18.
+require('css.escape');
 
 // Polyfill fetch too
 import 'whatwg-fetch';
