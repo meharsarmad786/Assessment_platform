@@ -25,6 +25,9 @@ if (!Element.prototype.closest) {
   };
 }
 
+// We need the customElements polyfill for Edge 18.
+import '@webcomponents/custom-elements';
+
 // Polyfill fetch too
 import 'whatwg-fetch';
 
