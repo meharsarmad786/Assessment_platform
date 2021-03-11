@@ -394,6 +394,14 @@ RSpec.describe 'Viewing employee results', type: :feature do
             expect(page).to have_css(".test-colour-bar", visible: :hidden, text: "100-50-50")
           end
 
+          # Check that the expanded results match too
+          click_button "Expand section #{employee_answer4.question.section.number} question scores"
+          # Wait for it to load
+          expect(page).to_not have_text "Fetching results"
+          within "#test-question-#{employee_answer4.question.id}" do
+            expect(page).to have_css(".test-colour-bar", visible: :hidden, text: "100-50-50")
+          end
+
           # Apply a filter.
           click_button 'Filter results'
           click_button field
@@ -405,6 +413,17 @@ RSpec.describe 'Viewing employee results', type: :feature do
           within "#test-section-number-#{employee_answer4.question.section.id}" do
             # Having filtered away the strongly disagree response, the colour bar
             # shows only the strongly agree.
+            expect(page).to have_css(".test-colour-bar", visible: :hidden, text: "100-0-0")
+          end
+
+          # Check that the expanded results match too. This catches a regression
+          # when we added turbo-frames to load these results and we weren't
+          # passing through the filters. So the overview bar was fine but the
+          # expanded data was not!
+          click_button "Expand section #{employee_answer4.question.section.number} question scores"
+          # Wait for it to load
+          expect(page).to_not have_text "Fetching results"
+          within "#test-question-#{employee_answer4.question.id}" do
             expect(page).to have_css(".test-colour-bar", visible: :hidden, text: "100-0-0")
           end
         end
