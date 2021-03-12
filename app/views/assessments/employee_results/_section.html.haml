@@ -19,7 +19,7 @@
         = inline_svg_tag('icons/arrow-down.svg', class: 'w-4 h-4 md:w-6 md:h-6 fill-current')
 
   .hidden{ data: { target: 'results.details' }}
-    %turbo-frame{ id: "section_responses", src: section_assessment_employee_results_path(@assessment, section) }
+    %turbo-frame{ id: "section_responses", src: section_assessment_employee_results_path(@assessment, section, filterable_attr_params) }
       .flex.justify-center
         .font-bold.my-20
-          Fetching results ...
+          Fetching results&hellip;

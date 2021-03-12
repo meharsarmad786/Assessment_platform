@@ -66,6 +66,13 @@ module ApplicationHelper
     organisation.organisation_type == 'business' ? 'organisation' : 'setting'
   end
 
+  # Use this to preserve filter params between requests. Made originally for
+  # ensuring when we load section results via AJAX we pass all the filter
+  # params through
+  def filterable_attr_params
+    params.slice(*AggregatedAnswer.filterable_attributes).permit!
+  end
+
   private
 
   # Rails doesn't sanitise HTTP_REFERER header used in `link_to :back` (it only
