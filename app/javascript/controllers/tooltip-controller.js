@@ -47,6 +47,6 @@ export default class extends Controller {
   }
 
   disconnect() {
-    hide();
+    this.hide();
   }
 }
