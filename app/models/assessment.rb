@@ -69,7 +69,7 @@ class Assessment < ApplicationRecord
   def is_distinction?
     mark_within_bounds(80, 101)
   end
-  
+
   private
 
   def mark_within_bounds(lower_bound, upper_bound)
