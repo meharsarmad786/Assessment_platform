@@ -20,7 +20,7 @@ class EmployeeAssessmentsController < ApplicationController
   end
 
   # Create a submission and kick the employee off into the survey.
-  # If the assessment has locations & departments, they'll have picked one 
+  # If the assessment has locations & departments, they'll have picked one
   # of those, too.
   def create
     # If the employee has already submitted an assessment,
@@ -41,7 +41,7 @@ class EmployeeAssessmentsController < ApplicationController
 
     Submission.create! do |s|
       s.result = employee_assessment
-      s.location = location 
+      s.location = location
       s.department = department
       s.assessment = @assessment
     end
@@ -65,6 +65,12 @@ class EmployeeAssessmentsController < ApplicationController
       # Mark the submission as submitted
       @employee_assessment.submission.update!(submitted_at: Time.now)
 
+      # DEPRECATION WARNING: Using `return`, `break` or `throw` to exit a transaction block is
+      # deprecated without replacement. If the `throw` came from
+      # `Timeout.timeout(duration)`, pass an exception class as a second
+      # argument so it doesn't use `throw` to abort its block. This results
+      # in the transaction being committed, but in the next release of Rails
+      # it will rollback.
       redirect_to thank_you_path and return
     end
 

@@ -3,7 +3,7 @@
 ## Requirements
 
 * Rails 6
-* Ruby 2.7.1
+* Ruby 2.7.2
 * [Stripe CLI](https://stripe.com/docs/stripe-cli)
 * A copy of `config/credentials/development.key` and `config/master.key` from
   a developer.
