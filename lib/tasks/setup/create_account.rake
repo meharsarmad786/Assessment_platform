@@ -15,14 +15,19 @@ namespace :setup do
     password.strip!
     abort "\nError: password required" unless password.present?
 
+    # the user will need to set up OTP when they first log in
+    # if we are running this task in a live environment for a client account
+    # we will need to share the password securely and they can reset it
     user = User.new(email: email, password: password, otp_enabled: true)
     if user.save
-      puts "User created."
+      puts "\nUser created."
+
+      puts "User confirmed." if user.confirm
     else
       abort "\nCould not create user: \n#{user.errors.full_messages}"
     end
 
-    puts "Create Organisation:"
+    puts "\nCreate Organisation:"
 
     $stdout.print "Enter the organisation name "
     organisation_name = $stdin.gets.strip!
@@ -46,7 +51,7 @@ namespace :setup do
       permitted_domains: parsed_email.domain)
 
     if organisation.save
-      puts "Organisation created."
+      puts "\nOrganisation created."
     else
       abort "\nCould not create Organisation: \n#{organisation.errors.full_messages}"
     end
@@ -55,10 +60,13 @@ namespace :setup do
 
     if assessment.save
       puts "Assessment created."
+
+      # skip stripe payment
+      assessment.transition_to! :setting_up
     else
       abort "\nCould not create Assessment: \n#{assessment.errors.full_messages}"
     end
 
-    puts "Success :)"
+    puts "\nSuccess :)"
   end
 end
