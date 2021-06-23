@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_02_12_091146) do
+ActiveRecord::Schema.define(version: 2021_06_22_100156) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -62,6 +62,7 @@ ActiveRecord::Schema.define(version: 2021_02_12_091146) do
     t.bigint "submission_id", null: false
     t.text "comment"
     t.index ["answer_value_id", "answer_value_type"], name: "index_answers_on_answer_value_id_and_answer_value_type"
+    t.index ["question_id", "submission_id"], name: "index_answers_on_question_id_and_submission_id", unique: true
     t.index ["question_id"], name: "index_answers_on_question_id"
     t.index ["submission_id"], name: "index_answers_on_submission_id"
   end
