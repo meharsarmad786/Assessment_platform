@@ -1,8 +1,8 @@
 require 'io/console'
 
-namespace :setup do
+namespace :user do
   desc "Create a user, organisation and assessment. This task auto-confirms the user and skips the stripe payment."
-  task :initial_sign_up => :environment do
+  task :register => :environment do
     puts "Create User:"
 
     $stdout.print "Enter email "
@@ -60,13 +60,37 @@ namespace :setup do
 
     if assessment.save
       puts "Assessment created."
-
-      # skip stripe payment
-      assessment.transition_to! :setting_up
     else
       abort "\nCould not create Assessment: \n#{assessment.errors.full_messages}"
     end
 
+    skip_stripe!(user)
+
     puts "\nSuccess :)"
+  end
+
+  desc "Push a user passed the stripe payment."
+  task :skip_stripe => :environment do
+    $stdout.print "Enter email: "
+    email = $stdin.gets
+    email.strip!
+
+    user = User.find_by(email: email)
+    abort "Could not find user with that email" unless user.present?
+
+    if skip_stripe!(user)
+      puts "\nSuccess :)"
+    else
+      puts "\nFailed"
+    end
+  end
+end
+
+def skip_stripe!(user)
+  assessment = user.owner_of.assessments.last
+  if assessment.state_machine.can_transition_to? :setting_up
+    assessment.transition_to! :setting_up
+  else
+    false
   end
 end
