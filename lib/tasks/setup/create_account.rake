@@ -1,7 +1,7 @@
 require 'io/console'
 
 namespace :setup do
-  desc "Create a user, organisation and assessment."
+  desc "Create a user, organisation and assessment. This task auto-confirms the user and skips the stripe payment."
   task :initial_sign_up => :environment do
     puts "Create User:"
 
