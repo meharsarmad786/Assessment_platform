@@ -1,6 +1,9 @@
 require 'io/console'
 
 namespace :user do
+  # the user will need to set up OTP when they first log in
+  # if we are running this task in a live environment for a client
+  # we will need to share the password with them securely and they can reset it
   desc "Create a user, organisation and assessment. This task auto-confirms the user and skips the stripe payment."
   task :register => :environment do
     puts "Create User:"
@@ -15,9 +18,6 @@ namespace :user do
     password.strip!
     abort "\nError: password required" unless password.present?
 
-    # the user will need to set up OTP when they first log in
-    # if we are running this task in a live environment for a client account
-    # we will need to share the password securely and they can reset it
     user = User.new(email: email, password: password, otp_enabled: true)
     if user.save
       puts "\nUser created."
@@ -64,32 +64,28 @@ namespace :user do
       abort "\nCould not create Assessment: \n#{assessment.errors.full_messages}"
     end
 
-    $stdout.print "Would you like to continue with more setup or start testing from here? (quit/q to leave or any other key to continue) "
-    should_quit = $stdin.gest.strip!
+    exit if stop_here?
 
-    if should_quit
-      puts "More tasks: "
-      puts "rake user:skip_stripe"
-      puts "rake user:complete_self_assessment"
-      next
-    end
-
-    $stdout.print "Would you like to bypass the stripe payment? (y/n) "
-    stripe_response = $stdin.gest.strip!
+    $stdout.print "\nWould you like to bypass the stripe payment? (y/n) "
+    stripe_response = $stdin.gets.strip!
     if stripe_response.downcase == 'y'
       puts "\nBypassing stripe.."
       skip_stripe!(user)
     end
 
-    $stdout.print "Would you like to generate a complete self-assessment now? (y/n) "
-    self_assessment_response = $stdin.gest.strip!
+    $stdout.print "\nWould you like to generate a complete self-assessment now? (y/n) "
+    self_assessment_response = $stdin.gets.strip!
     if self_assessment_response.downcase == 'y'
       puts "\nGenerating self-assessment.."
-      complete_self_assessment(organisation, assessment)
+      complete_organisation_profile(organisation, assessment)
     end
+
+    exit if stop_here?
+
+    # TODO complete a self-assessment
   end
 
-  desc "Push a user passed the stripe payment."
+  desc "Push a user passed the stripe payment step."
   task :skip_stripe => :environment do
     $stdout.print "Enter email: "
     email = $stdin.gets
@@ -105,8 +101,8 @@ namespace :user do
     end
   end
 
-  desc "Generate a completed self assessment for a user's organisation."
-  task :complete_self_assessment => :environment do
+  desc "Complete an organisation's profile"
+  task :complete_organisation_profile => :environment do
     $stdout.print "Enter email: "
     email = $stdin.gets
     email.strip!
@@ -120,7 +116,7 @@ namespace :user do
     assessment = organisation.assessments.last
     abort "Could not find assessment for this user" unless assessment.present?
 
-    complete_self_assessment(organisation, assessment)
+    complete_organisation_profile(organisation, assessment)
   end
 end
 
@@ -136,14 +132,54 @@ end
 
 # create some test departments and locations
 # no representatives added
-def complete_self_assessment(organisation, assessment)
+def complete_organisation_profile(organisation, assessment)
   organisation.locations.create!(name: 'London')
   organisation.locations.create!(name: 'Berlin')
+  puts "\nCreated locations in London and Berlin"
 
   organisation.departments.create!(name: 'Marketing')
   organisation.departments.create!(name: 'Sales')
+  puts "Created Sales and Marketing departments"
 
-  assessment.transition_to :employee_assessment_launched
+  assessment.transition_to! :self_assessment_launched
 
-  # create/edit the organisation profile
+  if organisation.organisation_type == 'business'
+    organisation.update(
+      industry: 'Banking',
+      reason_for_signup: 'Lorem ipsum'
+    )
+  else
+    organisation.update(
+      reason_for_signup: 'Lorem ipsum',
+      urn: '1234',
+      educational_setting_type: 'Primary',
+      website: 'www.example.com',
+      cluster_chain_or_mat: 'Lorem ipsum',
+      student_body_makeup: 'mixed_sex'
+    )
+  end
+
+  assessment.update(
+    gender_pay_gap: '2',
+    equal_leadership: '1',
+    equal_management: '1'
+  )
+
+  puts "\nOrganisation profile updated."
+end
+
+# option to stop the task early
+# prints list of other individual tasks that might be useful
+def stop_here?
+  $stdout.print "\nWould you like to continue with more setup or start testing from here? (quit/q to leave or any other key to continue) "
+  should_quit = $stdin.gets.strip!
+
+  if ["quit", "q"].include? should_quit.downcase
+    puts "\nMore tasks: "
+    puts "rake user:skip_stripe"
+    puts "rake user:complete_organisation_profile"
+    return true
+  end
+
+  return false
 end
