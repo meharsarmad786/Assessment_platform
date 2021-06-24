@@ -66,16 +66,16 @@ namespace :user do
 
     exit if stop_here?
 
-    $stdout.print "\nWould you like to bypass the stripe payment? (y/n) "
+    $stdout.print "\nWould you like to bypass the stripe payment? (no to test stripe or any key to bypass) "
     stripe_response = $stdin.gets.strip!
-    if stripe_response.downcase == 'y'
+    unless stripe_response.downcase == 'no'
       puts "\nBypassing stripe.."
       skip_stripe!(user)
     end
 
-    $stdout.print "\nWould you like to generate a complete self-assessment now? (y/n) "
+    $stdout.print "\nWould you like to generate a complete self-assessment now? (no to skip this step or any key to continue) "
     self_assessment_response = $stdin.gets.strip!
-    if self_assessment_response.downcase == 'y'
+    unless self_assessment_response.downcase == 'no'
       puts "\nGenerating self-assessment.."
       complete_organisation_profile(organisation, assessment)
     end
@@ -171,10 +171,10 @@ end
 # option to stop the task early
 # prints list of other individual tasks that might be useful
 def stop_here?
-  $stdout.print "\nWould you like to continue with more setup or start testing from here? (quit/q to leave or any other key to continue) "
+  $stdout.print "\nWould you like to continue with more setup or start testing from here? (quit to leave or any other key to continue) "
   should_quit = $stdin.gets.strip!
 
-  if ["quit", "q"].include? should_quit.downcase
+  if should_quit.downcase == 'quit'
     puts "\nMore tasks: "
     puts "rake user:skip_stripe"
     puts "rake user:complete_organisation_profile"
