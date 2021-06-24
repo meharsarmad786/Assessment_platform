@@ -73,14 +73,15 @@ namespace :user do
       skip_stripe!(user)
     end
 
-    $stdout.print "\nWould you like to generate a complete self-assessment now? (no to skip this step or any key to continue) "
+    $stdout.print "\nWould you like to generate a complete profile for this organisation? (no to skip this step or any key to continue) "
     self_assessment_response = $stdin.gets.strip!
     unless self_assessment_response.downcase == 'no'
-      puts "\nGenerating self-assessment.."
+      puts "\nGenerating profile.."
       complete_organisation_profile(organisation, assessment)
     end
 
-    exit if stop_here?
+    puts "\nDone"
+    exit
 
     # TODO complete a self-assessment
   end
