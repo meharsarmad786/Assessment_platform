@@ -1,7 +1,7 @@
 require 'io/console'
 
 namespace :user do
-  # the user will need to set up OTP when they first log in
+  # the user will still need to set up OTP when they first log in
   # if we are running this task in a live environment for a client
   # we will need to share the password with them securely and they can reset it
   desc "Create a user, organisation and assessment. This task auto-confirms the user and skips the stripe payment."
@@ -80,10 +80,12 @@ namespace :user do
       complete_organisation_profile(organisation, assessment)
     end
 
-    puts "\nDone"
-    exit
-
-    # TODO complete a self-assessment
+    $stdout.print "\nWould you like to generate a complete self-assessment for this organisation? (no to skip this step or any key to continue) "
+    self_assessment_response = $stdin.gets.strip!
+    unless self_assessment_response.downcase == 'no'
+      puts "\nGenerating self assessment.."
+      complete_self_assessment(assessment)
+    end
   end
 
   desc "Push a user passed the stripe payment step."
@@ -169,6 +171,15 @@ def complete_organisation_profile(organisation, assessment)
   puts "\nOrganisation profile updated."
 end
 
+def complete_self_assessment(assessment)
+  submission = assessment.submissions.where(result_type: 'SelfAssessment')
+  questions = submission.first_incomplete_section.questions
+  # split by response_type
+  # generate random answers for each question in each response_type
+  # random_progress_answer # does this method work?
+  # save
+end
+
 # option to stop the task early
 # prints list of other individual tasks that might be useful
 def stop_here?
@@ -183,4 +194,10 @@ def stop_here?
   end
 
   return false
+end
+
+def random_progress_answer
+  key = ProgressValue.chosen_options.keys.sample
+  value = ProgressValue.chosen_options[key]
+  value
 end
