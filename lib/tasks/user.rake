@@ -64,9 +64,29 @@ namespace :user do
       abort "\nCould not create Assessment: \n#{assessment.errors.full_messages}"
     end
 
-    skip_stripe!(user)
+    $stdout.print "Would you like to continue with more setup or start testing from here? (quit/q to leave or any other key to continue) "
+    should_quit = $stdin.gest.strip!
 
-    puts "\nSuccess :)"
+    if should_quit
+      puts "More tasks: "
+      puts "rake user:skip_stripe"
+      puts "rake user:complete_self_assessment"
+      next
+    end
+
+    $stdout.print "Would you like to bypass the stripe payment? (y/n) "
+    stripe_response = $stdin.gest.strip!
+    if stripe_response.downcase == 'y'
+      puts "\nBypassing stripe.."
+      skip_stripe!(user)
+    end
+
+    $stdout.print "Would you like to generate a complete self-assessment now? (y/n) "
+    self_assessment_response = $stdin.gest.strip!
+    if self_assessment_response.downcase == 'y'
+      puts "\nGenerating self-assessment.."
+      complete_self_assessment(organisation, assessment)
+    end
   end
 
   desc "Push a user passed the stripe payment."
@@ -84,8 +104,27 @@ namespace :user do
       puts "\nFailed"
     end
   end
+
+  desc "Generate a completed self assessment for a user's organisation."
+  task :complete_self_assessment => :environment do
+    $stdout.print "Enter email: "
+    email = $stdin.gets
+    email.strip!
+
+    user = User.find_by(email: email)
+    abort "Could not find user with that email" unless user.present?
+
+    organisation = user.owner_of
+    abort "Could not find organisation for this user" unless organisation.present?
+
+    assessment = organisation.assessments.last
+    abort "Could not find assessment for this user" unless assessment.present?
+
+    complete_self_assessment(organisation, assessment)
+  end
 end
 
+# bypass the payment
 def skip_stripe!(user)
   assessment = user.owner_of.assessments.last
   if assessment.state_machine.can_transition_to? :setting_up
@@ -93,4 +132,18 @@ def skip_stripe!(user)
   else
     false
   end
+end
+
+# create some test departments and locations
+# no representatives added
+def complete_self_assessment(organisation, assessment)
+  organisation.locations.create!(name: 'London')
+  organisation.locations.create!(name: 'Berlin')
+
+  organisation.departments.create!(name: 'Marketing')
+  organisation.departments.create!(name: 'Sales')
+
+  assessment.transition_to :employee_assessment_launched
+
+  # create/edit the organisation profile
 end
