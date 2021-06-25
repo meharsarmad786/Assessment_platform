@@ -64,8 +64,6 @@ namespace :user do
       abort "\nCould not create Assessment: \n#{assessment.errors.full_messages}"
     end
 
-    exit if stop_here?
-
     $stdout.print "\nWould you like to bypass the stripe payment? (no to test stripe or any key to bypass) "
     stripe_response = $stdin.gets.strip!
     unless stripe_response.downcase == 'no'
@@ -80,12 +78,7 @@ namespace :user do
       complete_organisation_profile(organisation, assessment)
     end
 
-    $stdout.print "\nWould you like to generate a complete self-assessment for this organisation? (no to skip this step or any key to continue) "
-    self_assessment_response = $stdin.gets.strip!
-    unless self_assessment_response.downcase == 'no'
-      puts "\nGenerating self assessment.."
-      complete_self_assessment(assessment)
-    end
+    puts "\n Success :)"
   end
 
   desc "Push a user passed the stripe payment step."
@@ -102,24 +95,6 @@ namespace :user do
     else
       puts "\nFailed"
     end
-  end
-
-  desc "Complete an organisation's profile"
-  task :complete_organisation_profile => :environment do
-    $stdout.print "Enter email: "
-    email = $stdin.gets
-    email.strip!
-
-    user = User.find_by(email: email)
-    abort "Could not find user with that email" unless user.present?
-
-    organisation = user.owner_of
-    abort "Could not find organisation for this user" unless organisation.present?
-
-    assessment = organisation.assessments.last
-    abort "Could not find assessment for this user" unless assessment.present?
-
-    complete_organisation_profile(organisation, assessment)
   end
 end
 
@@ -169,35 +144,4 @@ def complete_organisation_profile(organisation, assessment)
   )
 
   puts "\nOrganisation profile updated."
-end
-
-def complete_self_assessment(assessment)
-  submission = assessment.submissions.where(result_type: 'SelfAssessment')
-  questions = submission.first_incomplete_section.questions
-  # split by response_type
-  # generate random answers for each question in each response_type
-  # random_progress_answer # does this method work?
-  # save
-end
-
-# option to stop the task early
-# prints list of other individual tasks that might be useful
-def stop_here?
-  $stdout.print "\nWould you like to continue with more setup or start testing from here? (quit to leave or any other key to continue) "
-  should_quit = $stdin.gets.strip!
-
-  if should_quit.downcase == 'quit'
-    puts "\nMore tasks: "
-    puts "rake user:skip_stripe"
-    puts "rake user:complete_organisation_profile"
-    return true
-  end
-
-  return false
-end
-
-def random_progress_answer
-  key = ProgressValue.chosen_options.keys.sample
-  value = ProgressValue.chosen_options[key]
-  value
 end
