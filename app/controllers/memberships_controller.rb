@@ -4,6 +4,11 @@ class MembershipsController < ApplicationController
   def new
     @organisation_type = params[:organisation_type]
 
+    unless ['school', 'business'].include?(@organisation_type)
+      flash[:alert] = 'Invalid organisation type'
+      redirect_back fallback_location: root_url
+    end
+
     # In case someone tries to sign up by visiting 'memberships/new', take them
     # back to the start. They have to choose what type of organisation they want
     # to sign up for!
