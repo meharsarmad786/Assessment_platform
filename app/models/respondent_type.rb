@@ -1,0 +1,2 @@
+class RespondentType < ApplicationRecord
+end
