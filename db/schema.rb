@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_07_05_152049) do
+ActiveRecord::Schema.define(version: 2021_07_05_152806) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -65,6 +65,17 @@ ActiveRecord::Schema.define(version: 2021_07_05_152049) do
     t.index ["question_id", "submission_id"], name: "index_answers_on_question_id_and_submission_id", unique: true
     t.index ["question_id"], name: "index_answers_on_question_id"
     t.index ["submission_id"], name: "index_answers_on_submission_id"
+  end
+
+  create_table "assessment_surveys", force: :cascade do |t|
+    t.bigint "assessment_id", null: false
+    t.bigint "survey_id", null: false
+    t.bigint "respondent_type_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["assessment_id"], name: "index_assessment_surveys_on_assessment_id"
+    t.index ["respondent_type_id"], name: "index_assessment_surveys_on_respondent_type_id"
+    t.index ["survey_id"], name: "index_assessment_surveys_on_survey_id"
   end
 
   create_table "assessment_transitions", force: :cascade do |t|
@@ -303,6 +314,9 @@ ActiveRecord::Schema.define(version: 2021_07_05_152049) do
   add_foreign_key "aggregated_answers", "locations"
   add_foreign_key "aggregated_answers", "questions"
   add_foreign_key "answers", "questions"
+  add_foreign_key "assessment_surveys", "assessments"
+  add_foreign_key "assessment_surveys", "respondent_types"
+  add_foreign_key "assessment_surveys", "surveys"
   add_foreign_key "assessment_transitions", "assessments"
   add_foreign_key "departments", "organisations"
   add_foreign_key "employee_assessments", "employees"

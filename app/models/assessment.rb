@@ -3,6 +3,7 @@ class Assessment < ApplicationRecord
   delegate :organisation_type, to: :organisation
 
   has_many :assessment_transitions, autosave: false, dependent: :destroy
+  has_many :assessment_surveys
 
   has_many :submissions
   has_many :self_assessments, through: :submissions, source: :result, source_type: 'SelfAssessment'
