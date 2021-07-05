@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_07_05_145555) do
+ActiveRecord::Schema.define(version: 2021_07_05_150726) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -140,6 +140,13 @@ ActiveRecord::Schema.define(version: 2021_07_05_145555) do
     t.string "temp_representative_email"
     t.index ["organisation_id"], name: "index_locations_on_organisation_id"
     t.index ["representative_id"], name: "index_locations_on_representative_id"
+  end
+
+  create_table "organisation_types", force: :cascade do |t|
+    t.string "name"
+    t.string "friendly_id"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
   end
 
   create_table "organisations", force: :cascade do |t|
