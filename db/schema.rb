@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_07_05_150726) do
+ActiveRecord::Schema.define(version: 2021_07_05_152049) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -242,6 +242,17 @@ ActiveRecord::Schema.define(version: 2021_07_05_150726) do
     t.index ["result_id", "result_type"], name: "index_submissions_on_result_id_and_result_type"
   end
 
+  create_table "surveys", force: :cascade do |t|
+    t.string "name"
+    t.boolean "live"
+    t.bigint "organisation_type_id", null: false
+    t.bigint "respondent_type_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["organisation_type_id"], name: "index_surveys_on_organisation_type_id"
+    t.index ["respondent_type_id"], name: "index_surveys_on_respondent_type_id"
+  end
+
   create_table "tick_values", force: :cascade do |t|
     t.jsonb "options"
     t.datetime "created_at", precision: 6, null: false
@@ -303,5 +314,7 @@ ActiveRecord::Schema.define(version: 2021_07_05_150726) do
   add_foreign_key "self_assessments", "users"
   add_foreign_key "submissions", "departments"
   add_foreign_key "submissions", "locations"
+  add_foreign_key "surveys", "organisation_types"
+  add_foreign_key "surveys", "respondent_types"
   add_foreign_key "users", "organisations", column: "viewable_organisation_id"
 end
