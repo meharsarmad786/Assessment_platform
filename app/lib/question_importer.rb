@@ -13,6 +13,7 @@ class QuestionImporter
     @csv = csv.encode universal_newline: true
   end
 
+  # this is broken, not converted to survey model yet
   def import!
     ActiveRecord::Base.transaction do
       current_section = nil
