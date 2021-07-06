@@ -1,4 +1,5 @@
 class Section < ApplicationRecord
+  belongs_to :survey
   has_many :questions, dependent: :destroy
   has_many :answers, through: :questions
 

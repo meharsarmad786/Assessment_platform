@@ -13,10 +13,12 @@ FactoryBot.define do
 
     trait :representative_survey do
       survey_enum { :representative }
+      survey
     end
 
     trait :employee_survey do
       survey_enum { :employee }
+      survey
     end
 
     trait :tick do
