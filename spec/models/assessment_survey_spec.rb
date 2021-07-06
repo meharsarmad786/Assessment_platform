@@ -1,5 +1,7 @@
 require 'rails_helper'
 
 RSpec.describe AssessmentSurvey, type: :model do
-  pending "add some examples to (or delete) #{__FILE__}"
+  it 'is valid' do
+    expect(FactoryBot.build :assessment_survey).to be_valid
+  end
 end
