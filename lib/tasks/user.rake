@@ -81,7 +81,7 @@ namespace :user do
     puts "\n Success :)"
   end
 
-  desc "Push a user passed the stripe payment step."
+  desc "Push a user past the Stripe payment step."
   task :skip_stripe => :environment do
     $stdout.print "Enter email: "
     email = $stdin.gets
