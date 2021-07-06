@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_07_06_131602) do
+ActiveRecord::Schema.define(version: 2021_07_06_133532) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -220,7 +220,7 @@ ActiveRecord::Schema.define(version: 2021_07_06_131602) do
     t.datetime "updated_at", precision: 6, null: false
     t.integer "organisation_type", null: false
     t.string "lead", null: false
-    t.bigint "survey_id"
+    t.bigint "survey_id", null: false
     t.index ["number", "organisation_type", "survey"], name: "index_sections_on_number_and_organisation_type_and_survey"
     t.index ["survey_id"], name: "index_sections_on_survey_id"
   end
@@ -328,6 +328,7 @@ ActiveRecord::Schema.define(version: 2021_07_06_131602) do
   add_foreign_key "locations", "users", column: "representative_id"
   add_foreign_key "organisations", "users", column: "owner_id"
   add_foreign_key "questions", "sections"
+  add_foreign_key "sections", "surveys"
   add_foreign_key "self_assessments", "users"
   add_foreign_key "submissions", "departments"
   add_foreign_key "submissions", "locations"
