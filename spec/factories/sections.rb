@@ -5,17 +5,18 @@ FactoryBot.define do
     lead { FFaker::Lorem.phrase }
     duration { 5 }
     organisation_type { :business }
+    survey
 
     trait :school do
       organisation_type { :school }
     end
 
     trait :representative_survey do
-      survey { :representative }
+      survey_enum { :representative }
     end
 
     trait :employee_survey do
-      survey { :employee }
+      survey_enum { :employee }
     end
 
     trait :tick do

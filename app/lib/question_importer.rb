@@ -27,7 +27,7 @@ class QuestionImporter
           current_section = Section.find_or_initialize_by(
             organisation_type: Section.organisation_types[row['organisation_type']],
             number: row['section_number'],
-            survey: row['survey']
+            survey_enum: row['survey']
           ).tap do |section|
             section.title = row['section_title']
             section.lead = row['section_lead']
@@ -59,7 +59,7 @@ class QuestionImporter
         question_section_map[current_section] << question
       end
       puts 'Survey questions imported'
-      
+
       puts 'Making sure sections have the right questions...'
       question_section_map.each do |s, questions|
         s.questions = questions

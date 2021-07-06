@@ -42,9 +42,9 @@ class Submission < ApplicationRecord
   def is_completed?
     total_questions = Question.
       joins(:section).
-      where(sections: {survey: survey_type, organisation_type: assessment.organisation_type}).
+      where(sections: {survey_enum: survey_type, organisation_type: assessment.organisation_type}).
       count
-    
+
     total_questions == self.answers.count
   end
 end

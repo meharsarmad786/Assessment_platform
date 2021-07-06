@@ -18,7 +18,7 @@ class EmployeeAssessments::SectionsController < ApplicationController
         FROM sections
         LEFT JOIN questions ON sections.id = questions.section_id
         LEFT JOIN answers ON answers.question_id = questions.id AND answers.submission_id = #{@submission.id}
-        WHERE sections.survey = 0 AND sections.organisation_type = #{Section.organisation_types[@organisation.organisation_type]}
+        WHERE sections.survey_enum = 0 AND sections.organisation_type = #{Section.organisation_types[@organisation.organisation_type]}
         GROUP BY sections.id
         ORDER BY sections.number
       ) sections
@@ -54,7 +54,7 @@ class EmployeeAssessments::SectionsController < ApplicationController
             WHERE
               question_id = questions.id AND
               submission_id = #{@submission.id}
-          )        
+          )
       END AS tick_value,
       (
         SELECT

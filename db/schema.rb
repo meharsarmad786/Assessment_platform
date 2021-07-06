@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_07_06_133532) do
+ActiveRecord::Schema.define(version: 2021_07_06_140917) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -214,14 +214,14 @@ ActiveRecord::Schema.define(version: 2021_07_06_133532) do
   create_table "sections", force: :cascade do |t|
     t.integer "duration"
     t.integer "number", null: false
-    t.integer "survey", null: false
+    t.integer "survey_enum", null: false
     t.text "title", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.integer "organisation_type", null: false
     t.string "lead", null: false
     t.bigint "survey_id", null: false
-    t.index ["number", "organisation_type", "survey"], name: "index_sections_on_number_and_organisation_type_and_survey"
+    t.index ["number", "organisation_type", "survey_enum"], name: "index_sections_on_number_and_organisation_type_and_survey_enum"
     t.index ["survey_id"], name: "index_sections_on_survey_id"
   end
 

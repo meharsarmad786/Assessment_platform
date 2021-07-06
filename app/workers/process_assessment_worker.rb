@@ -31,7 +31,7 @@ class ProcessAssessmentWorker
     # This query works as follows:
     #
     # 1. For each answer to a tickbox question, spin out all the ticked/
-    #    unticked options into their own rows. This is why we make sure 
+    #    unticked options into their own rows. This is why we make sure
     #    each answer contains all the options, not just the ticked ones.
     #
     # 2. Aggregate up tickbox question option answers to give the percentages
@@ -78,7 +78,7 @@ class ProcessAssessmentWorker
             JOIN sections ON questions.section_id = sections.id
             LEFT JOIN locations ON submissions.location_id = locations.id
             LEFT JOIN departments ON submissions.department_id = departments.id
-          WHERE sections.survey = 0
+          WHERE sections.survey_enum = 0
             AND sections.organisation_type = #{Section.organisation_types[@assessment.organisation_type]}
             AND answers.answer_value_type = 'TickValue'
             AND submissions.assessment_id = #{@assessment.id}
@@ -174,7 +174,7 @@ class ProcessAssessmentWorker
       JOIN sections ON questions.section_id = sections.id
       LEFT JOIN locations ON submissions.location_id = locations.id
       LEFT JOIN departments ON submissions.department_id = departments.id
-      WHERE sections.survey = 0
+      WHERE sections.survey_enum = 0
       AND submissions.submitted_at IS NOT NULL
       AND submissions.assessment_id = #{@assessment.id}
       AND answers.answer_value_type = 'LikertValue'
@@ -202,7 +202,7 @@ class ProcessAssessmentWorker
   # assessment's mark is the percentage of questions in the assessment that are
   # Positive.
   #
-  # Caution! Strange things will happen to the mark score if you have no 
+  # Caution! Strange things will happen to the mark score if you have no
   # likert answers in the submissions, e.g. in a v. limited test case.
   def calculate_mark!
     # Update the assessment with a mark
@@ -222,7 +222,7 @@ class ProcessAssessmentWorker
         JOIN questions ON answers.question_id = questions.id
         JOIN likert_values ON answers.answer_value_id = likert_values.id
         JOIN sections ON questions.section_id = sections.id
-        WHERE sections.survey = 0
+        WHERE sections.survey_enum = 0
         AND submissions.assessment_id = #{@assessment.id}
         GROUP BY questions.id
       ),
