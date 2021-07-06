@@ -10,9 +10,10 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_07_05_152806) do
+ActiveRecord::Schema.define(version: 2021_07_06_102026) do
 
   # These are extensions that must be enabled in order to support this database
+  enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
 
   create_table "admins", force: :cascade do |t|
@@ -219,7 +220,9 @@ ActiveRecord::Schema.define(version: 2021_07_05_152806) do
     t.datetime "updated_at", precision: 6, null: false
     t.integer "organisation_type", null: false
     t.string "lead", null: false
+    t.bigint "survey_id"
     t.index ["number", "organisation_type", "survey"], name: "index_sections_on_number_and_organisation_type_and_survey"
+    t.index ["survey_id"], name: "index_sections_on_survey_id"
   end
 
   create_table "self_assessments", force: :cascade do |t|
