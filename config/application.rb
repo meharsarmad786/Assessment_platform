@@ -23,22 +23,25 @@ module AssessmentPlatform
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 6.0
-
-    # Settings in config/environments/* take precedence over those specified here.
-    # Application configuration can go into files in config/initializers
-    # -- all .rb files in that directory are automatically loaded after loading
-    # the framework and any gems in your application.
-
+    #
+    # Configuration for the application, engines, and railties goes here.
+    #
+    # These settings can be overridden in specific environments using the files
+    # in config/environments, which are processed later.
+    #
     # Don't generate system test files.
     config.generators.system_tests = nil
-
+    #
+    # config.time_zone = "Central Time (US & Canada)"
+    # config.eager_load_paths << Rails.root.join("extras")
+    #
     # By default, use uat keys for Stripe.
     config.stripe_environment = :uat
-
+    #
     # By default, use an environment variable for our Stripe tax rate ID,
     # that allows us to configure it easily in different Heroku environments
     config.stripe_tax_rate_id = ENV["STRIPE_TAX_RATE_ID"]
-
+    #
     # Rails UJS includes helpers for sending links and forms over
     # XMLHttpRequest, so you can respond with Ajax. Turbo supersedes this
     # functionality, so we have to configure it here manually.
