@@ -122,7 +122,7 @@ class SelfAssessmentOverview
       .find_by(
         number: employee_section.number,
         survey_enum: :representative,
-        organisation_type: employee_section.organisation_type
+        org_type_enum: employee_section.org_type_enum
       )
 
     return nil unless representative_section

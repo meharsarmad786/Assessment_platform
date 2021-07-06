@@ -4,11 +4,11 @@ FactoryBot.define do
     title { FFaker::Lorem.words(2).map(&:capitalize).join(' & ') }
     lead { FFaker::Lorem.phrase }
     duration { 5 }
-    organisation_type { :business }
+    org_type_enum { :business }
     survey
 
     trait :school do
-      organisation_type { :school }
+      org_type_enum { :school }
     end
 
     trait :representative_survey do

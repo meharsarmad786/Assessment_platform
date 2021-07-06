@@ -4,7 +4,7 @@ class Assessments::SelfAssessmentResultsController < ApplicationController
 
   def index
     @sections = Section.representative.where(
-      organisation_type: @organisation.organisation_type
+      org_type_enum: @organisation.organisation_type
     )
     # Fetch the reps, because an organisation can have locations but still have
     # only one self assessment. If that's the case, the results can't be

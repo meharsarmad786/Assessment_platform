@@ -26,7 +26,7 @@ class QuestionImporter
         if !current_section || row['section_number'] != current_section.number
           # Quite important that the sections are all in order in the CSVs...
           current_section = Section.find_or_initialize_by(
-            organisation_type: Section.organisation_types[row['organisation_type']],
+            org_type_enum: Section.org_type_enums[row['organisation_type']],
             number: row['section_number'],
             survey_enum: row['survey']
           ).tap do |section|
