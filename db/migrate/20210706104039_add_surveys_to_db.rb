@@ -27,4 +27,5 @@ class MigrationRespondentType < ActiveRecord::Base
   self.table_name = 'respondent_types'
   has_many :surveys, class_name: 'MigrationSurvey', foreign_key: 'respondent_id'
 end
-MigrationRespondentType.reset_column_information
+
+MigrationSurvey.reset_column_information
