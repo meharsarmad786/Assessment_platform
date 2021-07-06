@@ -13,7 +13,7 @@ class SelfAssessmentsController < ApplicationController
       where(self_assessments: {user_id: current_user}).
       where(location: location, assessment: @assessment).
       first
-    
+
     if @submission
       @self_assessment = @submission.result
     else
