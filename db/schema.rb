@@ -255,7 +255,7 @@ ActiveRecord::Schema.define(version: 2021_07_05_152806) do
 
   create_table "surveys", force: :cascade do |t|
     t.string "name"
-    t.boolean "live"
+    t.boolean "live", default: false, null: false
     t.bigint "organisation_type_id", null: false
     t.bigint "respondent_type_id", null: false
     t.datetime "created_at", precision: 6, null: false
