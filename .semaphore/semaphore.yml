@@ -1,0 +1,80 @@
+version: v1.0
+name: Test GEC Assessment platform
+agent:
+  machine:
+    type: e1-standard-2
+    os_image: ubuntu1804
+blocks:
+  - name: Setup
+    dependencies: []
+    task:
+      env_vars:
+        # So that the assets precompile to the right place.
+        - name: RAILS_ENV
+          value: test
+      jobs:
+        - name: Bundle, Yarn, Assets
+          commands:
+            - checkout
+
+            - sem-version ruby 2.7.3
+            - sem-version node 14.17.2
+
+            - cache restore
+            - yarn install
+            - bundle install --deployment -j 4 --path vendor/bundle
+            # Store default cache (yarn/bundle)
+            - cache store
+
+            - bundle exec rails assets:precompile
+            - cache store asset-pipeline-$SEMAPHORE_GIT_SHA public/assets
+            - cache store webpacker-assets-$SEMAPHORE_GIT_SHA public/packs-test
+      secrets:
+        - name: Codecov
+        - name: Percy
+        - name: Rails
+
+  - name: Ruby tests
+    dependencies: ['Setup']
+    task:
+      agent: 
+        machine:
+          type: e1-standard-4
+          os_image: ubuntu1804
+      env_vars:
+        - name: DATABASE_URL
+          value: 'postgresql://postgres:@0.0.0.0:5432/assessment_platform_test'
+        - name: RAILS_ENV
+          value: test
+        - name: KNAPSACK_PRO_TEST_SUITE_TOKEN_RSPEC
+          value: 0c0370f45b9ddfe9f8dfd217fd3effac
+
+      prologue:
+        commands:
+          - checkout
+          - sem-version ruby 2.7.3
+          - sem-version node 14.17.2
+          - cache restore
+
+          # Restore our precompiled assets from earlier (don't wanna compile
+          # them over and over!)
+          - cache restore asset-pipeline-$SEMAPHORE_GIT_SHA
+          - cache restore webpacker-assets-$SEMAPHORE_GIT_SHA
+
+          - sem-service start postgres 12
+
+          # Still have to bundle install so it's happy.
+          - bundle install --deployment -j 4 --path vendor/bundle
+
+          - bundle exec rake db:setup
+
+      jobs:
+        - name: Run tests
+          parallelism: 3
+          commands:
+            - bundle exec rake knapsack_pro:queue:rspec
+
+      secrets:
+        - name: Codecov
+        - name: Percy
+        - name: Rails
