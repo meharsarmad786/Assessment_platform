@@ -21,13 +21,7 @@ end
 
 class MigrationSurvey < ActiveRecord::Base
   self.table_name = 'surveys'
-  belongs_to :respondent_type, class_name: 'MigrationRespondentType'
   has_many :assessment_surveys, class_name: 'MigrationAssessmentSurvey', foreign_key: 'survey_id'
-end
-
-class MigrationRespondentType < ActiveRecord::Base
-  self.table_name = 'respondent_types'
-  has_many :surveys, class_name: 'MigrationSurvey', foreign_key: 'respondent_id'
 end
 
 class MigrationAssessment < ActiveRecord::Base
@@ -45,6 +39,4 @@ class MigrationAssessmentSurvey < ActiveRecord::Base
   self.table_name = 'assessment_surveys'
   belongs_to :assessment, class_name: 'MigrationAssessment'
   belongs_to :survey, class_name: 'MigrationSurvey'
-  belongs_to :respondent_type, class_name: 'MigrationRespondentType'
 end
-
