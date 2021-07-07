@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_06_22_100156) do
+ActiveRecord::Schema.define(version: 2021_07_06_153143) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -122,6 +122,12 @@ ActiveRecord::Schema.define(version: 2021_06_22_100156) do
     t.datetime "updated_at", precision: 6, null: false
     t.index ["organisation_id", "email"], name: "index_employees_on_organisation_id_and_email", unique: true
     t.index ["organisation_id"], name: "index_employees_on_organisation_id"
+  end
+
+  create_table "likert_na_values", force: :cascade do |t|
+    t.integer "chosen_option"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
   end
 
   create_table "likert_values", force: :cascade do |t|

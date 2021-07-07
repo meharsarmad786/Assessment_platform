@@ -47,7 +47,7 @@ class EmployeeAssessments::AnswersController < ApplicationController
       # TODO: Confirm this behaviour is OK even if the user just clicked
       # 'Save progress'
       next_section = sections.find_by(number: section.number + 1) || @employee_assessment.first_incomplete_section
-      redirect_to employee_assessment_section_path(@employee_assessment, next_section.number) 
+      redirect_to employee_assessment_section_path(@employee_assessment, next_section.number)
     end
   end
 
@@ -60,6 +60,8 @@ class EmployeeAssessments::AnswersController < ApplicationController
     case question.response_type
     when 'likert'
       create_likert_value_for! answer_params, answer
+    when 'likert_na'
+      create_likert_na_value_for! answer_params, answer
     when 'tick'
       create_tick_value_for! question, answer_params, answer
     end
@@ -72,9 +74,16 @@ class EmployeeAssessments::AnswersController < ApplicationController
     end
   end
 
+  def create_likert_na_value_for!(answer_params, answer)
+    if answer_params["value"].present?
+      answer.answer_value&.destroy
+      answer.answer_value = LikertNaValue.create(chosen_option: answer_params["value"])
+    end
+  end
+
   def create_tick_value_for!(question, answer_params, answer)
     # Always delete the existing answer, because an empty submission means
-    # nothing is checked, that counts as an answer. TODO we might not be 
+    # nothing is checked, that counts as an answer. TODO we might not be
     # happy with this fact, but solving right now is out of scope.
     answer.answer_value&.destroy
     answer_value = TickValue.from_submitted_options(question, answer_params['options'])

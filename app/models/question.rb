@@ -3,7 +3,7 @@ class Question < ApplicationRecord
   has_many :answers, dependent: :destroy
   has_many :aggregated_answers, dependent: :destroy
 
-  enum response_type: { likert: 0, progress: 1, tick: 2 }
+  enum response_type: { likert: 0, progress: 1, tick: 2, likert_na: 3 }
 
   # Tickbox questions must have a set of options
   validates_presence_of :options, if: :tick?
