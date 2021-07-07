@@ -52,11 +52,12 @@ class SelfAssessmentOverview
         JOIN answers ON progress_values.id = answers.answer_value_id
         JOIN questions ON answers.question_id = questions.id
         JOIN sections ON sections.id = questions.section_id
+        JOIN surveys ON sections.survey_id = surveys.id
         JOIN submissions ON answers.submission_id = submissions.id
       WHERE submissions.assessment_id = #{@assessment.id}
         AND questions.#{flag_type} IS TRUE
         AND sections.id = #{section.id}
-        AND sections.survey_enum = 1
+        AND surveys.respondent_type = 1
         AND progress_values.chosen_option = (CASE WHEN questions.reverse_score IS TRUE THEN 0 ELSE 2 END)
     SQL
 
