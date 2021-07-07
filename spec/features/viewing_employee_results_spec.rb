@@ -35,7 +35,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
   end
 
   context 'before the employees have submitted their responses' do
-    before do 
+    before do
       sign_in_and_otp user
       visit '/'
     end
@@ -107,7 +107,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
         expect(page).to have_content 'Close Assessment'
       end
     end
-    
+
     context "closing the assessment and then visiting the dashbaord" do
       before do
         close_assessment!
@@ -413,7 +413,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
           within "#test-section-number-#{employee_answer4.question.section.id}" do
             # Having filtered away the strongly disagree response, the colour bar
             # shows only the strongly agree.
-            expect(page).to have_css(".test-colour-bar", visible: :hidden, text: "100-0-0")
+            expect(page).to have_css(".test-colour-bar", visible: :hidden, text: "0-100-0-0")
           end
 
           # Check that the expanded results match too. This catches a regression
@@ -657,7 +657,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
           within ('.modal') do
             click_button 'Filter results'
           end
-          
+
           expect(page).to have_css(".test-self-assessment-score.bg-gradient-red")
         end
       end
