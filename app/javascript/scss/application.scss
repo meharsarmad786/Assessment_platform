@@ -131,6 +131,9 @@
   background-image: linear-gradient(#E9DEF7, #B59FD1);
 }
 
+.bg-gradient-grey {
+  background-image: linear-gradient(#d0d0d1, #b9bbbc);
+}
 // For the engagement thermometer on the launched assessment dashboard.
 .bg-engagement-thermometer {
   background-image: linear-gradient(to top, theme('colors.yellow.dark') 0%, theme('colors.orange.dark') 100%);
