@@ -1,9 +1,9 @@
 require 'rails_helper'
 
 RSpec.describe 'Filling out a self-assessment', type: :feature do
-  let!(:school_section) { FactoryBot.create(:section, :school, :representative_survey, :with_questions, number: 1)}
-  let!(:section) { FactoryBot.create(:section, :representative_survey, :with_questions, number: 1)}
-  let!(:section_2) { FactoryBot.create(:section, :representative_survey, :with_questions, number: 2)}
+  let!(:school_section) { FactoryBot.create(:section, :school_representative, :with_questions, number: 1)}
+  let!(:section) { FactoryBot.create(:section, :business_representative, :with_questions, number: 1)}
+  let!(:section_2) { FactoryBot.create(:section, :business_representative, :with_questions, number: 2)}
   let(:user) { FactoryBot.create :user, :confirmed }
   let(:organisation) { FactoryBot.create :organisation, :complete_with_info, owner: user }
   let!(:assessment) { FactoryBot.create :assessment, :self_assessment_launched }
@@ -67,7 +67,7 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
         expect(page).to have_content section.lead
         expect(page).to have_content('Yes')
         expect(page).to have_content('In progress')
-        expect(page).to have_content('No') 
+        expect(page).to have_content('No')
         expect(page).to have_content("I don't know")
       end
 

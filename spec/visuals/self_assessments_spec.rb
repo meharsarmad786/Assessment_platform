@@ -1,9 +1,9 @@
 require 'rails_helper'
 
 RSpec.describe 'Self assessments', :js, :visual, type: :feature do
-  let!(:school_section) { FactoryBot.create(:section, :school, :representative_survey, :with_questions, number: 1)}
-  let!(:section) { FactoryBot.create(:section, :representative_survey, :with_questions, number: 1)}
-  let!(:section_2) { FactoryBot.create(:section, :representative_survey, :with_questions, number: 2)}
+  let!(:school_section) { FactoryBot.create(:section, :school_representative, :with_questions, number: 1)}
+  let!(:section) { FactoryBot.create(:section, :business_representative, :with_questions, number: 1)}
+  let!(:section_2) { FactoryBot.create(:section, :business_representative, :with_questions, number: 2)}
   let(:user) { FactoryBot.create :user, :confirmed }
   let(:organisation) { FactoryBot.create :organisation, :complete_with_info, owner: user }
   let!(:assessment) { FactoryBot.create :assessment, :self_assessment_launched }
@@ -13,7 +13,7 @@ RSpec.describe 'Self assessments', :js, :visual, type: :feature do
     sign_in user
     visit '/'
   end
-  
+
   scenario 'for a school' do
     organisation.update(organisation_type: :school)
     visit '/'

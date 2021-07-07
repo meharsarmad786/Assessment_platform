@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.describe 'Using the save button', type: :feature do
   context 'as a rep/admin' do
-    let!(:section) { FactoryBot.create(:section, :representative_survey, :with_questions, number: 1)}
+    let!(:section) { FactoryBot.create(:section, :business_representative, :with_questions, number: 1)}
     let!(:assessment) { FactoryBot.create :assessment, :self_assessment_launched }
     let(:user) { FactoryBot.create :user, :confirmed }
 
@@ -25,7 +25,7 @@ RSpec.describe 'Using the save button', type: :feature do
       # With a notice about progress being saved
       expect(page).to have_text('Progress saved')
       # And your submissions still visible
-      expect(find_field("answers_#{section.questions.first.id}_yes")).to be_checked            
+      expect(find_field("answers_#{section.questions.first.id}_yes")).to be_checked
     end
   end
 
@@ -33,7 +33,7 @@ RSpec.describe 'Using the save button', type: :feature do
     let(:email) { FFaker::Internet.email }
     let(:assessment) { create(:assessment, :employee_assessment_launched) }
     let(:organisation) { assessment.organisation }
-    let!(:section) { create(:section, :employee_survey, :with_questions, number: 1) }
+    let!(:section) { create(:section, :business_employee, :with_questions, number: 1) }
 
     it 'saves your progress, brings you back to the section' do
       token = MagicLink.for(email, organisation)
@@ -47,7 +47,7 @@ RSpec.describe 'Using the save button', type: :feature do
       # With a notice about progress being saved
       expect(page).to have_text('Progress saved')
       # And your submissions still visible
-      expect(find_field("answers_#{section.questions.first.id}_value_agree")).to be_checked    
+      expect(find_field("answers_#{section.questions.first.id}_value_agree")).to be_checked
     end
   end
 end

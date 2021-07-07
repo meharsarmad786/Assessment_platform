@@ -8,6 +8,14 @@ FactoryBot.define do
       respondent_type { :representative }
     end
 
+    trait :employee do
+      respondent_type { :employee }
+    end
+
+    trait :business do
+      organisation_type { :business }
+    end
+
     trait :school do
       organisation_type { :school }
     end

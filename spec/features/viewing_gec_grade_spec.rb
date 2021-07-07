@@ -1,8 +1,8 @@
 require 'rails_helper'
 
 RSpec.describe 'Viewing GEC mark', type: :feature do
-  let!(:section) { FactoryBot.create(:section, :representative_survey, :with_questions, number: 1)}
-  let!(:section_2) { FactoryBot.create(:section, :representative_survey, :with_questions, number: 2)}
+  let!(:section) { FactoryBot.create(:section, :business_representative, :with_questions, number: 1)}
+  let!(:section_2) { FactoryBot.create(:section, :business_representative, :with_questions, number: 2)}
   let(:user) { FactoryBot.create :user, :confirmed }
   let(:organisation) { FactoryBot.create :organisation, :complete_with_info, owner: user }
   let!(:assessment) { FactoryBot.create :assessment, :setting_up }
@@ -78,7 +78,7 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
           visit '/'
           close_assessment!
         end
-  
+
         it 'the dashboard shows the GEC DISTINCTION widget' do
           expect(page).to_not have_content("You can now display your GEC Membership Mark for #{Date.today.year}")
           expect(page).to have_content("You have been awarded a DISTINCTION for #{Date.today.year}")
@@ -110,7 +110,7 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
           visit '/'
           close_assessment!
         end
-  
+
         it 'the dashboard shows the GEC MERIT widget' do
           expect(page).to_not have_content("You can now display your GEC Membership Mark for #{Date.today.year}")
           expect(page).to have_content("You have been awarded a MERIT for #{Date.today.year}")
@@ -141,7 +141,7 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
           visit '/'
           close_assessment!
         end
-  
+
         it 'the dashboard shows the GEC PASS widget' do
           expect(page).to_not have_content("You can now display your GEC Membership Mark for #{Date.today.year}")
           expect(page).to have_content("You have been awarded a PASS for #{Date.today.year}")
@@ -169,7 +169,7 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
           visit '/'
           close_assessment!
         end
-  
+
         it 'the dashboard shows the Membership widget' do
           expect(page).to have_content("You can now display your GEC Membership Mark for #{Date.today.year}")
         end
