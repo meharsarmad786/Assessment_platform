@@ -5,7 +5,7 @@ FactoryBot.define do
 
     trait :education do
       name { "education" }
-      friendly_id { "education" }
+      friendly_id { "school" }
     end
   end
 end

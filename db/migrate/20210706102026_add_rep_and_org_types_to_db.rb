@@ -1,7 +1,7 @@
 class AddRepAndOrgTypesToDb < ActiveRecord::Migration[6.1]
   def change
     MigrationOrganisationType.create!(name: 'Business', friendly_id: 'business')
-    MigrationOrganisationType.create!(name: 'Education', friendly_id: 'education')
+    MigrationOrganisationType.create!(name: 'Education', friendly_id: 'school')
     MigrationRespondentType.create!(name: 'Representative', friendly_id: 'representative')
     MigrationRespondentType.create!(name: 'Employee', friendly_id: 'employee')
   end
