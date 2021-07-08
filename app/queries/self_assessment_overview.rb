@@ -122,7 +122,7 @@ class SelfAssessmentOverview
     representative_section = Section.joins(:survey)
       .where(survey: {
         respondent_type: :representative,
-        organisation_type: employee_section.org_type_enum
+        organisation_type: employee_section.survey.organisation_type
       })
       .find_by(number: employee_section.number)
 

@@ -3,9 +3,8 @@ class Assessments::SelfAssessmentResultsController < ApplicationController
   before_action :ensure_assessment_is_paid!
 
   def index
-    @sections = Section.representative.where(
-      org_type_enum: @organisation.organisation_type
-    )
+    @sections = Section.representative.joins(:survey)
+      .where(survey: { organisation_type: @organisation.organisation_type })
     # Fetch the reps, because an organisation can have locations but still have
     # only one self assessment. If that's the case, the results can't be
     # filtered.

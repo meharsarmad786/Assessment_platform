@@ -39,11 +39,10 @@ class Assessments::EmployeeResultsController < ApplicationController
     end
 
     @indicator_questions_overview = IndicatorQuestionsOverview.new @assessment
-
     # Fetch the sections
-    @sections = Section.employee.where(
-      org_type_enum: @organisation.organisation_type
-    ).order(number: :asc)
+    @sections = Section.employee.joins(:survey)
+      .where(survey: { organisation_type: @organisation.organisation_type })
+      .order(number: :asc)
 
     # Check for Location filters when fetching self-assessments
     filters = { assessment_id: @assessment.id }

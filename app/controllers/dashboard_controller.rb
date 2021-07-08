@@ -148,7 +148,9 @@ class DashboardController < ApplicationController
   end
 
   def load_employee_assessment_sections!
-    @employee_assessments_sections = Section.employee.where(org_type_enum: @organisation.organisation_type).order(number: :asc)
+    @employee_assessments_sections = Section.employee.joins(:survey)
+      .where(survey: { organisation_type: @organisation.organisation_type })
+      .order(number: :asc)
   end
 
   def load_self_assessment_results!

@@ -147,7 +147,7 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
 
             before do
               answer.question.update(resource_one: resource_id)
-              answer.question.section.update(org_type_enum: :school)
+              answer.question.section.survey.update(organisation_type: :school)
               answer.submission.assessment.organisation.update(
                 organisation_type: :school,
                 urn: '1234',
