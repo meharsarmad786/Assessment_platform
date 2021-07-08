@@ -34,15 +34,18 @@ class Submission < ApplicationRecord
   def has_completed(section)
     relevant_answers = answers.
       joins(question: :section).
-      where(sections: {id: section})
+      where(sections: { id: section })
 
     relevant_answers.count == section.questions.count
   end
 
   def is_completed?
+    respondent_type = Survey.respondent_types[survey_type]
+    organisation_type = Survey.organisation_types[assessment.organisation_type]
+
     total_questions = Question.
-      joins(:section).
-      where(sections: {survey_enum: survey_type, org_type_enum: assessment.organisation_type}).
+      joins(section: :survey).
+      where(survey: { respondent_type: respondent_type, organisation_type: organisation_type }).
       count
 
     total_questions == self.answers.count
