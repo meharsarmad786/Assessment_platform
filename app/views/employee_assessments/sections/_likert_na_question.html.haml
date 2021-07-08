@@ -5,8 +5,20 @@
       - if question.help.present?
         = render 'components/help_popup', help: question.help, test_id: question.id
 
-
     .flex.justify-between.items-end.relative.md:px-0.py-3.md:py-0
+      %div.flex-grow.max-w-xs
+        .flex.justify-between.mb-2
+          = render 'likert_label', text: 'N/A'
+
+        .flex.items-center.justify-between.likert-inputs.md:py-3.px-3
+
+          - LikertNaValue.chosen_options.each do |option, value|
+            - if value == 5
+              = label_tag nil, '', class: 'w-7 h-7 md:w-6 md:h-6 lg:w-8 lg:h-8 rounded-full bg-purple-dark shadow-inner-radio mx-1 cursor-pointer' do
+                = radio_button_tag "answers[#{question.id}][value]", option, value == question.likert_value, class: 'opacity-0 absolute'
+                .items-center.h-full.hidden.selector
+                  .w-5.h-5.md:w-4.md:h-4.lg:w-5.lg:h-5.bg-white.rounded-full.mx-auto.shadow-radio
+
       %div.flex-grow.max-w-xs
         .flex.justify-between.my-2
           = render 'likert_label', text: 'Strongly disagree'
@@ -16,19 +28,6 @@
 
           - LikertNaValue.chosen_options.each do |option, value|
             - unless value == 5
-              = label_tag nil, '', class: 'w-7 h-7 md:w-6 md:h-6 lg:w-8 lg:h-8 rounded-full bg-purple-dark shadow-inner-radio mx-1 cursor-pointer' do
-                = radio_button_tag "answers[#{question.id}][value]", option, value == question.likert_value, class: 'opacity-0 absolute'
-                .items-center.h-full.hidden.selector
-                  .w-5.h-5.md:w-4.md:h-4.lg:w-5.lg:h-5.bg-white.rounded-full.mx-auto.shadow-radio
-
-      %div.flex-grow.max-w-xs
-        .flex.justify-between.mb-2
-          = render 'likert_label', text: 'N/A'
-
-        .flex.items-center.justify-between.likert-inputs.md:py-3.px-3
-
-          - LikertNaValue.chosen_options.each do |option, value|
-            - if value == 5
               = label_tag nil, '', class: 'w-7 h-7 md:w-6 md:h-6 lg:w-8 lg:h-8 rounded-full bg-purple-dark shadow-inner-radio mx-1 cursor-pointer' do
                 = radio_button_tag "answers[#{question.id}][value]", option, value == question.likert_value, class: 'opacity-0 absolute'
                 .items-center.h-full.hidden.selector
