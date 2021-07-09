@@ -13,11 +13,39 @@ class QuestionImporter
     @csv = csv.encode universal_newline: true
   end
 
-  # this is broken, not converted to survey model yet
   def import!
     ActiveRecord::Base.transaction do
       current_section = nil
       question_section_map = {}
+
+      business_representative = Survey.find_or_initialize_by(
+        name: '2020 Business SA',
+        live: true,
+        respondent_type: Survey.respondent_types['representative'],
+        organisation_type: Survey.organisation_types['business']
+      )
+      business_representative.save
+      business_employee = Survey.find_or_initialize_by(
+        name: '2020 Business EA',
+        live: true,
+        respondent_type: Survey.respondent_types['employee'],
+        organisation_type: Survey.organisation_types['business']
+      )
+      business_employee.save
+      school_representative = Survey.find_or_initialize_by(
+        name: '2020 Education SA',
+        live: true,
+        respondent_type: Survey.respondent_types['representative'],
+        organisation_type: Survey.organisation_types['school']
+      )
+      school_representative.save
+      school_employee = Survey.find_or_initialize_by(
+        name: '2020 Education EA',
+        live: true,
+        respondent_type: Survey.respondent_types['employee'],
+        organisation_type: Survey.organisation_types['school']
+      )
+      school_employee.save
 
       CSV.parse(@csv, headers: true).each do |row|
         # Skip the row if the section number is blank
@@ -25,10 +53,12 @@ class QuestionImporter
 
         if !current_section || row['section_number'] != current_section.number
           # Quite important that the sections are all in order in the CSVs...
+          survey = Survey.find_by(respondent_type: row['survey'], organisation_type: Survey.organisation_types[row['organisation_type']])
           current_section = Section.find_or_initialize_by(
-            org_type_enum: Section.org_type_enums[row['organisation_type']],
+            survey_id: survey.id,
+            org_type_enum: Section.org_type_enums[row['organisation_type']], # todo remove
             number: row['section_number'],
-            survey_enum: row['survey']
+            survey_enum: row['survey'] # todo remove
           ).tap do |section|
             section.title = row['section_title']
             section.lead = row['section_lead']

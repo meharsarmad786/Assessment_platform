@@ -25,14 +25,14 @@ namespace :setup do
       end
 
       %w(school-employee-questions.csv
-         school-representative-questions.csv
-         business-employee-questions.csv
-         business-representative-questions.csv).each do |file|
+        school-representative-questions.csv
+        business-employee-questions.csv
+        business-representative-questions.csv).each do |file|
 
         path = Rails.root.join base_path, file
 
         puts "\nImporting #{path}..."
-        
+
         QuestionImporter.new(path).import!
       end
     end
