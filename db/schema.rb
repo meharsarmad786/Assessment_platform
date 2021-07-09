@@ -242,7 +242,7 @@ ActiveRecord::Schema.define(version: 2021_07_06_140917) do
 
   create_table "surveys", force: :cascade do |t|
     t.string "name"
-    t.boolean "live", default: false, null: false
+    t.boolean "draft", default: true, null: false
     t.integer "respondent_type", null: false
     t.integer "organisation_type", null: false
     t.datetime "created_at", precision: 6, null: false
