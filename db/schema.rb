@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_07_06_140917) do
+ActiveRecord::Schema.define(version: 2021_07_09_125805) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -134,6 +134,12 @@ ActiveRecord::Schema.define(version: 2021_07_06_140917) do
     t.index ["organisation_id"], name: "index_employees_on_organisation_id"
   end
 
+  create_table "likert_na_values", force: :cascade do |t|
+    t.integer "chosen_option"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+  end
+
   create_table "likert_values", force: :cascade do |t|
     t.integer "chosen_option"
     t.datetime "created_at", precision: 6, null: false
@@ -198,14 +204,11 @@ ActiveRecord::Schema.define(version: 2021_07_06_140917) do
   create_table "sections", force: :cascade do |t|
     t.integer "duration"
     t.integer "number", null: false
-    t.integer "survey_enum", null: false
     t.text "title", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.integer "org_type_enum", null: false
     t.string "lead", null: false
     t.bigint "survey_id", null: false
-    t.index ["number", "org_type_enum", "survey_enum"], name: "index_sections_on_number_and_org_type_enum_and_survey_enum"
     t.index ["survey_id"], name: "index_sections_on_survey_id"
   end
 

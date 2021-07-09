@@ -56,9 +56,7 @@ class QuestionImporter
           survey = Survey.find_by(respondent_type: row['survey'], organisation_type: Survey.organisation_types[row['organisation_type']])
           current_section = Section.find_or_initialize_by(
             survey_id: survey.id,
-            org_type_enum: Section.org_type_enums[row['organisation_type']], # todo remove
-            number: row['section_number'],
-            survey_enum: row['survey'] # todo remove
+            number: row['section_number']
           ).tap do |section|
             section.title = row['section_title']
             section.lead = row['section_lead']
