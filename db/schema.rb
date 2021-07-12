@@ -10,10 +10,19 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_07_06_140917) do
+ActiveRecord::Schema.define(version: 2021_07_12_101303) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
+
+  create_table "active_surveys", force: :cascade do |t|
+    t.bigint "survey_id", null: false
+    t.integer "respondent_type", null: false
+    t.integer "organisation_type", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["survey_id"], name: "index_active_surveys_on_survey_id"
+  end
 
   create_table "admins", force: :cascade do |t|
     t.string "email", default: "", null: false
@@ -294,6 +303,7 @@ ActiveRecord::Schema.define(version: 2021_07_06_140917) do
     t.index ["viewable_organisation_id"], name: "index_users_on_viewable_organisation_id"
   end
 
+  add_foreign_key "active_surveys", "surveys"
   add_foreign_key "aggregated_answers", "assessments"
   add_foreign_key "aggregated_answers", "departments"
   add_foreign_key "aggregated_answers", "locations"
