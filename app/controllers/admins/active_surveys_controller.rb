@@ -7,7 +7,7 @@ class Admins::ActiveSurveysController < Admins::BaseController
 
   # GET /active_surveys
   def index
-    # All non-draft surveys
+    # All non-draft surveys are available to set to active
     available_surveys = Survey.where(draft: false)
     @business_representative_surveys = available_surveys.business.representative
     @business_employee_surveys = available_surveys.business.employee

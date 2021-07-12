@@ -7,8 +7,8 @@ class ActiveSurvey < ApplicationRecord
   enum respondent_type: { employee: 0, representative: 1 }
   enum organisation_type: { business: 0, school: 1 }
 
-  validates :respondent_type, uniqueness: { scope: :assessment }
-  validates :organisation_type, uniqueness: { scope: :assessment }
+  validates :respondent_type, uniqueness: { scope: :organisation_type }
+  validates :organisation_type, uniqueness: { scope: :respondent_type }
   validate :respondent_type_matches_survey
   validate :organisation_type_matches_survey
 
