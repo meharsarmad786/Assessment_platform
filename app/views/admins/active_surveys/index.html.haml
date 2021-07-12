@@ -3,24 +3,16 @@
   .bg-white.border.rounded-lg.p-5
     = form_with url: update_active_surveys_path, method: :patch, data: { turbo: false } do |f|
       %h2.text-base.md:text-lg.font-semibold.my-4 Active business representative
-      = f.select :active_business_representative, options_for_select(id_and_names_of(@business_representative_surveys)),
-        { selected: @active_business_representative.survey, prompt: "Select a survey" },
-        { required: true, class: "bg-transparent h-full w-full py-2 px-1 md:px-4 text-left" }
+      = f.select :active_business_representative, options_for_select(id_and_names_of(@business_representative_surveys), @active_business_representative.survey_id), { prompt: "Select a survey" }, { required: true, class: "bg-transparent h-full w-full py-2 px-1 md:px-4 text-left" }
 
       %h2.text-base.md:text-lg.font-semibold.my-4 Active business employee
-      = f.select :active_business_employee, options_for_select(id_and_names_of(@business_employee_surveys)),
-        { selected: @active_business_employee.survey, prompt: "Select a survey" },
-        { required: true, class: "bg-transparent h-full w-full py-2 px-1 md:px-4 text-left" }
+      = f.select :active_business_employee, options_for_select(id_and_names_of(@business_employee_surveys), @active_business_employee.survey_id), { prompt: "Select a survey" }, { required: true, class: "bg-transparent h-full w-full py-2 px-1 md:px-4 text-left" }
 
       %h2.text-base.md:text-lg.font-semibold.my-4 Active education representative
-      = f.select :active_education_representative, options_for_select(id_and_names_of(@education_representative_surveys)),
-        { selected: @active_education_representative.survey, prompt: "Select a survey" },
-        { required: true, class: "bg-transparent h-full w-full py-2 px-1 md:px-4 text-left" }
+      = f.select :active_education_representative, options_for_select(id_and_names_of(@education_representative_surveys), @active_education_representative.survey_id), { prompt: "Select a survey" }, { required: true, class: "bg-transparent h-full w-full py-2 px-1 md:px-4 text-left" }
 
       %h2.text-base.md:text-lg.font-semibold.my-4 Active education employee
-      = f.select :active_education_employee, options_for_select(id_and_names_of(@education_employee_surveys)),
-        { selected: @active_education_employee.survey, prompt: "Select a survey" },
-        { required: true, class: "bg-transparent h-full w-full py-2 px-1 md:px-4 text-left" }
+      = f.select :active_education_employee, options_for_select(id_and_names_of(@education_employee_surveys), @active_education_employee.survey_id), { prompt: "Select a survey" }, { required: true, class: "bg-transparent h-full w-full py-2 px-1 md:px-4 text-left" }
 
       %div.text-right
         = f.submit 'Submit', class: 'button green mt-6'
