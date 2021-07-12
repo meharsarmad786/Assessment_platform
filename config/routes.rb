@@ -116,12 +116,13 @@ Rails.application.routes.draw do
   scope :admins do
     post '/users/:id/impersonate', to: 'admins/users#impersonate', as: :impersonate_user
     post '/users/:id/stop_impersonating', to: 'admins/users#stop_impersonating', as: :stop_impersonating_user
+    patch '/active_surveys/update_all', to: 'admins/active_surveys#update_all', as: :update_active_surveys
   end
 
   namespace :admins do
     get '/users', to: 'users#index', as: :users
     resources :otp_secrets, only: [:new, :create]
-    resources :active_surveys, only: [:index, :update]
+    resources :active_surveys, only: [:index]
   end
 
   devise_scope :admin do
