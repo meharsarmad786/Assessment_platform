@@ -49,8 +49,9 @@ class Submission < ApplicationRecord
     total_questions = Question.
       joins(:section).
       where(sections: {survey: survey_type, organisation_type: assessment.organisation_type}).
-      count
+      required.count
     
-    total_questions == self.answers.count
+    total_questions == self.answers.joins(:question).
+      where(questions: {required: true}).count
   end
 end
