@@ -23,7 +23,7 @@ class MembershipsController < ApplicationController
       return
     end
   end
-  
+
   # This create doesn't actually create anything. It takes the
   # num_of_respondents and passes it to sign up view (Registrations#new).
   def create
@@ -45,7 +45,7 @@ class MembershipsController < ApplicationController
 
     redirect_to new_user_registration_path(num_of_respondents: respondents, organisation_type: params[:organisation_type])
   end
-  
+
   # Custom path for estimating the cost of a GEC membership.
   def calculate_cost
     number_of_respondents = params[:num_of_respondents].to_i
