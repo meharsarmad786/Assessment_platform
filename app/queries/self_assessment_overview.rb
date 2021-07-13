@@ -119,9 +119,9 @@ class SelfAssessmentOverview
   # Must have a matching numbered section
   def combined_score_for(employee_section)
     # Find correct Self-assessment Section
-    # ...hmm
     representative_section = Section.joins(:survey)
       .where(survey: {
+        id: @assessment.surveys.pluck(:id), # ToDo double check this one
         respondent_type: :representative,
         organisation_type: employee_section.survey.organisation_type
       })
