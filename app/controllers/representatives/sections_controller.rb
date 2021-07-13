@@ -16,7 +16,7 @@ class Representatives::SectionsController < ApplicationController
         FROM sections
         LEFT JOIN questions ON sections.id = questions.section_id
         LEFT JOIN answers ON answers.question_id = questions.id AND answers.submission_id = #{@self_assessment.submission.id}
-        WHERE sections.survey = 1 AND sections.organisation_type = #{Section.organisation_types[@organisation_type]}
+        WHERE sections.survey_enum = 1 AND sections.org_type_enum = #{Section.org_type_enums[@organisation_type]}
         GROUP BY sections.id
         ORDER BY sections.number
       ) sections

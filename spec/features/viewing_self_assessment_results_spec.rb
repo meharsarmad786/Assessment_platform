@@ -59,7 +59,7 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
 
         context 'with a tickbox question answered' do
           let!(:tick_answer) { create(:answer, :rep_tick) }
-          
+
           before do
             # tie it into the assessment we're looking at
             tick_answer.submission.update!(submitted_at: Time.now, assessment: assessment)
@@ -147,7 +147,7 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
 
             before do
               answer.question.update(resource_one: resource_id)
-              answer.question.section.update(organisation_type: :school)
+              answer.question.section.update(org_type_enum: :school)
               answer.submission.assessment.organisation.update(
                 organisation_type: :school,
                 urn: '1234',

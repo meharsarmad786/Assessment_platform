@@ -4,7 +4,7 @@ RSpec.describe 'Answering tickbox questions' do
 
   context 'as an employee' do
     let(:assessment) { create(:assessment, :employee_assessment_launched) }
-    let!(:section) { create(:section, :tick, :employee_survey, number: 1)}
+    let!(:section) { create(:section, :tick, :business_employee, number: 1)}
     let!(:submission) { create :submission, :employee }
     let(:email) { FFaker::Internet.email }
     let(:token) { MagicLink.for(email, assessment.organisation) }
@@ -21,7 +21,7 @@ RSpec.describe 'Answering tickbox questions' do
 
   context 'as a representative' do
     let(:assessment) { create(:assessment, :self_assessment_launched) }
-    let!(:section) { create(:section, :tick, :representative_survey,  number: 1)}
+    let!(:section) { create(:section, :tick, :business_representative,  number: 1)}
 
     it 'saves your answers' do
       sign_in_and_otp assessment.organisation.owner

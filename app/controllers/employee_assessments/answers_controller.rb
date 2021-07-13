@@ -6,7 +6,7 @@ class EmployeeAssessments::AnswersController < ApplicationController
   # Although it's a create, this actually upserts, and handles an entire
   # section's worth of answers rather than just the one.
   def create
-    sections = Section.employee.where(organisation_type: @submission.assessment.organisation_type)
+    sections = Section.employee.where(org_type_enum: @submission.assessment.organisation_type)
     section = sections.find_by(number: params[:section_number])
 
     # Note; this isn't in a transaction because we actually want to save
@@ -47,7 +47,7 @@ class EmployeeAssessments::AnswersController < ApplicationController
       # TODO: Confirm this behaviour is OK even if the user just clicked
       # 'Save progress'
       next_section = sections.find_by(number: section.number + 1) || @employee_assessment.first_incomplete_section
-      redirect_to employee_assessment_section_path(@employee_assessment, next_section.number) 
+      redirect_to employee_assessment_section_path(@employee_assessment, next_section.number)
     end
   end
 
@@ -74,7 +74,7 @@ class EmployeeAssessments::AnswersController < ApplicationController
 
   def create_tick_value_for!(question, answer_params, answer)
     # Always delete the existing answer, because an empty submission means
-    # nothing is checked, that counts as an answer. TODO we might not be 
+    # nothing is checked, that counts as an answer. TODO we might not be
     # happy with this fact, but solving right now is out of scope.
     answer.answer_value&.destroy
     answer_value = TickValue.from_submitted_options(question, answer_params['options'])

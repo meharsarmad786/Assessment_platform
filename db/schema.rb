@@ -67,6 +67,16 @@ ActiveRecord::Schema.define(version: 2021_07_08_104240) do
     t.index ["submission_id"], name: "index_answers_on_submission_id"
   end
 
+  create_table "assessment_surveys", force: :cascade do |t|
+    t.bigint "assessment_id", null: false
+    t.bigint "survey_id", null: false
+    t.integer "respondent_type", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["assessment_id"], name: "index_assessment_surveys_on_assessment_id"
+    t.index ["survey_id"], name: "index_assessment_surveys_on_survey_id"
+  end
+
   create_table "assessment_transitions", force: :cascade do |t|
     t.string "to_state", null: false
     t.text "metadata", default: "{}"
@@ -195,13 +205,15 @@ ActiveRecord::Schema.define(version: 2021_07_08_104240) do
   create_table "sections", force: :cascade do |t|
     t.integer "duration"
     t.integer "number", null: false
-    t.integer "survey", null: false
+    t.integer "survey_enum", null: false
     t.text "title", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.integer "organisation_type", null: false
+    t.integer "org_type_enum", null: false
     t.string "lead", null: false
-    t.index ["number", "organisation_type", "survey"], name: "index_sections_on_number_and_organisation_type_and_survey"
+    t.bigint "survey_id", null: false
+    t.index ["number", "org_type_enum", "survey_enum"], name: "index_sections_on_number_and_org_type_enum_and_survey_enum"
+    t.index ["survey_id"], name: "index_sections_on_survey_id"
   end
 
   create_table "self_assessments", force: :cascade do |t|
@@ -233,6 +245,15 @@ ActiveRecord::Schema.define(version: 2021_07_08_104240) do
     t.index ["department_id"], name: "index_submissions_on_department_id"
     t.index ["location_id"], name: "index_submissions_on_location_id"
     t.index ["result_id", "result_type"], name: "index_submissions_on_result_id_and_result_type"
+  end
+
+  create_table "surveys", force: :cascade do |t|
+    t.string "name"
+    t.boolean "draft", default: true, null: false
+    t.integer "respondent_type", null: false
+    t.integer "organisation_type", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
   end
 
   create_table "tick_values", force: :cascade do |t|
@@ -285,6 +306,8 @@ ActiveRecord::Schema.define(version: 2021_07_08_104240) do
   add_foreign_key "aggregated_answers", "locations"
   add_foreign_key "aggregated_answers", "questions"
   add_foreign_key "answers", "questions"
+  add_foreign_key "assessment_surveys", "assessments"
+  add_foreign_key "assessment_surveys", "surveys"
   add_foreign_key "assessment_transitions", "assessments"
   add_foreign_key "departments", "organisations"
   add_foreign_key "employee_assessments", "employees"
@@ -293,6 +316,7 @@ ActiveRecord::Schema.define(version: 2021_07_08_104240) do
   add_foreign_key "locations", "users", column: "representative_id"
   add_foreign_key "organisations", "users", column: "owner_id"
   add_foreign_key "questions", "sections"
+  add_foreign_key "sections", "surveys"
   add_foreign_key "self_assessments", "users"
   add_foreign_key "submissions", "departments"
   add_foreign_key "submissions", "locations"

@@ -35,7 +35,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
   end
 
   context 'before the employees have submitted their responses' do
-    before do 
+    before do
       sign_in_and_otp user
       visit '/'
     end
@@ -107,7 +107,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
         expect(page).to have_content 'Close Assessment'
       end
     end
-    
+
     context "closing the assessment and then visiting the dashbaord" do
       before do
         close_assessment!
@@ -168,7 +168,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
         before do
           employee_answer.question.update(resource_one: resource_id)
-          employee_answer.question.section.update(organisation_type: :school)
+          employee_answer.question.section.update(org_type_enum: :school)
           employee_answer.submission.assessment.organisation.update(
             organisation_type: :school,
             urn: '1234',
@@ -657,7 +657,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
           within ('.modal') do
             click_button 'Filter results'
           end
-          
+
           expect(page).to have_css(".test-self-assessment-score.bg-gradient-red")
         end
       end

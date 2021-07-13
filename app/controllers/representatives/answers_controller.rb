@@ -9,7 +9,7 @@ class Representatives::AnswersController < ApplicationController
   def create
     self_assessment = current_user.self_assessments.find params[:self_assessment_id]
     submission = self_assessment.submission
-    sections = Section.representative.where(organisation_type: submission.assessment.organisation_type)
+    sections = Section.representative.where(org_type_enum: submission.assessment.organisation_type)
     section = sections.find_by(number: params[:section_number])
 
     # Note; this isn't in a transaction because we actually want to save
@@ -59,7 +59,7 @@ class Representatives::AnswersController < ApplicationController
       # TODO: Confirm this behaviour is OK even if the user just clicked
       # 'Save progress'
       next_section = sections.find_by(number: section.number + 1) || submission.first_incomplete_section
-      redirect_to self_assessment_section_path(self_assessment, next_section.number) 
+      redirect_to self_assessment_section_path(self_assessment, next_section.number)
     end
   end
 

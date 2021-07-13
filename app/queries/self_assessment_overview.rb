@@ -1,10 +1,10 @@
-# A class to provide some useful methods for reporting on a bunch of self	
-# assessments. Takes in a set of self assessments (as an	
-# ActiveRecord::Relation).	
-class SelfAssessmentOverview	
+# A class to provide some useful methods for reporting on a bunch of self
+# assessments. Takes in a set of self assessments (as an
+# ActiveRecord::Relation).
+class SelfAssessmentOverview
 
   def initialize(self_assessments, assessment)
-    @self_assessments = self_assessments	
+    @self_assessments = self_assessments
     @assessment = assessment
 
     # Precalculate a matrix of <location, question> tuples for this
@@ -25,24 +25,24 @@ class SelfAssessmentOverview
     end
   end
 
-  # Number of people that answered `chosen_option` for a question	
-  # in `section`.	
-  def overall_score_for(section, chosen_option)	
-    # We know they're progress values. Wider question / TODO when	
-    # we have tickboxes for questions too. Probably just makes this	
-    # more complicated.	
-    value_join_clause = 'INNER JOIN progress_values ON answers.answer_value_id = progress_values.id'	
-    Answer.	
-      joins(:submission, :question).	
-      joins(value_join_clause).	
-      # Only these self assessments	
-      where(submissions: {result_id: @self_assessments}).	
-      # Only this option	
-      where(progress_values: {chosen_option: chosen_option}).	
-      # Only this section	
-      where(questions: {section_id: section.id}).	
-      count	
-  end	
+  # Number of people that answered `chosen_option` for a question
+  # in `section`.
+  def overall_score_for(section, chosen_option)
+    # We know they're progress values. Wider question / TODO when
+    # we have tickboxes for questions too. Probably just makes this
+    # more complicated.
+    value_join_clause = 'INNER JOIN progress_values ON answers.answer_value_id = progress_values.id'
+    Answer.
+      joins(:submission, :question).
+      joins(value_join_clause).
+      # Only these self assessments
+      where(submissions: {result_id: @self_assessments}).
+      # Only this option
+      where(progress_values: {chosen_option: chosen_option}).
+      # Only this section
+      where(questions: {section_id: section.id}).
+      count
+  end
 
   def questions_flagged_as(section, flag_type)
     query = <<-SQL.squish
@@ -56,7 +56,7 @@ class SelfAssessmentOverview
       WHERE submissions.assessment_id = #{@assessment.id}
         AND questions.#{flag_type} IS TRUE
         AND sections.id = #{section.id}
-        AND sections.survey = 1
+        AND sections.survey_enum = 1
         AND progress_values.chosen_option = (CASE WHEN questions.reverse_score IS TRUE THEN 0 ELSE 2 END)
     SQL
 
@@ -121,8 +121,8 @@ class SelfAssessmentOverview
     representative_section = Section
       .find_by(
         number: employee_section.number,
-        survey: :representative,
-        organisation_type: employee_section.organisation_type
+        survey_enum: :representative,
+        org_type_enum: employee_section.org_type_enum
       )
 
     return nil unless representative_section

@@ -118,7 +118,7 @@ class EmployeeAssessmentsController < ApplicationController
 
   def find_first_section
     # Find the earliest section
-    @section = Section.employee.where(organisation_type: current_employee.organisation.organisation_type).order(number: :asc).first
+    @section = Section.employee.where(org_type_enum: current_employee.organisation.organisation_type).order(number: :asc).first
 
     if !@section
       redirect_to root_url, alert: 'Sorry, you cannot complete an assessment at this time'
