@@ -5,7 +5,9 @@ RSpec.describe 'Resuming an employee assessment' do
   let(:assessment) { create(:assessment, :employee_assessment_launched) }
   let(:organisation) { assessment.organisation }
   let!(:section) { create(:section, :business_employee, :with_questions, number: 1) }
-  let!(:section_2) { create(:section, :business_employee, :with_questions, number: 2) }
+  let(:survey) { section.survey }
+  let!(:section_2) { create(:section, :business_employee, :with_questions, number: 2, survey: survey) }
+  let!(:assessment_survey) { AssessmentSurvey.create(assessment: assessment, survey: survey, respondent_type: survey.respondent_type) }
 
   def visit_magic_link
     token = MagicLink.for(email, organisation)
