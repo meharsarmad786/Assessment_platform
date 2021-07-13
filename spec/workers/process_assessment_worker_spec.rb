@@ -2,6 +2,8 @@ require 'rails_helper'
 RSpec.describe ProcessAssessmentWorker, type: :worker do
   let!(:answer) { create(:answer, :likert) }
   let!(:assessment) { answer.submission.assessment }
+  let!(:survey) { answer.question.section.survey }
+  let!(:assessment_survey) { AssessmentSurvey.create(survey: survey, assessment: assessment, respondent_type: survey.respondent_type) }
 
   before do
     # The assessment is in the employee assessment closed state
@@ -114,7 +116,7 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
         answer2.answer_value.update!(chosen_option: :strongly_agree)
         answer2.submission.update!(assessment: assessment, submitted_at: Time.now)
       end
-  
+
       it "the assessment has a mark of 100" do
         expect{
           subject.perform(assessment.id)
@@ -132,7 +134,7 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
         answer2.answer_value.update!(chosen_option: :strongly_disagree)
         answer2.submission.update!(assessment: assessment, submitted_at: Time.now)
       end
-  
+
       it "the assessment has a mark of 0" do
         expect{
           subject.perform(assessment.id)
@@ -149,7 +151,7 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
         answer2.answer_value.update!(chosen_option: :strongly_disagree)
         answer2.submission.update!(assessment: assessment, submitted_at: Time.now)
       end
-  
+
       it "the assessment has a mark of 50" do
         expect{
           subject.perform(assessment.id)
@@ -183,7 +185,7 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
         answer7.answer_value.update!(chosen_option: :strongly_disagree)
         answer7.submission.update!(assessment: assessment, submitted_at: Time.now)
       end
-  
+
       it "the assessment has a mark of 67" do
         expect{
           subject.perform(assessment.id)
@@ -211,7 +213,7 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
         answer7.answer_value.update!(chosen_option: :strongly_agree)
         answer7.submission.update!(assessment: assessment, submitted_at: Time.now)
       end
-  
+
       it "the assessment has a mark of 33" do
         expect{
           subject.perform(assessment.id)

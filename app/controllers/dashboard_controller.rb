@@ -150,10 +150,16 @@ class DashboardController < ApplicationController
 
   def load_employee_assessment_sections!
     # scope sections to the assessment survey and organisation type
-    survey_ids = @assessment.surveys.pluck(:id)
-    @employee_assessments_sections = Section.employee.joins(:survey)
-      .where(survey: { id: survey_ids, organisation_type: @organisation.organisation_type })
-      .order(number: :asc)
+    if @assessment.present?
+      survey_ids = @assessment.surveys.pluck(:id)
+      @employee_assessments_sections = Section.employee.joins(:survey)
+        .where(survey: { id: survey_ids, organisation_type: @organisation.organisation_type })
+        .order(number: :asc)
+    else
+      @employee_assessments_sections = Section.employee.joins(:survey)
+        .where(survey: { organisation_type: @organisation.organisation_type })
+        .order(number: :asc)
+    end
   end
 
   def load_self_assessment_results!

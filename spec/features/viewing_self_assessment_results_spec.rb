@@ -5,6 +5,8 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
   let(:user) { answer.submission.result.user }
   let!(:assessment) { answer.submission.assessment }
   let(:question) { answer.question }
+  let(:survey) { question.section.survey }
+  let!(:assessment_survey) { AssessmentSurvey.create(survey: survey, assessment: assessment, respondent_type: survey.respondent_type) }
 
   context 'if the user is signed in' do
     before do
@@ -62,6 +64,7 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
 
           before do
             # tie it into the assessment we're looking at
+            tick_answer.question.section.update!(survey: survey)
             tick_answer.submission.update!(submitted_at: Time.now, assessment: assessment)
           end
 
