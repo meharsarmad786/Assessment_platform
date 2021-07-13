@@ -31,20 +31,27 @@ class Submission < ApplicationRecord
     end
   end
 
+  #checks whether all questions in the SECTION were answered
   def has_completed(section)
+    #same as
+    # relevant_answers = self.answers.
     relevant_answers = answers.
       joins(question: :section).
-      where(sections: {id: section})
+      #filtering based on REQUIRED QUESTIONS
+      where(sections: {id: section}, questions: {required: true})
 
-    relevant_answers.count == section.questions.count
+      #filtering based on ANSWERS
+    relevant_answers.count == section.questions.required.count
   end
 
+  #checks whether all questions in the SURVEY were answered
   def is_completed?
     total_questions = Question.
       joins(:section).
       where(sections: {survey_enum: survey_type, org_type_enum: assessment.organisation_type}).
-      count
-
-    total_questions == self.answers.count
+      required.count
+    
+    total_questions == self.answers.joins(:question).
+      where(questions: {required: true}).count
   end
 end
