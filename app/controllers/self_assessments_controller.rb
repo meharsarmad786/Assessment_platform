@@ -32,7 +32,7 @@ class SelfAssessmentsController < ApplicationController
     section = @submission.first_incomplete_section
 
     # If there isn't an incomplete section, take them to the last one
-    section = Section.representative.where(organisation_type: @assessment.organisation_type).order(number: :desc).first unless section
+    section = Section.representative.where(org_type_enum: @assessment.organisation_type).order(number: :desc).first unless section
 
     redirect_to self_assessment_section_path(@self_assessment, section.number)
   end

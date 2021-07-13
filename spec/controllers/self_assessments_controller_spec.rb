@@ -2,9 +2,9 @@ require 'rails_helper'
 
 RSpec.describe SelfAssessmentsController do
   let(:user) { FactoryBot.create :user, :confirmed }
-  let!(:section) { FactoryBot.create :section, :representative }
+  let!(:section) { FactoryBot.create :section, :business_representative }
   let!(:assessment) { FactoryBot.create :assessment, :self_assessment_launched }
-  
+
   describe 'POST create' do
     before do
       sign_in user

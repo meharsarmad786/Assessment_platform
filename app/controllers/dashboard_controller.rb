@@ -32,7 +32,7 @@ class DashboardController < ApplicationController
         Rails.logger.info "[Dashboard] User looks like a rep but has no incomplete self assessments nor can view an organisation, rendering empty page"
         render 'representatives'
         return
-      elsif @self_assessment_locations.any? 
+      elsif @self_assessment_locations.any?
         Rails.logger.info "[Dashboard] User looks like a rep and has assessments to complete, rendering show"
         render 'representatives'
         return
@@ -148,7 +148,7 @@ class DashboardController < ApplicationController
   end
 
   def load_employee_assessment_sections!
-    @employee_assessments_sections = Section.employee.where(organisation_type: @organisation.organisation_type).order(number: :asc)
+    @employee_assessments_sections = Section.employee.where(org_type_enum: @organisation.organisation_type).order(number: :asc)
   end
 
   def load_self_assessment_results!
