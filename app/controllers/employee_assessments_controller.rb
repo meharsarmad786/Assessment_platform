@@ -3,7 +3,7 @@
 # provide some demographic details and the assessment is then decoupled from the
 # employee to safeguard their anonymity.
 class EmployeeAssessmentsController < ApplicationController
-  before_action :authenticate_employee!, :find_first_section, :find_assessment_and_organisation
+  before_action :authenticate_employee!, :find_assessment_and_organisation, :find_first_section
   before_action :find_employee_assessment, only: [:edit, :update]
   before_action :find_departments, :find_locations, except: [:edit, :update]
 
@@ -118,8 +118,9 @@ class EmployeeAssessmentsController < ApplicationController
 
   def find_first_section
     # Find the earliest section
+    survey_ids = @assessment.surveys.pluck(:id)
     @section = Section.employee.joins(:survey)
-      .where(survey: { organisation_type: current_employee.organisation.organisation_type })
+      .where(survey: { id: survey_ids, organisation_type: @organisation.organisation_type })
       .order(number: :asc)
       .first
 

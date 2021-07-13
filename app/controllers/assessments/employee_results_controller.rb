@@ -39,9 +39,10 @@ class Assessments::EmployeeResultsController < ApplicationController
     end
 
     @indicator_questions_overview = IndicatorQuestionsOverview.new @assessment
-    # Fetch the sections
+    # Fetch the sections for the assessment
+    survey_ids = @assessment.surveys.pluck(:id)
     @sections = Section.employee.joins(:survey)
-      .where(survey: { organisation_type: @organisation.organisation_type })
+      .where(survey: { id: survey_ids, organisation_type: @organisation.organisation_type })
       .order(number: :asc)
 
     # Check for Location filters when fetching self-assessments

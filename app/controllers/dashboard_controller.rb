@@ -1,5 +1,6 @@
 class DashboardController < ApplicationController
   def show
+    # sections for sample
     @self_assessments_sections = Section.representative.business.order(number: :asc)
 
     begin
@@ -148,8 +149,10 @@ class DashboardController < ApplicationController
   end
 
   def load_employee_assessment_sections!
+    # scope sections to the assessment survey and organisation type
+    survey_ids = @assessment.surveys.pluck(:id)
     @employee_assessments_sections = Section.employee.joins(:survey)
-      .where(survey: { organisation_type: @organisation.organisation_type })
+      .where(survey: { id: survey_ids, organisation_type: @organisation.organisation_type })
       .order(number: :asc)
   end
 
@@ -171,9 +174,13 @@ class DashboardController < ApplicationController
 
   def load_education_data!
     @resources = Resource.sample('Education')
+    # scope sections to the assessment survey
+    survey_ids = @assessment.surveys.pluck(:id)
     @self_assessments_sections = Section
       .representative
       .school
+      .joins(:survey)
+      .where(survey: { id: survey_ids })
       .order(number: :asc)
   end
 

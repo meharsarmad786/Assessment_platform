@@ -24,7 +24,7 @@ class Submission < ApplicationRecord
     end
 
     # Order them by number
-    sections.where(survey: { organisation_type: assessment.organisation_type })
+    sections.where(survey: { id: assessment.surveys.pluck(:id), organisation_type: assessment.organisation_type })
       .order(number: :asc).find_each do |section|
         unless has_completed(section)
           return section
@@ -46,7 +46,7 @@ class Submission < ApplicationRecord
 
     total_questions = Question.
       joins(section: :survey).
-      where(survey: { respondent_type: respondent_type, organisation_type: organisation_type }).
+      where(survey: { id: assessment.surveys.pluck(:id), respondent_type: respondent_type, organisation_type: organisation_type }).
       count
 
     total_questions == self.answers.count

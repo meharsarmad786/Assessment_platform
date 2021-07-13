@@ -9,7 +9,10 @@ class Representatives::AnswersController < ApplicationController
   def create
     self_assessment = current_user.self_assessments.find params[:self_assessment_id]
     submission = self_assessment.submission
-    sections = Section.representative.joins(:survey).where(survey: { organisation_type: submission.assessment.organisation_type })
+    assessment = submission.assessment
+    survey_ids = assessment.surveys.pluck(:id)
+    sections = Section.representative.joins(:survey)
+      .where(survey: { id: survey_ids, organisation_type: assessment.organisation_type })
     section = sections.find_by(number: params[:section_number])
 
     # Note; this isn't in a transaction because we actually want to save
