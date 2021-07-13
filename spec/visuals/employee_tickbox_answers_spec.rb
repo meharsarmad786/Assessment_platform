@@ -7,6 +7,8 @@ RSpec.describe 'Employee tickbox answers', :js, :visual, type: :feature do
   let(:organisation) { create(:organisation, :complete_with_info) }
   let(:question) { answer.question }
   let(:answer2) { create(:answer, :tick, question: question) }
+  let(:survey) { question.section.survey }
+  let!(:assessment_survey) { AssessmentSurvey.create(survey: survey, assessment: assessment, respondent_type: survey.respondent_type)}
 
   before do
     options = answer2.answer_value.options

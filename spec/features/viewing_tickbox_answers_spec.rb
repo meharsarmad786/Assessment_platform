@@ -3,9 +3,11 @@ require 'rails_helper'
 RSpec.describe 'Viewing tickbox answers', js: true do
   let!(:self_assessment_answer) { create(:answer, :progress) }
   let!(:answer) { create(:answer, :tick) }
-  let(:assessment) { answer.submission.assessment }
-  let(:organisation) { create(:organisation, :complete_with_info) }
   let(:question) { answer.question }
+  let(:survey) { question.section.survey }
+  let(:assessment) { answer.submission.assessment }
+  let!(:assessment_survey) { AssessmentSurvey.create(survey: survey, assessment: assessment, respondent_type: survey.respondent_type) }
+  let(:organisation) { create(:organisation, :complete_with_info) }
   let!(:location1) { create(:location, organisation: organisation) }
   let!(:location2) { create(:location, organisation: organisation) }
   let!(:department1) { create(:department, organisation: organisation) }
