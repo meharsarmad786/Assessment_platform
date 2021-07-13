@@ -79,7 +79,8 @@ class ProcessAssessmentWorker
             JOIN surveys ON sections.survey_id = surveys.id
             LEFT JOIN locations ON submissions.location_id = locations.id
             LEFT JOIN departments ON submissions.department_id = departments.id
-          WHERE surveys.respondent_type = 0
+          WHERE surveys.id IN (#{@assessment.surveys.pluck(:id).join(', ')})
+            AND surveys.respondent_type = 0
             AND surveys.organisation_type = #{Survey.organisation_types[@assessment.organisation_type]}
             AND answers.answer_value_type = 'TickValue'
             AND submissions.assessment_id = #{@assessment.id}
@@ -176,7 +177,8 @@ class ProcessAssessmentWorker
       JOIN surveys ON sections.survey_id = surveys.id
       LEFT JOIN locations ON submissions.location_id = locations.id
       LEFT JOIN departments ON submissions.department_id = departments.id
-      WHERE surveys.respondent_type = 0
+      WHERE surveys.id IN (#{@assessment.surveys.pluck(:id).join(', ')})
+      AND surveys.respondent_type = 0
       AND submissions.submitted_at IS NOT NULL
       AND submissions.assessment_id = #{@assessment.id}
       AND answers.answer_value_type = 'LikertValue'
@@ -225,7 +227,8 @@ class ProcessAssessmentWorker
         JOIN likert_values ON answers.answer_value_id = likert_values.id
         JOIN sections ON questions.section_id = sections.id
         JOIN surveys ON sections.survey_id = surveys.id
-        WHERE surveys.respondent_type = 0
+        WHERE surveys.id IN (#{@assessment.surveys.pluck(:id).join(', ')})
+        AND surveys.respondent_type = 0
         AND submissions.assessment_id = #{@assessment.id}
         GROUP BY questions.id
       ),
