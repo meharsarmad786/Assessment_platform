@@ -7,6 +7,8 @@ RSpec.describe Submission, type: :model do
   let(:answer) { create :answer, :likert, question: question, submission: employee_submission }
   let(:optional_question) { create :question, :likert, :optional, section: section }
 
+  before { section.update(survey: employee_submission.assessment.employee_survey) }
+
   it 'is valid' do
     expect(build :submission, :representative).to be_valid
     expect(build :submission, :employee).to be_valid
