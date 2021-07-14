@@ -64,9 +64,27 @@ class RegistrationsController < Devise::RegistrationsController
 
       @organisation.save!
 
-      @assessment = @organisation.assessments.create!(num_of_respondents: @num_of_respondents)
+      # Get the current two surveys. For now this is a hack, just getting the
+      # most recent of each for the organisation type, but later we will pick
+      # it out of the DB (https://www.pivotaltracker.com/story/show/178766302)
+      employee_survey = Survey.employee.
+        where(organisation_type: @organisation.organisation_type).
+        order(created_at: :desc).
+        first
+      representative_survey = Survey.representative.
+        where(organisation_type: @organisation.organisation_type).
+        order(created_at: :desc).
+        first
+
+      @assessment = @organisation.assessments.create!(
+        num_of_respondents: @num_of_respondents,
+        employee_survey: employee_survey,
+        representative_survey: representative_survey
+      )
     end
 
+    # TODO: I don't think you can get here because the create! and save!
+    # above will raise exceptions... but I'm not here to fix this.
     if @assessment.errors.any? || @organisation.errors.any?
       redirect_to new_user_registration_path(num_of_respondents: @num_of_respondents)
       return

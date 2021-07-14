@@ -26,6 +26,9 @@ class Assessment < ApplicationRecord
 
   validates :gender_pay_gap, numericality: true, allow_nil: true
 
+  # Assessments must have two surveys
+  validates :representative_survey, :employee_survey, presence: true
+
   def state_machine
     @state_machine ||= AssessmentStateMachine.new(self, transition_class: AssessmentTransition)
   end

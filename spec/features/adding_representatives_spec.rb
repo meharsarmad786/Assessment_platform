@@ -4,7 +4,7 @@ RSpec.feature "Adding representatives to an assessment", type: :feature, js: tru
   let(:city) { FFaker::Address.city }
   let!(:organisation) { FactoryBot.create :organisation}
   let(:user) { organisation.owner }
-  let!(:assessment) { FactoryBot.create :assessment, :setting_up, :with_surveys, organisation: organisation}
+  let!(:assessment) { FactoryBot.create :assessment, :setting_up, organisation: organisation}
   
   before do
     sign_in_and_otp user

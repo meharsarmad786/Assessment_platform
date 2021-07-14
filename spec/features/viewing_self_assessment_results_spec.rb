@@ -5,8 +5,12 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
   let(:user) { answer.submission.result.user }
   let!(:assessment) { answer.submission.assessment }
   let(:question) { answer.question }
-  let(:survey) { question.section.survey }
-  let!(:assessment_survey) { AssessmentSurvey.create(survey: survey, assessment: assessment, respondent_type: survey.respondent_type) }
+  let(:survey) { assessment.representative_survey }
+
+  before do
+    # Line the surveys up
+    question.section.update(survey: survey)
+  end
 
   context 'if the user is signed in' do
     before do

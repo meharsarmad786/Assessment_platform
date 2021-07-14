@@ -3,7 +3,7 @@ require 'rails_helper'
 RSpec.describe 'Answering tickbox questions' do
 
   context 'as an employee' do
-    let(:assessment) { create(:assessment, :employee_assessment_launched, :with_surveys) }
+    let(:assessment) { create(:assessment, :employee_assessment_launched) }
     let!(:section) { create(:section, :tick, :business_employee, number: 1, survey: assessment.employee_survey)}
     let!(:submission) { create :submission, :employee }
     let(:email) { FFaker::Internet.email }
@@ -20,7 +20,7 @@ RSpec.describe 'Answering tickbox questions' do
   end
 
   context 'as a representative' do
-    let(:assessment) { create(:assessment, :self_assessment_launched, :with_surveys) }
+    let(:assessment) { create(:assessment, :self_assessment_launched) }
     let!(:section) { create(:section, :tick, :business_representative,  number: 1, survey: assessment.representative_survey)}
 
     it 'saves your answers' do

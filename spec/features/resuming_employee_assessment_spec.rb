@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.describe 'Resuming an employee assessment' do
   let(:email) { FFaker::Internet.email }
-  let(:assessment) { create(:assessment, :employee_assessment_launched, :with_surveys) }
+  let(:assessment) { create(:assessment, :employee_assessment_launched) }
   let(:organisation) { assessment.organisation }
   let!(:section) { create(:section, :business_employee, :with_questions, number: 1, survey: survey) }
   let(:survey) { assessment.employee_survey }

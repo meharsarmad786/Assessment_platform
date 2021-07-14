@@ -37,26 +37,4 @@ namespace :setup do
       end
     end
   end
-
-  desc "Create Assessment Surveys"
-  task :surveys => :environment do
-    # should be active survey when we have them
-    rep_business = Survey.find_by(name: '2020 Business SA')
-    emp_business = Survey.find_by(name: '2020 Business EA')
-    rep_edu = Survey.find_by(name: '2020 Education SA')
-    emp_edu = Survey.find_by(name: '2020 Education EA')
-    Assessment.all.each do |assessment|
-      org = Organisation.find_by(id: assessment.organisation_id)
-
-      if org.present? && org.organisation_type == "business"
-        AssessmentSurvey.create!(survey: rep_business, assessment: assessment, respondent_type: rep_business.respondent_type)
-        AssessmentSurvey.create!(survey: emp_business, assessment: assessment, respondent_type: emp_business.respondent_type)
-        puts "created business assessment surveys\n"
-      elsif org.present? && org.organisation_type == "school"
-        AssessmentSurvey.create!(survey: rep_edu, assessment: assessment, respondent_type: rep_edu.respondent_type)
-        AssessmentSurvey.create!(survey: emp_edu, assessment: assessment, respondent_type: emp_edu.respondent_type)
-        puts "created school assessment surveys\n"
-      end
-    end
-  end
 end

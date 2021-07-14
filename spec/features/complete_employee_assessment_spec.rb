@@ -5,8 +5,8 @@ RSpec.describe 'Completing the Employee Assessment' do
 
   context 'with a new employee' do
     let(:email) { FFaker::Internet.email }
-    let(:assessment) { create(:assessment, :employee_assessment_launched, :with_surveys) }
-    let(:school_assessment) { create(:assessment, :employee_assessment_launched, :with_surveys) }
+    let(:assessment) { create(:assessment, :employee_assessment_launched) }
+    let(:school_assessment) { create(:assessment, :employee_assessment_launched) }
     let(:organisation) { assessment.organisation }
     let!(:section) { FactoryBot.create(:section, :business_employee, :with_questions, number: 1, survey: assessment.employee_survey) }
     let!(:section_2) { FactoryBot.create(:section, :with_questions, number: 2, survey: section.survey) }

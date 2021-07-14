@@ -3,9 +3,9 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
   let!(:answer) { create(:answer, :likert) }
   let!(:assessment) { answer.submission.assessment }
   let!(:survey) { answer.question.section.survey }
-  let!(:assessment_survey) { AssessmentSurvey.create(survey: survey, assessment: assessment, respondent_type: survey.respondent_type) }
 
   before do
+    assessment.employee_survey = survey
     # The assessment is in the employee assessment closed state
     assessment.transition_to! :setting_up
     assessment.transition_to! :self_assessment_launched

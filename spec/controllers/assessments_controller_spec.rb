@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.describe AssessmentsController do
   context 'an assessment in setup phase' do
-    let!(:assessment) { create :assessment, :setting_up, :with_surveys }
+    let!(:assessment) { create :assessment, :setting_up }
     let!(:user) { assessment.organisation.owner }
 
     before do
@@ -77,7 +77,7 @@ RSpec.describe AssessmentsController do
         belief_in_equal_opportunities: :yes
       })
     }
-    let!(:assessment) { create :assessment, :employee_assessment_launched, :with_surveys }
+    let!(:assessment) { create :assessment, :employee_assessment_launched }
     let!(:user) { assessment.organisation.owner }
 
     before do

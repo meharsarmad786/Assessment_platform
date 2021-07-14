@@ -6,7 +6,7 @@ RSpec.describe 'Signing in with a magic link' do
   # So we can load the first section of the questionnaire.
   let!(:section) { FactoryBot.create :section, :business_employee, number: 1, survey: assessment.employee_survey}
 
-  let!(:assessment) { create(:assessment, :employee_assessment_launched, :with_surveys) }
+  let!(:assessment) { create(:assessment, :employee_assessment_launched) }
   let(:organisation) { assessment.organisation }
   let(:domain) { organisation.permitted_domains }
 
