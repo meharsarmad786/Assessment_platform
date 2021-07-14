@@ -7,7 +7,7 @@ RSpec.describe Admins::ActiveSurveysController, type: :routing do
     end
 
     it "routes to #update_all via PATCH" do
-      expect(patch: "/active_surveys/update_all").to route_to("admins/active_surveys#update_all")
+      expect(patch: "admins/active_surveys/update_all").to route_to("admins/active_surveys#update_all")
     end
   end
 end
