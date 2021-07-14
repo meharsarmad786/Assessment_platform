@@ -2,7 +2,11 @@ class DashboardController < ApplicationController
   def show
     # sections for sample
     most_recent_survey = Survey.representative.business.order(created_at: :desc).first
-    @self_assessments_sections = most_recent_survey.sections.order(number: :asc)
+    unless most_recent_survey
+      @self_assessments_sections = Section.none
+    else
+      @self_assessments_sections = most_recent_survey.sections.order(number: :asc)
+    end
 
     begin
       # TODO: these could be just sample resources, or they could be a preview
