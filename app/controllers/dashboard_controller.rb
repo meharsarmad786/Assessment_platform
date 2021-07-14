@@ -163,7 +163,11 @@ class DashboardController < ApplicationController
       most_recent_survey = Survey.employee
         .where(organisation_type: @organisation.organisation_type)
         .order(created_at: :desc).first
-      @employee_assessments_sections = most_recent_survey.sections.order(number: :asc)
+      @employee_assessments_sections = if most_recent_survey
+        most_recent_survey.sections.order(number: :asc)
+      else
+        Section.none
+      end
     end
   end
 
