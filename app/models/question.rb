@@ -8,6 +8,10 @@ class Question < ApplicationRecord
   # Tickbox questions must have a set of options
   validates_presence_of :options, if: :tick?
 
+  scope :required, -> { where(required: true) }
+  scope :not_required, -> { where(required: false) }
+
+
   def has_recommended_resources?
     [resource_one, resource_two, resource_three].any?(&:present?)
   end

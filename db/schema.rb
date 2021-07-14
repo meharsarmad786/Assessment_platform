@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_07_06_140917) do
+ActiveRecord::Schema.define(version: 2021_07_08_104240) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -134,6 +134,12 @@ ActiveRecord::Schema.define(version: 2021_07_06_140917) do
     t.index ["organisation_id"], name: "index_employees_on_organisation_id"
   end
 
+  create_table "likert_na_values", force: :cascade do |t|
+    t.integer "chosen_option"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+  end
+
   create_table "likert_values", force: :cascade do |t|
     t.integer "chosen_option"
     t.datetime "created_at", precision: 6, null: false
@@ -192,6 +198,7 @@ ActiveRecord::Schema.define(version: 2021_07_06_140917) do
     t.string "resource_one"
     t.string "resource_two"
     t.string "resource_three"
+    t.boolean "required", default: true, null: false
     t.index ["section_id"], name: "index_questions_on_section_id"
   end
 
