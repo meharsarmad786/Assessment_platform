@@ -188,7 +188,10 @@ class DashboardController < ApplicationController
     # scope sections to the assessment survey
     most_recent_survey = Survey.representative.school
       .order(created_at: :desc).first
-    @self_assessments_sections = most_recent_survey.sections.order(number: :asc)
+
+    # Safety check; especially in tests we don't always have a survey
+    # ready to go.
+    @self_assessments_sections = most_recent_survey ? most_recent_survey.sections.order(number: :asc) : Section.none
   end
 
   private

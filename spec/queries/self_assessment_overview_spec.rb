@@ -10,6 +10,9 @@ RSpec.describe 'SelfAssessmentOverview', type: :unit do
   let(:section) { employee_answer.reload.question.section }
 
   before do
+    # Join the assessment up to the survey being answered
+    assessment.representative_survey = answer.question.section.survey
+
     answer.submission.update!(submitted_at: Time.now)
     answer2.question.update!(section_id: answer.question.section.id)
     answer2.submission.update!(assessment: assessment, submitted_at: Time.now)

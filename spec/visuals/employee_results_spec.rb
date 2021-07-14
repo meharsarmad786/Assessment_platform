@@ -4,7 +4,6 @@ RSpec.describe 'Employee results', :js, :visual, type: :feature do
   # Create an answer to a self-assessment so we can progress the assessment
   # through all the stages.
   let!(:answer) { create(:answer, :progress) }
-  let!(:answer2) { create(:answer, :progress) }
   # The owner of everything
   let(:user) { answer.submission.result.user }
   # The assessment we'll be tying stuff to
@@ -12,14 +11,14 @@ RSpec.describe 'Employee results', :js, :visual, type: :feature do
   # We'll move the assessment so it's owned by this org
   let(:organisation) { create(:organisation, :complete_with_info, owner: user) }
   let(:employee_answer) { create(:answer, :likert) }
-  let(:employee_answer2) { create(:answer, :likert) }
   let(:mark_license_copy) { 'You can display your GEC Mark, in its original form, on your website and marketing materials.' }
 
   before do
     # The user has the name 'Cat'
     user.update!(name: "Cat")
-    # Set answer2's submission answer's sumbission
-    answer2.update!(submission_id: answer.submission.id)
+    # Join assessment up with survey being answered
+    assessment.employee_survey = employee_answer.question.section.survey
+    assessment.representative_survey = answer.question.section.survey
     # The user must be the organisation owner for that assessment.
     assessment.update!(organisation: organisation)
     # The assessment is in the employee assessment state
@@ -33,11 +32,8 @@ RSpec.describe 'Employee results', :js, :visual, type: :feature do
     # (Representative questions have corresponding employee assessment questions)
     employee_answer.question.update!(number: answer.question.number)
     employee_answer.question.section.update!(number: answer.question.section.number)
-    employee_answer2.question.update!(number: answer2.question.number)
-    employee_answer2.question.section.update!(number: answer2.question.section.number)
     # The employees have submitted their responses
     employee_answer.submission.update!(assessment: assessment, submitted_at: Time.now)
-    employee_answer2.submission.update!(assessment: assessment, submitted_at: Time.now)
 
     sign_in user
     visit '/'
@@ -63,7 +59,6 @@ RSpec.describe 'Employee results', :js, :visual, type: :feature do
     click_link 'View full employee results'
 
     click_on "Expand section #{employee_answer.question.section.number} question scores"
-    click_on "Expand section #{employee_answer2.question.section.number} question scores"
 
     Percy.snapshot page, name: 'Viewing employee results with expanded sections'
   end
