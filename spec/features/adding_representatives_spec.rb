@@ -4,7 +4,7 @@ RSpec.feature "Adding representatives to an assessment", type: :feature, js: tru
   let(:city) { FFaker::Address.city }
   let!(:organisation) { FactoryBot.create :organisation}
   let(:user) { organisation.owner }
-  let!(:assessment) { FactoryBot.create :assessment, :setting_up, organisation: organisation}
+  let!(:assessment) { FactoryBot.create :assessment, :setting_up, :with_surveys, organisation: organisation}
   
   before do
     sign_in_and_otp user
@@ -178,7 +178,7 @@ RSpec.feature "Adding representatives to an assessment", type: :feature, js: tru
         click_link 'Sign out'
         open_email(email, with_subject: "GEC Self Assessment for #{second_location.name}")
         visit_in_email 'Follow this link'
-        fill_in 'user_email', with: email
+        fill_in 'user_email', with: email, wait: 5
         fill_in 'user_password', with: password
         click_button 'Sign in'
         expect(page).to have_content "Your Dashboard"
