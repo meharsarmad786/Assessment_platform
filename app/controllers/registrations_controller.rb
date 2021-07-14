@@ -21,8 +21,9 @@ class RegistrationsController < Devise::RegistrationsController
   # This method does a lot.
   # - It creates a new user.
   # - Then it creates a new organisation for that user.
-  # - Finally, if creates a new assessment for that org with the number of
+  # - It creates a new assessment for that org with the number of
   #   respondents from the params.
+  # - Finally, it associates the new assessment with the active surveys
   def create
     @num_of_respondents = params[:num_of_respondents].to_i
     @organisation_type = params[:organisation_type]
@@ -32,7 +33,7 @@ class RegistrationsController < Devise::RegistrationsController
       # A lot of the code below has been lifted out of Devise.
       # `resource` in this method is a new User.
       build_resource(sign_up_params)
-      
+
       # Admins must have 2FA enabled.
       resource.otp_enabled = true
 
@@ -65,9 +66,16 @@ class RegistrationsController < Devise::RegistrationsController
       @organisation.save!
 
       @assessment = @organisation.assessments.create!(num_of_respondents: @num_of_respondents)
+
+      # Find all active surveys for the organisation_type and associate them to the new @assessment
+      active_surveys = ActiveSurvey.where(organisation_type: @assessment.organisation_type) || []
+      @assessment_surveys = active_surveys.map do |active_survey|
+        AssessmentSurvey.new(survey: active_survey.survey, assessment: @assessment, respondent_type: active_survey.respondent_type)
+      end
+      @assessment_surveys.each { |assessment_survey| assessment_survey.save! }
     end
 
-    if @assessment.errors.any? || @organisation.errors.any?
+    if @assessment.errors.any? || @organisation.errors.any? || @assessment_surveys.any?(&:invalid?)
       redirect_to new_user_registration_path(num_of_respondents: @num_of_respondents)
       return
     end

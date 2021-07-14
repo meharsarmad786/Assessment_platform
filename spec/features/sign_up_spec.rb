@@ -4,6 +4,11 @@ RSpec.describe 'Signup', type: :feature do
   let(:email) { FFaker::Internet.email }
   let(:password) { FFaker::Internet.password(15) }
   let(:organisation_name) { FFaker::Company.name }
+  # only doing one survey for each org type in the tests, no need for more
+  let!(:business_survey) { FactoryBot.create(:survey, :business, :employee) }
+  let!(:school_survey) { FactoryBot.create(:survey, :school, :employee) }
+  let!(:business_active_survey) { ActiveSurvey.create(survey: business_survey, organisation_type: business_survey.organisation_type, respondent_type: business_survey.respondent_type) }
+  let!(:school_active_survey) { ActiveSurvey.create(survey: school_survey, organisation_type: school_survey.organisation_type, respondent_type: school_survey.respondent_type) }
 
   let(:mock_stripe_checkout) {
     Assessment.last.transition_to! :setting_up
@@ -60,7 +65,8 @@ RSpec.describe 'Signup', type: :feature do
         fill_in 'user_password', with: password
         fill_in 'user_password_confirmation', with: password
         check('terms_and_privacy', allow_label_click: true)
-        click_button 'Send confirmation'
+        # should create an AssessmentSurvey for each active business survey
+        expect { click_button 'Send confirmation' }.to change { AssessmentSurvey.count }.from(0).to(ActiveSurvey.business.count)
       end
 
       it 'works' do
@@ -204,7 +210,8 @@ RSpec.describe 'Signup', type: :feature do
       fill_in 'user_password', with: password
       fill_in 'user_password_confirmation', with: password
       check('terms_and_privacy', allow_label_click: true)
-      click_button 'Send confirmation'
+        # should create an AssessmentSurvey for each active school survey
+        expect { click_button 'Send confirmation' }.to change { AssessmentSurvey.count }.from(0).to(ActiveSurvey.school.count)
     end
 
     it 'shows the awaiting confirmation page' do
