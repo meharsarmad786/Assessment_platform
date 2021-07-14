@@ -134,6 +134,12 @@ ActiveRecord::Schema.define(version: 2021_07_09_125805) do
     t.index ["organisation_id"], name: "index_employees_on_organisation_id"
   end
 
+  create_table "likert_na_values", force: :cascade do |t|
+    t.integer "chosen_option"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+  end
+
   create_table "likert_values", force: :cascade do |t|
     t.integer "chosen_option"
     t.datetime "created_at", precision: 6, null: false
@@ -192,6 +198,7 @@ ActiveRecord::Schema.define(version: 2021_07_09_125805) do
     t.string "resource_one"
     t.string "resource_two"
     t.string "resource_three"
+    t.boolean "required", default: true, null: false
     t.index ["section_id"], name: "index_questions_on_section_id"
   end
 
@@ -239,7 +246,7 @@ ActiveRecord::Schema.define(version: 2021_07_09_125805) do
 
   create_table "surveys", force: :cascade do |t|
     t.string "name"
-    t.boolean "live", default: false, null: false
+    t.boolean "draft", default: true, null: false
     t.integer "respondent_type", null: false
     t.integer "organisation_type", null: false
     t.datetime "created_at", precision: 6, null: false

@@ -1,3 +1,6 @@
+# A Survey holds all the information about a set of sections and questions that
+# we ask during an assessment. There are two surveys used in each assessment,
+# one for reps and one for employees.
 class Survey < ApplicationRecord
   has_many :assessment_surveys, dependent: :destroy
   has_many :sections, dependent: :destroy

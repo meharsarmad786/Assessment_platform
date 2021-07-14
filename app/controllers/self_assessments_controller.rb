@@ -32,8 +32,7 @@ class SelfAssessmentsController < ApplicationController
     section = @submission.first_incomplete_section
 
     # If there isn't an incomplete section, take them to the last one
-    section = Section.representative.joins(:survey)
-      .where(survey: { organisation_type: @assessment.organisation_type })
+    section = Section.representative.where(survey: @assessment.representative_survey)
       .order(number: :desc)
       .first unless section
 

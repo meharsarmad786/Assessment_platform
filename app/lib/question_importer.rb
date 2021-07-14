@@ -20,28 +20,28 @@ class QuestionImporter
 
       business_representative = Survey.find_or_initialize_by(
         name: '2020 Business SA',
-        live: true,
+        draft: false,
         respondent_type: Survey.respondent_types['representative'],
         organisation_type: Survey.organisation_types['business']
       )
       business_representative.save
       business_employee = Survey.find_or_initialize_by(
         name: '2020 Business EA',
-        live: true,
+        draft: false,
         respondent_type: Survey.respondent_types['employee'],
         organisation_type: Survey.organisation_types['business']
       )
       business_employee.save
       school_representative = Survey.find_or_initialize_by(
         name: '2020 Education SA',
-        live: true,
+        draft: false,
         respondent_type: Survey.respondent_types['representative'],
         organisation_type: Survey.organisation_types['school']
       )
       school_representative.save
       school_employee = Survey.find_or_initialize_by(
         name: '2020 Education EA',
-        live: true,
+        draft: false,
         respondent_type: Survey.respondent_types['employee'],
         organisation_type: Survey.organisation_types['school']
       )
