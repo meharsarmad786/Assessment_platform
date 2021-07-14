@@ -4,9 +4,8 @@ RSpec.describe 'Viewing tickbox answers', js: true do
   let!(:self_assessment_answer) { create(:answer, :progress) }
   let!(:answer) { create(:answer, :tick) }
   let(:question) { answer.question }
-  let(:survey) { question.section.survey }
+  let(:survey) { assessment.employee_survey }
   let(:assessment) { answer.submission.assessment }
-  let!(:assessment_survey) { AssessmentSurvey.create(survey: survey, assessment: assessment, respondent_type: survey.respondent_type) }
   let(:organisation) { create(:organisation, :complete_with_info) }
   let!(:location1) { create(:location, organisation: organisation) }
   let!(:location2) { create(:location, organisation: organisation) }
@@ -17,7 +16,7 @@ RSpec.describe 'Viewing tickbox answers', js: true do
     # Pair the self assessment answers with the employee answers.
     # (Representative questions have corresponding employee assessment questions)
     answer.question.update!(number: self_assessment_answer.question.number)
-    answer.question.section.update!(number: self_assessment_answer.question.section.number)
+    answer.question.section.update!(survey: survey, number: self_assessment_answer.question.section.number)
     # The user must be the organisation owner for that assessment.
     assessment.update(organisation: organisation)
     # The assessment is in the employee assessment state
