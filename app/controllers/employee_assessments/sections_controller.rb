@@ -30,7 +30,7 @@ class EmployeeAssessments::SectionsController < ApplicationController
     # Depending on the question type, the user's saved answer will either be
     # under likert_value or tick_value. Use the right one when rendering the
     # results.
-    @questions = @current_section.questions.select <<~SQL.squish
+    @questions = @current_section.questions.where(parent_question_id: nil).select <<~SQL.squish
       questions.*,
       CASE
         WHEN questions.response_type = #{Question.response_types['likert']} THEN
