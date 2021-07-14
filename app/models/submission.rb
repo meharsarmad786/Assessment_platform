@@ -18,13 +18,13 @@ class Submission < ApplicationRecord
   def first_incomplete_section
     sections = case result_type
     when 'SelfAssessment'
-      Section.representative
+      Section.representative.where(survey: assessment.representative_survey)
     when 'EmployeeAssessment'
-      Section.employee
+      Section.employee.where(survey: assessment.employee_survey)
     end
 
     # Order them by number
-    sections.where(org_type_enum: assessment.organisation_type).order(number: :asc).find_each do |section|
+    sections.order(number: :asc).find_each do |section|
       unless has_completed(section)
         return section
       end
@@ -37,17 +37,21 @@ class Submission < ApplicationRecord
     # relevant_answers = self.answers.
     relevant_answers = answers.
       joins(question: :section).
-      #filtering based on REQUIRED QUESTIONS
+      # filtering based on REQUIRED QUESTIONS
       where(sections: {id: section}, questions: {required: true})
 
-      #filtering based on ANSWERS
+    # filtering based on ANSWERS
     relevant_answers.count == section.questions.required.count
   end
 
   #checks whether all questions in the SURVEY were answered
   def is_completed?
+    respondent_type = Survey.respondent_types[survey_type]
+    organisation_type = Survey.organisation_types[assessment.organisation_type]
+
     total_questions = Question.
-      joins(:section).
+      joins(section: :survey).
+      where(survey: { id: assessment.surveys.pluck(:id), respondent_type: respondent_type, organisation_type: organisation_type }).
       where(sections: {survey_enum: survey_type, org_type_enum: assessment.organisation_type}).
       required.count
     
