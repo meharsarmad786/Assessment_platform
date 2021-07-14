@@ -9,6 +9,11 @@ FactoryBot.define do
     equal_leadership { true }
     equal_management { true }
 
+    after(:create) do |assessment, _|
+      assessment.representative_survey = FactoryBot.create :survey, :representative, organisation_type: assessment.organisation.organisation_type
+      assessment.employee_survey = FactoryBot.create :survey, :employee, organisation_type: assessment.organisation.organisation_type
+    end
+
     # Once assessments have been paid for, they are in setting up mode.
     trait :setting_up do
       after(:create) do |assessment, _|

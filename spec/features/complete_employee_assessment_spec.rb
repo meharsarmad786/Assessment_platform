@@ -8,12 +8,9 @@ RSpec.describe 'Completing the Employee Assessment' do
     let(:assessment) { create(:assessment, :employee_assessment_launched) }
     let(:school_assessment) { create(:assessment, :employee_assessment_launched) }
     let(:organisation) { assessment.organisation }
-    let!(:section) { FactoryBot.create(:section, :business_employee, :with_questions, number: 1) }
+    let!(:section) { FactoryBot.create(:section, :business_employee, :with_questions, number: 1, survey: assessment.employee_survey) }
     let!(:section_2) { FactoryBot.create(:section, :with_questions, number: 2, survey: section.survey) }
-    let!(:school_section) { FactoryBot.create :section, :school_employee, :with_questions, number: 1 }
-    let!(:assessment_survey_1) { AssessmentSurvey.create(survey: school_section.survey, assessment: school_assessment, respondent_type: school_section.survey.respondent_type) }
-    let!(:assessment_survey_2) { AssessmentSurvey.create(survey: section.survey, assessment: assessment, respondent_type: section.survey.respondent_type) }
-    let!(:assessment_survey_3) { AssessmentSurvey.create(survey: section_2.survey, assessment: assessment, respondent_type: section_2.survey.respondent_type) }
+    let!(:school_section) { FactoryBot.create :section, :school_employee, :with_questions, number: 1, survey: school_assessment.employee_survey }
 
     # DB setup order is important in these tests, but the starting journey is
     # the same.

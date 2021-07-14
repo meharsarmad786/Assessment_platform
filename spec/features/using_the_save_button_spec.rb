@@ -2,10 +2,10 @@ require 'rails_helper'
 
 RSpec.describe 'Using the save button', type: :feature do
   context 'as a rep/admin' do
-    let!(:section) { FactoryBot.create(:section, :business_representative, :with_questions, number: 1)}
     let!(:assessment) { FactoryBot.create :assessment, :self_assessment_launched }
+    let(:survey) { assessment.representative_survey }
+    let!(:section) { FactoryBot.create(:section, :business_representative, :with_questions, number: 1, survey: survey)}
     let(:user) { FactoryBot.create :user, :confirmed }
-    let!(:assessment_survey) { AssessmentSurvey.create(assessment: assessment, survey: section.survey, respondent_type: section.survey.respondent_type) }
 
     it 'saves your progress, brings you back to the section' do
       # Get some stuff set up to save time

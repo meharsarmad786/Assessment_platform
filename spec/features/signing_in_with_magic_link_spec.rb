@@ -4,10 +4,9 @@ RSpec.describe 'Signing in with a magic link' do
   include ActiveSupport::Testing::TimeHelpers
 
   # So we can load the first section of the questionnaire.
-  let!(:section) { FactoryBot.create :section, :business_employee, number: 1}
+  let!(:section) { FactoryBot.create :section, :business_employee, number: 1, survey: assessment.employeee_survey}
 
   let!(:assessment) { create(:assessment, :employee_assessment_launched) }
-  let!(:assessment_survey) { AssessmentSurvey.create(assessment: assessment, survey: section.survey, respondent_type: section.survey.respondent_type) }
   let(:organisation) { assessment.organisation }
   let(:domain) { organisation.permitted_domains }
 
