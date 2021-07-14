@@ -43,7 +43,7 @@ RSpec.describe Admins::ActiveSurveysController do
       end
     end
 
-    context "with active surveys set" do
+    context "with active surveys already set" do
       let!(:business_representative_active_survey) { ActiveSurvey.create(survey: business_representative_survey, organisation_type: :business, respondent_type: :representative) }
       let!(:business_employee_active_survey) { ActiveSurvey.create(survey: business_employee_survey, organisation_type: :business, respondent_type: :employee) }
       let!(:education_representative_active_survey) { ActiveSurvey.create(survey: education_representative_survey, organisation_type: :school, respondent_type: :representative) }
@@ -63,21 +63,22 @@ RSpec.describe Admins::ActiveSurveysController do
             active_education_employee: new_education_employee_survey.id
           }
         }.to change { ActiveSurvey.business.representative.first.survey }
-          .from(business_representative_survey).to(new_business_representative_survey)
+          .from(business_representative_survey)
+          .to(new_business_representative_survey)
         .and change { ActiveSurvey.business.employee.first.survey }
-          .from(business_employee_survey).to(new_business_employee_survey)
+          .from(business_employee_survey)
+          .to(new_business_employee_survey)
         .and change { ActiveSurvey.school.representative.first.survey }
-          .from(education_representative_survey).to(new_education_representative_survey)
+          .from(education_representative_survey)
+          .to(new_education_representative_survey)
         .and change { ActiveSurvey.school.employee.first.survey }
-          .from(education_employee_survey).to(new_education_employee_survey)
+          .from(education_employee_survey)
+          .to(new_education_employee_survey)
       end
 
       it "can display error if update all fails" do
-        expect {
-          patch :update_all
-        }.to_not change {
-          ActiveSurvey.count
-        }
+        patch :update_all
+
         expect(flash.now[:alert]).to include('Oops, something went wrong. Please try again')
       end
     end
