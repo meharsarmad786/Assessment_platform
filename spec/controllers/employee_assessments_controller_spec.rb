@@ -3,12 +3,6 @@ require 'rails_helper'
 RSpec.describe EmployeeAssessmentsController do
   let(:employee) { FactoryBot.create :employee }
 
-  it "returns an error if there are no employee survey sections" do
-    sign_in_employee employee
-    get :new
-    expect(flash[:alert]).to include("you cannot complete an assessment at this time")
-  end
-
   context "submitting an employee assessment" do
     let!(:section) { FactoryBot.create :section, :business_employee }
     let!(:employee_assessment) { FactoryBot.create :employee_assessment, employee: employee }
@@ -28,6 +22,9 @@ RSpec.describe EmployeeAssessmentsController do
 
     context "if the record is invalid" do
       before do
+        # Join the assessment to the section.
+        employee.organisation.current_assessment.employee_survey = section.survey
+
         sign_in_employee employee
         allow_any_instance_of(EmployeeAssessment).
           to receive(:update!).
