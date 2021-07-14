@@ -398,6 +398,8 @@ RSpec.describe 'Viewing employee results', type: :feature do
         visit "/assessments/#{assessment.id}/employee_results"
       end
 
+      # TODO: This is v. slow to repeat over and over for every filter. Refactor
+      # as above so it's one test case for all filters.
       shared_examples 'filterable' do |field, value|
         it "can filter the results by #{field}", js: true do
           within "#test-section-number-#{employee_answer4.question.section.id}" do
@@ -561,6 +563,9 @@ RSpec.describe 'Viewing employee results', type: :feature do
           click_link 'View full employee results'
         end
 
+        # TODO: Again, as above, this is v. slow and should be combined into 
+        # one test that does all filters without the expensive set up every
+        # time.
         shared_examples 'filterable' do |field, value|
           it "can filter the results by #{field}", js: true do
             within "#test-section-number-#{employee_answer4.question.section.id}" do
@@ -622,7 +627,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
       let!(:employee_answer3) { create(:answer, :likert) }
 
       before do
-        employee_answer3.question.section.update(survey: assessment.employee_survey)
+        assessment.employee_survey = employee_answer3.question.section.survey
         
         # Pair the self assessment answers with the employee answers.
         # (Representative questions have corresponding employee assessment questions)
