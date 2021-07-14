@@ -1,7 +1,7 @@
 require 'rails_helper'
 
 RSpec.describe 'Resuming a self assessment' do
-  let!(:assessment) { FactoryBot.create :assessment, :self_assessment_launched }
+  let!(:assessment) { FactoryBot.create :assessment, :self_assessment_launched, :with_surveys }
   let(:survey) { assessment.representative_survey }
   let!(:section) { FactoryBot.create(:section, :business_representative, :with_questions, number: 1, survey: survey)}
   let!(:section_2) { FactoryBot.create(:section, :business_representative, :with_questions, number: 2, survey: survey)}

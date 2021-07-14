@@ -113,6 +113,7 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
 
       before do
         answer.answer_value.update!(chosen_option: :strongly_agree)
+        answer3.question.section.update(survey: answer2.question.section.survey)
         answer2.answer_value.update!(chosen_option: :strongly_agree)
         answer2.submission.update!(assessment: assessment, submitted_at: Time.now)
       end
@@ -148,6 +149,7 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
       let!(:answer2) { create(:answer, :likert) }
       before do
         answer.answer_value.update!(chosen_option: :strongly_agree)
+        answer2.question.section.update(survey: answer.question.section.survey)
         answer2.answer_value.update!(chosen_option: :strongly_disagree)
         answer2.submission.update!(assessment: assessment, submitted_at: Time.now)
       end
@@ -172,6 +174,9 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
 
       before do
         answer.answer_value.update!(chosen_option: :strongly_agree)
+        [answer2, answer3, answer4, answer5, answer6, answer7].each do |a|
+          a.question.section.update(survey: answer.question.section.survey)
+        end
         answer2.answer_value.update!(chosen_option: :strongly_agree)
         answer2.submission.update!(assessment: assessment, submitted_at: Time.now)
         answer3.answer_value.update!(chosen_option: :strongly_disagree)
@@ -206,7 +211,8 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
 
       before do
         answer.answer_value.update!(chosen_option: :strongly_agree)
-        [answer2, answer3, answer4, answer5, answer6].each do |ans|
+        [answer2, answer3, answer4, answer5, answer6, answer7].each do |ans|
+          ans.question.section.update(survey: answer.question.section.survey)
           ans.submission.update!(assessment: assessment, submitted_at: Time.now)
           ans.answer_value.update!(chosen_option: :strongly_disagree)
         end
@@ -251,6 +257,9 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
         before do
           answer.question.update!(reverse_score: true)
           answer.answer_value.update!(chosen_option: :strongly_disagree)
+          [answer2, answer3, answer4, answer5, answer6, answer7].each do |a|
+            a.question.section.update(survey: answer.question.section.survey)
+          end
           answer2.answer_value.update!(chosen_option: :strongly_disagree)
           answer2.submission.update!(assessment: assessment, submitted_at: Time.now)
           answer3.answer_value.update!(chosen_option: :strongly_agree)
@@ -286,7 +295,8 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
         before do
           answer.question.update!(reverse_score: true)
           answer.answer_value.update!(chosen_option: :strongly_disagree)
-          [answer2, answer3, answer4, answer5, answer6].each do |ans|
+          [answer2, answer3, answer4, answer5, answer6, answer7].each do |ans|
+            ans.question.section.update(survey: answer.question.section.survey)
             ans.submission.update!(assessment: assessment, submitted_at: Time.now)
             ans.answer_value.update!(chosen_option: :strongly_agree)
           end
