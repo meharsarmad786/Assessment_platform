@@ -18,18 +18,17 @@ class Submission < ApplicationRecord
   def first_incomplete_section
     sections = case result_type
     when 'SelfAssessment'
-      Section.representative.joins(:survey)
+      Section.representative.where(survey: assessment.representative_survey)
     when 'EmployeeAssessment'
-      Section.employee.joins(:survey)
+      Section.employee.where(survey: assessment.employee_survey)
     end
 
     # Order them by number
-    sections.where(survey: { id: assessment.surveys.pluck(:id), organisation_type: assessment.organisation_type })
-      .order(number: :asc).find_each do |section|
-        unless has_completed(section)
-          return section
-        end
+    sections.order(number: :asc).find_each do |section|
+      unless has_completed(section)
+        return section
       end
+    end
   end
 
   def has_completed(section)

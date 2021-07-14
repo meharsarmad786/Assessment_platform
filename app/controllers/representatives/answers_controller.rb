@@ -11,8 +11,7 @@ class Representatives::AnswersController < ApplicationController
     submission = self_assessment.submission
     assessment = submission.assessment
     survey_ids = assessment.surveys.pluck(:id)
-    sections = Section.representative.joins(:survey)
-      .where(survey: { id: survey_ids, organisation_type: assessment.organisation_type })
+    sections = Section.representative.where(survey: assessment.representative_survey)
     section = sections.find_by(number: params[:section_number])
 
     # Note; this isn't in a transaction because we actually want to save

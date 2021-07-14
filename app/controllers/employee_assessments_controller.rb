@@ -118,9 +118,7 @@ class EmployeeAssessmentsController < ApplicationController
 
   def find_first_section
     # Find the earliest section
-    survey_ids = @assessment.surveys.pluck(:id)
-    @section = Section.employee.joins(:survey)
-      .where(survey: { id: survey_ids, organisation_type: @organisation.organisation_type })
+    @section = Section.employee.where(survey: @assessment.employee_survey)
       .order(number: :asc)
       .first
 

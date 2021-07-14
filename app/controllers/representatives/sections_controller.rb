@@ -10,15 +10,13 @@ class Representatives::SectionsController < ApplicationController
     # whether the current user has completed the section. This is so that
     # we can display the section navigation and show the user which sections
     # have already been completed.
-    survey_ids = @self_assessment.submission.assessment.surveys.pluck(:id)
     @sections = Section.from(<<~SQL.squish
       (
         SELECT sections.*, SUM(CASE WHEN answers.* IS NULL THEN 1 END) is NULL as is_complete
         FROM sections
-        JOIN surveys ON sections.survey_id = surveys.id
         LEFT JOIN questions ON sections.id = questions.section_id
         LEFT JOIN answers ON answers.question_id = questions.id AND answers.submission_id = #{@self_assessment.submission.id}
-        WHERE surveys.id IN (#{survey_ids.join(', ')}) AND surveys.respondent_type = 1 AND surveys.organisation_type = #{Survey.organisation_types[@organisation_type]}
+        WHERE sections.survey_id = #{@self_assessment.submission.assessment.representative_survey.id}
         GROUP BY sections.id
         ORDER BY sections.number
       ) sections

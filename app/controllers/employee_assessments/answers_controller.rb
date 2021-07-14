@@ -6,9 +6,7 @@ class EmployeeAssessments::AnswersController < ApplicationController
   # Although it's a create, this actually upserts, and handles an entire
   # section's worth of answers rather than just the one.
   def create
-    survey_ids = @submission.assessment.surveys.pluck(:id)
-    sections = Section.employee.joins(:survey)
-      .where(survey: { id: survey_ids, organisation_type: @submission.assessment.organisation_type })
+    sections = Section.employee.where(survey: @submission.assessment.employee_survey)
     section = sections.find_by(number: params[:section_number])
 
     # Note; this isn't in a transaction because we actually want to save
