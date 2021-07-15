@@ -1,6 +1,7 @@
 -# Employee score bar for the question overview.
 .relative.rounded-full.overflow-hidden.h-3.md:h-5.w-24.md:w-40.lg:w-56
+  = render 'assessments/employee_results/score_bar/single_score', colour: 'grey', width: colour_bar.grey_width
   = render 'assessments/employee_results/score_bar/single_score', colour: 'green', width: colour_bar.green_width
   = render 'assessments/employee_results/score_bar/single_score', colour: 'orange', width: colour_bar.amber_width
   = render 'assessments/employee_results/score_bar/single_score', colour: 'red', width: colour_bar.red_width
-  .hidden.test-colour-bar= "#{colour_bar.green_width}-#{colour_bar.amber_width}-#{colour_bar.red_width}"
+  .hidden.test-colour-bar= "#{colour_bar.grey_width}-#{colour_bar.green_width}-#{colour_bar.amber_width}-#{colour_bar.red_width}"

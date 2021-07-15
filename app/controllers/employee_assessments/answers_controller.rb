@@ -60,6 +60,8 @@ class EmployeeAssessments::AnswersController < ApplicationController
     case question.response_type
     when 'likert'
       create_likert_value_for! answer_params, answer
+    when 'likert_na'
+      create_likert_na_value_for! answer_params, answer
     when 'tick'
       create_tick_value_for! question, answer_params, answer
     end
@@ -69,6 +71,13 @@ class EmployeeAssessments::AnswersController < ApplicationController
     if answer_params["value"].present?
       answer.answer_value&.destroy
       answer.answer_value = LikertValue.create(chosen_option: answer_params["value"])
+    end
+  end
+
+  def create_likert_na_value_for!(answer_params, answer)
+    if answer_params["value"].present?
+      answer.answer_value&.destroy
+      answer.answer_value = LikertNaValue.create(chosen_option: answer_params["value"])
     end
   end
 
