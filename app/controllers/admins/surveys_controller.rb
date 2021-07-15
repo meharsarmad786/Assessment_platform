@@ -6,6 +6,7 @@ class Admins::SurveysController < Admins::BaseController
 
   # GET admin/surveys or admin/surveys.json
   def index
+    # ToDo show which ones are the ActiveSurveys - branch not merged yet
     @surveys = Survey.all.order(created_at: :desc)
   end
 
