@@ -16,10 +16,9 @@ class EmployeeAssessments::SectionsController < ApplicationController
       (
         SELECT sections.*, SUM(CASE WHEN answers.* IS NULL THEN 1 END) is NULL as is_complete
         FROM sections
-        JOIN surveys ON sections.survey_id = surveys.id
         LEFT JOIN questions ON sections.id = questions.section_id
         LEFT JOIN answers ON answers.question_id = questions.id AND answers.submission_id = #{@submission.id}
-        WHERE surveys.respondent_type = 0 AND surveys.organisation_type = #{Survey.organisation_types[@organisation.organisation_type]}
+        WHERE sections.survey_id = #{@submission.assessment.employee_survey.id}
         GROUP BY sections.id
         ORDER BY sections.number
       ) sections

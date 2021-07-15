@@ -201,6 +201,7 @@ ActiveRecord::Schema.define(version: 2021_07_15_093541) do
     t.string "resource_one"
     t.string "resource_two"
     t.string "resource_three"
+    t.boolean "required", default: true, null: false
     t.index ["section_id"], name: "index_questions_on_section_id"
   end
 

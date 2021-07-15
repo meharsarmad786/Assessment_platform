@@ -4,15 +4,16 @@ class MembershipsController < ApplicationController
   def new
     @organisation_type = params[:organisation_type]
 
-    unless ['school', 'business'].include?(@organisation_type)
-      flash[:alert] = 'Invalid organisation type'
-      redirect_back fallback_location: root_url
-    end
-
     # In case someone tries to sign up by visiting 'memberships/new', take them
     # back to the start. They have to choose what type of organisation they want
     # to sign up for!
     redirect_to root_path and return unless @organisation_type.present?
+
+    unless ['school', 'business'].include?(@organisation_type)
+      flash[:alert] = 'Invalid organisation type'
+      redirect_back fallback_location: root_url
+      return
+    end
 
     if @organisation_type == 'school'
       @price = Rails.configuration.fixed_school_price / 100
@@ -23,7 +24,7 @@ class MembershipsController < ApplicationController
       return
     end
   end
-  
+
   # This create doesn't actually create anything. It takes the
   # num_of_respondents and passes it to sign up view (Registrations#new).
   def create
@@ -45,7 +46,7 @@ class MembershipsController < ApplicationController
 
     redirect_to new_user_registration_path(num_of_respondents: respondents, organisation_type: params[:organisation_type])
   end
-  
+
   # Custom path for estimating the cost of a GEC membership.
   def calculate_cost
     number_of_respondents = params[:num_of_respondents].to_i
