@@ -18,12 +18,12 @@ end
 
 class MigrationSurvey < ActiveRecord::Base
   self.table_name = 'surveys'
-  has_many :assessment_surveys
+  has_many :assessment_surveys, class_name: 'MigrationAssessmentSurvey', foreign_key: 'survey_id'
 end
 MigrationSurvey.reset_column_information
 
 class MigrationActiveSurvey < ActiveRecord::Base
   self.table_name = 'active_surveys'
-  belongs_to :survey
+  belongs_to :survey, class_name: 'MigrationSurvey'
 end
 MigrationActiveSurvey.reset_column_information
