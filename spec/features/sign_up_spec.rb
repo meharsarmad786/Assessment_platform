@@ -65,7 +65,6 @@ RSpec.describe 'Signup', type: :feature do
         fill_in 'user_password', with: password
         fill_in 'user_password_confirmation', with: password
         check('terms_and_privacy', allow_label_click: true)
-        # should create an AssessmentSurvey for each active business survey
         expect { click_button 'Send confirmation' }.to change { AssessmentSurvey.count }.from(0).to(ActiveSurvey.business.count)
       end
 
@@ -210,8 +209,7 @@ RSpec.describe 'Signup', type: :feature do
       fill_in 'user_password', with: password
       fill_in 'user_password_confirmation', with: password
       check('terms_and_privacy', allow_label_click: true)
-        # should create an AssessmentSurvey for each active school survey
-        expect { click_button 'Send confirmation' }.to change { AssessmentSurvey.count }.from(0).to(ActiveSurvey.school.count)
+      expect { click_button 'Send confirmation' }.to change { AssessmentSurvey.count }.from(0).to(ActiveSurvey.school.count)
     end
 
     it 'shows the awaiting confirmation page' do

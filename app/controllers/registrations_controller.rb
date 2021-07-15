@@ -72,7 +72,7 @@ class RegistrationsController < Devise::RegistrationsController
       @assessment_surveys = active_surveys.map do |active_survey|
         AssessmentSurvey.new(survey: active_survey.survey, assessment: @assessment, respondent_type: active_survey.respondent_type)
       end
-      @assessment_surveys.each { |assessment_survey| assessment_survey.save! }
+      @assessment_surveys.present? && @assessment_surveys.each { |assessment_survey| assessment_survey.save! }
     end
 
     if @assessment.errors.any? || @organisation.errors.any? || @assessment_surveys.any?(&:invalid?)
