@@ -4,11 +4,15 @@ RSpec.describe 'Signup', type: :feature do
   let(:email) { FFaker::Internet.email }
   let(:password) { FFaker::Internet.password(15) }
   let(:organisation_name) { FFaker::Company.name }
-  # only doing one survey for each org type in the tests, no need for more
-  let!(:business_survey) { FactoryBot.create(:survey, :business, :employee) }
-  let!(:school_survey) { FactoryBot.create(:survey, :school, :employee) }
-  let!(:business_active_survey) { ActiveSurvey.create(survey: business_survey, organisation_type: business_survey.organisation_type, respondent_type: business_survey.respondent_type) }
-  let!(:school_active_survey) { ActiveSurvey.create(survey: school_survey, organisation_type: school_survey.organisation_type, respondent_type: school_survey.respondent_type) }
+
+  let!(:employee_business_survey) { FactoryBot.create(:survey, :business, :employee) }
+  let!(:employee_school_survey) { FactoryBot.create(:survey, :school, :employee) }
+  let!(:rep_business_survey) { FactoryBot.create(:survey, :business, :representative) }
+  let!(:rep_school_survey) { FactoryBot.create(:survey, :school, :representative) }
+  let!(:employee_business_active_survey) { ActiveSurvey.create(survey: employee_business_survey, organisation_type: employee_business_survey.organisation_type, respondent_type: employee_business_survey.respondent_type) }
+  let!(:employee_school_active_survey) { ActiveSurvey.create(survey: employee_school_survey, organisation_type: employee_school_survey.organisation_type, respondent_type: employee_school_survey.respondent_type) }
+  let!(:rep_business_active_survey) { ActiveSurvey.create(survey: rep_business_survey, organisation_type: rep_business_survey.organisation_type, respondent_type: rep_business_survey.respondent_type) }
+  let!(:rep_school_active_survey) { ActiveSurvey.create(survey: rep_school_survey, organisation_type: rep_school_survey.organisation_type, respondent_type: rep_school_survey.respondent_type) }
 
   let(:mock_stripe_checkout) {
     Assessment.last.transition_to! :setting_up
