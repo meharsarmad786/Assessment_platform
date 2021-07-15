@@ -13,7 +13,7 @@ class ActiveSurvey < ApplicationRecord
   validate :organisation_type_matches_survey
 
   private
-  # To do - these validators are re-used in AssessmentSurvey, move to class to share
+
   def respondent_type_matches_survey
     errors.add(:respondent_type, 'respondent_type must match the surveys respondent_type') if self.respondent_type != self.survey&.respondent_type
   end

@@ -8,10 +8,10 @@ class Admins::ActiveSurveysController < Admins::BaseController
   layout "admins"
 
   # GET /admins/active_surveys
-  # Index contains a form with the active surveys selected in dropdowns with all available surveys
-  # available as options. The form posts to admins/active_surveys#update_all.
+  # Index contains a form with the active surveys pre-selected in dropdowns
+  # and all non-draft surveys are available as options.
+  # The form posts to admins/active_surveys#update_all.
   def index
-    # All non-draft surveys are available to set to active
     available_surveys = Survey.where(draft: false)
     @business_representative_surveys = available_surveys.business.representative
     @business_employee_surveys = available_surveys.business.employee
@@ -20,7 +20,7 @@ class Admins::ActiveSurveysController < Admins::BaseController
   end
 
   # PATCH/PUT /admins/active_surveys/update_all
-  # Update all 4 active surveys as the selected.
+  # Update all 4 active surveys.
   def update_all
     active_surveys = [@active_business_representative, @active_business_employee, @active_education_representative, @active_education_employee]
     @active_business_representative.survey_id = active_survey_params[:active_business_representative]
