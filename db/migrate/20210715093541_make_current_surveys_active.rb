@@ -7,11 +7,12 @@ class MakeCurrentSurveysActive < ActiveRecord::Migration[6.1]
 
     surveys = [business_employee, business_representative, school_employee, school_representative]
     surveys.length == 4 && surveys.each do |survey|
-      MigrationActiveSurvey.find_or_initialize_by(
+      active_survey = MigrationActiveSurvey.find_or_initialize_by(
         survey: survey,
         respondent_type: survey.respondent_type,
         organisation_type: survey.organisation_type
       )
+      active_survey.new_record? && active_survey.save
     end
   end
 end
