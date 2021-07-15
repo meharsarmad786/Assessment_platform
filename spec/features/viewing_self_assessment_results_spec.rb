@@ -5,6 +5,12 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
   let(:user) { answer.submission.result.user }
   let!(:assessment) { answer.submission.assessment }
   let(:question) { answer.question }
+  let(:survey) { assessment.representative_survey }
+
+  before do
+    # Line the surveys up
+    question.section.update(survey: survey)
+  end
 
   context 'if the user is signed in' do
     before do
@@ -59,9 +65,10 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
 
         context 'with a tickbox question answered' do
           let!(:tick_answer) { create(:answer, :rep_tick) }
-          
+
           before do
             # tie it into the assessment we're looking at
+            tick_answer.question.section.update!(survey: survey)
             tick_answer.submission.update!(submitted_at: Time.now, assessment: assessment)
           end
 
@@ -147,7 +154,7 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
 
             before do
               answer.question.update(resource_one: resource_id)
-              answer.question.section.update(organisation_type: :school)
+              answer.question.section.survey.update(organisation_type: :school)
               answer.submission.assessment.organisation.update(
                 organisation_type: :school,
                 urn: '1234',

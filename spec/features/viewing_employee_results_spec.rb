@@ -19,6 +19,8 @@ RSpec.describe 'Viewing employee results', type: :feature do
   let!(:department2) { create(:department, organisation: organisation) }
 
   before do
+    # Tie the assessment to the right surveys
+    assessment.representative_survey = answer.question.section.survey
     answer.submission.result.update!(user: user)
     # The user has the name 'Cat'
     user.update!(name: "Cat")
@@ -50,6 +52,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
   context 'if the employees have submitted their responses' do
     let(:employee_answer) { create(:answer, :likert) }
     let(:employee_answer2) { create(:answer, :likert) }
+    let(:employee_survey) { employee_answer.question.section.survey }
 
     before do
       # Pair the self assessment answers with the employee answers.
@@ -61,6 +64,12 @@ RSpec.describe 'Viewing employee results', type: :feature do
       # The employees have submitted their responses
       employee_answer.submission.update!(assessment: assessment, submitted_at: Time.now)
       employee_answer2.submission.update!(assessment: assessment, submitted_at: Time.now)
+
+      # Make sure the questions are in the same survey
+      employee_answer2.question.section.update(survey: employee_survey)
+
+      # Tie the assessment up to the right survey
+      assessment.employee_survey = employee_answer.question.section.survey
 
       sign_in_and_otp user
       visit '/'
@@ -168,7 +177,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
         before do
           employee_answer.question.update(resource_one: resource_id)
-          employee_answer.question.section.update(organisation_type: :school)
+          employee_answer.question.section.survey.update(organisation_type: :school)
           employee_answer.submission.assessment.organisation.update(
             organisation_type: :school,
             urn: '1234',
@@ -333,12 +342,15 @@ RSpec.describe 'Viewing employee results', type: :feature do
     let!(:employee_answer4) { create(:answer, :likert, question: employee_answer3.question) }
 
     before do
+      assessment.employee_survey = employee_answer3.question.section.survey
+
       # Pair the self assessment answers with the employee answers.
       # (Representative questions have corresponding employee assessment questions)
       employee_answer3.question.update!(number: answer.question.number)
       employee_answer3.question.section.update!(number: answer.question.section.number)
       employee_answer4.question.update!(number: answer2.question.number)
       employee_answer4.question.section.update!(number: answer2.question.section.number)
+
       # Set the answer values
       employee_answer3.answer_value.update!(chosen_option: :strongly_agree)
       employee_answer4.answer_value.update!(chosen_option: :strongly_disagree)
@@ -386,6 +398,8 @@ RSpec.describe 'Viewing employee results', type: :feature do
         visit "/assessments/#{assessment.id}/employee_results"
       end
 
+      # TODO: This is v. slow to repeat over and over for every filter. Refactor
+      # as above so it's one test case for all filters.
       shared_examples 'filterable' do |field, value|
         it "can filter the results by #{field}", js: true do
           within "#test-section-number-#{employee_answer4.question.section.id}" do
@@ -494,6 +508,8 @@ RSpec.describe 'Viewing employee results', type: :feature do
       let!(:employee_answer3) { create(:answer, :reverse_likert) }
       let!(:employee_answer4) { create(:answer, :reverse_likert, question: employee_answer3.question) }
       before do
+        assessment.employee_survey = employee_answer3.question.section.survey
+
         # Pair the self assessment answers with the employee answers.
         # (Representative questions have corresponding employee assessment questions)
         employee_answer3.question.update!(number: answer.question.number)
@@ -547,6 +563,9 @@ RSpec.describe 'Viewing employee results', type: :feature do
           click_link 'View full employee results'
         end
 
+        # TODO: Again, as above, this is v. slow and should be combined into 
+        # one test that does all filters without the expensive set up every
+        # time.
         shared_examples 'filterable' do |field, value|
           it "can filter the results by #{field}", js: true do
             within "#test-section-number-#{employee_answer4.question.section.id}" do
@@ -608,6 +627,8 @@ RSpec.describe 'Viewing employee results', type: :feature do
       let!(:employee_answer3) { create(:answer, :likert) }
 
       before do
+        assessment.employee_survey = employee_answer3.question.section.survey
+        
         # Pair the self assessment answers with the employee answers.
         # (Representative questions have corresponding employee assessment questions)
         employee_answer3.question.update!(number: answer.question.number)

@@ -4,14 +4,15 @@ RSpec.describe 'Resuming an employee assessment' do
   let(:email) { FFaker::Internet.email }
   let(:assessment) { create(:assessment, :employee_assessment_launched) }
   let(:organisation) { assessment.organisation }
-  let!(:section) { create(:section, :employee_survey, :with_questions, number: 1) }
-  let!(:section_2) { create(:section, :employee_survey, :with_questions, number: 2) }
+  let!(:section) { create(:section, :business_employee, :with_questions, number: 1, survey: survey) }
+  let(:survey) { assessment.employee_survey }
+  let!(:section_2) { create(:section, :business_employee, :with_questions, number: 2, survey: survey) }
 
   def visit_magic_link
     token = MagicLink.for(email, organisation)
     visit employees_sign_in_path(token: token)
   end
-  
+
   before do
     # They all need to 'start'
     visit_magic_link

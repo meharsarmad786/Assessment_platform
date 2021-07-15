@@ -1,6 +1,12 @@
 class DashboardController < ApplicationController
   def show
-    @self_assessments_sections = Section.representative.business.order(number: :asc)
+    # sections for sample
+    most_recent_survey = Survey.representative.business.order(created_at: :desc).first
+    unless most_recent_survey
+      @self_assessments_sections = Section.none
+    else
+      @self_assessments_sections = most_recent_survey.sections.order(number: :asc)
+    end
 
     begin
       # TODO: these could be just sample resources, or they could be a preview
@@ -32,7 +38,7 @@ class DashboardController < ApplicationController
         Rails.logger.info "[Dashboard] User looks like a rep but has no incomplete self assessments nor can view an organisation, rendering empty page"
         render 'representatives'
         return
-      elsif @self_assessment_locations.any? 
+      elsif @self_assessment_locations.any?
         Rails.logger.info "[Dashboard] User looks like a rep and has assessments to complete, rendering show"
         render 'representatives'
         return
@@ -148,7 +154,21 @@ class DashboardController < ApplicationController
   end
 
   def load_employee_assessment_sections!
-    @employee_assessments_sections = Section.employee.where(organisation_type: @organisation.organisation_type).order(number: :asc)
+    # scope sections to the assessment survey and organisation type
+    if @assessment.present?
+      @employee_assessments_sections = Section.employee.joins(:survey)
+        .where(survey: { id: @assessment.employee_survey })
+        .order(number: :asc)
+    else
+      most_recent_survey = Survey.employee
+        .where(organisation_type: @organisation.organisation_type)
+        .order(created_at: :desc).first
+      @employee_assessments_sections = if most_recent_survey
+        most_recent_survey.sections.order(number: :asc)
+      else
+        Section.none
+      end
+    end
   end
 
   def load_self_assessment_results!
@@ -169,10 +189,13 @@ class DashboardController < ApplicationController
 
   def load_education_data!
     @resources = Resource.sample('Education')
-    @self_assessments_sections = Section
-      .representative
-      .school
-      .order(number: :asc)
+    # scope sections to the assessment survey
+    most_recent_survey = Survey.representative.school
+      .order(created_at: :desc).first
+
+    # Safety check; especially in tests we don't always have a survey
+    # ready to go.
+    @self_assessments_sections = most_recent_survey ? most_recent_survey.sections.order(number: :asc) : Section.none
   end
 
   private

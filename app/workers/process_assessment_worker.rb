@@ -77,10 +77,10 @@ class ProcessAssessmentWorker
             JOIN questions ON answers.question_id = questions.id
             JOIN tick_values ON answers.answer_value_id = tick_values.id
             JOIN sections ON questions.section_id = sections.id
+            JOIN surveys ON sections.survey_id = surveys.id
             LEFT JOIN locations ON submissions.location_id = locations.id
             LEFT JOIN departments ON submissions.department_id = departments.id
-          WHERE sections.survey = 0
-            AND sections.organisation_type = #{Section.organisation_types[@assessment.organisation_type]}
+          WHERE surveys.id = #{@assessment.employee_survey.id}
             AND answers.answer_value_type = 'TickValue'
             AND submissions.assessment_id = #{@assessment.id}
           GROUP BY
@@ -173,9 +173,10 @@ class ProcessAssessmentWorker
       JOIN questions ON answers.question_id = questions.id
       JOIN likert_values ON answers.answer_value_id = likert_values.id
       JOIN sections ON questions.section_id = sections.id
+      JOIN surveys ON sections.survey_id = surveys.id
       LEFT JOIN locations ON submissions.location_id = locations.id
       LEFT JOIN departments ON submissions.department_id = departments.id
-      WHERE sections.survey = 0
+      WHERE surveys.id = #{@assessment.employee_survey.id}
       AND submissions.submitted_at IS NOT NULL
       AND submissions.assessment_id = #{@assessment.id}
       AND answers.answer_value_type = 'LikertValue'
@@ -277,7 +278,10 @@ class ProcessAssessmentWorker
         JOIN questions ON answers.question_id = questions.id
         JOIN likert_values ON answers.answer_value_id = likert_values.id
         JOIN sections ON questions.section_id = sections.id
-        WHERE sections.survey = 0
+        JOIN surveys ON sections.survey_id = surveys.id
+        JOIN assessment_surveys ON surveys.id = assessment_surveys.survey_id
+        WHERE assessment_surveys.assessment_id = #{@assessment.id}
+        AND surveys.respondent_type = 0
         AND submissions.assessment_id = #{@assessment.id}
         GROUP BY questions.id
       ),

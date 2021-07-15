@@ -5,13 +5,14 @@ RSpec.describe 'Employee assessments', :js, :visual, type: :feature do
   let(:email) { FFaker::Internet.email }
   let(:assessment) { create(:assessment, :employee_assessment_launched) }
   let(:organisation) { assessment.organisation }
-  let!(:section) { FactoryBot.create(:section, :employee_survey, :with_questions, number: 1)}
-  let!(:section_2) { FactoryBot.create(:section, :employee_survey, :with_questions, number: 2)}
-  let!(:school_section) { FactoryBot.create :section, :school, :employee_survey, :with_questions, number: 1 }
+  let!(:section) { FactoryBot.create(:section, :business_employee, :with_questions, number: 1)}
+  let!(:section_2) { FactoryBot.create(:section, :business_employee, :with_questions, number: 2, survey: section.survey)}
+  let!(:school_section) { FactoryBot.create :section, :school_employee, :with_questions, number: 1 }
   let!(:location) { create(:location, organisation: organisation) }
   let!(:department) { create(:department, organisation: organisation) }
 
   before do
+    assessment.employee_survey = section.survey
     token = MagicLink.for(email, organisation)
     visit employees_sign_in_path(token: token)
     click_link "Let's do this!"
