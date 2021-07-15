@@ -1,4 +1,5 @@
 - content_for :page_header_right do
+  = link_to 'View Users', admins_users_path, class: 'button bg-black text-white my-0 mx-2'
   = link_to 'View Surveys', admins_surveys_path, class: 'button bg-black text-white my-0 mx-2'
   = link_to t('admin_access.sign_out'), destroy_admin_session_path, method: :delete, class: 'button bg-black text-white my-0 mx-2'
 
