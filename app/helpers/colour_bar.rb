@@ -3,6 +3,7 @@ class ColourBar
   # Returns a hash of the possible options with the corresponding enum value for
   # questions where `reverse_score` is false or true.
   OPTIONS_MAP = {
+    na:            { normal: 5, reverse: 5 },
     very_positive: { normal: 4, reverse: 0 },
     positive:      { normal: 3, reverse: 1 },
     neutral:       { normal: 2, reverse: 2 },
@@ -36,7 +37,7 @@ class ColourBar
   # Returns the percentage score of the red (negative) answers, rounded to the
   # nearest whole number.
   def red_score
-    # if there are no aggregated answers return 0	
+    # if there are no aggregated answers return 0
     return 0 if @aggregated_answers.none?
 
     red_width = count_responses_for(@agg_answers_and_questions, [
@@ -55,7 +56,7 @@ class ColourBar
   # Returns the percentage score of the amber section of the colour bar (neutral
   # answers), rounded to the nearest whole number.
   def amber_score
-    # if there are no aggregated answers return 0	
+    # if there are no aggregated answers return 0
     return 0 if @aggregated_answers.none?
 
     amber_width = count_responses_for(@agg_answers_and_questions, [
@@ -75,7 +76,7 @@ class ColourBar
   # Returns the percentage score of the green (positive) answers, rounded to the
   # nearest whole number.
   def green_score
-    # if there are no aggregated answers return 0	
+    # if there are no aggregated answers return 0
     return 0 if @aggregated_answers.none?
 
     green_width = count_responses_for(@agg_answers_and_questions, [
@@ -87,7 +88,28 @@ class ColourBar
 
   # Returns the percentage width of the green section of the colour bar.
   # (Always 100%)
-  def green_width; 100 end
+  def green_width
+    green_score + red_score + amber_score
+  end
+
+  # Returns the percentage score of the red (negative) answers, rounded to the
+  # nearest whole number.
+  def grey_score
+    # if there are no aggregated answers return 0
+    return 0 if @aggregated_answers.none?
+
+    grey_width = count_responses_for(@agg_answers_and_questions, [
+      :na
+    ])
+
+    return (100 * grey_width.to_f / total_num_responses).round
+  end
+
+  # Returns the percentage width of the grey section of the colour bar. This is
+  # just the same as the grey score.
+  def grey_width
+    100
+  end
 
   private
   # I've tucked this down here to encourage the use of `.with_answers()`

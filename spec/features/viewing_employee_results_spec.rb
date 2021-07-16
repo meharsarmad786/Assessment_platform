@@ -427,7 +427,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
           within "#test-section-number-#{employee_answer4.question.section.id}" do
             # Having filtered away the strongly disagree response, the colour bar
             # shows only the strongly agree.
-            expect(page).to have_css(".test-colour-bar", visible: :hidden, text: "100-0-0")
+            expect(page).to have_css(".test-colour-bar", visible: :hidden, text: "0-100-0-0")
           end
 
           # Check that the expanded results match too. This catches a regression
