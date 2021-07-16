@@ -230,7 +230,7 @@ class ProcessAssessmentWorker
       JOIN sections ON questions.section_id = sections.id
       LEFT JOIN locations ON submissions.location_id = locations.id
       LEFT JOIN departments ON submissions.department_id = departments.id
-      WHERE sections.survey = 0
+      WHERE sections.survey_id = #{@assessment.employee_survey.id}
       AND submissions.submitted_at IS NOT NULL
       AND submissions.assessment_id = #{@assessment.id}
       AND answers.answer_value_type = 'LikertNaValue'
