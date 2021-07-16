@@ -34,7 +34,7 @@ To add questions and surveys:
 rake setup:import_questions
 ```
 
-To create a user and set up a organisation:
+To create a user and set up a organisation.
 
 ```
 rake user:register
