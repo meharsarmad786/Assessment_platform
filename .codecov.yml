@@ -1,0 +1,3 @@
+# Disable annoying line-by-line annotations on PRs.
+github_checks:
+  annotations: false

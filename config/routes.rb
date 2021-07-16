@@ -5,6 +5,7 @@ require 'sidekiq/web'
 Sidekiq::Web.disable(:sessions)
 
 Rails.application.routes.draw do
+  # For details on the DSL available within this file, see https://guides.rubyonrails.org/routing.html
   resources :self_assessments, only: [:new, :create] do
     resources :sections, only: [:show], param: :number, module: 'representatives'
     resources :answers, only: [:create], module: 'representatives'
