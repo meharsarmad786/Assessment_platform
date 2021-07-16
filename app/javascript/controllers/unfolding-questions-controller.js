@@ -2,10 +2,10 @@ import { Controller } from 'stimulus'
 
 export default class extends Controller {
   static values = { reverseScore: Boolean }
+  static targets = ["childQuestion"]
 
   toggle(e) {
     let answers;
-    const child_question = document.getElementById(`unfolding_question_${e.currentTarget.dataset.questionId}`);
 
     if (this.reverseScoreValue === true) {
       answers = ['agree', 'strongly_agree']
@@ -15,10 +15,10 @@ export default class extends Controller {
     }
 
     if (answers.includes(e.currentTarget.value)) {
-      child_question.classList.remove("hidden");
+      this.childQuestionTarget.classList.remove("hidden");
     }
     else {
-      child_question.classList.add("hidden");
+      this.childQuestionTarget.classList.add("hidden");
     }
   }
 }

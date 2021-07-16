@@ -66,6 +66,15 @@ namespace :user do
       abort "\nCould not create Assessment: \n#{assessment.errors.full_messages}"
     end
 
+    rep_assessment_survey = assessment.assessment_surveys.new(survey_id: rep_survey.id, respondent_type: rep_survey.respondent_type)
+    emp_assessment_survey = assessment.assessment_surveys.new(survey_id: empl_survey.id, respondent_type: empl_survey.respondent_type)
+
+    if rep_assessment_survey.save && emp_assessment_survey.save
+      puts "Assessment Surveys created."
+    else
+      abort "\nCould not create Assessment surveys: \n#{rep_assessment_survey.errors.full_messages}. \n#{emp_assessment_survey.errors.full_messages}"
+    end
+
     $stdout.print "\nWould you like to bypass the stripe payment? (no to test stripe or any key to bypass) "
     stripe_response = $stdin.gets.strip!
     unless stripe_response.downcase == 'no'

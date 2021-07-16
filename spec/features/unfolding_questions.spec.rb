@@ -15,7 +15,7 @@ RSpec.describe 'Answering unfolding questions' do
       click_link "Let's do this!"
       page.choose("answers_#{section.questions.first.id}_value_disagree")
 
-      expect(page).to have_selector("#unfolding_question_#{section.questions.first.id}")
+      expect(page).to have_text(section.questions.second.text)
     end
   end
 end
