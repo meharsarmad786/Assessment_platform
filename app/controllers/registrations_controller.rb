@@ -21,8 +21,8 @@ class RegistrationsController < Devise::RegistrationsController
   # This method does a lot.
   # - It creates a new user.
   # - Then it creates a new organisation for that user.
-  # - Finally, if creates a new assessment for that org with the number of
-  #   respondents from the params.
+  # - Finally, it creates a new assessment for that org with the number of
+  #   respondents from the params and the active surveys.
   def create
     @num_of_respondents = params[:num_of_respondents].to_i
     @organisation_type = params[:organisation_type]
@@ -32,7 +32,7 @@ class RegistrationsController < Devise::RegistrationsController
       # A lot of the code below has been lifted out of Devise.
       # `resource` in this method is a new User.
       build_resource(sign_up_params)
-      
+
       # Admins must have 2FA enabled.
       resource.otp_enabled = true
 
@@ -64,22 +64,14 @@ class RegistrationsController < Devise::RegistrationsController
 
       @organisation.save!
 
-      # Get the current two surveys. For now this is a hack, just getting the
-      # most recent of each for the organisation type, but later we will pick
-      # it out of the DB (https://www.pivotaltracker.com/story/show/178766302)
-      employee_survey = Survey.employee.
-        where(organisation_type: @organisation.organisation_type).
-        order(created_at: :desc).
-        first
-      representative_survey = Survey.representative.
-        where(organisation_type: @organisation.organisation_type).
-        order(created_at: :desc).
-        first
+      # Get the current two active surveys.
+      active_employee_survey = ActiveSurvey.find_by(respondent_type: :employee, organisation_type: @organisation.organisation_type)
+      active_representative_survey = ActiveSurvey.find_by(respondent_type: :representative, organisation_type: @organisation.organisation_type)
 
       @assessment = @organisation.assessments.create!(
         num_of_respondents: @num_of_respondents,
-        employee_survey: employee_survey,
-        representative_survey: representative_survey
+        employee_survey: active_employee_survey.survey,
+        representative_survey: active_representative_survey.survey
       )
     end
 
