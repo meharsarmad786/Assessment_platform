@@ -143,6 +143,12 @@ ActiveRecord::Schema.define(version: 2021_07_15_093541) do
     t.index ["organisation_id"], name: "index_employees_on_organisation_id"
   end
 
+  create_table "likert_na_values", force: :cascade do |t|
+    t.integer "chosen_option"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+  end
+
   create_table "likert_values", force: :cascade do |t|
     t.integer "chosen_option"
     t.datetime "created_at", precision: 6, null: false
