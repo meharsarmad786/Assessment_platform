@@ -122,6 +122,7 @@ Rails.application.routes.draw do
   namespace :admins do
     get '/users', to: 'users#index', as: :users
     resources :otp_secrets, only: [:new, :create]
+    resources :surveys, only: [:index]
     resources :active_surveys, only: [:index]
   end
 
