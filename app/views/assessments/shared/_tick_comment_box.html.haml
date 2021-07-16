@@ -5,5 +5,5 @@
       question to clarify your answer
     = text_area_tag "answers[#{question.id}][comment]", question.comment, class: 'border-2 rounded w-full h-32 mt-2 md:mt-4 md:mb-2 p-1', data: { target: 'comments.comment' }
   .flex.justify-end
-    %button.button.black.rounded-md.md:rounded-xmd.py-3.shadow-results.w-20.md:w-24.text-xs.md:text-sm.disabled:bg-grey.mr-4.mb-3{ type: 'button', data: { action: 'click->comments#submitForm'}}
+    %button.button.black.rounded-md.md:rounded-xmd.py-3.shadow-results.w-20.md:w-24.text-xs.md:text-sm.disabled:bg-grey.md:mr-4.mb-3{ type: 'button', data: { action: 'click->comments#submitForm'}}
       Save
