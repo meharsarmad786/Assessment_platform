@@ -1,9 +1,7 @@
 # All new assessments should be created with the Active Survey
 # Surveys can only be set to active when not marked as draft
 class Admins::ActiveSurveysController < Admins::BaseController
-  before_action :authenticate_admin!
-  before_action :authenticate_with_otp!
-  before_action :set_active_surveys
+  before_action :authenticate_admin!, :authenticate_with_otp!, :set_active_surveys
 
   layout "admins"
 
@@ -32,6 +30,7 @@ class Admins::ActiveSurveysController < Admins::BaseController
       flash[:alert] = 'Oops, something went wrong. Please try again'
     else
       active_surveys.each { |active_survey| active_survey.save }
+      flash[:notice] = 'Updated active surveys'
     end
 
     return redirect_to admins_active_surveys_path
