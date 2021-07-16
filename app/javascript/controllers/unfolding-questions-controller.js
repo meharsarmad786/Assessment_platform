@@ -14,24 +14,11 @@ export default class extends Controller {
       answers = ['disagree', 'strongly_disagree']
     }
 
-    console.log(e)
-    console.log(e.currentTarget.dataset.questionId)
-    console.log("answers:", answers)
-    console.log("target value:", e.currentTarget.value)
-    console.log("is reverse score:", this.reverseScoreValue)
-
     if (answers.includes(e.currentTarget.value)) {
-      // toggle the related questions
       child_question.classList.remove("hidden");
     }
     else {
       child_question.classList.add("hidden");
-
     }
-
-
-    // check if question is reversed
-    // check if neg answers
-    // toggle related questions
   }
 }
