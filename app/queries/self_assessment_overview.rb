@@ -52,11 +52,12 @@ class SelfAssessmentOverview
         JOIN answers ON progress_values.id = answers.answer_value_id
         JOIN questions ON answers.question_id = questions.id
         JOIN sections ON sections.id = questions.section_id
+        JOIN surveys ON sections.survey_id = surveys.id
         JOIN submissions ON answers.submission_id = submissions.id
       WHERE submissions.assessment_id = #{@assessment.id}
         AND questions.#{flag_type} IS TRUE
         AND sections.id = #{section.id}
-        AND sections.survey_enum = 1
+        AND surveys.respondent_type = 1
         AND progress_values.chosen_option = (CASE WHEN questions.reverse_score IS TRUE THEN 0 ELSE 2 END)
     SQL
 
@@ -119,11 +120,8 @@ class SelfAssessmentOverview
   def combined_score_for(employee_section)
     # Find correct Self-assessment Section
     representative_section = Section
-      .find_by(
-        number: employee_section.number,
-        survey_enum: :representative,
-        org_type_enum: employee_section.org_type_enum
-      )
+      .where(survey: @assessment.representative_survey)
+      .find_by(number: employee_section.number)
 
     return nil unless representative_section
 

@@ -18,7 +18,7 @@ class EmployeeAssessments::SectionsController < ApplicationController
         FROM sections
         LEFT JOIN questions ON sections.id = questions.section_id
         LEFT JOIN answers ON answers.question_id = questions.id AND answers.submission_id = #{@submission.id}
-        WHERE sections.survey_enum = 0 AND sections.org_type_enum = #{Section.org_type_enums[@organisation.organisation_type]}
+        WHERE sections.survey_id = #{@submission.assessment.employee_survey.id}
         GROUP BY sections.id
         ORDER BY sections.number
       ) sections
@@ -44,6 +44,18 @@ class EmployeeAssessments::SectionsController < ApplicationController
               submission_id = #{@submission.id}
           )
       END as likert_value,
+      CASE
+        WHEN questions.response_type = #{Question.response_types['likert_na']} THEN
+          (
+            SELECT
+              chosen_option
+            FROM answers
+            JOIN likert_na_values ON answers.answer_value_id = likert_na_values.id
+            WHERE
+              question_id = questions.id AND
+              submission_id = #{@submission.id}
+          )
+      END as likert_na_value,
       CASE
         WHEN questions.response_type = #{Question.response_types['tick']} THEN
           (

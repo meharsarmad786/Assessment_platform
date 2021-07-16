@@ -10,6 +10,8 @@ RSpec.describe 'Filtering self assessment results', type: :feature do
 
   before do
     assessment.update(organisation: organisation)
+    # Make sure assessment is for the survey that has been answered
+    assessment.representative_survey = answer.question.section.survey
     # The user must be the organisation owner.
     organisation.update!(owner: user)
     assessment.transition_to! :setting_up

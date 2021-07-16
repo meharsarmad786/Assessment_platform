@@ -6,7 +6,7 @@ class EmployeeAssessments::AnswersController < ApplicationController
   # Although it's a create, this actually upserts, and handles an entire
   # section's worth of answers rather than just the one.
   def create
-    sections = Section.employee.where(org_type_enum: @submission.assessment.organisation_type)
+    sections = Section.employee.where(survey: @submission.assessment.employee_survey)
     section = sections.find_by(number: params[:section_number])
 
     # Note; this isn't in a transaction because we actually want to save
@@ -60,6 +60,8 @@ class EmployeeAssessments::AnswersController < ApplicationController
     case question.response_type
     when 'likert'
       create_likert_value_for! answer_params, answer
+    when 'likert_na'
+      create_likert_na_value_for! answer_params, answer
     when 'tick'
       create_tick_value_for! question, answer_params, answer
     end
@@ -69,6 +71,13 @@ class EmployeeAssessments::AnswersController < ApplicationController
     if answer_params["value"].present?
       answer.answer_value&.destroy
       answer.answer_value = LikertValue.create(chosen_option: answer_params["value"])
+    end
+  end
+
+  def create_likert_na_value_for!(answer_params, answer)
+    if answer_params["value"].present?
+      answer.answer_value&.destroy
+      answer.answer_value = LikertNaValue.create(chosen_option: answer_params["value"])
     end
   end
 

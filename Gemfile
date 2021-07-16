@@ -95,6 +95,9 @@ group :development, :test do
   gem 'rspec-rails'
   # Parallel tests
   gem 'knapsack_pro'
+  gem 'guard'
+  gem 'guard-rspec'
+  gem 'spring-commands-rspec'
 end
 
 group :development do

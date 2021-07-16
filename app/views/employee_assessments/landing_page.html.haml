@@ -14,13 +14,12 @@
     It should take around 15 - 30 minutes of your time. You can save your progress so you can come back later if you can't do it all in one go.
 
   %p.mb-4
-    You can 
+    You can
     = succeed "." do
       = link_to 'learn more about The GEC here', 'https://www.thegec.org/app', class: 'underline text-purple-dark hover:text-purple-darker', target: "_blank"
 
   %p.mb-4
     Ready to get started?
-
   - if @locations.any? || @departments.any?
     = link_to "Let's do this!", new_employee_assessment_path, class: 'button green'
   - else
