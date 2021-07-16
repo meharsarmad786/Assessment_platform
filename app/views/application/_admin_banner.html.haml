@@ -9,7 +9,7 @@
         %div
           = link_to t('admin_access.stop_impersonating_user'), stop_impersonating_user_path(current_user), method: :post, class: 'text-yellow-dark underline'
       - else
-        - unless current_page? admins_users_path
+        - unless request.fullpath.starts_with? '/admin'
           %div
-            = link_to t('admin_access.visit_admin_users'), admins_users_path, class: 'text-yellow-dark underline'
+            = link_to t('admin_access.visit_dashboard'), admins_users_path, class: 'text-yellow-dark underline'
             = link_to t('admin_access.sign_out'), destroy_admin_session_path, method: :delete, class: 'text-yellow-dark underline'
