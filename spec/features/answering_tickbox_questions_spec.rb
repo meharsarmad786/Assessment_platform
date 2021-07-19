@@ -9,13 +9,22 @@ RSpec.describe 'Answering tickbox questions' do
     let(:email) { FFaker::Internet.email }
     let(:token) { MagicLink.for(email, assessment.organisation) }
 
-    it 'saves your answers' do
+    before do
       visit employees_sign_in_path(token: token)
       click_link "Let's do this!"
+    end
+
+    it 'saves your answers' do
       option = section.questions.first.options.first
       check option
       click_button 'Save progress'
       expect(page).to have_checked_field(option)
+    end
+
+    it 'saves your comments' do
+      fill_in "answers_#{section.questions.first.id}_comment", with: 'Comment!'
+      click_button 'Save progress'
+      expect(page).to have_text('Comment!')
     end
   end
 
@@ -33,5 +42,4 @@ RSpec.describe 'Answering tickbox questions' do
       expect(page).to have_checked_field(option)
     end
   end
-
 end
