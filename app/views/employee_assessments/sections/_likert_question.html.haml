@@ -6,25 +6,19 @@
         = render 'components/help_popup', help: question.help, test_id: question.id
 
 
-    .flex.justify-between.items-end.relative.md:px-0.py-3.md:py-0
+    .flex.justify-between.items-end.relative.md:px-0.py-3
       %div.flex-grow.max-w-xs
-        .md:hidden.flex.justify-between.mb-2
+        .flex.justify-between.md:py-2
           = render 'likert_label', text: 'Strongly disagree'
           = render 'likert_label', text: 'Strongly agree'
 
         .flex.items-center.justify-between.likert-inputs.md:py-3
-
-          .hidden.md:block
-            = render 'likert_label', text: 'Strongly disagree'
 
           - LikertValue.chosen_options.each do |option, value|
             = label_tag nil, '', class: 'w-7 h-7 md:w-6 md:h-6 lg:w-8 lg:h-8 rounded-full bg-purple-dark shadow-inner-radio mx-1 cursor-pointer' do
               = radio_button_tag "answers[#{question.id}][value]", option, value == question.likert_value, class: 'opacity-0 absolute'
               .items-center.h-full.hidden.selector
                 .w-5.h-5.md:w-4.md:h-4.lg:w-5.lg:h-5.bg-white.rounded-full.mx-auto.shadow-radio
-
-          .hidden.md:block
-            = render 'likert_label', text: 'Strongly agree'
 
       %div
         .z-10.hidden.absolute.bg-white.px-2.md:px-4.md:pt-3.pb-3.md:pb-4.mt-8.md:mt-0.top-0.right-0.shadow-comment.rounded-md{ data: { target: 'comments.commentBox' }, class: 'w-full'}
@@ -45,6 +39,6 @@
 
         %button.md:hidden.pb-px.pl-3{ type: 'button', data: { action: 'click->comments#openCommentBox' }}
           = inline_svg_tag("icons/chat.svg", class: "object-scale-down fill-current h-6 inline")
-          
+
       %button.hidden.md:block.ml-3.lg:ml-5.py-3.mr-4{ type: 'button', data: { action: 'click->comments#openCommentBox' }}
         = inline_svg_tag("icons/chat.svg", class: "object-scale-down fill-current h-6 inline")

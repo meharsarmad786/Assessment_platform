@@ -8,4 +8,6 @@
   = stylesheet_link_tag 'application', media: 'all', 'data-turbolinks-track': 'reload'
   = javascript_pack_tag 'application', 'data-turbolinks-track': 'reload'
   = stylesheet_pack_tag 'application', 'data-turbolinks-track': 'reload'
+  - if Rails.env.production?
+    = javascript_include_tag 'https://assets.seedrs.com/campaign-scripts/globalequalitycollective-v1.js', async: true
 

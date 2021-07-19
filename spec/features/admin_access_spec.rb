@@ -49,13 +49,13 @@ RSpec.feature "Admin access", type: :feature do
       it 'the banner changes based on context' do
         visit root_path
         expect(page).to have_content 'You are in Admin mode.'
-        click_link 'Manage users'
+        click_link 'Visit dashboard'
         click_link(href: impersonate_user_path(user3))
         expect(page).to have_content "You (#{admin.email}) are signed in as #{user3.email}"
         href = launch_employee_assessments_assessment_path(user3.owner_of.current_assessment)
         expect(page).to have_link("Launch Assessment", href: href )
         click_link 'Stop impersonating this user'
-        expect(page).to_not have_content 'Manage users'
+        expect(page).to_not have_content 'Visit dashboard'
         expect(page).to_not have_content "You (#{admin.email}) are signed in as #{user3.email}"
         expect(current_path).to eq admins_users_path
       end

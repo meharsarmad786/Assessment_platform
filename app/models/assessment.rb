@@ -3,7 +3,7 @@ class Assessment < ApplicationRecord
   delegate :organisation_type, to: :organisation
 
   has_many :assessment_transitions, autosave: false, dependent: :destroy
-  has_many :assessment_surveys
+  has_many :assessment_surveys, dependent: :destroy
   has_many :surveys, through: :assessment_surveys
   has_one :representative_assessment_survey, -> { representative }, class_name: 'AssessmentSurvey'
   has_one :representative_survey, through: :representative_assessment_survey, source: :survey, class_name: 'Survey'
