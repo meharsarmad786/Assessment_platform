@@ -2,7 +2,11 @@ import { Controller } from 'stimulus'
 
 export default class extends Controller {
   static values = { reverseScore: Boolean }
-  static targets = ["childQuestion"]
+  static targets = ["childQuestion", "parentQuestion"]
+
+  connect(e) {
+    this.parentQuestionTargets.forEach( (elem) => { console.log(elem) } )
+  }
 
   toggle(e) {
     let answers;

@@ -16,7 +16,7 @@
 
           - LikertValue.chosen_options.each do |option, value|
             = label_tag nil, '', class: 'w-7 h-7 md:w-6 md:h-6 lg:w-8 lg:h-8 rounded-full bg-purple-dark shadow-inner-radio mx-1 cursor-pointer' do
-              = radio_button_tag "answers[#{question.id}][value]", option, value == question.likert_value, class: 'opacity-0 absolute', data: { action: 'change->unfolding-questions#toggle', question_id: "#{question.id}"}
+              = radio_button_tag "answers[#{question.id}][value]", option, value == question.likert_value, class: 'opacity-0 absolute', data: { action: 'change->unfolding-questions#toggle', question_id: "#{question.id}", unfolding_questions_target: "parentQuestion" }
               .items-center.h-full.hidden.selector
                 .w-5.h-5.md:w-4.md:h-4.lg:w-5.lg:h-5.bg-white.rounded-full.mx-auto.shadow-radio
 
