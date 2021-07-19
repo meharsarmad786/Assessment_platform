@@ -8,7 +8,7 @@ RSpec.describe 'Answering unfolding questions' do
     let(:organisation) { assessment.organisation }
     let!(:section) { create(:section, :business_employee, :with_questions, number: 1, survey: survey) }
 
-    it 'saves your progress, brings you back to the section' do
+    it 'shows unfolding questions if Negative answer selected' do
       section.questions.second.update!(parent_question_id: section.questions.first.id)
       token = MagicLink.for(email, organisation)
       visit employees_sign_in_path(token: token)
