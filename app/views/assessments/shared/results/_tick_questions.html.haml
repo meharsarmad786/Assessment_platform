@@ -19,6 +19,6 @@
               .px-4.text-xs.md:text-base.text-black.mx-auto
                 \-
 
-    - if @aggregated_answers.comments_for(questions).any?
+    - if @aggregated_answers && @aggregated_answers.comments_for(questions).any?
       .my-3.md:my-4.lg:my-6
         = render 'assessments/shared/results/comments', comments: @aggregated_answers.comments_for(questions), questions: questions
