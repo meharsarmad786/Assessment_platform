@@ -21,7 +21,7 @@ export default class extends Controller {
       answers = ['disagree', 'strongly_disagree']
     }
 
-    if (this.hasChildQuestionContainerTarget) {
+    if (e.target?.dataset.unfoldingQuestionsTarget === "parentQuestion" || e.dataset.unfoldingQuestionsTarget === "parentQuestion") {
       if (answers.includes(e.currentTarget?.value || e.value)) {
         this.childQuestionContainerTarget.classList.remove("hidden");
       }
