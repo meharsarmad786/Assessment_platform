@@ -2,10 +2,9 @@ import { Controller } from 'stimulus'
 
 export default class extends Controller {
   static values = { reverseScore: Boolean }
-  static targets = ["childQuestion", "parentQuestion"]
+  static targets = ["childQuestionContainer", "parentQuestion", "childQuestion"]
 
   connect() {
-    // this.parentQuestionTargets.forEach( (elem) => { elem.toggle } )
     this.parentQuestionTargets.forEach( (elem) => {
       if (elem.checked) {
         this.toggle(elem)
@@ -15,7 +14,6 @@ export default class extends Controller {
 
   toggle(e) {
     let answers;
-
     if (this.reverseScoreValue === true) {
       answers = ['agree', 'strongly_agree']
     }
@@ -23,12 +21,15 @@ export default class extends Controller {
       answers = ['disagree', 'strongly_disagree']
     }
 
-    if (this.hasChildQuestionTarget) {
+    if (this.hasChildQuestionContainerTarget) {
       if (answers.includes(e.currentTarget?.value || e.value)) {
-        this.childQuestionTarget.classList.remove("hidden");
+        this.childQuestionContainerTarget.classList.remove("hidden");
       }
       else {
-        this.childQuestionTarget.classList.add("hidden");
+        this.childQuestionContainerTarget.classList.add("hidden");
+        this.childQuestionTargets.forEach( (elem) => {
+          elem.checked = false
+        })
       }
     }
   }
