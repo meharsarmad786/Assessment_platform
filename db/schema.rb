@@ -209,6 +209,7 @@ ActiveRecord::Schema.define(version: 2021_07_15_093541) do
     t.string "resource_three"
     t.boolean "required", default: true, null: false
     t.boolean "has_comments", default: true, null: false
+    t.integer "parent_question_id"
     t.index ["section_id"], name: "index_questions_on_section_id"
   end
 

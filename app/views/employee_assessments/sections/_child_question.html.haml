@@ -1,0 +1,6 @@
+- child_questions.order(number: :asc).each do |question|
+  - case question.response_type
+  - when 'likert'
+    = render 'likert_question', question: question
+  - when 'tick'
+    = render 'components/tick_question', question: question
