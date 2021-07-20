@@ -1,8 +1,8 @@
 require 'rails_helper'
 
 RSpec.describe 'Viewing GEC mark', type: :feature do
-  let!(:section) { FactoryBot.create(:section, :business_representative, :with_questions, number: 1)}
-  let!(:section_2) { FactoryBot.create(:section, :business_representative, :with_questions, number: 2)}
+  let!(:section) { FactoryBot.create(:section, :business_representative, :with_questions, number: 1, survey: assessment.representative_survey)}
+  let!(:section_2) { FactoryBot.create(:section, :business_representative, :with_questions, number: 2, survey: assessment.representative_survey)}
   let(:user) { FactoryBot.create :user, :confirmed }
   let(:organisation) { FactoryBot.create :organisation, :complete_with_info, owner: user }
   let!(:assessment) { FactoryBot.create :assessment, :setting_up }
@@ -75,6 +75,7 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
         before do
           answer.submission.update!(assessment: assessment, submitted_at: Time.now)
           answer.answer_value.update!(chosen_option: :agree)
+          answer.question.section.update(survey: assessment.employee_survey)
           visit '/'
           close_assessment!
         end
@@ -104,9 +105,12 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
           [answer, answer2, answer3].each do |ans|
             ans.submission.update!(assessment: assessment, submitted_at: Time.now)
             ans.answer_value.update!(chosen_option: :agree)
+            ans.question.section.update(survey: assessment.employee_survey)
           end
           answer4.submission.update!(assessment: assessment, submitted_at: Time.now)
           answer4.answer_value.update!(chosen_option: :disagree)
+          answer4.question.section.update(survey: assessment.employee_survey)
+
           visit '/'
           close_assessment!
         end
@@ -135,9 +139,11 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
           [answer, answer2].each do |ans|
             ans.submission.update!(assessment: assessment, submitted_at: Time.now)
             ans.answer_value.update!(chosen_option: :agree)
+            ans.question.section.update(survey: assessment.employee_survey)
           end
           answer3.submission.update!(assessment: assessment, submitted_at: Time.now)
           answer3.answer_value.update!(chosen_option: :disagree)
+          answer3.question.section.update(survey: assessment.employee_survey)
           visit '/'
           close_assessment!
         end
@@ -164,8 +170,10 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
         before do
           answer.submission.update!(assessment: assessment, submitted_at: Time.now)
           answer.answer_value.update!(chosen_option: :agree)
+          answer.question.section.update(survey: assessment.employee_survey)
           answer2.submission.update!(assessment: assessment, submitted_at: Time.now)
           answer2.answer_value.update!(chosen_option: :disagree)
+          answer2.question.section.update(survey: assessment.employee_survey)
           visit '/'
           close_assessment!
         end

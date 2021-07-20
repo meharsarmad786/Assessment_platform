@@ -28,6 +28,18 @@ data) you can also bootstrap your DB:
 rake bootstrap
 ```
 
+To add questions and surveys:
+
+```
+rake setup:import_questions
+```
+
+To create a user and set up a organisation.
+
+```
+rake user:register
+```
+
 ## Creating an admin user
 
 Admins can impersonate representatives and organisation owners allowing them

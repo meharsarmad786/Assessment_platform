@@ -95,6 +95,9 @@ group :development, :test do
   gem 'rspec-rails'
   # Parallel tests
   gem 'knapsack_pro'
+  gem 'guard'
+  gem 'guard-rspec'
+  gem 'spring-commands-rspec'
 end
 
 group :development do
@@ -122,6 +125,8 @@ group :test do
   gem 'email_spec'
   # For visual testing
   gem 'percy-capybara'
+  # For communicating with our memcache server to cache DatoCMS calls
+  gem 'dalli'
 end
 
 group :production do

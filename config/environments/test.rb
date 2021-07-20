@@ -25,7 +25,16 @@ Rails.application.configure do
   # Show full error reports and disable caching.
   config.consider_all_requests_local       = true
   config.action_controller.perform_caching = false
-  config.cache_store = :null_store
+  config.cache_store = :mem_cache_store,
+    ["#{Rails.application.credentials[:test_cache][:host]}:#{Rails.application.credentials[:test_cache][:port]}"],
+    {
+      username: Rails.application.credentials[:test_cache][:username],
+      password: Rails.application.credentials[:test_cache][:password],
+      failover: true,
+      socket_timeout: 1.5,
+      socket_failure_delay: 0.2,
+      down_retry_delay: 60
+    }
 
   # Raise exceptions instead of rendering exception templates.
   config.action_dispatch.show_exceptions = false

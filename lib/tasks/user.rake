@@ -56,12 +56,23 @@ namespace :user do
       abort "\nCould not create Organisation: \n#{organisation.errors.full_messages}"
     end
 
-    assessment = organisation.assessments.new(num_of_respondents: num_respondents)
+    empl_survey = ActiveSurvey.find_by(respondent_type: :representative, organisation_type: organisation_type.to_i).survey
+    rep_survey = ActiveSurvey.find_by(respondent_type: :employee, organisation_type: organisation_type.to_i).survey
+    assessment = organisation.assessments.new(num_of_respondents: num_respondents, representative_survey: rep_survey, employee_survey: empl_survey)
 
     if assessment.save
       puts "Assessment created."
     else
       abort "\nCould not create Assessment: \n#{assessment.errors.full_messages}"
+    end
+
+    rep_assessment_survey = assessment.assessment_surveys.new(survey_id: rep_survey.id, respondent_type: rep_survey.respondent_type)
+    emp_assessment_survey = assessment.assessment_surveys.new(survey_id: empl_survey.id, respondent_type: empl_survey.respondent_type)
+
+    if rep_assessment_survey.save && emp_assessment_survey.save
+      puts "Assessment Surveys created."
+    else
+      abort "\nCould not create Assessment surveys: \n#{rep_assessment_survey.errors.full_messages}. \n#{emp_assessment_survey.errors.full_messages}"
     end
 
     $stdout.print "\nWould you like to bypass the stripe payment? (no to test stripe or any key to bypass) "
@@ -120,14 +131,15 @@ def complete_organisation_profile(organisation, assessment)
   puts "Created Sales and Marketing departments"
 
   assessment.transition_to! :self_assessment_launched
-
-  if organisation.organisation_type == 'business'
-    organisation.update(
+  if organisation.organisation_type == "business"
+  # business
+    organisation.update!(
       industry: 'Banking',
       reason_for_signup: 'Lorem ipsum'
     )
   else
-    organisation.update(
+  # school
+    organisation.update!(
       reason_for_signup: 'Lorem ipsum',
       urn: '1234',
       educational_setting_type: 'Primary',

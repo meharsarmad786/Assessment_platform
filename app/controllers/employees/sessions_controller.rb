@@ -1,6 +1,6 @@
 # Handle employees signing in (via magic link)
 class Employees::SessionsController < ApplicationController
-  # Make sure we don't try and verify some kind of rep/admin with OTP; 
+  # Make sure we don't try and verify some kind of rep/admin with OTP;
   # we'll sign them out in a minute.
   skip_before_action :authenticate_with_otp!
 
@@ -12,7 +12,6 @@ class Employees::SessionsController < ApplicationController
   def new
     # These have an email & organisation ID.
     token = MagicLink.validate params[:token]
-
     unless token
       # We can't tell what organisation this was for right now; I'll come back
       # to this...we'll need to pop the organisation ID in the URL elsewhere
@@ -25,7 +24,6 @@ class Employees::SessionsController < ApplicationController
 
     # Find or create an employee for the organisation
     employee = organisation.employees.find_or_create_by!(email: email)
-
     # Sign 'em in
     sign_in_employee employee
 

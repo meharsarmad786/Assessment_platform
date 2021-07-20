@@ -3,7 +3,7 @@
 # provide some demographic details and the assessment is then decoupled from the
 # employee to safeguard their anonymity.
 class EmployeeAssessmentsController < ApplicationController
-  before_action :authenticate_employee!, :find_first_section, :find_assessment_and_organisation
+  before_action :authenticate_employee!, :find_assessment_and_organisation, :find_first_section
   before_action :find_employee_assessment, only: [:edit, :update]
   before_action :find_departments, :find_locations, except: [:edit, :update]
 
@@ -118,7 +118,9 @@ class EmployeeAssessmentsController < ApplicationController
 
   def find_first_section
     # Find the earliest section
-    @section = Section.employee.where(org_type_enum: current_employee.organisation.organisation_type).order(number: :asc).first
+    @section = Section.employee.where(survey: @assessment.employee_survey)
+      .order(number: :asc)
+      .first
 
     if !@section
       redirect_to root_url, alert: 'Sorry, you cannot complete an assessment at this time'
