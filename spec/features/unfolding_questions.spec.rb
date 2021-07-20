@@ -13,6 +13,8 @@ RSpec.describe 'Answering unfolding questions' do
       token = MagicLink.for(email, organisation)
       visit employees_sign_in_path(token: token)
       click_link "Let's do this!"
+      expect(page).not_to have_text(section.questions.second.text)
+
       page.choose("answers_#{section.questions.first.id}_value_disagree")
 
       expect(page).to have_text(section.questions.second.text)
