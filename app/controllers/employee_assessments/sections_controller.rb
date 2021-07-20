@@ -75,7 +75,13 @@ class EmployeeAssessments::SectionsController < ApplicationController
         WHERE
           question_id = questions.id AND
           submission_id = #{@submission.id}
-      ) AS comment
+      ) AS comment,
+      EXISTS (
+        SELECT 1
+        FROM questions q
+        WHERE q.parent_question_id = questions.id
+      )
+      AS has_child_question
     SQL
   end
 
