@@ -45,6 +45,21 @@ RSpec.describe 'Viewing tickbox answers', js: true do
     end
   end
 
+  context 'if someone writes a comment with their answer' do
+    before do
+      answer.update!(comment: "Hello!!")
+      close_assessment!
+      visit "/assessments/#{assessment.id}/employee_results"
+      click_button "Expand section #{question.section.number} question scores"
+    end
+
+    it 'result section displays that comment' do
+      expect(page).to have_text("You have 1 comment for these questions")
+      click_link 'View comments'
+      expect(page).to have_content("Hello!!")
+    end
+  end
+
   context 'if someone gives positive answers' do
     let(:answer2) { create(:answer, :tick, question: question) }
 

@@ -1,0 +1,6 @@
+- if (question.section.employee? && question.has_comments?)
+  .md:px-3
+    %p
+      Let us know if there's anything you would like to add to this
+      question to clarify your answer
+    = text_area_tag "answers[#{question.id}][comment]", question.comment, class: 'border-2 rounded w-full h-32 mt-2 md:mt-4 md:mb-2 p-1', data: { target: 'comments.comment' }
