@@ -1,15 +1,23 @@
 import { Controller } from "stimulus";
 
 export default class extends Controller {
-  static targets = ['commentBox', 'comment'];
+  static targets = ['commentBox', 'comment', 'radioButton', 'icon'];
 
+  connect() {
+    if (this.radioButtonTargets.find(e => e.checked)) {
+      this.enableIcon();
+    }
+  }
+  
   openCommentBox() {
-    // Find other comment boxes and close them
-    document.querySelectorAll('[data-controller=comments]').forEach((commentBox) => {
-      this.application.getControllerForElementAndIdentifier(commentBox, 'comments').closeCommentBox();
-    });
+    if (this.radioButtonTargets.find(e => e.checked)) {
+      // Find other comment boxes and close them
+      document.querySelectorAll('[data-controller=comments]').forEach((commentBox) => {
+        this.application.getControllerForElementAndIdentifier(commentBox, 'comments').closeCommentBox();
+      });
 
-    this.commentBoxTarget.classList.remove('hidden');
+      this.commentBoxTarget.classList.remove('hidden');
+    }
   }
 
   closeCommentBox() {
@@ -23,6 +31,10 @@ export default class extends Controller {
     e.currentTarget.setAttribute('disabled', true);
     // And faux-submit the form
     document.getElementById('js-save-button').click();
+  }
+
+  enableIcon() {
+    this.iconTargets.forEach(e => e.classList.remove('opacity-50'));
   }
 }
 
