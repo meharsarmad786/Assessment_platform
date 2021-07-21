@@ -88,6 +88,20 @@ class ProcessAssessmentWorker
             locations.id, departments.id, gender, sex, ethnic_group, sexuality,
             religion, parental_status, disability, belief_in_equal_opportunities
         ),
+        comments AS (
+          SELECT answers.comment, answers.question_id
+          FROM
+            answers
+            JOIN submissions on answers.submission_id = submissions.id
+            JOIN questions ON answers.question_id = questions.id
+            JOIN sections ON questions.section_id = sections.id
+            JOIN surveys ON sections.survey_id = surveys.id
+          WHERE
+            surveys.id = #{@assessment.employee_survey.id}
+            AND answers.answer_value_type = 'TickValue'
+            AND submissions.assessment_id = #{@assessment.id}
+            AND comment IS NOT NULL
+        ),
         percentages AS (
           SELECT
             assessment_id,
@@ -116,11 +130,11 @@ class ProcessAssessmentWorker
         assessment_id, question_id, answer_value_chosen_option, location_id,
         department_id, gender, sex, ethnic_group, sexuality, religion,
         parental_status, disability, belief_in_equal_opportunities,
-        num_of_responses
+        num_of_responses, comments
       )
       SELECT
         assessment_id,
-        question_id,
+        percentages.question_id,
         jsonb_object_agg(option, value) AS answer_value_chosen_option,
         location_id,
         department_id,
@@ -132,13 +146,14 @@ class ProcessAssessmentWorker
         parental_status,
         disability,
         belief_in_equal_opportunities,
-        sum(total) / count(*) AS num_of_responses
+        sum(total) / count(*) AS num_of_responses,
+        (SELECT array_agg(comment) FROM comments WHERE comments.question_id = percentages.question_id) AS comments
       FROM
         percentages
       GROUP BY
-        assessment_id, question_id, location_id, department_id, gender, sex,
-        ethnic_group, sexuality, religion, parental_status, disability,
-        belief_in_equal_opportunities
+        assessment_id, percentages.question_id, location_id, department_id,
+        gender, sex, ethnic_group, sexuality, religion, parental_status,
+        disability, belief_in_equal_opportunities
     SQL
 
     ActiveRecord::Base.connection.execute(query)
@@ -230,7 +245,7 @@ class ProcessAssessmentWorker
       JOIN sections ON questions.section_id = sections.id
       LEFT JOIN locations ON submissions.location_id = locations.id
       LEFT JOIN departments ON submissions.department_id = departments.id
-      WHERE sections.survey = 0
+      WHERE sections.survey_id = #{@assessment.employee_survey.id}
       AND submissions.submitted_at IS NOT NULL
       AND submissions.assessment_id = #{@assessment.id}
       AND answers.answer_value_type = 'LikertNaValue'

@@ -17,3 +17,4 @@
               = check_box_tag "answers[#{question.id}][options][]", option, question.tick_value&.fetch(option, false) == 1, id: '', class: 'opacity-0 absolute'
               .radio-checked-purple.inline-block.rounded-full.h-5.w-5.md:h-6.md:w-6.bg-grey-main-bg.shadow-radio.sm.lg:shadow-radio
             %span.select-none.leading-tight= option
+    = render 'assessments/shared/tick_comment_box', question: question

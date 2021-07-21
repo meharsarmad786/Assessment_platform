@@ -38,7 +38,7 @@ class ColourBar
   # nearest whole number.
   def red_score
     # if there are no aggregated answers return 0
-    return 0 if @aggregated_answers.none?
+    return 0 if @agg_answers_and_questions.none?
 
     red_width = count_responses_for(@agg_answers_and_questions, [
       :negative, :very_negative
@@ -57,7 +57,7 @@ class ColourBar
   # answers), rounded to the nearest whole number.
   def amber_score
     # if there are no aggregated answers return 0
-    return 0 if @aggregated_answers.none?
+    return 0 if @agg_answers_and_questions.none?
 
     amber_width = count_responses_for(@agg_answers_and_questions, [
       :neutral
@@ -77,7 +77,7 @@ class ColourBar
   # nearest whole number.
   def green_score
     # if there are no aggregated answers return 0
-    return 0 if @aggregated_answers.none?
+    return 0 if @agg_answers_and_questions.none?
 
     green_width = count_responses_for(@agg_answers_and_questions, [
       :very_positive, :positive
@@ -96,7 +96,7 @@ class ColourBar
   # nearest whole number.
   def grey_score
     # if there are no aggregated answers return 0
-    return 0 if @aggregated_answers.none?
+    return 0 if @agg_answers_and_questions.none?
 
     grey_width = count_responses_for(@agg_answers_and_questions, [
       :na
