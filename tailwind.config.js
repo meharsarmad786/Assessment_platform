@@ -34,7 +34,7 @@ module.exports = {
           DEFAULT: '#bababa',
           'light': '#d4d4d4',
           'light-bg': '#f7f8fa',
-          'main-bg': '#edf1f3',
+          'main-bg': '#F9FAFB',
           'medium-bg': '#e1e5e6',
           'nav': '#efefef',
           'main': '#cecece',
