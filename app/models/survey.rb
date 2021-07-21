@@ -2,6 +2,8 @@
 # we ask during an assessment. There are two surveys used in each assessment,
 # one for reps and one for employees.
 class Survey < ApplicationRecord
+  attribute :survey_type
+
   has_many :assessment_surveys, dependent: :destroy
   has_many :sections, dependent: :destroy
 

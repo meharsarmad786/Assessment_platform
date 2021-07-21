@@ -10,4 +10,7 @@ class Admins::SurveysController < Admins::BaseController
     @surveys = Survey.all.order(created_at: :desc)
   end
 
+  def new
+    @survey = Survey.new
+  end
 end
