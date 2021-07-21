@@ -19,7 +19,7 @@ RSpec.describe 'Resources', :js, :visual, type: :feature do
       expect(page).to have_content 'eLearning Hub'
       Percy.snapshot page, name: 'Education resources hub'
       click_link dashboard_education_resource_title
-      expect(page).to have_text "This is the intro copy"
+      expect(page).to have_text "This is the intro copy", wait: 15
       Percy.snapshot page, name: 'Education single resource'
     end
   end
@@ -32,7 +32,7 @@ RSpec.describe 'Resources', :js, :visual, type: :feature do
       expect(page).to have_content 'Training Hub'
       Percy.snapshot page, name: 'Business resources hub'
       click_link dashboard_business_resource_title
-      expect(page).to have_content "Assess and Address"
+      expect(page).to have_content "Assess and Address", wait: 15
       Percy.snapshot page, name: 'Single business resource'
 
     end
