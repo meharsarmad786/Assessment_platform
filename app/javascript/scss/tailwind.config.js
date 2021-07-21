@@ -4,7 +4,7 @@ module.exports = {
       container: {
         center: true,
         padding: {
-          default: '0.75rem',
+          DEFAULT: '0.75rem',
           md: '1rem',
           lg: '2rem',
           xl: '3rem',
@@ -12,13 +12,13 @@ module.exports = {
       },
       colors: {
         white: {
-          default: '#ffffff',
+          DEFAULT: '#ffffff',
         },
         black: {
-          default: '#000000',
+          DEFAULT: '#000000',
         },
         grey: {
-          default: '#bababa',
+          DEFAULT: '#bababa',
           'light': '#d4d4d4',
           'light-bg': '#f7f8fa',
           'main-bg': '#edf1f3',
@@ -30,7 +30,7 @@ module.exports = {
           'signup-steps-text': '#9caab2'
         },
         red: {
-          default: '#f9423a',
+          DEFAULT: '#f9423a',
           'score': '#f9423a'
         },
         orange: {
@@ -43,7 +43,7 @@ module.exports = {
           'dark': '#fedd00',
         },
         green: {
-          default: '#5baf7f',
+          DEFAULT: '#5baf7f',
           'score': '#5baf7f'
         },
         blue: {
@@ -59,7 +59,7 @@ module.exports = {
           'darker': '#674792'
         },
         pink: {
-          default: '#f8c7dd',
+          DEFAULT: '#f8c7dd',
         }
       },
       fontFamily: {
@@ -102,7 +102,7 @@ module.exports = {
         'emboss-details-sm': '-4px -4px 3px 0px rgb(255 255 255), 0px -5px 3px -2px rgb(255 255 255), 5px 3px 8px 0px rgba(0, 0, 0, 0.1), 1px 4px 4px 1px rgba(0, 0, 0, 0.08)'
       },
       borderRadius: {
-        default: '0.375rem',
+        DEFAULT: '0.375rem',
         md: '0.5rem',
         xmd: '0.8rem',
         lg: '1.25rem'
