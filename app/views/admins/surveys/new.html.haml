@@ -1,6 +1,13 @@
 %h1 New Survey
 
-= form_with url: '#', model: @survey, data: { turbo: false } do |f|
+/ Do we need a partial for this?
+- if @survey.errors.any?
+  %p There was an issue saving the survey
+  %ul 
+    - @survey.errors.each do |e|
+      %li.text-red= e.full_message
+
+= form_with url: admins_surveys_path, model: @survey, data: { turbo: false } do |f|
   %div
     .field.my-5
       = f.label :name
@@ -13,3 +20,4 @@
 
   %div
     = f.submit 'Save',  class: 'button bg-black text-white'
+    = f.submit 'Publish',  class: 'button bg-green text-white'

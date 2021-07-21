@@ -13,4 +13,22 @@ class Admins::SurveysController < Admins::BaseController
   def new
     @survey = Survey.new
   end
+
+  def create
+    @survey = Survey.new(survey_params)
+
+    @survey.draft = false if params[:commit] == 'Publish'
+
+    if @survey.save
+      redirect_to admins_surveys_path
+    else
+      render :new
+    end
+  end
+
+  private
+
+  def survey_params
+    params.require(:survey).permit(:name, :survey_type)
+  end
 end
