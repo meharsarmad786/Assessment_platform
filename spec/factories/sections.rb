@@ -6,6 +6,11 @@ FactoryBot.define do
     duration { 5 }
     survey
 
+    # Old traits for compatibility
+    trait :employee_survey do
+      association(:survey, :business, :employee)
+    end
+
     trait :school_representative do
       association(:survey, :school, :representative)
     end
