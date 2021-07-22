@@ -76,7 +76,8 @@ module.exports = {
         }
       },
       fontFamily: {
-        sans: ['Raleway', 'sans-serif'],
+        sans: ['Inter', 'sans-serif'],
+        brand: ['Raleway', 'sans-serif'],
         number: ['Roboto', 'sans-serif']
       },
       minWidth: {

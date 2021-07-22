@@ -23,6 +23,24 @@ class Organisation < ApplicationRecord
 
   validates :permitted_domains, presence: true
 
+  def most_recent_employee_assessment
+    assessments
+      .in_state('employee_assessment_processed')
+      .order(created_at: :desc)
+      .first
+  end
+
+  def most_recent_self_assessment
+    assessments
+      .in_state(
+        'self_assessment_closed', 'employee_assessment_launched',
+        'employee_assessment_closed', 'employee_assessment_processed'
+      )
+      .order(created_at: :desc)
+      .first
+  end
+
+
   # For friendly landing pages. By putting the ID at the start, it'll always
   # get converted to just an ID when looking up by ID.
   def to_param

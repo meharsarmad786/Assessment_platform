@@ -6,3 +6,10 @@
     = render 'application/admin_banner'
     = render 'application/header'
 
+    %main.container.mt-8
+      = render 'application/flash'
+
+      - if content_for?(:content)
+        = yield :content
+      - else
+        = yield

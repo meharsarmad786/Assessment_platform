@@ -23,6 +23,10 @@ class User < ApplicationRecord
              class_name: 'Organisation',
              foreign_key: :viewable_organisation_id
 
+  def organisation
+    owner_of || representative_for
+  end
+
   # Use this to enable certain features for devs (like rack-mini-profiler)
   def developer?
     email.ends_with?('@pixielabs.io')

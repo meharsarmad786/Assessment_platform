@@ -1,6 +1,7 @@
 class ApplicationController < ActionController::Base
   before_action :authenticate_with_balrog! if ENV["BALROG"]
   before_action :authenticate_with_otp!
+  before_action :decide_available_navbar_items
   protect_from_forgery prepend: true
 
   # Show rack-mini-profiler in review apps, or in any app if the current user is
@@ -12,6 +13,34 @@ class ApplicationController < ActionController::Base
   end
 
   protected
+
+  # Our new global navigation has a bunch of items that are only available
+  # For certain users in certain circumstances
+  def decide_available_navbar_items
+    # No items for logged out users
+    return unless current_user || current_employee
+    # No navbar items are available for employees right now
+    return if current_employee
+    if current_user
+      # Can definitely see the training hub
+      @show_training_hub_link = true
+
+      organisation =  current_user.owner_of || current_user.representative_for
+      # If org has at least one completed assessment, everything is visible.
+      if organisation.assessments.in_state('employee_assessment_processed').any?
+        @show_employee_results_link = true
+        @show_self_assessment_results_link = true
+        @show_action_plan_link = true
+        return
+      end
+
+      # If org has at least one completed assessment with a self-assessment,
+      # that's visible
+      if organisation.assessments.in_state('self_assessment_closed', 'employee_assessment_launched', 'employee_assessment_closed')
+        @show_self_assessment_results_link = true
+      end
+    end
+  end
 
   # Ask a user to input a one-time password, if they have them enabled (i.e. if
   # they are an admin) and haven't entered one in a while.

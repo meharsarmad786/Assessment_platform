@@ -1,4 +1,20 @@
-.bg-white.py-5
-  .container.flex.justify-between.items-center
+.bg-white.shadow
+  .container.flex.justify-between.items-center.items-stretch
     = link_to root_path do
-      = image_tag 'gec-logo.png', alt: 'GEC', class: 'h-12 lg:h-14'
+      = image_tag 'gec-logo.png', alt: 'GEC', class: 'h-12 lg:h-14 my-5'
+
+    .flex.gap-8.font-semibold.antialiased.items-stretch
+      - if @show_employee_results_link
+        = render 'application/header_link', text: 'Employee results', path: assessment_employee_results_path(current_user.organisation.most_recent_employee_assessment)
+      - if @show_self_assessment_results_link
+        = render 'application/header_link', text: 'Self-assessment results', path: assessment_self_assessment_results_path(current_user.organisation.most_recent_self_assessment)
+      - if @show_action_plan_link
+        = render 'application/header_link', text: 'Action Plan', path: '#'
+      - if @show_training_hub_link
+        = render 'application/header_link', text: 'Training Hub', path: resources_path
+
+    %div.flex.gap-6.my-5.items-center
+      = link_to edit_user_registration_path do
+        = inline_svg 'icons/profile.svg'
+      = link_to destroy_user_session_path, method: :delete do
+        = inline_svg 'icons/log-out.svg'
