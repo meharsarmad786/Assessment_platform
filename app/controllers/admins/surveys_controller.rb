@@ -20,7 +20,13 @@ class Admins::SurveysController < Admins::BaseController
     @survey.draft = false if params[:commit] == 'Publish'
 
     if @survey.save
-      redirect_to admins_surveys_path
+      survey_redirect_path = if params[:commit] == 'Publish'
+        admins_surveys_path
+      else
+        # link to edit
+      end
+
+      redirect_to survey_redirect_path
     else
       render :new
     end
@@ -29,6 +35,6 @@ class Admins::SurveysController < Admins::BaseController
   private
 
   def survey_params
-    params.require(:survey).permit(:name, :survey_type)
+    params.require(:survey).permit(:name, :organisation_type, :respondent_type)
   end
 end

@@ -1,7 +1,6 @@
 FactoryBot.define do
   factory :survey do
     name { FFaker::Company.name }
-    survey_type { 'business_ea'}
     respondent_type { :employee }
     organisation_type { :business }
 

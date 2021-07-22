@@ -1,0 +1,17 @@
+%div
+  .field.my-5
+    = f.label :name
+    %br/
+    = f.text_field :name
+  .field.my-5
+    = f.label :organisation_type
+    %br/
+    = f.collection_select :organisation_type, ['business','school'], :first, :capitalize, { prompt: true }
+  .field.my-5
+    = f.label :respondent_type
+    %br/
+    = f.collection_select :respondent_type, ['representative','employee'], :first, :capitalize, { prompt: true }
+
+%div
+  = f.submit 'Save',  class: 'button bg-black text-white'
+  = f.submit 'Publish',  class: 'button bg-green text-white'

@@ -8,16 +8,4 @@
       %li.text-red= e.full_message
 
 = form_with url: admins_surveys_path, model: @survey, data: { turbo: false } do |f|
-  %div
-    .field.my-5
-      = f.label :name
-      %br/
-      = f.text_field :name
-    .field.my-5
-      = f.label :survey_type
-      %br/
-      = f.collection_select :survey_type, [['business_sa', 'Business SA'], ['business_ea', 'Business EA'], ['school_sa', 'School SA'], ['school_ea', 'School EA']], :first, :last, { prompt: true }
-
-  %div
-    = f.submit 'Save',  class: 'button bg-black text-white'
-    = f.submit 'Publish',  class: 'button bg-green text-white'
+  = render 'form', f: f
