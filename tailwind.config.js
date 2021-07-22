@@ -1,4 +1,17 @@
 module.exports = {
+  mode: 'jit',
+  purge: {
+    content: [
+      './app/views/**/*.html.{haml,erb}',
+      './app/helpers/**/*.rb',
+      './app/assets/javascripts/**/*.js'
+    ],
+    options: {
+      // Modified extractor for HAML as per
+      // <https://medium.com/expected-behavior/purgecss-extractors-for-haml-a9dfe23a3504>
+      defaultExtractor: content => content.match(/[^<>"{\.'`\s]*[^<>"{\.'`\s:]/g) || []
+    }
+  },
   theme: {
     extend: {
       container: {
