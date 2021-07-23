@@ -6,6 +6,8 @@ export default class extends Controller {
   connect() {
     if (this.radioButtonTargets.find(e => e.checked)) {
       this.enableIcon();
+    } else {
+      this.disableIcon();
     }
   }
   
@@ -35,6 +37,10 @@ export default class extends Controller {
 
   enableIcon() {
     this.iconTargets.forEach(e => e.classList.remove('opacity-50'));
+  }
+
+  disableIcon() {
+    this.iconTargets.forEach(e => e.classList.add('opacity-50'));
   }
 }
 

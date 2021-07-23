@@ -5,8 +5,7 @@ class Answer < ApplicationRecord
   validates :question, uniqueness: { scope: :submission }
 
   # Answer value is where the actual response is stored.
-  belongs_to :answer_value, polymorphic: true, dependent: :destroy
-  validates_presence_of :answer_value
+  belongs_to :answer_value, polymorphic: true, dependent: :destroy, optional: true
 
   delegate :chosen_option, to: :answer_value
   

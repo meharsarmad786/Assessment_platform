@@ -12,18 +12,7 @@ class EmployeeAssessments::SectionsController < ApplicationController
     # whether the current employee has completed the section. This is so that
     # we can display the section navigation and show the user which sections
     # have already been completed.
-    @sections = Section.from(<<~SQL.squish
-      (
-        SELECT sections.*, SUM(CASE WHEN answers.* IS NULL THEN 1 END) is NULL as is_complete
-        FROM sections
-        LEFT JOIN questions ON sections.id = questions.section_id
-        LEFT JOIN answers ON answers.question_id = questions.id AND answers.submission_id = #{@submission.id}
-        WHERE sections.survey_id = #{@submission.assessment.employee_survey.id}
-        GROUP BY sections.id
-        ORDER BY sections.number
-      ) sections
-    SQL
-    )
+    @sections = Section.where(survey: @submission.assessment.employee_survey)
 
     @current_section = @sections.find_by!(number: params[:number])
 
