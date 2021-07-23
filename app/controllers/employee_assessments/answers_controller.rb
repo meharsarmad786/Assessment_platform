@@ -27,10 +27,16 @@ class EmployeeAssessments::AnswersController < ApplicationController
         current_answer.comment = nil
       end
 
-      # TODO: One day we probably need to handle these errors properly, but
-      # for now we'll just silently ignore it because you have to complete
-      # all the questions anyway.
-      current_answer.save
+      # If there's an answer, or a comment, save, otherwise delete if it's
+      # been saved before.
+      if current_answer.comment.present? || current_answer.answer_value.present?
+        # TODO: One day we probably need to handle these errors properly, but
+        # for now we'll just silently ignore it because you have to complete
+        # all the questions anyway.
+        current_answer.save
+      else
+        current_answer.destroy if current_answer.persisted?
+      end
     end
 
     # Remove any leftover answers e.g. if they've un-answered an unfolding
