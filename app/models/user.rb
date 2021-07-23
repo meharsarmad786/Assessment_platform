@@ -13,6 +13,8 @@ class User < ApplicationRecord
     dependent: :destroy
 
   # A user might be a rep for one or more of their organisation's locations.
+  # TODO: We don't sanity check that they're not accidentally a rep for two
+  # different organisations, which would make the system behave unexpectedly.
   has_many :representative_for,
     class_name: 'Location',
     inverse_of: :representative,
@@ -24,7 +26,7 @@ class User < ApplicationRecord
              foreign_key: :viewable_organisation_id
 
   def organisation
-    owner_of || representative_for || viewable_organisation
+    owner_of || representative_for.first&.organisation || viewable_organisation
   end
 
   # Use this to enable certain features for devs (like rack-mini-profiler)
