@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_07_15_093541) do
+ActiveRecord::Schema.define(version: 2021_07_22_114627) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -183,6 +183,8 @@ ActiveRecord::Schema.define(version: 2021_07_15_093541) do
     t.string "cluster_chain_or_mat"
     t.integer "student_body_makeup"
     t.string "permitted_domains", null: false
+    t.boolean "membership_active", default: true, null: false
+    t.datetime "membership_active_from"
     t.index ["owner_id"], name: "index_organisations_on_owner_id"
   end
 
@@ -208,8 +210,8 @@ ActiveRecord::Schema.define(version: 2021_07_15_093541) do
     t.string "resource_two"
     t.string "resource_three"
     t.boolean "required", default: true, null: false
-    t.boolean "has_comments", default: true, null: false
     t.integer "parent_question_id"
+    t.boolean "has_comments", default: true, null: false
     t.index ["section_id"], name: "index_questions_on_section_id"
   end
 
