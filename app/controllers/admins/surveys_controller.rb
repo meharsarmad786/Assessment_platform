@@ -15,7 +15,15 @@ class Admins::SurveysController < Admins::BaseController
   end
 
   def create
-    @survey = Survey.new(survey_params)
+    @survey = Survey.new
+
+    unless valid_organisation_type?(survey_params[:organisation_type]) && valid_respondent_type?(survey_params[:respondent_type])
+      flash.now[:alert] = 'Please select a valid organisation and survey type.'
+      render :new
+      return
+    end
+
+    @survey.update(survey_params)
 
     @survey.draft = false if params[:commit] == 'Publish'
 
@@ -58,5 +66,13 @@ class Admins::SurveysController < Admins::BaseController
 
   def survey_params
     params.require(:survey).permit(:name, :organisation_type, :respondent_type)
+  end
+
+  def valid_organisation_type?(organisation_type)
+    Survey.organisation_types.include?(organisation_type)
+  end
+
+  def valid_respondent_type?(respondent_type)
+    Survey.respondent_types.include?(respondent_type)
   end
 end

@@ -10,8 +10,4 @@ class Survey < ApplicationRecord
   enum organisation_type: { business: 0, school: 1 }
 
   validates :name, :respondent_type, :organisation_type, presence: true
-  validates :respondent_type, inclusion: { in: %w(representative employee),
-    message: "%{value} is not a valid option" }
-  validates :organisation_type, inclusion: { in: %w(business school),
-    message: "%{value} is not a valid option" }
 end
