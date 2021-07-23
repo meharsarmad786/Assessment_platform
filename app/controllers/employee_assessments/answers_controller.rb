@@ -27,6 +27,15 @@ class EmployeeAssessments::AnswersController < ApplicationController
       current_answer.save
     end
 
+    # Remove any leftover answers e.g. if they've un-answered an unfolding
+    # question by un-exposing & re-exposing it.
+    question_ids = params[:answers].select{|_, answer| answer['value'].present?}.keys
+    @employee_assessment.answers.
+      joins(question: :section).
+      where(sections: {id: section}).
+      where.not(question_id: question_ids).
+      destroy_all
+
     if params[:submit_action] == 'save'
       flash[:notice] = 'Progress saved'
       redirect_to employee_assessment_section_path(@employee_assessment, section.number)
