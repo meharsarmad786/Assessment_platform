@@ -25,7 +25,7 @@ class ApplicationController < ActionController::Base
       # Can definitely see the training hub
       @show_training_hub_link = true
 
-      organisation = current_user.owner_of || current_user.representative_for
+      organisation = current_user.organisation
       # If org has at least one completed assessment, everything is visible.
       if organisation.assessments.in_state('employee_assessment_processed').any?
         @show_employee_results_link = true

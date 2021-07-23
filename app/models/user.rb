@@ -24,7 +24,7 @@ class User < ApplicationRecord
              foreign_key: :viewable_organisation_id
 
   def organisation
-    owner_of || representative_for
+    owner_of || representative_for || viewable_organisation
   end
 
   # Use this to enable certain features for devs (like rack-mini-profiler)
