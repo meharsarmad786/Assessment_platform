@@ -21,8 +21,8 @@ class EmployeeAssessments::AnswersController < ApplicationController
 
       # If we created an answer value, also save the comment, otherwise 
       # remove it
-      if current_answer.answer_value.present?
-        current_answer.comment = answer["comment"] if answer['comment'].present?
+      if current_answer.answer_value.present? && !current_answer.answer_value.destroyed?
+        current_answer.comment = answer["comment"]
       else
         current_answer.comment = nil
       end
