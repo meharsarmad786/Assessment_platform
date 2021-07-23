@@ -21,24 +21,28 @@ class ApplicationController < ActionController::Base
     return unless current_user || current_employee
     # No navbar items are available for employees right now
     return if current_employee
-    if current_user
-      # Can definitely see the training hub
-      @show_training_hub_link = true
 
-      organisation = current_user.organisation
-      # If org has at least one completed assessment, everything is visible.
-      if organisation.assessments.in_state('employee_assessment_processed').any?
-        @show_employee_results_link = true
-        @show_self_assessment_results_link = true
-        @show_action_plan_link = true
-        return
-      end
+    # Can definitely see the training hub
+    @show_training_hub_link = true
 
-      # If org has at least one completed assessment with a self-assessment,
-      # that's visible
-      if organisation.assessments.in_state('self_assessment_closed', 'employee_assessment_launched', 'employee_assessment_closed')
-        @show_self_assessment_results_link = true
-      end
+    organisation = current_user.organisation
+
+    # There are some weird edge cases where a user might have no
+    # organisation, particularly some of our tests.
+    return unless organisation
+
+    # If org has at least one completed assessment, everything is visible.
+    if organisation.assessments.in_state('employee_assessment_processed').any?
+      @show_employee_results_link = true
+      @show_self_assessment_results_link = true
+      @show_action_plan_link = true
+      return
+    end
+
+    # If org has at least one completed assessment with a self-assessment,
+    # that's visible
+    if organisation.assessments.in_state('self_assessment_closed', 'employee_assessment_launched', 'employee_assessment_closed')
+      @show_self_assessment_results_link = true
     end
   end
 
