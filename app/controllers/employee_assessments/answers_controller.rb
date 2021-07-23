@@ -19,7 +19,13 @@ class EmployeeAssessments::AnswersController < ApplicationController
 
       create_value_for! question, answer, current_answer
 
-      current_answer.comment = answer["comment"] if answer['comment'].present?
+      # If we created an answer value, also save the comment, otherwise 
+      # remove it
+      if current_answer.answer_value.present?
+        current_answer.comment = answer["comment"] if answer['comment'].present?
+      else
+        current_answer.comment = nil
+      end
 
       # TODO: One day we probably need to handle these errors properly, but
       # for now we'll just silently ignore it because you have to complete
@@ -29,7 +35,9 @@ class EmployeeAssessments::AnswersController < ApplicationController
 
     # Remove any leftover answers e.g. if they've un-answered an unfolding
     # question by un-exposing & re-exposing it.
-    question_ids = params[:answers].select{|_, answer| answer['value'].present?}.keys
+    question_ids = params[:answers].select do |_, answer|
+      %w(value options comment).any? { |k| answer[k].present? }
+    end
     @employee_assessment.answers.
       joins(question: :section).
       where(sections: {id: section}).
@@ -77,15 +85,15 @@ class EmployeeAssessments::AnswersController < ApplicationController
   end
 
   def create_likert_value_for!(answer_params, answer)
+    answer.answer_value&.destroy
     if answer_params["value"].present?
-      answer.answer_value&.destroy
       answer.answer_value = LikertValue.create(chosen_option: answer_params["value"])
     end
   end
 
   def create_likert_na_value_for!(answer_params, answer)
+    answer.answer_value&.destroy
     if answer_params["value"].present?
-      answer.answer_value&.destroy
       answer.answer_value = LikertNaValue.create(chosen_option: answer_params["value"])
     end
   end
