@@ -1,5 +1,6 @@
 class Question < ApplicationRecord
   belongs_to :section
+  has_one :survey, through: :section
   has_many :answers, dependent: :destroy
   has_many :aggregated_answers, dependent: :destroy
 

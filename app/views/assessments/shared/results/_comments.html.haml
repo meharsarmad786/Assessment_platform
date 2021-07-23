@@ -2,7 +2,11 @@
   %div{data: {controller: 'modal'}}
     %h5.font-medium.mb-2.text-xs.lg:text-sm Comments
     %p.text-xs.md:text-sm.lg:text-base.text-black.font-semibold.pr-2.md:pr-3.lg:pr-5.leading-tight
-      You have #{pluralize(comments.count, 'comment')} for this question
+      You have #{pluralize(comments.count, 'comment')} for
+      - if defined?(question)
+        this question
+      - else
+        these questions
     = link_to "View comments", '#', data: {action: 'click->modal#toggle'}, class: 'button black capitalize py-2 px-4 my-2 md:mt-4 text-xs md:text-sm'
 
     .modal-container.hidden{data: {target: 'modal.container'}}
@@ -16,7 +20,10 @@
             .md:px-10.lg:py-8.lg:px-16
               %h2.text-black.font-bold.text-sm.md:text-base.lg:text-xl
                 Comments for
-                “#{question.title}”
+                - if defined?(question)
+                  “#{question.title}”
+                - else
+                  these questions
               - comments.each do |comment|
                 %p.my-2.md:my-4{class: 'md:w-2/3'}
                   = comment
