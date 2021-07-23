@@ -6,11 +6,11 @@
   .field.my-5
     = f.label :organisation_type
     %br/
-    = f.collection_select :organisation_type, ['business','school'], :first, :capitalize, { prompt: true }
+    = f.collection_select :organisation_type, Survey.organisation_types.to_a, :first, ->(o) { o.first.capitalize }, { prompt: true }
   .field.my-5
     = f.label :respondent_type
     %br/
-    = f.collection_select :respondent_type, ['representative','employee'], :first, :capitalize, { prompt: true }
+    = f.collection_select :respondent_type, Survey.respondent_types.to_a, :first, ->(r) { r.first.capitalize }, { prompt: true }
 
 %div
   = f.submit 'Save',  class: 'button bg-black text-white'
