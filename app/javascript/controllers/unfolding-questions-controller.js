@@ -21,16 +21,14 @@ export default class extends Controller {
       answers = ['disagree', 'strongly_disagree']
     }
 
-    if (e.target?.dataset.unfoldingQuestionsTarget === "parentQuestion" || e.dataset.unfoldingQuestionsTarget === "parentQuestion") {
-      if (answers.includes(e.currentTarget?.value || e.value)) {
-        this.childQuestionContainerTarget.classList.remove("hidden");
-      }
-      else {
-        this.childQuestionContainerTarget.classList.add("hidden");
-        this.childQuestionTargets.forEach( (elem) => {
-          elem.checked = false
-        })
-      }
+    if (answers.includes(e.currentTarget?.value || e.value)) {
+      this.childQuestionContainerTarget.classList.remove("hidden");
+    }
+    else {
+      this.childQuestionContainerTarget.classList.add("hidden");
+      this.childQuestionTargets.forEach( (elem) => {
+        elem.checked = false
+      })
     }
   }
 }
