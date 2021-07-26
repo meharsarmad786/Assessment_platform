@@ -224,9 +224,9 @@ RSpec.describe 'Viewing employee results', type: :feature do
             click_on "Expand section #{employee_answer.question.section.number} question scores"
             # Check for the flag & tooltip
             within "#test-question-#{employee_answer.question.id}" do
-              expect(page).to_not have_text("gave a negative response")
+              expect(page).to_not have_text(I18n.t('assessments.employee_results.flag.tooltip'))
               find("[data-target='tooltip.trigger']").click
-              expect(page).to have_text("gave a negative response")
+              expect(page).to have_text(I18n.t('assessments.employee_results.flag.tooltip'))
             end
           end
         end
@@ -251,9 +251,9 @@ RSpec.describe 'Viewing employee results', type: :feature do
             click_on "Expand section #{employee_answer.question.section.number} question scores"
             # Check for the flag & tooltip
             within "#test-question-#{employee_answer.question.id}" do
-              expect(page).to_not have_text("gave a negative response")
+              expect(page).to_not have_text(I18n.t('assessments.employee_results.flag.tooltip'))
               find("[data-target='tooltip.trigger']").click
-              expect(page).to have_text("gave a negative response")
+              expect(page).to have_text(I18n.t('assessments.employee_results.flag.tooltip'))
             end
           end
         end

@@ -37,7 +37,6 @@ class Assessments::EmployeeResultsController < ApplicationController
       end
     end
 
-    @indicator_questions_overview = IndicatorQuestionsOverview.new @assessment
     # Fetch the sections for the assessment
     @sections = Section.employee.joins(:survey)
       .where(survey: { id: @assessment.employee_survey, organisation_type: @organisation.organisation_type })
@@ -77,8 +76,6 @@ class Assessments::EmployeeResultsController < ApplicationController
     end
 
     @aggregated_answers = AggregatedAnswer.where filters
-
-    @indicator_questions_overview = IndicatorQuestionsOverview.new @assessment
 
     @important_questions = ImportantQuestions.new @assessment
 

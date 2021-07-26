@@ -178,7 +178,6 @@ class DashboardController < ApplicationController
 
   def load_employee_assessment_results!
     @aggregated_answers = AggregatedAnswer.where(assessment_id: @assessment.id)
-    @indicator_questions_overview = IndicatorQuestionsOverview.new @assessment
   end
 
   def handle_invalid_state!

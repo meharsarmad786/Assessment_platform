@@ -26,11 +26,6 @@ class ImportantQuestions
     questions.where(section: section).count
   end
 
-  # Not the fastest.
-  def include?(question)
-    questions.find_by(id: question.id)
-  end
-
   def questions
     @questions ||= Question.where(id: results.map(&:question_id).uniq)
   end
