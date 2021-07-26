@@ -57,7 +57,9 @@ class ImportantQuestions
           FROM aggregated_answers
             INNER JOIN questions q ON aggregated_answers.question_id = q.id
           WHERE assessment_id = #{@assessment.id}
+            /* Only likert/l+na questions */
             AND q.response_type IN (0, 3)
+            /* Handle reverse scores */
             AND CASE
                   WHEN q.reverse_score IS FALSE THEN
                     answer_value_chosen_option IN ('0'::jsonb, '1'::jsonb)
@@ -89,14 +91,17 @@ class ImportantQuestions
         question_answers AS (
           SELECT
             /* It's possible there are NO negative or NO positive answers so
-               coalesce everything */
+               coalesce _everything_ */
             COALESCE(n.question_id, p.question_id) AS question_id,
-            COALESCE(p.not_negative, 0),
+            COALESCE(n.negative, 0) AS negative,
+            COALESCE(p.not_negative, 0) AS not_negative,
             COALESCE(n.negative, 0) + COALESCE(p.not_negative, 0) AS total,
             /* There should at least be _one_ answer somewhere so this can't
                be divide by zero... */
             100 * (COALESCE(n.negative::float, 0) / (COALESCE(n.negative, 0) + COALESCE(p.not_negative, 0))) AS percent_negative
           FROM negative_answers n
+            /* Full outer join because a question might have no positive OR no
+            negative answers for the matching demographic. */
             FULL OUTER JOIN not_negative_answers p ON
               n.question_id = p.question_id AND
               /* Coalesce NULL so we can join on it; NULL != NULL */
@@ -108,8 +113,12 @@ class ImportantQuestions
       SELECT *
       FROM question_answers
         JOIN questions ON questions.id = question_answers.question_id
-      WHERE total > #{Rails.configuration.minimum_granularity}
+      WHERE 
+        /* Only demographics that meet our reporting threshold */
+        total > #{Rails.configuration.minimum_granularity}
+        /* Only questions where overall percent negative is > a threshold
         AND percent_negative > #{THRESHOLD}
+        /* Only questions deemed worthy of flagging */
         AND questions.do_now IS TRUE
       ORDER BY percent_negative DESC
     SQL
