@@ -30,7 +30,7 @@
     "trix": "^1.2.0",
     "webpack": "^5.11.0",
     "webpack-cli": "^4.2.0",
-    "whatwg-fetch": "^3.4.1"
+    "whatwg-fetch": "^3.6.2"
   },
   "version": "0.1.0",
   "devDependencies": {
