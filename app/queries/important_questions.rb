@@ -2,7 +2,7 @@ class ImportantQuestions
   # TODO: Maybe pull this elsewhere when we add new demographics, especially
   # as it's needed elsewhere
   ALL_DEMOGRAPHICS = %w(gender religion sex ethnic_group sexuality parental_status disability).freeze
-  THRESHOLD = 30
+  THRESHOLD = 40
 
   # Wrapper around result row
   class Result
