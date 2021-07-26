@@ -1,13 +1,13 @@
 %div
-  .field.my-5
-    = f.label :name
+  .field.my-7
+    = f.label :survey_title
     %br/
     = f.text_field :name
-  .field.my-5
+  .field.my-7
     = f.label :organisation_type
     %br/
     = f.collection_select :organisation_type, Survey.organisation_types.to_a, :first, -> (o) { survey_type_display_name(o.first) }, { prompt: true }
-  .field.my-5
+  .field.my-7
     = f.label :survey_type
     %br/
     = f.collection_select :respondent_type, Survey.respondent_types.to_a, :first, ->(r) { survey_type_display_name(r.first) }, { prompt: true }

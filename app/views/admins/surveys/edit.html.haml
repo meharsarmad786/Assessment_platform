@@ -1,8 +1,8 @@
-%h1 Edit #{@survey.name}
+.font-bold.text-xl Edit #{@survey.name}
 
 / Do we need a partial for this?
 - if @survey.errors.any?
-  %p There was an issue saving the survey
+  %p.text-red.text-xl There was an issue saving the survey
   %ul 
     - @survey.errors.each do |e|
       %li.text-red= e.full_message
