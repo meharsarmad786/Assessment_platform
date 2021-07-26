@@ -116,7 +116,7 @@ class ImportantQuestions
       WHERE 
         /* Only demographics that meet our reporting threshold */
         total > #{Rails.configuration.minimum_granularity}
-        /* Only questions where overall percent negative is > a threshold
+        /* Only questions where overall percent negative is > a threshold */
         AND percent_negative > #{THRESHOLD}
         /* Only questions deemed worthy of flagging */
         AND questions.do_now IS TRUE
