@@ -3,8 +3,10 @@ require 'rails_helper'
 RSpec.describe 'Surveys', type: :request do
   let(:admin) { FactoryBot.create :admin }
   let(:user) { FactoryBot.create :user }
-  let(:survey) { FactoryBot.create :survey }
-  let(:published_survey) { FactoryBot.create :survey,  :published }
+  # Survey names are specified so Factory Bot does not add some special characters to them,
+  # which appear as html codes after rendering and break tests :(
+  let(:survey) { FactoryBot.create :survey, name: 'Simple survey name' }
+  let(:published_survey) { FactoryBot.create :survey, :published, name: 'Published survey name' }
 
   before do
     sign_in admin
