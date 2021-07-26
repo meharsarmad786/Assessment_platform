@@ -64,7 +64,6 @@ class ImportantQuestions
                   ELSE
                     answer_value_chosen_option IN ('3'::jsonb, '4'::jsonb)
             END
-            AND #{excluded_demographics}
           GROUP BY question_id, #{grouping_sets_clause}
         ),
 
@@ -84,27 +83,34 @@ class ImportantQuestions
                   ELSE
                     answer_value_chosen_option NOT IN ('3'::jsonb, '4'::jsonb)
             END
-            AND #{excluded_demographics}
           GROUP BY question_id, #{grouping_sets_clause}
         ),
 
         question_answers AS (
           SELECT
-            n.*,
-            p.not_negative,
-            n.negative + p.not_negative                               AS total,
-            100 * (n.negative::float / (n.negative + p.not_negative)) AS percent_negative
+            /* It's possible there are NO negative or NO positive answers so
+               coalesce everything */
+            COALESCE(n.question_id, p.question_id) AS question_id,
+            COALESCE(p.not_negative, 0),
+            COALESCE(n.negative, 0) + COALESCE(p.not_negative, 0) AS total,
+            /* There should at least be _one_ answer somewhere so this can't
+               be divide by zero... */
+            100 * (COALESCE(n.negative::float, 0) / (COALESCE(n.negative, 0) + COALESCE(p.not_negative, 0))) AS percent_negative
           FROM negative_answers n
-            JOIN not_negative_answers p ON
+            FULL OUTER JOIN not_negative_answers p ON
               n.question_id = p.question_id AND
               /* Coalesce NULL so we can join on it; NULL != NULL */
               #{coalesce_join_clause}
+            WHERE
+              #{excluded_demographics('n')}
+              AND #{excluded_demographics('p')}
         )
       SELECT *
       FROM question_answers
         JOIN questions ON questions.id = question_answers.question_id
       WHERE total > #{Rails.configuration.minimum_granularity}
         AND percent_negative > #{THRESHOLD}
+        AND questions.do_now IS TRUE
       ORDER BY percent_negative DESC
     SQL
 
@@ -133,16 +139,15 @@ class ImportantQuestions
 
   # Snippet of SQL that refers to the demographics we don't want to group
   # up e.g. 'prefer not to say'.
-  def excluded_demographics
+  def excluded_demographics(table)
     <<~SQL.squish.freeze
-      gender != 5
-      AND sex != 2
-      AND sexuality != 2
-      AND religion != 6
-      AND parental_status != 4
-      AND disability != 2
-      AND belief_in_equal_opportunities != 2
-      AND ethnic_group != 18
+      ((#{table}.gender IS NULL OR #{table}.gender != 5)
+      AND (#{table}.sex IS NULL OR #{table}.sex != 2)
+      AND (#{table}.sexuality IS NULL OR #{table}.sexuality != 2)
+      AND (#{table}.religion IS NULL OR #{table}.religion != 6)
+      AND (#{table}.parental_status IS NULL OR #{table}.parental_status != 4)
+      AND (#{table}.disability IS NULL OR #{table}.disability != 2)
+      AND (#{table}.ethnic_group IS NULL OR #{table}.ethnic_group != 18))
     SQL
   end
 
