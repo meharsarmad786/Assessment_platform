@@ -19,8 +19,11 @@ class ApplicationController < ActionController::Base
   def decide_available_navbar_items
     # No items for logged out users
     return unless current_user || current_employee
-    # No navbar items are available for employees right now
-    return if current_employee
+    # No navbar items are available for employees right now. Sometimes people
+    # can be in weird situations where they are logged in as both an employee
+    # and a user, especially people kicking the tires. So only disable all
+    # links if there's also no current user
+    return if current_employee && !current_user
 
     # Can definitely see the training hub
     @show_training_hub_link = true
