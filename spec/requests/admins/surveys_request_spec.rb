@@ -16,6 +16,7 @@ RSpec.describe 'Surveys', type: :request do
       get new_admins_survey_path
 
       expect(response).to have_http_status(:success)
+      expect(response.body).not_to include('Publish')
     end
   end
 
@@ -46,7 +47,7 @@ RSpec.describe 'Surveys', type: :request do
         expect(response).to redirect_to(edit_admins_survey_path(Survey.last))
       end
 
-      it 'can create a new survey by publish' do
+      it 'cannot publish a new survey by publish' do
         post admins_surveys_path, :params => { 
           survey: {
             name: 'My Survey',
@@ -55,8 +56,7 @@ RSpec.describe 'Surveys', type: :request do
           },
           commit: 'Publish'
         }
-
-        expect(response).to redirect_to(admins_surveys_path)
+        expect(Survey.last).to be_draft
       end
     end
 
@@ -73,7 +73,6 @@ RSpec.describe 'Surveys', type: :request do
       end
 
       it 'fails to create new survey' do
-        expect {
           post admins_surveys_path, params: { 
             survey: {
               name: 'My Survey',
@@ -81,7 +80,7 @@ RSpec.describe 'Surveys', type: :request do
               organisation_type: 'business'
             }
           }
-        }.to raise_error(ArgumentError)
+      expect(response.body).to include('Please select a valid organisation and survey type.')
       end
     end
   end
@@ -91,6 +90,7 @@ RSpec.describe 'Surveys', type: :request do
       get edit_admins_survey_path(survey)
 
       expect(response.body).to include(survey.name)
+      expect(response.body).to include('Publish')
     end
   end
 

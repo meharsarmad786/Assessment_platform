@@ -25,16 +25,8 @@ class Admins::SurveysController < Admins::BaseController
 
     @survey.update(survey_params)
 
-    @survey.draft = false if params[:commit] == 'Publish'
-
     if @survey.save
-      survey_redirect_path = if params[:commit] == 'Publish'
-        admins_surveys_path
-      else
-        edit_admins_survey_path(@survey)
-      end
-
-      redirect_to survey_redirect_path
+      redirect_to edit_admins_survey_path(@survey)
     else
       render :new
     end
