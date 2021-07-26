@@ -43,6 +43,8 @@ class Assessments::EmployeeResultsController < ApplicationController
       .where(survey: { id: @assessment.employee_survey, organisation_type: @organisation.organisation_type })
       .order(number: :asc)
 
+    @important_questions = ImportantQuestions.new @assessment
+
     # Check for Location filters when fetching self-assessments
     filters = { assessment_id: @assessment.id }
     if params['location_id'].present?
@@ -77,6 +79,8 @@ class Assessments::EmployeeResultsController < ApplicationController
     @aggregated_answers = AggregatedAnswer.where filters
 
     @indicator_questions_overview = IndicatorQuestionsOverview.new @assessment
+
+    @important_questions = ImportantQuestions.new @assessment
 
     resource_type = @organisation.school? ? 'Education' : 'Business'
     @resources = Resource.all resource_type
