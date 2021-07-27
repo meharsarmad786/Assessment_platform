@@ -6,14 +6,9 @@ class Organisation < ApplicationRecord
 
   has_many :assessments, dependent: :destroy
   has_many :employees, dependent: :destroy
-  has_many :locations, dependent: :destroy, inverse_of: :organisation
-  has_many :departments, dependent: :destroy, inverse_of: :organisation
   has_one :current_assessment,
     ->(organisation) { organisation.assessments.order(created_at: :desc) },
     class_name: 'Assessment'
-  has_many :representatives, through: :locations
-
-  has_many :representatives, through: :locations
 
   has_many :viewers, class_name: 'User', foreign_key: :viewable_organisation_id
 

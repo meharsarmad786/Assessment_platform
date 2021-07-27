@@ -1,5 +1,5 @@
 class Department < ApplicationRecord
-  belongs_to :organisation, inverse_of: :locations
+  belongs_to :assessment
 
-  validates :name, uniqueness: { scope: :organisation }
+  validates :name, uniqueness: { scope: :assessment }
 end

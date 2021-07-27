@@ -2,6 +2,11 @@ class Assessment < ApplicationRecord
   belongs_to :organisation
   delegate :organisation_type, to: :organisation
 
+  has_many :locations, dependent: :destroy
+  has_many :representatives, through: :locations
+
+  has_many :representatives, through: :locations
+  has_many :departments, dependent: :destroy
   has_many :assessment_transitions, autosave: false, dependent: :destroy
   has_many :assessment_surveys, dependent: :destroy
   has_many :surveys, through: :assessment_surveys

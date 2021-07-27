@@ -32,9 +32,9 @@ class User < ApplicationRecord
     representative_for.includes(:self_assessment_submission).where(submissions: {submitted_at: nil})
   end
 
-  def can_complete_self_assessment_for?(organisation)
-    organisation.representatives.include?(self) ||
-      organisation.representatives.none? && owner_of == organisation
+  def can_complete_self_assessment_for?(organisation, assessment)
+    assessment.representatives.include?(self) ||
+      assessment.representatives.none? && owner_of == organisation
   end
 
   # last_otp_at only accurate to 30 seconds.

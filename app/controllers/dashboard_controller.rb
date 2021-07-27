@@ -102,9 +102,9 @@ class DashboardController < ApplicationController
 
   def self_assessment_launched
     # Load in locations & reps for this organisation.
-    @locations = @organisation.locations.includes(:submissions, :representative).order(name: :asc)
-    @representatives = @organisation.representatives
-
+    @locations = @organisation.assessments.last.locations.includes(:submissions, :representative).order(name: :asc)
+    @representatives = @locations.select { |l| l.representative }
+    byebug
     if @representatives.any?
       # For displaying where the reps are at with filling in the assessment
       submissions = @locations.joins(:submissions).where(submissions: {result_type: 'SelfAssessment'})

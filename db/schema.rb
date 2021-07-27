@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_07_22_114627) do
+ActiveRecord::Schema.define(version: 2021_07_27_145854) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -113,10 +113,10 @@ ActiveRecord::Schema.define(version: 2021_07_22_114627) do
 
   create_table "departments", force: :cascade do |t|
     t.string "name"
-    t.bigint "organisation_id", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.index ["organisation_id"], name: "index_departments_on_organisation_id"
+    t.bigint "assessment_id"
+    t.index ["assessment_id"], name: "index_departments_on_assessment_id"
   end
 
   create_table "employee_assessments", force: :cascade do |t|
@@ -157,13 +157,13 @@ ActiveRecord::Schema.define(version: 2021_07_22_114627) do
 
   create_table "locations", force: :cascade do |t|
     t.string "name"
-    t.bigint "organisation_id", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.bigint "representative_id"
     t.string "temp_representative_name"
     t.string "temp_representative_email"
-    t.index ["organisation_id"], name: "index_locations_on_organisation_id"
+    t.bigint "assessment_id"
+    t.index ["assessment_id"], name: "index_locations_on_assessment_id"
     t.index ["representative_id"], name: "index_locations_on_representative_id"
   end
 
@@ -320,10 +320,10 @@ ActiveRecord::Schema.define(version: 2021_07_22_114627) do
   add_foreign_key "assessment_surveys", "assessments"
   add_foreign_key "assessment_surveys", "surveys"
   add_foreign_key "assessment_transitions", "assessments"
-  add_foreign_key "departments", "organisations"
+  add_foreign_key "departments", "assessments"
   add_foreign_key "employee_assessments", "employees"
   add_foreign_key "employees", "organisations"
-  add_foreign_key "locations", "organisations"
+  add_foreign_key "locations", "assessments"
   add_foreign_key "locations", "users", column: "representative_id"
   add_foreign_key "organisations", "users", column: "owner_id"
   add_foreign_key "questions", "sections"

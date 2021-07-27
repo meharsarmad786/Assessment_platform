@@ -16,8 +16,8 @@ class Assessments::EmployeeResultsController < ApplicationController
       redirect_to root_path
       return
     end
-    @locations = @assessment.organisation.locations
-    @departments = @assessment.organisation.departments
+    @locations = @assessment.locations
+    @departments = @assessment.departments
     @filter_fields = AggregatedAnswer.filterable_attributes
     @aggregated_answers = AggregatedAnswer.where assessment_id: @assessment.id
 
