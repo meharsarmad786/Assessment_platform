@@ -75,6 +75,7 @@ RSpec.describe 'Surveys', type: :request do
       end
 
       it 'fails to create new survey' do
+        expect {
           post admins_surveys_path, params: { 
             survey: {
               name: 'My Survey',
@@ -82,7 +83,7 @@ RSpec.describe 'Surveys', type: :request do
               organisation_type: 'business'
             }
           }
-      expect(response.body).to include('Please select a valid organisation and survey type.')
+        }.to raise_error(ArgumentError)
       end
     end
   end
