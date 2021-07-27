@@ -2,5 +2,7 @@
   - case question.response_type
   - when 'likert'
     = render 'likert_question', question: question
+  - when 'likert'
+    = render 'likert_na_question', question: question
   - when 'tick'
     = render 'components/tick_question', question: question
