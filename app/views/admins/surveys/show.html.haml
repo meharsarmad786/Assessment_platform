@@ -1,0 +1,8 @@
+.w-full.flex.justify-between
+  .font-bold.text-xl= @survey.name
+  .button.bg-black.text-white= link_to 'Edit', edit_admins_survey_path(@survey)
+.bg-white.border.rounded-lg.p-5
+  - @survey.sections.each do |section|
+    .w-full.flex.justify-between
+      .font-bold.text-xl= section.name
+      .button.bg-black.text-white= link_to 'Edit (not available yet)', '#'
