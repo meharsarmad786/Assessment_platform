@@ -1,6 +1,5 @@
 module.exports = {
   plugins: [
-    require('postcss-assets'),
     require('postcss-import'),
     require('tailwindcss')('./tailwind.config.js'),
     require('postcss-flexbugs-fixes'),
