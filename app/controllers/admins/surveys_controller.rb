@@ -23,11 +23,13 @@ class Admins::SurveysController < Admins::BaseController
       return
     end
 
-    @survey.update(survey_params)
+    @survey = Survey.new(survey_params)
 
     if @survey.save
+      flash[:notice] = 'Survey was successfully created.'
       redirect_to edit_admins_survey_path(@survey)
     else
+      flash.now[:alert] = 'Oops, something went wrong. Please try again.'
       render :new
     end
   end
@@ -42,6 +44,7 @@ class Admins::SurveysController < Admins::BaseController
     @survey.draft = false if params[:commit] == 'Publish'
 
     if @survey.update(survey_params)
+      flash[:notice] = 'Survey was successfully updated.'
       survey_redirect_path = if params[:commit] == 'Publish'
         admins_surveys_path
       else
@@ -50,6 +53,7 @@ class Admins::SurveysController < Admins::BaseController
 
       redirect_to survey_redirect_path
     else
+      flash.now[:alert] = 'Oops, something went wrong. Please try again.'
       render :edit
     end
   end

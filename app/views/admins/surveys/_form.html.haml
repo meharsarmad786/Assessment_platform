@@ -1,16 +1,16 @@
 %div
   .field.my-7
-    = f.label :survey_title
+    = f.label :name, 'Survey title'
     %br/
-    = f.text_field :name
+    = f.text_field :name, required: true
   .field.my-7
     = f.label :organisation_type
     %br/
-    = f.collection_select :organisation_type, Survey.organisation_types.to_a, :first, -> (o) { survey_type_display_name(o.first) }, { prompt: true }
+    = f.collection_select :organisation_type, Survey.organisation_types.to_a, :first, -> (o) { survey_type_display_name(o.first) }, { prompt: true }, { required: true }
   .field.my-7
     = f.label :survey_type
     %br/
-    = f.collection_select :respondent_type, Survey.respondent_types.to_a, :first, ->(r) { survey_type_display_name(r.first) }, { prompt: true }
+    = f.collection_select :respondent_type, Survey.respondent_types.to_a, :first, ->(r) { survey_type_display_name(r.first) }, { prompt: true }, { required: true }
 
 %div
   = f.submit 'Save',  class: 'button bg-black text-white'
