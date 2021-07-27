@@ -16,10 +16,11 @@
 
     -# Desktop RHS icons
     .hidden.lg:flex.gap-6.my-5.items-center
-      = link_to edit_user_registration_path do
-        = inline_svg 'icons/profile.svg'
-      = link_to destroy_user_session_path, method: :delete do
-        = inline_svg 'icons/log-out.svg'
+      - if current_user
+        = link_to edit_user_registration_path do
+          = inline_svg 'icons/profile.svg'
+        = link_to destroy_user_session_path, method: :delete do
+          = inline_svg 'icons/log-out.svg'
 
     -# Mobile burger
     .lg:hidden.flex.items-stretch

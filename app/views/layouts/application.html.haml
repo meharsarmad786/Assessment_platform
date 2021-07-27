@@ -4,13 +4,12 @@
 
   %body.bg-grey-main-bg.relative
     = render 'application/admin_banner'
-    = render 'application/v1/header'
+    = render 'application/header'
 
-    .py-24.lg:py-32
-      %main.py-5.md:py-8.lg:py-10.container
-        = render 'application/flash'
+    %main.py-5.md:py-8.lg:py-10.container
+      = render 'application/flash'
 
-        - if content_for?(:content)
-          = yield(:content)
-        - else
-          = yield
+      - if content_for?(:content)
+        = yield(:content)
+      - else
+        = yield
