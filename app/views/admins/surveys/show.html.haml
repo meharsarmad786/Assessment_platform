@@ -1,8 +1,15 @@
-.w-full.flex.justify-between
-  .font-bold.text-xl= @survey.name
+.w-full.mb-5.flex.justify-between
+  %h1.title.text-xl.md:text-2xl.lg:text-3xl= @survey.name
   .button.bg-black.text-white= link_to 'Edit', edit_admins_survey_path(@survey)
 .bg-white.border.rounded-lg.p-5
   - @survey.sections.each do |section|
-    .w-full.flex.justify-between
-      .font-bold.text-xl= section.name
-      .button.bg-black.text-white= link_to 'Edit (not available yet)', '#'
+    .bg-grey-light-bg.rounded-lg.shadow-section-questions.p-2.ml-14.relative.md:ml-0.md:py-8.lg:py-10.md:px-5.lg:px-7
+      .w-full.flex.justify-between
+        .font-bold.text-xl= section.title
+        .button.bg-black.text-white= link_to 'Edit', '#'
+      -# .bg-white.border.rounded-lg.p-5
+      - section.questions.each do |question|
+        .bg-white.rounded-lg.shadow-results.mb-2.md:mx-0.md:my-4.relative.p-5
+          .w-full.flex.justify-between
+            .font-medium.leading-tight.text-sm.md:text-base.mr-2.md:mr-4= question.title
+            .button.bg-black.text-white= link_to 'Edit', '#'
