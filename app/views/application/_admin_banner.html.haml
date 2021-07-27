@@ -1,13 +1,24 @@
 - if admin_signed_in?
   .sticky.top-0.bg-purple-dark.flex.items-center.h-10.z-10
-    .container.flex.justify-between.items-center.font-medium.text-white
+    .container.flex.justify-between.items-center.text-xs.md:text-base.font-medium.text-white
       %div
-        = t('admin_access.banner_title')
+        .hidden.md:inline
+          = t('admin_access.banner_title.desktop')
+        .md:hidden
+          = t('admin_access.banner_title.mobile')
       - if user_signed_in?
         %div
-          = t('admin_access.impersonating_message', admin: current_admin.email, user: current_user.email)
+          .hidden.md:inline
+            = t('admin_access.impersonating_message.desktop', admin: current_admin.email, user: current_user.email)
+          .md:hidden
+            = t('admin_access.impersonating_message.mobile', admin: current_admin.email, user: current_user.email)
+
         %div
-          = link_to t('admin_access.stop_impersonating_user'), stop_impersonating_user_path(current_user), method: :post, class: 'text-yellow-dark underline'
+          = link_to stop_impersonating_user_path(current_user), method: :post, class: 'text-yellow-dark underline' do
+            %span.hidden.md:inline
+              = t('admin_access.stop_impersonating_user.desktop')
+            %span.md:hidden
+              = t('admin_access.stop_impersonating_user.mobile')
       - else
         - unless request.fullpath.starts_with? '/admin'
           %div
