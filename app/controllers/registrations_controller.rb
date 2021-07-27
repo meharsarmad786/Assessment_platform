@@ -56,13 +56,16 @@ class RegistrationsController < Devise::RegistrationsController
       # Parse the user's email address to add it to the permitted domains for the
       # organisation.
       parsed_email = Mail::Address.new(resource.email)
-
+byebug
       @organisation = resource.build_owner_of(
         name: params[:organisation_name],
         organisation_type: params[:organisation_type],
-        permitted_domains: parsed_email.domain)
+        permitted_domains: parsed_email.domain,
+        membership_active: true,
+        membership_active_from: Date.today)
 
       @organisation.save!
+      MembershipWorker.perform_in(1.year.from_now, @organisation)
 
       # Get the current two active surveys.
       active_employee_survey = ActiveSurvey.find_by(respondent_type: :employee, organisation_type: @organisation.organisation_type)
