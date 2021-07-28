@@ -1,5 +1,6 @@
-.mb-4
+.mb-4.flex
   = link_to t('admin_access.manage_active_surveys'), admins_active_surveys_path, class: 'button bg-black text-white my-0'
+  = link_to t('admin_access.create_new_survey'), new_admins_survey_path, class: 'button bg-black text-white my-0 mx-2'
 
 .bg-white.border.rounded-lg.p-5
   %table.table-auto.w-full.divide-y-4.divide-solid
@@ -18,3 +19,5 @@
           %td.p-1.flex.justify-end
             .button.bg-green.text-white
               = link_to 'View (not available yet)', '#'
+            .button.bg-black.text-white
+              = link_to 'Edit (For testing, will be removed)', edit_admins_survey_path(survey)

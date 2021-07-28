@@ -19,5 +19,9 @@ FactoryBot.define do
     trait :school do
       organisation_type { :school }
     end
+
+    trait :published do
+      draft { false }
+    end
   end
 end

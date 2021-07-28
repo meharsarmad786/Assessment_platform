@@ -2,11 +2,12 @@
 # we ask during an assessment. There are two surveys used in each assessment,
 # one for reps and one for employees.
 class Survey < ApplicationRecord
+
   has_many :assessment_surveys, dependent: :destroy
   has_many :sections, dependent: :destroy
 
   enum respondent_type: { employee: 0, representative: 1 }
   enum organisation_type: { business: 0, school: 1 }
 
-  validates :name, presence: true
+  validates :name, :respondent_type, :organisation_type, presence: true
 end

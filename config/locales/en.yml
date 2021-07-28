@@ -175,3 +175,5 @@ en:
     user_signed_in: You cannot visit the Admin page while impersonating a User.
     visit_dashboard : Visit dashboard
     sign_out: Sign out of admin
+    manage_active_surveys: Manage Active Surveys
+    create_new_survey: Create New Survey
