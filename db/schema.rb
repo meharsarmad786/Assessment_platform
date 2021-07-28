@@ -208,6 +208,7 @@ ActiveRecord::Schema.define(version: 2021_07_15_093541) do
     t.string "resource_two"
     t.string "resource_three"
     t.boolean "required", default: true, null: false
+    t.boolean "has_comments", default: true, null: false
     t.integer "parent_question_id"
     t.index ["section_id"], name: "index_questions_on_section_id"
   end
@@ -215,14 +216,11 @@ ActiveRecord::Schema.define(version: 2021_07_15_093541) do
   create_table "sections", force: :cascade do |t|
     t.integer "duration"
     t.integer "number", null: false
-    t.integer "survey_enum", null: false
     t.text "title", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.integer "org_type_enum", null: false
     t.string "lead", null: false
     t.bigint "survey_id", null: false
-    t.index ["number", "org_type_enum", "survey_enum"], name: "index_sections_on_number_and_org_type_enum_and_survey_enum"
     t.index ["survey_id"], name: "index_sections_on_survey_id"
   end
 

@@ -3,8 +3,10 @@ require 'rails_helper'
 RSpec.describe 'Surveys', type: :request do
   let(:admin) { FactoryBot.create :admin }
   let(:user) { FactoryBot.create :user }
-  let(:survey) { FactoryBot.create :survey }
-  let(:published_survey) { FactoryBot.create :survey,  :published }
+  # Survey names are specified so Factory Bot does not add some special characters to them,
+  # which appear as html codes after rendering and break tests :(
+  let(:survey) { FactoryBot.create :survey, name: 'Simple survey name' }
+  let(:published_survey) { FactoryBot.create :survey, :published, name: 'Published survey name' }
 
   before do
     sign_in admin
@@ -73,6 +75,7 @@ RSpec.describe 'Surveys', type: :request do
       end
 
       it 'fails to create new survey' do
+        expect {
           post admins_surveys_path, params: { 
             survey: {
               name: 'My Survey',
@@ -80,7 +83,7 @@ RSpec.describe 'Surveys', type: :request do
               organisation_type: 'business'
             }
           }
-      expect(response.body).to include('Please select a valid organisation and survey type.')
+        }.to raise_error(ArgumentError)
       end
     end
   end

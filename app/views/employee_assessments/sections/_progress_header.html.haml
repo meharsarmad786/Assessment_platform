@@ -4,7 +4,7 @@
     - (total_sections).each do |section|
       %div.section-number-nav-item
         = link_to employee_assessment_section_path(@employee_assessment, section.number) do
-          - if section.is_complete
+          - if @submission.has_completed(section)
             = render 'components/survey_section_number', classes: "bg-#{colours[section.number][:background]}" do
               = inline_svg_tag "icons/gec-mark.svg", class: "object-scale-down h-4 md:h-5 lg:h-6 fill-current text-#{colours[section.number][:icon]}"
             .mt-2.lg:mt-3.mx-auto.py-px
