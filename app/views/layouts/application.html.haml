@@ -1,15 +1,20 @@
 !!!
 %html{lang: 'en'}
-  = render 'application/v1/head'
+  = render 'application/head'
 
-  %body.bg-grey-main-bg.relative
-    = render 'application/admin_banner'
-    = render 'application/header'
+  %body.bg-grey-main-bg{data: {controller: 'mobile-navigation'}}
 
-    %main.py-5.md:py-8.lg:py-10.container
-      = render 'application/flash'
+    .transform.transform-gpu.transition-transform{data: {mobile_navigation_target: 'page'}}
 
-      - if content_for?(:content)
-        = yield(:content)
-      - else
-        = yield
+      = render 'application/admin_banner'
+      = render 'application/header'
+
+      %main.container.mt-8
+        = render 'application/flash'
+
+        - if content_for?(:content)
+          = yield :content
+        - else
+          = yield
+
+    = render 'application/mobile_navigation'

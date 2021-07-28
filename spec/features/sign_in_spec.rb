@@ -8,7 +8,7 @@ RSpec.describe 'Signin', type: :feature do
 
   it 'works' do
     visit '/'
-    click_link 'Sign in'
+    click_link 'Sign in', match: :first
     expect(page).to have_content 'Welcome'
     expect(page).to have_content 'Please sign in'
     fill_in 'user_email', with: user.email
@@ -21,7 +21,7 @@ RSpec.describe 'Signin', type: :feature do
     before do
       user.update(last_otp_at: 7.days.ago.to_i)
       visit '/'
-      click_link 'Sign in'
+      click_link 'Sign in', match: :first
       expect(page).to have_content 'Welcome'
       expect(page).to have_content 'Please sign in'
       fill_in 'user_email', with: user.email
@@ -57,7 +57,7 @@ RSpec.describe 'Signin', type: :feature do
     it 'you are asked to OTP both times' do
       # Devise login
       visit '/'
-      click_link 'Sign in'
+      click_link 'Sign in', match: :first
       expect(page).to have_content 'Welcome'
       expect(page).to have_content 'Please sign in'
       fill_in 'user_email', with: user.email
@@ -75,7 +75,7 @@ RSpec.describe 'Signin', type: :feature do
 
       travel 30.seconds do
         # Devise login
-        click_link 'Sign in'
+        click_link 'Sign in', match: :first
         expect(page).to have_content 'Welcome'
         expect(page).to have_content 'Please sign in'
         fill_in 'user_email', with: user.email

@@ -55,7 +55,6 @@ RSpec.feature "Admin access", type: :feature do
         href = launch_employee_assessments_assessment_path(user3.owner_of.current_assessment)
         expect(page).to have_link("Launch Assessment", href: href )
         click_link 'Stop impersonating this user'
-        expect(page).to_not have_content 'Visit dashboard'
         expect(page).to_not have_content "You (#{admin.email}) are signed in as #{user3.email}"
         expect(current_path).to eq admins_users_path
       end

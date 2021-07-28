@@ -10,17 +10,21 @@
       - if @show_self_assessment_results_link
         = render 'application/header_link', text: 'Self-assessment results', path: assessment_self_assessment_results_path(current_user.organisation.most_recent_self_assessment)
       - if @show_action_plan_link
-        = render 'application/header_link', text: 'Action Plan', path: '#'
+        -# Hidden whilst we don't have an action plan.
+        =# render 'application/header_link', text: 'Action Plan', path: '#'
       - if @show_training_hub_link
         = render 'application/header_link', text: 'Training Hub', path: resources_path
 
     -# Desktop RHS icons
     .hidden.lg:flex.gap-6.my-5.items-center
-      - if current_user
-        = link_to edit_user_registration_path do
+      - if user_signed_in?
+        = link_to edit_user_registration_path, title: 'My account', aria: {label: 'My account'} do
           = inline_svg_tag 'icons/profile.svg'
-        = link_to destroy_user_session_path, method: :delete do
+        = link_to destroy_user_session_path, method: :delete, title: 'Sign out', aria: {label: 'Sign out'} do
           = inline_svg_tag 'icons/log-out.svg'
+      - else
+        .flex.flex-col.justify-center
+          = link_to 'Sign in', new_user_session_path
 
     -# Mobile burger
     .lg:hidden.flex.items-stretch

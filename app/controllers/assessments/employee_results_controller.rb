@@ -59,8 +59,6 @@ class Assessments::EmployeeResultsController < ApplicationController
     @self_assessment_overview = SelfAssessmentOverview.new(
       self_assessments, @assessment
     )
-
-    render layout: 'v2'
   end
 
   # This route is used to fetch the employee results for a section,
