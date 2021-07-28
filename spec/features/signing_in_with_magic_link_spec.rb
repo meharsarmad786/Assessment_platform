@@ -22,7 +22,7 @@ RSpec.describe 'Signing in with a magic link' do
       expect(page).to have_text("You have been invited by your organisation")
       click_link "Let's do this!"
       # Make sure we're on an assessment
-      expect(page).to have_content 'Employee assessment'
+      expect(page).to have_text 'Save progress'
       expect(page).to have_button('Continue')
     end
 
@@ -43,7 +43,7 @@ RSpec.describe 'Signing in with a magic link' do
         expect(page).to have_text("You have been invited by your organisation")
         click_link "Let's do this!"
         # Make sure we're on a school assessment
-        expect(page).to have_content 'Staff assessment'
+        expect(page).to have_content 'Save progress'
         expect(page).to have_button('Continue')
       end
     end
@@ -65,7 +65,7 @@ RSpec.describe 'Signing in with a magic link' do
         expect(page).to have_text("You have been invited by your organisation")
         click_link "Let's do this!"
         # Make sure we're on an assessment
-        expect(page).to have_content 'Employee assessment'
+        expect(page).to have_content 'Save progress'
         expect(page).to have_button('Continue')
       end
 
@@ -83,7 +83,7 @@ RSpec.describe 'Signing in with a magic link' do
           expect(page).to have_text("You have been invited by your organisation")
           click_link "Let's do this!"
           # Make sure we're on an assessment
-          expect(page).to have_content 'Employee assessment'
+          expect(page).to have_content 'Save progress'
           expect(page).to have_button('Continue')
         end
       end
