@@ -44,7 +44,7 @@ class ApplicationController < ActionController::Base
 
     # If org has at least one completed assessment with a self-assessment,
     # that's visible
-    if organisation.assessments.in_state('self_assessment_closed', 'employee_assessment_launched', 'employee_assessment_closed')
+    if organisation.assessments.in_state('self_assessment_closed', 'employee_assessment_launched', 'employee_assessment_closed').any?
       @show_self_assessment_results_link = true
     end
   end
