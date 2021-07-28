@@ -6,7 +6,7 @@
               question: question
 
       .ml-1.md:ml-2
-        - if question.parent_question_id.present?
+        - if question.parent_question.present?
           = render 'assessments/shared/results/child_question_number', section_number: section.number, parent_question_number: question.parent_question_number, child_question_number: question.number
         -else
           = render 'assessments/shared/results/question_number', section_number: section.number, question_number: question.number
@@ -35,5 +35,5 @@
       .my-3.md:my-4.lg:my-6
         = render 'assessments/shared/results/comments', comments: @aggregated_answers.comments_for(question), question: question
 
-- if question.has_child_question?
+- if question.child_question.any?
   = render 'child_question', child_questions: section.questions.where(parent_question_id: question.id), section: section
