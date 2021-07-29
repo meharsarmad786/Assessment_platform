@@ -19,7 +19,7 @@
 
     - if user_signed_in?
       = render 'application/mobile_link', text: 'Your account', path: edit_user_registration_path
-      = render 'application/mobile_link', text: 'Log out', path: destroy_user_session_path, link_to_args: {method: :delete}
+      = render 'application/mobile_link', text: 'Sign out', path: destroy_user_session_path, link_to_args: {method: :delete}
     - else
       = render 'application/mobile_link', text: 'Sign in', path: new_user_session_path
 

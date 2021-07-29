@@ -28,7 +28,7 @@
 
     -# Mobile burger
     .lg:hidden.flex.items-stretch
-      %a.w-14.flex.justify-center.items-center{href: '#', data: {action: 'click->mobile-navigation#toggle'}}
+      %a.w-14.flex.justify-center.items-center{title: 'Open menu', aria: {label: 'Open menu'}, href: '#', data: {action: 'click->mobile-navigation#toggle'}}
         %span{data: {mobile_navigation_target: 'openIcon'}}
           = inline_svg_tag 'icons/burger.svg'
         %span.hidden{data: {mobile_navigation_target: 'closeIcon'}}
