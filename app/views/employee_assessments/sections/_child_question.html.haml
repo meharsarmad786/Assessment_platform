@@ -1,4 +1,4 @@
-- child_questions.order(number: :asc).each do |question|
+- child_questions.each do |question|
   - case question.response_type
   - when 'likert'
     = render 'likert_question', question: question
