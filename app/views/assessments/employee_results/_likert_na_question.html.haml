@@ -36,4 +36,4 @@
         = render 'assessments/shared/results/comments', comments: @aggregated_answers.comments_for(question), question: question
 
 - if question.child_questions.any?
-  = render 'child_question', child_questions: section.questions.where(parent_question_id: question.id), section: section
+  = render 'child_question', child_questions: question.child_questions, section: section
