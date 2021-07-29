@@ -4,7 +4,8 @@ module.exports = {
     content: [
       './app/views/**/*.html.{haml,erb}',
       './app/helpers/**/*.rb',
-      './app/assets/javascripts/**/*.js'
+      './app/assets/javascripts/**/*.js',
+      './app/javascript/**/*.js'
     ],
     options: {
       // Modified extractor for HAML as per
@@ -34,13 +35,21 @@ module.exports = {
           DEFAULT: '#bababa',
           'light': '#d4d4d4',
           'light-bg': '#f7f8fa',
-          'main-bg': '#edf1f3',
+          'main-bg': '#F9FAFB',
           'medium-bg': '#e1e5e6',
           'nav': '#efefef',
           'main': '#cecece',
           'text': '#727070',
           'signup-steps-bg': '#c8d0d5',
-          'signup-steps-text': '#9caab2'
+          'signup-steps-text': '#9caab2',
+
+          // New V2 colours from style guide in Figma.
+          'cta': '#18181B',
+          '1': '#6B7280',
+          '2': '#9C9EA5',
+          '3': '#C5CFD6',
+          '4': '#DAE1E8',
+          '5': '#E5E7EB'
         },
         red: {
           DEFAULT: '#f9423a',
@@ -76,7 +85,8 @@ module.exports = {
         }
       },
       fontFamily: {
-        sans: ['Raleway', 'sans-serif'],
+        sans: ['Inter', 'sans-serif'],
+        brand: ['Raleway', 'sans-serif'],
         number: ['Roboto', 'sans-serif']
       },
       minWidth: {

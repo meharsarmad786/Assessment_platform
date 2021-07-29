@@ -175,10 +175,14 @@ RSpec.feature "Adding representatives to an assessment", type: :feature, js: tru
         click_button 'Set my password'
         expect(page).to have_content "Your Dashboard"
         expect(page).to have_content "#{location.name} Self Assessment"
+
+        # Get desktop nav in view
+        window = Capybara.current_session.current_window.resize_to(1440,900)
+
         click_link 'Sign out'
         open_email(email, with_subject: "GEC Self Assessment for #{second_location.name}")
         visit_in_email 'Follow this link'
-        fill_in 'user_email', with: email, wait: 10
+        fill_in 'user_email', with: email, wait: 20
         fill_in 'user_password', with: password
         click_button 'Sign in'
         expect(page).to have_content "Your Dashboard"
