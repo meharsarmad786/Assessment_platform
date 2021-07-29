@@ -8,8 +8,8 @@ RSpec.describe 'Employee assessments', :js, :visual, type: :feature do
   let!(:section) { FactoryBot.create(:section, :business_employee, :with_questions, number: 1)}
   let!(:section_2) { FactoryBot.create(:section, :business_employee, :with_questions, number: 2, survey: section.survey)}
   let!(:school_section) { FactoryBot.create :section, :school_employee, :with_questions, number: 1 }
-  let!(:location) { create(:location, organisation: organisation) }
-  let!(:department) { create(:department, organisation: organisation) }
+  let!(:location) { create(:location, assessment: assessment) }
+  let!(:department) { create(:department, assessment: assessment) }
 
   before do
     assessment.employee_survey = section.survey

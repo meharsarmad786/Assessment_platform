@@ -124,7 +124,8 @@ RSpec.describe 'Viewing the resources' do
 
   context 'signed in as a rep' do
     let!(:location) { create :location, :with_representative }
-    let!(:assessment) { create :assessment, organisation: location.organisation }
+    # let!(:organisation) { create :organisation }
+    # let!(:assessment) { create :assessment, organisation: organisation }
 
     before do
       location.representative.update!(confirmed_at: Time.now)

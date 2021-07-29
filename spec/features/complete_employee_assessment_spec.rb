@@ -32,7 +32,7 @@ RSpec.describe 'Completing the Employee Assessment' do
     #
     # Please don't ask me to do that.
     context 'if the organisation has a location' do
-      let!(:location) { create(:location, organisation: organisation) }
+      let!(:location) { create(:location, assessment: assessment) }
 
       before { get_started }
 
@@ -53,7 +53,7 @@ RSpec.describe 'Completing the Employee Assessment' do
     end
 
     context 'if the organisation has a department' do
-      let!(:department) { create(:department, organisation: organisation) }
+      let!(:department) { create(:department, assessment: assessment) }
 
       before { get_started }
 

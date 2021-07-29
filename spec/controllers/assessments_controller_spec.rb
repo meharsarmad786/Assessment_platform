@@ -21,7 +21,7 @@ RSpec.describe AssessmentsController do
     end
 
     context 'with locations' do
-      let!(:location) { FactoryBot.create :location, :with_temp_rep, organisation: assessment.organisation }
+      let!(:location) { FactoryBot.create :location, :with_temp_rep, assessment: assessment }
 
       context 'launching an assessment' do
         it "creates the reps" do

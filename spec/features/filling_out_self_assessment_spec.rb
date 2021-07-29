@@ -93,7 +93,7 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
         end
       end
 
-      context 'if the user completes the self-assessement' do
+      context 'if the user completes the self-assessment' do
         before do
           complete_self_assessment_section(section)
           click_button 'Next'
@@ -113,7 +113,7 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
     end
 
     context 'with locations' do
-      let!(:locations) { FactoryBot.create_list :location, 5, :with_representative, organisation: assessment.organisation }
+      let!(:locations) { FactoryBot.create_list :location, 5, :with_representative, assessment: assessment }
 
       context 'as a rep' do
         before do
@@ -180,7 +180,7 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
   end
 
   context 'as a rep' do
-    let!(:locations) { FactoryBot.create_list :location, 5, :with_representative, organisation: assessment.organisation }
+    let!(:locations) { FactoryBot.create_list :location, 5, :with_representative, assessment: assessment }
     let(:rep) { locations.first.representative }
 
     before do
