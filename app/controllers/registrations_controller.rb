@@ -56,7 +56,7 @@ class RegistrationsController < Devise::RegistrationsController
       # Parse the user's email address to add it to the permitted domains for the
       # organisation.
       parsed_email = Mail::Address.new(resource.email)
-byebug
+
       @organisation = resource.build_owner_of(
         name: params[:organisation_name],
         organisation_type: params[:organisation_type],

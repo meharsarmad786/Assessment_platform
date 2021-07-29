@@ -21,7 +21,6 @@ class AssessmentsController < ApplicationController
   # organisation.
   # TODO: refactor this into the organisation controller!
   def update
-    byebug
     if @organisation.update(organisation_params)
       # Remove unwanted locations and departments
       @organisation.locations.destroy_all unless @organisation.has_locations

@@ -109,11 +109,11 @@ class EmployeeAssessmentsController < ApplicationController
   end
 
   def find_locations
-    @locations = @organisation.locations
+    @locations = @assessment.locations
   end
 
   def find_departments
-    @departments = @organisation.departments
+    @departments = @assessment.departments
   end
 
   def find_first_section

@@ -28,7 +28,7 @@ class SelfAssessmentsController < ApplicationController
         return
       end
     end
-    byebug
+
     section = @submission.first_incomplete_section
 
     # If there isn't an incomplete section, take them to the last one

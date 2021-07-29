@@ -22,7 +22,6 @@ class Submission < ApplicationRecord
     when 'EmployeeAssessment'
       Section.employee.where(survey: assessment.employee_survey)
     end
-    byebug
     # Order them by number
     sections.order(number: :asc).find_each do |section|
       unless has_completed(section)

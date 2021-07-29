@@ -12,7 +12,7 @@ class SelfAssessmentOverview
     #
     # Ideally you'd pass these in as they were already calculated somewhere
     # but I'm hotfixing this and two queries is better than 200.
-    locations = @assessment.organisation.locations
+    locations = @assessment.locations
     Rails.logger.info "Preloading <location, question, chosen_option> tuples..."
     @location_questions = locations.each_with_object({}) do |location, lacc|
       values = ProgressValue.

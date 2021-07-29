@@ -56,10 +56,10 @@ class Assessment < ApplicationRecord
 
     return false if submitted_assessments.none?
 
-    if organisation.representatives.none?
+    if self.representatives.none?
       submitted_assessments.any?
     else
-      organisation.locations.size == submitted_assessments.size
+      self.locations.size == submitted_assessments.size
     end
   end
 
