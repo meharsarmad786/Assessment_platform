@@ -9,7 +9,7 @@ class Assessments::SelfAssessmentResultsController < ApplicationController
     # only one self assessment. If that's the case, the results can't be
     # filtered.
     @representatives = @assessment.organisation.representatives
-    @locations = @assessment.organisation.locations
+    @locations = @assessment.locations
 
     @self_assessments = @assessment.self_assessments.submitted
 
