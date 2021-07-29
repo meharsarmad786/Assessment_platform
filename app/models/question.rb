@@ -3,6 +3,8 @@ class Question < ApplicationRecord
   has_one :survey, through: :section
   has_many :answers, dependent: :destroy
   has_many :aggregated_answers, dependent: :destroy
+  belongs_to :parent_question, :class_name => 'Question', optional: true
+  has_many :child_questions, :class_name => 'Question', :foreign_key => 'parent_question_id'
 
   enum response_type: { likert: 0, progress: 1, tick: 2, likert_na: 3 }
 

@@ -10,6 +10,7 @@
         %td Position:
         %td Organisation:
         %td Location:
+        %td Latest assessment state
         %td
     %tbody.divide-y-4.divide-solid
       - @users.each do |user|
@@ -18,6 +19,9 @@
           %td.p-1= user.owner_of ? "Owner" : "Representative"
           %td.p-1= user.owner_of&.name
           %td.p-1= user.representative_for&.map(&:name)&.join(", ")
+          %td.p-1
+            - if user.owner_of&.current_assessment
+              = user.owner_of.current_assessment.current_state.humanize
           %td.p-1.flex.justify-end
             .button.bg-green.text-white
               = link_to 'Impersonate', impersonate_user_path(user), method: :post
