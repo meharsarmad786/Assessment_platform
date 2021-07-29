@@ -71,7 +71,7 @@ RSpec.describe 'Signin', type: :feature do
       click_button 'Verify'
 
       # Sign out
-      click_link 'Sign out'
+      click_link 'Sign out', match: :first
 
       travel 30.seconds do
         # Devise login

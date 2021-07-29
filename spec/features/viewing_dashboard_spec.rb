@@ -32,7 +32,7 @@ RSpec.feature "ViewingDashboard", type: :feature do
     end
 
     scenario 'you can sign out from the dashboard' do
-      click_link 'Sign out'
+      click_link 'Sign out', match: :first
       expect(page).to have_text "When you're ready, become a member and we'll help you get started with a Self Assessment"
     end
   end
