@@ -7,18 +7,18 @@ class DepartmentsController < ApplicationController
   before_action :ensure_assessment_is_paid!
 
   def new
-    @departments = @organisation.departments
+    @departments = @assessment.departments
   end
 
   def edit
-    @departments = @organisation.departments
+    @departments = @assessment.departments
     render :new
   end
 
   # This bulk_modify method is a bulk create, update and delete method.
   def bulk_modify
     ActiveRecord::Base.transaction do
-      @organisation.save!
+      @assessment.save!
 
       # Extract the department names from the params and filter away the empty strings
       departments = (params["departments"]&.values || []).filter(&:present?)
@@ -32,20 +32,20 @@ class DepartmentsController < ApplicationController
       unless departments.uniq.length == departments.length
         flash.now[:alert] = "You've provided multiple departments with the same name."
         @departments = departments.map do |name|
-          @organisation.departments.new(name: name)
+          @assessment.departments.new(name: name)
         end
         render :new
         return
       end
 
       @departments = departments.map do |name|
-        @organisation.departments.find_or_create_by(name: name)
+        @assessment.departments.find_or_create_by(name: name)
       end
-      @organisation.departments = @departments
+      @assessment.departments = @departments
     end
 
-    if @organisation.has_locations
-      redirect_to new_assessment_representative_path(@organisation.assessments.last)
+    if @assessment.organisation.has_locations?
+      redirect_to new_assessment_representative_path(@assessment)
     else
       redirect_to assessment_path(@assessment)
     end
