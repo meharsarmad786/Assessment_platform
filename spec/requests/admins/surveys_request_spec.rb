@@ -150,4 +150,14 @@ RSpec.describe 'Surveys', type: :request do
       end
     end
   end
+
+  describe 'GET #show' do
+    it 'displays the survey' do
+      get admins_survey_path(survey)
+
+      expect(response.body).to include('Your survey currently has no sections.')
+      expect(response.body).to include('Business', 'Employee Assessment', 'Draft')
+      expect(response.body).to include('Add new section')
+    end
+  end
 end

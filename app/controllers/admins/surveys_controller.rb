@@ -50,6 +50,10 @@ class Admins::SurveysController < Admins::BaseController
     end
   end
 
+  def show
+    @survey = Survey.find(params[:id])
+  end
+
   private
 
   def survey_params
