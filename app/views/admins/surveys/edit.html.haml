@@ -9,4 +9,4 @@
           %li.text-red= e.full_message
 
     = form_with url: admins_survey_path(@survey), model: @survey, method: :patch, data: { turbo: false } do |f|
-      = render 'form', f: f, show_publish_button: true
+      = render 'form', f: f, show_publish_button: @survey.draft?
