@@ -1,10 +1,24 @@
 module.exports = {
+  mode: 'jit',
+  purge: {
+    content: [
+      './app/views/**/*.html.{haml,erb}',
+      './app/helpers/**/*.rb',
+      './app/assets/javascripts/**/*.js',
+      './app/javascript/**/*.js'
+    ],
+    options: {
+      // Modified extractor for HAML as per
+      // <https://medium.com/expected-behavior/purgecss-extractors-for-haml-a9dfe23a3504>
+      defaultExtractor: content => content.match(/[^<>"{\.'`\s]*[^<>"{\.'`\s:]/g) || []
+    }
+  },
   theme: {
     extend: {
       container: {
         center: true,
         padding: {
-          default: '0.75rem',
+          DEFAULT: '0.75rem',
           md: '1rem',
           lg: '2rem',
           xl: '3rem',
@@ -12,25 +26,33 @@ module.exports = {
       },
       colors: {
         white: {
-          default: '#ffffff',
+          DEFAULT: '#ffffff',
         },
         black: {
-          default: '#000000',
+          DEFAULT: '#000000',
         },
         grey: {
-          default: '#bababa',
+          DEFAULT: '#bababa',
           'light': '#d4d4d4',
           'light-bg': '#f7f8fa',
-          'main-bg': '#edf1f3',
+          'main-bg': '#F9FAFB',
           'medium-bg': '#e1e5e6',
           'nav': '#efefef',
           'main': '#cecece',
           'text': '#727070',
           'signup-steps-bg': '#c8d0d5',
-          'signup-steps-text': '#9caab2'
+          'signup-steps-text': '#9caab2',
+
+          // New V2 colours from style guide in Figma.
+          'cta': '#18181B',
+          '1': '#6B7280',
+          '2': '#9C9EA5',
+          '3': '#C5CFD6',
+          '4': '#DAE1E8',
+          '5': '#E5E7EB'
         },
         red: {
-          default: '#f9423a',
+          DEFAULT: '#f9423a',
           'score': '#f9423a'
         },
         orange: {
@@ -43,7 +65,7 @@ module.exports = {
           'dark': '#fedd00',
         },
         green: {
-          default: '#5baf7f',
+          DEFAULT: '#5baf7f',
           'score': '#5baf7f'
         },
         blue: {
@@ -59,11 +81,12 @@ module.exports = {
           'darker': '#674792'
         },
         pink: {
-          default: '#f8c7dd',
+          DEFAULT: '#f8c7dd',
         }
       },
       fontFamily: {
-        sans: ['Raleway', 'sans-serif'],
+        sans: ['Inter', 'sans-serif'],
+        brand: ['Raleway', 'sans-serif'],
         number: ['Roboto', 'sans-serif']
       },
       minWidth: {
@@ -102,7 +125,7 @@ module.exports = {
         'emboss-details-sm': '-4px -4px 3px 0px rgb(255 255 255), 0px -5px 3px -2px rgb(255 255 255), 5px 3px 8px 0px rgba(0, 0, 0, 0.1), 1px 4px 4px 1px rgba(0, 0, 0, 0.08)'
       },
       borderRadius: {
-        default: '0.375rem',
+        DEFAULT: '0.375rem',
         md: '0.5rem',
         xmd: '0.8rem',
         lg: '1.25rem'

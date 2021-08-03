@@ -10,7 +10,10 @@
 
 
       .ml-1.md:ml-2
-        = render 'assessments/shared/results/question_number', section_number: section.number, question_number: question.number
+        - if question.parent_question.present?
+          = render 'assessments/shared/results/child_question_number', section_number: section.number, parent_question_number: question.parent_question.number, child_question_number: question.number
+        -else
+          = render 'assessments/shared/results/question_number', section_number: section.number, question_number: question.number
 
       %p.question-title.mx-2.md:mx-3.md:mr-8.text-xs.md:text-sm.lg:text-base.leading-tight
         = question.title
@@ -35,3 +38,6 @@
     - if @aggregated_answers.comments_for(question).any?
       .my-3.md:my-4.lg:my-6
         = render 'assessments/shared/results/comments', comments: @aggregated_answers.comments_for(question), question: question
+
+- if question.child_questions.any?
+  = render 'child_question', child_questions: question.child_questions, section: section

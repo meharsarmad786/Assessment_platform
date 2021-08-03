@@ -43,7 +43,7 @@ RSpec.describe "Editing an organisation's permitted domains", type: :feature do
       fill_in 'organisation_permitted_domains', with: new_domain
       click_button 'Update'
       expect(page).to have_content "Permitted domains saved"
-      expect(page).to have_content "Manage account"
+      expect(page).to have_content "Account settings"
       expect(page).to have_content "@#{new_domain}"
     end
   end

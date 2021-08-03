@@ -21,7 +21,6 @@ RSpec.describe 'Viewing the resources' do
     end
 
     it 'does not let you view resources' do
-      expect(page).to_not have_content 'Training Hub'
       expect(page).to have_content 'You need to finish setting up your assessment'
     end
 

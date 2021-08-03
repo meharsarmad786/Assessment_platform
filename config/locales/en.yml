@@ -143,9 +143,17 @@ en:
       mixed_sex: Mixed sex
       single_sex: Single-sex
   admin_access:
-    banner_title: You are in Admin mode.
-    impersonating_message: "You (%{admin}) are signed in as %{user}"
-    stop_impersonating_user: Stop impersonating this user
+    banner_title:
+      desktop: You are in Admin mode.
+      mobile: Admin
+    impersonating_message: 
+      desktop: "You (%{admin}) are signed in as %{user}"
+      mobile: "Impersonating %{user}"
+    stop_impersonating_user:
+      desktop: Stop impersonating this user
+      mobile: Stop impersonating
     user_signed_in: You cannot visit the Admin page while impersonating a User.
     visit_dashboard : Visit dashboard
     sign_out: Sign out of admin
+    manage_active_surveys: Manage Active Surveys
+    create_new_survey: Create New Survey
