@@ -13,16 +13,6 @@ module QuestionsHelper
     classes
   end
 
-  # Picks the colour for the flag indicator, based on whether a question is marked
-  # as 'Do now' or 'Do next'
-  def flag_colour_for(question)
-    if question.do_now?
-      'red'
-    elsif question.do_next?
-      'orange-dark'
-    end
-  end
-
   def flag_percentages_to_sentence(percentages)
     percentages.map do |row|
       label = t("employee_assessment.groups_of_gender.#{EmployeeAssessment.genders.key(row['gender'].to_i)}")

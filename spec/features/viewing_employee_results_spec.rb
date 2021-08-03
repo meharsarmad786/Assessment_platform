@@ -199,9 +199,9 @@ RSpec.describe 'Viewing employee results', type: :feature do
       end
     end
 
-    context 'for a :do_now question' do
+    context 'for an important question' do
       before do
-        employee_answer.question.update do_now: true
+        employee_answer.question.update important: true
       end
 
       context 'if the answer was bad' do

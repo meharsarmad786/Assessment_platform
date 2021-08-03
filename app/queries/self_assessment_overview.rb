@@ -44,7 +44,7 @@ class SelfAssessmentOverview
       count
   end
 
-  def questions_flagged_as(section, flag_type)
+  def number_of_flagged_questions(section)
     query = <<-SQL.squish
       SELECT DISTINCT question_id
       FROM
@@ -55,7 +55,7 @@ class SelfAssessmentOverview
         JOIN surveys ON sections.survey_id = surveys.id
         JOIN submissions ON answers.submission_id = submissions.id
       WHERE submissions.assessment_id = #{@assessment.id}
-        AND questions.#{flag_type} IS TRUE
+        AND questions.important IS TRUE
         AND sections.id = #{section.id}
         AND surveys.respondent_type = 1
         AND progress_values.chosen_option = (CASE WHEN questions.reverse_score IS TRUE THEN 0 ELSE 2 END)

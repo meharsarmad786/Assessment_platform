@@ -119,7 +119,7 @@ class ImportantQuestions
         /* Only questions where overall percent negative is > a threshold */
         AND percent_negative > #{THRESHOLD}
         /* Only questions deemed worthy of flagging */
-        AND questions.do_now IS TRUE
+        AND questions.important IS TRUE
       ORDER BY percent_negative DESC
     SQL
 

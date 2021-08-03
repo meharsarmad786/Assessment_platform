@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_07_15_093541) do
+ActiveRecord::Schema.define(version: 2021_08_02_122023) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -201,15 +201,14 @@ ActiveRecord::Schema.define(version: 2021_07_15_093541) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.string "options", array: true
-    t.boolean "do_now", default: false, null: false
-    t.boolean "do_next", default: false, null: false
+    t.boolean "important", default: false, null: false
     t.boolean "reverse_score", default: false, null: false
     t.string "resource_one"
     t.string "resource_two"
     t.string "resource_three"
     t.boolean "required", default: true, null: false
-    t.boolean "has_comments", default: true, null: false
     t.integer "parent_question_id"
+    t.boolean "has_comments", default: true, null: false
     t.index ["section_id"], name: "index_questions_on_section_id"
   end
 

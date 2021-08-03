@@ -113,9 +113,9 @@ RSpec.describe 'Filtering self assessment results', type: :feature do
       expect(page).to have_css "#js-test-location_id-#{locations.second.id}"
     end
 
-    context 'with a do now question' do
+    context 'with an important question' do
       before do
-        answer.question.update!(do_now: true)
+        answer.question.update!(important: true)
         answer.answer_value.update!(chosen_option: :no)
       end
 

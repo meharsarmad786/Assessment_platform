@@ -1,4 +1,4 @@
-section_number,section_title,section_lead,duration,survey,organisation_type,number,title,response_type,options,help,reverse_score,do_now,do_next,resource_one,resource_two,resource_three
+section_number,section_title,section_lead,duration,survey,organisation_type,number,title,response_type,options,help,reverse_score,important,do_next,resource_one,resource_two,resource_three
 1,Inclusion & Belonging,Thinking about inclusion & belonging at this setting,3,employee,school,1,I feel like I belong here.,likert,,,,,,5828906,5828786,5828812
 1,Inclusion & Belonging,Thinking about inclusion & belonging at this setting,3,employee,school,2,I am satisfied with my relationships at work.,likert,,,,,,5828906,5828786,5828379
 1,Inclusion & Belonging,Thinking about inclusion & belonging at this setting,3,employee,school,3,I feel I can be my authentic self at work.,likert,,,,,,5828906,5828786,5828379

@@ -6,7 +6,7 @@
         = section.title
 
         .flex
-          = render 'assessments/shared/results/section_flag', do_now: true, count: @important_questions.count_for_section(section)
+          = render 'assessments/shared/results/section_flag', count: @important_questions.count_for_section(section)
 
     .flex.items-center
       = render 'assessments/employee_results/self_assessment_score_circle', score: @self_assessment_overview.combined_score_for(section)
