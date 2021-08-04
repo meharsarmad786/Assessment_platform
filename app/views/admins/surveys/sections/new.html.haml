@@ -1,0 +1,31 @@
+.w-full.mb-5
+  %h1.title.text-xl.md:text-2xl.lg:text-3xl New Section:
+  .bg-white.border.rounded-lg.p-5
+
+    - if @section.errors.any?
+      %p.text-red.text-xl There was an issue saving the section
+      %ul 
+        - @section.errors.each do |e|
+          %li.text-red= e.full_message
+
+    = form_with url: admins_survey_sections_path, model: @section, data: { turbo: false } do |f|
+      %div
+        .field
+          = f.label :title, class: 'text-base md:text-lg font-semibold inline-block my-4'
+          %br/
+          = f.text_field :title, required: true, class: "bg-grey-main-bg border rounded-md h-full w-full py-2 px-1 md:px-4 text-left"
+        .field
+          = f.label :lead, 'Heading for employees', class: 'text-base md:text-lg font-semibold inline-block my-4'
+          %br/
+          = f.text_field :lead, required: true, class: "bg-grey-main-bg border rounded-md h-full w-full py-2 px-1 md:px-4 text-left"
+        .field
+          =f.label :duration, 'Section duration in minutes', class: 'text-base md:text-lg font-semibold inline-block my-4'
+          %br/
+          = f.text_field :duration, required: true, class: "bg-grey-main-bg border rounded-md h-full w-full py-2 px-1 md:px-4 text-left"
+        .field
+          =f.label :number, 'Position', class: 'text-base md:text-lg font-semibold inline-block my-4'
+          %br/
+          = f.text_field :number, required: true, class: "bg-grey-main-bg border rounded-md h-full w-full py-2 px-1 md:px-4 text-left"
+
+      %div.text-right
+        = f.submit 'Save', class: 'button green mt-6'
