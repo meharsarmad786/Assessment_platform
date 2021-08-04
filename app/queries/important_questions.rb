@@ -115,7 +115,7 @@ class ImportantQuestions
         JOIN questions ON questions.id = question_answers.question_id
       WHERE 
         /* Only demographics that meet our reporting threshold */
-        total > #{Rails.configuration.minimum_granularity}
+        total >= #{Rails.configuration.minimum_granularity}
         /* Only questions where overall percent negative is > a threshold */
         AND percent_negative > #{THRESHOLD}
         /* Only questions deemed worthy of flagging */
