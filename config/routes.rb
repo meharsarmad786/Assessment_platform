@@ -123,7 +123,7 @@ Rails.application.routes.draw do
     get '/users', to: 'users#index', as: :users
     resources :otp_secrets, only: [:new, :create]
     resources :surveys, only: [:index, :new, :edit, :create, :update, :show] do
-      resources :sections, only: [:new, :create], module: 'surveys'
+      resources :sections, only: [:new, :create, :edit, :update], module: 'surveys'
     end
     resources :active_surveys, only: [:index]
   end

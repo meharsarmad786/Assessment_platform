@@ -14,7 +14,7 @@
     .bg-grey-light-bg.rounded-lg.shadow-section-questions.p-2.md:py-8.lg:py-10.md:px-5.lg:px-7.mb-2
       .w-full.flex.justify-between.items-center
         .font-bold.text-xl= section.title
-        .button.bg-black.text-white= link_to 'Edit', '#'
+        .button.bg-black.text-white= link_to 'Edit', edit_admins_survey_section_path(@survey, section)
       - section.questions.each do |question|
         .bg-white.rounded-lg.shadow-results.mb-2.md:mx-0.md:my-4.p-5
           .w-full.flex.justify-between.items-center

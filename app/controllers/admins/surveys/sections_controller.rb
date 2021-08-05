@@ -14,12 +14,27 @@ class Admins::Surveys::SectionsController < Admins::BaseController
 
     if @section.save
       flash[:notice] = 'Section was successfully created.'
-      # that's where admins will be able to add questions
       redirect_to admins_survey_path(@survey)
     else
       p params
       flash.now[:alert] = 'Oops, something went wrong. Please try again.'
       render :new
+    end
+  end
+
+  def edit
+    @section = Section.find(params[:id])
+  end
+
+  def update
+    @section = Section.find(params[:id])
+
+    if @section.update(section_params)
+      flash[:notice] = 'Section was successfully updated.'
+      redirect_to admins_survey_path(@survey)
+    else
+      flash.now[:alert] = 'Oops, something went wrong. Please try again.'
+      render :edit
     end
   end
 

@@ -3,6 +3,7 @@ require 'rails_helper'
 RSpec.describe 'Surveys', type: :request do
   let(:admin) { FactoryBot.create :admin }
   let(:survey) { FactoryBot.create :survey, name: 'Name' }
+  let(:section) { FactoryBot.create :section, survey: survey, title: 'Section title' }
 
   before do
     sign_in admin
@@ -73,6 +74,14 @@ RSpec.describe 'Surveys', type: :request do
           expect(response.body).to include('Number has already been taken')
         end
       end
+    end
+  end
+
+  describe 'GET #edit' do
+    it 'finds the right section to edit' do
+      get edit_admins_survey_section_path(survey, section)
+
+      expect(response.body).to include(section.title)
     end
   end
 end
