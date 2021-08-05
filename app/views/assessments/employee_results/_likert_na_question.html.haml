@@ -1,9 +1,13 @@
 .border-t.border-grey.border-solid.px-1.md:px-4.py-3{ data: { target: 'results.question', 'question-number': "#{section.number}.#{question.number}" }, id: "test-question-#{question.id}" }
   .results-question-header.flex.justify-between.items-center
     .flex.items-center
-      = render 'flag',
-              flagged_genders: @indicator_questions_overview.flag_percentages_for(question),
-              question: question
+      .w-5.md:w-6
+        - if @important_questions.includes?(question)
+          = render 'flag', question: question
+        - else
+          -# Spacing
+          .w-5.h-5.md:w-6.md:h-6
+
 
       .ml-1.md:ml-2
         - if question.parent_question.present?

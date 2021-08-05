@@ -76,7 +76,7 @@ class QuestionImporter
           'title', 'response_type', 'help', 'resource_one', 'resource_two', 'resource_three'
         )
 
-        %w(reverse_score do_now do_next).each do |col|
+        %w(reverse_score important).each do |col|
           question[col] = row[col].present?
         end
 

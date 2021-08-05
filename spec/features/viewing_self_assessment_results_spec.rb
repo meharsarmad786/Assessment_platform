@@ -175,9 +175,9 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
           end
         end
 
-        context 'with a "do now" question' do
+        context 'with an important question' do
           before do
-            question.update!(do_now: true)
+            question.update!(important: true)
             answer.answer_value.update!(chosen_option: :no)
           end
 
@@ -199,14 +199,14 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
             answer.submission.update(location: locations.first)
             answer_2.submission.update(location: locations.second, submitted_at: Time.now, assessment: assessment)
             answer_2.answer_value.update!(chosen_option: :yes)
-            answer.question.update!(do_now: true)
+            answer.question.update!(important: true)
             answer.answer_value.update!(chosen_option: :no)
           end
 
           it 'has a tooltip showing the location that gave a bad answer', js: true do
             visit '/'
             click_link 'View full results'
-            find('.expand-button').click
+            find('.js-test-reveal-questions').click
             within "#test-question-#{answer.question.id}" do
               location = locations.first.name
               expect(page).to_not have_text(location)
