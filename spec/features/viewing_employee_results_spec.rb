@@ -219,7 +219,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
           Rails.configuration.minimum_granularity = original_minimum_granularity
         end
 
-        it 'shows a flag', js: true, focus: true do
+        it 'shows a flag', js: true do
           within '.test-flag' do
             expect(page).to have_css('svg')
             expect(page).to have_text(1)
