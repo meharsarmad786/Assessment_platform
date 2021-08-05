@@ -22,7 +22,7 @@ class ColourBar
       text: 'text-green'
     },
     'amber' => {
-      bg: 'bg-orange',
+      bg: 'bg-orange-dark',
       text: 'text-orange-dark'
     },
     'red' => {
