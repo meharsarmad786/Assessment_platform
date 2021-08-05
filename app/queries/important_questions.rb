@@ -188,8 +188,7 @@ class ImportantQuestions
             negative answers for the matching demographic. */
             FULL OUTER JOIN not_negative_answers p ON
               n.question_id = p.question_id AND
-              /* Coalesce NULL so we can join on it; NULL != NULL */
-              #{coalesce_join_clause}
+              #{demographics_join_clause}
             WHERE
               #{excluded_demographics("n")}
               AND #{excluded_demographics("p")}
@@ -210,16 +209,14 @@ class ImportantQuestions
     ActiveRecord::Base.connection.exec_query(sql).map { |r| Result.new(r) }
   end
 
-  # We join negative & non-negative answers together based on the question
-  # & all the demographic answers. However you can't join NULL to NULL because
-  # SQL considers NULL != NULL. So we COALESCE them to a suitable value. This
-  # generates that big JOIN clause, 'cos it's ugly to write out by hand.
-  def coalesce_join_clause
-    ALL_DEMOGRAPHICS.map { |d| coalesce_join_phrase(d) }.join(" AND ")
+  def demographics_join_clause
+    ALL_DEMOGRAPHICS.map { |d| demographic_join_phrase(d) }.join(" AND ")
   end
 
-  def coalesce_join_phrase(demographic)
-    "COALESCE(n.#{demographic}, -1) = COALESCE(p.#{demographic}, -1)"
+  # Note the use of NULL-safe `IS NOT DISTINCT FROM` because we specifically
+  # need to join rows up on NULL values.
+  def demographic_join_phrase(demographic)
+    "n.#{demographic} IS NOT DISTINCT FROM p.#{demographic}"
   end
 
   # Generate the GROUPING SETS clause
