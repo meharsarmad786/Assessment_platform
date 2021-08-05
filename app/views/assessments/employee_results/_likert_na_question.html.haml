@@ -2,7 +2,7 @@
   .results-question-header.flex.justify-between.items-center
     .flex.items-center
       .w-5.md:w-6
-        - if @important_questions.flagged_demographics_for(question).any?
+        - if @important_questions.includes?(question)
           = render 'flag', question: question
         - else
           -# Spacing
