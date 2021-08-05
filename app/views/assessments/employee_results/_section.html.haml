@@ -1,21 +1,18 @@
-.bg-white.rounded-lg.shadow-results.my-4.text-grey-text{ data: { controller: 'results', target: 'results.section' }}
-  .results-section-header.flex.justify-between.items-center.px-1.md:px-4.py-3.font-semibold
-    .flex.items-center
-      = render 'assessments/shared/results/section_number', number: section[:number]
-      %p.mr-3.ml-2.md:mx-3.text-xs.md:text-sm.lg:text-base.leading-tight
-        = section.title
+%div{ data: { controller: 'results', target: 'results.section' }}
+  .bg-grey-main-bg.shadow-sm.my-4.text-grey-text
+    .results-section-header.flex.justify-between.items-center.px-1.md:px-8.py-3.font-semibold
+      .flex.items-center
+        %button{class: 'mr-8', title: "Expand section #{section.number} question scores", aria: { label: "Expand section #{section.number} question scores" }, data: {action: 'click->results#expandDetails' }}
+          = inline_svg_tag('icons/chevron.svg', class: 'fill-current text-grey-2 w-4')
 
-        .flex
-          = render 'assessments/shared/results/section_flag', count: @important_questions.count_for_section(section)
+        = render 'assessments/shared/results/section_number', number: section[:number]
+        %p.text-grey-cta.font-normal.antialiased.text-xl.mr-7
+          = section.title
 
-    .flex.items-center
-      = render 'assessments/employee_results/self_assessment_score_circle', score: @self_assessment_overview.combined_score_for(section)
+        = render 'assessments/shared/results/section_flag', count: @important_questions.count_for_section(section), number: section.number
 
       %div{ id: "test-section-number-#{section.id}" }
         = render 'assessments/employee_results/score_bar/section', colour_bar: ColourBar.with_answers(@aggregated_answers).for_section(section)
-
-      %button.js-test-reveal-questions.expand-button.ml-1.md:ml-6.lg:ml-10.w-4.md:w-6.text-grey-light{ title: "Expand section #{section.number} question scores", aria: { label: "Expand section #{section.number} question scores" }, data: {action: 'click->results#expandDetails' } }
-        = inline_svg_tag('icons/arrow-down.svg', class: 'w-4 h-4 md:w-6 md:h-6 fill-current')
 
   .hidden{ data: { target: 'results.details' }}
     %turbo-frame{ id: "section_responses", src: section_assessment_employee_results_path(@assessment, section, filterable_attr_params) }

@@ -6,6 +6,7 @@ class EmployeeAssessments::SectionsController < ApplicationController
     :ensure_assessment_launched!
 
   def show
+    render plain: '' and return
     @organisation = @submission.assessment.organisation
 
     # Fetch all the employee assessment sections, and for each one determine

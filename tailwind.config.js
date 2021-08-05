@@ -52,12 +52,12 @@ module.exports = {
           '5': '#E5E7EB'
         },
         red: {
-          DEFAULT: '#f9423a',
+          DEFAULT: '#FF3B30',
           'score': '#f9423a'
         },
         orange: {
           'light': '#fba54b',
-          'dark': '#ff8301',
+          'dark': '#ff9500',
           'score': '#ff8200'
         },
         yellow: {

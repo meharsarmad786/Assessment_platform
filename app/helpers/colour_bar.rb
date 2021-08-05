@@ -11,6 +11,27 @@ class ColourBar
     very_negative: { normal: 0, reverse: 4 }
   }.freeze
 
+  # Full class names needed for Tailwind JIT to pick them up
+  CLASS_MAP = {
+    'grey' => {
+      bg: 'bg-grey',
+      text: 'text-grey'
+    },
+    'green' => {
+      bg: 'bg-green',
+      text: 'text-green'
+    },
+    'amber' => {
+      bg: 'bg-orange',
+      text: 'text-orange-dark'
+    },
+    'red' => {
+      bg: 'bg-red',
+      text: 'text-red'
+    }
+  }
+
+
   # Initializes the ColourBar with a collection of AggregatedAnswers
   def self.with_answers(aggregated_answers)
     self.new(aggregated_answers)
