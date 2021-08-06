@@ -50,7 +50,7 @@ RSpec.describe 'Surveys', type: :request do
           survey_id: survey.id,
           commit: 'Save'
         }
-        p response.body
+
         expect(response.body).to include('Title can&#39;t be blank')
         expect(response.body).to include('Lead can&#39;t be blank')
         expect(response.body).to include('Duration is not a number')
