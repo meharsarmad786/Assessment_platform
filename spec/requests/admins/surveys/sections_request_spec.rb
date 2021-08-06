@@ -3,7 +3,7 @@ require 'rails_helper'
 RSpec.describe 'Surveys', type: :request do
   let(:admin) { FactoryBot.create :admin }
   let(:survey) { FactoryBot.create :survey, name: 'Name' }
-  let(:section) { FactoryBot.create :section, survey: survey, title: 'Section title' }
+  let(:section_for_edit) { FactoryBot.create :section, survey: survey, title: 'Section title' }
 
   before do
     sign_in admin
@@ -57,9 +57,9 @@ RSpec.describe 'Surveys', type: :request do
         expect(response.body).to include('Number is not a number')
       end
 
-      describe 'with an already existing section with number = 1' do
-        let!(:section) { FactoryBot.create :section, survey: survey }
-        it 'fails to create new survey without a lead' do
+      context 'with an already existing section' do
+        let!(:section) { FactoryBot.create :section, survey: survey, number: 1 }
+        it 'fails to create a new section with the same number' do
           post admins_survey_sections_path(survey), :params => { 
             section: {
               title: 'Section 001',
@@ -79,9 +79,33 @@ RSpec.describe 'Surveys', type: :request do
 
   describe 'GET #edit' do
     it 'finds the right section to edit' do
-      get edit_admins_survey_section_path(survey, section)
+      get edit_admins_survey_section_path(survey, section_for_edit)
 
-      expect(response.body).to include(section.title)
+      expect(response.body).to include(section_for_edit.title)
+    end
+  end
+
+  describe 'PATCH #update' do
+    context 'when given right params' do
+      it 'saves and updates the section' do
+        patch admins_survey_section_path(survey, section_for_edit), params: {
+          section: {title: 'New Name'}
+        }
+
+        section_for_edit.reload
+        expect(section_for_edit.title).to eq('New Name')
+      end
+
+      context 'when given wrong params' do
+        it 'does not update title if given blank' do
+          patch admins_survey_section_path(survey, section_for_edit), params: {
+            section: {title: ''}
+          }
+
+          section_for_edit.reload
+          expect(section_for_edit.title).to eq('Section title')
+        end
+      end
     end
   end
 end
