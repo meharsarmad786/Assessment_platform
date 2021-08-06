@@ -2,7 +2,7 @@
   .bg-grey-main-bg.shadow-sm.my-4.text-grey-text
     .results-section-header.flex.justify-between.items-center.px-1.md:px-8.py-3.font-semibold
       .flex.items-center
-        %button{class: 'mr-8', title: "Expand section #{section.number} question scores", aria: { label: "Expand section #{section.number} question scores" }, data: {action: 'click->results#expandDetails' }}
+        %button{class: 'transform section-arrow mr-8', title: "Expand section #{section.number} question scores", aria: { label: "Expand section #{section.number} question scores" }, data: {action: 'click->results#expandDetails' }}
           = inline_svg_tag('icons/chevron.svg', class: 'fill-current text-grey-2 w-4')
 
         = render 'assessments/shared/results/section_number', number: section[:number]
@@ -12,7 +12,7 @@
         = render 'assessments/shared/results/section_flag', count: @important_questions.count_for_section(section), number: section.number
 
       %div{ id: "test-section-number-#{section.id}" }
-        = render 'assessments/employee_results/score_bar/section', colour_bar: ColourBar.with_answers(@aggregated_answers).for_section(section)
+        = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar.with_answers(@aggregated_answers).for_section(section)
 
   .hidden{ data: { target: 'results.details' }}
     %turbo-frame{ id: "section_responses", src: section_assessment_employee_results_path(@assessment, section, filterable_attr_params) }

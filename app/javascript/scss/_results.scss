@@ -2,18 +2,9 @@
 
   // Modifier for expanded results sections
   .section-expanded {
-    .results-section-header {
-      @apply text-black;
 
-      .section-number {
-        @apply bg-black;
-      }
-
-      .expand-button {
-        // Flip the arrow
-        transform: scaleY(-1);
-        @apply text-black;
-      }
+    .section-arrow {
+      @apply rotate-90;
     }
 
     // Modifier for expanded results of a question

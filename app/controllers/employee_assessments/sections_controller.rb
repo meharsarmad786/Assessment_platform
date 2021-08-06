@@ -6,7 +6,7 @@ class EmployeeAssessments::SectionsController < ApplicationController
     :ensure_assessment_launched!
 
   def show
-    render plain: '' and return
+    render plain: '' and return unless params[:number] == '1'
     @organisation = @submission.assessment.organisation
 
     # Fetch all the employee assessment sections, and for each one determine

@@ -20,7 +20,7 @@
 
     .flex.items-center
       .test-scores.flex.justify-between
-        = render 'assessments/employee_results/score_bar/question_overview', colour_bar: ColourBar.with_answers(@aggregated_answers).for_question(question)
+        = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar.with_answers(@aggregated_answers).for_question(question)
 
       .expand-button.md:ml-4.lg:ml-8.md:-mr-1
         %button.js-test-reveal-question-details.w-4.h-4.md:w-8.md:h-8.text-grey-light.rounded-full.border-solid.md:border-2.flex.items-center.justify-center.ml-1{ title: "Expand question #{section.number}.#{question.number} score", aria: { label: "Expand question #{section.number}.#{question.number} score" }, data: {action: 'click->results#expandQuestionDetails', 'question-number': "#{section.number}.#{question.number}" } }
@@ -29,7 +29,6 @@
 .hidden.px-1.md:px-4.pb-4{ data: { target: 'results.questionDetails', 'question-number': "#{section.number}.#{question.number}" }}
   .py-1.px-2.md:px-8.lg:px-10.bg-grey-light-bg.rounded-lg.shadow-inner-lg
     .my-3.md:my-4.md:mb-6.lg:mt-6.lg:mb-8
-      = render 'assessments/employee_results/score_bar/question_details', colour_bar: ColourBar.with_answers(@aggregated_answers).for_question(question)
 
     - if question.has_recommended_resources?
       .my-3.md:my-4.lg:my-6

@@ -5,7 +5,7 @@ module.exports = {
       './app/views/**/*.html.{haml,erb}',
       './app/helpers/**/*.rb',
       './app/assets/javascripts/**/*.js',
-      './app/javascript/**/*.js'
+      './app/javascript/**/*.{js,scss}',
     ],
     options: {
       // Modified extractor for HAML as per
