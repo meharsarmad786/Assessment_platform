@@ -24,7 +24,7 @@ class ResourcesController < ApplicationController
                                     'owner to view resources'
     end
 
-    if !@organisation.membership_active?
+    if @organisation.membership_active?
       redirect_to root_path, alert: 'You must have an active membership to '\
       'view resources'
     end

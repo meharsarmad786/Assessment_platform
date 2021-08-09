@@ -40,6 +40,6 @@ class Organisation < ApplicationRecord
   end
 
   def membership_active?
-    return false if self.membership_active_from > 1.year.ago
+    return self.membership_active_from < 1.year.ago
   end
 end
