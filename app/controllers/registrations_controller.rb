@@ -64,7 +64,6 @@ class RegistrationsController < Devise::RegistrationsController
         membership_active_from: Date.today)
 
       @organisation.save!
-      MembershipWorker.perform_in(1.year.from_now, @organisation)
 
       # Get the current two active surveys.
       active_employee_survey = ActiveSurvey.find_by(respondent_type: :employee, organisation_type: @organisation.organisation_type)
