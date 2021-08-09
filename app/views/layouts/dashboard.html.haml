@@ -6,11 +6,11 @@
   = render 'application/sign_in_out_button'
 
 - content_for :content do
+  - if @organisation && !@organisation.membership_active?
+    = render 'dashboard/widgets/renew_membership'
+
   %div
     %h1.title.text-3xl Your Dashboard
-    - if @show_renew_membership_banner
-      = link_to renew_membership_path(@organisation.id), class: 'button shadow-emboss-light-bg' do
-        Renew Membership
 
   .grid.md:grid-cols-2.gap-6.lg:gap-8.mt-6
     = yield

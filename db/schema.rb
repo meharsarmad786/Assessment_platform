@@ -183,7 +183,6 @@ ActiveRecord::Schema.define(version: 2021_07_27_145854) do
     t.string "cluster_chain_or_mat"
     t.integer "student_body_makeup"
     t.string "permitted_domains", null: false
-    t.boolean "membership_active", default: true, null: false
     t.datetime "membership_active_from"
     t.index ["owner_id"], name: "index_organisations_on_owner_id"
   end

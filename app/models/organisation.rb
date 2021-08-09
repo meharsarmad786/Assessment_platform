@@ -38,4 +38,8 @@ class Organisation < ApplicationRecord
   def permitted_domains_array
     permitted_domains.split(',').map(&:strip)
   end
+
+  def membership_active?
+    return false if self.membership_active_from > 1.year.ago
+  end
 end

@@ -49,7 +49,6 @@ namespace :user do
       name: organisation_name,
       organisation_type: organisation_type.to_i,
       permitted_domains: parsed_email.domain,
-      membership_active: true,
       membership_active_from: Date.today)
 
     if organisation.save

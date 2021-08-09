@@ -61,7 +61,6 @@ class RegistrationsController < Devise::RegistrationsController
         name: params[:organisation_name],
         organisation_type: params[:organisation_type],
         permitted_domains: parsed_email.domain,
-        membership_active: true,
         membership_active_from: Date.today)
 
       @organisation.save!
