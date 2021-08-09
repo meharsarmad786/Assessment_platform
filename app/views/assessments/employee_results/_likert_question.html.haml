@@ -1,16 +1,20 @@
-.bg-grey-main-bg.py-2.5.my-4{ data: { target: 'results.question', 'question-number': "#{section.number}.#{question.number}" }, id: "test-question-#{question.id}" }
+.bg-grey-main-bg.py-2.5.my-4.pl-6.pr-8{ data: { target: 'results.question', 'question-number': "#{section.number}.#{question.number}" }, id: "test-question-#{question.id}" }
   .flex.justify-between.items-center
     .results-question-header.flex.justify-start.items-center
-      %button.js-test-reveal-question-details.transform.question-arrow.ml-6.mr-5{ title: "Expand question #{section.number}.#{question.number} score", data: {action: 'click->results#expandQuestionDetails', 'question-number': "#{section.number}.#{question.number}" } }
+      %button.js-test-reveal-question-details.transform.question-arrow.mr-5.flex-none{ title: "Expand question #{section.number}.#{question.number} score", data: {action: 'click->results#expandQuestionDetails', 'question-number': "#{section.number}.#{question.number}" } }
         = inline_svg_tag('icons/chevron.svg', class: 'fill-current text-grey-2 w-4')
 
-      = inline_svg_tag('icons/star-empty.svg', class: 'h-4 mr-5')
+      = inline_svg_tag('icons/star-empty.svg', class: 'h-4 mr-5 flex-none')
 
-      .w-16.tracking-wider.text-grey-2
+      .w-16.tracking-wider.text-grey-2.font-normal.text-lg.flex-none
         = render 'assessments/shared/results/question_number', section_number: section.number, question: question
 
-      %div{class: 'w-[456px]'}
-        = question.title
+      .mr-8.flex.items-center.justify-start
+        %div
+          = question.title
+
+        - if @important_questions.includes?(question) 
+          = render 'flag'
 
     .test-scores.flex.justify-between
       = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar.with_answers(@aggregated_answers).for_question(question)
