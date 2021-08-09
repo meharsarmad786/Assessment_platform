@@ -2,10 +2,8 @@
   .ml-8
     -# Render all the likert questions first.
     - @section.questions.where(parent_question_id: nil).order(number: :asc).each do |question|
-      -if question.likert?
+      -if question.likert? || question.likert_na?
         = render 'likert_question', question: question, section: @section
-      -if question.likert_na?
-        = render 'likert_na_question', question: question, section: @section
 
     -# Then the tickbox questions all grouped up.
     - if @section.questions.where(parent_question_id: nil).tick.any?

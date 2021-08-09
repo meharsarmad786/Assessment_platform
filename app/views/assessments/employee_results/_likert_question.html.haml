@@ -1,28 +1,20 @@
-.border-t.border-grey.border-solid.px-1.md:px-4.py-3{ data: { target: 'results.question', 'question-number': "#{section.number}.#{question.number}" }, id: "test-question-#{question.id}" }
-  .results-question-header.flex.justify-between.items-center
-    .flex.items-center
-      - if @important_questions.includes?(question)
-        = render 'flag', question: question
-      - else
-        -# Spacing
-        .w-5.h-5.md:w-6.md:h-6
+.bg-grey-main-bg.py-2.5.my-4{ data: { target: 'results.question', 'question-number': "#{section.number}.#{question.number}" }, id: "test-question-#{question.id}" }
+  .flex.justify-between.items-center
+    .results-question-header.flex.justify-start.items-center
+      %button.js-test-reveal-question-details.transform.question-arrow.ml-6.mr-5{ title: "Expand question #{section.number}.#{question.number} score", data: {action: 'click->results#expandQuestionDetails', 'question-number': "#{section.number}.#{question.number}" } }
+        = inline_svg_tag('icons/chevron.svg', class: 'fill-current text-grey-2 w-4')
 
-      .ml-1.md:ml-2
-        - if question.parent_question.present?
-          = render 'assessments/shared/results/child_question_number', section_number: section.number, parent_question_number: question.parent_question.number, child_question_number: question.number
-        -else
-          = render 'assessments/shared/results/question_number', section_number: section.number, question_number: question.number
+      = inline_svg_tag('icons/star-empty.svg', class: 'h-4 mr-5')
 
-      %p.question-title.mx-2.md:mx-3.md:mr-8.text-xs.md:text-sm.lg:text-base.leading-tight
+      .w-16.tracking-wider.text-grey-2
+        = render 'assessments/shared/results/question_number', section_number: section.number, question: question
+
+      %div{class: 'w-[456px]'}
         = question.title
 
-    .flex.items-center
-      .test-scores.flex.justify-between
-        = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar.with_answers(@aggregated_answers).for_question(question)
+    .test-scores.flex.justify-between
+      = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar.with_answers(@aggregated_answers).for_question(question)
 
-      .expand-button.md:ml-4.lg:ml-8.md:-mr-1
-        %button.js-test-reveal-question-details.w-4.h-4.md:w-8.md:h-8.text-grey-light.rounded-full.border-solid.md:border-2.flex.items-center.justify-center.ml-1{ title: "Expand question #{section.number}.#{question.number} score", aria: { label: "Expand question #{section.number}.#{question.number} score" }, data: {action: 'click->results#expandQuestionDetails', 'question-number': "#{section.number}.#{question.number}" } }
-          = inline_svg_tag('icons/arrow-down.svg', class: 'w-4 h-4 md:w-4 md:h-4 fill-current')
 
 .hidden.px-1.md:px-4.pb-4{ data: { target: 'results.questionDetails', 'question-number': "#{section.number}.#{question.number}" }}
   .py-1.px-2.md:px-8.lg:px-10.bg-grey-light-bg.rounded-lg.shadow-inner-lg

@@ -34,7 +34,7 @@ class ColourBar
 
   # Initializes the ColourBar with a collection of AggregatedAnswers
   def self.with_answers(aggregated_answers)
-    self.new(aggregated_answers)
+    new(aggregated_answers)
   end
 
   # This method is needed if the colour bar is for a section.
@@ -43,7 +43,7 @@ class ColourBar
     @agg_answers_and_questions = @aggregated_answers
       .joins(:question)
       .where(questions: {section_id: section.id})
-    return self
+    self
   end
 
   # This method is needed if the colour bar is for a question.
@@ -52,7 +52,12 @@ class ColourBar
     @agg_answers_and_questions = @aggregated_answers
       .joins(:question)
       .where(question_id: question.id)
-    return self
+    self
+  end
+
+  # Returns which colours are present
+  def colours
+    %w(grey green amber red).reject { |colour| send("#{colour}_score").zero? }
   end
 
   # Returns the percentage score of the red (negative) answers, rounded to the
@@ -133,6 +138,7 @@ class ColourBar
   end
 
   private
+
   # I've tucked this down here to encourage the use of `.with_answers()`
   def initialize(aggregated_answers)
     @aggregated_answers = aggregated_answers
