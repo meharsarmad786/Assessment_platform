@@ -5,7 +5,7 @@ class MembershipWorker
     if organisation.membership_active_from >= 1.year.from_now
       return
     else
-      organisation..update!(membership_active: false)
+      organisation.update!(membership_active: false)
     end
   end
 end

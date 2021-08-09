@@ -28,10 +28,6 @@ class MembershipsController < ApplicationController
   def renew
     @organisation = Organisation.find_by(id: params[:organisation_id])
 
-    # In case someone tries to sign up by visiting 'memberships/new', take them
-    # back to the start. They have to choose what type of organisation they want
-    # to sign up for!
-
     if @organisation.organisation_type == 'school'
       @price = Rails.configuration.fixed_school_price / 100
       render 'renew_school'
@@ -42,8 +38,7 @@ class MembershipsController < ApplicationController
     end
   end
 
-  # This create doesn't actually create anything. It takes the
-  # num_of_respondents and passes it to sign up view (Registrations#new).
+
   def create
     respondents_string = params[:num_of_respondents]
     respondent_type = params[:organisation_type] == 'school' ? 'staff' : 'employees' ;
@@ -64,8 +59,6 @@ class MembershipsController < ApplicationController
     redirect_to new_user_registration_path(num_of_respondents: respondents, organisation_type: params[:organisation_type])
   end
 
-  # This create doesn't actually create anything. It takes the
-  # num_of_respondents and passes it to sign up view (Registrations#new).
   def renew_create
     @organisation = Organisation.find_by(id: params[:organisation_id])
 
