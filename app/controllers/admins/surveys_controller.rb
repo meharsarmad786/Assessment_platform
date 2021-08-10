@@ -1,6 +1,7 @@
 class Admins::SurveysController < Admins::BaseController
   before_action :authenticate_admin!
   before_action :authenticate_with_otp!
+  before_action :validate_survey!, only: :update
 
   layout "admins"
 
@@ -58,5 +59,14 @@ class Admins::SurveysController < Admins::BaseController
 
   def survey_params
     params.require(:survey).permit(:name, :organisation_type, :respondent_type)
+  end
+
+  def validate_survey!
+    @survey = Survey.find(params[:id])
+
+    if params[:commit] == 'Publish' && !@survey.questions.present?
+      redirect_to edit_admins_survey_path(@survey), flash: {alert: "Please add sections and questions to the survey before it is published."}
+      return
+    end
   end
 end
