@@ -60,4 +60,8 @@ class Organisation < ApplicationRecord
   def membership_active?
     return membership_active_until < Date.today
   end
+
+  def membership_about_to_expire?
+    return membership_active_until < 8.weeks.from_now
+  end
 end
