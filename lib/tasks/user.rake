@@ -49,7 +49,7 @@ namespace :user do
       name: organisation_name,
       organisation_type: organisation_type.to_i,
       permitted_domains: parsed_email.domain,
-      membership_active_from: Date.today)
+      membership_active_until: 1.year.from_now)
 
     if organisation.save
       puts "\nOrganisation created."

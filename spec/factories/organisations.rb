@@ -5,7 +5,7 @@ FactoryBot.define do
     name { FFaker::Company.name }
     organisation_type { :business }
     permitted_domains { FFaker::Internet.domain_name }
-    membership_active_from { Date.today }
+    membership_active_until { 1.year.from_now }
 
     trait :school do
       organisation_type { :school }
