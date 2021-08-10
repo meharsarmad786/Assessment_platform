@@ -20,7 +20,7 @@ class Admins::SurveysController < Admins::BaseController
 
     if @survey.save
       flash[:notice] = 'Survey was successfully created.'
-      redirect_to edit_admins_survey_path(@survey)
+      redirect_to admins_survey_path(@survey)
     else
       flash.now[:alert] = 'Oops, something went wrong. Please try again.'
       render :new
