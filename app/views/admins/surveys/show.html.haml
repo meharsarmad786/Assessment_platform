@@ -1,0 +1,34 @@
+.w-full.mb-5.flex.justify-between.items-start
+  .flex.flex-col
+    %h1.title.text-xl.md:text-2xl.lg:text-3xl= @survey.name
+    .text-sm.md:text-lg.font-normal.inline-block.my-4
+      = survey_type_display_name(@survey.organisation_type)
+      .inline /
+      = survey_type_display_name(@survey.respondent_type)
+      .inline /
+      = @survey.draft ? "Draft" : "Published"
+  .button.bg-black.text-white= link_to 'Edit', edit_admins_survey_path(@survey)
+
+.w-full.bg-white.border.rounded-lg.shadow-results.mb-2.md:mx-0.md:my-4.p-5
+  - @survey.sections.each do |section|
+    .bg-grey-light-bg.rounded-lg.shadow-section-questions.p-2.md:py-8.lg:py-10.md:px-5.lg:px-7.mb-2
+      .w-full.flex.justify-between.items-center
+        .font-bold.text-xl= section.title
+        .button.bg-black.text-white= link_to 'Edit', edit_admins_survey_section_path(@survey, section)
+      - section.questions.each do |question|
+        .bg-white.rounded-lg.shadow-results.mb-2.md:mx-0.md:my-4.p-5
+          .w-full.flex.justify-between.items-center
+            .font-medium.leading-tight.text-sm.md:text-base.mr-2.md:mr-4= question.title
+            .button.bg-black.text-white= link_to 'Edit', '#'
+      - if @survey.draft?
+        .text-right
+          .button.bg-green.text-white.mt-6= link_to 'Add new question', '#'
+
+  - if @survey.sections.empty?
+    .flex.justify-between.items-center
+      .text-sm.md:text-lg.font-normal.inline-block.my-4 Your survey currently has no sections.
+      - if @survey.draft?
+        .button.bg-green.text-white= link_to 'Add new section', new_admins_survey_section_path(@survey)
+  - elsif @survey.draft?
+    .text-right
+      .button.bg-green.text-white.mt-6= link_to 'Add new section', new_admins_survey_section_path(@survey)

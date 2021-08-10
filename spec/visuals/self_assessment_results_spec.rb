@@ -20,7 +20,7 @@ RSpec.describe 'Self assessment results', :js, :visual, type: :feature do
     tick_answer.question.section.update(survey: assessment.representative_survey)
 
     # Add a flag
-    question.update!(do_now: true)
+    question.update!(important: true)
     answer.answer_value.update!(chosen_option: :no)
 
     # Add a resource

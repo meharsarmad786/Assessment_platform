@@ -1,14 +1,35 @@
-%header.bg-white.shadow-header.py-6.md:py-5.lg:py-6.md:px-4.fixed.w-full.z-20
-  .container.flex.justify-between.items-center
-    .flex
-      .mr-3.md:mr-8
-        = link_to root_path do
-          = image_tag 'gec-logo.png', alt: 'GEC', class: 'h-12 md:h-14 lg:h-20'
-      - if content_for? :page_title
-        .self-end
-          %h1.text-sm.md:text-xl.lg:text-2xl.font-bold.leading-none.capitalize.w-28.md:w-40.lg:w-48
-            = yield(:page_title)
+.bg-white.shadow
+  .container.flex.justify-between.items-center.items-stretch
+    = link_to root_path do
+      = image_tag 'gec-logo.png', alt: 'GEC', class: 'h-12 lg:h-14 my-5'
 
-    - if content_for? :page_header_right
-      %div
-        = yield :page_header_right
+    -# Desktop centre links
+    .hidden.lg:flex.gap-8.font-semibold.antialiased.items-stretch
+      - if @show_employee_results_link
+        = render 'application/header_link', text: 'Employee results', path: assessment_employee_results_path(current_user.organisation.most_recent_employee_assessment)
+      - if @show_self_assessment_results_link
+        = render 'application/header_link', text: 'Self-assessment results', path: assessment_self_assessment_results_path(current_user.organisation.most_recent_self_assessment)
+      - if @show_action_plan_link
+        -# Hidden whilst we don't have an action plan.
+        =# render 'application/header_link', text: 'Action Plan', path: '#'
+      - if @show_training_hub_link
+        = render 'application/header_link', text: 'Training Hub', path: resources_path
+
+    -# Desktop RHS icons
+    .hidden.lg:flex.gap-6.my-5.items-center
+      - if user_signed_in?
+        = link_to edit_user_registration_path, title: 'My account', aria: {label: 'My account'} do
+          = inline_svg_tag 'icons/profile.svg'
+        = link_to destroy_user_session_path, method: :delete, title: 'Sign out', aria: {label: 'Sign out'} do
+          = inline_svg_tag 'icons/log-out.svg'
+      - else
+        .flex.flex-col.justify-center
+          = link_to 'Sign in', new_user_session_path
+
+    -# Mobile burger
+    .lg:hidden.flex.items-stretch
+      %a.w-14.flex.justify-center.items-center{title: 'Open menu', aria: {label: 'Open menu'}, href: '#', data: {action: 'click->mobile-navigation#toggle'}}
+        %span{data: {mobile_navigation_target: 'openIcon'}}
+          = inline_svg_tag 'icons/burger.svg'
+        %span.hidden{data: {mobile_navigation_target: 'closeIcon'}}
+          = inline_svg_tag 'icons/close.svg'

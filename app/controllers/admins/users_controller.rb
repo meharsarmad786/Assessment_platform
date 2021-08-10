@@ -11,7 +11,7 @@ class Admins::UsersController < Admins::BaseController
       redirect_to root_path
     end
 
-    @users = User.all
+    @users = User.all.order(created_at: :desc)
 
     if params[:q].present?
       @users = @users.where("email LIKE ?", "%#{params[:q]}%")

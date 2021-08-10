@@ -1,10 +1,10 @@
-- content_for :page_header_right do
-  = link_to 'View Users', admins_users_path, class: 'button bg-black text-white my-0 mx-2'
-  = link_to 'View Surveys', admins_surveys_path, class: 'button bg-black text-white my-0 mx-2'
-  = link_to t('admin_access.sign_out'), destroy_admin_session_path, method: :delete, class: 'button bg-black text-white my-0 mx-2'
-
-
 - content_for :content do
+  .bg-white.shadow.mb-10.-mt-7
+    .container.flex.justify-center.items-center.items-stretch
+      = render 'application/admin_link', text: 'View Users', path: admins_users_path
+      = render 'application/admin_link', text: 'View Surveys', path: admins_surveys_path
+      = render 'application/admin_link', text: t('admin_access.sign_out'), path: destroy_admin_session_path, link_to_args: {method: :delete}
+
   = yield
 
 = render template: "layouts/application"

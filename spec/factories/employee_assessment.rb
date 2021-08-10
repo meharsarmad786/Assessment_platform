@@ -1,6 +1,14 @@
 FactoryBot.define do
   factory :employee_assessment do
     employee
+    sex { 0 }
+    gender { 0 }
+    sexuality { 0 }
+    religion { 0 }
+    parental_status { 0 }
+    disability { 0 }
+    belief_in_equal_opportunities { 0 }
+    ethnic_group { 0 }
 
     after :create do |employee_assessment|
       create :assessment, organisation: employee_assessment.employee.organisation

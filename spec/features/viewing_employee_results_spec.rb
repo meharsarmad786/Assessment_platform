@@ -199,9 +199,40 @@ RSpec.describe 'Viewing employee results', type: :feature do
       end
     end
 
-    context 'for a :do_now question' do
+    context 'for an important question' do
       before do
-        employee_answer.question.update do_now: true
+        employee_answer.question.update! important: true
+      end
+
+      context 'if we have a minimum threshold hiding demographic results, but overall score was bad' do
+        let!(:original_minimum_granularity) { Rails.configuration.minimum_granularity }
+        before do
+          employee_answer.answer_value.update! chosen_option: 0
+          employee_answer2.answer_value.update! chosen_option: 0
+
+          Rails.configuration.minimum_granularity = 6
+          close_assessment!
+          visit "/assessments/#{assessment.id}/employee_results"
+        end
+
+        after do
+          Rails.configuration.minimum_granularity = original_minimum_granularity
+        end
+
+        it 'shows a flag', js: true do
+          within '.test-flag' do
+            expect(page).to have_css('svg')
+            expect(page).to have_text(1)
+          end
+          # Expand the section
+          click_on "Expand section #{employee_answer.question.section.number} question scores"
+          # Check for the flag & tooltip
+          within "#test-question-#{employee_answer.question.id}" do
+            expect(page).to_not have_text(I18n.t('assessments.employee_results.flag.tooltip'))
+            find("[data-target='tooltip.trigger']").click
+            expect(page).to have_text(I18n.t('assessments.employee_results.flag.tooltip'))
+          end
+        end
       end
 
       context 'if the answer was bad' do
@@ -224,9 +255,9 @@ RSpec.describe 'Viewing employee results', type: :feature do
             click_on "Expand section #{employee_answer.question.section.number} question scores"
             # Check for the flag & tooltip
             within "#test-question-#{employee_answer.question.id}" do
-              expect(page).to_not have_text("gave a negative response")
+              expect(page).to_not have_text(I18n.t('assessments.employee_results.flag.tooltip'))
               find("[data-target='tooltip.trigger']").click
-              expect(page).to have_text("gave a negative response")
+              expect(page).to have_text(I18n.t('assessments.employee_results.flag.tooltip'))
             end
           end
         end
@@ -251,9 +282,9 @@ RSpec.describe 'Viewing employee results', type: :feature do
             click_on "Expand section #{employee_answer.question.section.number} question scores"
             # Check for the flag & tooltip
             within "#test-question-#{employee_answer.question.id}" do
-              expect(page).to_not have_text("gave a negative response")
+              expect(page).to_not have_text(I18n.t('assessments.employee_results.flag.tooltip'))
               find("[data-target='tooltip.trigger']").click
-              expect(page).to have_text("gave a negative response")
+              expect(page).to have_text(I18n.t('assessments.employee_results.flag.tooltip'))
             end
           end
         end

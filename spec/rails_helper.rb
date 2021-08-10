@@ -69,6 +69,7 @@ RSpec.configure do |config|
 
   # Help us, Devise!
   config.include Devise::Test::IntegrationHelpers, type: :feature
+  config.include Devise::Test::IntegrationHelpers, type: :request
   config.include Devise::Test::ControllerHelpers, type: :controller
 
   # So we can just do create() and build()
