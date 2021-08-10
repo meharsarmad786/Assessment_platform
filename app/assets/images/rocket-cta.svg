@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="196px" height="180px" viewBox="0 0 98 90" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 51.3 (57544) - http://www.bohemiancoding.com/sketch -->
+    <title>space-science-astronomy / rocket-launch</title>
+    <desc>Created with Sketch.</desc>
+    <defs>
+        <circle id="path-1" cx="52.5" cy="42" r="3"></circle>
+        <circle id="path-2" cx="45.5" cy="42" r="3"></circle>
+        <circle id="path-3" cx="93" cy="86" r="3"></circle>
+        <circle id="path-4" cx="5" cy="86" r="3"></circle>
+    </defs>
+    <g id="Symbols" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="14" transform="translate(-24.000000, -29.000000)">
+            <g id="space-science-astronomy-/-rocket-launch" transform="translate(25.000000, 29.000000)">
+                <polyline id="Path-190" stroke="#777777" stroke-linecap="round" stroke-linejoin="round" points="41.9912828 62.0085851 45.7361856 60.5168824 52.5 60.5168824 56.3530102 62.0085851"></polyline>
+                <path d="M42.0117536,61.9493663 C42.0117536,53.5824956 42.0117536,48.7200194 42.0117536,47.3619376 C42.0117536,45.3248148 44.4920624,42.0696095 45.7129405,42.0696095" id="Path-191" stroke="#777777" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M45.7919957,60.5411259 C45.7919957,27.18494 45.7919957,9.88867554 45.7919957,8.65233248 C45.7919957,6.79781789 48.5657203,1.14872602e-13 49.0937841,1.13686838e-13" id="Path-192" stroke="#777777" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M52.8214205,61.9739101 C52.8214205,53.5546787 52.8214205,48.6660221 52.8214205,47.3079403 C52.8214205,45.2708176 55.3125847,42.1969303 56.3180676,42.1969303" id="Path-191" stroke="#777777" stroke-linecap="round" stroke-linejoin="round" transform="translate(54.569744, 52.085420) scale(-1, 1) translate(-54.569744, -52.085420) "></path>
+                <path d="M49.0700058,60.5411259 C49.0700058,27.18494 49.0700058,9.88867554 49.0700058,8.65233248 C49.0700058,6.79781789 51.8437305,1.14872602e-13 52.3717943,1.13686838e-13" id="Path-192" stroke="#777777" stroke-linecap="round" stroke-linejoin="round" transform="translate(50.720900, 30.270563) scale(-1, 1) translate(-50.720900, -30.270563) "></path>
+                <path d="M46.008501,8.34464339 L51.8888348,8.34464339" id="Path-193" stroke="#777777" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M45.8383503,11.5432895 L51.8888348,11.5432895" id="Path-193-Copy" stroke="#777777" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M46.7174996,62.4707825 L46.7174996,68.9594431" id="Path-194" stroke="#777777" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M51.8043209,62.4662502 L51.8043209,69.2430507" id="Path-195" stroke="#777777" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M45.6032894,71.455462 C44.2979829,71.455462 43.0391125,72.3339872 42.6509831,73.7187447 C41.34004,73.3644357 39.9480352,74.285639 39.6253993,75.5227678 C39.3027635,76.7598966 40.1987357,78.2265209 41.2801832,78.4986946" id="Path-196" stroke="#777777" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M57.7937655,71.455462 C56.4884591,71.455462 55.2295887,72.3339872 54.8414593,73.7187447 C53.5305162,73.3644357 52.1385114,74.285639 51.8158755,75.5227678 C51.4932397,76.7598966 52.3892118,78.2265209 53.4706594,78.4986946" id="Path-196" stroke="#777777" stroke-linecap="round" stroke-linejoin="round" transform="translate(54.771476, 74.977078) scale(-1, 1) translate(-54.771476, -74.977078) "></path>
+                <path d="M39.6444569,77.1026636 C37.7464882,76.8487422 35.306051,77.2884074 34.5789124,80.7209097" id="Path-197" stroke="#777777" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M36.9514404,84.0519507 C36.6502778,81.9526701 34.8014292,80.3045966 32.7633474,80.2978862 C32.1041743,80.2957159 31.499437,80.4063344 30.9491358,80.6297416" id="Path-198" stroke="#777777" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M20.0645923,81.6179555 C19.6995467,79.7127396 21.0134064,76.668691 24.7517212,76.1218509 C28.490036,75.5750109 31.4720401,78.6832787 30.8975887,81.6179555" id="Path-199" stroke="#777777" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M21.0152232,73.6392698 C22.2188163,73.6930455 23.7085466,74.5865203 23.8135544,76.3743784" id="Path-200" stroke="#777777" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M22.5544817,73.9162566 C22.7509002,73.3177397 22.8571429,72.6783418 22.8571429,72.0141296 C22.8571429,68.6478225 20.1282118,65.9188915 16.7619048,65.9188915 C13.3955977,65.9188915 10.6666667,68.6478225 10.6666667,72.0141296 C10.6666667,73.2533316 11.0364688,74.4061617 11.6717369,75.3682839" id="Oval-21" stroke="#777777" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M12.3959367,67.7415086 C11.4183392,66.6244051 9.98203657,65.9188915 8.38095238,65.9188915 C5.43543372,65.9188915 3.04761905,68.3067061 3.04761905,71.2522248 C3.04761905,72.1755645 3.282258,73.0441014 3.6951622,73.8014617" id="Oval-22" stroke="#777777" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M9.35204218,75.3648168 C8.37437018,74.2452468 6.93645205,73.5379391 5.33333333,73.5379391 C2.38781467,73.5379391 0,75.9257537 0,78.8712724 C0,81.6252233 2.08732197,83.891654 4.76621045,84.1748092" id="Oval-23" stroke="#777777" stroke-linecap="round" stroke-linejoin="round"></path>
+                <polyline id="Path-201" stroke="#777777" stroke-linecap="round" stroke-linejoin="round" points="4.63709153 84.1193411 4.63709153 86.2479668 92.8768843 86.2479668 92.8768843 82.9771547"></polyline>
+                <path d="M52.6393563,78.7344031 C51.8313203,77.4438333 50.396843,76.5855581 48.7619048,76.5855581 C46.4316012,76.5855581 44.5085391,78.3291661 44.2261728,80.5829276 C44.2026139,80.7709681 44.1904762,80.96256 44.1904762,81.1569867" id="Oval-24" stroke="#777777" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M56.3908206,78.8284894 C57.2907135,77.6031169 58.4723227,77.0241194 59.9356482,77.0914967 C62.1306364,77.1925628 63.3680558,79.4838196 62.5272247,81.1931471" id="Path-202" stroke="#777777" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M62.5763185,81.0468252 C63.3868724,80.4768894 64.1881513,80.2362179 64.9801552,80.3248106 C65.772159,80.4134033 66.4227983,80.8889361 66.9320731,81.751409" id="Path-203" stroke="#777777" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M66.9189601,81.7643621 C66.6724784,79.804555 67.4044609,78.1738522 69.1149078,76.8722538 C70.558689,75.7735799 72.2311074,75.6022921 74.132163,76.3583904" id="Path-204" stroke="#777777" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M73.6628799,76.135687 C73.8563766,75.1744935 74.3141588,74.5275322 75.0362267,74.1948031 C76.1193285,73.6957096 77.6898501,74.2040782 77.798592,75.895815" id="Path-205" stroke="#777777" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M85.3661842,68.0199235 C84.2486371,66.7327934 82.6003194,65.9188915 80.7619048,65.9188915 C77.3955977,65.9188915 74.6666667,68.6478225 74.6666667,72.0141296 C74.6666667,72.795128 74.8135544,73.541819 75.0812107,74.2280834" id="Oval-26" stroke="#777777" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M92.952381,65.9188915 C92.952381,62.5525844 90.2234499,59.8236534 86.8571429,59.8236534 C83.4908358,59.8236534 80.7619048,62.5525844 80.7619048,65.9188915" id="Oval-27" stroke="#777777" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M94.9064309,75.4986284 C95.5957233,74.51106 96,73.3098067 96,72.0141296 C96,68.6478225 93.271069,65.9188915 89.9047619,65.9188915 C86.5384549,65.9188915 83.8095238,68.6478225 83.8095238,72.0141296 C83.8095238,73.2114491 84.1547512,74.3281365 84.7510954,75.2700811" id="Oval-28" stroke="#777777" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M92.8739564,83.7278382 C94.7179982,82.8883849 96,81.0295425 96,78.8712724 C96,77.5743295 95.5370663,76.3855106 94.7674254,75.461042" id="Oval-29" stroke="#777777" stroke-linecap="round" stroke-linejoin="round"></path>
+                <g id="Oval-Copy-553" transform="translate(52.500000, 42.000000) rotate(-360.000000) translate(-52.500000, -42.000000) " stroke="#151515">
+                    <circle stroke-width="1.5" stroke-linejoin="square" fill="#C2C2C2" fill-rule="evenodd" cx="52.5" cy="42" r="2.25"></circle>
+                    <use stroke-width="1" xlink:href="#path-1"></use>
+                </g>
+                <g id="Oval-Copy-556" transform="translate(45.500000, 42.000000) rotate(-360.000000) translate(-45.500000, -42.000000) " stroke="#151515">
+                    <circle stroke-width="1.5" stroke-linejoin="square" fill="#C2C2C2" fill-rule="evenodd" cx="45.5" cy="42" r="2.25"></circle>
+                    <use stroke-width="1" xlink:href="#path-2"></use>
+                </g>
+                <g id="Oval-Copy-554" transform="translate(93.000000, 86.000000) rotate(-360.000000) translate(-93.000000, -86.000000) " stroke="#151515">
+                    <circle stroke-width="1.5" stroke-linejoin="square" fill="#C2C2C2" fill-rule="evenodd" cx="93" cy="86" r="2.25"></circle>
+                    <use stroke-width="1" xlink:href="#path-3"></use>
+                </g>
+                <g id="Oval-Copy-557" transform="translate(5.000000, 86.000000) rotate(-360.000000) translate(-5.000000, -86.000000) " stroke="#151515">
+                    <circle stroke-width="1.5" stroke-linejoin="square" fill="#C2C2C2" fill-rule="evenodd" cx="5" cy="86" r="2.25"></circle>
+                    <use stroke-width="1" xlink:href="#path-4"></use>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>
