@@ -87,8 +87,8 @@ class MembershipsController < ApplicationController
       employee_survey: active_employee_survey.survey,
       representative_survey: active_representative_survey.survey
     )
-
-    @organisation.update!(membership_active_until: 1.year.from_now)
+    new_membership_date = @organisation.membership_active_until < Date.today ? 1.year.from_now : (@organisation.membership_active_until + 1.year.from_now)
+    @organisation.update!(membership_active_until: new_membership_date)
 
     redirect_to new_payment_path
   end
