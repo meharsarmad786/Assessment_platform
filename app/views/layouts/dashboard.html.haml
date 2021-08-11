@@ -1,5 +1,5 @@
 - content_for :content do
-  - if @organisation && @organisation.membership_about_to_expire?
+  - if @organisation && @organisation.membership_about_to_expire_or_expired?
     = render 'dashboard/widgets/renew_membership'
 
   %div
