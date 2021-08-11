@@ -96,6 +96,7 @@ module.exports = {
         '8': '2rem'
       },
       boxShadow: {
+        bottom: '0px 4px 6px 0px rgba(0, 0, 0, 0.03)',
         comment: '0px 5px 20px 10px rgba(0, 0, 0, 0.3), 0 5px 10px -2px rgba(0, 0, 0, 0.1)',
         inner: 'inset 0 1px 2px 0 rgba(0, 0, 0, 0.2)',
         'inner-lg': 'inset 0 3px 12px 0 rgba(0, 0, 0, 0.1)',

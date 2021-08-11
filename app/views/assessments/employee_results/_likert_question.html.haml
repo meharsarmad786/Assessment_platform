@@ -1,4 +1,4 @@
-.bg-grey-main-bg.py-2.5.my-4.pl-6.pr-8{ data: { target: 'results.question', 'question-number': "#{section.number}.#{question.number}" }, id: "test-question-#{question.id}" }
+.bg-grey-main-bg.py-3.my-4.pl-6.pr-8{ data: { target: 'results.question', 'question-number': "#{section.number}.#{question.number}" }, id: "test-question-#{question.id}" }
   .flex.justify-between.items-center
     .results-question-header.flex.justify-start.items-center
       %button.js-test-reveal-question-details.transform.question-arrow.mr-5.flex-none{ title: "Expand question #{section.number}.#{question.number} score", data: {action: 'click->results#expandQuestionDetails', 'question-number': "#{section.number}.#{question.number}" } }

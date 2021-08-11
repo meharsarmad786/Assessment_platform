@@ -1,24 +1,47 @@
-.border-t.border-grey.border-solid.px-1.md:px-4.py-3
-  .mx-2.md:mx-4.lg:mx-12.overflow-x-auto.pb-4
-    .flex.my-1.items-end
-      %div{class: 'w-2/5'}
-      - questions.each do |question|
-        -# Max 3 questions, based on these widths.
-        .flex.flex-col.items-center.text-xs.md:text-base.mx-2.text-center.leading-tight.mb-2{class: 'w-1/5'}
-          .question-number.mb-4.min-w-5.h-5.md:w-8.md:h-8.rounded-full.text-xs.md:text-sm.border-1.border-grey.border.flex.items-center.justify-center.font-number
-            #{question.section.number}.#{question.number}
-          = question.title
-    - questions.first.options.each_with_index do |option, index|
-      .flex.py-1{class: "#{index > 0 ? 'border-solid border-t' : ''}"}
-        .text-xs.md:text-base{class: 'w-2/5'}= option
-        - questions.each do |question|
-          %div{class: 'mx-2 w-1/5 flex align-center items-center', id: "test-question-#{question.id}-option-#{index}"}
-            - if table.percentage_for(option, question)
-              = render 'assessments/shared/results/tick_bar', percentage: table.percentage_for(option, question)*100
-            - else
-              .px-4.text-xs.md:text-base.text-black.mx-auto
+.bg-grey-main-bg.my-4
+  .pl-6.pr-8.py-3{ data: { target: 'results.question', 'question-number': "#{section.number}.#{question.number}" }, id: "test-question-#{question.id}" }
+    -# Header
+    .flex.justify-between.items-center
+      .results-question-header.flex.justify-start.items-center
+        %button.js-test-reveal-question-details.transform.question-arrow.mr-5.flex-none{ title: "Expand question #{section.number}.#{question.number} score", data: {action: 'click->results#expandQuestionDetails', 'question-number': "#{section.number}.#{question.number}" } }
+          = inline_svg_tag('icons/chevron.svg', class: 'fill-current text-grey-2 w-4')
+
+        = inline_svg_tag('icons/star-empty.svg', class: 'h-4 mr-5 flex-none')
+
+        .w-16.tracking-wider.text-grey-2.font-normal.text-lg.flex-none
+          = render 'assessments/shared/results/question_number', section_number: section.number, question: question
+
+        .mr-8.flex.items-center.justify-start
+          %div
+            = question.title
+
+  .hidden.overflow-x-auto.mx-8.my-5{ data: { target: 'results.questionDetails', question_number: "#{section.number}.#{question.number}" }}
+    .rounded.shadow-sm.bg-white
+      -# Tabs
+      .pt-6.border-b.border-grey-5.text-grey-1.flex.justify-start.text-sm
+        %div.mx-10.cursor-pointer
+          .mb-3 Why this is important
+        %div.mx-10.cursor-pointer
+          .mb-3 Employee Comments
+        -# This is the only one that can be active, for now.
+        %div.mx-10.text-grey-cta.cursor-pointer
+          %div.border-b-2.border-grey-cta
+            .mb-3.font-semibold Results
+
+      -# Answers
+      .mt-4.flex.flex-col.items-start.mx-6
+        - question.options.each_with_index do |option, index|
+          .bg-grey-main-bg.px-4.py-3.flex.my-1
+            .w-96.mr-5.font-semibold.mr-4.flex-none.text-sm= option
+            .w-52.flex-none.flex.items-center.justify-start.text-grey-2
+              .w-6.h-6.inline-block.mr-2.rounded-sm{style: "background-color: rgba(138, 103, 199, #{table.percentage_for(option, question) || 0.01})"}
+              - if table.percentage_for option, question
+                %span><
+                  = (table.percentage_for(option, question)*100).round
+                %span.text-xs>< %
+              - else
                 \-
 
-    - if @aggregated_answers && @aggregated_answers.comments_for(questions).any?
-      .my-3.md:my-4.lg:my-6
-        = render 'assessments/shared/results/comments', comments: @aggregated_answers.comments_for(questions), questions: questions
+      - if @aggregated_answers && @aggregated_answers.comments_for(question).any?
+        .my-3.md:my-4.lg:my-6
+          = render 'assessments/shared/results/comments', comments: @aggregated_answers.comments_for(question), question: question

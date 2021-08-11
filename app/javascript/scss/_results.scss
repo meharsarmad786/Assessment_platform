@@ -2,3 +2,7 @@
 .section-expanded .section-arrow, .question-expanded .question-arrow {
   @apply rotate-90;
 }
+
+.question-expanded {
+  @apply shadow-bottom;
+}
