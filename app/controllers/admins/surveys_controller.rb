@@ -48,6 +48,7 @@ class Admins::SurveysController < Admins::BaseController
 
   def show
     @survey = Survey.find(params[:id])
+    @sections = @survey.sections.order(number: :asc)
   end
 
   private
@@ -59,7 +60,7 @@ class Admins::SurveysController < Admins::BaseController
   def validate_survey!
     @survey = Survey.find(params[:id])
 
-    if params[:commit] == 'Publish' && !@survey.questions.present?
+    if params[:commit] == 'Publish' && @survey.questions.none?
       redirect_to edit_admins_survey_path(@survey), flash: {alert: "Please add sections and questions to the survey before it is published."}
       return
     end
