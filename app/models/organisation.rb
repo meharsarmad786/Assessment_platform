@@ -6,14 +6,9 @@ class Organisation < ApplicationRecord
 
   has_many :assessments, dependent: :destroy
   has_many :employees, dependent: :destroy
-  has_many :locations, dependent: :destroy, inverse_of: :organisation
-  has_many :departments, dependent: :destroy, inverse_of: :organisation
   has_one :current_assessment,
     ->(organisation) { organisation.assessments.order(created_at: :desc) },
     class_name: 'Assessment'
-  has_many :representatives, through: :locations
-
-  has_many :representatives, through: :locations
 
   has_many :viewers, class_name: 'User', foreign_key: :viewable_organisation_id
 
@@ -60,5 +55,13 @@ class Organisation < ApplicationRecord
   # Returns the permitted domains as an array of strings, stripped of whitespace.
   def permitted_domains_array
     permitted_domains.split(',').map(&:strip)
+  end
+
+  def membership_active?
+    return membership_active_until < Date.today
+  end
+
+  def membership_about_to_expire_or_expired?
+    return membership_active_until < 8.weeks.from_now
   end
 end

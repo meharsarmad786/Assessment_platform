@@ -7,18 +7,18 @@ class LocationsController < ApplicationController
   before_action :ensure_assessment_is_paid!
 
   def new
-    @locations = @organisation.locations
+    @locations = @assessment.locations
   end
 
   def edit
-    @locations = @organisation.locations
+    @locations = @assessment.locations
     render :new
   end
 
   # This bulk_modify method is a bulk create, update and delete method.
   def bulk_modify
     ActiveRecord::Base.transaction do
-      @organisation.save!
+      @assessment.save!
 
       # Extract the location names from the params and filter away the empty strings
       locations = (params["locations"]&.values || []).filter(&:present?)
@@ -32,22 +32,22 @@ class LocationsController < ApplicationController
       unless locations.uniq.length == locations.length
         flash.now[:alert] = "You've provided multiple locations with the same name."
         @locations = locations.map do |name|
-          @organisation.locations.new(name: name)
+          @assessment.locations.new(name: name)
         end
         render :new
         return
       end
 
       @locations = locations.map do |name|
-        @organisation.locations.find_or_create_by(name: name)
+        @assessment.locations.find_or_create_by(name: name)
       end
-      @organisation.locations = @locations
+      @assessment.locations = @locations
     end
 
-    if @organisation.has_departments
+    if @assessment.organisation.has_departments?
       redirect_to new_department_path
     else
-      redirect_to new_assessment_representative_path(@organisation.assessments.last)
+      redirect_to new_assessment_representative_path(@assessment)
     end
   rescue StandardError => e
     flash[:alert] = e.message

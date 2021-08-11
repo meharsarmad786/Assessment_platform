@@ -60,7 +60,8 @@ class RegistrationsController < Devise::RegistrationsController
       @organisation = resource.build_owner_of(
         name: params[:organisation_name],
         organisation_type: params[:organisation_type],
-        permitted_domains: parsed_email.domain)
+        permitted_domains: parsed_email.domain,
+        membership_active_until: 1.year.from_now)
 
       @organisation.save!
 

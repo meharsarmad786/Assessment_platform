@@ -6,7 +6,7 @@ RSpec.describe 'Filtering self assessment results', type: :feature do
   let!(:assessment) { answer.submission.assessment }
   let(:organisation) { create :organisation, :complete_with_info }
   let(:question) { answer.question }
-  let!(:locations) { FactoryBot.create_list :location, 2, organisation: organisation }
+  let!(:locations) { FactoryBot.create_list :location, 2, assessment: assessment }
 
   before do
     assessment.update(organisation: organisation)

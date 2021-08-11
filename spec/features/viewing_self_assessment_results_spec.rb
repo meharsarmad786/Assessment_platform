@@ -188,7 +188,7 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
         end
 
         context 'with location reps and a do now question' do
-          let!(:locations) { FactoryBot.create_list :location, 2, organisation: assessment.organisation }
+          let!(:locations) { FactoryBot.create_list :location, 2, assessment: assessment }
           let!(:rep) { create :user, name: FFaker::Name.name }
           let!(:answer_2) { create(:answer, :progress, question: answer.question) }
 

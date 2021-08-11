@@ -1,0 +1,11 @@
+
+%div.bg-black.text-white.py-5.px-4.md:p-6.lg:p-7.xl:p-8.rounded-sm.mb-6.lg:mb-8.grid.grid-cols-3.gap-1
+  %div.col-span-3.sm:col-span-2
+    %h2.title.text-2xl.md:text-3xl.text-white Its that time of year again!
+    %p.mb-8 Launch a new survey to get your latest data and brand new insight from us. You also will unlock year-on-year comparaisons and much more.
+
+    .text-center.md:text-left
+      = link_to renew_membership_path(@organisation.id), class: 'button white shadow-none' do
+        Renew Membership
+  %div.col
+    = inline_svg_tag 'rocket-cta.svg', class: 'w-full h-full hidden sm:block'

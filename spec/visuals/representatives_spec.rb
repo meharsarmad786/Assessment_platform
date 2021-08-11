@@ -8,7 +8,7 @@ RSpec.describe 'Representatives', :js, :visual, type: :feature do
 
   let(:name) { FFaker::Name.name }
   let(:email) { FFaker::Internet.email }
-  let(:location) { user.reload.owner_of.locations.first }
+  let(:location) { user.reload.owner_of.assessments.first.locations.first }
 
   before do
     sign_in_and_otp user
@@ -34,5 +34,5 @@ RSpec.describe 'Representatives', :js, :visual, type: :feature do
     expect(page).to have_content "Here you can see how your representatives are getting on with completing the Self Assessment."
     Percy.snapshot page, name: 'A dashboard after launching an assessment with a rep'
   end
-  
+
 end

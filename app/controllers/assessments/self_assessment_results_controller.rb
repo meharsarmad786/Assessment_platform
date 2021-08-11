@@ -8,8 +8,8 @@ class Assessments::SelfAssessmentResultsController < ApplicationController
     # Fetch the reps, because an organisation can have locations but still have
     # only one self assessment. If that's the case, the results can't be
     # filtered.
-    @representatives = @assessment.organisation.representatives
-    @locations = @assessment.organisation.locations
+    @representatives = @assessment.representatives
+    @locations = @assessment.locations
 
     @self_assessments = @assessment.self_assessments.submitted
 

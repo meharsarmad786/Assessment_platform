@@ -23,8 +23,8 @@ class AssessmentsController < ApplicationController
   def update
     if @organisation.update(organisation_params)
       # Remove unwanted locations and departments
-      @organisation.locations.destroy_all unless @organisation.has_locations
-      @organisation.departments.destroy_all unless @organisation.has_departments
+      @assessment.locations.destroy_all unless @organisation.has_locations
+      @assessment.departments.destroy_all unless @organisation.has_departments
 
       redirect_to after_update_path
     else
@@ -36,14 +36,14 @@ class AssessmentsController < ApplicationController
   # This `show` page corresponds to the final check page, before a user launches
   # their assessment.
   def show
-    @locations = @organisation.locations
-    @departments = @organisation.departments
+    @locations = @assessment.locations
+    @departments = @assessment.departments
     @show_representatives = @locations.any? &:has_temp_representative?
   end
 
   # Launch an assessment. If there are any representatives added, creates the users.
   def launch
-    @locations = @organisation.locations
+    @locations = @assessment.locations
 
     newly_invited_users = []
     emails = []
@@ -105,7 +105,7 @@ class AssessmentsController < ApplicationController
     flash.now[:alert] = "Oops, something went wrong. Please try again"
 
     # set up the extra variable we need for the show action
-    @departments = @organisation.departments
+    @departments = @assessment.departments
     @show_representatives = @locations.any? &:has_temp_representative?
     render :show and return
   end

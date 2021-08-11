@@ -22,7 +22,6 @@ class Submission < ApplicationRecord
     when 'EmployeeAssessment'
       Section.employee.where(survey: assessment.employee_survey)
     end
-
     # Order them by number
     sections.order(number: :asc).find_each do |section|
       unless has_completed(section)
@@ -53,7 +52,7 @@ class Submission < ApplicationRecord
       joins(section: :survey).
       where(survey: { id: assessment.surveys.pluck(:id), respondent_type: respondent_type, organisation_type: organisation_type }).
       required.count
-    
+
     total_questions == self.answers.joins(:question).
       where(questions: {required: true}).count
   end

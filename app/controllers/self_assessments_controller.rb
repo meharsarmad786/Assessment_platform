@@ -4,7 +4,7 @@ class SelfAssessmentsController < ApplicationController
 
   # Kick-off a self-assessment.
   def create
-    location = @assessment.organisation.locations.find_by(id: params[:location_id])
+    location = @assessment.locations.find_by(id: params[:location_id])
 
     # Look for an existing self-assessment submission for this location (or
     # an absent location)
@@ -50,7 +50,7 @@ class SelfAssessmentsController < ApplicationController
     # A user is only authorised to start a self-assessment if no reps are
     # assigned and they are the organisation owner, or if they are one of the
     # assigned reps.
-    unless current_user.can_complete_self_assessment_for?(@organisation)
+    unless current_user.can_complete_self_assessment_for?(@organisation, @assessment)
       redirect_to root_path, alert: 'You do not have permission to do that'
     end
   end

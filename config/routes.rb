@@ -64,6 +64,9 @@ Rails.application.routes.draw do
     end
   end
 
+  get 'memberships/:organisation_id/renew', to: 'memberships#renew', as: :renew_membership
+  post 'memberships/:organisation_id/renew_membership', to: 'memberships#renew_create', as: :create_renew_membership
+
   resources :locations, only: [:new, :edit] do
     collection do
       post :bulk_modify

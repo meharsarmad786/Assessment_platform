@@ -48,7 +48,8 @@ namespace :user do
     organisation = user.build_owner_of(
       name: organisation_name,
       organisation_type: organisation_type.to_i,
-      permitted_domains: parsed_email.domain)
+      permitted_domains: parsed_email.domain,
+      membership_active_until: 1.year.from_now)
 
     if organisation.save
       puts "\nOrganisation created."
@@ -122,12 +123,12 @@ end
 # create some test departments and locations
 # no representatives added
 def complete_organisation_profile(organisation, assessment)
-  organisation.locations.create!(name: 'London')
-  organisation.locations.create!(name: 'Berlin')
+  assessment.locations.create!(name: 'London')
+  assessment.locations.create!(name: 'Berlin')
   puts "\nCreated locations in London and Berlin"
 
-  organisation.departments.create!(name: 'Marketing')
-  organisation.departments.create!(name: 'Sales')
+  assessment.departments.create!(name: 'Marketing')
+  assessment.departments.create!(name: 'Sales')
   puts "Created Sales and Marketing departments"
 
   assessment.transition_to! :self_assessment_launched

@@ -1,7 +1,7 @@
 FactoryBot.define do
   factory :location do
     name { FFaker::Address.city }
-    organisation
+    assessment
 
     trait :with_temp_rep do
       temp_representative_name { FFaker::Name.name }

@@ -12,11 +12,11 @@ RSpec.describe 'Viewing employee results', type: :feature do
   let(:user) { organisation.owner }
 
   # Add some locations for filtering later.
-  let!(:location1) { create(:location, name: 'London', organisation: organisation) }
-  let!(:location2) { create(:location, organisation: organisation) }
+  let!(:location1) { create(:location, name: 'London', assessment: assessment) }
+  let!(:location2) { create(:location, assessment: assessment) }
   # And departments
-  let!(:department1) { create(:department, name: 'Sales', organisation: organisation) }
-  let!(:department2) { create(:department, organisation: organisation) }
+  let!(:department1) { create(:department, name: 'Sales', assessment: assessment) }
+  let!(:department2) { create(:department, assessment: assessment) }
 
   before do
     # Tie the assessment to the right surveys
@@ -75,7 +75,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
       visit '/'
     end
 
-    it 'shows the Close assessement widget' do
+    it 'shows the Close assessment widget' do
       expect(page).to have_content 'Close Assessment'
     end
 
@@ -594,7 +594,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
           click_link 'View full employee results'
         end
 
-        # TODO: Again, as above, this is v. slow and should be combined into 
+        # TODO: Again, as above, this is v. slow and should be combined into
         # one test that does all filters without the expensive set up every
         # time.
         shared_examples 'filterable' do |field, value|
@@ -659,7 +659,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
       before do
         assessment.employee_survey = employee_answer3.question.section.survey
-        
+
         # Pair the self assessment answers with the employee answers.
         # (Representative questions have corresponding employee assessment questions)
         employee_answer3.question.update!(number: answer.question.number)

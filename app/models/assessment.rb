@@ -2,6 +2,11 @@ class Assessment < ApplicationRecord
   belongs_to :organisation
   delegate :organisation_type, to: :organisation
 
+  has_many :locations, dependent: :destroy
+  has_many :representatives, through: :locations
+
+  has_many :representatives, through: :locations
+  has_many :departments, dependent: :destroy
   has_many :assessment_transitions, autosave: false, dependent: :destroy
   has_many :assessment_surveys, dependent: :destroy
   has_many :surveys, through: :assessment_surveys
@@ -51,10 +56,10 @@ class Assessment < ApplicationRecord
 
     return false if submitted_assessments.none?
 
-    if organisation.representatives.none?
+    if self.representatives.none?
       submitted_assessments.any?
     else
-      organisation.locations.size == submitted_assessments.size
+      self.locations.size == submitted_assessments.size
     end
   end
 

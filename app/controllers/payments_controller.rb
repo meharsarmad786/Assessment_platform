@@ -45,7 +45,7 @@ class PaymentsController < ApplicationController
       cancel_url: root_url,
     )
 
-    render json: { 
+    render json: {
       session: session,
       public_key: Rails.application.credentials.stripe[:public_key][Rails.application.config.stripe_environment]
     }

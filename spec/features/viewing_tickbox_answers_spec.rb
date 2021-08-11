@@ -7,10 +7,10 @@ RSpec.describe 'Viewing tickbox answers', js: true do
   let(:survey) { assessment.employee_survey }
   let(:assessment) { answer.submission.assessment }
   let(:organisation) { create(:organisation, :complete_with_info) }
-  let!(:location1) { create(:location, organisation: organisation) }
-  let!(:location2) { create(:location, organisation: organisation) }
-  let!(:department1) { create(:department, organisation: organisation) }
-  let!(:department2) { create(:department, organisation: organisation) }
+  let!(:location1) { create(:location, assessment: assessment) }
+  let!(:location2) { create(:location, assessment: assessment) }
+  let!(:department1) { create(:department, assessment: assessment) }
+  let!(:department2) { create(:department, assessment: assessment) }
 
   before do
     # Pair the self assessment answers with the employee answers.

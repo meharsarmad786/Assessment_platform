@@ -1,5 +1,7 @@
 class DashboardController < ApplicationController
   def show
+    @show_renew_membership_banner = current_user && current_user.owner_of
+
     # sections for sample
     most_recent_survey = Survey.representative.business.order(created_at: :desc).first
     unless most_recent_survey
@@ -102,8 +104,8 @@ class DashboardController < ApplicationController
 
   def self_assessment_launched
     # Load in locations & reps for this organisation.
-    @locations = @organisation.locations.includes(:submissions, :representative).order(name: :asc)
-    @representatives = @organisation.representatives
+    @locations = @organisation.assessments.order(created_at: :asc).last.locations.includes(:submissions, :representative).order(name: :asc)
+    @representatives = @organisation.assessments.order(created_at: :asc).last.representatives
 
     if @representatives.any?
       # For displaying where the reps are at with filling in the assessment
