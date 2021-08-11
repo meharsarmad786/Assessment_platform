@@ -105,7 +105,7 @@ class DashboardController < ApplicationController
   def self_assessment_launched
     # Load in locations & reps for this organisation.
     @locations = @organisation.assessments.order(created_at: :asc).last.locations.includes(:submissions, :representative).order(name: :asc)
-    @representatives = @locations.select { |l| l.representative }
+    @representatives = @organisation.assessments.order(created_at: :asc).last.representatives
 
     if @representatives.any?
       # For displaying where the reps are at with filling in the assessment
