@@ -25,7 +25,7 @@ RSpec.describe 'Surveys', type: :request do
   describe 'POST #create' do
     context 'when given correct params' do
       it 'can create a new survey by save' do
-        post admins_surveys_path, :params => { 
+        post admins_surveys_path, :params => {
           survey: {
             name: 'My Survey',
             respondent_type: 'employee',
@@ -37,7 +37,7 @@ RSpec.describe 'Surveys', type: :request do
       end
 
       it 'can create a new survey by save' do
-        post admins_surveys_path, :params => { 
+        post admins_surveys_path, :params => {
           survey: {
             name: 'My Survey',
             respondent_type: 'employee',
@@ -46,11 +46,11 @@ RSpec.describe 'Surveys', type: :request do
           commit: 'Save'
         }
 
-        expect(response).to redirect_to(edit_admins_survey_path(Survey.last))
+        expect(response).to redirect_to(admins_survey_path(Survey.last))
       end
 
       it 'cannot publish a new survey by publish' do
-        post admins_surveys_path, :params => { 
+        post admins_surveys_path, :params => {
           survey: {
             name: 'My Survey',
             respondent_type: 'employee',
@@ -64,7 +64,7 @@ RSpec.describe 'Surveys', type: :request do
 
     context 'when given wrong params' do
       it 'fails to create new survey' do
-        post admins_surveys_path, params: { 
+        post admins_surveys_path, params: {
           survey: {
             name: '',
             respondent_type: 'employee',
@@ -76,7 +76,7 @@ RSpec.describe 'Surveys', type: :request do
 
       it 'fails to create new survey' do
         expect {
-          post admins_surveys_path, params: { 
+          post admins_surveys_path, params: {
             survey: {
               name: 'My Survey',
               respondent_type: 'wrong',
@@ -100,7 +100,7 @@ RSpec.describe 'Surveys', type: :request do
   describe 'PATCH #update' do
     context 'when given right params' do
       it 'saves and updates the survey' do
-        patch admins_survey_path(survey), params: { 
+        patch admins_survey_path(survey), params: {
           survey: {
             name: 'New Name'
           }
@@ -109,18 +109,22 @@ RSpec.describe 'Surveys', type: :request do
         expect(survey.name).to eq('New Name')
       end
 
-      it 'can publish the survey' do
-        patch admins_survey_path(survey), params: {
-          survey: {
-            name: survey.name
-          },
-          commit: 'Publish'
-        }
+      context 'when a survey is valid' do
+        let!(:section) { create(:section, :tick, :business_employee, number: 1, survey: survey)}
 
-        survey.reload
+        it 'can publish the survey' do
+          patch admins_survey_path(survey), params: {
+            survey: {
+              name: survey.name
+            },
+            commit: 'Publish'
+          }
 
-        expect(survey.draft).to eq(false)
-        expect(response).to redirect_to(admins_surveys_path)
+          survey.reload
+
+          expect(survey.draft).to eq(false)
+          expect(response).to redirect_to(admins_survey_path(survey))
+        end
       end
 
       it 'cannot unpublish an already published survey' do
@@ -134,13 +138,13 @@ RSpec.describe 'Surveys', type: :request do
         published_survey.reload
 
         expect(published_survey.draft).not_to eq(true)
-        expect(response).to redirect_to(edit_admins_survey_path(published_survey))
+        expect(response).to redirect_to(admins_survey_path(published_survey))
       end
     end
 
     context 'when given wrong params' do
       it 'fails to create new survey' do
-        patch admins_survey_path(survey), params: { 
+        patch admins_survey_path(survey), params: {
           survey: {
             name: '',
           }

@@ -38,13 +38,8 @@ class Admins::SurveysController < Admins::BaseController
 
     if @survey.update(survey_params)
       flash[:notice] = 'Survey was successfully updated.'
-      survey_redirect_path = if params[:commit] == 'Publish'
-        admins_surveys_path
-      else
-        edit_admins_survey_path(@survey)
-      end
 
-      redirect_to survey_redirect_path
+      redirect_to admins_survey_path(@survey)
     else
       flash.now[:alert] = 'Oops, something went wrong. Please try again.'
       render :edit
