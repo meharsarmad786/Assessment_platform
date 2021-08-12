@@ -5,7 +5,7 @@
       %p.mr-3.ml-2.md:mx-3.text-xs.md:text-sm.lg:text-base.leading-tight
         = section.title
         .flex
-          = render 'assessments/shared/results/section_flag', count: @self_assessment_overview.number_of_flagged_questions(section)
+          = render 'assessments/shared/results/section_flag', count: @self_assessment_overview.number_of_flagged_questions(section), number: section.number
 
     .flex.items-center
       .flex.justify-between.items-center.w-20.md:w-40.ml-1

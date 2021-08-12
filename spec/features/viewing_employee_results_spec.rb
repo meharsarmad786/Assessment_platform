@@ -677,42 +677,6 @@ RSpec.describe 'Viewing employee results', type: :feature do
         visit '/'
         close_assessment!
       end
-
-      context "if there are self-assessment answers" do
-        before do
-          visit "/assessments/#{assessment.id}/employee_results"
-        end
-
-        it 'shows the combined self-assessment section score' do
-          expect(page).to have_css(".test-self-assessment-score")
-        end
-      end
-
-      context "if the self-assessment answers are mixed" do
-        before do
-          answer.answer_value.update!(chosen_option: :no)
-          answer3.answer_value.update!(chosen_option: :yes)
-          visit "/assessments/#{assessment.id}/employee_results"
-        end
-
-        it 'shows the combined self-assessment section score as orange' do
-          expect(page).to have_css(".test-self-assessment-score.bg-gradient-orange")
-        end
-
-        it "filtering the results by location, changes the self-assessment score", js: true do
-          expect(page).to have_css(".test-self-assessment-score.bg-gradient-orange")
-
-          # Apply a filter.
-          click_button 'Filter results'
-          click_button 'Location'
-          check 'London'
-          within ('.modal') do
-            click_button 'Filter results'
-          end
-
-          expect(page).to have_css(".test-self-assessment-score.bg-gradient-red")
-        end
-      end
     end
   end
 end
