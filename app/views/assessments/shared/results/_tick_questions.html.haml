@@ -31,7 +31,7 @@
       -# Answers
       .mt-4.flex.flex-col.items-start.mx-6
         - question.options.each_with_index do |option, index|
-          .bg-grey-main-bg.px-4.py-3.flex.my-1
+          .bg-grey-main-bg.px-4.py-3.flex.my-1{id: "test-question-#{question.id}-option-#{index}"}
             .w-96.mr-5.font-semibold.mr-4.flex-none.text-sm= option
             .w-52.flex-none.flex.items-center.justify-start.text-grey-2
               .w-6.h-6.inline-block.mr-2.rounded-sm{style: "background-color: rgba(138, 103, 199, #{table.percentage_for(option, question) || 0.01})"}
