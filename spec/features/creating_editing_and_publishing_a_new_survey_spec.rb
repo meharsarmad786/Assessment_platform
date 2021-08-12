@@ -2,13 +2,15 @@ require 'rails_helper'
 
 RSpec.describe 'Admin', type: :feature do
   let(:admin) { FactoryBot.create :admin, :peviously_signed_in }
+  let(:survey) { FactoryBot.create :survey }
 
   before do
     admin_sign_in_and_otp admin
-    visit new_admins_survey_path
   end
 
-  it 'can create and publish survey' do
+  it 'can create survey' do
+    visit new_admins_survey_path
+
     expect(page).to have_content('New Survey:')
     expect(page).to_not have_button('Publish')
     fill_in('survey_name', with: 'New Survey')
@@ -17,14 +19,29 @@ RSpec.describe 'Admin', type: :feature do
 
     click_on('Save')
 
-    expect(page.current_path).to eq(edit_admins_survey_path(Survey.last))
+    expect(page.current_path).to eq(admins_survey_path(Survey.last))
     expect(Survey.last.draft?).to eq true
-    expect(page).to have_button('Publish')
+  end
+
+  context 'when a survey is complete with sections and questions' do
+    let!(:section) { create(:section, :tick, :business_employee, number: 1, survey: survey)}
+
+    it 'can publish a valid survey' do
+      visit edit_admins_survey_path(survey)
+
+      click_on('Publish')
+
+      expect(page.current_path).to eq(admins_survey_path(survey))
+      expect(Survey.last.draft?).to eq false
+    end
+  end
+
+  it 'doesnt publish a survey if its not complete' do
+    visit edit_admins_survey_path(survey)
 
     click_on('Publish')
-    
-    expect(page.current_path).to eq(admins_surveys_path)
-    expect(page).to have_content('New Survey')
-    expect(Survey.last.draft?).to eq false
+
+    expect(page.current_path).to eq(edit_admins_survey_path(survey))
+    expect(Survey.last.draft?).to eq true
   end
 end
