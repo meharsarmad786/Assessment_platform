@@ -60,7 +60,7 @@ class Admins::SurveysController < Admins::BaseController
   def validate_survey!
     @survey = Survey.find(params[:id])
 
-    if params[:commit] == 'Publish' && @survey.questions.none?
+    if params[:commit] == 'Publish' && @survey.sections.none? # TODO this will need changing to be questions
       redirect_to edit_admins_survey_path(@survey), flash: {alert: "Please add sections and questions to the survey before it is published."}
       return
     end
