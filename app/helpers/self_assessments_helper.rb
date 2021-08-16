@@ -22,7 +22,7 @@ module SelfAssessmentsHelper
   
   # Returns all the classes for a score circle on the representatives page,
   # for an entire section (the summed up number circle)
-  def section_score_classes_for(score, answer)
+  def score_classes_for(score, answer)
     puts answer
     classes = []
     classes.push CLASS_MAP[answer][:border]
