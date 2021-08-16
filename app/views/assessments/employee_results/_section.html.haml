@@ -1,9 +1,8 @@
 %div{ data: { controller: 'results', target: 'results.section' }}
-  .bg-grey-main-bg.shadow-sm.my-4.text-grey-text
+  .bg-grey-main-bg.shadow-sm.my-4
     .results-section-header.flex.justify-between.items-center.px-1.md:px-8.py-3.font-semibold
       .flex.items-center
-        %button{class: 'transform section-arrow mr-8', title: "Expand section #{section.number} question scores", aria: { label: "Expand section #{section.number} question scores" }, data: {action: 'click->results#expandDetails' }}
-          = inline_svg_tag('icons/chevron.svg', class: 'fill-current text-grey-2 w-4')
+        = render 'assessments/shared/results/expand_button', section_number: section.number
 
         = render 'assessments/shared/results/section_number', number: section[:number]
         %p.text-grey-cta.font-normal.antialiased.text-xl.mr-7
