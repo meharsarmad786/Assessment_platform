@@ -4,7 +4,8 @@
       %button.js-test-reveal-question-details.transform.question-arrow.mr-5.flex-none{ title: "Expand question #{section.number}.#{question.number} score", data: {action: 'click->results#expandQuestionDetails', 'question-number': "#{section.number}.#{question.number}" } }
         = inline_svg_tag('icons/chevron.svg', class: 'fill-current text-grey-2 w-4')
 
-      = inline_svg_tag('icons/star-empty.svg', class: 'h-4 mr-5 flex-none')
+      .hidden
+        = inline_svg_tag('icons/star-empty.svg', class: 'h-4 mr-5 flex-none')
 
       .w-16.tracking-wider.text-grey-2.font-normal.text-lg.flex-none
         = render 'assessments/shared/results/question_number', section_number: section.number, question: question
