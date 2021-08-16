@@ -6,3 +6,7 @@
 .question-expanded {
   @apply shadow-bottom;
 }
+
+.comma-separated ~ .comma-separated::before {
+  content: ', ';
+}

@@ -1,13 +1,25 @@
-.bg-white.rounded-lg.shadow-emboss.p-2.md:p-4.text-xs.md:text-base
-  .grid.grid-cols-5.mb-1.font-semibold.text-xs
-    .col-span-1
-    .col-span-2 Name
-    .col-span-2 Location
-  - @locations.each do |location|
-    .grid.grid-cols-5.mb-1.font-bold.text-black.border-dotted.border-b-2{id: "js-test-location_id-#{location.id}"}
-      .col-span-1.p-1
-        = render 'representative_response', response: @self_assessment_overview.question_response_for_location(location, question)
-      .col-span-2.my-auto
-        = location.representative.name
-      .col-span-2.my-auto
-        = location.name
+.space-y-2
+  - @self_assessment_overview.answers_for(question).each do |chosen_option|
+    .rounded.bg-grey-main-bg.p-4.flex
+      -# Answer
+      .w-52.flex-none.flex.items-center
+        -# Box
+        .w-3.h-3.flex-none.border-solid.rounded-sm.mr-2{class: score_classes_for(1, chosen_option)}
+        -# Label
+        %span{class: SelfAssessmentsHelper::CLASS_MAP[chosen_option][:text]}
+          = t("progress_value.chosen_option.#{chosen_option}")
+
+          %span< (
+          %span><= @self_assessment_overview.locations_that_answered(question, chosen_option).length
+          %span>< )
+         
+
+      -# List of locations
+      %div
+        - @self_assessment_overview.locations_that_answered(question, chosen_option).each do |location|
+          -# TODO: This is a bit over-engineered.
+          %span.comma-separated>
+            = location.representative.name
+            %span< (
+            %span.font-semibold><= location.name
+            %span>< )

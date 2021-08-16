@@ -155,6 +155,5 @@ module.exports = {
     backgroundColor: ['responsive', 'hover', 'focus', 'disabled'],
     backgroundOpacity: ['responsive', 'hover', 'focus', 'disabled'],
     cursor: ['responsive', 'hover', 'focus', 'disabled']
-  },
-  plugins: [],
+  }
 };

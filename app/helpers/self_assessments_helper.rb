@@ -4,19 +4,23 @@ module SelfAssessmentsHelper
   CLASS_MAP = {
     yes: {
       border: 'border-green-score',
-      background: 'bg-green-score'
+      background: 'bg-green-score',
+      text: 'text-green-score',
     },
     in_progress: {
       border: 'border-orange-score',
-      background: 'bg-orange-score'
+      background: 'bg-orange-score',
+      text: 'text-orange-score',
     },
     no: {
       border: 'border-red-score',
-      background: 'bg-red-score'
+      background: 'bg-red-score',
+      text: 'text-red-score',
     },
     dont_know: {
       border: 'border-blue-score',
-      background: 'bg-blue-score'
+      background: 'bg-blue-score',
+      text: 'text-blue-score'
     }
   }.with_indifferent_access
   
