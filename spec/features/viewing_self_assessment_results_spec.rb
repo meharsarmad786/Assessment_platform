@@ -188,35 +188,6 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
             expect(page).to have_css('.test-flag')
           end
         end
-
-        context 'with location reps and a do now question' do
-          let!(:locations) { FactoryBot.create_list :location, 2, assessment: assessment }
-          let!(:rep) { create :user, name: FFaker::Name.name }
-          let!(:answer_2) { create(:answer, :progress, question: answer.question) }
-
-          before do
-            # Set the two reps
-            locations.first.update(representative: user)
-            locations.second.update(representative: rep)
-            answer.submission.update(location: locations.first)
-            answer_2.submission.update(location: locations.second, submitted_at: Time.now, assessment: assessment)
-            answer_2.answer_value.update!(chosen_option: :yes)
-            answer.question.update!(important: true)
-            answer.answer_value.update!(chosen_option: :no)
-          end
-
-          it 'has a tooltip showing the location that gave a bad answer', js: true do
-            visit '/'
-            click_link 'View full results'
-            find('.js-test-reveal-questions').click
-            within "#test-question-#{answer.question.id}" do
-              location = locations.first.name
-              expect(page).to_not have_text(location)
-              find("[data-target='tooltip.trigger']").click
-              expect(page).to have_text(location)
-            end
-          end
-        end
       end
     end
   end
