@@ -21,7 +21,7 @@
                      score: @self_assessment_overview.overall_score_for(section, enum_value)
 
   -# Section results
-  .hidden.ml-8{ data: { target: 'results.details' }}
+  .hidden.md:ml-8{ data: { target: 'results.details' }}
     - section.questions.order(number: :asc).each do |question|
       - if question.progress?
         = render 'progress_question', question: question, section: section

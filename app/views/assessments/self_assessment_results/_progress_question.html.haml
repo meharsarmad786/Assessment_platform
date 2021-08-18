@@ -1,8 +1,8 @@
-.bg-grey-main-bg.my-4
-  .pl-6.pr-8.py-3{ data: { target: 'results.question', 'question-number': "#{section.number}.#{question.number}" }, id: "test-question-#{question.id}" }
+.bg-grey-main-bg.my-4.mx-2.md:mx-0
+  .pl-9.md:pl-6.pr-4.md:pr-8.py-3{ data: { target: 'results.question', 'question-number': "#{section.number}.#{question.number}" }, id: "test-question-#{question.id}" }
     -# Header
-    .flex.justify-between.items-center
-      .results-question-header.flex.justify-start.items-center
+    .flex.justify-between.items-center.flex-wrap.md:flex-nowrap
+      .flex.justify-start.items-center.w-full.md:w-auto
         - if @representatives.any? || question.has_recommended_resources?
           %button.js-test-reveal-question-details.transform.question-arrow.mr-5.flex-none{ title: "Expand question #{section.number}.#{question.number} score", data: {action: 'click->results#expandQuestionDetails', 'question-number': "#{section.number}.#{question.number}" } }
             = inline_svg_tag('icons/chevron.svg', class: 'fill-current text-grey-2 w-4')
@@ -20,6 +20,8 @@
         .mr-8.flex.items-center.justify-start
           %div
             = question.title
+
+      -# TODO: Missing question flag, put it back.
 
       .flex.ml-1.gap-x-1
         - ProgressValue.chosen_options.each do |answer, enum_value|
