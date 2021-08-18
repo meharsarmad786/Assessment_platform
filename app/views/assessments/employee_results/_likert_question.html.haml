@@ -1,37 +1,40 @@
-.bg-grey-main-bg.py-3.my-4.pl-6.pr-8{ data: { target: 'results.question', 'question-number': "#{section.number}.#{question.number}" }, id: "test-question-#{question.id}" }
-  .flex.justify-between.items-center
-    .results-question-header.flex.justify-start.items-center
-      %button.js-test-reveal-question-details.transform.question-arrow.mr-5.flex-none{ title: "Expand question #{section.number}.#{question.number} score", data: {action: 'click->results#expandQuestionDetails', 'question-number': "#{section.number}.#{question.number}" } }
-        = inline_svg_tag('icons/chevron.svg', class: 'fill-current text-grey-2 w-4')
+.bg-grey-main-bg.mx-2.md:mx-0
+  .py-3.pl-9.md:pl-6.pr-4.md:pr-8{ data: { target: 'results.question', 'question-number': "#{section.number}.#{question.number}" }, id: "test-question-#{question.id}" }
+    -# Header
+    .flex.justify-between.items-center.flex-wrap.lg:flex-nowrap
+      .flex.justify-start.items-center.w-full.lg:w-auto
+        %button.js-test-reveal-question-details.transform.question-arrow.mr-5.flex-none{ title: "Expand question #{section.number}.#{question.number} score", data: {action: 'click->results#expandQuestionDetails', 'question-number': "#{section.number}.#{question.number}" } }
+          = inline_svg_tag('icons/chevron.svg', class: 'fill-current text-grey-2 w-3 md:w-4')
 
-      .hidden
-        = inline_svg_tag('icons/star-empty.svg', class: 'h-4 mr-5 flex-none')
+        .hidden
+          = inline_svg_tag('icons/star-empty.svg', class: 'h-4 mr-5 flex-none')
 
-      .w-16.tracking-wider.text-grey-2.font-normal.text-lg.flex-none
-        = render 'assessments/shared/results/question_number', section_number: section.number, question: question
+        .w-16.tracking-wider.text-grey-2.font-normal.text-xs.md:text-lg.flex-none
+          = render 'assessments/shared/results/question_number', section_number: section.number, question: question
 
-      .mr-8.flex.items-center.justify-start
-        %div
+        .text-xs.md:text-base.md:mr-8.text-grey-cta
           = question.title
 
-        - if @important_questions.includes?(question) 
-          = render 'flag'
+      .flex.items-center.justify-between.w-full.lg:w-auto.flex-grow
+        .md:mr-4.w-24.flex.justify-start.lg:w-auto
+          - if @important_questions.includes?(question) 
+            = render 'flag'
 
-    .test-scores.flex.justify-between
-      = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar.with_answers(@aggregated_answers).for_question(question)
+        .flex-grow.md:flex-grow-0.test-scores
+          = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar.with_answers(@aggregated_answers).for_question(question)
 
 
-.hidden.px-1.md:px-4.pb-4{ data: { target: 'results.questionDetails', 'question-number': "#{section.number}.#{question.number}" }}
-  .py-1.px-2.md:px-8.lg:px-10.bg-grey-light-bg.rounded-lg.shadow-inner-lg
-    .my-3.md:my-4.md:mb-6.lg:mt-6.lg:mb-8
+  .hidden.px-2.md:px-4.pb-4{ data: { target: 'results.questionDetails', 'question-number': "#{section.number}.#{question.number}" }}
+    .p-2.md:px-4.md:bg-white.md:mt-4
+      .my-3.md:my-4.md:mb-6.lg:mt-6.lg:mb-8
 
-    - if question.has_recommended_resources?
-      .my-3.md:my-4.lg:my-6
-        = render 'assessments/shared/results/recommended_resources', resources: @resources.for_question(question)
+      - if question.has_recommended_resources?
+        .my-3.md:my-4.lg:my-6
+          = render 'assessments/shared/results/recommended_resources', resources: @resources.for_question(question)
 
-    - if @aggregated_answers.comments_for(question).any?
-      .my-3.md:my-4.lg:my-6
-        = render 'assessments/shared/results/comments', comments: @aggregated_answers.comments_for(question), question: question
+      - if @aggregated_answers.comments_for(question).any?
+        .my-3.md:my-4.lg:my-6
+          = render 'assessments/shared/results/comments', comments: @aggregated_answers.comments_for(question), question: question
 
 - if question.child_questions.any?
   = render 'child_question', child_questions: question.child_questions, section: section

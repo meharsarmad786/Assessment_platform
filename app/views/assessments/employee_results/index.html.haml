@@ -15,7 +15,7 @@
   - if @aggregated_answers.none?
     .text-base.md:text-3xl.mb-0.md:my-16 No results matching those filters.
   - else
-    .my-4.md:my-6.results.bg-white.px-8.py-4
+    .my-4.md:my-6.results.bg-white.-mx-3.md:mx-0.md:px-8.md:py-4
       - @sections.each do |section|
         = render 'section', section: section
 

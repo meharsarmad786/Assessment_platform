@@ -1,7 +1,7 @@
 %div{data: { controller: 'results', target: 'results.section' }}
   -# Section header
   .bg-grey-main-bg.shadow-sm.my-4.mx-2.md:mx-0
-    .results-section-header.flex.flex-wrap.md:flex-nowrap.justify-between.items-center.px-4.md:px-8.py-3.font-semibold.gap-y-2.md:gap-y-0
+    .flex.flex-wrap.md:flex-nowrap.justify-between.items-center.px-4.md:px-8.py-3.font-semibold.gap-y-2.md:gap-y-0
       .flex.items-center.w-full.md:w-auto
         = render 'assessments/shared/results/expand_button', section_number: section.number
 
@@ -11,7 +11,7 @@
           = section.title
 
       .flex.items-center.justify-between.w-full.md:w-auto.flex-grow
-        .flex
+        .flex.justify-start
           = render 'assessments/shared/results/section_flag', count: @self_assessment_overview.number_of_flagged_questions(section), number: section.number
 
         .flex.ml-1.gap-x-1
@@ -21,7 +21,7 @@
                      score: @self_assessment_overview.overall_score_for(section, enum_value)
 
   -# Section results
-  .hidden.md:ml-8{ data: { target: 'results.details' }}
+  .hidden.md:ml-8.space-y-2.md:space-y-4{ data: { target: 'results.details' }}
     - section.questions.order(number: :asc).each do |question|
       - if question.progress?
         = render 'progress_question', question: question, section: section

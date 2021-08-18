@@ -1,17 +1,20 @@
 %div{ data: { controller: 'results', target: 'results.section' }}
-  .bg-grey-main-bg.shadow-sm.my-4
-    .results-section-header.flex.justify-between.items-center.px-1.md:px-8.py-3.font-semibold
-      .flex.items-center
+  .bg-grey-main-bg.shadow-sm.my-4.mx-2.md:mx-0
+    .flex.flex-wrap.lg:flex-nowrap.justify-between.items-center.px-4.md:px-8.py-3.font-semibold.gap-y-2.md:gap-y-0
+      .flex.items-center.w-full.lg:w-auto
         = render 'assessments/shared/results/expand_button', section_number: section.number
 
         = render 'assessments/shared/results/section_number', number: section[:number]
-        %p.text-grey-cta.font-normal.antialiased.text-xl.mr-7
+
+        %p.text-grey-cta.font-normal.antialiased.text-sm.md:text-xl.md:mr-7.flex-grow
           = section.title
 
-        = render 'assessments/shared/results/section_flag', count: @important_questions.count_for_section(section), number: section.number
+      .flex.items-center.justify-between.w-full.lg:w-auto.flex-grow
+        .w-32.flex-none.md:flex.lg:w-auto
+          = render 'assessments/shared/results/section_flag', count: @important_questions.count_for_section(section), number: section.number
 
-      %div{ id: "test-section-number-#{section.id}" }
-        = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar.with_answers(@aggregated_answers).for_section(section)
+        .flex-grow.md:flex-grow-0{ id: "test-section-number-#{section.id}" }
+          = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar.with_answers(@aggregated_answers).for_section(section)
 
   .hidden{ data: { target: 'results.details' }}
     %turbo-frame{ id: "section_responses", src: section_assessment_employee_results_path(@assessment, section, filterable_attr_params) }

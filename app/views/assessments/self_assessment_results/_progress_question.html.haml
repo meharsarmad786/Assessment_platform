@@ -1,4 +1,4 @@
-.bg-grey-main-bg.my-4.mx-2.md:mx-0
+.bg-grey-main-bg.mx-2.md:mx-0
   .pl-9.md:pl-6.pr-4.md:pr-8.py-3{ data: { target: 'results.question', 'question-number': "#{section.number}.#{question.number}" }, id: "test-question-#{question.id}" }
     -# Header
     .flex.justify-between.items-center.flex-wrap.md:flex-nowrap
@@ -17,7 +17,7 @@
         .w-16.tracking-wider.text-grey-2.font-normal.text-xs.md:text-lg.flex-none
           = render 'assessments/shared/results/question_number', section_number: section.number, question: question
 
-        .text-xs.md:text-base.md:mr-8.flex.items-center.justify-start
+        .text-xs.md:text-base.md:mr-8
           = question.title
 
       .flex.items-center.justify-between.w-full.md:w-auto.flex-grow
