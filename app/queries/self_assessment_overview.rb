@@ -2,7 +2,6 @@
 # assessments. Takes in a set of self assessments (as an
 # ActiveRecord::Relation).
 class SelfAssessmentOverview
-
   def initialize(self_assessments, assessment)
     @self_assessments = self_assessments
     @assessment = assessment
@@ -10,6 +9,9 @@ class SelfAssessmentOverview
     # TODO: Refactor this, as there's bound to be an easier way, I'm just
     # tweaking what's already here.
     locations = @assessment.locations
+      .joins(:self_assessment_submission)
+      .joins("INNER JOIN self_assessments ON submissions.result_id = self_assessments.id")
+      .where(self_assessments: { id: @self_assessments })
     Rails.logger.info "Preloading <location, question, chosen_option> tuples..."
     @question_answers = locations.each_with_object({}) do |location, lacc|
       values = ProgressValue

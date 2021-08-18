@@ -1,6 +1,6 @@
 .space-y-2.text-sm
   - @self_assessment_overview.answers_for(question).each do |chosen_option|
-    .rounded.bg-grey-main-bg.p-2.md:p-4.flex
+    .rounded.bg-grey-main-bg.p-2.md:p-4.flex{class: "js-answer-#{chosen_option}"}
       -# Answer
       .w-40.sm:w-52.flex-none.flex.items-center
         -# Box
