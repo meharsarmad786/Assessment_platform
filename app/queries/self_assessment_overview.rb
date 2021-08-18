@@ -31,10 +31,11 @@ class SelfAssessmentOverview
   # Number of people that answered `chosen_option` for a question
   # in `section`.
   def overall_score_for(section, chosen_option)
-    # We know they're progress values. Wider question / TODO when
-    # we have tickboxes for questions too. Probably just makes this
-    # more complicated.
-    value_join_clause = 'INNER JOIN progress_values ON answers.answer_value_id = progress_values.id'
+    value_join_clause = <<~SQL.squish
+      INNER JOIN progress_values ON 
+        answers.answer_value_id = progress_values.id 
+        AND answers.answer_value_type = 'ProgressValue'
+    SQL
     Answer.
       joins(:submission, :question).
       joins(value_join_clause).
@@ -57,11 +58,13 @@ class SelfAssessmentOverview
         JOIN sections ON sections.id = questions.section_id
         JOIN surveys ON sections.survey_id = surveys.id
         JOIN submissions ON answers.submission_id = submissions.id
+        JOIN self_assessments ON self_assessments.id = submissions.result_id
       WHERE submissions.assessment_id = #{@assessment.id}
         AND questions.important IS TRUE
         AND sections.id = #{section.id}
         AND surveys.respondent_type = 1
         AND progress_values.chosen_option = (CASE WHEN questions.reverse_score IS TRUE THEN 0 ELSE 2 END)
+        AND self_assessments.id IN (#{@self_assessments.pluck('id').join(', ')})
     SQL
 
     ActiveRecord::Base.connection.exec_query(query).length
