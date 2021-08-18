@@ -119,25 +119,5 @@ RSpec.describe 'Filtering self assessment results', type: :feature do
       expect(page).to have_text locations.first.representative.name
       expect(page).to have_text locations.second.representative.name
     end
-
-    context 'with an important question' do
-      before do
-        answer.question.update!(important: true)
-        answer.answer_value.update!(chosen_option: :no)
-      end
-
-      it 'has a tooltip showing the location that gave a bad answer', js: true do
-        visit '/'
-        click_link 'View full results'
-        find('.expand-button').click
-        within "#test-question-#{answer.question.id}" do
-          location = locations.first.name
-          expect(page).to_not have_text(location)
-          find("[data-target='tooltip.trigger']").click
-          expect(page).to have_text(location)
-        end
-      end
-
-    end
   end
 end
