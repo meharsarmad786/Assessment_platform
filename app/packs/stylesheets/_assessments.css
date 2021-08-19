@@ -1,6 +1,6 @@
-// Grey radio buttons that turn purple when they are checked. In some places it's
-// the label we colour in, in others we use the .radio-checked-purple class
-// because the label is elsewhere on the page.
+/* Grey radio buttons that turn purple when they are checked. In some places it's
+   the label we colour in, in others we use the .radio-checked-purple class
+   because the label is elsewhere on the page. */
 .grey-radio-button {
   input[type="radio"]:checked, input[type='checkbox']:checked {
     + label, + .radio-checked-purple {
@@ -20,9 +20,9 @@
     }
   }
 
-  // For tickbox questions on employee surveys, I'd like to act like the
-  // checkbox is being hovered when any of the label is hovered. Not sure if 
-  // this will affect others too?
+  /* For tickbox questions on employee surveys, I'd like to act like the
+     checkbox is being hovered when any of the label is hovered. Not sure if 
+     this will affect others too? */
   label:hover {
     .radio-checked-purple {
       @apply bg-grey-main;
@@ -30,7 +30,7 @@
   }
 }
 
-// Swanky sliding switches.
+/* Swanky sliding switches. */
 .swanky-switch {
   .switch {
     @apply bg-grey-main-bg;
@@ -41,8 +41,8 @@
       @apply bg-purple-dark;
 
       div {
-        // Magic number! Using 'left' positioning here rather than flex so that we
-        // can animate the transition with a nice smooth sliding effect.
+        /* Magic number! Using 'left' positioning here rather than flex so that we
+           can animate the transition with a nice smooth sliding effect. */
         left: calc(100% - 1.5rem);
       }
     }
@@ -68,7 +68,7 @@
 }
 
 
-// For the purple radio buttons in the Employee Assessment Likert questions.
+/* For the purple radio buttons in the Employee Assessment Likert questions. */
 .likert-inputs {
   input[type="radio"]:checked + .selector {
     @apply flex;
@@ -85,7 +85,7 @@
   }
 }
 
-// Mobile styles for the assessment section navigation.
+/* Mobile styles for the assessment section navigation. */
 .section-number-nav-item {
   @apply p-1;
   &:not(:last-child) {
@@ -93,7 +93,7 @@
   }
 }
 
-// Desktop styles for the assessment section navigation.
+/* Desktop styles for the assessment section navigation. */
 @screen md {
   .section-number-nav-item {
     @apply p-0;
@@ -103,8 +103,8 @@
   }
 }
 
-// Styles for the ethnic group dropdown that appears on the last page of the
-// employee assessment, with the other demographic data fields.
+/* Styles for the ethnic group dropdown that appears on the last page of the
+   employee assessment, with the other demographic data fields. */
 #ethnic-group-select {
   .group {
     @apply rounded-full;

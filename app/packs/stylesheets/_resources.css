@@ -1,30 +1,32 @@
-@mixin small-square {
-  @apply col-span-2 row-span-1 text-sm pr-0; 
+@layer components {
+  .small-square {
+    @apply col-span-2 row-span-1 text-sm pr-0; 
+  }
+
+  .wide-rectangle {
+    @apply col-span-4 row-span-1 text-base pr-4;
+  }
+
+  .large-rectangle {
+    @apply col-span-3 row-span-2 text-lg;
+  }
 }
 
-@mixin wide-rectangle {
-  @apply col-span-4 row-span-1 text-base pr-4;
-}
-
-@mixin large-rectangle {
-  @apply col-span-3 row-span-2 text-lg;
-}
-
-// The main resources grid, on the the index page.
+/* The main resources grid, on the the index page. */
 #resources-grid-test {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 
   > .resource {
-    @include small-square;
+    @apply small-square;
 
     &:nth-of-type(2n) {
-      @include small-square;
+      @apply small-square;
     }
     &:nth-of-type(3n) {
-      @include wide-rectangle;
+      @apply wide-rectangle;
     }
     &:nth-of-type(4n) {
-      @include wide-rectangle;
+      @apply wide-rectangle;
     }
   }
 }
@@ -33,36 +35,36 @@
   #resources-grid-test {
     grid-template-columns: repeat(9, minmax(0, 1fr));
 
-    // Define a grid pattern for 12 resources, repeatable with no gaps.
+    /* Define a grid pattern for 12 resources, repeatable with no gaps. */
     > .resource {
-      @include small-square;
+      @apply small-square;
 
       &:nth-of-type(12n+2) {
-        @include small-square;
+        @apply small-square;
       }
       &:nth-of-type(12n+3) {
-        @include large-rectangle;
+        @apply large-rectangle;
       }
       &:nth-of-type(12n+4) {
-        @include small-square;
+        @apply small-square;
       }
       &:nth-of-type(12n+5) {
-        @include wide-rectangle;
+        @apply wide-rectangle;
       }
       &:nth-of-type(12n+6) {
-        @include small-square;
+        @apply small-square;
       }
       &:nth-of-type(12n+7) {
-        @include large-rectangle;
+        @apply large-rectangle;
       }
       &:nth-of-type(12n+8) {
-        @include small-square;
+        @apply small-square;
       }
       &:nth-of-type(12n+9) {
-        @include wide-rectangle;
+        @apply wide-rectangle;
       }
       &:nth-of-type(12n+10), &:nth-of-type(12n+11), &:nth-of-type(12n+12) {
-        @include small-square;
+        @apply small-square;
       }
     }
   }
@@ -72,49 +74,49 @@
   #resources-grid-test {
     grid-template-columns: repeat(14, minmax(0, 1fr));
 
-    // Define a grid pattern for 18 resources, repeatable with no gaps.
+    /* Define a grid pattern for 18 resources, repeatable with no gaps. */
     > .resource {
       &:nth-of-type(18n+1) {
-        @include small-square;
+        @apply small-square;
       }
 
       &:nth-of-type(18n+2) {
-        @include large-rectangle;
+        @apply large-rectangle;
       }
       &:nth-of-type(18n+3), &:nth-of-type(18n+4) {
-        @include small-square;
+        @apply small-square;
       }
       &:nth-of-type(18n+5) {
-        @include large-rectangle;
+        @apply large-rectangle;
       }
       &:nth-of-type(18n+6), &:nth-of-type(18n+7), &:nth-of-type(18n+9) {
-        @include small-square;
+        @apply small-square;
       }
       &:nth-of-type(18n+8), &:nth-of-type(18n+18) {
-        @include wide-rectangle;
+        @apply wide-rectangle;
         @apply pr-8;
       }
       &:nth-of-type(18n+10), &:nth-of-type(18n+13) {
-        @include large-rectangle;
+        @apply large-rectangle;
       }
       &:nth-of-type(18n+11), &:nth-of-type(18n+12),
       &:nth-of-type(18n+14), &:nth-of-type(18n+15),
       &:nth-of-type(18n+16), &:nth-of-type(18n+17) {
-        @include small-square;
+        @apply small-square;
       }
     }
   }
 }
 
-// The smaller sample grid that appears on the dashboard.
+/* The smaller sample grid that appears on the dashboard. */
 #sample-resources-grid-test {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 
   > .resource {
-    @include small-square;
+    @apply small-square;
 
     &:nth-of-type(2) {
-      @include small-square;
+      @apply small-square;
     }
     &:nth-of-type(3) {
       @apply col-span-4 row-span-2 text-base pr-4;
