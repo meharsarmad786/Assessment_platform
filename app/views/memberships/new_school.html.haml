@@ -2,22 +2,20 @@
   = render 'assessments/school_signup_header', current_step: 1
 
   .text-xl.md:text-2xl.lg:text-3xl.font-bold.leading-tight.mb-4.md:mb-8.lg:mb-10
-    Membership for all educational settings is £#{@price} per setting annually.
+    How much will membership cost?
 
-
-.max-w-2xl.mx-auto.text-center
-  .grid.md:grid-cols-2.gap-32.text-lg.font-semibold.mb-2.lg:mb-3.leading-tight
-    %div How many employees work for your organisation?
-    .hidden.md:block The total cost for a year's Membership will be:
-
+.max-w-2xl.mx-auto
   = form_with model: @assessment, url: memberships_path, class: 'text-sm md:text-base', data: {controller: 'membership-cost'}  do |form|
+    .mb-8.flex.justify-between
+      %label.checkbox{ :for => "school_type_mat" }
+        = form.check_box :school_type_mat, :class => "checkbox mr-2"
+        Multi Academy Trust
 
+      = form.number_field :num_of_schools, placeholder: "Number of schools", class: "ml-5 rounded-xmd bg-white shadow-inner py-2 inline-block text-center font-number text-gray-500 w-1/3"
 
-    %label.checkbox{ :for => "school_type_mat" }
-      = form.check_box :school_type_mat, :class => "checkbox"
-      MAT
-
-    = form.number_field :num_of_schools
+    .grid.md:grid-cols-2.gap-32.text-lg.font-semibold.mb-2.lg:mb-3.leading-tight
+      %div How many staff do you have at your setting (including support staff)? Please note in order to complete the staff assessment each member of staff will need an organisational email address.
+      .hidden.md:block The total cost for a year's membership will be:
 
     .md:grid.md:grid-cols-3.md:gap-x-6.gap-y-2.text-2xl.md:text-4xl.md:px-12.mb-8
       = hidden_field_tag :organisation_type, @organisation_type
