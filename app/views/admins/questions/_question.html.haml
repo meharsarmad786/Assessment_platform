@@ -12,9 +12,16 @@
           - case question.response_type
           - when 'progress'
             = render 'icons/dots_circle_horizontal_solid'
+          - when 'tick'
+            = render 'icons/check'
           %span
             = question.response_type.humanize
             question
+
+        - if question.tick?
+          .question-pill.green
+            = render 'icons/menu_alt_2'
+            = pluralize(question.options.length, 'option')
 
         - if question.help.present?
           %div.inline{data: {controller: 'tooltip'}}
@@ -31,9 +38,15 @@
             %span Important
 
     .flex.items-center.gap-x-2
-      -# Only progress-based questions for now but this will change soon
-      - if question.progress?
+      -# 
+        A bit repetitive but reads better than trying to do it within the 
+        link_to attributes.
+      - case question.response_type
+      - when 'progress'
         = link_to 'Edit', edit_admins_section_progress_question_path(question.section, question), class: 'button black'
+      - when 'tick'
+        = link_to 'Edit', edit_admins_section_tick_question_path(question.section, question), class: 'button black'
+
       - if @survey.draft?
-        = link_to 'Delete', admins_section_progress_question_path(question.section, question), method: :delete, data: {confirm: "Are you sure?"}, class: 'button red'
+        = link_to 'Delete', admins_question_path(question), method: :delete, data: {confirm: "Are you sure?"}, class: 'button red'
 

@@ -28,7 +28,9 @@
 
       - if @survey.draft? && @survey.representative?
         .text-right
-          = link_to t('.new_progress_question'), new_admins_section_progress_question_path(section), class: 'button green'
+          - if @survey.representative?
+            = link_to t('.new_progress_question'), new_admins_section_progress_question_path(section), class: 'button green'
+          = link_to t('.new_tick_question'), new_admins_section_tick_question_path(section), class: 'button green'
 
   - if @sections.empty?
     .flex.justify-between.items-center

@@ -1,0 +1,17 @@
+.field
+  = f.label :title, class: 'form-label'
+  = f.text_area :title, required: true, class: 'form-field'
+
+.field
+  = f.label :number, class: 'form-label'
+  = f.number_field :number, required: true, class: 'form-field'
+
+.field
+  = f.label :help, class: 'form-label'
+  = f.text_area :help, class: 'form-field'
+
+.field
+  = f.label :important, class: 'form-label' do
+    = f.check_box :important
+    Important
+

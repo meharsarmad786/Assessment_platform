@@ -17,6 +17,10 @@ class Question < ApplicationRecord
   scope :required, -> { where(required: true) }
   scope :not_required, -> { where(required: false) }
 
+  # For editing
+  def options_as_string
+    options&.join("\n")
+  end
 
   def has_recommended_resources?
     [resource_one, resource_two, resource_three].any?(&:present?)

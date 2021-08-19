@@ -163,6 +163,7 @@ en:
     surveys:
       show:
         new_progress_question: Add new progress question
+        new_tick_question: Add new tickbox question
     questions:
       progress_questions:
         create:
