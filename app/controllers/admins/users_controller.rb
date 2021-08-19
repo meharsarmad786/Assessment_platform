@@ -1,10 +1,5 @@
 # Controller responsible for allowing Admins to impersonate Users
 class Admins::UsersController < Admins::BaseController
-  before_action :authenticate_admin!
-  before_action :authenticate_with_otp!
-
-  layout "admins"
-
   def index
     if user_signed_in?
       flash[:alert] = I18n.t('admin_access.user_signed_in')
