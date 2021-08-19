@@ -19,9 +19,9 @@
             question
 
         - if question.tick?
-          .question-pill.green
+          .admin-pill.green
             = render 'icons/menu_alt_2'
-            = pluralize(question.options.length, 'option')
+            %span= pluralize(question.options.length, 'option')
 
         - if question.help.present?
           %div.inline{data: {controller: 'tooltip'}}

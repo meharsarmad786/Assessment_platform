@@ -172,3 +172,9 @@ en:
           created: "Question created" 
         update:
           updated: "Question updated"
+      tick_questions:
+        create:
+          created: "Question created" 
+        update:
+          updated: "Question updated"
+
