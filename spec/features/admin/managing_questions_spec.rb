@@ -1,0 +1,48 @@
+require 'rails_helper'
+
+RSpec.describe "When managing questions", type: :feature do
+  let(:admin) { create :admin, :previously_signed_in }
+  let!(:section) { create :section, :business_representative }
+  let(:survey) { section.survey }
+
+  before { admin_sign_in_and_otp admin }
+
+  it "can create, update and delete progress questions" do
+    visit admins_survey_path(survey)
+    click_link I18n.t("admins.surveys.show.new_progress_question")
+
+    title = "A new question title"
+    help = "Some help text"
+
+    # Miss out the title
+    fill_in "question_title", with: " "
+    fill_in "question_help", with: help
+    check "question_important"
+
+    click_button "commit"
+    expect(page).to have_text("Title can't be blank")
+    fill_in "question_title", with: title
+    click_button "commit"
+
+    expect(page).to have_text I18n.t("admins.questions.progress_questions.create.created")
+    expect(page).to have_text title
+
+    # Edit
+
+    title = "A different question title"
+    within '.test-question' do
+      click_link "Edit"
+    end
+    fill_in "question_title", with: title
+    click_button "commit"
+    expect(page).to have_text I18n.t("admins.questions.progress_questions.update.updated")
+    expect(page).to have_text title
+
+    # Delete
+
+    click_link "Delete"
+    # If this becomes a JS test, you'll need to confirm the alert here.
+    expect(page).to have_text I18n.t("admins.questions.progress_questions.destroy.deleted")
+    expect(page).to_not have_text title
+  end
+end

@@ -23,6 +23,5 @@
 
 .flex.justify-between.mt-6
   = link_to "Back", admins_survey_path(@survey), class: "button black"
-  = f.submit (f.object.new_record? ? "Create question" : "Update question"),
-             class: "button green"
+  = f.submit nil, class: "button green"
 

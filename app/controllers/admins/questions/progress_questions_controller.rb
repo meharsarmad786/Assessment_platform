@@ -17,7 +17,7 @@ module Admins
         @question.attributes = question_params
 
         if @question.save
-          flash[:notice] = "Question created"
+          flash[:notice] = t(".created")
           redirect_to admins_survey_path(@survey, anchor: "section-#{@section.id}")
         else
           render :new
@@ -28,7 +28,7 @@ module Admins
         @question = @section.questions.find params[:id]
 
         if @question.update(question_params)
-          flash[:notice] = "Question updated"
+          flash[:notice] = t(".updated")
           redirect_to admins_survey_path(@survey, anchor: "section-#{@section.id}")
         else
           render :edit
@@ -39,7 +39,7 @@ module Admins
         @question = @section.questions.find params[:id]
 
         if @question.destroy
-          flash[:notice] = "Question deleted"
+          flash[:notice] = t(".deleted")
         else
           flash[:alert] = "Couldn't delete question. #{@question.errors.full_messages.to_sentence}"
         end
