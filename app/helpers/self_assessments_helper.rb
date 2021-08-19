@@ -37,5 +37,4 @@ module SelfAssessmentsHelper
 
     classes.join(' ')
   end
-
 end
