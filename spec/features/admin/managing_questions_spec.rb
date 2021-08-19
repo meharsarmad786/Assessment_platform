@@ -42,7 +42,7 @@ RSpec.describe "When managing questions", type: :feature do
 
     click_link "Delete"
     # If this becomes a JS test, you'll need to confirm the alert here.
-    expect(page).to have_text I18n.t("admins.questions.destroy.deleted")
+    expect(page).to have_text I18n.t("admins.questions.progress_questions.destroy.deleted")
     expect(page).to_not have_text title
   end
 end
