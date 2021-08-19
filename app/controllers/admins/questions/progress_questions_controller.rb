@@ -1,3 +1,5 @@
+# Handles the management of progress questions, which are used in
+# representative (self assessment) surveys.
 module Admins
   module Questions
     class ProgressQuestionsController < Admins::BaseController
@@ -5,6 +7,7 @@ module Admins
 
       def new
         @question = @section.questions.new(response_type: :progress)
+        # Pick a default question number for new questions.
         @question.number = (@section.questions.maximum(:number) || 0) + 1
       end
 
