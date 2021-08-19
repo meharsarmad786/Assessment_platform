@@ -21,7 +21,7 @@
             .question-pill.green.cursor-pointer{data: {tooltip_target: 'trigger', action: 'mouseenter->tooltip#show click->tooltip#show mouseleave->tooltip#hide'}}
               = render 'icons/question_mark_circle_solid'
               %span.underline Has help text
-              .tooltip-content.hidden{data: {tooltip_target: 'content'}}
+              .tooltip-content.hidden.max-w-sm{data: {tooltip_target: 'content'}}
                 .tooltip-arrow{data: {popper_arrow: 'true'}}
                 %p= question.help
 
@@ -31,6 +31,9 @@
             %span Important
 
     .flex.items-center.gap-x-2
-      = link_to 'Edit', edit_admins_section_progress_question_path(question.section, question), class: 'button black'
-      = link_to 'Delete', admins_section_progress_question_path(question.section, question), method: :delete, data: {confirm: "Are you sure?"}, class: 'button red'
+      -# Only progress-based questions for now but this will change soon
+      - if question.progress?
+        = link_to 'Edit', edit_admins_section_progress_question_path(question.section, question), class: 'button black'
+      - if @survey.draft?
+        = link_to 'Delete', admins_section_progress_question_path(question.section, question), method: :delete, data: {confirm: "Are you sure?"}, class: 'button red'
 
