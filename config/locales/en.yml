@@ -165,10 +165,10 @@ en:
         new_progress_question: Add new progress question
         new_tick_question: Add new tickbox question
     questions:
+      destroy:
+        deleted: "Question deleted"
       progress_questions:
         create:
           created: "Question created" 
         update:
           updated: "Question updated"
-        destroy:
-          deleted: "Question deleted"
