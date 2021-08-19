@@ -4,7 +4,7 @@ class Admins::Surveys::SectionsController < Admins::BaseController
   layout "admins"
 
   def new
-    @section = Section.new
+    @section = @survey.sections.new
   end
 
   def create
