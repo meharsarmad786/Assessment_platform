@@ -38,7 +38,7 @@ import { Turbo, cable } from "@hotwired/turbo-rails";
 require("@rails/ujs").start();
 require("@rails/activestorage").start();
 require("channels");
-require("self-assessments.js");
+require("src/self-assessments");
 
 
 // Uncomment to copy all static images under ../images to the output folder and reference
@@ -49,11 +49,3 @@ require("self-assessments.js");
 // const imagePath = (name) => images(name, true)
 
 import 'controllers'
-import 'scss/application.scss'
-import 'scss/_dashboard.scss'
-import 'scss/_results.scss'
-import 'scss/_assessments.scss'
-import 'scss/_markdown.scss'
-import 'scss/_modal.scss'
-import 'scss/_tooltip.scss'
-import 'scss/_resources.scss'

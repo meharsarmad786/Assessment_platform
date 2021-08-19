@@ -1,4 +1,4 @@
-// Modifier for expanded results sections
+/* Modifier for expanded results sections */
 .section-expanded .section-arrow, .question-expanded .question-arrow {
   @apply rotate-90;
 }

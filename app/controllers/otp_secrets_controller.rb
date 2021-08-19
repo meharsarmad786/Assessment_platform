@@ -3,6 +3,7 @@ class OtpSecretsController < ApplicationController
   include ::Otp::SetUpRoutes
   skip_before_action :authenticate_with_otp!
   before_action :authenticate_user!
+  before_action :two_factor_auth_enabled?
 
   def new
     @organisation_type = organisation.organisation_type
@@ -18,6 +19,10 @@ class OtpSecretsController < ApplicationController
   end
 
   private
+
+  def two_factor_auth_enabled?
+    redirect_to after_create_path if current_user.last_otp_at.present?
+  end
 
   # Decide where to go once 2FA is enabled. If the assessment is a business,
   # go to the custom filters part of the signup journey (Assessments#edit), or if
