@@ -8,7 +8,7 @@
         .font-medium.leading-tight.text-sm.md:text-base.mr-2.md:mr-4
           = question.title
       %div
-        .question-pill.green
+        .admin-pill.green
           - case question.response_type
           - when 'progress'
             = render 'icons/dots_circle_horizontal_solid'
@@ -18,7 +18,7 @@
 
         - if question.help.present?
           %div.inline{data: {controller: 'tooltip'}}
-            .question-pill.green.cursor-pointer{data: {tooltip_target: 'trigger', action: 'mouseenter->tooltip#show click->tooltip#show mouseleave->tooltip#hide'}}
+            .admin-pill.green.cursor-pointer{data: {tooltip_target: 'trigger', action: 'mouseenter->tooltip#show click->tooltip#show mouseleave->tooltip#hide'}}
               = render 'icons/question_mark_circle_solid'
               %span.underline Has help text
               .tooltip-content.hidden.max-w-sm{data: {tooltip_target: 'content'}}
@@ -26,7 +26,7 @@
                 %p= question.help
 
         - if question.important
-          .question-pill.orange
+          .admin-pill.orange
             = render 'icons/exclamation_circle_solid'
             %span Important
 

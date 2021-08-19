@@ -13,7 +13,10 @@
   - @sections.each do |section|
     .bg-grey-light-bg.rounded.shadow.p-2.md:py-8.lg:py-10.md:px-5.lg:px-7.mb-2.space-y-4{id: "section-#{section.id}"}
       .w-full.flex.justify-between.items-center
-        .font-bold.text-xl= section.title
+        .space-y-2
+          .font-bold.text-xl= section.title
+          - if section.duration.present?
+            .admin-pill.blue= pluralize(section.duration, 'minute')
         .button.bg-black.text-white= link_to 'Edit', edit_admins_survey_section_path(@survey, section)
 
       .space-y-2.my-2
