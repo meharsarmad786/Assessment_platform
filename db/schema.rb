@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_08_02_122023) do
+ActiveRecord::Schema.define(version: 2021_08_17_153057) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -108,6 +108,7 @@ ActiveRecord::Schema.define(version: 2021_08_02_122023) do
     t.boolean "equal_leadership"
     t.boolean "equal_management"
     t.integer "mark"
+    t.integer "num_of_schools"
     t.index ["organisation_id"], name: "index_assessments_on_organisation_id"
   end
 
@@ -184,6 +185,7 @@ ActiveRecord::Schema.define(version: 2021_08_02_122023) do
     t.integer "student_body_makeup"
     t.string "permitted_domains", null: false
     t.datetime "membership_active_until"
+    t.string "school_type"
     t.index ["owner_id"], name: "index_organisations_on_owner_id"
   end
 

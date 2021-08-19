@@ -31,7 +31,7 @@ class OtpSecretsController < ApplicationController
     return root_path if current_user.viewable_organisation
 
     assessment = organisation.current_assessment
-    return edit_assessment_path(assessment) if organisation.business?
+    return edit_assessment_path(assessment) if organisation.business? || organisation.school_type == "multi_academy_trust"
 
     assessment_path(assessment)
   end

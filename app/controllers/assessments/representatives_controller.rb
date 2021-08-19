@@ -4,7 +4,15 @@ class Assessments::RepresentativesController < ApplicationController
   before_action :find_assessment, :find_organisation, :find_locations, :check_if_representatives_added
   before_action :ensure_assessment_is_paid!
 
-  def new; end
+  def new
+    if @organisation.organisation_type == 'school'
+      render 'new_school'
+      return
+    else
+      render 'new_business'
+      return
+    end
+  end
 
   def create
     unless params[:representatives].present?

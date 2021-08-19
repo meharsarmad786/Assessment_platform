@@ -42,6 +42,8 @@ class MembershipsController < ApplicationController
   def create
     respondents_string = params[:num_of_respondents]
     respondent_type = params[:organisation_type] == 'school' ? 'staff' : 'employees' ;
+    school_type = new_school_type(params[:school_type_mat])
+    num_of_schools = params[:num_of_schools]
 
     if is_not_integer?(respondents_string)
       flash[:alert] = "The number of #{respondent_type} must be a whole number."
@@ -55,8 +57,7 @@ class MembershipsController < ApplicationController
       redirect_to new_membership_path
       return
     end
-
-    redirect_to new_user_registration_path(num_of_respondents: respondents, organisation_type: params[:organisation_type])
+    redirect_to new_user_registration_path(num_of_respondents: respondents, organisation_type: params[:organisation_type], school_type: school_type, num_of_schools: num_of_schools)
   end
 
   def renew_create
@@ -104,5 +105,11 @@ class MembershipsController < ApplicationController
   # Checks to see if the String argument is not an integer
   def is_not_integer?(str)
     str.to_i.to_s != str
+  end
+
+  def new_school_type(school_type_mat)
+    if school_type_mat == "1"
+      return 'multi_academy_trust'
+    end
   end
 end

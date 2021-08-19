@@ -1,6 +1,53 @@
 .max-w-lg.lg:max-w-xl.mx-auto.text-center
   = render 'assessments/school_signup_header', current_step: 1
 
+.max-w-2xl.mx-auto.text-center
+  .grid.md:grid-cols-2.gap-32.text-lg.font-semibold.mb-2.lg:mb-3.leading-tight
+    %div How many employees work for your organisation?
+    .hidden.md:block The total cost for this year's Membership will be:
+
+  = form_with model: @assessment, url: create_renew_membership_path, class: 'text-sm md:text-base', data: {controller: 'membership-cost'}  do |form|
+    .md:grid.md:grid-cols-3.md:col-gap-6.row-gap-2.text-2xl.md:text-4xl.md:px-12.mb-8
+      = hidden_field_tag :organisation_type, @organisation.organisation_type
+      = number_field_tag :num_of_respondents, nil, required: true, min: 1, placeholder: "e.g. 10", data: {target: 'membership-cost.numberOfEmployees'}, class: "rounded-xmd bg-white shadow-inner py-2 text-center font-number mb-3 md:mb-0 w-2/3 md:w-full"
+      .md:hidden.mb-2
+        .text-base.hidden.text-red.leading-tight{ data: {target: 'membership-cost.minNumOfEmployeesDesktop'}}
+          Number of employees must be 1 or greater
+      = link_to "#", data: {action: "membership-cost#calculateCost"}, class: 'button rounded-xmd bg-purple-dark px-4 text-base text-white mb-3 md:mb-0' do
+        .block.h-full.w-full.flex.items-center.justify-center.px-2.py-1.md:p-0
+          .my-auto
+            Calculate
+            = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
+      .text-lg.font-semibold.mx-4.md:hidden The total cost for a year's membership will be:
+      .rounded-xmd.bg-white.shadow-inner.py-2.inline-block.text-center.font-number.text-gray-500.my-2.md:my-0{ class: "w-2/3 md:w-full", data: {target: 'membership-cost.totalCost'}}
+        £
+      .hidden.md:block
+        .text-sm.hidden.text-red.leading-tight{ data: {target: 'membership-cost.minNumOfEmployeesMobile'}}
+          Number of employees must be 1 or greater
+      %span.hide.mb:block
+      .text-base{ data: {target: 'membership-cost.costPerEmployee'}}
+        Cost per employee
+
+    = render 'whats_included'
+
+    = button_tag type: 'submit', disabled: true, data: {target: 'membership-cost.submitButton'}, class: "button bg-grey-medium-bg text-white px-8 mt-12 text-base" do
+      Continue
+      = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   .text-xl.md:text-2xl.lg:text-3xl.font-bold.leading-tight.mb-4.md:mb-8.lg:mb-10
     Renew membership for all educational settings is £#{@price} per setting annually.
 

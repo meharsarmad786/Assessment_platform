@@ -8,6 +8,14 @@ class LocationsController < ApplicationController
 
   def new
     @locations = @assessment.locations
+
+    if @organisation.organisation_type == 'school'
+      render 'new_school'
+      return
+    else
+      render 'new_business'
+      return
+    end
   end
 
   def edit
