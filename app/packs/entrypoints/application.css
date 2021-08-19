@@ -1,0 +1,20 @@
+/* @imports must always all come first */
+
+@import '../stylesheets/fonts/raleway';
+@import '../stylesheets/fonts/roboto';
+@import '../stylesheets/fonts/inter';
+
+@import "tailwindcss/base";
+
+/* Customisations go here */
+@import '../stylesheets/_base.css';
+@import '../stylesheets/_dashboard.css';
+@import '../stylesheets/_results.css';
+@import '../stylesheets/_assessments.css';
+@import '../stylesheets/_markdown.css';
+@import '../stylesheets/_modal.css';
+@import '../stylesheets/_tooltip.css';
+@import '../stylesheets/_resources.css';
+
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
