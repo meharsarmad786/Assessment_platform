@@ -17,7 +17,13 @@ class Assessments::RepresentativesController < ApplicationController
   def create
     unless params[:representatives].present?
       flash.now[:alert] = "Please choose whether you would like to add representatives to help fill out your Self Assessment"
-      render :new and return
+      if @organisation.organisation_type == 'school'
+        render 'new_school'
+        return
+      else
+        render 'new_business'
+        return
+      end
     end
 
     # Shortcut to the final check; if any reps were previously added, clear them
@@ -45,7 +51,13 @@ class Assessments::RepresentativesController < ApplicationController
         redirect_to assessment_path(@assessment)
       else
         flash.now[:alert] = "Please provide the name and email of one representive for each location"
-        render :new and return
+        if @organisation.organisation_type == 'school'
+          render 'new_school'
+          return
+        else
+          render 'new_business'
+          return
+        end
       end
     end
   end

@@ -12,15 +12,17 @@
         If you're going to complete the Self Assessment for the whole organisation yourself, just tick the box below.
 
   = form_with url: assessment_representatives_path, data: { turbo: false } do |f|
+    = f.hidden_field :representatives, value: "yes"
+
     %div
       - @locations.each do |location|
         .my-3.md:my-5
           %h2.font-medium.text-xl.mb-2 #{location.name}:
           .md:flex.justify-between
-            = text_field_tag "locations[#{location.id}][name]", location.temp_representative_name, placeholder: 'Name', class: 'shadow-inner px-2 py-1 lg:py-2 lg:px-3 my-2 md:mx-2 rounded-md w-full md:w-1/2', required: true, data: { target: 'representatives.input' }
-            = email_field_tag "locations[#{location.id}][email]", location.temp_representative_email, placeholder: 'Email', class: 'shadow-inner px-2 py-1 lg:py-2 lg:px-3 my-2 md:mx-2 rounded-md w-full md:w-1/2', required: true, data: { target: 'representatives.input' }
+            = text_field_tag "locations[#{location.id}][name]", location.temp_representative_name, placeholder: 'Name', class: 'shadow-inner px-2 py-1 lg:py-2 lg:px-3 my-2 md:mx-2 rounded-md w-full md:w-1/2', required: true
+            = email_field_tag "locations[#{location.id}][email]", location.temp_representative_email, placeholder: 'Email', class: 'shadow-inner px-2 py-1 lg:py-2 lg:px-3 my-2 md:mx-2 rounded-md w-full md:w-1/2', required: true
 
     .mt-7
-      = render 'components/submit_button', data: { target: 'representatives.submitButton' }, disabled: !@representatives_added do
+      = render 'components/submit_button', data: { target: 'representatives.submitButton' } do
         Final check
 
