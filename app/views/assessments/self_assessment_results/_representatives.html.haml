@@ -15,10 +15,9 @@
          
 
       -# List of locations
-      %div
+      %ul
         - @self_assessment_overview.locations_that_answered(question, chosen_option).each do |location|
-          -# TODO: This is a bit over-engineered.
-          %span.comma-separated>
+          %li.inline.comma-separated>
             = location.representative.name
             %span< (
             %span.font-semibold><= location.name
