@@ -1,0 +1,36 @@
+.bg-white.rounded.shadow.p-3
+  .w-full.flex.justify-between.items-center.space-x-4.p-1
+    %div.space-y-4
+      %div.flex.items-center.gap-x-3
+        .tracking-wider.text-grey-2.font-normal.text-xs.md:text-lg
+          -# Oversimplified and will need tweaking for questions with parents
+          #{question.section.number}.#{question.number}
+        .font-medium.leading-tight.text-sm.md:text-base.mr-2.md:mr-4
+          = question.title
+      %div
+        .question-pill.green
+          - case question.response_type
+          - when 'progress'
+            = render 'icons/dots_circle_horizontal_solid'
+          %span
+            = question.response_type.humanize
+            question
+
+        - if question.help.present?
+          %div.inline{data: {controller: 'tooltip'}}
+            .question-pill.green.cursor-pointer{data: {tooltip_target: 'trigger', action: 'mouseenter->tooltip#show click->tooltip#show mouseleave->tooltip#hide'}}
+              = render 'icons/question_mark_circle_solid'
+              %span.underline Has help text
+              .tooltip-content.hidden{data: {tooltip_target: 'content'}}
+                .tooltip-arrow{data: {popper_arrow: 'true'}}
+                %p= question.help
+
+        - if question.important
+          .question-pill.orange
+            = render 'icons/exclamation_circle_solid'
+            %span Important
+
+    .flex.items-center.gap-x-2
+      = link_to 'Edit', edit_admins_section_progress_question_path(question.section, question), class: 'button black'
+      = link_to 'Delete', admins_section_progress_question_path(question.section, question), method: :delete, data: {confirm: "Are you sure?"}, class: 'button red'
+

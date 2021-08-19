@@ -1,0 +1,28 @@
+.form-label {
+  @apply text-base md:text-lg font-semibold block my-4;
+}
+
+.form-field {
+  @apply bg-grey-main-bg border rounded-md h-full w-full py-2 px-1 md:px-4 text-left;
+}
+
+.question-pill {
+  @apply rounded-full py-2 px-4 text-white text-xs inline-block;
+
+  &> * {
+    @apply align-middle;
+  }
+
+  &.green {
+    @apply bg-green;
+  }
+
+  &.blue {
+    @apply bg-blue-light-pastel;
+  }
+
+  &.orange {
+    @apply bg-orange-dark;
+  }
+
+}
