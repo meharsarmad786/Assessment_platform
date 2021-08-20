@@ -51,7 +51,9 @@ module Admins
       end
 
       def question_params
-        params.require(:question).permit(:title, :number, :help, :important)
+        params
+          .require(:question)
+          .permit(:title, :number, :help, :important, :has_comments)
       end
 
       # Process options from textarea: split on newline, trim any whitespace,

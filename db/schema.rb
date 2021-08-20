@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_08_02_122023) do
+ActiveRecord::Schema.define(version: 2021_08_20_103012) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -209,7 +209,7 @@ ActiveRecord::Schema.define(version: 2021_08_02_122023) do
     t.string "resource_three"
     t.boolean "required", default: true, null: false
     t.integer "parent_question_id"
-    t.boolean "has_comments", default: true, null: false
+    t.boolean "has_comments", default: false, null: false
     t.index ["section_id"], name: "index_questions_on_section_id"
   end
 

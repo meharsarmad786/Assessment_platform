@@ -2,6 +2,20 @@
 
 = render 'admins/questions/shared/fields', f: f
 
+-# We only really support comments on tickbox questions for employees.
+- if f.object.survey.employee?
+  .field
+    = f.label :has_comments, class: 'form-label' do
+      = f.check_box :has_comments
+      Employee can add a comment ('other' choice)
+- else
+  .field
+    = f.label :has_comments, class: 'form-label text-grey-light' do
+      = f.check_box :has_comments, disabled: true
+      Employee can add a comment ('other' choice)
+      %p.text-sm.text-red.font-normal
+        Comments are not supported on self-assessments.
+
 .field
   = f.label :options_as_string, 'Options', class: 'form-label'
   - if f.object.survey.draft?
