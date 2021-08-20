@@ -9,9 +9,19 @@
 .field
   = f.label :help, class: 'form-label'
   = f.text_area :help, class: 'form-field'
+  %p.text-xs
+    This is shown in a tooltip when the user hovers over the question mark
+    near the question title.
 
 .field
   = f.label :important, class: 'form-label' do
     = f.check_box :important
     Important
+    %p.text-xs.font-normal
+      - if f.object.survey.employee?
+        Important questions will be flagged in the results if a demographic
+        responds negatively.
+      - else
+        Important questions will be flagged in the results if a location
+        responds negatively.
 

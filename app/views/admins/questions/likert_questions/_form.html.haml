@@ -1,0 +1,28 @@
+= render 'admins/questions/shared/errors', f: f
+
+.field
+  = f.label :response_type, 'Type', class: 'form-label'
+  = f.collection_select :response_type, @response_types, :last, :first
+
+= render 'admins/questions/shared/fields', f: f
+
+.field
+  = f.label :required, class: 'form-label' do
+    = f.check_box :required
+    Required
+    %p.text-xs.font-normal
+      A question that isn't required can be skipped by the answerer.
+
+.field
+  = f.label :reverse_score, class: 'form-label' do
+    = f.check_box :reverse_score
+    Reverse score
+    %p.text-xs.font-normal
+      This means that 'Strongly Agree' is a negative answer.
+
+.field
+  = f.label :has_comments, class: 'form-label' do
+    = f.check_box :has_comments
+    Has comments
+
+= render 'admins/questions/shared/actions', f: f

@@ -1,4 +1,40 @@
 en:
+  admin_access:
+    banner_title:
+      desktop: You are in Admin mode.
+      mobile: Admin
+    impersonating_message: 
+      desktop: "You (%{admin}) are signed in as %{user}"
+      mobile: "Impersonating %{user}"
+    stop_impersonating_user:
+      desktop: Stop impersonating this user
+      mobile: Stop impersonating
+    user_signed_in: You cannot visit the Admin page while impersonating a User.
+    visit_dashboard : Visit dashboard
+    sign_out: Sign out of admin
+    manage_active_surveys: Manage Active Surveys
+    create_new_survey: Create New Survey
+
+  admins:
+    surveys:
+      show:
+        new_progress_question: Add new progress question
+        new_tick_question: Add new tickbox question
+        new_likert_question: Add new likert question
+    questions:
+      destroy:
+        deleted: "Question deleted"
+      progress_questions:
+        create:
+          created: "Question created" 
+        update:
+          updated: "Question updated"
+      tick_questions:
+        create:
+          created: "Question created" 
+        update:
+          updated: "Question updated"
+
   activerecord:
     attributes:
       organisation:
@@ -134,48 +170,19 @@ en:
       in_progress: in progress
       submitted: submitted
       unstarted: not started
+  organisation:
+    student_body_makeup:
+      mixed_sex: Mixed sex
+      single_sex: Single-sex
   progress_value:
     chosen_option:
       dont_know: I don't know
       in_progress: In progress
       'no': 'No'
       'yes': 'Yes'
-  organisation:
-    student_body_makeup:
-      mixed_sex: Mixed sex
-      single_sex: Single-sex
-  admin_access:
-    banner_title:
-      desktop: You are in Admin mode.
-      mobile: Admin
-    impersonating_message: 
-      desktop: "You (%{admin}) are signed in as %{user}"
-      mobile: "Impersonating %{user}"
-    stop_impersonating_user:
-      desktop: Stop impersonating this user
-      mobile: Stop impersonating
-    user_signed_in: You cannot visit the Admin page while impersonating a User.
-    visit_dashboard : Visit dashboard
-    sign_out: Sign out of admin
-    manage_active_surveys: Manage Active Surveys
-    create_new_survey: Create New Survey
-  admins:
-    surveys:
-      show:
-        new_progress_question: Add new progress question
-        new_tick_question: Add new tickbox question
-        new_likert_question: Add new likert question
-    questions:
-      destroy:
-        deleted: "Question deleted"
-      progress_questions:
-        create:
-          created: "Question created" 
-        update:
-          updated: "Question updated"
-      tick_questions:
-        create:
-          created: "Question created" 
-        update:
-          updated: "Question updated"
-
+  question:
+    response_types:
+      likert: Likert
+      likert_na: Likert + N/A
+      progress: Progress
+      tick: Tick-box

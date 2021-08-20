@@ -2,13 +2,18 @@
 # employee/staff assessments.
 module Admins
   module Questions
-    class ProgressQuestionsController < Admins::BaseController
-      before_action :load_section, :load_survey
+    class LikertQuestionsController < Admins::BaseController
+      before_action :load_section, :load_survey,
+        :load_response_types_for_select
 
       def new
         # The user can pick between likert & likert+na, but we'll start it
         # set as likert.
-        @question = @section.questions.new(response_type: :likert)
+        @question = @section.questions.new(
+          response_type: :likert,
+          # Most likert questions have comments
+          has_comments: true
+        )
         # Pick a default question number for new questions.
         @question.number = (@section.questions.maximum(:number) || 0) + 1
       end
@@ -59,6 +64,15 @@ module Admins
             :response_type, :title, :number, :help, :important, :reverse_score,
             :has_comments, :required
           )
+      end
+
+      # Load up response types in a way that can be used with a
+      # #collection_select.
+      def load_response_types_for_select
+        @response_types = Question.response_types
+          .slice("likert", "likert_na")
+          .to_a
+          .map { |name, _| [I18n.t("question.response_types.#{name}"), name] }
       end
     end
   end

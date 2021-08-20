@@ -26,7 +26,7 @@
         - section.questions.order(:number).each do |question|
           = render 'admins/questions/question', question: question
 
-      - if @survey.draft? && @survey.representative?
+      - if @survey.draft?
         .text-right
           - if @survey.representative?
             = link_to t('.new_progress_question'), new_admins_section_progress_question_path(section), class: 'button green'
