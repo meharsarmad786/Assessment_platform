@@ -4,6 +4,8 @@ en:
       organisation:
         cluster_chain_or_mat: Cluster, chain of organisations or MAT
         urn: URN
+      question:
+        help: Help text
 
   assessment:
     shared:
@@ -157,3 +159,15 @@ en:
     sign_out: Sign out of admin
     manage_active_surveys: Manage Active Surveys
     create_new_survey: Create New Survey
+  admins:
+    surveys:
+      show:
+        new_progress_question: Add new progress question
+    questions:
+      progress_questions:
+        create:
+          created: "Question created" 
+        update:
+          updated: "Question updated"
+        destroy:
+          deleted: "Question deleted"

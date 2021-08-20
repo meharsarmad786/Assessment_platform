@@ -7,7 +7,7 @@ FactoryBot.define do
 
     otp_secret { 'somesecretstring' }
 
-    trait :peviously_signed_in do
+    trait :previously_signed_in do
       last_otp_at { 1.day.ago }
     end
   end

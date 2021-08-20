@@ -5,6 +5,7 @@ class Assessments::SelfAssessmentResultsController < ApplicationController
   def index
     @sections = Section.representative.joins(:survey)
       .where(survey: { id: @assessment.representative_survey, organisation_type: @organisation.organisation_type })
+      .order(:number)
     # Fetch the reps, because an organisation can have locations but still have
     # only one self assessment. If that's the case, the results can't be
     # filtered.

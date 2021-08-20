@@ -1,9 +1,5 @@
 class Admins::SurveysController < Admins::BaseController
-  before_action :authenticate_admin!
-  before_action :authenticate_with_otp!
   before_action :validate_survey!, only: :update
-
-  layout "admins"
 
   # GET admin/surveys or admin/surveys.json
   def index

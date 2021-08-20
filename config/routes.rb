@@ -128,6 +128,13 @@ Rails.application.routes.draw do
     resources :surveys, only: [:index, :new, :edit, :create, :update, :show] do
       resources :sections, only: [:new, :create, :edit, :update], module: 'surveys'
     end
+    # Re-open a sections resource for nesting
+    resources :sections, only: [] do
+      scope module: :questions do
+        resources :progress_questions, except: [:index, :show]
+        # TODO: More question types will be added here
+      end
+    end
     resources :active_surveys, only: [:index]
   end
 

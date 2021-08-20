@@ -1,0 +1,27 @@
+- if f.object.errors.any?
+  %p.text-red.text-xl There was an issue saving the question
+  %ul 
+    - f.object.errors.each do |e|
+      %li.text-red= e.full_message
+
+.field
+  = f.label :title, class: 'form-label'
+  = f.text_area :title, required: true, class: 'form-field'
+
+.field
+  = f.label :number, class: 'form-label'
+  = f.number_field :number, required: true, class: 'form-field'
+
+.field
+  = f.label :help, class: 'form-label'
+  = f.text_area :help, class: 'form-field'
+
+.field
+  = f.label :important, class: 'form-label' do
+    = f.check_box :important
+    Important
+
+.flex.justify-between.mt-6
+  = link_to "Back", admins_survey_path(@survey), class: "button black"
+  = f.submit nil, class: "button green"
+
