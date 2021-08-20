@@ -164,6 +164,7 @@ en:
       show:
         new_progress_question: Add new progress question
         new_tick_question: Add new tickbox question
+        new_likert_question: Add new likert question
     questions:
       destroy:
         deleted: "Question deleted"
