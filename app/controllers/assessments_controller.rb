@@ -42,7 +42,7 @@ class AssessmentsController < ApplicationController
     @show_representatives = @locations.any? &:has_temp_representative?
 
     if @organisation.school_type == 'multi_academy_trust'
-      render 'mat_show'
+      render 'multi_academy_trust_show'
       return
     else
       render 'show'
