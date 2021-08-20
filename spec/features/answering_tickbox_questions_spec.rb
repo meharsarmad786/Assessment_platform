@@ -10,6 +10,7 @@ RSpec.describe 'Answering tickbox questions' do
     let(:token) { MagicLink.for(email, assessment.organisation) }
 
     before do
+      Question.update_all(has_comments: true)
       visit employees_sign_in_path(token: token)
       click_link "Let's do this!"
     end
@@ -22,7 +23,6 @@ RSpec.describe 'Answering tickbox questions' do
     end
 
     it 'saves your comments' do
-      Question.update_all(has_comments: true)
       fill_in "answers_#{section.questions.first.id}_comment", with: 'Comment!'
       click_button 'Save progress'
       expect(page).to have_text('Comment!')
