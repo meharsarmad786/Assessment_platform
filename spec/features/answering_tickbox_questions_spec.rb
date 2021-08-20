@@ -22,6 +22,7 @@ RSpec.describe 'Answering tickbox questions' do
     end
 
     it 'saves your comments' do
+      Question.update_all(has_comments: true)
       fill_in "answers_#{section.questions.first.id}_comment", with: 'Comment!'
       click_button 'Save progress'
       expect(page).to have_text('Comment!')
