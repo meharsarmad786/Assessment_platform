@@ -6,9 +6,17 @@
   @apply bg-grey-main-bg border rounded-md h-full w-full py-2 px-1 md:px-4 text-left;
 }
 
+/* You can use these to make a small coloured label, for example
+ * 
+ * .admin-pill
+ *   = render 'icon/some-icon'
+ *   %span Some label text
+ */
 .admin-pill {
   @apply rounded-full py-2 px-4 text-white text-xs inline-block;
 
+  /* Align any icons & text together. Make sure to put the text in a <span>
+   * so this rule applies */
   &> * {
     @apply align-middle;
   }

@@ -1,8 +1,6 @@
 class Admins::Surveys::SectionsController < Admins::BaseController
   before_action :load_survey
 
-  layout "admins"
-
   def new
     @section = @survey.sections.new
   end
