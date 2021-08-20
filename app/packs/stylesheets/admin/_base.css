@@ -33,4 +33,8 @@
     @apply bg-orange-dark;
   }
 
+  &.red {
+    @apply bg-red;
+  }
+
 }

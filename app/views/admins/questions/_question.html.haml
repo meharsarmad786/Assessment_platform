@@ -14,8 +14,12 @@
             = render 'icons/dots_circle_horizontal_solid'
           - when 'tick'
             = render 'icons/check'
+          - when 'likert'
+            = render 'icons/clipboard_check_solid' 
+          - when 'likert_na'
+            = render 'icons/x_circle_solid'
           %span
-            = question.response_type.humanize
+            = t "question.response_types.#{question.response_type}"
             question
 
         - if question.tick?
@@ -37,6 +41,21 @@
             = render 'icons/exclamation_circle_solid'
             %span Important
 
+        - if question.required?
+          .admin-pill.red
+            = render 'icons/exclamation_circle_solid'
+            %span Required
+
+        - if question.reverse_score?
+          .admin-pill.blue
+            = render 'icons/switch_horizontal'
+            %span Reverse score
+
+        - if question.has_comments?
+          .admin-pill.green
+            = render 'icons/annotation_solid'
+            %span Commentable
+
     .flex.items-center.gap-x-2
       -# 
         A bit repetitive but reads better than trying to do it within the 
@@ -46,6 +65,8 @@
         = link_to 'Edit', edit_admins_section_progress_question_path(question.section, question), class: 'button black'
       - when 'tick'
         = link_to 'Edit', edit_admins_section_tick_question_path(question.section, question), class: 'button black'
+      - when 'likert', 'likert_na'
+        = link_to 'Edit', edit_admins_section_likert_question_path(question.section, question), class: 'button black'
 
       - if @survey.draft?
         = link_to 'Delete', admins_question_path(question), method: :delete, data: {confirm: "Are you sure?"}, class: 'button red'

@@ -130,10 +130,10 @@ Rails.application.routes.draw do
     end
     # Re-open a sections resource for nesting
     resources :sections, only: [] do
-      scope module: :questions do
-        resources :progress_questions, except: [:index, :show, :destroy]
-        resources :tick_questions, except: [:index, :show, :destroy]
-        # TODO: More question types will be added here
+      scope module: :questions, except: [:index, :show, :destroy] do
+        resources :progress_questions
+        resources :tick_questions
+        resources :likert_questions
       end
     end
     resources :active_surveys, only: [:index]
