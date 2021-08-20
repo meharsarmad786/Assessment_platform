@@ -6,10 +6,12 @@ RSpec.describe 'Filtering self assessment results', type: :feature do
   let!(:assessment) { answer.submission.assessment }
   let(:organisation) { create :organisation, :complete_with_info }
   let(:question) { answer.question }
-  let!(:locations) { FactoryBot.create_list :location, 2, organisation: organisation }
+  let!(:locations) { FactoryBot.create_list :location, 2, assessment: assessment }
 
   before do
     assessment.update(organisation: organisation)
+    # Make sure assessment is for the survey that has been answered
+    assessment.representative_survey = answer.question.section.survey
     # The user must be the organisation owner.
     organisation.update!(owner: user)
     assessment.transition_to! :setting_up
@@ -111,9 +113,9 @@ RSpec.describe 'Filtering self assessment results', type: :feature do
       expect(page).to have_css "#js-test-location_id-#{locations.second.id}"
     end
 
-    context 'with a do now question' do
+    context 'with an important question' do
       before do
-        answer.question.update!(do_now: true)
+        answer.question.update!(important: true)
         answer.answer_value.update!(chosen_option: :no)
       end
 

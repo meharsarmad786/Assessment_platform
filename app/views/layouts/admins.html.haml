@@ -1,8 +1,13 @@
-- content_for :page_header_right do
-  = link_to t('admin_access.sign_out'), destroy_admin_session_path, method: :delete, class: 'button bg-black text-white my-0'
-
-
 - content_for :content do
+  .bg-white.shadow.mb-10.-mt-7
+    .container.flex.justify-center.items-center.items-stretch
+      = render 'application/admin_link', text: 'View Users', path: admins_users_path
+      = render 'application/admin_link', text: 'View Surveys', path: admins_surveys_path
+      = render 'application/admin_link', text: t('admin_access.sign_out'), path: destroy_admin_session_path, link_to_args: {method: :delete}
+
   = yield
+
+- content_for :stylesheets do
+  = stylesheet_packs_with_chunks_tag 'admin', 'data-turbolinks-track': 'reload'
 
 = render template: "layouts/application"

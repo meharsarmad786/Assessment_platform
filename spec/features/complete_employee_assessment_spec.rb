@@ -6,21 +6,22 @@ RSpec.describe 'Completing the Employee Assessment' do
   context 'with a new employee' do
     let(:email) { FFaker::Internet.email }
     let(:assessment) { create(:assessment, :employee_assessment_launched) }
+    let(:school_assessment) { create(:assessment, :employee_assessment_launched) }
     let(:organisation) { assessment.organisation }
-    let!(:section) { FactoryBot.create(:section, :employee_survey, :with_questions, number: 1)}
-    let!(:section_2) { FactoryBot.create(:section, :employee_survey, :with_questions, number: 2)}
-    let!(:school_section) { FactoryBot.create :section, :school, :employee_survey, :with_questions, number: 1 }
+    let!(:section) { FactoryBot.create(:section, :business_employee, :with_questions, number: 1, survey: assessment.employee_survey) }
+    let!(:section_2) { FactoryBot.create(:section, :with_questions, number: 2, survey: section.survey) }
+    let!(:school_section) { FactoryBot.create :section, :school_employee, :with_questions, number: 1, survey: school_assessment.employee_survey }
 
     # DB setup order is important in these tests, but the starting journey is
     # the same.
-    def get_started
+    def get_started(org = organisation)
       # Make a token. One day I'd like this test to cover the magic link
       # journey but I'm just trying to fix the existing tests for now. We'll
       # need to be able to read emails from tests and stuff and that's gonna
       # take time, and it's 4:30pm on a Friday.
       #
       # At least I've simulated the arrival.
-      token = MagicLink.for(email, organisation)
+      token = MagicLink.for(email, org)
       visit employees_sign_in_path(token: token)
       click_link "Let's do this!"
     end
@@ -31,12 +32,11 @@ RSpec.describe 'Completing the Employee Assessment' do
     #
     # Please don't ask me to do that.
     context 'if the organisation has a location' do
-      let!(:location) { create(:location, organisation: organisation) }
+      let!(:location) { create(:location, assessment: assessment) }
 
       before { get_started }
 
       scenario 'the user is prompted to choose a location' do
-        expect(page).to have_text 'Employee assessment'
         expect(page).to have_text('please choose your location')
 
         select location.name, from: 'location'
@@ -52,12 +52,11 @@ RSpec.describe 'Completing the Employee Assessment' do
     end
 
     context 'if the organisation has a department' do
-      let!(:department) { create(:department, organisation: organisation) }
+      let!(:department) { create(:department, assessment: assessment) }
 
       before { get_started }
 
       scenario 'the user is prompted to choose a department' do
-        expect(page).to have_text 'Employee assessment'
         expect(page).to have_text('please choose your department')
 
         select department.name, from: 'department'
@@ -74,12 +73,11 @@ RSpec.describe 'Completing the Employee Assessment' do
 
     context 'if the organisation is a school' do
       before do
-        organisation.update(organisation_type: :school)
-        get_started
+        school_assessment.organisation.update(organisation_type: :school)
+        get_started(school_assessment.organisation)
       end
 
       it 'shows the employee the correct questions' do
-        expect(page).to have_content 'Staff assessment'
         expect(page).to have_content school_section.questions.first.title
         expect(page).to have_content school_section.lead
         expect(page).to_not have_content section.lead

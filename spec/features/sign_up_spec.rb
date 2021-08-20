@@ -5,10 +5,24 @@ RSpec.describe 'Signup', type: :feature do
   let(:password) { FFaker::Internet.password(15) }
   let(:organisation_name) { FFaker::Company.name }
 
+  let!(:employee_business_survey) { FactoryBot.create(:survey, :business, :employee) }
+  let!(:employee_school_survey) { FactoryBot.create(:survey, :school, :employee) }
+  let!(:rep_business_survey) { FactoryBot.create(:survey, :business, :representative) }
+  let!(:rep_school_survey) { FactoryBot.create(:survey, :school, :representative) }
+  let!(:employee_business_active_survey) { ActiveSurvey.create(survey: employee_business_survey, organisation_type: employee_business_survey.organisation_type, respondent_type: employee_business_survey.respondent_type) }
+  let!(:employee_school_active_survey) { ActiveSurvey.create(survey: employee_school_survey, organisation_type: employee_school_survey.organisation_type, respondent_type: employee_school_survey.respondent_type) }
+  let!(:rep_business_active_survey) { ActiveSurvey.create(survey: rep_business_survey, organisation_type: rep_business_survey.organisation_type, respondent_type: rep_business_survey.respondent_type) }
+  let!(:rep_school_active_survey) { ActiveSurvey.create(survey: rep_school_survey, organisation_type: rep_school_survey.organisation_type, respondent_type: rep_school_survey.respondent_type) }
+
   let(:mock_stripe_checkout) {
     Assessment.last.transition_to! :setting_up
     visit success_payments_path
   }
+
+  before do
+    create :survey, :employee, :business
+    create :survey, :representative, :business
+  end
 
   it 'I cannot directly visit the sign up page' do
     visit '/users/sign_up'
@@ -60,7 +74,7 @@ RSpec.describe 'Signup', type: :feature do
         fill_in 'user_password', with: password
         fill_in 'user_password_confirmation', with: password
         check('terms_and_privacy', allow_label_click: true)
-        click_button 'Send confirmation'
+        expect { click_button 'Send confirmation' }.to change { AssessmentSurvey.count }.from(0).to(ActiveSurvey.business.count)
       end
 
       it 'works' do
@@ -194,6 +208,8 @@ RSpec.describe 'Signup', type: :feature do
 
   context 'as a school' do
     before do
+      create :survey, :employee, :school
+      create :survey, :representative, :school
       visit '/'
       click_link 'Education membership'
       fill_in 'num_of_respondents', with: 25
@@ -204,7 +220,7 @@ RSpec.describe 'Signup', type: :feature do
       fill_in 'user_password', with: password
       fill_in 'user_password_confirmation', with: password
       check('terms_and_privacy', allow_label_click: true)
-      click_button 'Send confirmation'
+      expect { click_button 'Send confirmation' }.to change { AssessmentSurvey.count }.from(0).to(ActiveSurvey.school.count)
     end
 
     it 'shows the awaiting confirmation page' do

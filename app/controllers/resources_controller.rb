@@ -23,6 +23,11 @@ class ResourcesController < ApplicationController
       redirect_to root_path, alert: 'You must be signed in as an organisation '\
                                     'owner to view resources'
     end
+
+    if @organisation && @organisation.membership_active?
+      redirect_to root_path, alert: 'You must have an active membership to '\
+      'view resources'
+    end
   end
 
   def ensure_paid!

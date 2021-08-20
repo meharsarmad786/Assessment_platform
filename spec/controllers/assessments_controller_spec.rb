@@ -21,7 +21,7 @@ RSpec.describe AssessmentsController do
     end
 
     context 'with locations' do
-      let!(:location) { FactoryBot.create :location, :with_temp_rep, organisation: assessment.organisation }
+      let!(:location) { FactoryBot.create :location, :with_temp_rep, assessment: assessment }
 
       context 'launching an assessment' do
         it "creates the reps" do
@@ -77,10 +77,11 @@ RSpec.describe AssessmentsController do
         belief_in_equal_opportunities: :yes
       })
     }
-    let!(:assessment) { employee_assessment.submission.assessment }
+    let!(:assessment) { create :assessment, :employee_assessment_launched }
     let!(:user) { assessment.organisation.owner }
 
     before do
+      employee_assessment.submission.update!(assessment: assessment)
       sign_in user
     end
 

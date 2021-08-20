@@ -4,18 +4,27 @@ FactoryBot.define do
     title { FFaker::Lorem.words(2).map(&:capitalize).join(' & ') }
     lead { FFaker::Lorem.phrase }
     duration { 5 }
-    organisation_type { :business }
+    survey
 
-    trait :school do
-      organisation_type { :school }
-    end
-
-    trait :representative_survey do
-      survey { :representative }
-    end
-
+    # Old traits for compatibility
     trait :employee_survey do
-      survey { :employee }
+      association(:survey, :business, :employee)
+    end
+
+    trait :school_representative do
+      association(:survey, :school, :representative)
+    end
+
+    trait :business_representative do
+      association(:survey, :business, :representative)
+    end
+
+    trait :school_employee do
+      association(:survey, :school, :employee)
+    end
+
+    trait :business_employee do
+      association(:survey, :business, :employee)
     end
 
     trait :tick do
@@ -24,10 +33,9 @@ FactoryBot.define do
       end
     end
 
-
     trait :with_questions do
       after :create do |section, evaluator|
-        response_type = section.representative? ? :progress : :likert
+        response_type = section.survey.representative? ? :progress : :likert
         create_list(:question, 5, response_type, section: section)
       end
     end

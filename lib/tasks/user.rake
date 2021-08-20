@@ -48,7 +48,8 @@ namespace :user do
     organisation = user.build_owner_of(
       name: organisation_name,
       organisation_type: organisation_type.to_i,
-      permitted_domains: parsed_email.domain)
+      permitted_domains: parsed_email.domain,
+      membership_active_until: 1.year.from_now)
 
     if organisation.save
       puts "\nOrganisation created."
@@ -56,12 +57,23 @@ namespace :user do
       abort "\nCould not create Organisation: \n#{organisation.errors.full_messages}"
     end
 
-    assessment = organisation.assessments.new(num_of_respondents: num_respondents)
+    empl_survey = ActiveSurvey.find_by(respondent_type: :representative, organisation_type: organisation_type.to_i).survey
+    rep_survey = ActiveSurvey.find_by(respondent_type: :employee, organisation_type: organisation_type.to_i).survey
+    assessment = organisation.assessments.new(num_of_respondents: num_respondents, representative_survey: rep_survey, employee_survey: empl_survey)
 
     if assessment.save
       puts "Assessment created."
     else
       abort "\nCould not create Assessment: \n#{assessment.errors.full_messages}"
+    end
+
+    rep_assessment_survey = assessment.assessment_surveys.new(survey_id: rep_survey.id, respondent_type: rep_survey.respondent_type)
+    emp_assessment_survey = assessment.assessment_surveys.new(survey_id: empl_survey.id, respondent_type: empl_survey.respondent_type)
+
+    if rep_assessment_survey.save && emp_assessment_survey.save
+      puts "Assessment Surveys created."
+    else
+      abort "\nCould not create Assessment surveys: \n#{rep_assessment_survey.errors.full_messages}. \n#{emp_assessment_survey.errors.full_messages}"
     end
 
     $stdout.print "\nWould you like to bypass the stripe payment? (no to test stripe or any key to bypass) "
@@ -111,23 +123,24 @@ end
 # create some test departments and locations
 # no representatives added
 def complete_organisation_profile(organisation, assessment)
-  organisation.locations.create!(name: 'London')
-  organisation.locations.create!(name: 'Berlin')
+  assessment.locations.create!(name: 'London')
+  assessment.locations.create!(name: 'Berlin')
   puts "\nCreated locations in London and Berlin"
 
-  organisation.departments.create!(name: 'Marketing')
-  organisation.departments.create!(name: 'Sales')
+  assessment.departments.create!(name: 'Marketing')
+  assessment.departments.create!(name: 'Sales')
   puts "Created Sales and Marketing departments"
 
   assessment.transition_to! :self_assessment_launched
-
-  if organisation.organisation_type == 'business'
-    organisation.update(
+  if organisation.organisation_type == "business"
+  # business
+    organisation.update!(
       industry: 'Banking',
       reason_for_signup: 'Lorem ipsum'
     )
   else
-    organisation.update(
+  # school
+    organisation.update!(
       reason_for_signup: 'Lorem ipsum',
       urn: '1234',
       educational_setting_type: 'Primary',

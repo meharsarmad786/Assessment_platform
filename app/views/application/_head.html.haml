@@ -6,8 +6,13 @@
   = csrf_meta_tags
   = csp_meta_tag
   = stylesheet_link_tag 'application', media: 'all', 'data-turbolinks-track': 'reload'
-  = javascript_pack_tag 'application', 'data-turbolinks-track': 'reload'
-  = stylesheet_pack_tag 'application', 'data-turbolinks-track': 'reload'
+  = javascript_packs_with_chunks_tag 'application', 'data-turbolinks-track': 'reload'
+
+  -# Use this to override the default stylesheet (e.g. for admin layout)
+  - if content_for?(:stylesheets)
+    = yield :stylesheets
+  - else
+    = stylesheet_packs_with_chunks_tag 'application', 'data-turbolinks-track': 'reload'
+
   - if Rails.env.production?
     = javascript_include_tag 'https://assets.seedrs.com/campaign-scripts/globalequalitycollective-v1.js'
-

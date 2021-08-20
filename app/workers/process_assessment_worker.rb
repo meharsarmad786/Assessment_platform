@@ -8,6 +8,7 @@ class ProcessAssessmentWorker
       @assessment.aggregated_answers.delete_all
 
       aggregate_likert_answers!
+      aggregate_likert_na_answers!
       aggregate_tick_answers!
       calculate_mark!
       # nil all the demographic data
@@ -31,7 +32,7 @@ class ProcessAssessmentWorker
     # This query works as follows:
     #
     # 1. For each answer to a tickbox question, spin out all the ticked/
-    #    unticked options into their own rows. This is why we make sure 
+    #    unticked options into their own rows. This is why we make sure
     #    each answer contains all the options, not just the ticked ones.
     #
     # 2. Aggregate up tickbox question option answers to give the percentages
@@ -76,16 +77,30 @@ class ProcessAssessmentWorker
             JOIN questions ON answers.question_id = questions.id
             JOIN tick_values ON answers.answer_value_id = tick_values.id
             JOIN sections ON questions.section_id = sections.id
+            JOIN surveys ON sections.survey_id = surveys.id
             LEFT JOIN locations ON submissions.location_id = locations.id
             LEFT JOIN departments ON submissions.department_id = departments.id
-          WHERE sections.survey = 0
-            AND sections.organisation_type = #{Section.organisation_types[@assessment.organisation_type]}
+          WHERE surveys.id = #{@assessment.employee_survey.id}
             AND answers.answer_value_type = 'TickValue'
             AND submissions.assessment_id = #{@assessment.id}
           GROUP BY
             submissions.assessment_id, questions.id, option, value,
             locations.id, departments.id, gender, sex, ethnic_group, sexuality,
             religion, parental_status, disability, belief_in_equal_opportunities
+        ),
+        comments AS (
+          SELECT answers.comment, answers.question_id
+          FROM
+            answers
+            JOIN submissions on answers.submission_id = submissions.id
+            JOIN questions ON answers.question_id = questions.id
+            JOIN sections ON questions.section_id = sections.id
+            JOIN surveys ON sections.survey_id = surveys.id
+          WHERE
+            surveys.id = #{@assessment.employee_survey.id}
+            AND answers.answer_value_type = 'TickValue'
+            AND submissions.assessment_id = #{@assessment.id}
+            AND comment IS NOT NULL
         ),
         percentages AS (
           SELECT
@@ -115,11 +130,11 @@ class ProcessAssessmentWorker
         assessment_id, question_id, answer_value_chosen_option, location_id,
         department_id, gender, sex, ethnic_group, sexuality, religion,
         parental_status, disability, belief_in_equal_opportunities,
-        num_of_responses
+        num_of_responses, comments
       )
       SELECT
         assessment_id,
-        question_id,
+        percentages.question_id,
         jsonb_object_agg(option, value) AS answer_value_chosen_option,
         location_id,
         department_id,
@@ -131,13 +146,14 @@ class ProcessAssessmentWorker
         parental_status,
         disability,
         belief_in_equal_opportunities,
-        sum(total) / count(*) AS num_of_responses
+        sum(total) / count(*) AS num_of_responses,
+        (SELECT array_agg(comment) FROM comments WHERE comments.question_id = percentages.question_id) AS comments
       FROM
         percentages
       GROUP BY
-        assessment_id, question_id, location_id, department_id, gender, sex,
-        ethnic_group, sexuality, religion, parental_status, disability,
-        belief_in_equal_opportunities
+        assessment_id, percentages.question_id, location_id, department_id,
+        gender, sex, ethnic_group, sexuality, religion, parental_status,
+        disability, belief_in_equal_opportunities
     SQL
 
     ActiveRecord::Base.connection.execute(query)
@@ -172,9 +188,10 @@ class ProcessAssessmentWorker
       JOIN questions ON answers.question_id = questions.id
       JOIN likert_values ON answers.answer_value_id = likert_values.id
       JOIN sections ON questions.section_id = sections.id
+      JOIN surveys ON sections.survey_id = surveys.id
       LEFT JOIN locations ON submissions.location_id = locations.id
       LEFT JOIN departments ON submissions.department_id = departments.id
-      WHERE sections.survey = 0
+      WHERE surveys.id = #{@assessment.employee_survey.id}
       AND submissions.submitted_at IS NOT NULL
       AND submissions.assessment_id = #{@assessment.id}
       AND answers.answer_value_type = 'LikertValue'
@@ -197,12 +214,66 @@ class ProcessAssessmentWorker
     ActiveRecord::Base.connection.execute(query)
   end
 
+  def aggregate_likert_na_answers!
+    # Create a load of AggregatedAnswers
+    query = <<~SQL.squish
+      INSERT INTO aggregated_answers ( assessment_id, question_id,
+        answer_value_chosen_option, location_id, department_id, gender, sex,
+        ethnic_group, sexuality, religion, parental_status, disability,
+        belief_in_equal_opportunities, num_of_responses, comments )
+      SELECT
+        submissions.assessment_id,
+        questions.id AS question_id,
+        to_jsonb(likert_na_values.chosen_option) AS answer_value_value,
+        locations.id AS location_id,
+        departments.id AS department_id,
+        employee_assessments.gender,
+        employee_assessments.sex,
+        employee_assessments.ethnic_group,
+        employee_assessments.sexuality,
+        employee_assessments.religion,
+        employee_assessments.parental_status,
+        employee_assessments.disability,
+        employee_assessments.belief_in_equal_opportunities,
+        COUNT(*) AS num_of_responses,
+        array_agg(comment) FILTER (WHERE comment IS NOT NULL)
+      FROM submissions
+      JOIN employee_assessments ON submissions.result_id = employee_assessments.id
+      JOIN answers ON submissions.id = answers.submission_id
+      JOIN questions ON answers.question_id = questions.id
+      JOIN likert_na_values ON answers.answer_value_id = likert_na_values.id
+      JOIN sections ON questions.section_id = sections.id
+      LEFT JOIN locations ON submissions.location_id = locations.id
+      LEFT JOIN departments ON submissions.department_id = departments.id
+      WHERE sections.survey_id = #{@assessment.employee_survey.id}
+      AND submissions.submitted_at IS NOT NULL
+      AND submissions.assessment_id = #{@assessment.id}
+      AND answers.answer_value_type = 'LikertNaValue'
+      GROUP BY
+        submissions.assessment_id,
+        questions.id,
+        likert_na_values.chosen_option,
+        locations.id,
+        departments.id,
+        employee_assessments.gender,
+        employee_assessments.sex,
+        employee_assessments.ethnic_group,
+        employee_assessments.sexuality,
+        employee_assessments.religion,
+        employee_assessments.parental_status,
+        employee_assessments.disability,
+        employee_assessments.belief_in_equal_opportunities
+    SQL
+
+    ActiveRecord::Base.connection.execute(query)
+  end
+
   # This method adds an integer mark to an assessment. If 60% of answers to a
   # question are positive, the question is marked as Positive. The
   # assessment's mark is the percentage of questions in the assessment that are
   # Positive.
   #
-  # Caution! Strange things will happen to the mark score if you have no 
+  # Caution! Strange things will happen to the mark score if you have no
   # likert answers in the submissions, e.g. in a v. limited test case.
   def calculate_mark!
     # Update the assessment with a mark
@@ -222,7 +293,10 @@ class ProcessAssessmentWorker
         JOIN questions ON answers.question_id = questions.id
         JOIN likert_values ON answers.answer_value_id = likert_values.id
         JOIN sections ON questions.section_id = sections.id
-        WHERE sections.survey = 0
+        JOIN surveys ON sections.survey_id = surveys.id
+        JOIN assessment_surveys ON surveys.id = assessment_surveys.survey_id
+        WHERE assessment_surveys.assessment_id = #{@assessment.id}
+        AND surveys.respondent_type = 0
         AND submissions.assessment_id = #{@assessment.id}
         GROUP BY questions.id
       ),

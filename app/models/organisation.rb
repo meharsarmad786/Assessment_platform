@@ -6,14 +6,9 @@ class Organisation < ApplicationRecord
 
   has_many :assessments, dependent: :destroy
   has_many :employees, dependent: :destroy
-  has_many :locations, dependent: :destroy, inverse_of: :organisation
-  has_many :departments, dependent: :destroy, inverse_of: :organisation
   has_one :current_assessment,
     ->(organisation) { organisation.assessments.order(created_at: :desc) },
     class_name: 'Assessment'
-  has_many :representatives, through: :locations
-
-  has_many :representatives, through: :locations
 
   has_many :viewers, class_name: 'User', foreign_key: :viewable_organisation_id
 
@@ -22,6 +17,24 @@ class Organisation < ApplicationRecord
   validates :reason_for_signup, :educational_setting_type, :urn, :website, :cluster_chain_or_mat, presence: true, allow_nil: true
 
   validates :permitted_domains, presence: true
+
+  def most_recent_employee_assessment
+    assessments
+      .in_state('employee_assessment_processed')
+      .order(created_at: :desc)
+      .first
+  end
+
+  def most_recent_self_assessment
+    assessments
+      .in_state(
+        'self_assessment_closed', 'employee_assessment_launched',
+        'employee_assessment_closed', 'employee_assessment_processed'
+      )
+      .order(created_at: :desc)
+      .first
+  end
+
 
   # For friendly landing pages. By putting the ID at the start, it'll always
   # get converted to just an ID when looking up by ID.
@@ -42,5 +55,13 @@ class Organisation < ApplicationRecord
   # Returns the permitted domains as an array of strings, stripped of whitespace.
   def permitted_domains_array
     permitted_domains.split(',').map(&:strip)
+  end
+
+  def membership_active?
+    return membership_active_until < Date.today
+  end
+
+  def membership_about_to_expire_or_expired?
+    return membership_active_until < 8.weeks.from_now
   end
 end

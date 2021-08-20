@@ -53,3 +53,6 @@ dump.rdb
 
 # Jalada uses direnv & asdf
 /.envrc
+
+# Lauras mac is weird
+/.tool-versions

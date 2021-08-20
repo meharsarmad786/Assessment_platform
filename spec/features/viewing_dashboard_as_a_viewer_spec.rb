@@ -67,7 +67,7 @@ RSpec.describe 'Viewing dashboard as a viewer', type: :feature do
         end
 
         context 'when the self-assessment was for a location the viewer represents' do
-          let(:location) { create :location, organisation: organisation, representative: viewer }
+          let(:location) { create :location, assessment: assessment, representative: viewer }
           before do
             self_assessment.update! user: viewer
             submission.update! location: location

@@ -2,7 +2,18 @@ class Assessment < ApplicationRecord
   belongs_to :organisation
   delegate :organisation_type, to: :organisation
 
+  has_many :locations, dependent: :destroy
+  has_many :representatives, through: :locations
+
+  has_many :representatives, through: :locations
+  has_many :departments, dependent: :destroy
   has_many :assessment_transitions, autosave: false, dependent: :destroy
+  has_many :assessment_surveys, dependent: :destroy
+  has_many :surveys, through: :assessment_surveys
+  has_one :representative_assessment_survey, -> { representative }, class_name: 'AssessmentSurvey'
+  has_one :representative_survey, through: :representative_assessment_survey, source: :survey, class_name: 'Survey'
+  has_one :employee_assessment_survey, -> { employee }, class_name: 'AssessmentSurvey'
+  has_one :employee_survey, through: :employee_assessment_survey, source: :survey, class_name: 'Survey'
 
   has_many :submissions
   has_many :self_assessments, through: :submissions, source: :result, source_type: 'SelfAssessment'
@@ -19,6 +30,9 @@ class Assessment < ApplicationRecord
   delegate :transition_to!, :transition_to, :current_state, :in_state?, :last_transition, to: :state_machine
 
   validates :gender_pay_gap, numericality: true, allow_nil: true
+
+  # Assessments must have two surveys
+  validates :representative_survey, :employee_survey, presence: true
 
   def state_machine
     @state_machine ||= AssessmentStateMachine.new(self, transition_class: AssessmentTransition)
@@ -42,10 +56,10 @@ class Assessment < ApplicationRecord
 
     return false if submitted_assessments.none?
 
-    if organisation.representatives.none?
+    if self.representatives.none?
       submitted_assessments.any?
     else
-      organisation.locations.size == submitted_assessments.size
+      self.locations.size == submitted_assessments.size
     end
   end
 

@@ -1,11 +1,8 @@
 - if count > 0
   %div{ data: { controller: 'tooltip' } }
-    .test-flag.rounded-full.text-white.py-2px.px-5px.flex.items-center.ml-1{ class: "bg-#{do_now ? 'red' : 'orange-dark'}", data: { target: 'tooltip.trigger', action: 'mouseenter->tooltip#show click->tooltip#show mouseleave->tooltip#hide' } }
+    .test-flag.rounded-full.text-white.py-2px.px-5px.flex.items-center.ml-1{ class: "bg-red", data: { target: 'tooltip.trigger', action: 'mouseenter->tooltip#show click->tooltip#show mouseleave->tooltip#hide' } }
       = inline_svg_tag('icons/flag.svg', class: 'inline w-4 md:w-4')
       %span.font-number.font-medium.text-xs.md:text-sm.mx-px= count
-      .tooltip-content.hidden.bg-black.text-white.p-3.rounded-sm{ data: { target: 'tooltip.content' } }
+      .tooltip-content.hidden{ data: { target: 'tooltip.content' } }
         .tooltip-arrow{"data-popper-arrow" => 'true'}
-        - if do_now
           This is something you should look at now
-        - else
-          This is something you should look at next

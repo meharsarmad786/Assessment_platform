@@ -1,0 +1,6 @@
+- if f.object.errors.any?
+  %p.text-red.text-xl There was an issue saving the question
+  %ul 
+    - f.object.errors.each do |e|
+      %li.text-red= e.full_message
+

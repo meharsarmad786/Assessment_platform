@@ -13,6 +13,8 @@ class User < ApplicationRecord
     dependent: :destroy
 
   # A user might be a rep for one or more of their organisation's locations.
+  # TODO: We don't sanity check that they're not accidentally a rep for two
+  # different organisations, which would make the system behave unexpectedly.
   has_many :representative_for,
     class_name: 'Location',
     inverse_of: :representative,
@@ -23,6 +25,10 @@ class User < ApplicationRecord
              class_name: 'Organisation',
              foreign_key: :viewable_organisation_id
 
+  def organisation
+    owner_of || representative_for.first&.assessment&.organisation || viewable_organisation
+  end
+
   # Use this to enable certain features for devs (like rack-mini-profiler)
   def developer?
     email.ends_with?('@pixielabs.io')
@@ -32,9 +38,9 @@ class User < ApplicationRecord
     representative_for.includes(:self_assessment_submission).where(submissions: {submitted_at: nil})
   end
 
-  def can_complete_self_assessment_for?(organisation)
-    organisation.representatives.include?(self) ||
-      organisation.representatives.none? && owner_of == organisation
+  def can_complete_self_assessment_for?(organisation, assessment)
+    assessment.representatives.include?(self) ||
+      assessment.representatives.none? && owner_of == organisation
   end
 
   # last_otp_at only accurate to 30 seconds.

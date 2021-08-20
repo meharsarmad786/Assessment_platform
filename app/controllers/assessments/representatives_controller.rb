@@ -57,6 +57,6 @@ class Assessments::RepresentativesController < ApplicationController
   end
 
   def find_locations
-    @locations = @organisation.locations.includes(:representative)
+    @locations = @assessment.locations.includes(:representative)
   end
 end

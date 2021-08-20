@@ -5,7 +5,7 @@ RSpec.feature "Adding representatives to an assessment", type: :feature, js: tru
   let!(:organisation) { FactoryBot.create :organisation}
   let(:user) { organisation.owner }
   let!(:assessment) { FactoryBot.create :assessment, :setting_up, organisation: organisation}
-  
+
   before do
     sign_in_and_otp user
     visit edit_assessment_path(assessment)
@@ -35,7 +35,7 @@ RSpec.feature "Adding representatives to an assessment", type: :feature, js: tru
   context 'choosing to add representatives' do
     let(:name) { FFaker::Name.name }
     let(:email) { FFaker::Internet.email }
-    let(:location) { user.reload.owner_of.locations.first }
+    let(:location) { user.reload.owner_of.assessments.first.locations.first }
 
     before do
       page.find('#test-representatives-yes').click
@@ -67,7 +67,7 @@ RSpec.feature "Adding representatives to an assessment", type: :feature, js: tru
     context 'if I miss off a name & email' do
       it 'shows an error' do
         # Force HTML5 validation off; kinda a weird test but we have a nice
-        # defensive controller, we can check it. Could also move this to a 
+        # defensive controller, we can check it. Could also move this to a
         # controller spec I guess.
         page.execute_script("$('form').attr('novalidate', true);")
         click_button 'Final check'
@@ -137,7 +137,7 @@ RSpec.feature "Adding representatives to an assessment", type: :feature, js: tru
         expect(page).to have_content "Your Dashboard"
         expect(page).to have_content "#{location.name} Self Assessment"
       end
-      
+
       it 'I can see the representatives and locations widget on the dashboard' do
         expect(page).to have_content "Here you can see how your representatives are getting on with completing the Self Assessment."
         expect(page).to have_content name
@@ -150,7 +150,7 @@ RSpec.feature "Adding representatives to an assessment", type: :feature, js: tru
     end
 
     context 'with a representative assigned to two locations' do
-      let!(:second_location) { FactoryBot.create :location, organisation: organisation, temp_representative_name: name, temp_representative_email: email }
+      let!(:second_location) { FactoryBot.create :location, assessment: assessment, temp_representative_name: name, temp_representative_email: email }
 
       before do
         fill_in "locations[#{location.id}][name]", with: name
@@ -162,7 +162,7 @@ RSpec.feature "Adding representatives to an assessment", type: :feature, js: tru
         Sidekiq::Testing.inline! do
           click_link 'Confirm'
           # Wait for page to transition whilst still running Sidekiq inline.
-          expect(page).to have_content 'Your Dashboard'
+          expect(page).to have_content 'Your Dashboard', wait: 10
         end
         # Sign out the organisation owner
         sign_out user
@@ -175,10 +175,14 @@ RSpec.feature "Adding representatives to an assessment", type: :feature, js: tru
         click_button 'Set my password'
         expect(page).to have_content "Your Dashboard"
         expect(page).to have_content "#{location.name} Self Assessment"
+
+        # Get desktop nav in view
+        window = Capybara.current_session.current_window.resize_to(1440,900)
+
         click_link 'Sign out'
         open_email(email, with_subject: "GEC Self Assessment for #{second_location.name}")
         visit_in_email 'Follow this link'
-        fill_in 'user_email', with: email
+        fill_in 'user_email', with: email, wait: 20
         fill_in 'user_password', with: password
         click_button 'Sign in'
         expect(page).to have_content "Your Dashboard"

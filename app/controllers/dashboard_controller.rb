@@ -1,6 +1,14 @@
 class DashboardController < ApplicationController
   def show
-    @self_assessments_sections = Section.representative.business.order(number: :asc)
+    @show_renew_membership_banner = current_user && current_user.owner_of
+
+    # sections for sample
+    most_recent_survey = Survey.representative.business.order(created_at: :desc).first
+    unless most_recent_survey
+      @self_assessments_sections = Section.none
+    else
+      @self_assessments_sections = most_recent_survey.sections.order(number: :asc)
+    end
 
     begin
       # TODO: these could be just sample resources, or they could be a preview
@@ -32,7 +40,7 @@ class DashboardController < ApplicationController
         Rails.logger.info "[Dashboard] User looks like a rep but has no incomplete self assessments nor can view an organisation, rendering empty page"
         render 'representatives'
         return
-      elsif @self_assessment_locations.any? 
+      elsif @self_assessment_locations.any?
         Rails.logger.info "[Dashboard] User looks like a rep and has assessments to complete, rendering show"
         render 'representatives'
         return
@@ -96,8 +104,8 @@ class DashboardController < ApplicationController
 
   def self_assessment_launched
     # Load in locations & reps for this organisation.
-    @locations = @organisation.locations.includes(:submissions, :representative).order(name: :asc)
-    @representatives = @organisation.representatives
+    @locations = @organisation.assessments.order(created_at: :asc).last.locations.includes(:submissions, :representative).order(name: :asc)
+    @representatives = @organisation.assessments.order(created_at: :asc).last.representatives
 
     if @representatives.any?
       # For displaying where the reps are at with filling in the assessment
@@ -148,7 +156,21 @@ class DashboardController < ApplicationController
   end
 
   def load_employee_assessment_sections!
-    @employee_assessments_sections = Section.employee.where(organisation_type: @organisation.organisation_type).order(number: :asc)
+    # scope sections to the assessment survey and organisation type
+    if @assessment.present?
+      @employee_assessments_sections = Section.employee.joins(:survey)
+        .where(survey: { id: @assessment.employee_survey })
+        .order(number: :asc)
+    else
+      most_recent_survey = Survey.employee
+        .where(organisation_type: @organisation.organisation_type)
+        .order(created_at: :desc).first
+      @employee_assessments_sections = if most_recent_survey
+        most_recent_survey.sections.order(number: :asc)
+      else
+        Section.none
+      end
+    end
   end
 
   def load_self_assessment_results!
@@ -158,7 +180,6 @@ class DashboardController < ApplicationController
 
   def load_employee_assessment_results!
     @aggregated_answers = AggregatedAnswer.where(assessment_id: @assessment.id)
-    @indicator_questions_overview = IndicatorQuestionsOverview.new @assessment
   end
 
   def handle_invalid_state!
@@ -169,10 +190,13 @@ class DashboardController < ApplicationController
 
   def load_education_data!
     @resources = Resource.sample('Education')
-    @self_assessments_sections = Section
-      .representative
-      .school
-      .order(number: :asc)
+    # scope sections to the assessment survey
+    most_recent_survey = Survey.representative.school
+      .order(created_at: :desc).first
+
+    # Safety check; especially in tests we don't always have a survey
+    # ready to go.
+    @self_assessments_sections = most_recent_survey ? most_recent_survey.sections.order(number: :asc) : Section.none
   end
 
   private

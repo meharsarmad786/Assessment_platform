@@ -16,9 +16,8 @@ class Assessments::EmployeeResultsController < ApplicationController
       redirect_to root_path
       return
     end
-
-    @locations = @assessment.organisation.locations
-    @departments = @assessment.organisation.departments
+    @locations = @assessment.locations
+    @departments = @assessment.departments
     @filter_fields = AggregatedAnswer.filterable_attributes
     @aggregated_answers = AggregatedAnswer.where assessment_id: @assessment.id
 
@@ -38,12 +37,12 @@ class Assessments::EmployeeResultsController < ApplicationController
       end
     end
 
-    @indicator_questions_overview = IndicatorQuestionsOverview.new @assessment
+    # Fetch the sections for the assessment
+    @sections = Section.employee.joins(:survey)
+      .where(survey: { id: @assessment.employee_survey, organisation_type: @organisation.organisation_type })
+      .order(number: :asc)
 
-    # Fetch the sections
-    @sections = Section.employee.where(
-      organisation_type: @organisation.organisation_type
-    ).order(number: :asc)
+    @important_questions = ImportantQuestions.new @assessment
 
     # Check for Location filters when fetching self-assessments
     filters = { assessment_id: @assessment.id }
@@ -78,7 +77,7 @@ class Assessments::EmployeeResultsController < ApplicationController
 
     @aggregated_answers = AggregatedAnswer.where filters
 
-    @indicator_questions_overview = IndicatorQuestionsOverview.new @assessment
+    @important_questions = ImportantQuestions.new @assessment
 
     resource_type = @organisation.school? ? 'Education' : 'Business'
     @resources = Resource.all resource_type

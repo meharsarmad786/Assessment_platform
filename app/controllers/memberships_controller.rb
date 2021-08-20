@@ -25,8 +25,20 @@ class MembershipsController < ApplicationController
     end
   end
 
-  # This create doesn't actually create anything. It takes the
-  # num_of_respondents and passes it to sign up view (Registrations#new).
+  def renew
+    @organisation = Organisation.find_by(id: params[:organisation_id])
+
+    if @organisation.organisation_type == 'school'
+      @price = Rails.configuration.fixed_school_price / 100
+      render 'renew_school'
+      return
+    else
+      render 'renew_business'
+      return
+    end
+  end
+
+
   def create
     respondents_string = params[:num_of_respondents]
     respondent_type = params[:organisation_type] == 'school' ? 'staff' : 'employees' ;
@@ -45,6 +57,40 @@ class MembershipsController < ApplicationController
     end
 
     redirect_to new_user_registration_path(num_of_respondents: respondents, organisation_type: params[:organisation_type])
+  end
+
+  def renew_create
+    @organisation = Organisation.find_by(id: params[:organisation_id])
+
+    respondents_string = params[:num_of_respondents]
+    respondent_type = params[:organisation_type] == 'school' ? 'staff' : 'employees' ;
+
+    if is_not_integer?(respondents_string)
+      flash[:alert] = "The number of #{respondent_type} must be a whole number."
+      redirect_to renew_membership_path
+      return
+    end
+
+    respondents = respondents_string.to_i
+    if respondents < 1
+      flash[:alert] = "The number of #{respondent_type} must be 1 or greater."
+      redirect_to renew_membership_path
+      return
+    end
+
+    # Get the current two active surveys.
+    active_employee_survey = ActiveSurvey.find_by(respondent_type: :employee, organisation_type: @organisation.organisation_type)
+    active_representative_survey = ActiveSurvey.find_by(respondent_type: :representative, organisation_type: @organisation.organisation_type)
+
+    @assessment = @organisation.assessments.create!(
+      num_of_respondents: respondents_string.to_i,
+      employee_survey: active_employee_survey.survey,
+      representative_survey: active_representative_survey.survey
+    )
+    new_membership_date = @organisation.membership_active_until < Date.today ? 1.year.from_now : (@organisation.membership_active_until + 1.year)
+    @organisation.update!(membership_active_until: new_membership_date)
+
+    redirect_to new_payment_path
   end
 
   # Custom path for estimating the cost of a GEC membership.

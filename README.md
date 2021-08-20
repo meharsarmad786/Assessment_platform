@@ -5,8 +5,9 @@
 * Rails 6
 * Ruby 2.7.2
 * [Stripe CLI](https://stripe.com/docs/stripe-cli)
-* A copy of `config/credentials/development.key` and `config/master.key` from
-  a developer.
+* A copy of `config/credentials/development.key`, `config/master.key` and 
+  `config/credentials/test.key` from a developer.
+* Chromedriver.
 
 ## Getting started
 
@@ -26,6 +27,18 @@ data) you can also bootstrap your DB:
 
 ```
 rake bootstrap
+```
+
+To add questions and surveys:
+
+```
+rake setup:import_questions
+```
+
+To create a user and set up a organisation.
+
+```
+rake user:register
 ```
 
 ## Creating an admin user

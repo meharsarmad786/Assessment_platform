@@ -64,6 +64,9 @@ Rails.application.routes.draw do
     end
   end
 
+  get 'memberships/:organisation_id/renew', to: 'memberships#renew', as: :renew_membership
+  post 'memberships/:organisation_id/renew_membership', to: 'memberships#renew_create', as: :create_renew_membership
+
   resources :locations, only: [:new, :edit] do
     collection do
       post :bulk_modify
@@ -116,11 +119,26 @@ Rails.application.routes.draw do
   scope :admins do
     post '/users/:id/impersonate', to: 'admins/users#impersonate', as: :impersonate_user
     post '/users/:id/stop_impersonating', to: 'admins/users#stop_impersonating', as: :stop_impersonating_user
+    patch '/active_surveys/update_all', to: 'admins/active_surveys#update_all', as: :update_active_surveys
   end
 
   namespace :admins do
     get '/users', to: 'users#index', as: :users
     resources :otp_secrets, only: [:new, :create]
+    resources :surveys, only: [:index, :new, :edit, :create, :update, :show] do
+      resources :sections, only: [:new, :create, :edit, :update], module: 'surveys'
+    end
+    # Re-open a sections resource for nesting
+    resources :sections, only: [] do
+      scope module: :questions do
+        resources :progress_questions, except: [:index, :show, :destroy]
+        resources :tick_questions, except: [:index, :show, :destroy]
+        # TODO: More question types will be added here
+      end
+    end
+    resources :active_surveys, only: [:index]
+    # Destroy is the same for all question types
+    resources :questions, only: [:destroy]
   end
 
   devise_scope :admin do

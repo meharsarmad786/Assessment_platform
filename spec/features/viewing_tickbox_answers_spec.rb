@@ -3,19 +3,20 @@ require 'rails_helper'
 RSpec.describe 'Viewing tickbox answers', js: true do
   let!(:self_assessment_answer) { create(:answer, :progress) }
   let!(:answer) { create(:answer, :tick) }
+  let(:question) { answer.question }
+  let(:survey) { assessment.employee_survey }
   let(:assessment) { answer.submission.assessment }
   let(:organisation) { create(:organisation, :complete_with_info) }
-  let(:question) { answer.question }
-  let!(:location1) { create(:location, organisation: organisation) }
-  let!(:location2) { create(:location, organisation: organisation) }
-  let!(:department1) { create(:department, organisation: organisation) }
-  let!(:department2) { create(:department, organisation: organisation) }
+  let!(:location1) { create(:location, assessment: assessment) }
+  let!(:location2) { create(:location, assessment: assessment) }
+  let!(:department1) { create(:department, assessment: assessment) }
+  let!(:department2) { create(:department, assessment: assessment) }
 
   before do
     # Pair the self assessment answers with the employee answers.
     # (Representative questions have corresponding employee assessment questions)
     answer.question.update!(number: self_assessment_answer.question.number)
-    answer.question.section.update!(number: self_assessment_answer.question.section.number)
+    answer.question.section.update!(survey: survey, number: self_assessment_answer.question.section.number)
     # The user must be the organisation owner for that assessment.
     assessment.update(organisation: organisation)
     # The assessment is in the employee assessment state
@@ -41,6 +42,21 @@ RSpec.describe 'Viewing tickbox answers', js: true do
     within("#test-question-#{question.id}-option-0") do
       # 'cos all answers were no.
       expect(page).to have_text('0%')
+    end
+  end
+
+  context 'if someone writes a comment with their answer' do
+    before do
+      answer.update!(comment: "Hello!!")
+      close_assessment!
+      visit "/assessments/#{assessment.id}/employee_results"
+      click_button "Expand section #{question.section.number} question scores"
+    end
+
+    it 'result section displays that comment' do
+      expect(page).to have_text("You have 1 comment for these questions")
+      click_link 'View comments'
+      expect(page).to have_content("Hello!!")
     end
   end
 

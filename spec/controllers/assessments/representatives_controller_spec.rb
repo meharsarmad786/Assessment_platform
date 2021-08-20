@@ -3,7 +3,7 @@ require 'rails_helper'
 RSpec.describe Assessments::RepresentativesController do
   let(:assessment) { FactoryBot.create :assessment, :setting_up }
   let(:user) { assessment.organisation.owner }
-  let!(:location) { FactoryBot.create :location, organisation: assessment.organisation }
+  let!(:location) { FactoryBot.create :location, assessment: assessment }
 
   before do
     user.update!(confirmed_at: Time.now)

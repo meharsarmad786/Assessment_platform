@@ -14,8 +14,13 @@ RSpec.describe 'Self assessment results', :js, :visual, type: :feature do
   let(:resource_id) { '5827983' }
 
   scenario 'is visually consistent' do
+    # Tie the assessment up to the question
+    assessment.representative_survey = question.section.survey
+    # And join the other questions up
+    tick_answer.question.section.update(survey: assessment.representative_survey)
+
     # Add a flag
-    question.update!(do_now: true)
+    question.update!(important: true)
     answer.answer_value.update!(chosen_option: :no)
 
     # Add a resource

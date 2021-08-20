@@ -3,6 +3,7 @@
 # completed their first self-assessment, and we also recommend resources for
 # specific questions of the assessment.
 class Resource
+  CACHE_EXPIRY = Rails.env.test? ? 48.hours : 1.hour
 
   class Set < Array
     def find_with_id(id)
@@ -80,7 +81,7 @@ class Resource
     cache_key = Digest::MD5.hexdigest(query)
 
     # Cache a raw GraphQL response for this particular query.
-    result = Rails.cache.fetch(cache_key, expires_in: 1.hour) do 
+    result = Rails.cache.fetch(cache_key, expires_in: CACHE_EXPIRY) do 
       # Log something so we can spot cache misses.
       puts "[DATOCMS] Query #{query.gsub("\n", " ").truncate(50)}" unless Rails.env.test?
 

@@ -1,0 +1,21 @@
+- if f.object.errors.any?
+  %p.text-red.text-xl There was an issue saving the survey
+  %ul 
+    - f.object.errors.each do |e|
+      %li.text-red= e.full_message
+
+%div
+  .field
+    = f.label :name, 'Survey title', class: 'form-label'
+    = f.text_field :name, required: true, class: "bg-grey-main-bg border rounded-md h-full w-full py-2 px-1 md:px-4 text-left"
+  .field
+    = f.label :organisation_type, class: 'form-label'
+    = f.collection_select :organisation_type, Survey.organisation_types.to_a, :first, -> (o) { survey_type_display_name(o.first) }, { prompt: true }, { required: true, class: "bg-transparent h-full w-full py-2 px-1 md:px-4 text-left" }
+  .field
+    = f.label :survey_type, class: 'form-label'
+    = f.collection_select :respondent_type, Survey.respondent_types.to_a, :first, ->(r) { survey_type_display_name(r.first) }, { prompt: true }, { required: true, class: "bg-transparent h-full w-full py-2 px-1 md:px-4 text-left" }
+
+%div.text-right
+  = f.submit 'Save', class: 'button green mt-6'
+  - if show_publish_button
+    = f.submit 'Publish',  class: 'button black mt-6', data: { confirm: 'Are you sure you want to publish this survey?' }

@@ -12,13 +12,15 @@ RSpec.describe 'Viewing employee results', type: :feature do
   let(:user) { organisation.owner }
 
   # Add some locations for filtering later.
-  let!(:location1) { create(:location, name: 'London', organisation: organisation) }
-  let!(:location2) { create(:location, organisation: organisation) }
+  let!(:location1) { create(:location, name: 'London', assessment: assessment) }
+  let!(:location2) { create(:location, assessment: assessment) }
   # And departments
-  let!(:department1) { create(:department, name: 'Sales', organisation: organisation) }
-  let!(:department2) { create(:department, organisation: organisation) }
+  let!(:department1) { create(:department, name: 'Sales', assessment: assessment) }
+  let!(:department2) { create(:department, assessment: assessment) }
 
   before do
+    # Tie the assessment to the right surveys
+    assessment.representative_survey = answer.question.section.survey
     answer.submission.result.update!(user: user)
     # The user has the name 'Cat'
     user.update!(name: "Cat")
@@ -35,7 +37,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
   end
 
   context 'before the employees have submitted their responses' do
-    before do 
+    before do
       sign_in_and_otp user
       visit '/'
     end
@@ -50,6 +52,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
   context 'if the employees have submitted their responses' do
     let(:employee_answer) { create(:answer, :likert) }
     let(:employee_answer2) { create(:answer, :likert) }
+    let(:employee_survey) { employee_answer.question.section.survey }
 
     before do
       # Pair the self assessment answers with the employee answers.
@@ -62,11 +65,17 @@ RSpec.describe 'Viewing employee results', type: :feature do
       employee_answer.submission.update!(assessment: assessment, submitted_at: Time.now)
       employee_answer2.submission.update!(assessment: assessment, submitted_at: Time.now)
 
+      # Make sure the questions are in the same survey
+      employee_answer2.question.section.update(survey: employee_survey)
+
+      # Tie the assessment up to the right survey
+      assessment.employee_survey = employee_answer.question.section.survey
+
       sign_in_and_otp user
       visit '/'
     end
 
-    it 'shows the Close assessement widget' do
+    it 'shows the Close assessment widget' do
       expect(page).to have_content 'Close Assessment'
     end
 
@@ -80,6 +89,9 @@ RSpec.describe 'Viewing employee results', type: :feature do
       click_link 'View full employee results'
       click_button "Expand section #{employee_answer.question.section.number} question scores"
       click_button "Expand section #{employee_answer2.question.section.number} question scores"
+
+      # Give the page more height; the second section might be off screen
+      page.current_window.resize_to 1_920, 1200
 
       expect(page).to have_content employee_answer.question.title
       expect(page).to have_content employee_answer.question.section.title
@@ -107,7 +119,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
         expect(page).to have_content 'Close Assessment'
       end
     end
-    
+
     context "closing the assessment and then visiting the dashbaord" do
       before do
         close_assessment!
@@ -168,7 +180,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
         before do
           employee_answer.question.update(resource_one: resource_id)
-          employee_answer.question.section.update(organisation_type: :school)
+          employee_answer.question.section.survey.update(organisation_type: :school)
           employee_answer.submission.assessment.organisation.update(
             organisation_type: :school,
             urn: '1234',
@@ -190,9 +202,40 @@ RSpec.describe 'Viewing employee results', type: :feature do
       end
     end
 
-    context 'for a :do_now question' do
+    context 'for an important question' do
       before do
-        employee_answer.question.update do_now: true
+        employee_answer.question.update! important: true
+      end
+
+      context 'if we have a minimum threshold hiding demographic results, but overall score was bad' do
+        let!(:original_minimum_granularity) { Rails.configuration.minimum_granularity }
+        before do
+          employee_answer.answer_value.update! chosen_option: 0
+          employee_answer2.answer_value.update! chosen_option: 0
+
+          Rails.configuration.minimum_granularity = 6
+          close_assessment!
+          visit "/assessments/#{assessment.id}/employee_results"
+        end
+
+        after do
+          Rails.configuration.minimum_granularity = original_minimum_granularity
+        end
+
+        it 'shows a flag', js: true do
+          within '.test-flag' do
+            expect(page).to have_css('svg')
+            expect(page).to have_text(1)
+          end
+          # Expand the section
+          click_on "Expand section #{employee_answer.question.section.number} question scores"
+          # Check for the flag & tooltip
+          within "#test-question-#{employee_answer.question.id}" do
+            expect(page).to_not have_text(I18n.t('assessments.employee_results.flag.tooltip'))
+            find("[data-target='tooltip.trigger']").click
+            expect(page).to have_text(I18n.t('assessments.employee_results.flag.tooltip'))
+          end
+        end
       end
 
       context 'if the answer was bad' do
@@ -215,9 +258,9 @@ RSpec.describe 'Viewing employee results', type: :feature do
             click_on "Expand section #{employee_answer.question.section.number} question scores"
             # Check for the flag & tooltip
             within "#test-question-#{employee_answer.question.id}" do
-              expect(page).to_not have_text("gave a negative response")
+              expect(page).to_not have_text(I18n.t('assessments.employee_results.flag.tooltip'))
               find("[data-target='tooltip.trigger']").click
-              expect(page).to have_text("gave a negative response")
+              expect(page).to have_text(I18n.t('assessments.employee_results.flag.tooltip'))
             end
           end
         end
@@ -242,9 +285,9 @@ RSpec.describe 'Viewing employee results', type: :feature do
             click_on "Expand section #{employee_answer.question.section.number} question scores"
             # Check for the flag & tooltip
             within "#test-question-#{employee_answer.question.id}" do
-              expect(page).to_not have_text("gave a negative response")
+              expect(page).to_not have_text(I18n.t('assessments.employee_results.flag.tooltip'))
               find("[data-target='tooltip.trigger']").click
-              expect(page).to have_text("gave a negative response")
+              expect(page).to have_text(I18n.t('assessments.employee_results.flag.tooltip'))
             end
           end
         end
@@ -333,12 +376,15 @@ RSpec.describe 'Viewing employee results', type: :feature do
     let!(:employee_answer4) { create(:answer, :likert, question: employee_answer3.question) }
 
     before do
+      assessment.employee_survey = employee_answer3.question.section.survey
+
       # Pair the self assessment answers with the employee answers.
       # (Representative questions have corresponding employee assessment questions)
       employee_answer3.question.update!(number: answer.question.number)
       employee_answer3.question.section.update!(number: answer.question.section.number)
       employee_answer4.question.update!(number: answer2.question.number)
       employee_answer4.question.section.update!(number: answer2.question.section.number)
+
       # Set the answer values
       employee_answer3.answer_value.update!(chosen_option: :strongly_agree)
       employee_answer4.answer_value.update!(chosen_option: :strongly_disagree)
@@ -386,6 +432,8 @@ RSpec.describe 'Viewing employee results', type: :feature do
         visit "/assessments/#{assessment.id}/employee_results"
       end
 
+      # TODO: This is v. slow to repeat over and over for every filter. Refactor
+      # as above so it's one test case for all filters.
       shared_examples 'filterable' do |field, value|
         it "can filter the results by #{field}", js: true do
           within "#test-section-number-#{employee_answer4.question.section.id}" do
@@ -413,7 +461,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
           within "#test-section-number-#{employee_answer4.question.section.id}" do
             # Having filtered away the strongly disagree response, the colour bar
             # shows only the strongly agree.
-            expect(page).to have_css(".test-colour-bar", visible: :hidden, text: "100-0-0")
+            expect(page).to have_css(".test-colour-bar", visible: :hidden, text: "0-100-0-0")
           end
 
           # Check that the expanded results match too. This catches a regression
@@ -494,6 +542,8 @@ RSpec.describe 'Viewing employee results', type: :feature do
       let!(:employee_answer3) { create(:answer, :reverse_likert) }
       let!(:employee_answer4) { create(:answer, :reverse_likert, question: employee_answer3.question) }
       before do
+        assessment.employee_survey = employee_answer3.question.section.survey
+
         # Pair the self assessment answers with the employee answers.
         # (Representative questions have corresponding employee assessment questions)
         employee_answer3.question.update!(number: answer.question.number)
@@ -547,6 +597,9 @@ RSpec.describe 'Viewing employee results', type: :feature do
           click_link 'View full employee results'
         end
 
+        # TODO: Again, as above, this is v. slow and should be combined into
+        # one test that does all filters without the expensive set up every
+        # time.
         shared_examples 'filterable' do |field, value|
           it "can filter the results by #{field}", js: true do
             within "#test-section-number-#{employee_answer4.question.section.id}" do
@@ -608,6 +661,8 @@ RSpec.describe 'Viewing employee results', type: :feature do
       let!(:employee_answer3) { create(:answer, :likert) }
 
       before do
+        assessment.employee_survey = employee_answer3.question.section.survey
+
         # Pair the self assessment answers with the employee answers.
         # (Representative questions have corresponding employee assessment questions)
         employee_answer3.question.update!(number: answer.question.number)
@@ -657,7 +712,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
           within ('.modal') do
             click_button 'Filter results'
           end
-          
+
           expect(page).to have_css(".test-self-assessment-score.bg-gradient-red")
         end
       end

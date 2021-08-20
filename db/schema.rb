@@ -10,10 +10,19 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_06_22_100156) do
+ActiveRecord::Schema.define(version: 2021_08_20_103012) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
+
+  create_table "active_surveys", force: :cascade do |t|
+    t.bigint "survey_id", null: false
+    t.integer "respondent_type", null: false
+    t.integer "organisation_type", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["survey_id"], name: "index_active_surveys_on_survey_id"
+  end
 
   create_table "admins", force: :cascade do |t|
     t.string "email", default: "", null: false
@@ -67,6 +76,16 @@ ActiveRecord::Schema.define(version: 2021_06_22_100156) do
     t.index ["submission_id"], name: "index_answers_on_submission_id"
   end
 
+  create_table "assessment_surveys", force: :cascade do |t|
+    t.bigint "assessment_id", null: false
+    t.bigint "survey_id", null: false
+    t.integer "respondent_type", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["assessment_id"], name: "index_assessment_surveys_on_assessment_id"
+    t.index ["survey_id"], name: "index_assessment_surveys_on_survey_id"
+  end
+
   create_table "assessment_transitions", force: :cascade do |t|
     t.string "to_state", null: false
     t.text "metadata", default: "{}"
@@ -94,10 +113,10 @@ ActiveRecord::Schema.define(version: 2021_06_22_100156) do
 
   create_table "departments", force: :cascade do |t|
     t.string "name"
-    t.bigint "organisation_id", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.index ["organisation_id"], name: "index_departments_on_organisation_id"
+    t.bigint "assessment_id"
+    t.index ["assessment_id"], name: "index_departments_on_assessment_id"
   end
 
   create_table "employee_assessments", force: :cascade do |t|
@@ -124,6 +143,12 @@ ActiveRecord::Schema.define(version: 2021_06_22_100156) do
     t.index ["organisation_id"], name: "index_employees_on_organisation_id"
   end
 
+  create_table "likert_na_values", force: :cascade do |t|
+    t.integer "chosen_option"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+  end
+
   create_table "likert_values", force: :cascade do |t|
     t.integer "chosen_option"
     t.datetime "created_at", precision: 6, null: false
@@ -132,13 +157,13 @@ ActiveRecord::Schema.define(version: 2021_06_22_100156) do
 
   create_table "locations", force: :cascade do |t|
     t.string "name"
-    t.bigint "organisation_id", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.bigint "representative_id"
     t.string "temp_representative_name"
     t.string "temp_representative_email"
-    t.index ["organisation_id"], name: "index_locations_on_organisation_id"
+    t.bigint "assessment_id"
+    t.index ["assessment_id"], name: "index_locations_on_assessment_id"
     t.index ["representative_id"], name: "index_locations_on_representative_id"
   end
 
@@ -158,6 +183,7 @@ ActiveRecord::Schema.define(version: 2021_06_22_100156) do
     t.string "cluster_chain_or_mat"
     t.integer "student_body_makeup"
     t.string "permitted_domains", null: false
+    t.datetime "membership_active_until"
     t.index ["owner_id"], name: "index_organisations_on_owner_id"
   end
 
@@ -176,25 +202,26 @@ ActiveRecord::Schema.define(version: 2021_06_22_100156) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.string "options", array: true
-    t.boolean "do_now", default: false, null: false
-    t.boolean "do_next", default: false, null: false
+    t.boolean "important", default: false, null: false
     t.boolean "reverse_score", default: false, null: false
     t.string "resource_one"
     t.string "resource_two"
     t.string "resource_three"
+    t.boolean "required", default: true, null: false
+    t.integer "parent_question_id"
+    t.boolean "has_comments", default: false, null: false
     t.index ["section_id"], name: "index_questions_on_section_id"
   end
 
   create_table "sections", force: :cascade do |t|
     t.integer "duration"
     t.integer "number", null: false
-    t.integer "survey", null: false
     t.text "title", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.integer "organisation_type", null: false
     t.string "lead", null: false
-    t.index ["number", "organisation_type", "survey"], name: "index_sections_on_number_and_organisation_type_and_survey"
+    t.bigint "survey_id", null: false
+    t.index ["survey_id"], name: "index_sections_on_survey_id"
   end
 
   create_table "self_assessments", force: :cascade do |t|
@@ -226,6 +253,15 @@ ActiveRecord::Schema.define(version: 2021_06_22_100156) do
     t.index ["department_id"], name: "index_submissions_on_department_id"
     t.index ["location_id"], name: "index_submissions_on_location_id"
     t.index ["result_id", "result_type"], name: "index_submissions_on_result_id_and_result_type"
+  end
+
+  create_table "surveys", force: :cascade do |t|
+    t.string "name"
+    t.boolean "draft", default: true, null: false
+    t.integer "respondent_type", null: false
+    t.integer "organisation_type", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
   end
 
   create_table "tick_values", force: :cascade do |t|
@@ -273,19 +309,23 @@ ActiveRecord::Schema.define(version: 2021_06_22_100156) do
     t.index ["viewable_organisation_id"], name: "index_users_on_viewable_organisation_id"
   end
 
+  add_foreign_key "active_surveys", "surveys"
   add_foreign_key "aggregated_answers", "assessments"
   add_foreign_key "aggregated_answers", "departments"
   add_foreign_key "aggregated_answers", "locations"
   add_foreign_key "aggregated_answers", "questions"
   add_foreign_key "answers", "questions"
+  add_foreign_key "assessment_surveys", "assessments"
+  add_foreign_key "assessment_surveys", "surveys"
   add_foreign_key "assessment_transitions", "assessments"
-  add_foreign_key "departments", "organisations"
+  add_foreign_key "departments", "assessments"
   add_foreign_key "employee_assessments", "employees"
   add_foreign_key "employees", "organisations"
-  add_foreign_key "locations", "organisations"
+  add_foreign_key "locations", "assessments"
   add_foreign_key "locations", "users", column: "representative_id"
   add_foreign_key "organisations", "users", column: "owner_id"
   add_foreign_key "questions", "sections"
+  add_foreign_key "sections", "surveys"
   add_foreign_key "self_assessments", "users"
   add_foreign_key "submissions", "departments"
   add_foreign_key "submissions", "locations"

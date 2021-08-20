@@ -1,8 +1,3 @@
-- content_for :page_title do
-  #{employee_name_for(@organisation).capitalize}
-  %br
-  assessment
-
 - content_for :header_content do
   = render 'progress_header', total_sections: @sections, current_section_number: @current_section.number
 
@@ -13,10 +8,12 @@
   = form_with url: employee_assessment_answers_url, method: "post", data: { turbo: false } do
     = hidden_field_tag :section_number, @current_section.number
 
-    - @questions.order(number: :asc).each do |question|
+    - @questions.each do |question|
       - case question.response_type
       - when 'likert'
         = render 'likert_question', question: question
+      - when 'likert_na'
+        = render 'likert_na_question', question: question
       - when 'tick'
         = render 'components/tick_question', question: question
 

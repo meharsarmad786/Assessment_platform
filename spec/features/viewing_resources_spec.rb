@@ -21,7 +21,6 @@ RSpec.describe 'Viewing the resources' do
     end
 
     it 'does not let you view resources' do
-      expect(page).to_not have_content 'Training Hub'
       expect(page).to have_content 'You need to finish setting up your assessment'
     end
 
@@ -124,7 +123,8 @@ RSpec.describe 'Viewing the resources' do
 
   context 'signed in as a rep' do
     let!(:location) { create :location, :with_representative }
-    let!(:assessment) { create :assessment, organisation: location.organisation }
+    # let!(:organisation) { create :organisation }
+    # let!(:assessment) { create :assessment, organisation: organisation }
 
     before do
       location.representative.update!(confirmed_at: Time.now)

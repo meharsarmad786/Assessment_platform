@@ -1,0 +1,25 @@
+.mobile-navigation.fixed.lg:hidden.w-72.bg-gray-cta.h-screen.right-0.top-0.z-20.text-white.transform.transform-gpu.translate-x-full.transition-transform{data: {mobile_navigation_target: 'menu'}}
+  -# Background image
+  .opacity-5.absolute.bottom-2.w-full
+    = inline_svg_tag 'mobile-background.svg', class: 'w-full'
+
+  .m-8
+    .text-3xl.mb-10
+      the GEC app
+
+    - if @show_employee_results_link
+      = render 'application/mobile_link', text: 'Employee results', path: assessment_employee_results_path(current_user.organisation.most_recent_employee_assessment)
+    - if @show_self_assessment_results_link
+      = render 'application/mobile_link', text: 'Self-assessment', path: assessment_self_assessment_results_path(current_user.organisation.most_recent_self_assessment)
+    - if @show_action_plan_link
+      -# Hidden whilst we don't have an action plan
+      =# render 'application/mobile_link', text: 'Action Plan', path: '#'
+    - if @show_training_hub_link
+      = render 'application/mobile_link', text: 'Training Hub', path: resources_path
+
+    - if user_signed_in?
+      = render 'application/mobile_link', text: 'Your account', path: edit_user_registration_path
+      = render 'application/mobile_link', text: 'Sign out', path: destroy_user_session_path, link_to_args: {method: :delete}
+    - else
+      = render 'application/mobile_link', text: 'Sign in', path: new_user_session_path
+

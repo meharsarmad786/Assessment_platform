@@ -21,8 +21,8 @@ class RegistrationsController < Devise::RegistrationsController
   # This method does a lot.
   # - It creates a new user.
   # - Then it creates a new organisation for that user.
-  # - Finally, if creates a new assessment for that org with the number of
-  #   respondents from the params.
+  # - Finally, it creates a new assessment for that org with the number of
+  #   respondents from the params and the active surveys.
   def create
     @num_of_respondents = params[:num_of_respondents].to_i
     @organisation_type = params[:organisation_type]
@@ -32,7 +32,7 @@ class RegistrationsController < Devise::RegistrationsController
       # A lot of the code below has been lifted out of Devise.
       # `resource` in this method is a new User.
       build_resource(sign_up_params)
-      
+
       # Admins must have 2FA enabled.
       resource.otp_enabled = true
 
@@ -60,13 +60,24 @@ class RegistrationsController < Devise::RegistrationsController
       @organisation = resource.build_owner_of(
         name: params[:organisation_name],
         organisation_type: params[:organisation_type],
-        permitted_domains: parsed_email.domain)
+        permitted_domains: parsed_email.domain,
+        membership_active_until: 1.year.from_now)
 
       @organisation.save!
 
-      @assessment = @organisation.assessments.create!(num_of_respondents: @num_of_respondents)
+      # Get the current two active surveys.
+      active_employee_survey = ActiveSurvey.find_by(respondent_type: :employee, organisation_type: @organisation.organisation_type)
+      active_representative_survey = ActiveSurvey.find_by(respondent_type: :representative, organisation_type: @organisation.organisation_type)
+
+      @assessment = @organisation.assessments.create!(
+        num_of_respondents: @num_of_respondents,
+        employee_survey: active_employee_survey.survey,
+        representative_survey: active_representative_survey.survey
+      )
     end
 
+    # TODO: I don't think you can get here because the create! and save!
+    # above will raise exceptions... but I'm not here to fix this.
     if @assessment.errors.any? || @organisation.errors.any?
       redirect_to new_user_registration_path(num_of_respondents: @num_of_respondents)
       return

@@ -2,7 +2,9 @@
 class Admins::BaseController < ActionController::Base
   # intercom_rails_auto_include is a built in before action in the intercom gem.
   # We want to skip it for admins.
+  before_action :authenticate_admin!, :authenticate_with_otp!
   skip_after_action :intercom_rails_auto_include
+  layout "admins"
   protect_from_forgery
 
   def authenticate_with_otp!

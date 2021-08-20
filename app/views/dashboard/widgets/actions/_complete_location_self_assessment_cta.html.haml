@@ -4,6 +4,6 @@
     %p.mb-8
       You have been nominated to complete the Self Assessment for #{location.name}
     .text-center.md:text-left
-      = link_to self_assessments_path(location_id: location.id, assessment_id: location.organisation.current_assessment.id), method: :post, class: 'button white text-base py-4 shadow-emboss-dark-bg' do
+      = link_to self_assessments_path(location_id: location.id, assessment_id: location.assessment.id), method: :post, class: 'button white text-base py-4 shadow-emboss-dark-bg' do
         Complete Self Assessment
         = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")

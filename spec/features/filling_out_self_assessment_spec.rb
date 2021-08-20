@@ -1,12 +1,12 @@
 require 'rails_helper'
 
 RSpec.describe 'Filling out a self-assessment', type: :feature do
-  let!(:school_section) { FactoryBot.create(:section, :school, :representative_survey, :with_questions, number: 1)}
-  let!(:section) { FactoryBot.create(:section, :representative_survey, :with_questions, number: 1)}
-  let!(:section_2) { FactoryBot.create(:section, :representative_survey, :with_questions, number: 2)}
+  let!(:school_section) { FactoryBot.create(:section, :school_representative, :with_questions, number: 1)}
+  let!(:section) { FactoryBot.create(:section, :business_representative, :with_questions, number: 1)}
+  let!(:section_2) { FactoryBot.create(:section, :business_representative, :with_questions, number: 2, survey: section.survey)}
   let(:user) { FactoryBot.create :user, :confirmed }
   let(:organisation) { FactoryBot.create :organisation, :complete_with_info, owner: user }
-  let!(:assessment) { FactoryBot.create :assessment, :self_assessment_launched }
+  let!(:assessment) { FactoryBot.create :assessment, :self_assessment_launched, representative_survey: section.survey }
 
   context 'without signing in' do
     scenario 'cannot launch a self assessment' do
@@ -27,13 +27,12 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
 
       before do
         organisation.update(organisation_type: :school)
+        assessment.representative_survey = school_section.survey
         visit '/'
         click_link 'Complete Self Assessment'
       end
 
       it 'shows me the correct questions' do
-        expect(page).to have_content "Setting self assessment"
-
         expect(page).to have_content school_section.questions.first.title
         expect(page).to have_content school_section.lead
         expect(page).to_not have_content section.lead
@@ -62,12 +61,10 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
       end
 
       it 'shows me a section' do
-        expect(page).to have_content "Employer self assessment"
-
         expect(page).to have_content section.lead
         expect(page).to have_content('Yes')
         expect(page).to have_content('In progress')
-        expect(page).to have_content('No') 
+        expect(page).to have_content('No')
         expect(page).to have_content("I don't know")
       end
 
@@ -92,7 +89,7 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
         end
       end
 
-      context 'if the user completes the self-assessement' do
+      context 'if the user completes the self-assessment' do
         before do
           complete_self_assessment_section(section)
           click_button 'Next'
@@ -112,7 +109,7 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
     end
 
     context 'with locations' do
-      let!(:locations) { FactoryBot.create_list :location, 5, :with_representative, organisation: assessment.organisation }
+      let!(:locations) { FactoryBot.create_list :location, 5, :with_representative, assessment: assessment }
 
       context 'as a rep' do
         before do
@@ -179,7 +176,7 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
   end
 
   context 'as a rep' do
-    let!(:locations) { FactoryBot.create_list :location, 5, :with_representative, organisation: assessment.organisation }
+    let!(:locations) { FactoryBot.create_list :location, 5, :with_representative, assessment: assessment }
     let(:rep) { locations.first.representative }
 
     before do

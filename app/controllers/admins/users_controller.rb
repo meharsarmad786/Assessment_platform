@@ -1,17 +1,12 @@
 # Controller responsible for allowing Admins to impersonate Users
 class Admins::UsersController < Admins::BaseController
-  before_action :authenticate_admin!
-  before_action :authenticate_with_otp!
-
-  layout "admins"
-
   def index
     if user_signed_in?
       flash[:alert] = I18n.t('admin_access.user_signed_in')
       redirect_to root_path
     end
 
-    @users = User.all
+    @users = User.all.order(created_at: :desc)
 
     if params[:q].present?
       @users = @users.where("email LIKE ?", "%#{params[:q]}%")

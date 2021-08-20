@@ -1,12 +1,26 @@
 class Question < ApplicationRecord
   belongs_to :section
+  has_one :survey, through: :section
   has_many :answers, dependent: :destroy
   has_many :aggregated_answers, dependent: :destroy
+  belongs_to :parent_question, :class_name => 'Question', optional: true
+  has_many :child_questions, :class_name => 'Question', :foreign_key => 'parent_question_id'
 
-  enum response_type: { likert: 0, progress: 1, tick: 2 }
+  enum response_type: { likert: 0, progress: 1, tick: 2, likert_na: 3 }
+
+  validates :title, :number, presence: true
+  validates_uniqueness_of :number, scope: [:section, :parent_question]
 
   # Tickbox questions must have a set of options
   validates_presence_of :options, if: :tick?
+
+  scope :required, -> { where(required: true) }
+  scope :not_required, -> { where(required: false) }
+
+  # For editing
+  def options_as_string
+    options&.join("\n")
+  end
 
   def has_recommended_resources?
     [resource_one, resource_two, resource_three].any?(&:present?)
