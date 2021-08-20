@@ -1,0 +1,16 @@
+= render 'admins/questions/shared/errors', f: f
+
+= render 'admins/questions/shared/fields', f: f
+
+.field
+  = f.label :options_as_string, 'Options', class: 'form-label'
+  - if f.object.survey.draft?
+    %p.text-sm
+      Include all options, with each option on a new line.
+    = f.text_area :options_as_string, required: true, class: 'form-field h-52'
+  - else
+    %p.text-sm.text-red
+      You cannot edit options once a survey is live
+    = f.text_area :options_as_string, class: 'form-field h-52 bg-grey-main-bg text-grey-light', disabled: true
+
+= render 'admins/questions/shared/actions', f: f

@@ -42,7 +42,47 @@ RSpec.describe "When managing questions", type: :feature do
 
     click_link "Delete"
     # If this becomes a JS test, you'll need to confirm the alert here.
-    expect(page).to have_text I18n.t("admins.questions.progress_questions.destroy.deleted")
+    expect(page).to have_text I18n.t("admins.questions.destroy.deleted")
+    expect(page).to_not have_text title
+  end
+
+  it "can create, update and delete tickbox questions" do
+    visit admins_survey_path(survey)
+    click_link I18n.t("admins.surveys.show.new_tick_question")
+
+    title = "A new question title"
+    help = "Some help text"
+    options = ["Option 1", "Option 2"]
+
+    # Miss out the options
+    fill_in "question_title", with: title
+    fill_in "question_help", with: help
+    check "question_important"
+
+    click_button "commit"
+    expect(page).to have_text("Options can't be blank")
+    fill_in "question_options_as_string", with: options.join("\n")
+    click_button "commit"
+
+    expect(page).to have_text I18n.t("admins.questions.tick_questions.create.created")
+    expect(page).to have_text title
+    expect(page).to have_text '2 options'
+
+    # Edit
+    options.push "Option 3"
+    within '.test-question' do
+      click_link "Edit"
+    end
+    fill_in "question_options_as_string", with: options.join("\n")
+    click_button "commit"
+    expect(page).to have_text I18n.t("admins.questions.progress_questions.update.updated")
+    expect(page).to have_text '3 options'
+
+    # Delete
+
+    click_link "Delete"
+    # If this becomes a JS test, you'll need to confirm the alert here.
+    expect(page).to have_text I18n.t("admins.questions.destroy.deleted")
     expect(page).to_not have_text title
   end
 end

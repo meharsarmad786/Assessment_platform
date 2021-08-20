@@ -131,11 +131,14 @@ Rails.application.routes.draw do
     # Re-open a sections resource for nesting
     resources :sections, only: [] do
       scope module: :questions do
-        resources :progress_questions, except: [:index, :show]
+        resources :progress_questions, except: [:index, :show, :destroy]
+        resources :tick_questions, except: [:index, :show, :destroy]
         # TODO: More question types will be added here
       end
     end
     resources :active_surveys, only: [:index]
+    # Destroy is the same for all question types
+    resources :questions, only: [:destroy]
   end
 
   devise_scope :admin do

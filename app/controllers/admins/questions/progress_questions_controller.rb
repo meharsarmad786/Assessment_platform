@@ -38,17 +38,6 @@ module Admins
         end
       end
 
-      def destroy
-        @question = @section.questions.find params[:id]
-
-        if @question.destroy
-          flash[:notice] = t(".deleted")
-        else
-          flash[:alert] = "Couldn't delete question. #{@question.errors.full_messages.to_sentence}"
-        end
-        redirect_to admins_survey_path(@survey, anchor: "section-#{@section.id}")
-      end
-
       private
 
       def load_section
