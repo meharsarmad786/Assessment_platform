@@ -49,8 +49,13 @@ class LocationsController < ApplicationController
         @locations = locations.map do |name|
           @assessment.locations.new(name: name)
         end
-        render :new
-        return
+        if @organisation.organisation_type == 'school'
+          render 'new_school'
+          return
+        else
+          render 'new_business'
+          return
+        end
       end
 
       @locations = locations.map do |name|

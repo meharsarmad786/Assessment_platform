@@ -86,7 +86,7 @@ RSpec.describe 'Signup', type: :feature do
           sprintf(
             '%.2f',
             PriceCalculator
-              .cost(number_of_respondents)
+              .business_cost(number_of_respondents)
               .fdiv(100)
           )
         }
@@ -213,6 +213,7 @@ RSpec.describe 'Signup', type: :feature do
       visit '/'
       click_link 'Education membership'
       fill_in 'num_of_respondents', with: 25
+      click_link 'Calculate'
       click_button 'Continue'
       expect(page).to have_content 'Great!'
       fill_in 'organisation_name', with: FFaker::Education.school

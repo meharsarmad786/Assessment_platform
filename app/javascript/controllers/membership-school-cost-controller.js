@@ -75,7 +75,7 @@ export default class extends Controller {
     // and one for mobile
     classList = this.minNumOfEmployeesMobileTarget.classList;
     if (!classList.contains('hidden')) { classList.add('hidden'); }
-    classList = this.minNumOftrustsMobileTarget.classList;
+    classList = this.minNumOfTrustsMobileTarget.classList;
     if (!classList.contains('hidden')) { classList.add('hidden'); }
   }
 

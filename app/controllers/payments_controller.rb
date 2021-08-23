@@ -14,10 +14,10 @@ class PaymentsController < ApplicationController
     organisation_type = current_user.owner_of.organisation_type
     if organisation_type == 'business'
       # If the organisation is a business, use the PriceCalculator.
-      cost = PriceCalculator.cost(@assessment.num_of_respondents)
+      cost = PriceCalculator.business_cost(@assessment.num_of_respondents)
     else
       # If the organisation is a school, the cost is fixed.
-      cost = Rails.configuration.fixed_school_price
+      cost = PriceCalculator.school_cost(@assessment.num_of_schools, @assessment.organisation.school_type)
     end
 
     line_item = {
