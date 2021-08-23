@@ -1,9 +1,9 @@
-- if @parent_question
+- if f.object.parent_question.present?
   .rounded.shadow.py-6.px-3.bg-grey-5
     Creating a child question for
     %span.font-semibold
-      #{@parent_question.section.number}.#{@parent_question.number}
-      = @parent_question.title
+      = f.object.parent_question.number_as_text
+      = f.object.parent_question.title
 
 
 = render 'admins/questions/shared/errors', f: f
