@@ -17,21 +17,21 @@ export default class extends Controller {
     // If the user inputs a number less than 1
     if (multiAcademyTrust.checked == 1) {
       if (numberOfTrusts < 1 || numberOfEmployees < 1) {
-        this._revealMinNumOfEmployeesMessage(numberOfEmployees, numberOfTrusts)
-        this._hideMinNumOfEmployeesMessage(numberOfEmployees, numberOfTrusts)
+        this._revealMinNumOfEmployeesMessage(numberOfEmployees, numberOfTrusts, multiAcademyTrust)
+        this._hideMinNumOfEmployeesMessage(numberOfEmployees, numberOfTrusts, multiAcademyTrust)
         this._resetStylesForTotalCost()
         this._disableSubmitButton();
         return
       }
     } else if (numberOfEmployees < 1) {
-      this._revealMinNumOfEmployeesMessage(numberOfEmployees, numberOfTrusts)
-      this._hideMinNumOfEmployeesMessage(numberOfEmployees, numberOfTrusts)
+      this._revealMinNumOfEmployeesMessage(numberOfEmployees, numberOfTrusts, multiAcademyTrust)
+      this._hideMinNumOfEmployeesMessage(numberOfEmployees, numberOfTrusts, multiAcademyTrust)
       this._resetStylesForTotalCost()
       this._disableSubmitButton();
       return
     }
 
-    this._hideMinNumOfEmployeesMessage();
+    this._hideMinNumOfEmployeesMessage(numberOfEmployees, numberOfTrusts, multiAcademyTrust)
     console.log(this._schoolType(multiAcademyTrust))
     // Fetch the cost of the membership
     const params = { school_type: this._schoolType(multiAcademyTrust), num_of_trusts: numberOfTrusts };
@@ -62,19 +62,20 @@ export default class extends Controller {
     }
   }
 
-  _revealMinNumOfEmployeesMessage(numberOfEmployees, numberOfTrusts) {
+  _revealMinNumOfEmployeesMessage(numberOfEmployees, numberOfTrusts, multiAcademyTrust) {
     if (numberOfEmployees < 1) {
       // There are two html targets, one for desktop...
       this.minNumOfEmployeesDesktopTarget.classList.remove('hidden');
       // and one for mobile
       this.minNumOfEmployeesMobileTarget.classList.remove('hidden');
     }
-    if (numberOfTrusts < 1 ) {
+    if (multiAcademyTrust.checked == 1 && numberOfTrusts < 1 ) {
+      console.log("hello")
       this.minNumOfTrustsMobileTarget.classList.remove('hidden');
     }
   }
 
-  _hideMinNumOfEmployeesMessage(numberOfEmployees, numberOfTrusts) {
+  _hideMinNumOfEmployeesMessage(numberOfEmployees, numberOfTrusts, multiAcademyTrust) {
     if (numberOfEmployees > 1) {
       // Number of employees
       // There are two html targets, one for desktop...
@@ -84,10 +85,11 @@ export default class extends Controller {
       classList = this.minNumOfEmployeesMobileTarget.classList;
       if (!classList.contains('hidden')) { classList.add('hidden'); }
     }
-    if (numberOfTrusts < 1 ) {
+
+    if (multiAcademyTrust.checked != 1 || (multiAcademyTrust.checked == 1 && numberOfTrusts > 1)) {
       // Number of trusts
-      classList = this.minNumOfTrustsMobileTarget.classList;
-      if (!classList.contains('hidden')) { classList.add('hidden'); }
+      let trustclassList = this.minNumOfTrustsMobileTarget.classList;
+      if (!trustclassList.contains('hidden')) { trustclassList.add('hidden'); }
     }
   }
 
