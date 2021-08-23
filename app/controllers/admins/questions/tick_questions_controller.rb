@@ -2,10 +2,17 @@ module Admins
   module Questions
     class TickQuestionsController < Admins::BaseController
       before_action :load_section, :load_survey
+      include Admins::HasParentQuestion
 
       def new
         @question = @section.questions.new(response_type: :tick)
-        @question.number = (@section.questions.maximum(:number) || 0) + 1
+
+        if @parent_question
+          @question.parent_question = @parent_question
+          @question.number = (@parent_question.child_questions.maximum(:number) || 0) + 1
+        else
+          @question.number = (@section.questions.maximum(:number) || 0) + 1
+        end
       end
 
       def edit
@@ -16,6 +23,11 @@ module Admins
         @question = @section.questions.new(response_type: :tick)
         @question.attributes = question_params
         @question.options = options_from_params
+        if params[:question][:parent_question_id]
+          parent_question = @section.questions.find params[:question][:parent_question_id]
+          @question.parent_question = parent_question
+          @question.required = false
+        end
 
         if @question.save
           flash[:notice] = t(".created")

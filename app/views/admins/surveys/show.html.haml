@@ -20,7 +20,10 @@
             .font-bold.text-xl= section.title
           - if section.duration.present?
             .admin-pill.blue= pluralize(section.duration, 'minute')
-        .button.bg-black.text-white= link_to 'Edit', edit_admins_survey_section_path(@survey, section)
+        .flex.gap-x-2
+          .button.bg-black.text-white= link_to 'Edit', edit_admins_survey_section_path(@survey, section)
+          - if @survey.draft?
+            = link_to 'Delete', admins_survey_section_path(@survey, section), method: :delete, data: {confirm: "Are you sure?"}, class: 'button red'
 
       .space-y-2.my-2
         - section.questions.roots.order(:number).each do |question|

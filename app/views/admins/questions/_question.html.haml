@@ -56,7 +56,7 @@
             %span Commentable
 
     .flex.items-center.gap-x-2{data: {controller: 'modal'}}
-      - if @survey.employee?
+      - if @survey.employee? && !question.parent_question.present?
         = link_to 'New child question', '#', data: {action: 'click->modal#toggle'}, class: 'button black'
 
         = render 'child_question_modal', question: question

@@ -3,8 +3,8 @@
 module Admins
   module Questions
     class LikertQuestionsController < Admins::BaseController
-      before_action :load_section, :load_survey,
-        :load_response_types_for_select, :load_parent_question
+      before_action :load_section, :load_survey, :load_response_types_for_select
+      include Admins::HasParentQuestion
 
       def new
         # The user can pick between likert & likert+na, but we'll start it
@@ -83,12 +83,6 @@ module Admins
           .slice("likert", "likert_na")
           .to_a
           .map { |name, _| [I18n.t("question.response_types.#{name}"), name] }
-      end
-
-      def load_parent_question
-        return unless params[:parent_question_id].present?
-
-        @parent_question = @section.questions.find params[:parent_question_id]
       end
     end
   end
