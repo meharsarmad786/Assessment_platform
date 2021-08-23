@@ -11,7 +11,7 @@
         = form.check_box :multi_academy_trust, checked: @organisation.school_type == "multi_academy_trust", data: {target: 'membership-school-cost.multiAcademyTrust'}, :class => "checkbox mr-2"
         Multi Academy Trust
 
-      %div
+      .flex.flex-wrap.sm:justify-end
         = form.number_field :num_of_schools, placeholder: "Number of schools",  data: {target: 'membership-school-cost.numberOfTrusts'}, class: "ml-5 rounded-xmd bg-white shadow-inner py-2 inline-block text-center font-number text-gray-500"
 
         .text-sm.hidden.text-red{ data: {target: 'membership-school-cost.minNumOfTrustsMobile'}}
