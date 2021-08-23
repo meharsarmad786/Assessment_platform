@@ -1,12 +1,18 @@
-class UpdateAlllocationAndDepartmentReferences < ActiveRecord::Migration[6.1]
+class UpdateAllLocationAndDepartmentReferences < ActiveRecord::Migration[6.1]
   def change
     MigrationOrganisation.all.each do |org|
       assessment = org.assessments.first
-      org.locations.each do |lo|
-        lo.update!(assessment_id: assessment.id)
-      end
-      org.departments.each do |dept|
-        dept.update!(assessment_id: assessment.id)
+      if assessment.present?
+        if org.locations.present?
+          org.locations.each do |lo|
+            lo.update!(assessment_id: assessment.id)
+          end
+        end
+        if org.departments.present?
+          org.departments.each do |dept|
+            dept.update!(assessment_id: assessment.id)
+          end
+        end
       end
     end
   end
