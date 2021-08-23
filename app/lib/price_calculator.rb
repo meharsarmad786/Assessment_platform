@@ -3,7 +3,7 @@ module PriceCalculator
   # All constants are in pence
   MIN_BUSINESS_COST = 300 * 100
   MAX_BUSINESS_COST = 45_000 * 100
-  SCHOOL_COST = 150 * 100
+  SCHOOL_COST = 150 * 100 # Default school cost
 
   # This method returns the cost for a GEC membership.
   # Takes an integer for the number_of_employees at the organisation.
