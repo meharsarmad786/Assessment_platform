@@ -6,20 +6,26 @@ class SelfAssessmentOverview
     @self_assessments = self_assessments
     @assessment = assessment
 
-    # Produce a hash like:
-    #
-    # { [question_id, chosen_option] => locations[] }
-    @locations_with_answers = @assessment.locations
-      .select("q.id AS question_id, pv.chosen_option, locations.*")
-      .joins(:submissions)
-      .joins("INNER JOIN answers a ON submissions.id = a.submission_id")
-      .joins("INNER JOIN progress_values pv ON a.answer_value_id = pv.id")
-      .joins("INNER JOIN questions q ON a.question_id = q.id")
+    # TODO: Refactor this, as there's bound to be an easier way, I'm just
+    # tweaking what's already here.
+    locations = @assessment.locations
+      .joins(:self_assessment_submission)
       .joins("INNER JOIN self_assessments ON submissions.result_id = self_assessments.id")
       .where(self_assessments: { id: @self_assessments })
-      .group_by { |row| [row.question_id, row.chosen_option] }
+    Rails.logger.info "Preloading <location, question, chosen_option> tuples..."
+    @question_answers = locations.each_with_object({}) do |location, lacc|
+      values = ProgressValue
+        .includes(answer: [:submission, :question])
+        .where(submissions: { id: location.self_assessment_submission })
 
-    puts @locations_with_answers.inspect
+      values.each do |value|
+        question = value.answer.question
+
+        lacc[question.id] ||= {}
+        lacc[question.id][value.chosen_option] ||= []
+        lacc[question.id][value.chosen_option].push location
+      end
+    end
   end
 
   # Number of people that answered `chosen_option` for a question
@@ -108,16 +114,11 @@ class SelfAssessmentOverview
   # Returns the chosen options given to a question, in a nice order, missing
   # out ones that no one answered. Used to construct the breakdown of answers.
   def answers_for(question)
-    answers_given = @locations_with_answers
-      .keys
-      .select { |question_id, _| question_id == question.id }
-      .map(&:last)
-
+    answers_given = @question_answers[question.id].keys
     %w(yes in_progress no dont_know).select { |chosen_option| answers_given.include? chosen_option }
   end
 
   def locations_that_answered(question, chosen_option)
-    chosen_option_as_integer = ProgressValue.chosen_options.select{|k,v| v == chosen_option}.keys[0]
-    @locations_with_answers[[question.id, chosen_option_as_integer.to_s]]
+    @question_answers[question.id][chosen_option]
   end
 end
