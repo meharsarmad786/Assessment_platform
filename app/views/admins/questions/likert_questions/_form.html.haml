@@ -1,3 +1,11 @@
+- if @parent_question
+  .rounded.shadow.py-6.px-3.bg-grey-5
+    Creating a child question for
+    %span.font-semibold
+      #{@parent_question.section.number}.#{@parent_question.number}
+      = @parent_question.title
+
+
 = render 'admins/questions/shared/errors', f: f
 
 .field
@@ -13,10 +21,16 @@
 
 .field
   = f.label :required, class: 'form-label' do
-    = f.check_box :required
-    Required
-    %p.text-xs.font-normal
-      A question that isn't required can be skipped by the answerer.
+    - if @parent_question
+      .text-grey
+        = f.check_box :required, disabled: true
+        Required
+      %p.text-xs.font-normal
+        A child question must always be optional
+    - else
+      = f.check_box :required
+      %p.text-xs.font-normal
+        A question that isn't required can be skipped by the answerer.
 
 .field
   = f.label :reverse_score, class: 'form-label' do

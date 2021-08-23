@@ -3,8 +3,7 @@
     %div.space-y-4
       %div.flex.items-center.gap-x-3
         .tracking-wider.text-grey-2.font-normal.text-xs.md:text-lg
-          -# Oversimplified and will need tweaking for questions with parents
-          #{question.section.number}.#{question.number}
+          = question.number_as_text
         .font-medium.leading-tight.text-sm.md:text-base.mr-2.md:mr-4
           = question.title
       %div
@@ -56,7 +55,11 @@
             = render 'icons/annotation_solid'
             %span Commentable
 
-    .flex.items-center.gap-x-2
+    .flex.items-center.gap-x-2{data: {controller: 'modal'}}
+      - if @survey.employee?
+        = link_to 'New child question', '#', data: {action: 'click->modal#toggle'}, class: 'button black'
+
+        = render 'child_question_modal', question: question
       -# 
         A bit repetitive but reads better than trying to do it within the 
         link_to attributes.
@@ -71,3 +74,7 @@
       - if @survey.draft?
         = link_to 'Delete', admins_question_path(question), method: :delete, data: {confirm: "Are you sure?"}, class: 'button red'
 
+- if question.child_questions.any?
+  .ml-8
+    - question.child_questions.each do |child_question|
+      = render 'admins/questions/question', question: child_question

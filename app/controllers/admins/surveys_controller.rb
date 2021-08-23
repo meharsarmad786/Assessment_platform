@@ -44,7 +44,10 @@ class Admins::SurveysController < Admins::BaseController
 
   def show
     @survey = Survey.find(params[:id])
-    @sections = @survey.sections.order(number: :asc)
+    @sections = @survey
+      .sections
+      .includes(questions: :child_questions)
+      .order(number: :asc)
   end
 
   private

@@ -23,7 +23,7 @@
         .button.bg-black.text-white= link_to 'Edit', edit_admins_survey_section_path(@survey, section)
 
       .space-y-2.my-2
-        - section.questions.order(:number).each do |question|
+        - section.questions.roots.order(:number).each do |question|
           = render 'admins/questions/question', question: question
 
       - if @survey.draft?
