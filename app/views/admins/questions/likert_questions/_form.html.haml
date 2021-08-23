@@ -2,7 +2,12 @@
 
 .field
   = f.label :response_type, 'Type', class: 'form-label'
-  = f.collection_select :response_type, @response_types, :last, :first
+  - if f.object.survey.draft?
+    = f.collection_select :response_type, @response_types, :last, :first
+  - else
+    = f.collection_select :respones_type, @response_types, :last, :first, {}, disabled: true
+    %p.text-xs.text-red
+      You cannot edit the response type once a survey is live
 
 = render 'admins/questions/shared/fields', f: f
 
