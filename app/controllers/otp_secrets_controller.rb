@@ -14,6 +14,7 @@ class OtpSecretsController < ApplicationController
 
   def create
     # We need this to render :new, if there is an error
+    @organisation = organisation
     @organisation_type = organisation.organisation_type
     # Call the #create method in the Otp::SetUpRoutes module
     super
