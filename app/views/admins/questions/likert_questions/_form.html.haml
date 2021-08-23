@@ -21,7 +21,7 @@
 
 .field
   = f.label :required, class: 'form-label' do
-    - if @parent_question
+    - if f.object.parent_question.present?
       .text-grey
         = f.check_box :required, disabled: true
         Required
@@ -29,6 +29,7 @@
         A child question must always be optional
     - else
       = f.check_box :required
+      Required
       %p.text-xs.font-normal
         A question that isn't required can be skipped by the answerer.
 
