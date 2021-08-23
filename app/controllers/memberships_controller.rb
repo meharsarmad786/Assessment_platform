@@ -42,7 +42,7 @@ class MembershipsController < ApplicationController
   def create
     respondents_string = params[:num_of_respondents]
     respondent_type = params[:organisation_type] == 'school' ? 'staff' : 'employees' ;
-    school_type = new_school_type(params[:school_type_mat])
+    school_type = new_school_type(params[:multi_academy_trust])
     num_of_schools = params[:num_of_schools]
 
     if is_not_integer?(respondents_string)
@@ -95,9 +95,17 @@ class MembershipsController < ApplicationController
   end
 
   # Custom path for estimating the cost of a GEC membership.
-  def calculate_cost
+  def calculate_business_cost
     number_of_respondents = params[:num_of_respondents].to_i
-    cost = PriceCalculator.cost(number_of_respondents)
+    cost = PriceCalculator.business_cost(number_of_respondents)
+    render json: { cost: cost }
+  end
+
+  # Custom path for estimating the cost of a GEC membership.
+  def calculate_school_cost
+    number_of_trusts = params[:num_of_trusts].to_i
+    school_type = params[:school_type]
+    cost = PriceCalculator.school_cost(number_of_trusts, school_type)
     render json: { cost: cost }
   end
 
@@ -107,8 +115,8 @@ class MembershipsController < ApplicationController
     str.to_i.to_s != str
   end
 
-  def new_school_type(school_type_mat)
-    if school_type_mat == "1"
+  def new_school_type(multi_academy_trust)
+    if multi_academy_trust == "1"
       return 'multi_academy_trust'
     end
   end

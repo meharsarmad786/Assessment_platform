@@ -20,7 +20,14 @@ class LocationsController < ApplicationController
 
   def edit
     @locations = @assessment.locations
-    render :new
+
+    if @organisation.organisation_type == 'school'
+      render 'new_school'
+      return
+    else
+      render 'new_business'
+      return
+    end
   end
 
   # This bulk_modify method is a bulk create, update and delete method.

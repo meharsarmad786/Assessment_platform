@@ -13,6 +13,13 @@
           - location_id = location.persisted? ? location.id : Time.now.to_f
           = text_field_tag "locations[#{location_id}]", location.name, placeholder: "e.g. Setting name", class: 'w-full'
 
+      - if @locations.empty?
+        = render 'application/dynamic_field', field_type: 'location', placeholder: 'London'
+        %div{data: {target: 'dynamic-fields.newField'}}
+          = link_to "#", data: {action: "dynamic-fields#addField"}, class: 'button rounded-xmd bg-grey-signup-steps-text px-4 mt-2 text-base text-white' do
+            Add
+            = inline_svg_tag "icons/plus-symbol.svg", class: "object-scale-down h-5 inline fill-current text-white"
+          %br
       - if @locations.count != @assessment.num_of_schools.to_i
         - (@assessment.num_of_schools.to_i - @locations.count).times do |index|
           .flex.bg-white.rounded-xmd.mx-auto.p-2.pr-3.md:pl-4.lg:pl-6.mb-4.md:mb-6.shadow-inner.items-center{class: 'w-2/3 dynamic-field'}
