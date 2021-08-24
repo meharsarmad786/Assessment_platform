@@ -1,4 +1,4 @@
-.border-t.border-grey.border-solid.px-1.md:px-4.py-3{ data: { target: 'results.question', 'question-number': "#{section.number}.#{question.number}" }, id: "test-question-#{question.id}" }
+.border-t.border-grey.border-solid.px-1.md:px-4.py-3{ data: { target: 'results.question', 'question-number': question.number_as_text }, id: "test-question-#{question.id}" }
   .results-question-header.flex.justify-between.items-center
     .flex.items-center
       = render 'flag', 
@@ -21,14 +21,14 @@
 
       - if @representatives.any? || question.has_recommended_resources?
         .expand-button.md:ml-4.lg:ml-8.md:-mr-1
-          %button.js-test-reveal-question-details.w-4.h-4.md:w-8.md:h-8.text-grey-light.rounded-full.border-solid.md:border-2.flex.items-center.justify-center.ml-1{ aria: { label: 'Expand single question' }, data: {action: 'click->results#expandQuestionDetails', 'question-number': "#{section.number}.#{question.number}" } }
+          %button.js-test-reveal-question-details.w-4.h-4.md:w-8.md:h-8.text-grey-light.rounded-full.border-solid.md:border-2.flex.items-center.justify-center.ml-1{ aria: { label: 'Expand single question' }, data: {action: 'click->results#expandQuestionDetails', 'question-number': question.number_as_text } }
             = inline_svg_tag('icons/arrow-down.svg', class: 'w-4 h-4 md:w-4 md:h-4 fill-current')
       - else
         -# Placeholder
         %div.ml-1.md:ml-8.w-4.md:w-8
 
 - if @representatives.any? || question.has_recommended_resources?
-  .hidden.px-1.md:px-4.pb-4{ data: { target: 'results.questionDetails', 'question-number': "#{section.number}.#{question.number}" }}
+  .hidden.px-1.md:px-4.pb-4{ data: { target: 'results.questionDetails', 'question-number': question.number_as_text }}
     .py-1.px-2.md:px-8.lg:px-10.bg-grey-light-bg.rounded-lg.shadow-inner-lg
       - if @representatives.any?
         .my-2.md:my-4.lg:my-6
