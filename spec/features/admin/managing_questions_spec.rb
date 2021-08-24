@@ -159,6 +159,12 @@ RSpec.describe "When managing questions", type: :feature do
       expect(page).to have_text(title)
       expect(page).to have_text("#{section.number}.1.1")
 
+      # Test they're always optional
+      question_id = Question.find_by!(title: title).id
+      within("#test-question-#{question_id}") do
+        expect(page).to_not have_text('Required')
+      end
+      
       # Test tickbox question creation
       click_link "New child question"
       click_link "Tickbox"

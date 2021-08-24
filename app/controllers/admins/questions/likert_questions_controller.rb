@@ -35,6 +35,7 @@ module Admins
         @question = @section.questions.new question_params
         if params[:question][:parent_question_id]
           parent_question = @section.questions.find params[:question][:parent_question_id]
+          @question.required = false
           @question.parent_question = parent_question
         end
 
