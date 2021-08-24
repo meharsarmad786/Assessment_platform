@@ -76,5 +76,5 @@
 
 - if question.child_questions.any?
   .ml-8
-    - question.child_questions.each do |child_question|
+    - question.child_questions.order(:number).each do |child_question|
       = render 'admins/questions/question', question: child_question
