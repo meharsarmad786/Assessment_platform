@@ -41,7 +41,9 @@ RSpec.describe "When managing questions", type: :feature do
 
       # Delete
 
-      click_link "Delete"
+      within '.test-question' do
+        click_link "Delete"
+      end
       # If this becomes a JS test, you'll need to confirm the alert here.
       expect(page).to have_text I18n.t("admins.questions.destroy.deleted")
       expect(page).to_not have_text title
@@ -81,7 +83,9 @@ RSpec.describe "When managing questions", type: :feature do
 
       # Delete
 
-      click_link "Delete"
+      within '.test-question' do
+        click_link "Delete"
+      end
       # If this becomes a JS test, you'll need to confirm the alert here.
       expect(page).to have_text I18n.t("admins.questions.destroy.deleted")
       expect(page).to_not have_text title
@@ -120,7 +124,9 @@ RSpec.describe "When managing questions", type: :feature do
 
       # Delete
 
-      click_link "Delete"
+      within '.test-question' do
+        click_link "Delete"
+      end
       # If this becomes a JS test, you'll need to confirm the alert here.
       expect(page).to have_text I18n.t("admins.questions.destroy.deleted")
       expect(page).to_not have_text title
