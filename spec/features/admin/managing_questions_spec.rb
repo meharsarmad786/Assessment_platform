@@ -146,6 +146,8 @@ RSpec.describe "When managing questions", type: :feature do
 
       click_button "commit"
 
+      # Test Likert question creation
+
       click_link "New child question"
       click_link "Likert"
 
@@ -156,6 +158,19 @@ RSpec.describe "When managing questions", type: :feature do
       expect(page).to have_text I18n.t("admins.questions.likert_questions.create.created")
       expect(page).to have_text(title)
       expect(page).to have_text("#{section.number}.1.1")
+
+      # Test tickbox question creation
+      click_link "New child question"
+      click_link "Tickbox"
+
+      title = "A new tickbox child question title"
+      fill_in "question_title", with: title
+      fill_in "question_options_as_string", with: "Some\nOptions"
+      click_button "commit"
+
+      expect(page).to have_text I18n.t("admins.questions.tick_questions.create.created")
+      expect(page).to have_text(title)
+      expect(page).to have_text("#{section.number}.1.2")
     end
   end
 end

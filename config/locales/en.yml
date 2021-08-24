@@ -34,6 +34,11 @@ en:
           created: "Question created" 
         update:
           updated: "Question updated"
+      likert_questions:
+        create:
+          created: "Question created" 
+        update:
+          updated: "Question updated"
 
   activerecord:
     attributes:
