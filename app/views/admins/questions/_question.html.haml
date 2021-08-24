@@ -1,0 +1,73 @@
+.bg-white.rounded.shadow.p-3.test-question
+  .w-full.flex.justify-between.items-center.space-x-4.p-1
+    %div.space-y-4
+      %div.flex.items-center.gap-x-3
+        .tracking-wider.text-grey-2.font-normal.text-xs.md:text-lg
+          -# Oversimplified and will need tweaking for questions with parents
+          #{question.section.number}.#{question.number}
+        .font-medium.leading-tight.text-sm.md:text-base.mr-2.md:mr-4
+          = question.title
+      %div
+        .admin-pill.green
+          - case question.response_type
+          - when 'progress'
+            = render 'icons/dots_circle_horizontal_solid'
+          - when 'tick'
+            = render 'icons/check'
+          - when 'likert'
+            = render 'icons/clipboard_check_solid' 
+          - when 'likert_na'
+            = render 'icons/x_circle_solid'
+          %span
+            = t "question.response_types.#{question.response_type}"
+            question
+
+        - if question.tick?
+          .admin-pill.green
+            = render 'icons/menu_alt_2'
+            %span= pluralize(question.options.length, 'option')
+
+        - if question.help.present?
+          %div.inline{data: {controller: 'tooltip'}}
+            .admin-pill.green.cursor-pointer{data: {tooltip_target: 'trigger', action: 'mouseenter->tooltip#show click->tooltip#show mouseleave->tooltip#hide'}}
+              = render 'icons/question_mark_circle_solid'
+              %span.underline Has help text
+              .tooltip-content.hidden.max-w-sm{data: {tooltip_target: 'content'}}
+                .tooltip-arrow{data: {popper_arrow: 'true'}}
+                %p= question.help
+
+        - if question.important
+          .admin-pill.orange
+            = render 'icons/exclamation_circle_solid'
+            %span Important
+
+        - if question.required?
+          .admin-pill.red
+            = render 'icons/exclamation_circle_solid'
+            %span Required
+
+        - if question.reverse_score?
+          .admin-pill.blue
+            = render 'icons/switch_horizontal'
+            %span Reverse score
+
+        - if question.has_comments?
+          .admin-pill.green
+            = render 'icons/annotation_solid'
+            %span Commentable
+
+    .flex.items-center.gap-x-2
+      -# 
+        A bit repetitive but reads better than trying to do it within the 
+        link_to attributes.
+      - case question.response_type
+      - when 'progress'
+        = link_to 'Edit', edit_admins_section_progress_question_path(question.section, question), class: 'button black'
+      - when 'tick'
+        = link_to 'Edit', edit_admins_section_tick_question_path(question.section, question), class: 'button black'
+      - when 'likert', 'likert_na'
+        = link_to 'Edit', edit_admins_section_likert_question_path(question.section, question), class: 'button black'
+
+      - if @survey.draft?
+        = link_to 'Delete', admins_question_path(question), method: :delete, data: {confirm: "Are you sure?"}, class: 'button red'
+

@@ -1,0 +1,7 @@
+.absolute.right-0.flex.items-center.rounded-full.h-full.border-solid{ class: "border-#{colour}-score bg-gradient-#{colour}", style: "width: #{width}%", data: {controller: 'tooltip', target: 'tooltip.trigger', action: 'mouseenter->tooltip#show click->tooltip#show mouseleave->tooltip#hide'}}
+  - if score > 10
+    %span.text-white.text-shadow.font-number.px-1.md:px-2.lg:px-3.lg:text-lg #{score}%
+  - elsif score > 0
+    .tooltip-content.hidden.max-w-xs.mx-1{data: {target: 'tooltip.content'}}
+      .tooltip-arrow{"data-popper-arrow" => 'true'}
+      %p #{score}%

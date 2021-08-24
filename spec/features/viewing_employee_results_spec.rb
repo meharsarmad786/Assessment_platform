@@ -90,6 +90,9 @@ RSpec.describe 'Viewing employee results', type: :feature do
       click_button "Expand section #{employee_answer.question.section.number} question scores"
       click_button "Expand section #{employee_answer2.question.section.number} question scores"
 
+      # Give the page more height; the second section might be off screen
+      page.current_window.resize_to 1_920, 1200
+
       expect(page).to have_content employee_answer.question.title
       expect(page).to have_content employee_answer.question.section.title
       expect(page).to have_content employee_answer2.question.title

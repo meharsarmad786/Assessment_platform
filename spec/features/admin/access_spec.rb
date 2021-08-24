@@ -5,7 +5,7 @@ RSpec.feature "Admin access", type: :feature do
   let!(:user2) { FactoryBot.create :user, email: 'lizzie@example.com' }
 
   context 'signing in as an admin' do
-    let!(:admin) { FactoryBot.create :admin, :peviously_signed_in }
+    let!(:admin) { FactoryBot.create :admin, :previously_signed_in }
     
     before do
       admin_sign_in_and_otp admin

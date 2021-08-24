@@ -1,21 +1,25 @@
+- if f.object.errors.any?
+  %p.text-red.text-xl There was an issue saving the section
+  %ul 
+    - f.object.errors.each do |e|
+      %li.text-red= e.full_message
+
 %div
   .field
-    = f.label :title, class: 'text-base md:text-lg font-semibold inline-block my-4'
-    %br/
-    = f.text_field :title, required: true, class: "bg-grey-main-bg border rounded-md h-full w-full py-2 px-1 md:px-4 text-left"
+    = f.label :title, class: 'form-label'
+    = f.text_field :title, required: true, class: 'form-field'
   .field
-    = f.label :lead, 'Heading for employees', class: 'text-base md:text-lg font-semibold inline-block my-4'
-    %br/
-    = f.text_field :lead, required: true, class: "bg-grey-main-bg border rounded-md h-full w-full py-2 px-1 md:px-4 text-left"
-  .field
-    =f.label :duration, 'Section duration in minutes', class: 'text-base md:text-lg font-semibold inline-block my-4'
-    %br/
-    = f.text_field :duration, required: true, class: "bg-grey-main-bg border rounded-md h-full w-full py-2 px-1 md:px-4 text-left"
-  - if @survey.draft?
+    = f.label :lead, 'Heading for employees', class: 'form-label'
+    = f.text_field :lead, required: true, class: "form-field"
+
+  - if f.object.survey.employee?
     .field
-      =f.label :number, 'Position', class: 'text-base md:text-lg font-semibold inline-block my-4'
-      %br/
-      = f.text_field :number, required: true, class: "bg-grey-main-bg border rounded-md h-full w-full py-2 px-1 md:px-4 text-left"
+      =f.label :duration, 'Section duration in minutes', class: 'form-label'
+      = f.number_field :duration, required: true, class: "form-field"
+
+  .field
+    = f.label :number, 'Position', class: 'form-label'
+    = f.text_field :number, required: true, class: "form-field"
 
 %div.text-right
   = f.submit 'Save', class: 'button green mt-6'

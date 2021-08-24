@@ -10,6 +10,7 @@ RSpec.describe 'Answering tickbox questions' do
     let(:token) { MagicLink.for(email, assessment.organisation) }
 
     before do
+      Question.update_all(has_comments: true)
       visit employees_sign_in_path(token: token)
       click_link "Let's do this!"
     end

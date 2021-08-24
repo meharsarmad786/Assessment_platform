@@ -19,7 +19,7 @@
      have `position: absolute`, and the tooltips should still appear in front of
      them. Don't make it too high, we don't want the tooltips to appear in front
      of the navbar! */
-  @apply z-10;
+  @apply z-10 bg-black text-white p-3 rounded-sm;
 }
 
 /* For our tooltip arrows */

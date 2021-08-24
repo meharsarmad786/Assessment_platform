@@ -1,12 +1,8 @@
 class Admins::Surveys::SectionsController < Admins::BaseController
-  before_action :authenticate_admin!
-  before_action :authenticate_with_otp!
   before_action :load_survey
 
-  layout "admins"
-
   def new
-    @section = Section.new
+    @section = @survey.sections.new
   end
 
   def create
