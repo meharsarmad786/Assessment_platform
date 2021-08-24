@@ -5,4 +5,9 @@
   - when 'likert_na'
     = render 'likert_na_question', question: question, section: section
   - when 'tick'
-    = render 'components/tick_question', question: question, section: section
+    -# For now, we have to simulate grouping up tickbox questions even though 
+       it's probably not a thing for child questions .This will become simpler
+       with the new designs, where we stop doing this grouping.
+    = render 'assessments/shared/results/tick_questions',
+             questions: [question],
+             table: TickboxPivotTable.new(@aggregated_answers.where(question: question))
