@@ -5,25 +5,16 @@ class Assessments::RepresentativesController < ApplicationController
   before_action :ensure_assessment_is_paid!
 
   def new
-    if @organisation.organisation_type == 'school'
-      render 'new_school'
-      return
-    else
-      render 'new_business'
-      return
-    end
+    render "new_#{@organisation.organisation_type}"
+    return
   end
 
   def create
     unless params[:representatives].present?
       flash.now[:alert] = "Please choose whether you would like to add representatives to help fill out your Self Assessment"
-      if @organisation.organisation_type == 'school'
-        render 'new_school'
-        return
-      else
-        render 'new_business'
-        return
-      end
+
+      render "new_#{@organisation.organisation_type}"
+      return
     end
 
     # Shortcut to the final check; if any reps were previously added, clear them
@@ -51,13 +42,8 @@ class Assessments::RepresentativesController < ApplicationController
         redirect_to assessment_path(@assessment)
       else
         flash.now[:alert] = "Please provide the name and email of one representive for each location"
-        if @organisation.organisation_type == 'school'
-          render 'new_school'
-          return
-        else
-          render 'new_business'
-          return
-        end
+        render "new_#{@organisation.organisation_type}"
+        return
       end
     end
   end

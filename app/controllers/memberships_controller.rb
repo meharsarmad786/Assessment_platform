@@ -15,27 +15,15 @@ class MembershipsController < ApplicationController
       return
     end
 
-    if @organisation_type == 'school'
-      @price = Rails.configuration.fixed_school_price / 100
-      render 'new_school'
-      return
-    else
-      render 'new_business'
-      return
-    end
+    render "new_#{@organisation_type}"
+    return
   end
 
   def renew
     @organisation = Organisation.find_by(id: params[:organisation_id])
 
-    if @organisation.organisation_type == 'school'
-      @price = Rails.configuration.fixed_school_price / 100
-      render 'renew_school'
-      return
-    else
-      render 'renew_business'
-      return
-    end
+    render "new_#{@organisation.organisation_type}"
+    return
   end
 
 

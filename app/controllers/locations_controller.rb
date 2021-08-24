@@ -9,25 +9,15 @@ class LocationsController < ApplicationController
   def new
     @locations = @assessment.locations
 
-    if @organisation.organisation_type == 'school'
-      render 'new_school'
-      return
-    else
-      render 'new_business'
-      return
-    end
+    render "new_#{@organisation.organisation_type}"
+    return
   end
 
   def edit
     @locations = @assessment.locations
 
-    if @organisation.organisation_type == 'school'
-      render 'new_school'
-      return
-    else
-      render 'new_business'
-      return
-    end
+    render "new_#{@organisation.organisation_type}"
+    return
   end
 
   # This bulk_modify method is a bulk create, update and delete method.
@@ -49,13 +39,9 @@ class LocationsController < ApplicationController
         @locations = locations.map do |name|
           @assessment.locations.new(name: name)
         end
-        if @organisation.organisation_type == 'school'
-          render 'new_school'
-          return
-        else
-          render 'new_business'
-          return
-        end
+
+        render "new_#{@organisation.organisation_type}"
+        return
       end
 
       @locations = locations.map do |name|
