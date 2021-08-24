@@ -206,7 +206,7 @@ RSpec.describe 'Signup', type: :feature do
     end
   end
 
-  context 'as a school' do
+  context 'as a school', js: true do
     before do
       create :survey, :employee, :school
       create :survey, :representative, :school
@@ -235,7 +235,7 @@ RSpec.describe 'Signup', type: :feature do
         visit_in_email 'Confirm my account'
       end
 
-      it 'accepts payment through stripe Checkout portal', js: true do
+      it 'accepts payment through stripe Checkout portal' do
         visit new_payment_path
         expect(page).to have_css("#ProductSummary-totalAmount", text: "£#{Rails.configuration.fixed_school_price / 100}", wait: 15 )
         expect(page).to have_content(email)
@@ -244,7 +244,7 @@ RSpec.describe 'Signup', type: :feature do
         expect(page).to have_content('Upgrade your security')
       end
 
-      context 'with payment made and 2FA set up', js: true do
+      context 'with payment made and 2FA set up' do
         before do
           mock_stripe_checkout
           otp_secret = page.find('#otp_secret', visible: false).value
@@ -262,7 +262,7 @@ RSpec.describe 'Signup', type: :feature do
     end
   end
 
-  context 'as a Multi Trust Academy school' do
+  context 'as a Multi Trust Academy school', js: true do
     let!(:number_of_trusts) { 2 }
     let!(:expected_school_price){
       sprintf(
@@ -302,7 +302,7 @@ RSpec.describe 'Signup', type: :feature do
         visit_in_email 'Confirm my account'
       end
 
-      it 'accepts payment through stripe Checkout portal', js: true do
+      it 'accepts payment through stripe Checkout portal' do
         visit new_payment_path
         expect(page).to have_css("#ProductSummary-totalAmount", text: "£#{expected_school_price}", wait: 15 )
         expect(page).to have_content(email)
@@ -311,7 +311,7 @@ RSpec.describe 'Signup', type: :feature do
         expect(page).to have_content('Upgrade your security')
       end
 
-      context 'with payment made and 2FA set up', js: true do
+      context 'with payment made and 2FA set up' do
         before do
           mock_stripe_checkout
           otp_secret = page.find('#otp_secret', visible: false).value
