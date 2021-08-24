@@ -7,7 +7,6 @@ class AssessmentsController < ApplicationController
   before_action :find_organisation_and_assessment
   before_action :ensure_assessment_is_paid!
   before_action :check_otp_secrets_setup!, only: [:edit, :show]
-  before_action :move_to_next_path?, only: :edit
 
   def edit
     # TODO: at some point, we might mark assessments as complete so that users
@@ -175,13 +174,6 @@ class AssessmentsController < ApplicationController
       new_department_path
     else
       assessment_path(@assessment)
-    end
-  end
-
-  def move_to_next_path?
-    if @organisation.school_type ==  "multi_academy_trust"
-      @organisation.update!(has_locations: true, has_departments: false)
-      redirect_to new_location_path and return
     end
   end
 end
