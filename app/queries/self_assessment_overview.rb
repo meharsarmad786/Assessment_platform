@@ -2,25 +2,28 @@
 # assessments. Takes in a set of self assessments (as an
 # ActiveRecord::Relation).
 class SelfAssessmentOverview
-
   def initialize(self_assessments, assessment)
     @self_assessments = self_assessments
     @assessment = assessment
 
-    # Precalculate a matrix of <location, question> tuples for this
-    # self assessment. It's our biggest cause of N+1.
-    #
-    # Ideally you'd pass these in as they were already calculated somewhere
-    # but I'm hotfixing this and two queries is better than 200.
+    # TODO: Refactor this, as there's bound to be an easier way, I'm just
+    # tweaking what's already here.
     locations = @assessment.locations
+      .joins(:self_assessment_submission)
+      .joins("INNER JOIN self_assessments ON submissions.result_id = self_assessments.id")
+      .where(self_assessments: { id: @self_assessments })
     Rails.logger.info "Preloading <location, question, chosen_option> tuples..."
-    @location_questions = locations.each_with_object({}) do |location, lacc|
-      values = ProgressValue.
-        includes(:answer => [:submission, :question]).
-        where(submissions: {id: location.self_assessment_submission})
+    @question_answers = locations.each_with_object({}) do |location, lacc|
+      values = ProgressValue
+        .includes(answer: [:submission, :question])
+        .where(submissions: { id: location.self_assessment_submission })
 
-      lacc[location.id] = values.each_with_object({}) do |value, qacc|
-        qacc[value.answer.question.id] = value.chosen_option
+      values.each do |value|
+        question = value.answer.question
+
+        lacc[question.id] ||= {}
+        lacc[question.id][value.chosen_option] ||= []
+        lacc[question.id][value.chosen_option].push location
       end
     end
   end
@@ -28,10 +31,11 @@ class SelfAssessmentOverview
   # Number of people that answered `chosen_option` for a question
   # in `section`.
   def overall_score_for(section, chosen_option)
-    # We know they're progress values. Wider question / TODO when
-    # we have tickboxes for questions too. Probably just makes this
-    # more complicated.
-    value_join_clause = 'INNER JOIN progress_values ON answers.answer_value_id = progress_values.id'
+    value_join_clause = <<~SQL.squish
+      INNER JOIN progress_values ON 
+        answers.answer_value_id = progress_values.id 
+        AND answers.answer_value_type = 'ProgressValue'
+    SQL
     Answer.
       joins(:submission, :question).
       joins(value_join_clause).
@@ -54,11 +58,13 @@ class SelfAssessmentOverview
         JOIN sections ON sections.id = questions.section_id
         JOIN surveys ON sections.survey_id = surveys.id
         JOIN submissions ON answers.submission_id = submissions.id
+        JOIN self_assessments ON self_assessments.id = submissions.result_id
       WHERE submissions.assessment_id = #{@assessment.id}
         AND questions.important IS TRUE
         AND sections.id = #{section.id}
         AND surveys.respondent_type = 1
         AND progress_values.chosen_option = (CASE WHEN questions.reverse_score IS TRUE THEN 0 ELSE 2 END)
+        AND self_assessments.id IN (#{@self_assessments.pluck('id').join(', ')})
     SQL
 
     ActiveRecord::Base.connection.exec_query(query).length
@@ -105,49 +111,14 @@ class SelfAssessmentOverview
     flagged_submissions.map(&:location)
   end
 
-  # Takes a self assessment question and a location and returns the selected
-  # option.
-  #
-  # This used to do a simple find, so I'm not doing any error checking
-  def question_response_for_location(location, question)
-    @location_questions[location.id][question.id]
+  # Returns the chosen options given to a question, in a nice order, missing
+  # out ones that no one answered. Used to construct the breakdown of answers.
+  def answers_for(question)
+    answers_given = @question_answers[question.id].keys
+    %w(yes in_progress no dont_know).select { |chosen_option| answers_given.include? chosen_option }
   end
 
-  # Takes a **Employee** Section and returns the combined score for
-  # the equivalent **Representative** section.
-  #
-  # Must have a matching numbered section
-  def combined_score_for(employee_section)
-    # Find correct Self-assessment Section
-    representative_section = Section
-      .where(survey: @assessment.representative_survey)
-      .find_by(number: employee_section.number)
-
-    return nil unless representative_section
-
-    # Calculate the scores for each response option
-    scores = Hash.new
-    ProgressValue.chosen_options.each do | enum_key, enum_value |
-      scores[enum_key.to_sym] = overall_score_for(representative_section, enum_value)
-    end
-
-    # Return the combined value.
-    case scores.values.sum
-    when scores[:yes]
-      # all responses were :yes
-      return :yes
-    when scores[:no]
-      # all responses were :no
-      return :no
-    when scores[:dont_know]
-      # all responses were :dont_know
-      return :dont_know
-    when scores[:dont_know] + scores[:no]
-      # for a mix of :dont_know and :no
-      return :no
-    else
-      # otherwise return :in_progress
-      return :in_progress
-    end
+  def locations_that_answered(question, chosen_option)
+    @question_answers[question.id][chosen_option]
   end
 end

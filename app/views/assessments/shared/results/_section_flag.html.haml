@@ -1,9 +1,7 @@
 - if count > 0
   %div{ data: { controller: 'tooltip' } }
-    .flex
-      .test-flag.rounded-full.text-white.py-2px.px-5px.flex.items-center.ml-1{ class: "bg-red", data: { target: 'tooltip.trigger', action: 'mouseenter->tooltip#show click->tooltip#show mouseleave->tooltip#hide' } }
-        = inline_svg_tag('icons/flag.svg', class: 'inline w-4 md:w-4')
-        %span.font-number.font-medium.text-xs.md:text-sm.mx-px= count
-    .tooltip-content.hidden.font-normal{ data: { target: 'tooltip.content' } }
-      .tooltip-arrow{"data-popper-arrow" => 'true'}
-      This is something you should look at now
+    = render 'assessments/shared/results/important_flag', count: count
+    = render 'assessments/shared/results/flag_tooltip' do
+      In section #{number}, you have
+      %span.text-orange-dark= pluralize(count, 'important area')
+      where you’ve had a significant negative response
