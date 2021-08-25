@@ -2,7 +2,7 @@
   = render 'assessments/business_signup_header', current_step: 3
 
   .text-lg.md:text-xl.lg:text-2xl.font-semibold.leading-tight.lg:mx-12.mb-4.md:mb-8
-    First let's add the different branches or office locations that you'd like to be able to view separately in your results.
+    = t("location.#{@organisation.organisation_type.downcase}_info")
 
   = form_with url: bulk_modify_locations_url, method: 'post', data: {turbo: false}, class: ''  do |form|
     %div{data: {controller: "dynamic-fields"}}

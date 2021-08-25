@@ -9,14 +9,14 @@ class LocationsController < ApplicationController
   def new
     @locations = @assessment.locations
 
-    render "new_#{@organisation.organisation_type}"
+    render "new_business"
     return
   end
 
   def edit
     @locations = @assessment.locations
 
-    render "new_#{@organisation.organisation_type}"
+    render "new_business"
     return
   end
 

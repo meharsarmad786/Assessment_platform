@@ -3,7 +3,7 @@ en:
     banner_title:
       desktop: You are in Admin mode.
       mobile: Admin
-    impersonating_message: 
+    impersonating_message:
       desktop: "You (%{admin}) are signed in as %{user}"
       mobile: "Impersonating %{user}"
     stop_impersonating_user:
@@ -26,12 +26,12 @@ en:
         deleted: "Question deleted"
       progress_questions:
         create:
-          created: "Question created" 
+          created: "Question created"
         update:
           updated: "Question updated"
       tick_questions:
         create:
-          created: "Question created" 
+          created: "Question created"
         update:
           updated: "Question updated"
 
@@ -166,6 +166,9 @@ en:
           school: Why has this educational organisation signed up to the GEC?
         website: What is your setting's website address?
   location:
+    business_info: First let's add the different branches or office locations that you'd like to be able to view separately in your results.
+    school_info: Let's add the different settings that you'd like to be able to view separately in your results.
+    thing: hello this is thing
     self_assessment_status:
       in_progress: in progress
       submitted: submitted
