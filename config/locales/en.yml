@@ -40,8 +40,16 @@ en:
       organisation:
         cluster_chain_or_mat: Cluster, chain of organisations or MAT
         urn: URN
+        owner_is_senior: "Responsiblity for GEC commitments:"
       question:
         help: Help text
+    errors:
+      models:
+        organisation:
+          attributes:
+            owner_is_senior:
+              inclusion: "Please accept responsiblity for GEC commitments"
+
 
   assessment:
     shared:

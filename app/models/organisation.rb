@@ -14,7 +14,8 @@ class Organisation < ApplicationRecord
 
   validates :name, presence: true
   validates :industry, presence: true, allow_nil: true
-  validates :reason_for_signup, :educational_setting_type, :urn, :website, :cluster_chain_or_mat, presence: true, allow_nil: true
+  validates :reason_for_signup, :educational_setting_type, :urn, :website, :cluster_chain_or_mat, :student_body_makeup, :reason_for_signup, :represented_organisation, presence: true, allow_nil: true
+  validates :owner_is_senior, inclusion: { in: [ true, nil ] }
 
   validates :permitted_domains, presence: true
 
@@ -49,10 +50,9 @@ class Organisation < ApplicationRecord
       [industry, reason_for_signup].all?(&:present?)
     when 'school'
       [
-        urn, educational_setting_type, website,
-        cluster_chain_or_mat, student_body_makeup,
-        reason_for_signup, owner_is_senior, represented_organisation
-      ].all?(&:present?)
+        urn, educational_setting_type, website, cluster_chain_or_mat,
+        student_body_makeup, reason_for_signup, represented_organisation
+      ].all?(&:present?) && !!owner_is_senior
     end
   end
 
