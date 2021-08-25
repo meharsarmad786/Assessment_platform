@@ -5,7 +5,7 @@
     = t("location.#{@organisation.organisation_type.downcase}_info")
 
   = form_with url: bulk_modify_locations_url, method: 'post', data: {turbo: false}, class: ''  do |form|
-    %div{data: {controller: "dynamic-fields"}}
+    %div{data: {controller: "dynamic-fields", dynamic_fields_max_value: @assessment.num_of_schools, dynamic_fields_school_type_value: @organisation.school_type }}
       %template{data: {target: "dynamic-fields.fieldInputTemplate"}}
         = render 'application/dynamic_field', field_type: 'location', placeholder: t("location.#{@organisation.organisation_type.downcase}_placeholder")
       - @locations.each do |location|
@@ -18,6 +18,8 @@
           Add
           = inline_svg_tag "icons/plus-symbol.svg", class: "object-scale-down h-5 inline fill-current text-white"
         %br
+        .text-sm.hidden.text-red.leading-tight{ data: {target: 'dynamic-fields.maxLocationsReached'}}
+          Max number of settings reached.
 
     = button_tag type: 'submit', class: "button green px-8 mt-12 text-base" do
       Continue
