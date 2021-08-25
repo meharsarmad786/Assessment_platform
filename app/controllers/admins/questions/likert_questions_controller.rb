@@ -3,8 +3,8 @@
 module Admins
   module Questions
     class LikertQuestionsController < Admins::BaseController
-      before_action :load_section, :load_survey,
-        :load_response_types_for_select
+      before_action :load_section, :load_survey, :load_response_types_for_select
+      include Admins::HasParentQuestion
 
       def new
         # The user can pick between likert & likert+na, but we'll start it
@@ -14,8 +14,14 @@ module Admins
           # Most likert questions have comments
           has_comments: true
         )
-        # Pick a default question number for new questions.
-        @question.number = (@section.questions.maximum(:number) || 0) + 1
+
+        if @parent_question
+          @question.parent_question = @parent_question
+          @question.required = false
+          @question.number = (@parent_question.child_questions.maximum(:number) || 0) + 1
+        else
+          @question.number = (@section.questions.maximum(:number) || 0) + 1
+        end
       end
 
       def edit
@@ -27,6 +33,11 @@ module Admins
         # `response_type` to be something other than likert/likert + na, but we
         # trust our admins for now.
         @question = @section.questions.new question_params
+        if params[:question][:parent_question_id]
+          parent_question = @section.questions.find params[:question][:parent_question_id]
+          @question.required = false
+          @question.parent_question = parent_question
+        end
 
         if @question.save
           flash[:notice] = t(".created")

@@ -1,16 +1,16 @@
 .bg-grey-main-bg.mx-2.md:mx-0
-  .py-3.pl-9.md:pl-6.pr-4.md:pr-8{ data: { target: 'results.question', 'question-number': "#{section.number}.#{question.number}" }, id: "test-question-#{question.id}" }
+  .py-3.pl-9.md:pl-6.pr-4.md:pr-8{ data: { target: 'results.question', 'question-number': question.number_as_text }, id: "test-question-#{question.id}" }
     -# Header
     .flex.justify-between.items-center.flex-wrap.lg:flex-nowrap
       .flex.justify-start.items-center.w-full.lg:w-auto
-        %button.js-test-reveal-question-details.transform.question-arrow.mr-5.flex-none{ title: "Expand question #{section.number}.#{question.number} score", data: {action: 'click->results#expandQuestionDetails', 'question-number': "#{section.number}.#{question.number}" } }
+        %button.js-test-reveal-question-details.transform.question-arrow.mr-5.flex-none{ title: "Expand question #{question.number_as_text} score", data: {action: 'click->results#expandQuestionDetails', 'question-number': question.number_as_text } }
           = inline_svg_tag('icons/chevron.svg', class: 'fill-current text-grey-2 w-3 md:w-4')
 
         .hidden
           = inline_svg_tag('icons/star-empty.svg', class: 'h-4 mr-5 flex-none')
 
         .w-16.tracking-wider.text-grey-2.font-normal.text-xs.md:text-lg.flex-none
-          = render 'assessments/shared/results/question_number', section_number: section.number, question: question
+          = question.number_as_text
 
         .text-xs.md:text-base.md:mr-8.text-grey-cta
           = question.title
