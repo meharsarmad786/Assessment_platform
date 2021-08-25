@@ -8,16 +8,12 @@ class LocationsController < ApplicationController
 
   def new
     @locations = @assessment.locations
-
-    render "new_business"
-    return
   end
 
   def edit
     @locations = @assessment.locations
 
-    render "new_business"
-    return
+    render "new"
   end
 
   # This bulk_modify method is a bulk create, update and delete method.
