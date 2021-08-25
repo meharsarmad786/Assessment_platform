@@ -16,6 +16,7 @@ class Question < ApplicationRecord
 
   scope :required, -> { where(required: true) }
   scope :not_required, -> { where(required: false) }
+  scope :roots, -> { where(parent_question: nil) }
 
   # For editing
   def options_as_string
@@ -32,5 +33,13 @@ class Question < ApplicationRecord
 
   def is_progress?
     response_type.to_sym == :progress
+  end
+
+  def number_as_text
+    if parent_question
+      parent_question.number_as_text + ".#{number}"
+    else
+      "#{section.number}.#{number}"
+    end
   end
 end

@@ -42,6 +42,8 @@ class ProcessAssessmentWorker
     #    answer_value_chosen_option is a jsonb object of tickbox options
     #    and the percentage they were chosen.
     #
+    # 4. _Finally_, tack on the comments to the aggregated percentages.
+    #
     # It's pretty long, but only really because of the amount of points we
     # group by. There's one piece of weirdness, and that's the
     # sum(total)/count(*) to give num_of_responses. This is my weird workaround
@@ -125,6 +127,29 @@ class ProcessAssessmentWorker
             assessment_id, question_id, option, location_id, department_id,
             gender, sex, ethnic_group, sexuality, religion, parental_status,
             disability, belief_in_equal_opportunities
+        ),
+        aggregated_percentages AS (
+          SELECT
+            assessment_id,
+            percentages.question_id,
+            jsonb_object_agg(option, value) AS answer_value_chosen_option,
+            location_id,
+            department_id,
+            gender,
+            sex,
+            ethnic_group,
+            sexuality,
+            religion,
+            parental_status,
+            disability,
+            belief_in_equal_opportunities,
+            sum(total) / count(*) AS num_of_responses
+          FROM
+            percentages
+          GROUP BY
+            assessment_id, percentages.question_id, location_id, department_id,
+            gender, sex, ethnic_group, sexuality, religion, parental_status,
+            disability, belief_in_equal_opportunities
         )
       INSERT INTO aggregated_answers (
         assessment_id, question_id, answer_value_chosen_option, location_id,
@@ -133,27 +158,13 @@ class ProcessAssessmentWorker
         num_of_responses, comments
       )
       SELECT
-        assessment_id,
-        percentages.question_id,
-        jsonb_object_agg(option, value) AS answer_value_chosen_option,
-        location_id,
-        department_id,
-        gender,
-        sex,
-        ethnic_group,
-        sexuality,
-        religion,
-        parental_status,
-        disability,
-        belief_in_equal_opportunities,
-        sum(total) / count(*) AS num_of_responses,
-        (SELECT array_agg(comment) FROM comments WHERE comments.question_id = percentages.question_id) AS comments
-      FROM
-        percentages
-      GROUP BY
-        assessment_id, percentages.question_id, location_id, department_id,
-        gender, sex, ethnic_group, sexuality, religion, parental_status,
-        disability, belief_in_equal_opportunities
+        aggregated_percentages.*,
+        (
+          SELECT array_agg(comments.comment)
+          FROM comments
+          WHERE question_id = aggregated_percentages.question_id
+        ) AS comments
+      FROM aggregated_percentages
     SQL
 
     ActiveRecord::Base.connection.execute(query)
