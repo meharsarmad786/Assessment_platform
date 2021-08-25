@@ -1,13 +1,9 @@
 - child_questions.order(number: :asc).each do |question|
   - case question.response_type
-  - when 'likert'
+  - when 'likert', 'likert_na'
     = render 'likert_question', question: question, section: section
-  - when 'likert_na'
-    = render 'likert_na_question', question: question, section: section
   - when 'tick'
-    -# For now, we have to simulate grouping up tickbox questions even though 
-       it's probably not a thing for child questions .This will become simpler
-       with the new designs, where we stop doing this grouping.
     = render 'assessments/shared/results/tick_questions',
-             questions: [question],
+             questions: question,
+             section: @section,
              table: TickboxPivotTable.new(@aggregated_answers.where(question: question))
