@@ -7,11 +7,11 @@
   = form_with url: bulk_modify_locations_url, method: 'post', data: {turbo: false}, class: ''  do |form|
     %div{data: {controller: "dynamic-fields"}}
       %template{data: {target: "dynamic-fields.fieldInputTemplate"}}
-        = render 'application/dynamic_field', field_type: 'location', placeholder: 'London'
+        = render 'application/dynamic_field', field_type: 'location', placeholder: t("location.#{@organisation.organisation_type.downcase}_placeholder")
       - @locations.each do |location|
-        = render 'application/dynamic_field', field_type: 'location', record: location, placeholder: 'London'
+        = render 'application/dynamic_field', field_type: 'location', record: location, placeholder: t("location.#{@organisation.organisation_type.downcase}_placeholder")
       - if @locations.empty?
-        = render 'application/dynamic_field', field_type: 'location', placeholder: 'London'
+        = render 'application/dynamic_field', field_type: 'location', placeholder: t("location.#{@organisation.organisation_type.downcase}_placeholder")
 
       %div{data: {target: 'dynamic-fields.newField'}}
         = link_to "#", data: {action: "dynamic-fields#addField"}, class: 'button rounded-xmd bg-grey-signup-steps-text px-4 mt-2 text-base text-white' do

@@ -168,7 +168,8 @@ en:
   location:
     business_info: First let's add the different branches or office locations that you'd like to be able to view separately in your results.
     school_info: Let's add the different settings that you'd like to be able to view separately in your results.
-    thing: hello this is thing
+    business_placeholder: London
+    school_placeholder: Setting name
     self_assessment_status:
       in_progress: in progress
       submitted: submitted
