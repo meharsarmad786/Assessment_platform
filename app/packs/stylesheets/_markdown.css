@@ -1,5 +1,5 @@
-// Some basic styles for rendering markdown.
-// Adapted from https://github.com/tailwindcss/docs/issues/409
+/* Some basic styles for rendering markdown.
+   Adapted from https://github.com/tailwindcss/docs/issues/409 */
 .markdown {
   @apply leading-snug;
   & > * + *,  & li + li, & li > p + p {
@@ -34,7 +34,7 @@
       @apply mt-0;
     }
   }
-  // Custom green bullet points
+  /* Custom green bullet points */
   & ul li::before {
     content: "\2022";
     @apply text-green text-xl font-black pr-2 leading-4;

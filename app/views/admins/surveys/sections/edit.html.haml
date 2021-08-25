@@ -2,11 +2,5 @@
   %h1.title.text-xl.md:text-2xl.lg:text-3xl Edit #{@section.title}
   .bg-white.border.rounded-lg.p-5
 
-    - if @survey.errors.any?
-      %p.text-red.text-xl There was an issue saving the survey
-      %ul 
-        - @survey.errors.each do |e|
-          %li.text-red= e.full_message
-
     = form_with url: admins_survey_section_path(@survey, @section), model: @section, method: :patch, data: { turbo: false } do |f|
       = render 'form', f: f

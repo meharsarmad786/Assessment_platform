@@ -129,7 +129,17 @@ Rails.application.routes.draw do
     resources :surveys, only: [:index, :new, :edit, :create, :update, :show] do
       resources :sections, only: [:new, :create, :edit, :update], module: 'surveys'
     end
+    # Re-open a sections resource for nesting
+    resources :sections, only: [] do
+      scope module: :questions, except: [:index, :show, :destroy] do
+        resources :progress_questions
+        resources :tick_questions
+        resources :likert_questions
+      end
+    end
     resources :active_surveys, only: [:index]
+    # Destroy is the same for all question types
+    resources :questions, only: [:destroy]
   end
 
   devise_scope :admin do

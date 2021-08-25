@@ -1,9 +1,7 @@
 # All new assessments should be created with the Active Survey
 # Surveys can only be set to active when not marked as draft
 class Admins::ActiveSurveysController < Admins::BaseController
-  before_action :authenticate_admin!, :authenticate_with_otp!, :set_active_surveys
-
-  layout "admins"
+  before_action :set_active_surveys
 
   # GET /admins/active_surveys
   # Index contains a form with the active surveys pre-selected in dropdowns

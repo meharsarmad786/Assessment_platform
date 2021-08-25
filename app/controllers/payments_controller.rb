@@ -39,6 +39,7 @@ class PaymentsController < ApplicationController
       line_items: [ line_item ],
       mode: 'payment',
       customer_email: current_user.email,
+      allow_promotion_codes: true,
       success_url: success_payments_url,
       cancel_url: root_url,
     )

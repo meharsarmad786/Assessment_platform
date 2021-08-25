@@ -29,23 +29,25 @@ module ApplicationHelper
     ]
   end
 
+  DATO_COLOUR_MAP = {
+    "dark blue" => { text: "text-blue-dark-sky", background: "bg-blue-dark-sky" },
+    "light blue" => { text: "text-blue-light-pastel", background: "bg-blue-light-pastel" },
+    "purple" => { text: "text-purple-dark", background: "bg-purple-dark" },
+    "yellow" => { text: "text-yellow-dark", background: "bg-yellow-dark" },
+    "orange" => { text: "text-orange-dark", background: "bg-orange-dark" },
+    "red" => { text: "text-red", background: "bg-red" },
+    "white" => { text: "text-white", background: "bg-white" },
+    "pink" => { text: "text-pink", background: "bg-pink" },
+    "black" => { text: "text-black", background: "bg-black" },
+    "green" => { text: "text-green", background: "bg-green" }
+  }
+
   # Takes a colour from a Dato resource and returns the matching Tailwind theme
   # colour so that it can be used for backgrounds & text.
-  def theme_colour_from_dato(dato_colour)
-    case dato_colour
-    when 'dark blue'
-      'blue-dark-sky'
-    when 'light blue'
-      'blue-light-pastel'
-    when 'purple'
-      'purple-dark'
-    when 'yellow'
-      'yellow-dark'
-    when 'orange'
-      'orange-dark'
-    else
-      dato_colour
-    end
+  def theme_colour_from_dato(dato_colour, type)
+    colour_map = DATO_COLOUR_MAP[dato_colour]
+    return "" unless colour_map
+    colour_map[type]
   end
 
   def markdown(text)

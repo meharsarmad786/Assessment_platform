@@ -17,5 +17,4 @@
           %td.p-1= survey.organisation_type.capitalize + " " + survey.respondent_type
           %td.p-1= survey.draft ? "Draft" : ""
           %td.p-1.flex.justify-end
-            .button.bg-green.text-white
-              = link_to 'View', admins_survey_path(survey)
+            = link_to 'View', admins_survey_path(survey), class: 'button green'

@@ -8,12 +8,19 @@ class Question < ApplicationRecord
 
   enum response_type: { likert: 0, progress: 1, tick: 2, likert_na: 3 }
 
+  validates :title, :number, presence: true
+  validates_uniqueness_of :number, scope: [:section, :parent_question]
+
   # Tickbox questions must have a set of options
   validates_presence_of :options, if: :tick?
 
   scope :required, -> { where(required: true) }
   scope :not_required, -> { where(required: false) }
 
+  # For editing
+  def options_as_string
+    options&.join("\n")
+  end
 
   def has_recommended_resources?
     [resource_one, resource_two, resource_three].any?(&:present?)
