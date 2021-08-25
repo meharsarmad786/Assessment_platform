@@ -1,4 +1,4 @@
-.mobile-navigation.fixed.lg:hidden.w-72.bg-gray-cta.h-screen.right-0.top-0.z-20.text-white.transform.transform-gpu.translate-x-full.transition-transform{data: {mobile_navigation_target: 'menu'}}
+.mobile-navigation.fixed.lg:hidden.w-72.bg-grey-cta.h-screen.right-0.top-0.z-20.text-white.transform.transform-gpu.translate-x-full.transition-transform{data: {mobile_navigation_target: 'menu'}}
   -# Background image
   .opacity-5.absolute.bottom-2.w-full
     = inline_svg_tag 'mobile-background.svg', class: 'w-full'
@@ -15,7 +15,7 @@
       -# Hidden whilst we don't have an action plan
       =# render 'application/mobile_link', text: 'Action Plan', path: '#'
     - if @show_training_hub_link
-      = render 'application/mobile_link', text: 'Training Hub', path: resources_path
+      = render 'application/mobile_link', text: 'Training Hub', path: resources_path, link_to_args: {target: '_blank'}
 
     - if user_signed_in?
       = render 'application/mobile_link', text: 'Your account', path: edit_user_registration_path

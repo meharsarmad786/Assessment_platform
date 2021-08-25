@@ -13,7 +13,7 @@
         -# Hidden whilst we don't have an action plan.
         =# render 'application/header_link', text: 'Action Plan', path: '#'
       - if @show_training_hub_link
-        = render 'application/header_link', text: 'Training Hub', path: resources_path
+        = render 'application/header_link', text: 'Training Hub', path: resources_path, link_to_args: {target: '_blank'}
 
     -# Desktop RHS icons
     .hidden.lg:flex.gap-6.my-5.items-center

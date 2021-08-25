@@ -107,7 +107,7 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
           expect(page).to have_content 'Your Self Assessment is finished'
           expect(page).to have_content 'Take a detailed look at your results'
 
-          click_on "Expand section #{question.section.number} questions"
+          click_on "Expand section #{question.section.number} question scores"
 
           expect(page).to have_text(question.title)
 
@@ -121,14 +121,14 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
           # Find the score area for this question
           question_area = page.find(
             :css,
-            "#test-question-#{question.id} .test-scores"
+            "#test-question-#{question.id}"
           )
 
           # And look for that score. This test relies on there being at least
           # one 'YES' answer, because if there are none we don't show the number
           # in the score circle.
           within(question_area) do
-            section_score = find(:css, ".border-green-score")
+            section_score = find(:css, ".text-green-score")
             expect(section_score).to have_text(answer_count)
           end
         end
@@ -136,6 +136,8 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
         context 'with a recommended resource for a question' do
           let(:resource_title) { 'TEST Dashboard - Business resource' }
           let(:resource_id) { '6402214' }
+          let(:section_number) { question.section.number }
+          let(:question_number) { question.number }
 
           before do
             answer.question.update(resource_one: resource_id)
@@ -143,8 +145,8 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
 
           it 'can view recommended resources for a question', js: true do
             click_link 'View full results'
-            find('.js-test-reveal-questions').click
-            find('.js-test-reveal-question-details').click
+            click_on "Expand section #{section_number} question scores"
+            click_on "Expand question #{section_number}.#{question_number} score"
             expect(page).to have_content resource_title
           end
 
@@ -168,8 +170,8 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
 
             it 'can view recommended resources for a question', js: true do
               click_link 'View full results'
-              find('.js-test-reveal-questions').click
-              find('.js-test-reveal-question-details').click
+              click_on "Expand section #{section_number} question scores"
+              click_on "Expand question #{section_number}.#{question_number} score"
               expect(page).to have_content resource_title
             end
           end
@@ -184,35 +186,6 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
           it 'shows a flag' do
             click_link 'View full results'
             expect(page).to have_css('.test-flag')
-          end
-        end
-
-        context 'with location reps and a do now question' do
-          let!(:locations) { FactoryBot.create_list :location, 2, assessment: assessment }
-          let!(:rep) { create :user, name: FFaker::Name.name }
-          let!(:answer_2) { create(:answer, :progress, question: answer.question) }
-
-          before do
-            # Set the two reps
-            locations.first.update(representative: user)
-            locations.second.update(representative: rep)
-            answer.submission.update(location: locations.first)
-            answer_2.submission.update(location: locations.second, submitted_at: Time.now, assessment: assessment)
-            answer_2.answer_value.update!(chosen_option: :yes)
-            answer.question.update!(important: true)
-            answer.answer_value.update!(chosen_option: :no)
-          end
-
-          it 'has a tooltip showing the location that gave a bad answer', js: true do
-            visit '/'
-            click_link 'View full results'
-            find('.js-test-reveal-questions').click
-            within "#test-question-#{answer.question.id}" do
-              location = locations.first.name
-              expect(page).to_not have_text(location)
-              find("[data-target='tooltip.trigger']").click
-              expect(page).to have_text(location)
-            end
           end
         end
       end

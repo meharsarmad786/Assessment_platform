@@ -1,1 +1,6 @@
-.absolute.right-0.rounded-full.h-full.border-solid{ class: "border-#{colour}-score bg-gradient-#{colour}", style: "width: #{width}%"}
+.absolute.flex.flex-col.right-0.h-full{style: "width: #{width}%", class: "#{ColourBar::CLASS_MAP[colour][:text]}"}
+  .antialiased{class: (colour == 'red' ? 'w-full text-right' : nil)}
+    %span.text-sm>< #{score.round}
+    %span.text-xs>< %
+  %div.rounded-sm.flex-1{class: "#{ColourBar::CLASS_MAP[colour][:bg]}"}
+

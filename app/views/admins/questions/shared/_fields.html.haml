@@ -1,10 +1,19 @@
+-if f.object.parent_question.present?
+  = f.hidden_field :parent_question_id
+
 .field
   = f.label :title, class: 'form-label'
   = f.text_area :title, required: true, class: 'form-field'
 
 .field
   = f.label :number, class: 'form-label'
-  = f.number_field :number, required: true, class: 'form-field'
+  - if f.object.parent_question.present?
+    .flex.justify-start.items-center.gap-x-1
+      %div
+        #{f.object.parent_question.section.number}.#{f.object.parent_question.number}.
+      = f.number_field :number, required: true, class: 'form-field'
+  - else
+    = f.number_field :number, required: true, class: 'form-field'
 
 .field
   = f.label :help, class: 'form-label'
