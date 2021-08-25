@@ -5,43 +5,4 @@
     How much will membership cost?
 
 .max-w-2xl.mx-auto
-  = form_with model: @assessment, url: create_renew_membership_path, class: 'text-sm md:text-base', data: {controller: 'membership-school-cost'}  do |form|
-    .mb-8.grid.sm:grid-cols-2
-      %label.checkbox{ :for => "multi_academy_trust" }
-        = form.check_box :multi_academy_trust, checked: @organisation.school_type == "multi_academy_trust", data: {target: 'membership-school-cost.multiAcademyTrust'}, :class => "checkbox mr-2"
-        Multi Academy Trust
-
-      .flex.flex-wrap.sm:justify-end
-        = form.number_field :num_of_schools, placeholder: "Number of schools",  data: {target: 'membership-school-cost.numberOfTrusts'}, class: "ml-5 rounded-xmd bg-white shadow-inner py-2 inline-block text-center font-number text-gray-500"
-
-        .text-sm.hidden.text-red{ data: {target: 'membership-school-cost.minNumOfTrustsMobile'}}
-          Number of trusts must be 1 or greater
-
-    .grid.md:grid-cols-2.gap-32.text-lg.font-semibold.mb-2.lg:mb-3.leading-tight
-      %div How many staff do you have at your setting (including support staff)? Please note in order to complete the staff assessment each member of staff will need an organisational email address.
-      .hidden.md:block The total cost for a year's membership will be:
-
-    .md:grid.md:grid-cols-3.md:gap-x-6.gap-y-2.text-2xl.md:text-4xl.md:px-12.mb-8
-      = hidden_field_tag :organisation_type, @organisation_type
-      = number_field_tag :num_of_respondents, nil, required: true, min: 1, placeholder: "e.g. 10", data: {target: 'membership-school-cost.numberOfEmployees'}, class: "rounded-xmd bg-white shadow-inner py-2 text-center font-number mb-3 md:mb-0 w-2/3 md:w-full"
-
-      .md:hidden.mb-2
-        .text-base.hidden.text-red.leading-tight{ data: {target: 'membership-school-cost.minNumOfEmployeesDesktop'}}
-          Number of employees must be 1 or greater
-      = link_to "#", data: {action: "membership-school-cost#calculateCost"}, class: 'button rounded-xmd bg-purple-dark px-4 text-base text-white mb-3 md:mb-0' do
-        .block.h-full.w-full.flex.items-center.justify-center.px-2.py-1.md:p-0
-          .my-auto
-            Calculate
-            = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
-      .text-lg.font-semibold.mx-4.md:hidden The total cost for a year's membership will be:
-      .rounded-xmd.bg-white.shadow-inner.py-2.inline-block.text-center.font-number.text-gray-500.my-2.md:my-0{ class: "w-2/3 md:w-full", data: {target: 'membership-school-cost.totalCost'}}
-        £
-      .hidden.md:block
-        .text-sm.hidden.text-red.leading-tight{ data: {target: 'membership-school-cost.minNumOfEmployeesMobile'}}
-          Number of employees must be 1 or greater
-
-    = render 'whats_included'
-
-    = button_tag type: 'submit', disabled: true, data: {target: 'membership-school-cost.submitButton'}, class: "float-right button bg-grey-medium-bg text-white px-8 mt-12 text-base" do
-      Continue
-      = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
+  = render 'school_form', school_url: create_renew_membership_url, assessment: @assessment, organisation_type: @organisation.organisation_type, school_type: @organisation.school_type

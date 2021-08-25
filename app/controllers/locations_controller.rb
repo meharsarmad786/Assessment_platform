@@ -36,7 +36,7 @@ class LocationsController < ApplicationController
           @assessment.locations.new(name: name)
         end
 
-        render "new_#{@organisation.organisation_type}"
+        render "new"
         return
       end
 
