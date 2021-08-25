@@ -57,14 +57,23 @@ RSpec.describe 'Completing the organisation profile', type: :feature do
 
     it 'can submit my school information' do
       click_link 'Complete profile'
-      fill_in 'organisation_urn', with: '111111'
 
+      fill_in 'organisation_urn', with: '111111'
       select educational_setting_type, from: 'organisation_educational_setting_type'
       fill_in 'organisation_website', with: FFaker::Internet.http_url
       fill_in 'organisation_cluster_chain_or_mat', with: 'No'
+      check 'organisation_owner_is_senior'
+      fill_in 'organisation_represented_organisation', with: FFaker::Company.name
       choose 'organisation_student_body_makeup_mixed_sex'
-      fill_in 'assessment[gender_pay_gap]', with: gender_pay_gap
       fill_in 'organisation[reason_for_signup]', with: reason_for_signup
+
+      fill_in 'assessment[gender_pay_gap]', with: gender_pay_gap
+      fill_in 'assessment_age_phase', with: 'Key Stage 4'
+      fill_in 'assessment_students_on_role', with: rand(1000)
+      fill_in 'assessment_full_time_staff', with: rand(1000)
+      fill_in 'assessment_part_time_staff', with: rand(1000)
+      fill_in 'assessment_focusing_on_whole_setting', with: 'Yes'
+
       click_button 'Confirm'
       expect(page).to have_content 'Profile complete'
       expect(page).to_not have_link 'Complete profile'

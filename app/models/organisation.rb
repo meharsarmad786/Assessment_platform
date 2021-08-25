@@ -48,7 +48,11 @@ class Organisation < ApplicationRecord
     when 'business'
       [industry, reason_for_signup].all?(&:present?)
     when 'school'
-      [urn, educational_setting_type, website, cluster_chain_or_mat, student_body_makeup, reason_for_signup].all?(&:present?)
+      [
+        urn, educational_setting_type, website,
+        cluster_chain_or_mat, student_body_makeup,
+        reason_for_signup, owner_is_senior, represented_organisation
+      ].all?(&:present?)
     end
   end
 

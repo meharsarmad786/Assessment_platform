@@ -161,7 +161,18 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
                 educational_setting_type: EducationalSettingType.names.sample,
                 website: FFaker::Internet.http_url,
                 cluster_chain_or_mat: 'no',
-                student_body_makeup: :mixed_sex
+                student_body_makeup: :mixed_sex,
+                owner_is_senior: true,
+                represented_organisation: FFaker::Company.name
+              )
+              answer.submission.assessment.update(
+                age_phase: "'Key Stage 4'",
+                students_on_role: rand(1000),
+                full_time_staff: rand(1000),
+                part_time_staff: rand(1000),
+                cluster_is_using_gec: false,
+                existing_equalities_policy: false,
+                focusing_on_whole_setting: "Yes"
               )
               visit '/'
             end
