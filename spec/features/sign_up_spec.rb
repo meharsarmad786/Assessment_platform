@@ -277,7 +277,7 @@ RSpec.describe 'Signup', type: :feature do
       create :survey, :representative, :school
       visit '/'
       click_link 'Education membership'
-      check('multi_academy_trust', allow_label_click: true)
+      choose('Multi Academy Trust')
       fill_in 'num_of_schools', with: number_of_trusts
       fill_in 'num_of_respondents', with: 2
       click_link 'Calculate'
@@ -324,6 +324,74 @@ RSpec.describe 'Signup', type: :feature do
         it 'takes me straight to locations page' do
           expect(page).to have_content "Let's add the different settings that you'd like to be able to view separately in your results."
           expect(page).to have_content 2
+        end
+      end
+    end
+  end
+
+  context 'as an international school', js: true do
+    let!(:number_of_trusts) { 2 }
+    let!(:expected_school_price){
+      sprintf(
+        '%.2f',
+        PriceCalculator
+          .school_cost(number_of_trusts, "non_maintained_school")
+          .fdiv(100)
+      )
+    }
+    before do
+      create :survey, :employee, :school
+      create :survey, :representative, :school
+      visit '/'
+      click_link 'Education membership'
+      choose('Non-Maintained/International School')
+      fill_in 'num_of_schools', with: number_of_trusts
+      fill_in 'num_of_respondents', with: 25
+      click_link 'Calculate'
+      expect(page).to have_content '500'
+      click_button 'Continue'
+      expect(page).to have_content 'Great!'
+      fill_in 'organisation_name', with: FFaker::Education.school
+      fill_in 'user_email', with: email
+      fill_in 'user_password', with: password
+      fill_in 'user_password_confirmation', with: password
+      check('terms_and_privacy', allow_label_click: true)
+      expect { click_button 'Send confirmation' }.to change { AssessmentSurvey.count }.from(0).to(ActiveSurvey.school.count)
+    end
+
+    it 'shows the awaiting confirmation page' do
+      expect(page).to have_content 'A message with a confirmation link has been sent to your email address. Please follow the link to activate your account'
+      expect(current_path).to eq confirm_email_path
+    end
+
+    context 'having confirmed my email' do
+      before do
+        open_email(email)
+        visit_in_email 'Confirm my account'
+      end
+
+      it 'accepts payment through stripe Checkout portal' do
+        visit new_payment_path
+        expect(page).to have_css("#ProductSummary-totalAmount", text: "£#{expected_school_price}", wait: 15 )
+        expect(page).to have_content(email)
+        mock_stripe_checkout
+        expect(page).to have_content('Thank you for your payment', wait: 15)
+        expect(page).to have_content('Upgrade your security')
+      end
+
+      context 'with payment made and 2FA set up' do
+        before do
+          mock_stripe_checkout
+          otp_secret = page.find('#otp_secret', visible: false).value
+          totp = ROTP::TOTP.new(otp_secret)
+          otp = totp.now
+          fill_in :otp_attempt, with: otp
+          click_button 'Submit'
+        end
+
+        it 'takes me straight to locations page' do
+          expect(page).to have_content "Let's just check everything is correct"
+          expect(page).to have_content 25
         end
       end
     end
