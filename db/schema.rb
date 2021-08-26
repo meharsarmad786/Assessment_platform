@@ -271,7 +271,7 @@ ActiveRecord::Schema.define(version: 2021_08_26_073850) do
     t.integer "organisation_type", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.integer "demographics_version", null: false
+    t.integer "demographics_version"
   end
 
   create_table "tick_values", force: :cascade do |t|

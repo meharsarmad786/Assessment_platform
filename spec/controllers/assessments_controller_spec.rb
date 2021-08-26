@@ -68,7 +68,7 @@ RSpec.describe AssessmentsController do
     let!(:employee_assessment) {
       create(:employee_assessment, {
         gender: :man,
-        sex: :male,
+        sex: :man,
         ethnic_group: :white_british,
         sexuality: :heterosexual,
         religion: :christian,
@@ -92,7 +92,7 @@ RSpec.describe AssessmentsController do
         }
         employee_assessment.reload
       }.to change { employee_assessment.gender }.from('man').to(nil)
-        .and change { employee_assessment.sex }.from('male').to(nil)
+        .and change { employee_assessment.sex }.from('man').to(nil)
         .and change { employee_assessment.ethnic_group }.from('white_british').to(nil)
         .and change { employee_assessment.sexuality }.from('heterosexual').to(nil)
         .and change { employee_assessment.religion }.from('christian').to(nil)

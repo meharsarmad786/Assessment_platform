@@ -2,7 +2,6 @@ class AddDemographicsVersionToSurveys < ActiveRecord::Migration[6.1]
   def up
     add_column :surveys, :demographics_version, :integer
     Survey.update_all(demographics_version: :v1_2020)
-    change_column_null :surveys, :demographics_version, false
   end
 
   def down

@@ -11,4 +11,6 @@ class Survey < ApplicationRecord
   enum demographics_version: { v1_2020: 0, v1_2021: 1 }
 
   validates :name, :respondent_type, :organisation_type, presence: true
+  validates :demographics_version, presence: true,
+    if: Proc.new { |s| s.employee? }
 end

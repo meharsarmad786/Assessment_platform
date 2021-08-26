@@ -325,7 +325,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
       before do
         demographic_data = {
           gender: :woman,
-          sex: :female,
+          sex: :woman,
           ethnic_group: :white_british,
           sexuality: :heterosexual,
           religion: :christian,
@@ -341,9 +341,9 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
       it "can filter away the results", js: true do
         [['Gender', 'Man'],
-         ['Sex', 'Male'],
+         ['Sex', 'Man'],
          ['Ethnic Group', 'Chinese'],
-         ['Sexuality', 'LGBTQ+'],
+         ['Sexuality', 'LGBQ+'],
          ['Religion', 'Muslim'],
          ['Parental Status', 'Carer'],
          ['Disability', 'Yes'],
@@ -403,9 +403,9 @@ RSpec.describe 'Viewing employee results', type: :feature do
       # Set the employee genders
       employee_answer3.submission.result.update!({
         gender: :woman,
-        sex: :female,
+        sex: :woman,
         ethnic_group: :asian_chinese,
-        sexuality: :lgbtq,
+        sexuality: :lgbq,
         religion: :muslim,
         parental_status: :carer,
         disability: :yes,
@@ -413,7 +413,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
       })
       employee_answer4.submission.result.update!({
         gender: :man,
-        sex: :male,
+        sex: :man,
         ethnic_group: :white_british,
         sexuality: :heterosexual,
         religion: :christian,
@@ -480,9 +480,9 @@ RSpec.describe 'Viewing employee results', type: :feature do
       it_should_behave_like 'filterable', 'Location', 'London'
       it_should_behave_like 'filterable', 'Department', 'Sales'
       it_should_behave_like 'filterable', 'Gender', 'Woman'
-      it_should_behave_like 'filterable', 'Sex', 'Female'
+      it_should_behave_like 'filterable', 'Sex', 'Woman'
       it_should_behave_like 'filterable', 'Ethnic Group', 'Chinese'
-      it_should_behave_like 'filterable', 'Sexuality', 'LGBTQ+'
+      it_should_behave_like 'filterable', 'Sexuality', 'LGBQ+'
       it_should_behave_like 'filterable', 'Religion', 'Muslim'
       it_should_behave_like 'filterable', 'Parental Status', 'Carer'
       it_should_behave_like 'filterable', 'Disability', 'Yes'
@@ -568,9 +568,9 @@ RSpec.describe 'Viewing employee results', type: :feature do
         # Set the employee genders
         employee_answer3.submission.result.update!({
           gender: :woman,
-          sex: :female,
+          sex: :woman,
           ethnic_group: :asian_chinese,
-          sexuality: :lgbtq,
+          sexuality: :lgbq,
           religion: :muslim,
           parental_status: :carer,
           disability: :yes,
@@ -578,7 +578,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
         })
         employee_answer4.submission.result.update!({
           gender: :man,
-          sex: :male,
+          sex: :man,
           ethnic_group: :white_british,
           sexuality: :heterosexual,
           religion: :christian,
@@ -627,9 +627,9 @@ RSpec.describe 'Viewing employee results', type: :feature do
         it_should_behave_like 'filterable', 'Location', 'London'
         it_should_behave_like 'filterable', 'Department', 'Sales'
         it_should_behave_like 'filterable', 'Gender', 'Woman'
-        it_should_behave_like 'filterable', 'Sex', 'Female'
+        it_should_behave_like 'filterable', 'Sex', 'Woman'
         it_should_behave_like 'filterable', 'Ethnic Group', 'Chinese'
-        it_should_behave_like 'filterable', 'Sexuality', 'LGBTQ+'
+        it_should_behave_like 'filterable', 'Sexuality', 'LGBQ+'
         it_should_behave_like 'filterable', 'Religion', 'Muslim'
         it_should_behave_like 'filterable', 'Parental Status', 'Carer'
         it_should_behave_like 'filterable', 'Disability', 'Yes'

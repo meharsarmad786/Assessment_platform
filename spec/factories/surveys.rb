@@ -7,6 +7,7 @@ FactoryBot.define do
 
     trait :representative do
       respondent_type { :representative }
+      demographics_version { nil }
     end
 
     trait :employee do
