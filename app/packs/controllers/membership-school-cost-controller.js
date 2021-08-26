@@ -33,9 +33,6 @@ export default class extends Controller {
     }
 
     this._hideMinNumOfEmployeesMessage(numberOfEmployees, numberOfTrusts, multiAcademyTrust)
-    console.log("mat", multiAcademyTrust)
-    console.log("nms", nonMaintainedSchool)
-    console.log("schooltype", this._schoolType(multiAcademyTrust, nonMaintainedSchool))
     // Fetch the cost of the membership
     const params = { school_type: this._schoolType(multiAcademyTrust, nonMaintainedSchool), num_of_trusts: numberOfTrusts };
     const response = await fetch("/memberships/calculate_school_cost.json", {
