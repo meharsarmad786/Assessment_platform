@@ -49,14 +49,18 @@ class EmployeeAssessmentsController < ApplicationController
     redirect_to employee_assessment_section_path(employee_assessment, @section.number)
   end
 
-  def edit; end
+  # Fetchs the correct demographics for the survey.
+  def edit
+    @demographics_version = @assessment.employee_survey.demographics_version
+    @demographics = EmployeeAssessment.demographics_by_version(@demographics_version)
+  end
 
   # Updates the employee assessment with the employee's demographic details, as
   # as well as marking the submission as submitted.
   def update
     unless fields_all_present?
-      flash.now[:alert] = 'Please complete all the questions'
-      render :edit and return
+      flash[:alert] = 'Please complete all the questions'
+      redirect_to edit_employee_assessment_url and return
     end
 
     ActiveRecord::Base.transaction do
@@ -88,8 +92,14 @@ class EmployeeAssessmentsController < ApplicationController
   end
 
   def fields_all_present?
-    %w(sex gender sexuality ethnic_group religion parental_status disability
-    belief_in_equal_opportunities).all? {|param| employee_assessment_params[param].present? }
+    if @assessment.employee_survey.demographics_version == :v1_2020
+      fields = %w(sex gender sexuality ethnic_group religion
+        parental_status disability belief_in_equal_opportunities)
+    else
+      fields = %w(sex gender sexuality ethnic_group religion
+        parental_status disability)
+    end
+    fields.all? {|param| employee_assessment_params[param].present? }
   end
 
   def find_employee_assessment

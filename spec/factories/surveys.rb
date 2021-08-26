@@ -3,6 +3,7 @@ FactoryBot.define do
     name { FFaker::Company.name }
     respondent_type { :employee }
     organisation_type { :business }
+    demographics_version { :v1_2020 }
 
     trait :representative do
       respondent_type { :representative }

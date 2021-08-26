@@ -1,0 +1,41 @@
+.mb-7.lg:mb-10
+  = render 'field_label' do
+    Your sex:
+  - @demographics[:sexes].each do |key, value|
+    = render 'radio_button', form: form, field: :sex, value: key, label: t("employee_assessment.sex.#{key}.v1_2021", default: "employee_assessment.sex.#{key}".to_sym)
+
+.mb-7.lg:mb-10
+  = render 'field_label' do
+    Your gender:
+  - @demographics[:genders].each do |key, value|
+    = render 'radio_button', form: form, field: :gender, value: key, label:  t("employee_assessment.gender.#{key}.v1_2021", default: "employee_assessment.gender.#{key}".to_sym)
+
+.mb-7.lg:mb-10
+  = render 'field_label' do
+    Your sexuality:
+  - @demographics[:sexualities].each do |key, value|
+    = render 'radio_button', form: form, field: :sexuality, value: key, label:  t("employee_assessment.sexuality.#{key}.v1_2021", default: "employee_assessment.sexuality.#{key}".to_sym)
+
+.mb-7.lg:mb-10
+  = render 'field_label' do
+    Your ethnicity:
+  - @demographics[:ethnic_groups].each do |key, value|
+    = render 'radio_button', form: form, field: :ethnic_group, value: key, label:  t("employee_assessment.ethnic_group.#{key}.v1_2021", default: "employee_assessment.ethnic_group.#{key}".to_sym)
+
+.mb-7.lg:mb-10
+  = render 'field_label' do
+    Do you consider yourself to have a disability?
+  - @demographics[:disabilities].each do |key, value|
+    = render 'radio_button', form: form, field: :disability, value: key, label:  t("employee_assessment.disability.#{key}")
+
+.mb-7.lg:mb-10
+  = render 'field_label' do
+    Your religion:
+  - @demographics[:religions].each do |key, value|
+    = render 'radio_button', form: form, field: :religion, value: key, label:  t("employee_assessment.religion.#{key}")
+
+.mb-7.lg:mb-10
+  = render 'field_label' do
+    Your parental status:
+  - @demographics[:parental_statuses].each do |key, value|
+    = render 'radio_button', form: form, field: :parental_status, value: key, label:  t("employee_assessment.parental_status.#{key}.v1_2021", default: "employee_assessment.parental_status.#{key}".to_sym)

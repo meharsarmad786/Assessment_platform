@@ -3,7 +3,7 @@ en:
     banner_title:
       desktop: You are in Admin mode.
       mobile: Admin
-    impersonating_message: 
+    impersonating_message:
       desktop: "You (%{admin}) are signed in as %{user}"
       mobile: "Impersonating %{user}"
     stop_impersonating_user:
@@ -26,17 +26,17 @@ en:
         deleted: "Question deleted"
       progress_questions:
         create:
-          created: "Question created" 
+          created: "Question created"
         update:
           updated: "Question updated"
       tick_questions:
         create:
-          created: "Question created" 
+          created: "Question created"
         update:
           updated: "Question updated"
       likert_questions:
         create:
-          created: "Question created" 
+          created: "Question created"
         update:
           updated: "Question updated"
 
@@ -93,17 +93,22 @@ en:
       asian_bangladeshi: Bangladeshi
       asian_chinese: Chinese
       asian_indian: Indian
+      asian_or_british_asian: Asian or British Asian
       asian_other: Any other Asian background
       asian_pakistani: Pakistani
       black_african: African
+      black_african_caribbean_or_black_british: Black, African, Caribbean or Black British
       black_caribbean: Caribbean
       black_other: Any other Black / African / Caribbean background
+      indigenous: Indigenous
       mixed_other: Any other Mixed / Multiple ethnic background
       mixed_white_and_black_caribbean: White and Black Caribbean
       mixed_white_and_black_african: White and Black African
       mixed_white_and_asian: White and Asian
       other_arab: Arab
-      other_other: Any other ethnic group
+      other_other:
+        v1_2020: Any other ethnic group
+        v1_2021: Something else
       prefer_not_to_say: I'd prefer not to say
       white_british: English / Welsh / Scottish / Northern Irish / British
       white_irish: Irish
@@ -111,10 +116,15 @@ en:
       white_traveller: Gypsy or Irish Traveller
     gender:
       man: Man
-      non_binary: Gender non-binary or gender non-conforming
+      matches_assignment_at_birth: My gender identity matches the sex I was assigned at birth
+      non_binary:
+        v1_2020: Gender non-binary or gender non-conforming
+        v1_2021: Non-binary
+      none: I do not identify as having a gender
       prefer_not_to_say: I'd prefer not to say
       trans_man: Trans-man
       trans_woman: Trans-woman
+      variant_identity: Another gender variant identity
       woman: Woman
     # Used on tooltips for flagged questions e.g.
     # 50% of x
@@ -126,11 +136,17 @@ en:
       trans_woman: trans-women
       woman: women
     parental_status:
-      carer: Carer
+      carer:
+        v1_2020: Carer
+        v1_2021: I'm a carer
       guardian: Guardian
-      none: Not a parent
+      none:
+        v1_2020: Not a parent
+        v1_2021: I'm not a parent
       parent: Parent
+      parent_or_guardian: I'm a parent or guardian
       prefer_not_to_say: I'd prefer not to say
+      something_else: Something else
     religion:
       buddhist: Buddhist
       christian: Christian
@@ -140,13 +156,29 @@ en:
       none: No religion
       other: Other
       prefer_not_to_say: I'd prefer not to say
+      sikh: Sikh
     sex:
-      female: Female
-      male: Male
+      intersex: Intersex
+      man:
+        v1_2020: Male
+        v1_2021: Man
+      none: I do not identify as having a sex
+      not_listed: I identify my sex as something that isn’t listed here
       prefer_not_to_say: I'd prefer not to say
+      trans_man: Trans-man
+      trans_woman: Trans-woman
+      woman:
+        v1_2020: Female
+        v1_2021: Woman
     sexuality:
-      heterosexual: Straight/Heterosexual
-      lgbtq: LGBTQ+
+      heterosexual:
+        v1_2020: Straight/Heterosexual
+        v1_2021: Heterosexual
+      lgbq:
+        v1_2020: LGBQ+
+        v1_2021: LGBQ+ (Lesbian, Gay, Bisexual, Queer, Pansexual, Asexual+)
+      none: I don’t identify as having an orientation
+      not_listed: Another orientation that’s not listed here
       prefer_not_to_say: I'd prefer not to say
   helpers:
     label:
