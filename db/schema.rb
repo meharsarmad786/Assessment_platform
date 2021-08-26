@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_08_20_103012) do
+ActiveRecord::Schema.define(version: 2021_08_26_114738) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -213,6 +213,16 @@ ActiveRecord::Schema.define(version: 2021_08_20_103012) do
     t.index ["section_id"], name: "index_questions_on_section_id"
   end
 
+  create_table "recommendations", force: :cascade do |t|
+    t.bigint "question_id", null: false
+    t.string "title"
+    t.text "body"
+    t.string "category"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["question_id"], name: "index_recommendations_on_question_id"
+  end
+
   create_table "sections", force: :cascade do |t|
     t.integer "duration"
     t.integer "number", null: false
@@ -325,6 +335,7 @@ ActiveRecord::Schema.define(version: 2021_08_20_103012) do
   add_foreign_key "locations", "users", column: "representative_id"
   add_foreign_key "organisations", "users", column: "owner_id"
   add_foreign_key "questions", "sections"
+  add_foreign_key "recommendations", "questions"
   add_foreign_key "sections", "surveys"
   add_foreign_key "self_assessments", "users"
   add_foreign_key "submissions", "departments"
