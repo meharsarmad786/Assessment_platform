@@ -6,7 +6,6 @@ class Assessments::RepresentativesController < ApplicationController
 
   def new
     render "new_#{@organisation.organisation_type}"
-    return
   end
 
   def create
@@ -43,7 +42,6 @@ class Assessments::RepresentativesController < ApplicationController
       else
         flash.now[:alert] = "Please provide the name and email of one representive for each location"
         render "new_#{@organisation.organisation_type}"
-        return
       end
     end
   end

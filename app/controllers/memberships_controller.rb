@@ -16,14 +16,12 @@ class MembershipsController < ApplicationController
     end
 
     render "new_#{@organisation_type}"
-    return
   end
 
   def renew
     @organisation = Organisation.find_by(id: params[:organisation_id])
 
     render "renew_#{@organisation.organisation_type}"
-    return
   end
 
 

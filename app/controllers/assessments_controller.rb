@@ -42,10 +42,8 @@ class AssessmentsController < ApplicationController
 
     if @organisation.school_type == 'multi_academy_trust'
       render 'multi_academy_trust_show'
-      return
     else
       render 'show'
-      return
     end
   end
 
