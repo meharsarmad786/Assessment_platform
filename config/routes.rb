@@ -132,8 +132,12 @@ Rails.application.routes.draw do
     resources :sections, only: [] do
       scope module: :questions, except: [:index, :show, :destroy] do
         resources :progress_questions
-        resources :tick_questions
-        resources :likert_questions
+        resources :tick_questions do
+          resources :recommendations, only: [:new, :create]
+        end
+        resources :likert_questions do
+          resources :recommendations, only: [:new, :create]
+        end
       end
     end
     resources :active_surveys, only: [:index]

@@ -67,8 +67,10 @@
       - when 'progress'
         = link_to 'Edit', edit_admins_section_progress_question_path(question.section, question), class: 'button black'
       - when 'tick'
+        = link_to 'Add a recommendation', new_admins_section_tick_question_recommendation_path(question.section, question), class: 'button black'
         = link_to 'Edit', edit_admins_section_tick_question_path(question.section, question), class: 'button black'
       - when 'likert', 'likert_na'
+        = link_to 'Add a recommendation', new_admins_section_tick_question_recommendation_path(question.section, question), class: 'button black'
         = link_to 'Edit', edit_admins_section_likert_question_path(question.section, question), class: 'button black'
 
       - if @survey.draft?
