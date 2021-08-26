@@ -28,7 +28,7 @@ class MembershipsController < ApplicationController
   def create
     respondents_string = params[:num_of_respondents]
     respondent_type = params[:organisation_type] == 'school' ? 'staff' : 'employees' ;
-    school_type = new_school_type(params[:multi_academy_trust])
+    school_type = params[:school_type]
     num_of_schools = params[:num_of_schools]
 
     if is_not_integer?(respondents_string)
@@ -99,11 +99,5 @@ class MembershipsController < ApplicationController
   # Checks to see if the String argument is not an integer
   def is_not_integer?(str)
     str.to_i.to_s != str
-  end
-
-  def new_school_type(multi_academy_trust)
-    if multi_academy_trust == "1"
-      return 'multi_academy_trust'
-    end
   end
 end

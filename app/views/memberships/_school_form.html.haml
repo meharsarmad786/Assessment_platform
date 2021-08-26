@@ -1,8 +1,17 @@
 = form_with model: assessment, url: school_url, class: 'text-sm md:text-base', data: {controller: 'membership-school-cost'}  do |form|
   .mb-8.grid.sm:grid-cols-2
-    %label.checkbox{ :for => "multi_academy_trust" }
-      = form.check_box :multi_academy_trust, checked: school_type == "multi_academy_trust", data: {target: 'membership-school-cost.multiAcademyTrust'}, :class => "checkbox mr-2"
-      Multi Academy Trust
+    .radio.col-span-2.mb-2
+      %label
+        %input{name: "school_type", type: "radio", value: "state_school", checked: (school_type == nil || school_type == 'state_school')}
+        State/Maintained School
+    .radio.col-span-2.mb-2
+      %label
+        %input{name: "school_type", type: "radio", value: "non_maintained_school", data: {target: 'membership-school-cost.nonMaintainedSchool'}, checked: school_type == 'non_maintained_school'}
+        Non-Maintained/International School
+    .radio.mb-2
+      %label
+        %input{name: "school_type", type: "radio", value: "multi_academy_trust", data: {target: 'membership-school-cost.multiAcademyTrust'}, checked: school_type == 'multi_academy_trust'}
+        Multi Academy Trust
 
     .flex.flex-wrap.sm:justify-end
       = form.number_field :num_of_schools, placeholder: "Number of schools",  data: {target: 'membership-school-cost.numberOfTrusts'}, class: "ml-5 rounded-xmd bg-white shadow-inner py-2 inline-block text-center font-number text-gray-500"

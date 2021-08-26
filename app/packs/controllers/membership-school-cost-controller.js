@@ -3,7 +3,7 @@ import { Controller } from "stimulus"
 export default class extends Controller {
   static targets = ["totalCost", "numberOfEmployees", "costPerEmployee",
     'minNumOfEmployeesDesktop', 'minNumOfEmployeesMobile', 'minNumOfTrustsMobile',
-    'submitButton', 'multiAcademyTrust', 'numberOfTrusts']
+    'submitButton', 'multiAcademyTrust', 'numberOfTrusts', 'nonMaintainedSchool']
 
   // When a user clicks the calculate cost button, a request is made to
   // the server for the price and then the page is updated with the response.
@@ -13,6 +13,7 @@ export default class extends Controller {
     const numberOfEmployees = this.numberOfEmployeesTarget.value;
     const numberOfTrusts = this.numberOfTrustsTarget.value;
     const multiAcademyTrust = this.multiAcademyTrustTarget;
+    const nonMaintainedSchool = this.nonMaintainedSchoolTarget;
 
     // If the user inputs a number less than 1
     if (multiAcademyTrust.checked == 1) {
@@ -32,9 +33,11 @@ export default class extends Controller {
     }
 
     this._hideMinNumOfEmployeesMessage(numberOfEmployees, numberOfTrusts, multiAcademyTrust)
-    console.log(this._schoolType(multiAcademyTrust))
+    console.log("mat", multiAcademyTrust)
+    console.log("nms", nonMaintainedSchool)
+    console.log("schooltype", this._schoolType(multiAcademyTrust, nonMaintainedSchool))
     // Fetch the cost of the membership
-    const params = { school_type: this._schoolType(multiAcademyTrust), num_of_trusts: numberOfTrusts };
+    const params = { school_type: this._schoolType(multiAcademyTrust, nonMaintainedSchool), num_of_trusts: numberOfTrusts };
     const response = await fetch("/memberships/calculate_school_cost.json", {
       method: "POST",
       headers: {
@@ -123,9 +126,12 @@ export default class extends Controller {
     this.totalCostTarget.innerHTML = "£";
   }
 
-  _schoolType(multiAcademyTrust) {
+  _schoolType(multiAcademyTrust, nonMaintainedSchool) {
     if (multiAcademyTrust.checked == 1) {
       return "multi_academy_trust"
+    }
+    else if (nonMaintainedSchool.checked == 1) {
+      return "non_maintained_school"
     }
     else {
       return "state_school"
