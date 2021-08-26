@@ -37,10 +37,11 @@ class Assessments::RepresentativesController < ApplicationController
 
         if @organisation.school_type == "multi_academy_trust"
           parsed_email = Mail::Address.new(email)
-          new_permitted_domains = @organisation.permitted_domains + "," + parsed_email.domain
-          @organisation.update!(permitted_domains: new_permitted_domains)
+          @organisation.permitted_domains += ",#{parsed_email.domain}"
         end
       end
+
+      @organisation.save! if @organisation.school_type == "multi_academy_trust"
 
       if @locations.reload.all?(&:has_temp_representative?)
         # All is well, go to final check.
