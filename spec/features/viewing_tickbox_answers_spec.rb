@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe 'Viewing tickbox answers', js: true do
+RSpec.describe "Viewing tickbox answers", js: true do
   let!(:self_assessment_answer) { create(:answer, :progress) }
   let!(:answer) { create(:answer, :tick) }
   let(:question) { answer.question }
@@ -27,13 +27,14 @@ RSpec.describe 'Viewing tickbox answers', js: true do
     assessment.transition_to! :employee_assessment_launched
 
     sign_in_and_otp organisation.owner
-    visit '/'
+    visit "/"
   end
 
-  it 'works' do
+  it "works" do
     close_assessment!
     visit "/assessments/#{assessment.id}/employee_results"
     click_button "Expand section #{question.section.number} question scores"
+    click_button "Expand question #{question.section.number}.#{question.number} score"
 
     question.options.each do |option|
       expect(page).to have_text(option)
@@ -41,21 +42,22 @@ RSpec.describe 'Viewing tickbox answers', js: true do
 
     within("#test-question-#{question.id}-option-0") do
       # 'cos all answers were no.
-      expect(page).to have_text('0%')
+      expect(page).to have_text("0\n%")
     end
   end
 
-  context 'if someone writes a comment with their answer' do
+  context "if someone writes a comment with their answer" do
     before do
       answer.update!(comment: "Hello!!")
       close_assessment!
       visit "/assessments/#{assessment.id}/employee_results"
       click_button "Expand section #{question.section.number} question scores"
+      click_button "Expand question #{question.section.number}.#{question.number} score"
     end
 
-    it 'result section displays that comment' do
-      expect(page).to have_text("You have 1 comment for these questions")
-      click_link 'View comments'
+    it "result section displays that comment" do
+      expect(page).to have_text("You have 1 comment for this question")
+      click_link "View comments"
       expect(page).to have_content("Hello!!")
     end
   end
@@ -80,9 +82,10 @@ RSpec.describe 'Viewing tickbox answers', js: true do
       click_link 'View full employee results'
 
       click_on "Expand section #{question.section.number} question scores"
+      click_button "Expand question #{question.section.number}.#{question.number} score" 
 
       within("#test-question-#{question.id}-option-0") do
-        expect(page).to have_text('50%')
+        expect(page).to have_text("50\n%")
       end
     end
 
@@ -108,10 +111,11 @@ RSpec.describe 'Viewing tickbox answers', js: true do
         expect(page).to have_content 'Filter Results'
         expect(page).to_not have_link 'Clear filters'
         expect(page).to_not have_content 'No results matching those filters.'
-        find('.js-test-reveal-questions').click
+        click_button "Expand section #{question.section.number} question scores"
+        click_button "Expand question #{question.section.number}.#{question.number} score"
 
         within("#test-question-#{question.id}-option-0") do
-          expect(page).to have_text('50%')
+          expect(page).to have_text("50\n%")
         end
 
         # Apply a filter.
@@ -121,10 +125,11 @@ RSpec.describe 'Viewing tickbox answers', js: true do
         within ('.modal') do
           click_button 'Filter results'
         end
-        find('.js-test-reveal-questions').click
+        click_button "Expand section #{question.section.number} question scores"
+        click_button "Expand question #{question.section.number}.#{question.number} score"
 
         within("#test-question-#{question.id}-option-0") do
-          expect(page).to have_text('0%')
+          expect(page).to have_text("0\n%")
         end
       end
 
@@ -132,10 +137,11 @@ RSpec.describe 'Viewing tickbox answers', js: true do
         expect(page).to have_content 'Filter Results'
         expect(page).to_not have_link 'Clear filters'
         expect(page).to_not have_content 'No results matching those filters.'
-        find('.js-test-reveal-questions').click
+        click_button "Expand section #{question.section.number} question scores"
+        click_button "Expand question #{question.section.number}.#{question.number} score"
 
         within("#test-question-#{question.id}-option-0") do
-          expect(page).to have_text('50%')
+          expect(page).to have_text("50\n%")
         end
 
         # Apply a filter.
@@ -145,10 +151,11 @@ RSpec.describe 'Viewing tickbox answers', js: true do
         within ('.modal') do
           click_button 'Filter results'
         end
-        find('.js-test-reveal-questions').click
+        click_button "Expand section #{question.section.number} question scores"
+        click_button "Expand question #{question.section.number}.#{question.number} score"
 
         within("#test-question-#{question.id}-option-0") do
-          expect(page).to have_text('0%')
+          expect(page).to have_text("0\n%")
         end
       end
     end

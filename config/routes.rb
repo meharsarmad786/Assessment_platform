@@ -126,14 +126,14 @@ Rails.application.routes.draw do
     get '/users', to: 'users#index', as: :users
     resources :otp_secrets, only: [:new, :create]
     resources :surveys, only: [:index, :new, :edit, :create, :update, :show] do
-      resources :sections, only: [:new, :create, :edit, :update], module: 'surveys'
+      resources :sections, except: [:show], module: 'surveys'
     end
     # Re-open a sections resource for nesting
     resources :sections, only: [] do
-      scope module: :questions do
-        resources :progress_questions, except: [:index, :show, :destroy]
-        resources :tick_questions, except: [:index, :show, :destroy]
-        # TODO: More question types will be added here
+      scope module: :questions, except: [:index, :show, :destroy] do
+        resources :progress_questions
+        resources :tick_questions
+        resources :likert_questions
       end
     end
     resources :active_surveys, only: [:index]

@@ -55,8 +55,8 @@ RSpec.describe 'Self assessment results', :js, :visual, type: :feature do
     click_link 'View full results'
 
     # Expand stuff
-    click_on "Expand section #{tick_answer.question.section.number} questions"
-    click_on "Expand section #{answer.question.section.number} questions"
+    click_on "Expand section #{tick_answer.question.section.number} question scores"
+    click_on "Expand section #{answer.question.section.number} question scores"
 
     Percy.snapshot page, name: 'Viewing self assessment results'
   end

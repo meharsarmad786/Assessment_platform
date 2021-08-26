@@ -1,0 +1,48 @@
+- if f.object.parent_question.present?
+  .rounded.shadow.py-6.px-3.bg-grey-5
+    This is a child question for
+    %span.font-semibold
+      = f.object.parent_question.number_as_text
+      = f.object.parent_question.title
+
+
+= render 'admins/questions/shared/errors', f: f
+
+.field
+  = f.label :response_type, 'Type', class: 'form-label'
+  - if f.object.survey.draft?
+    = f.collection_select :response_type, @response_types, :last, :first
+  - else
+    = f.collection_select :respones_type, @response_types, :last, :first, {}, disabled: true
+    %p.text-xs.text-red
+      You cannot edit the response type once a survey is live
+
+= render 'admins/questions/shared/fields', f: f
+
+.field
+  = f.label :required, class: 'form-label' do
+    - if f.object.parent_question.present?
+      .text-grey
+        = f.check_box :required, disabled: true
+        Required
+      %p.text-xs.font-normal
+        A child question must always be optional
+    - else
+      = f.check_box :required
+      Required
+      %p.text-xs.font-normal
+        A question that isn't required can be skipped by the answerer.
+
+.field
+  = f.label :reverse_score, class: 'form-label' do
+    = f.check_box :reverse_score
+    Reverse score
+    %p.text-xs.font-normal
+      This means that 'Strongly Agree' is a negative answer.
+
+.field
+  = f.label :has_comments, class: 'form-label' do
+    = f.check_box :has_comments
+    Has comments
+
+= render 'admins/questions/shared/actions', f: f

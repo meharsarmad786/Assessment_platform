@@ -34,6 +34,17 @@ class Admins::Surveys::SectionsController < Admins::BaseController
     end
   end
 
+  def destroy
+    @section = Section.find params[:id]
+
+    if @section.destroy
+      flash[:notice] = "Section deleted"
+    else
+      flash[:alert] = "Oops, something went wrong. Please try again"
+    end
+    redirect_to admins_survey_path(@survey)
+  end
+
   private
 
   def section_params

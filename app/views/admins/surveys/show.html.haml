@@ -20,17 +20,22 @@
             .font-bold.text-xl= section.title
           - if section.duration.present?
             .admin-pill.blue= pluralize(section.duration, 'minute')
-        .button.bg-black.text-white= link_to 'Edit', edit_admins_survey_section_path(@survey, section)
+        .flex.gap-x-2
+          .button.bg-black.text-white= link_to 'Edit', edit_admins_survey_section_path(@survey, section)
+          - if @survey.draft?
+            = link_to 'Delete', admins_survey_section_path(@survey, section), method: :delete, data: {confirm: "Are you sure?"}, class: 'button red'
 
       .space-y-2.my-2
-        - section.questions.order(:number).each do |question|
+        - section.questions.roots.order(:number).each do |question|
           = render 'admins/questions/question', question: question
 
-      - if @survey.draft? && @survey.representative?
+      - if @survey.draft?
         .text-right
           - if @survey.representative?
             = link_to t('.new_progress_question'), new_admins_section_progress_question_path(section), class: 'button green'
           = link_to t('.new_tick_question'), new_admins_section_tick_question_path(section), class: 'button green'
+          - if @survey.employee?
+            = link_to t('.new_likert_question'), new_admins_section_likert_question_path(section), class: 'button green'
 
   - if @sections.empty?
     .flex.justify-between.items-center

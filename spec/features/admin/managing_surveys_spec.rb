@@ -23,6 +23,18 @@ RSpec.describe 'Admin', type: :feature do
     expect(Survey.last.draft?).to eq true
   end
 
+  context 'with a section' do
+    let!(:section) { create(:section, survey: survey) }
+    it 'can delete it' do
+      visit admins_survey_path(survey)
+      expect(page).to have_text(section.title)
+      click_link 'Delete'
+
+      expect(page).to have_text('Section deleted')
+      expect(page).to_not have_text(section.title)
+    end
+  end
+
   context 'when a survey is complete with sections and questions' do
     let!(:section) { create(:section, :tick, :business_employee, number: 1, survey: survey)}
 
