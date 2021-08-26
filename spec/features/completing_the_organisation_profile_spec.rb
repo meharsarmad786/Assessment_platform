@@ -84,7 +84,7 @@ RSpec.describe 'Completing the organisation profile', type: :feature do
         click_link 'Complete profile'
         click_button 'Confirm'
         expect(page).to have_content "Reason for signup can't be blank"
-        expect(page).to have_content "Responsiblity for GEC commitments: Please accept responsiblity for GEC commitments"
+        expect(page).to have_content "GEC Champion: Please accept responsibility for GEC commitments"
         visit "/"
         expect(page).to have_link 'Complete profile'
       end
