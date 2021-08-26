@@ -34,6 +34,12 @@ class Assessments::RepresentativesController < ApplicationController
         # Set the temporary names and emails, we'll create the users once the
         # assessment is launched.
         location.update(temp_representative_name: name, temp_representative_email: email)
+
+        if @organisation.school_type == "multi_academy_trust"
+          parsed_email = Mail::Address.new(email)
+          new_permitted_domains = @organisation.permitted_domains + "," + parsed_email.domain
+          @organisation.update!(permitted_domains: new_permitted_domains)
+        end
       end
 
       if @locations.reload.all?(&:has_temp_representative?)
