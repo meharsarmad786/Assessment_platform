@@ -17,11 +17,12 @@ class OrganisationsController < ApplicationController
   end
 
   # Simultaneously updates the organisation with its 'about' information, and
-  # the assessment with information about the current organisation gender
-  # distribution.
+  # the assessment with information about the current organisation.
   def update
-    if @organisation.update(organisation_params) && @assessment.update(assessment_params) &&
-        @organisation.about_information_complete? && @assessment.gender_information_complete?
+    @organisation.assign_attributes(organisation_params)
+    @assessment.assign_attributes(assessment_params)
+    if @organisation.save && @organisation.about_information_complete? &&
+        @assessment.save && @assessment.additional_information_complete?
       redirect_to root_path, notice: 'Profile complete!'
     else
       flash.now[:alert] = 'Please complete all the fields'
@@ -52,13 +53,17 @@ class OrganisationsController < ApplicationController
   def organisation_params
     params.require(:organisation).permit(
       :industry, :reason_for_signup, :urn, :educational_setting_type, :website,
-      :cluster_chain_or_mat, :student_body_makeup
+      :cluster_chain_or_mat, :student_body_makeup, :owner_is_senior,
+      :represented_organisation
     )
   end
 
   def assessment_params
     params.require(:assessment).permit(
-      :gender_pay_gap, :female_led, :equal_leadership, :equal_management
+      :gender_pay_gap, :female_led, :equal_leadership, :equal_management,
+      :age_phase, :students_on_role, :full_time_staff, :part_time_staff,
+      :focusing_on_whole_setting, :cluster_is_using_gec,
+      :existing_equalities_policy
     )
   end
 end

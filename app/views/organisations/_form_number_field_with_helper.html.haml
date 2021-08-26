@@ -1,0 +1,11 @@
+= render 'form_field' do
+  .flex.items-center.justify-between{ class: 'md:w-2/3' }
+    = render 'form_field_label', form: form, field: field
+    .mr-4.md:hidden
+      = render 'components/help_popup', help: help
+  = form.label field, class: 'md:w-1/3 flex items-stretch' do
+    .flex-1.flex.item-center.bg-grey-main-bg.rounded-b-xmd.md:rounded-r-lg.md:rounded-l-none.shadow-inner-field-left#js-number-field-container
+      .flex.items-center.justify-between.w-full.text-purple-dark.font-semibold.px-2.md:px-4.text-left.text-sm.md:text-base
+        = form.number_field field, required: true, min: 0, placeholder: 0, class: "bg-transparent inline my-1 md:my-2"
+        .hidden.md:block
+          = render 'components/help_popup', help: help

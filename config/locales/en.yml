@@ -3,7 +3,7 @@ en:
     banner_title:
       desktop: You are in Admin mode.
       mobile: Admin
-    impersonating_message: 
+    impersonating_message:
       desktop: "You (%{admin}) are signed in as %{user}"
       mobile: "Impersonating %{user}"
     stop_impersonating_user:
@@ -26,12 +26,12 @@ en:
         deleted: "Question deleted"
       progress_questions:
         create:
-          created: "Question created" 
+          created: "Question created"
         update:
           updated: "Question updated"
       tick_questions:
         create:
-          created: "Question created" 
+          created: "Question created"
         update:
           updated: "Question updated"
       likert_questions:
@@ -45,8 +45,16 @@ en:
       organisation:
         cluster_chain_or_mat: Cluster, chain of organisations or MAT
         urn: URN
+        owner_is_senior: "GEC Champion:"
       question:
         help: Help text
+    errors:
+      models:
+        organisation:
+          attributes:
+            owner_is_senior:
+              inclusion: "Please accept responsibility for GEC commitments"
+
 
   assessment:
     shared:
@@ -151,25 +159,38 @@ en:
   helpers:
     label:
       assessment:
+        age_phase: What age phase is your organisation/setting?
+        cluster_is_using_gec: Are you part of a cluster of schools, Trust or LA who are using the GEC App this year?
         equal_leadership:
           business: This organisation's leadership is gender equal (50/50 m/f) or roughly gender equal (60/40 m/f).
           school: This setting's leadership is gender equal (50/50 m/f) or roughly gender equal (60/40 m/f).
         equal_management:
           business: This organisation's management is gender equal (50/50 m/f) or roughly gender equal (60/40 m/f).
           school: This setting's management is gender equal (50/50 m/f) or roughly gender equal (60/40 m/f).
-        female_led: This organisation is female led i.e. it has female CEO(s) or female founder(s)
-        gender_pay_gap: What is your gender pay gap?
+        existing_equalities_policy: Do you have an existing Equalities policy?
         explainer_gender_pay_gap: Your gender pay gap is the percentage difference between the average hourly earnings of the males and females in your organisation.
+        explainer_part_time_staff: Please answer 'whole school' or the key stages, year groups or classes you will be focussing on.
+        explainer_students_on_role: This is either for your individual setting if you are signing up as one setting or for your cluster of educational settings.
+        female_led: This organisation is female led i.e. it has female CEO(s) or female founder(s)
+        focusing_on_whole_setting: Will you be focusing on a whole setting approach or not this year?
+        full_time_staff: Number of full-time staff
+        gender_pay_gap: What is your gender pay gap?
+        part_time_staff: Number of part-time staff
+        students_on_role: Number of students on role?
       organisation:
-        cluster_chain_or_mat: Are you part of a cluster, chain of organisations or MAT? Please include details
+        cluster_chain_or_mat: What is the context of this setting?
         educational_setting_type: Which type of organisation is this educational setting?
+        explainer_cluster_chain_or_mat: You may use recent information, for example from your website, an inspection report or MAT / cluster / chain information. Please include where you are, if you are a state/maintained setting, or private/internation.
+        explainer_represented_organisation: An organisation is a Multi Academy Trust or umbrella organisation like a local authority or a cluster of schools.
         industry: What industry is the organisation in?
+        owner_is_senior: I am a senior-level, named representative with responsibility for the Global Equality Collective commitments (GEC Champion)
         student_body_makeup: Is your student body mixed or single-sex?
         urn: What is your URN?
         reason_for_signup:
           business: Why has this organisation signed up to the GEC?
           school: Why has this educational organisation signed up to the GEC?
         website: What is your setting's website address?
+        represented_organisation: What is the name of the organisation/setting you are representing?
   location:
     self_assessment_status:
       in_progress: in progress
