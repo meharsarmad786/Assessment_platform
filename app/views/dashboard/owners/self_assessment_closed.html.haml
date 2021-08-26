@@ -1,11 +1,11 @@
 %div
-  - if !(@assessment.organisation.about_information_complete? && @assessment.gender_information_complete?)
+  - if !(@assessment.organisation.about_information_complete? && @assessment.additional_information_complete?)
     = render 'dashboard/widgets/actions/complete_profile'
     = render 'dashboard/widgets/results_sample'
   - else
     = render 'dashboard/widgets/self_assessment_results'
 
 %div
-  = render 'dashboard/widgets/actions/launch_employee_assessment', active: (@assessment.organisation.about_information_complete? && @assessment.gender_information_complete?)
+  = render 'dashboard/widgets/actions/launch_employee_assessment', active: (@assessment.organisation.about_information_complete? && @assessment.additional_information_complete?)
   = render 'dashboard/widgets/gec_mark'
   = render 'dashboard/widgets/recommended_resources'

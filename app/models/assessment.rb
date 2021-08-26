@@ -38,12 +38,17 @@ class Assessment < ApplicationRecord
     @state_machine ||= AssessmentStateMachine.new(self, transition_class: AssessmentTransition)
   end
 
-  def gender_information_complete?
+  def additional_information_complete?
     case organisation.organisation_type
     when 'business'
       !(gender_pay_gap.blank? || female_led.nil? || equal_leadership.nil? || equal_management.nil?)
     when 'school'
-      !(gender_pay_gap.blank? || equal_leadership.nil? || equal_management.nil?)
+      !(
+        gender_pay_gap.blank? || age_phase.blank? || students_on_role.blank?
+        full_time_staff.blank? || part_time_staff.blank? ||
+        cluster_is_using_gec.nil? || existing_equalities_policy.nil?
+        focusing_on_whole_setting.blank?
+      )
     end
   end
 

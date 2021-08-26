@@ -134,12 +134,6 @@
   background-image: linear-gradient(to top, theme('colors.yellow.dark') 0%, theme('colors.orange.dark') 100%);
 }
 
-.organisation-form {
-  .field_with_errors {
-    @apply inline;
-  }
-}
-
 /* Hiding the native increment/decrement arrows for number fields. */
 /* Chrome, Safari, Edge, Opera */
 input::-webkit-outer-spin-button,
