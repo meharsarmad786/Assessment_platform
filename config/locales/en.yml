@@ -48,7 +48,7 @@ en:
         organisation:
           attributes:
             owner_is_senior:
-              inclusion: "Please accept responsiblity for GEC commitments"
+              inclusion: "Please accept responsibility for GEC commitments"
 
 
   assessment:
