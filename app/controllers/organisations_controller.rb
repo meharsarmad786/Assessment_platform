@@ -19,8 +19,10 @@ class OrganisationsController < ApplicationController
   # Simultaneously updates the organisation with its 'about' information, and
   # the assessment with information about the current organisation.
   def update
-    if @organisation.update(organisation_params) && @assessment.update(assessment_params) &&
-        @organisation.about_information_complete? && @assessment.additional_information_complete?
+    @organisation.assign_attributes(organisation_params)
+    @assessment.assign_attributes(assessment_params)
+    if @organisation.save && @organisation.about_information_complete? &&
+        @assessment.save && @assessment.additional_information_complete?
       redirect_to root_path, notice: 'Profile complete!'
     else
       flash.now[:alert] = 'Please complete all the fields'
