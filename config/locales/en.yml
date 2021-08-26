@@ -40,7 +40,7 @@ en:
       organisation:
         cluster_chain_or_mat: Cluster, chain of organisations or MAT
         urn: URN
-        owner_is_senior: "Responsibility for GEC commitments:"
+        owner_is_senior: "GEC Champion:"
       question:
         help: Help text
     errors:
