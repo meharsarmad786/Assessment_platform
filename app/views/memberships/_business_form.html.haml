@@ -5,7 +5,7 @@
     = number_field_tag :num_of_respondents, nil, required: true, min: 1, placeholder: "e.g. 10", data: {target: 'membership-business-cost.numberOfEmployees'}, class: "rounded-xmd bg-white shadow-inner py-2 text-center font-number mb-3 md:mb-0 w-2/3 md:w-full"
     .md:hidden.mb-2
       .text-base.hidden.text-red.leading-tight{ data: {target: 'membership-business-cost.minNumOfEmployeesDesktop'}}
-        Number of employees must be 1 or greater
+        Number of staff must be 1 or more
     = link_to "#", data: {action: "membership-business-cost#calculateCost"}, class: 'button rounded-xmd bg-purple-dark px-4 text-base text-white mb-3 md:mb-0' do
       .block.h-full.w-full.flex.items-center.justify-center.px-2.py-1.md:p-0
         .my-auto
@@ -16,7 +16,7 @@
       £
     .hidden.md:block
       .text-sm.hidden.text-red.leading-tight{ data: {target: 'membership-business-cost.minNumOfEmployeesMobile'}}
-        Number of employees must be 1 or greater
+        Number of staff must be 1 or more
     %span.hide.mb:block
     .text-base{ data: {target: 'membership-business-cost.costPerEmployee'}}
       Cost per employee
