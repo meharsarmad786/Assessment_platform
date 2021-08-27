@@ -54,8 +54,10 @@ class EmployeeAssessment < Result
     _prefix: true
   enum disability_declared: { yes: 0, no: 1, prefer_not_to_say: 2 },
     _prefix: true
-  enum identifies_disability_as: { yes: 0, no: 1, prefer_not_to_say: 2 },
-    _prefix: true
+  enum identifies_disability_as: {
+    physical: 0, invisible: 1, chronic: 2, neurodivergence: 3, learning: 4,
+    mental_health: 5, other: 6, prefer_not_to_say: 7
+  }, _prefix: true
   enum age: {
     "16_19": 0, "20_39": 1, "30_39": 2, "40_49": 3, "50_59": 4,
     "60_plus": 5, prefer_not_to_say: 6
@@ -143,19 +145,35 @@ class EmployeeAssessment < Result
         sexualities: [
           :heterosexual, :lgbq, :not_listed, :none, :prefer_not_to_say
         ],
-        religions: [
-          :none, :christian, :buddhist, :hindu, :jewish, :muslim, :sikh,
-          :other, :prefer_not_to_say
-        ],
-        parental_statuses: [
-          :none, :parent_or_guardian, :carer, :other, :prefer_not_to_say
-        ],
-        disabilities: [:yes, :no, :prefer_not_to_say],
         ethnic_groups: [
           :other_arab, :asian_or_asian_british,
           :black_african_caribbean_or_black_british, :indigenous,
           :mixed_other, :white_other, :other_other,
           :prefer_not_to_say
+        ],
+        disabilities: [:yes, :no, :prefer_not_to_say],
+        additional_needs: [:yes, :no, :prefer_not_to_say],
+        # 🤮 pluralisation yuck
+        disability_declareds: [:yes, :no, :prefer_not_to_say],
+        identifies_disability_as: [
+          :physical, :invisible, :chronic, :neurodivergence, :learning,
+          :mental_health, :other, :prefer_not_to_say
+        ],
+        religions: [
+          :none, :christian, :buddhist, :hindu, :jewish, :muslim, :sikh,
+          :other, :prefer_not_to_say
+        ],
+        ages: [
+          :"16_19", :"20_39", :"30_39", :"40_49", :"50_59", :"60_plus",
+          :prefer_not_to_say
+        ],
+        parental_statuses: [
+          :none, :parent_or_guardian, :carer, :other, :prefer_not_to_say
+        ],
+        single_parents: [:yes, :no, :prefer_not_to_say],
+        pregnancies: [:yes, :no, :prefer_not_to_say],
+        socio_economic_status: [
+          :never_lower, :currently_lower, :previously_lower, :prefer_not_to_say
         ]
       }.with_indifferent_access
     end
