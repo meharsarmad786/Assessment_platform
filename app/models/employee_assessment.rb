@@ -64,7 +64,7 @@ class EmployeeAssessment < Result
 
 
     def v1
-      {
+      @v1 ||= {
         sexes: [:man, :woman, :prefer_not_to_say],
         genders: [
           :man, :woman, :trans_man, :trans_woman,
@@ -88,11 +88,11 @@ class EmployeeAssessment < Result
           :asian_other, :black_african, :black_caribbean, :black_other,
           :other_arab, :other_other, :prefer_not_to_say
         ]
-      }
+      }.with_indifferent_access
     end
 
     def v2
-      {
+      @v2 ||= {
         sexes: [
           :man, :woman, :intersex, :trans_man, :trans_woman,
           :not_listed, :none, :prefer_not_to_say
@@ -118,7 +118,7 @@ class EmployeeAssessment < Result
           :mixed_other, :white_other, :other_other,
           :prefer_not_to_say
         ]
-      }
+      }.with_indifferent_access
     end
   end
 end
