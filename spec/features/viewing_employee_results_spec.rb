@@ -341,7 +341,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
       it "can filter away the results", js: true do
         [['Gender', 'Man'],
-         ['Sex', 'Man'],
+         ['Sex', 'Male'],
          ['Ethnic Group', 'Chinese'],
          ['Sexuality', 'LGBQ+'],
          ['Religion', 'Muslim'],
@@ -480,7 +480,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
       it_should_behave_like 'filterable', 'Location', 'London'
       it_should_behave_like 'filterable', 'Department', 'Sales'
       it_should_behave_like 'filterable', 'Gender', 'Woman'
-      it_should_behave_like 'filterable', 'Sex', 'Woman'
+      it_should_behave_like 'filterable', 'Sex', 'Female'
       it_should_behave_like 'filterable', 'Ethnic Group', 'Chinese'
       it_should_behave_like 'filterable', 'Sexuality', 'LGBQ+'
       it_should_behave_like 'filterable', 'Religion', 'Muslim'
@@ -627,7 +627,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
         it_should_behave_like 'filterable', 'Location', 'London'
         it_should_behave_like 'filterable', 'Department', 'Sales'
         it_should_behave_like 'filterable', 'Gender', 'Woman'
-        it_should_behave_like 'filterable', 'Sex', 'Woman'
+        it_should_behave_like 'filterable', 'Sex', 'Female'
         it_should_behave_like 'filterable', 'Ethnic Group', 'Chinese'
         it_should_behave_like 'filterable', 'Sexuality', 'LGBQ+'
         it_should_behave_like 'filterable', 'Religion', 'Muslim'
