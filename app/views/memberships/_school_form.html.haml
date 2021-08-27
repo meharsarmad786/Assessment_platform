@@ -3,11 +3,11 @@
     .radio.col-span-2.mb-2
       %label
         %input{name: "school_type", type: "radio", value: "state_school", checked: (school_type == nil || school_type == 'state_school')}
-        A State / Maintained School
+        A State/ Maintained School
     .radio.col-span-2.mb-2
       %label
         %input{name: "school_type", type: "radio", value: "non_maintained_school", data: {target: 'membership-school-cost.nonMaintainedSchool'}, checked: school_type == 'non_maintained_school'}
-        A Non-Maintained / International School
+        A Non-Maintained/ International School
     .radio.mb-2
       %label
         %input{name: "school_type", type: "radio", value: "multi_academy_trust", data: {target: 'membership-school-cost.multiAcademyTrust'}, checked: school_type == 'multi_academy_trust'}
@@ -20,7 +20,7 @@
         Number of settings must be 1 or more
 
   .grid.md:grid-cols-2.gap-32.text-lg.font-semibold.mb-2.lg:mb-3.leading-tight
-    %div How many staff do you have at your setting (including support staff)? Please note in order to complete the staff assessment each member of staff will need an organisational email address.
+    %div Number of staff (this can include SBL, admin, support and site). For MATs, in order to complete the staff assessment, each member of staff will need an organisational email address.
     .hidden.md:block The total cost for a year's membership is just:
 
   .md:grid.md:grid-cols-3.md:gap-x-6.gap-y-2.text-2xl.md:text-4xl.md:px-12.mb-8
