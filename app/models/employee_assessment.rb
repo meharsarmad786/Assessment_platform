@@ -59,7 +59,7 @@ class EmployeeAssessment < Result
       send(version).each do |key, values|
         filtered_enums[key] = EmployeeAssessment.send(key).slice(*values)
       end
-      filtered_enums
+      filtered_enums.with_indifferent_access
     end
 
 
