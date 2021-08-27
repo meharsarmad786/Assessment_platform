@@ -203,7 +203,7 @@ RSpec.describe 'Completing the Employee Assessment' do
 
             context 'for a 2021 survey' do
               before do
-                assessment.employee_survey.update(demographics_version: :v1_2021)
+                assessment.employee_survey.update(demographics_version: :v2)
                 # refresh the page
                 visit current_path
               end

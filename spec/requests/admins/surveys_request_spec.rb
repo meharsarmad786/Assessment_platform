@@ -30,7 +30,7 @@ RSpec.describe 'Surveys', type: :request do
             name: 'My Survey',
             respondent_type: 'employee',
             organisation_type: 'business',
-            demographics_version: 'v1_2020'
+            demographics_version: 'v1'
           }
         }
 
@@ -43,7 +43,7 @@ RSpec.describe 'Surveys', type: :request do
             name: 'My Survey',
             respondent_type: 'employee',
             organisation_type: 'business',
-            demographics_version: 'v1_2020'
+            demographics_version: 'v1'
           },
           commit: 'Save'
         }
@@ -57,7 +57,7 @@ RSpec.describe 'Surveys', type: :request do
             name: 'My Survey',
             respondent_type: 'employee',
             organisation_type: 'business',
-            demographics_version: 'v1_2020'
+            demographics_version: 'v1'
           },
           commit: 'Publish'
         }
@@ -72,7 +72,7 @@ RSpec.describe 'Surveys', type: :request do
             name: '',
             respondent_type: 'employee',
             organisation_type: 'business',
-            demographics_version: 'v1_2020'
+            demographics_version: 'v1'
           }
         }
         expect(response.body).to include('Name can&#39;t be blank')
@@ -85,7 +85,7 @@ RSpec.describe 'Surveys', type: :request do
               name: 'My Survey',
               respondent_type: 'wrong',
               organisation_type: 'business',
-              demographics_version: 'v1_2020'
+              demographics_version: 'v1'
             }
           }
         }.to raise_error(ArgumentError)

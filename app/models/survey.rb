@@ -8,7 +8,7 @@ class Survey < ApplicationRecord
 
   enum respondent_type: { employee: 0, representative: 1 }
   enum organisation_type: { business: 0, school: 1 }
-  enum demographics_version: { v1_2020: 0, v1_2021: 1 }
+  enum demographics_version: { v1: 0, v2: 1 }
 
   validates :name, :respondent_type, :organisation_type, presence: true
   validates :demographics_version, presence: true,

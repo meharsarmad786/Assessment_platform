@@ -10,7 +10,7 @@ class EmployeeAssessment < Result
   }, _prefix: true
   enum sexuality: {
     lgbq: 0, heterosexual: 1, prefer_not_to_say: 2,
-    not_listed: 4, none: 5
+    not_listed: 3, none: 4
   }, _prefix: true
   enum religion: {
     none: 0, muslim: 1, hindu: 2, buddhist: 3, christian: 4, jewish: 5,
@@ -44,7 +44,7 @@ class EmployeeAssessment < Result
     other_arab: 16,
     other_other: 17,
     prefer_not_to_say: 18,
-    asian_or_british_asian: 19,
+    asian_or_asian_british: 19,
     black_african_caribbean_or_black_british: 20,
     indigenous: 21
   }, _prefix: true
@@ -63,7 +63,7 @@ class EmployeeAssessment < Result
     end
 
 
-    def v1_2020
+    def v1
       {
         sexes: [:man, :woman, :prefer_not_to_say],
         genders: [
@@ -91,7 +91,7 @@ class EmployeeAssessment < Result
       }
     end
 
-    def v1_2021
+    def v2
       {
         sexes: [
           :man, :woman, :intersex, :trans_man, :trans_woman,
@@ -113,7 +113,7 @@ class EmployeeAssessment < Result
         ],
         disabilities: [:yes, :no, :prefer_not_to_say],
         ethnic_groups: [
-          :other_arab, :asian_or_british_asian,
+          :other_arab, :asian_or_asian_british,
           :black_african_caribbean_or_black_british, :indigenous,
           :mixed_other, :white_other, :other_other,
           :prefer_not_to_say

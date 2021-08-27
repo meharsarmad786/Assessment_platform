@@ -92,7 +92,7 @@ class EmployeeAssessmentsController < ApplicationController
   end
 
   def fields_all_present?
-    if @assessment.employee_survey.demographics_version == :v1_2020
+    if @assessment.employee_survey.demographics_version == :v1
       fields = %w(sex gender sexuality ethnic_group religion
         parental_status disability belief_in_equal_opportunities)
     else

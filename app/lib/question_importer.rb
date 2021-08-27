@@ -30,7 +30,7 @@ class QuestionImporter
         draft: false,
         respondent_type: Survey.respondent_types['employee'],
         organisation_type: Survey.organisation_types['business'],
-        demographics_version: 'v1_2020'
+        demographics_version: 'v1'
       )
       business_employee.save
       school_representative = Survey.find_or_initialize_by(
@@ -45,7 +45,7 @@ class QuestionImporter
         draft: false,
         respondent_type: Survey.respondent_types['employee'],
         organisation_type: Survey.organisation_types['school'],
-        demographics_version: 'v1_2020'
+        demographics_version: 'v1'
       )
       school_employee.save
 
