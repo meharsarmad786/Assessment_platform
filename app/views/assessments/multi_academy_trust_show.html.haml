@@ -1,0 +1,66 @@
+.max-w-lg.lg:max-w-xl.mx-auto.text-center
+  - if @organisation.school_type == "multi_academy_trust"
+    = render "assessments/multi_academy_trust_school_signup_header", current_step: 5
+
+  %h1.text-lg.md:text-xl.lg:text-2xl.font-semibold.leading-7.mb-4.md:mb-8.lg-mb-10
+    Let's just check everything is correct before we launch your Self Assessment
+  - if @organisation.has_locations
+    #test-locations.bg-white.rounded-xmd.mx-auto.p-2.text-left.md:p-4.lg:px-6.mb-4.md:mb-6.shadow-emboss
+      .flex.justify-between
+        %h2.text-base.md:text-lg.font-semibold.mb-4 Settings
+        %div
+          - if @organisation.has_locations
+            = link_to "Edit", edit_location_path, class: "rounded inline-block bg-black text-white py-1 px-2 text-xs font-semibold"
+      %span
+        -if @locations.present?
+          - @locations.each do |f|
+            %p.font-bold= f.name
+            .text-sm.md:flex.items-center.leading-tight.font-bold.border-dotted.border-gray-400.border-b-2.py-1
+        - else
+          .text-sm.font-semibold.pb-1.mb-2= "You haven't added any trusts"
+          .text-sm.font-semibold.pb-1.mb-2= "Click edit to add trust"
+
+  - if @show_representatives
+    #test-representatives.bg-white.rounded-lg.p-2.text-left.md:p-4.lg:px-6.mb-4.md:mb-6.lg:mb-8.shadow-emboss
+      .flex.justify-between
+        %h2.text-base.md:text-lg.font-semibold.mb-4 Champions
+        %div
+          = link_to "Edit", new_assessment_representative_path(@assessment), class: "rounded inline-block bg-black text-white py-1 px-2 text-xs font-semibold"
+      - if @locations.any?
+        .mb-2
+          .md:hidden
+            - @locations.each do |l|
+              .text-sm.md:flex.items-center.leading-tight.font-bold.border-dotted.border-gray-400.border-b-2.py-1
+                %p.py-1.w-full= l.temp_representative_name
+                %p.py-1.w-full= l.temp_representative_email
+                %p.py-1.w-full= l.name
+
+          %table.hidden.md:table.text-sm.leading-tight.font-bold.table-auto.w-full
+            %tbody
+              - @locations.each do |l|
+                %tr.border-dotted.border-gray-400.border-b-2
+                  %td.py-2.pr-1= l.temp_representative_name
+                  %td.py-2.px-1= l.temp_representative_email
+                  %td.py-2.pl-1= l.name
+      - else
+        .text-sm.font-semibold.pb-1.mb-2 You haven't added any representatives
+
+
+  .bg-white.rounded-lg.p-2.text-left.md:p-4.lg:px-6.mb-4.md:mb-6.lg:mb-8.shadow-emboss
+    .flex.justify-between
+      %h2.text-base.md:text-lg.font-semibold.mb-4 Permitted email addresses
+      %div
+        = link_to 'Edit permitted domains', permitted_domains_path, class: 'rounded bg-black text-white font-semibold py-1 px-2 text-xs'
+
+    .md:flex.md:items-stretch
+      .md:flex-1.mb-4.md:mb-0
+        %p.mb-1.text-sm.md:mr-px.border-dotted.border-gray-400.border-b-2.py-1 Permitted email addresses
+        - @organisation.permitted_domains_array.each do |domain|
+          %p.font-semibold @#{domain}
+      .md:flex-1
+        %p.mb-1.text-sm.border-dotted.border-gray-400.border-b-2.py-1 Number of respondents
+        %p.font-semibold#test-num-of-respondents= @assessment.num_of_respondents
+
+  = link_to launch_assessment_path(assessment_id: @assessment.id), method: :post, class: "button green px-8 mt-4 text-base" do
+    Confirm
+    = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")

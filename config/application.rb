@@ -47,5 +47,11 @@ module AssessmentPlatform
     # functionality, so we have to configure it here manually.
     # https://github.com/hotwired/turbo-rails#compatibility-with-rails-ujs
     config.action_view.form_with_generates_remote_forms = false
+
+    # Disable field_with_errors because we have a lot of custom styles
+    # that don't appreciate a <div> being added to the DOM.
+    ActionView::Base.field_error_proc = Proc.new do |html_tag, instance|
+      html_tag
+    end
   end
 end

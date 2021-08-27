@@ -4,11 +4,11 @@ export default class extends Controller {
   static targets = ["totalCost", "numberOfEmployees", "costPerEmployee",
     'minNumOfEmployeesDesktop', 'minNumOfEmployeesMobile', 'submitButton']
 
-  // When a user clicks the calculate cost button, a request is made to 
+  // When a user clicks the calculate cost button, a request is made to
   // the server for the price and then the page is updated with the response.
   async calculateCost(event) {
     event.preventDefault();
-    
+
     const numberOfEmployees = this.numberOfEmployeesTarget.value;
     // If the user inputs a number less than 1
     if (numberOfEmployees < 1) {
@@ -17,13 +17,13 @@ export default class extends Controller {
       this._disableSubmitButton();
       return
     }
-    
+
     this._hideMinNumOfEmployeesMessage();
 
     // Fetch the cost of the membership
     const params = { num_of_respondents: numberOfEmployees };
-    const response = await fetch("/memberships/calculate_cost.json", {
-      method: "POST", 
+    const response = await fetch("/memberships/calculate_business_cost.json", {
+      method: "POST",
       headers: {
         "X-CSRF-Token": Rails.csrfToken(),
         'Content-Type': 'application/json'
@@ -31,7 +31,7 @@ export default class extends Controller {
       body: JSON.stringify(params)
     });
     const parsedReponse = await response.json();
-    
+
     // Update the total cost
     this.totalCostTarget.classList.remove('text-gray-500');
     this.totalCostTarget.innerHTML = `£${this._convertPenceToPounds(parsedReponse.cost)}`;
@@ -42,7 +42,7 @@ export default class extends Controller {
     // Enable the submit button
     this._enableSubmitButton();
   }
-  
+
   // Takes pence and converts it to pounds.
   // If the pounds value is a integer, then it returns the value as an integer.
   _convertPenceToPounds(costInPence) {
@@ -59,7 +59,7 @@ export default class extends Controller {
     // and one for mobile
     this.minNumOfEmployeesMobileTarget.classList.remove('hidden');
   }
-  
+
   _hideMinNumOfEmployeesMessage() {
     // There are two html targets, one for desktop...
     let classList = this.minNumOfEmployeesDesktopTarget.classList;

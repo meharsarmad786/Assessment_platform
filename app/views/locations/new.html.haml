@@ -2,22 +2,24 @@
   = render 'assessments/business_signup_header', current_step: 3
 
   .text-lg.md:text-xl.lg:text-2xl.font-semibold.leading-tight.lg:mx-12.mb-4.md:mb-8
-    First let's add the different branches or office locations that you'd like to be able to view separately in your results.
+    = t("location.#{@organisation.organisation_type.downcase}_info")
 
   = form_with url: bulk_modify_locations_url, method: 'post', data: {turbo: false}, class: ''  do |form|
-    %div{data: {controller: "dynamic-fields"}}
+    %div{data: {controller: "dynamic-fields", dynamic_fields_max_value: @assessment.num_of_schools, dynamic_fields_school_type_value: @organisation.school_type }}
       %template{data: {target: "dynamic-fields.fieldInputTemplate"}}
-        = render 'application/dynamic_field', field_type: 'location', placeholder: 'London'
+        = render 'application/dynamic_field', field_type: 'location', placeholder: t("location.#{@organisation.organisation_type.downcase}_placeholder")
       - @locations.each do |location|
-        = render 'application/dynamic_field', field_type: 'location', record: location, placeholder: 'London'
+        = render 'application/dynamic_field', field_type: 'location', record: location, placeholder: t("location.#{@organisation.organisation_type.downcase}_placeholder")
       - if @locations.empty?
-        = render 'application/dynamic_field', field_type: 'location', placeholder: 'London'
+        = render 'application/dynamic_field', field_type: 'location', placeholder: t("location.#{@organisation.organisation_type.downcase}_placeholder")
 
       %div{data: {target: 'dynamic-fields.newField'}}
         = link_to "#", data: {action: "dynamic-fields#addField"}, class: 'button rounded-xmd bg-grey-signup-steps-text px-4 mt-2 text-base text-white' do
           Add
           = inline_svg_tag "icons/plus-symbol.svg", class: "object-scale-down h-5 inline fill-current text-white"
         %br
+        .text-sm.hidden.text-red.leading-tight{ data: {target: 'dynamic-fields.maxLocationsReached'}}
+          Max number of settings reached.
 
     = button_tag type: 'submit', class: "button green px-8 mt-12 text-base" do
       Continue

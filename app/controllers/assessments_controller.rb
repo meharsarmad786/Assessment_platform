@@ -39,6 +39,12 @@ class AssessmentsController < ApplicationController
     @locations = @assessment.locations
     @departments = @assessment.departments
     @show_representatives = @locations.any? &:has_temp_representative?
+
+    if @organisation.school_type == 'multi_academy_trust'
+      render 'multi_academy_trust_show'
+    else
+      render 'show'
+    end
   end
 
   # Launch an assessment. If there are any representatives added, creates the users.
