@@ -172,7 +172,7 @@ class EmployeeAssessment < Result
         ],
         single_parents: [:yes, :no, :prefer_not_to_say],
         pregnancies: [:yes, :no, :prefer_not_to_say],
-        socio_economic_status: [
+        socio_economic_statuses: [
           :never_lower, :currently_lower, :previously_lower, :prefer_not_to_say
         ]
       }.with_indifferent_access
