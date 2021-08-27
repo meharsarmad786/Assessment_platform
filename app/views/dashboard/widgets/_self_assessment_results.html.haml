@@ -9,7 +9,7 @@
       .flex-shrink.flex.justify-between.items-center
         - ProgressValue.chosen_options.each do |answer, enum_value|
           = render 'dashboard/utility/section_score',
-              colour: colour_for(answer),
+              answer: answer,
               score: @self_assessment_overview.overall_score_for(section, enum_value)
 
   = link_to assessment_self_assessment_results_path(@assessment), title: 'View full Self Assessment results', class: 'button black mt-8 text-md' do

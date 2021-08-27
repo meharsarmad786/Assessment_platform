@@ -41,7 +41,9 @@ RSpec.describe "When managing questions", type: :feature do
 
       # Delete
 
-      click_link "Delete"
+      within '.test-question' do
+        click_link "Delete"
+      end
       # If this becomes a JS test, you'll need to confirm the alert here.
       expect(page).to have_text I18n.t("admins.questions.destroy.deleted")
       expect(page).to_not have_text title
@@ -81,14 +83,16 @@ RSpec.describe "When managing questions", type: :feature do
 
       # Delete
 
-      click_link "Delete"
+      within '.test-question' do
+        click_link "Delete"
+      end
       # If this becomes a JS test, you'll need to confirm the alert here.
       expect(page).to have_text I18n.t("admins.questions.destroy.deleted")
       expect(page).to_not have_text title
     end
   end
 
-  describe "for self assessments" do
+  describe "for employee assessments" do
     let!(:section) { create :section, :business_employee }
     let(:survey) { section.survey }
 
@@ -120,10 +124,59 @@ RSpec.describe "When managing questions", type: :feature do
 
       # Delete
 
-      click_link "Delete"
+      within '.test-question' do
+        click_link "Delete"
+      end
       # If this becomes a JS test, you'll need to confirm the alert here.
       expect(page).to have_text I18n.t("admins.questions.destroy.deleted")
       expect(page).to_not have_text title
+    end
+
+    it "can manage child questions", js: true do
+      visit admins_survey_path(survey)
+      click_link I18n.t("admins.surveys.show.new_likert_question")
+
+      title = "A new question title"
+      help = "Some help text"
+
+      # Miss out the options
+      fill_in "question_title", with: title
+      fill_in "question_help", with: help
+      check "question_important"
+
+      click_button "commit"
+
+      # Test Likert question creation
+
+      click_link "New child question"
+      click_link "Likert"
+
+      title = "A new child question title"
+      fill_in "question_title", with: title
+      click_button "commit"
+
+      expect(page).to have_text I18n.t("admins.questions.likert_questions.create.created")
+      expect(page).to have_text(title)
+      expect(page).to have_text("#{section.number}.1.1")
+
+      # Test they're always optional
+      question_id = Question.find_by!(title: title).id
+      within("#test-question-#{question_id}") do
+        expect(page).to_not have_text('Required')
+      end
+      
+      # Test tickbox question creation
+      click_link "New child question"
+      click_link "Tickbox"
+
+      title = "A new tickbox child question title"
+      fill_in "question_title", with: title
+      fill_in "question_options_as_string", with: "Some\nOptions"
+      click_button "commit"
+
+      expect(page).to have_text I18n.t("admins.questions.tick_questions.create.created")
+      expect(page).to have_text(title)
+      expect(page).to have_text("#{section.number}.1.2")
     end
   end
 end

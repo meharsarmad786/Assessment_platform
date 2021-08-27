@@ -9,6 +9,9 @@ RSpec.describe 'Filtering self assessment results', type: :feature do
   let!(:locations) { FactoryBot.create_list :location, 2, assessment: assessment }
 
   before do
+    # Give the user a name so we can spot them in the results
+    user.update(name: FFaker::Name.name)
+
     assessment.update(organisation: organisation)
     # Make sure assessment is for the survey that has been answered
     assessment.representative_survey = answer.question.section.survey
@@ -48,7 +51,7 @@ RSpec.describe 'Filtering self assessment results', type: :feature do
       expect(page).to have_content 'Filter Results'
       expect(page).to_not have_link 'Clear filters'
 
-      section_score = find(:css, ".border-green-score")
+      section_score = find(:css, ".text-green-score")
 
       # Check we have both answers visible first
       expect(section_score).to have_text('2')
@@ -69,22 +72,23 @@ RSpec.describe 'Filtering self assessment results', type: :feature do
 
     it 'shows the responses of the reps', js: true do
       expect(page).to have_content 'Filter Results'
-      find('.js-test-reveal-questions').click
+      click_button "Expand section #{question.section.number} question scores"
       find('.js-test-reveal-question-details').click
-      location_row = find("#js-test-location_id-#{locations.second.id}")
+      location_row = find(".js-answer-yes")
       expect(location_row).to have_text locations.second.representative.name
       expect(location_row).to have_text locations.second.name
-      expect(location_row).to have_css '#test-response-green'
     end
 
     it 'can filter away representatives responses', js: true do
       expect(page).to have_content 'Filter Results'
       expect(page).to_not have_link 'Clear filters'
 
-      find('.js-test-reveal-questions').click
+      click_button "Expand section #{question.section.number} question scores"
       find('.js-test-reveal-question-details').click
 
-      expect(page).to have_css "#js-test-location_id-#{locations.first.id}"
+      # Check both responses are there
+      expect(page).to have_text locations.first.representative.name
+      expect(page).to have_text locations.second.representative.name
 
       # Apply a filter.
       click_button 'Filter results'
@@ -94,11 +98,14 @@ RSpec.describe 'Filtering self assessment results', type: :feature do
         click_button 'Filter results'
       end
 
-      find('.js-test-reveal-questions').click
+      click_button "Expand section #{question.section.number} question scores"
       find('.js-test-reveal-question-details').click
 
-      expect(page).to_not have_css "#js-test-location_id-#{locations.first.id}"
-      expect(page).to have_css "#js-test-location_id-#{locations.second.id}"
+      # Need the page to reload
+      expect(page).to_not have_css('.modal')
+
+      expect(page).to_not have_text locations.first.representative.name
+      expect(page).to have_text locations.second.representative.name
 
       # And clear the filters.
       click_link 'Clear filters'
@@ -106,31 +113,11 @@ RSpec.describe 'Filtering self assessment results', type: :feature do
       # This sleep is needed because the page already has this stuff on it
       # so Capybara tries to interact before the page reloads
       sleep 2
-      find('.js-test-reveal-questions').click
+      click_button "Expand section #{question.section.number} question scores"
       find('.js-test-reveal-question-details').click
 
-      expect(page).to have_css "#js-test-location_id-#{locations.first.id}"
-      expect(page).to have_css "#js-test-location_id-#{locations.second.id}"
-    end
-
-    context 'with an important question' do
-      before do
-        answer.question.update!(important: true)
-        answer.answer_value.update!(chosen_option: :no)
-      end
-
-      it 'has a tooltip showing the location that gave a bad answer', js: true do
-        visit '/'
-        click_link 'View full results'
-        find('.expand-button').click
-        within "#test-question-#{answer.question.id}" do
-          location = locations.first.name
-          expect(page).to_not have_text(location)
-          find("[data-target='tooltip.trigger']").click
-          expect(page).to have_text(location)
-        end
-      end
-
+      expect(page).to have_text locations.first.representative.name
+      expect(page).to have_text locations.second.representative.name
     end
   end
 end

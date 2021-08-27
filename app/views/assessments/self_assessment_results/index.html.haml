@@ -13,7 +13,7 @@
         = button_tag 'Filter results', data: {action: 'click->filters#toggleFilterModal' }, class: 'button black capitalize text-xs lg:text-sm', aria: { label: 'Filter results' }
 
 
-  .my-4.md:my-6.results
+  .my-4.md:my-6.results.bg-white.-mx-3.md:mx-0.md:px-8.md:py-4
     - @sections.each do |section|
       = render 'section', section: section
 

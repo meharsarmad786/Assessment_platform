@@ -8,11 +8,8 @@ class EmployeeAssessments::SectionsController < ApplicationController
   def show
     @organisation = @submission.assessment.organisation
 
-    # Fetch all the employee assessment sections, and for each one determine
-    # whether the current employee has completed the section. This is so that
-    # we can display the section navigation and show the user which sections
-    # have already been completed.
-    @sections = Section.where(survey: @submission.assessment.employee_survey)
+    # Fetch all the employee assessment sections.
+    @sections = Section.where(survey: @submission.assessment.employee_survey).order(:number)
 
     @current_section = @sections.find_by!(number: params[:number])
 
