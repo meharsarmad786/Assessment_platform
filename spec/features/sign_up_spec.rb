@@ -344,7 +344,7 @@ RSpec.describe 'Signup', type: :feature do
       create :survey, :representative, :school
       visit '/'
       click_link 'Education membership'
-      choose('A Non-Maintained / International School')
+      choose('A Non-Maintained/ International School')
       fill_in 'num_of_schools', with: number_of_trusts
       fill_in 'num_of_respondents', with: 25
       click_link 'Calculate'
