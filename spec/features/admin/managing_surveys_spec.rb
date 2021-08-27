@@ -16,6 +16,7 @@ RSpec.describe 'Admin', type: :feature do
     fill_in('survey_name', with: 'New Survey')
     select('Business', from: 'survey_organisation_type')
     select('Employee Assessment', from: 'survey_respondent_type')
+    select('V1', from: 'survey_demographics_version')
 
     click_on('Save')
 

@@ -40,11 +40,11 @@ RSpec.describe 'Employee assessments', :js, :visual, type: :feature do
     Percy.snapshot page, name: 'Asking for personal details'
 
     # Complete details
-    choose 'employee_assessment_sex_male'
+    choose 'employee_assessment_sex_man'
     choose 'employee_assessment_gender_man'
     click_on 'White'
     choose 'employee_assessment_ethnic_group_white_british'
-    choose 'employee_assessment_sexuality_lgbtq'
+    choose 'employee_assessment_sexuality_lgbq'
     choose 'employee_assessment_religion_hindu'
     choose 'employee_assessment_parental_status_carer'
     choose 'employee_assessment_disability_no'

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_08_23_112415) do
+ActiveRecord::Schema.define(version: 2021_08_26_073850) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -110,12 +110,13 @@ ActiveRecord::Schema.define(version: 2021_08_23_112415) do
     t.integer "mark"
     t.integer "num_of_schools"
     t.string "age_phase"
-    t.integer "students_on_role"
-    t.integer "full_time_staff"
-    t.integer "part_time_staff"
+    t.string "students_on_role"
+    t.string "full_time_staff"
+    t.string "part_time_staff"
     t.string "focusing_on_whole_setting"
     t.boolean "cluster_is_using_gec"
     t.boolean "existing_equalities_policy"
+    t.integer "num_of_schools"
     t.index ["organisation_id"], name: "index_assessments_on_organisation_id"
   end
 
@@ -195,6 +196,7 @@ ActiveRecord::Schema.define(version: 2021_08_23_112415) do
     t.string "school_type"
     t.boolean "owner_is_senior"
     t.string "represented_organisation"
+    t.string "school_type"
     t.index ["owner_id"], name: "index_organisations_on_owner_id"
   end
 
@@ -273,6 +275,7 @@ ActiveRecord::Schema.define(version: 2021_08_23_112415) do
     t.integer "organisation_type", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.integer "demographics_version"
   end
 
   create_table "tick_values", force: :cascade do |t|

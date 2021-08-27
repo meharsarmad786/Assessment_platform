@@ -115,28 +115,42 @@ en:
       asian_bangladeshi: Bangladeshi
       asian_chinese: Chinese
       asian_indian: Indian
+      asian_or_asian_british: Asian or Asian British
       asian_other: Any other Asian background
       asian_pakistani: Pakistani
       black_african: African
+      black_african_caribbean_or_black_british: Black, African, Caribbean or Black British
       black_caribbean: Caribbean
       black_other: Any other Black / African / Caribbean background
-      mixed_other: Any other Mixed / Multiple ethnic background
+      indigenous: Indigenous
+      mixed_other: 
+        v1: Any other Mixed / Multiple ethnic background
+        v2: Mixed or Multiple ethnic groups
       mixed_white_and_black_caribbean: White and Black Caribbean
       mixed_white_and_black_african: White and Black African
       mixed_white_and_asian: White and Asian
       other_arab: Arab
-      other_other: Any other ethnic group
+      other_other:
+        v1: Any other ethnic group
+        v2: Something else
       prefer_not_to_say: I'd prefer not to say
       white_british: English / Welsh / Scottish / Northern Irish / British
       white_irish: Irish
-      white_other: Any other White background
+      white_other:
+        v1: Any other White background
+        v2: White
       white_traveller: Gypsy or Irish Traveller
     gender:
       man: Man
-      non_binary: Gender non-binary or gender non-conforming
+      matches_assignment_at_birth: My gender identity matches the sex I was assigned at birth
+      non_binary:
+        v1: Gender non-binary or gender non-conforming
+        v2: Non-binary
+      none: I do not identify as having a gender
       prefer_not_to_say: I'd prefer not to say
       trans_man: Trans-man
       trans_woman: Trans-woman
+      variant_identity: Another gender variant identity
       woman: Woman
     # Used on tooltips for flagged questions e.g.
     # 50% of x
@@ -148,11 +162,17 @@ en:
       trans_woman: trans-women
       woman: women
     parental_status:
-      carer: Carer
+      carer:
+        v1: Carer
+        v2: I'm a carer
       guardian: Guardian
-      none: Not a parent
+      none:
+        v1: Not a parent
+        v2: I'm not a parent
       parent: Parent
+      parent_or_guardian: I'm a parent or guardian
       prefer_not_to_say: I'd prefer not to say
+      something_else: Something else
     religion:
       buddhist: Buddhist
       christian: Christian
@@ -162,13 +182,29 @@ en:
       none: No religion
       other: Other
       prefer_not_to_say: I'd prefer not to say
+      sikh: Sikh
     sex:
-      female: Female
-      male: Male
+      intersex: Intersex
+      man:
+        v1: Male
+        v2: Man
+      none: I do not identify as having a sex
+      not_listed: I identify my sex as something that isn’t listed here
       prefer_not_to_say: I'd prefer not to say
+      trans_man: Trans man
+      trans_woman: Trans woman
+      woman:
+        v1: Female
+        v2: Woman
     sexuality:
-      heterosexual: Straight/Heterosexual
-      lgbtq: LGBTQ+
+      heterosexual:
+        v1: Straight/Heterosexual
+        v2: Heterosexual
+      lgbq:
+        v1: LGBQ+
+        v2: LGBQ+ (Lesbian, Gay, Bisexual, Queer, Pansexual, Asexual+)
+      none: I don’t identify as having an orientation
+      not_listed: Another orientation that’s not listed here
       prefer_not_to_say: I'd prefer not to say
   helpers:
     label:
