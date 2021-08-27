@@ -148,7 +148,7 @@ class EmployeeAssessment < Result
           :other, :prefer_not_to_say
         ],
         parental_statuses: [
-          :none, :parent_or_guardian, :other, :prefer_not_to_say
+          :none, :parent_or_guardian, :carer, :other, :prefer_not_to_say
         ],
         disabilities: [:yes, :no, :prefer_not_to_say],
         ethnic_groups: [
