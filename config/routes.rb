@@ -123,7 +123,7 @@ Rails.application.routes.draw do
   end
 
   namespace :admins do
-    get '/users', to: 'users#index', as: :users
+    resources :users, only: [:index]
     resources :otp_secrets, only: [:new, :create]
     resources :surveys, only: [:index, :new, :edit, :create, :update, :show] do
       resources :sections, except: [:show], module: 'surveys'
