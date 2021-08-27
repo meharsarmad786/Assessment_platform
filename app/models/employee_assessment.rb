@@ -49,6 +49,46 @@ class EmployeeAssessment < Result
     indigenous: 21
   }, _prefix: true
 
+  # New for V2
+  enum additional_needs: { yes: 0, no: 1, prefer_not_to_say: 2 },
+    _prefix: true
+  enum disability_declared: { yes: 0, no: 1, prefer_not_to_say: 2 },
+    _prefix: true
+  enum identifies_disability_as: { yes: 0, no: 1, prefer_not_to_say: 2 },
+    _prefix: true
+  enum age: {
+    "16_19": 0, "20_39": 1, "30_39": 2, "40_49": 3, "50_59": 4,
+    "60_plus": 5, prefer_not_to_say: 6
+  }, _prefix: true
+  enum single_parent: { yes: 0, no: 1, prefer_not_to_say: 2 },
+    _prefix: true
+  enum pregnancy: { yes: 0, no: 1, prefer_not_to_say: 2 },
+    _prefix: true
+  enum socio_economic_status: { 
+    never_lower: 0, currently_lower: 1, previously_lower: 2,
+    prefer_not_to_say: 3
+  }, _prefix: true
+
+  # Useful for constructing big SQL queries with all the demographics
+  ALL_DEMOGRAPHICS = [
+    :gender,
+    :sex,
+    :ethnic_group,
+    :sexuality,
+    :religion,
+    :parental_status,
+    :disability,
+    :belief_in_equal_opportunities,
+
+    :additional_needs,
+    :disability_declared,
+    :identifies_disability_as,
+    :age,
+    :single_parent,
+    :pregnancy,
+    :socio_economic_status
+  ]
+
   belongs_to :employee
 
   def survey_type; :employee; end
@@ -61,7 +101,6 @@ class EmployeeAssessment < Result
       end
       filtered_enums.with_indifferent_access
     end
-
 
     def v1
       @v1 ||= {
