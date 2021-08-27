@@ -75,7 +75,7 @@ class EmployeeAssessmentsController < ApplicationController
       # argument so it doesn't use `throw` to abort its block. This results
       # in the transaction being committed, but in the next release of Rails
       # it will rollback.
-      redirect_to thank_you_path and return
+      redirect_to thank_you_path
     end
 
   rescue ActiveRecord::RecordInvalid => e
@@ -92,12 +92,15 @@ class EmployeeAssessmentsController < ApplicationController
   end
 
   def fields_all_present?
-    if @assessment.employee_survey.v1_demographics?
+    case @assessment.employee_survey.demographics_version
+    when "v1"
       fields = %w(sex gender sexuality ethnic_group religion
         parental_status disability belief_in_equal_opportunities)
-    else
+    when "v2"
       fields = %w(sex gender sexuality ethnic_group religion
         parental_status disability)
+    else
+      raise "Unknown demographics version"
     end
     fields.all? {|param| employee_assessment_params[param].present? }
   end
