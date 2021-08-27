@@ -4,12 +4,16 @@ class Assessments::RepresentativesController < ApplicationController
   before_action :find_assessment, :find_organisation, :find_locations, :check_if_representatives_added
   before_action :ensure_assessment_is_paid!
 
-  def new; end
+  def new
+    render "new_#{@organisation.organisation_type}"
+  end
 
   def create
     unless params[:representatives].present?
       flash.now[:alert] = "Please choose whether you would like to add representatives to help fill out your Self Assessment"
-      render :new and return
+
+      render "new_#{@organisation.organisation_type}"
+      return
     end
 
     # Shortcut to the final check; if any reps were previously added, clear them
@@ -30,14 +34,21 @@ class Assessments::RepresentativesController < ApplicationController
         # Set the temporary names and emails, we'll create the users once the
         # assessment is launched.
         location.update(temp_representative_name: name, temp_representative_email: email)
+
+        if @organisation.school_type == "multi_academy_trust"
+          parsed_email = Mail::Address.new(email)
+          @organisation.permitted_domains += ",#{parsed_email.domain}"
+        end
       end
+
+      @organisation.save! if @organisation.school_type == "multi_academy_trust"
 
       if @locations.reload.all?(&:has_temp_representative?)
         # All is well, go to final check.
         redirect_to assessment_path(@assessment)
       else
         flash.now[:alert] = "Please provide the name and email of one representive for each location"
-        render :new and return
+        render "new_#{@organisation.organisation_type}"
       end
     end
   end

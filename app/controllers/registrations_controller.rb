@@ -2,7 +2,9 @@ class RegistrationsController < Devise::RegistrationsController
 
   def new
     @num_of_respondents = params[:num_of_respondents].to_i
+    @num_of_schools = params[:num_of_schools].to_i
     @organisation_type = params[:organisation_type]
+    @school_type = params[:school_type]
 
     # In case someone tries to sign up by visiting '/users/sign_up', take them
     # back to the start. They have to choose what type of organisation they want
@@ -25,8 +27,10 @@ class RegistrationsController < Devise::RegistrationsController
   #   respondents from the params and the active surveys.
   def create
     @num_of_respondents = params[:num_of_respondents].to_i
+    @num_of_schools = params[:num_of_schools].to_i
     @organisation_type = params[:organisation_type]
     @organisation_name = params[:organisation_name]
+    @school_type = params[:school_type]
 
     ActiveRecord::Base.transaction do
       # A lot of the code below has been lifted out of Devise.
@@ -61,7 +65,9 @@ class RegistrationsController < Devise::RegistrationsController
         name: params[:organisation_name],
         organisation_type: params[:organisation_type],
         permitted_domains: parsed_email.domain,
-        membership_active_until: 1.year.from_now)
+        membership_active_until: 1.year.from_now,
+        school_type: @school_type
+        )
 
       @organisation.save!
 
@@ -71,6 +77,7 @@ class RegistrationsController < Devise::RegistrationsController
 
       @assessment = @organisation.assessments.create!(
         num_of_respondents: @num_of_respondents,
+        num_of_schools: @num_of_schools,
         employee_survey: active_employee_survey.survey,
         representative_survey: active_representative_survey.survey
       )
@@ -79,7 +86,7 @@ class RegistrationsController < Devise::RegistrationsController
     # TODO: I don't think you can get here because the create! and save!
     # above will raise exceptions... but I'm not here to fix this.
     if @assessment.errors.any? || @organisation.errors.any?
-      redirect_to new_user_registration_path(num_of_respondents: @num_of_respondents)
+      redirect_to new_user_registration_path(num_of_respondents: @num_of_respondents, school_type: @school_type)
       return
     end
   end

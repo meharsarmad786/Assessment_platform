@@ -108,6 +108,7 @@ ActiveRecord::Schema.define(version: 2021_08_23_112415) do
     t.boolean "equal_leadership"
     t.boolean "equal_management"
     t.integer "mark"
+    t.integer "num_of_schools"
     t.string "age_phase"
     t.integer "students_on_role"
     t.integer "full_time_staff"
@@ -191,6 +192,7 @@ ActiveRecord::Schema.define(version: 2021_08_23_112415) do
     t.integer "student_body_makeup"
     t.string "permitted_domains", null: false
     t.datetime "membership_active_until"
+    t.string "school_type"
     t.boolean "owner_is_senior"
     t.string "represented_organisation"
     t.index ["owner_id"], name: "index_organisations_on_owner_id"

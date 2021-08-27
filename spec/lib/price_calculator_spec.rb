@@ -29,7 +29,7 @@ RSpec.describe 'PriceCalculator', type: :unit do
       num_of_employees = pair[:num_of_employees]
       price = pair[:price] * 100
 
-      calculated_price = PriceCalculator.cost(num_of_employees)
+      calculated_price = PriceCalculator.business_cost(num_of_employees)
       expect(calculated_price).to eq(price), "Price for #{num_of_employees} employees is wrong, should be #{price/100} but calculator returned #{calculated_price/100}."
     end
   end
