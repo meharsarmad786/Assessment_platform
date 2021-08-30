@@ -1,5 +1,5 @@
 = form.label "#{field}_#{value}", class: 'mx-1 md:mx-2 lg:mx-3 my-2 inline-block grey-radio-button'  do
   .flex.items-center
     .font-semibold.text-xs.md:text-base.lg:text-lg= label
-    = form.radio_button field, value, required: true, class: 'opacity-0 absolute'
+    = form.radio_button field, value, required: is_required, class: 'opacity-0 absolute'
     .radio-checked-purple.inline-block.rounded-full.h-4.w-4.md:h-6.md:w-6.bg-grey-main-bg.shadow-radio-sm.lg:shadow-radio.hover:bg-grey-main.ml-1.lg:ml-2

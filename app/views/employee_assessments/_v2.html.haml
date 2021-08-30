@@ -2,82 +2,82 @@
   = render 'field_label' do
     Your sex:
   - @demographics[:sexes].each do |key, value|
-    = render 'radio_button', form: form, field: :sex, value: key, label: fallback_t("employee_assessment.sex.#{key}", "v2")
+    = render 'radio_button', form: form, field: :sex, value: key, label: fallback_t("employee_assessment.sex.#{key}", "v2"), is_required: true
 
 .mb-7.lg:mb-10
   = render 'field_label' do
     Your gender:
   - @demographics[:genders].each do |key, value|
-    = render 'radio_button', form: form, field: :gender, value: key, label:  fallback_t("employee_assessment.gender.#{key}", "v2")
+    = render 'radio_button', form: form, field: :gender, value: key, label:  fallback_t("employee_assessment.gender.#{key}", "v2"), is_required: true
 
 .mb-7.lg:mb-10
   = render 'field_label' do
     Your sexuality:
   - @demographics[:sexualities].each do |key, value|
-    = render 'radio_button', form: form, field: :sexuality, value: key, label:  fallback_t("employee_assessment.sexuality.#{key}", "v2")
+    = render 'radio_button', form: form, field: :sexuality, value: key, label:  fallback_t("employee_assessment.sexuality.#{key}", "v2"), is_required: true
 
 .mb-7.lg:mb-10
   = render 'field_label' do
     Your ethnicity:
   - @demographics[:ethnic_groups].each do |key, value|
-    = render 'radio_button', form: form, field: :ethnic_group, value: key, label:  fallback_t("employee_assessment.ethnic_group.#{key}", "v2")
+    = render 'radio_button', form: form, field: :ethnic_group, value: key, label:  fallback_t("employee_assessment.ethnic_group.#{key}", "v2"), is_required: true
 
 .mb-7.lg:mb-10
   = render 'field_label' do
     Do you consider yourself to have a disability?
   - @demographics[:disabilities].each do |key, value|
-    = render 'radio_button', form: form, field: :disability, value: key, label:  fallback_t("employee_assessment.disability.#{key}", "v2")
+    = render 'radio_button', form: form, field: :disability, value: key, label:  fallback_t("employee_assessment.disability.#{key}", "v2"), is_required: true
 
 .mb-7.lg:mb-10
   = render 'field_label' do
     Do you consider yourself to have additional needs?
   - @demographics[:additional_needs].each do |key, value|
-    = render 'radio_button', form: form, field: :additional_needs, value: key, label:  fallback_t("employee_assessment.additional_needs.#{key}", "v2")
+    = render 'radio_button', form: form, field: :additional_needs, value: key, label:  fallback_t("employee_assessment.additional_needs.#{key}", "v2"), is_required: true
 
 .mb-7.lg:mb-10
   = render 'field_label' do
     Have you officially declared your disability at work?
   - @demographics[:disability_declareds].each do |key, value|
-    = render 'radio_button', form: form, field: :disability_declareds, value: key, label:  fallback_t("employee_assessment.disability_declared.#{key}", "v2")
+    = render 'radio_button', form: form, field: :disability_declareds, value: key, label:  fallback_t("employee_assessment.disability_declared.#{key}", "v2"), is_required: false
 
 .mb-7.lg:mb-10
   = render 'field_label' do
     How would you identify your disability or additional needs?
   - @demographics[:identifies_disability_as].each do |key, value|
-    = render 'radio_button', form: form, field: :identifies_disability_as, value: key, label:  fallback_t("employee_assessment.identifies_disability_as.#{key}", "v2")
+    = render 'radio_button', form: form, field: :identifies_disability_as, value: key, label:  fallback_t("employee_assessment.identifies_disability_as.#{key}", "v2"), is_required: false
 
 .mb-7.lg:mb-10
   = render 'field_label' do
     Your religion:
   - @demographics[:religions].each do |key, value|
-    = render 'radio_button', form: form, field: :religion, value: key, label:  fallback_t("employee_assessment.religion.#{key}", "v2")
+    = render 'radio_button', form: form, field: :religion, value: key, label:  fallback_t("employee_assessment.religion.#{key}", "v2"), is_required: true
 
 .mb-7.lg:mb-10
   = render 'field_label' do
     Age bracket:
   - @demographics[:ages].each do |key, value|
-    = render 'radio_button', form: form, field: :ages, value: key, label:  fallback_t("employee_assessment.age.a#{key}", "v2")
+    = render 'radio_button', form: form, field: :ages, value: key, label:  fallback_t("employee_assessment.age.a#{key}", "v2"), is_required: true
 
 .mb-7.lg:mb-10
   = render 'field_label' do
     How would you identify your parent/carer status?
   - @demographics[:parental_statuses].each do |key, value|
-    = render 'radio_button', form: form, field: :parental_status, value: key, label:  fallback_t("employee_assessment.parental_status.#{key}", "v2")
+    = render 'radio_button', form: form, field: :parental_status, value: key, label:  fallback_t("employee_assessment.parental_status.#{key}", "v2"), is_required: true
 
 .mb-7.lg:mb-10
   = render 'field_label' do
     Are you a single parent?
   - @demographics[:single_parents].each do |key, value|
-    = render 'radio_button', form: form, field: :single_parents, value: key, label:  fallback_t("employee_assessment.single_parent.#{key}", "v2")
+    = render 'radio_button', form: form, field: :single_parents, value: key, label:  fallback_t("employee_assessment.single_parent.#{key}", "v2"), is_required: false
 
 .mb-7.lg:mb-10
   = render 'field_label' do
     I have been pregnant whilst at this organisation
   - @demographics[:pregnancies].each do |key, value|
-    = render 'radio_button', form: form, field: :pregnancies, value: key, label:  fallback_t("employee_assessment.pregnancy.#{key}", "v2")
+    = render 'radio_button', form: form, field: :pregnancies, value: key, label:  fallback_t("employee_assessment.pregnancy.#{key}", "v2"), is_required: false
 
 .mb-7.lg:mb-10
   = render 'field_label' do
     Which of the following best describes your Socio-Economic Status?
   - @demographics[:socio_economic_statuses].each do |key, value|
-    = render 'radio_button', form: form, field: :socio_economic_statuses, value: key, label:  fallback_t("employee_assessment.socio_economic_status.#{key}", "v2")
+    = render 'radio_button', form: form, field: :socio_economic_statuses, value: key, label:  fallback_t("employee_assessment.socio_economic_status.#{key}", "v2"), is_required: true
