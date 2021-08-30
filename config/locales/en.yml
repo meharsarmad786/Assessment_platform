@@ -123,7 +123,7 @@ en:
       black_caribbean: Caribbean
       black_other: Any other Black / African / Caribbean background
       indigenous: Indigenous
-      mixed_other: 
+      mixed_other:
         v1: Any other Mixed / Multiple ethnic background
         v2: Mixed or Multiple ethnic groups
       mixed_white_and_black_caribbean: White and Black Caribbean
@@ -205,6 +205,44 @@ en:
         v2: LGBQ+ (Lesbian, Gay, Bisexual, Queer, Pansexual, Asexual+)
       none: I don’t identify as having an orientation
       not_listed: Another orientation that’s not listed here
+      prefer_not_to_say: I'd prefer not to say
+    additional_needs:
+      'no': 'No'
+      prefer_not_to_say: I'd prefer not to say
+      'yes': 'Yes'
+    disability_declared:
+      'no': 'No'
+      prefer_not_to_say: I'd prefer not to say
+      'yes': 'Yes'
+    identifies_disability_as:
+      physical: Physical
+      invisible: Invisible
+      chronic: Chronic
+      neurodivergence: Neurodivergence
+      learning: Learning
+      mental_health: Mental health
+      other: Other
+      prefer_not_to_say: I'd prefer not to say
+    age:
+      a16_19: 16 - 19
+      a20_39: 20 - 29
+      a30_39: 30 - 39
+      a40_49: 40 - 49
+      a50_59: 50 - 59
+      60_plus: 60+
+      prefer_not_to_say: 6
+    single_parent:
+      'no': 'No'
+      prefer_not_to_say: I'd prefer not to say
+      'yes': 'Yes'
+    pregnancy:
+      'no': 'No'
+      prefer_not_to_say: I'd prefer not to say
+      'yes': 'Yes'
+    socio_economic_status:
+      never_lower: I'm not currently (or previously) lower socio-economic status
+      currently_lower: I'm currently at a lower socio-economic status
+      previously_lower: I've previously been at a lower socio-economic status
       prefer_not_to_say: I'd prefer not to say
   helpers:
     label:

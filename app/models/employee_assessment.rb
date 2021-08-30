@@ -66,7 +66,7 @@ class EmployeeAssessment < Result
     _prefix: true
   enum pregnancy: { yes: 0, no: 1, prefer_not_to_say: 2 },
     _prefix: true
-  enum socio_economic_status: { 
+  enum socio_economic_status: {
     never_lower: 0, currently_lower: 1, previously_lower: 2,
     prefer_not_to_say: 3
   }, _prefix: true
