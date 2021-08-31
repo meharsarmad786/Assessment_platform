@@ -50,6 +50,8 @@ class Assessments::EmployeeResultsController < ApplicationController
       filters[:location_id] = params['location_id']
     end
 
+    @show_v2_filters = @assessment.surveys.where(respondent_type: "employee").first.demographics_version == "v2"
+
     # Fetch SelfAssessmentOverview
     self_assessments = @assessment
       .self_assessments
