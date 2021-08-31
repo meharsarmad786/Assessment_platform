@@ -6,7 +6,7 @@
 
 .mb-7.lg:mb-10
   = render 'field_label' do
-    Your gender:
+    Your gender identity:
   - @demographics[:genders].each do |key, value|
     = render 'radio_button', form: form, field: :gender, value: key, label:  fallback_t("employee_assessment.gender.#{key}", "v2"), is_required: true
 
