@@ -64,13 +64,13 @@ class ColourBar
   # nearest whole number.
   def red_score
     # if there are no aggregated answers return 0
-    return 0 if @agg_answers_and_questions.none?
+    return 0 if none?
 
     red_width = count_responses_for(@agg_answers_and_questions, [
       :negative, :very_negative
     ])
 
-    return (100 * red_width.to_f / total_num_responses).round
+    (100 * red_width.to_f / total_num_responses).round
   end
 
   # Returns the percentage width of the red section of the colour bar. This is
@@ -83,13 +83,13 @@ class ColourBar
   # answers), rounded to the nearest whole number.
   def amber_score
     # if there are no aggregated answers return 0
-    return 0 if @agg_answers_and_questions.none?
+    return 0 if none?
 
     amber_width = count_responses_for(@agg_answers_and_questions, [
       :neutral
     ])
 
-    return (100 * amber_width.to_f / total_num_responses).round
+    (100 * amber_width.to_f / total_num_responses).round
   end
 
   # Returns the percentage width of the amber section of the colour bar.
@@ -103,13 +103,13 @@ class ColourBar
   # nearest whole number.
   def green_score
     # if there are no aggregated answers return 0
-    return 0 if @agg_answers_and_questions.none?
+    return 0 if none?
 
     green_width = count_responses_for(@agg_answers_and_questions, [
       :very_positive, :positive
     ])
 
-    return (100 * green_width.to_f / total_num_responses).round
+    (100 * green_width.to_f / total_num_responses).round
   end
 
   # Returns the percentage width of the green section of the colour bar.
@@ -122,13 +122,13 @@ class ColourBar
   # nearest whole number.
   def grey_score
     # if there are no aggregated answers return 0
-    return 0 if @agg_answers_and_questions.none?
+    return 0 if none?
 
     grey_width = count_responses_for(@agg_answers_and_questions, [
       :na
     ])
 
-    return (100 * grey_width.to_f / total_num_responses).round
+    (100 * grey_width.to_f / total_num_responses).round
   end
 
   # Returns the percentage width of the grey section of the colour bar. This is
@@ -138,6 +138,12 @@ class ColourBar
   end
 
   private
+
+  def none?
+    @none ||= !@aggregated_answers
+      .where("jsonb_typeof(answer_value_chosen_option) = 'number'")
+      .exists?
+  end
 
   # I've tucked this down here to encourage the use of `.with_answers()`
   def initialize(aggregated_answers)
