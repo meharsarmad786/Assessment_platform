@@ -224,13 +224,13 @@ en:
       other: Other
       prefer_not_to_say: I'd prefer not to say
     age:
-      a16_19: 16 - 19
-      a20_39: 20 - 29
-      a30_39: 30 - 39
-      a40_49: 40 - 49
-      a50_59: 50 - 59
-      60_plus: 60+
-      prefer_not_to_say: 6
+      a_16_19: 16 - 19
+      a_20_39: 20 - 29
+      a_30_39: 30 - 39
+      a_40_49: 40 - 49
+      a_50_59: 50 - 59
+      a_60_plus: 60+
+      a_prefer_not_to_say: I'd prefer not to say
     single_parent:
       'no': 'No'
       prefer_not_to_say: I'd prefer not to say
