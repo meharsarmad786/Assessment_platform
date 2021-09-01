@@ -72,7 +72,7 @@
 
 .mb-7.lg:mb-10
   = render 'field_label' do
-    Have you been pregnant whilst at this organisation?
+    I have been pregnant whilst at this organisation
   - @demographics[:pregnancies].each do |key, value|
     = render 'radio_button', form: form, field: :pregnancies, value: key, label:  fallback_t("employee_assessment.pregnancy.#{key}", "v2"), is_required: false
 
