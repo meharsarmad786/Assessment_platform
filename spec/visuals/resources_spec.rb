@@ -29,7 +29,7 @@ RSpec.describe 'Resources', :js, :visual, type: :feature do
     scenario 'is visually consistent' do
       sign_in_and_otp assessment.organisation.owner
       visit '/resources'
-      expect(page).to have_content 'Training Hub'
+      expect(page).to have_content 'GEC Library'
       Percy.snapshot page, name: 'Business resources hub'
       click_link dashboard_business_resource_title
       expect(page).to have_content "Assess and Address", wait: 15
