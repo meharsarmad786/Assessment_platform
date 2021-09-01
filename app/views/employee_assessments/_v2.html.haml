@@ -56,7 +56,7 @@
   = render 'field_label' do
     Age bracket:
   - @demographics[:ages].each do |key, value|
-    = render 'radio_button', form: form, field: :ages, value: key, label:  fallback_t("employee_assessment.age.a_#{key}", "v2"), is_required: true
+    = render 'radio_button', form: form, field: :ages, value: key, label:  fallback_t("employee_assessment.age.#{key}", "v2"), is_required: true
 
 .mb-7.lg:mb-10
   = render 'field_label' do
