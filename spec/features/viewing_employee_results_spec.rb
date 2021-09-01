@@ -636,6 +636,89 @@ RSpec.describe 'Viewing employee results', type: :feature do
         it_should_behave_like 'filterable', 'Belief in Equal Opportunities', 'No'
       end
     end
+
+    context 'V2 survey with two dissimilar employees' do
+      let!(:employee_answer3) { create(:answer, :reverse_likert) }
+      let!(:employee_answer4) { create(:answer, :reverse_likert, question: employee_answer3.question) }
+      before do
+        assessment.employee_survey = employee_answer3.question.section.survey
+        assessment.employee_survey.update!(demographics_version: "v2")
+
+        # Pair the self assessment answers with the employee answers.
+        # (Representative questions have corresponding employee assessment questions)
+        employee_answer3.question.update!(number: answer.question.number)
+        employee_answer3.question.section.update!(number: answer.question.section.number)
+        employee_answer4.question.update!(number: answer2.question.number)
+        employee_answer4.question.section.update!(number: answer2.question.section.number)
+        # Set the answer values
+        employee_answer3.answer_value.update!(chosen_option: :strongly_disagree)
+        employee_answer4.answer_value.update!(chosen_option: :strongly_agree)
+        employee_answer3.submission.update!(
+          assessment: assessment,
+          location_id: location1.id,
+          department_id: department1.id,
+          submitted_at: Time.now
+        )
+        employee_answer4.submission.update!(
+          assessment: assessment,
+          location_id: location2.id,
+          department_id: department2.id,
+          submitted_at: Time.now
+        )
+        # Set the employee genders
+        employee_answer3.submission.result.update!({
+          socio_economic_status: :never_lower,
+          additional_needs: :yes,
+          pregnancy: :yes
+        })
+        employee_answer4.submission.result.update!({
+          socio_economic_status: :currently_lower,
+          additional_needs: :no,
+          pregnancy: :no
+        })
+
+        sign_in_and_otp user
+        visit '/'
+      end
+
+      context "with default minmum granularity set to 0" do
+        before do
+          close_assessment!
+          click_link 'View full employee results'
+        end
+
+        # TODO: Again, as above, this is v. slow and should be combined into
+        # one test that does all filters without the expensive set up every
+        # time.
+        shared_examples 'filterable' do |field, value|
+          it "can filter the results by #{field}", js: true do
+            within "#test-section-number-#{employee_answer4.question.section.id}" do
+              # This text is what you expect when you have 1 strongly agree response
+              # and 1 strongly disagree response.
+              expect(page).to have_css(".test-colour-bar", visible: :hidden, text: "100-50-50")
+            end
+
+            # Apply a filter.
+            click_button 'Filter results'
+            click_button field
+            check value
+            within ('.modal') do
+              click_button 'Filter results'
+            end
+
+            within "#test-section-number-#{employee_answer4.question.section.id}" do
+              # Having filtered away the strongly disagree response, the colour bar
+              # shows only the strongly disagree.
+              expect(page).to have_css(".test-colour-bar", visible: :hidden, text: "100-0-0")
+            end
+          end
+        end
+
+        it_should_behave_like "filterable", "Pregnancy", "Yes"
+        it_should_behave_like "filterable", "Socio-Economic Status", "I'm not currently (or previously) at a lower socio-economic status"
+        it_should_behave_like "filterable", "Additional Needs", "Yes"
+      end
+    end
   end
 
   context 'with two dissimilar self assessment submissions' do

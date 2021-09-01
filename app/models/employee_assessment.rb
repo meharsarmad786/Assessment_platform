@@ -49,6 +49,48 @@ class EmployeeAssessment < Result
     indigenous: 21
   }, _prefix: true
 
+  # New for V2
+  enum additional_needs: { yes: 0, no: 1, prefer_not_to_say: 2 },
+    _prefix: true
+  enum disability_declared: { yes: 0, no: 1, prefer_not_to_say: 2 },
+    _prefix: true
+  enum identifies_disability_as: {
+    physical: 0, invisible: 1, chronic: 2, neurodivergence: 3, learning: 4,
+    mental_health: 5, other: 6, prefer_not_to_say: 7
+  }, _prefix: true
+  enum age: {
+    "16_19": 0, "20_39": 1, "30_39": 2, "40_49": 3, "50_59": 4,
+    "60_plus": 5, prefer_not_to_say: 6
+  }, _prefix: true
+  enum single_parent: { yes: 0, no: 1, prefer_not_to_say: 2 },
+    _prefix: true
+  enum pregnancy: { yes: 0, no: 1, prefer_not_to_say: 2 },
+    _prefix: true
+  enum socio_economic_status: {
+    never_lower: 0, currently_lower: 1, previously_lower: 2,
+    prefer_not_to_say: 3
+  }, _prefix: true
+
+  # Useful for constructing big SQL queries with all the demographics
+  ALL_DEMOGRAPHICS = [
+    :gender,
+    :sex,
+    :ethnic_group,
+    :sexuality,
+    :religion,
+    :parental_status,
+    :disability,
+    :belief_in_equal_opportunities,
+
+    :additional_needs,
+    :disability_declared,
+    :identifies_disability_as,
+    :age,
+    :single_parent,
+    :pregnancy,
+    :socio_economic_status
+  ]
+
   belongs_to :employee
 
   def survey_type; :employee; end
@@ -61,7 +103,6 @@ class EmployeeAssessment < Result
       end
       filtered_enums.with_indifferent_access
     end
-
 
     def v1
       @v1 ||= {
@@ -94,7 +135,7 @@ class EmployeeAssessment < Result
     def v2
       @v2 ||= {
         sexes: [
-          :man, :woman, :intersex, :trans_man, :trans_woman,
+          :man, :woman, :intersex, :trans_woman, :trans_man,
           :not_listed, :none, :prefer_not_to_say
         ],
         genders: [
@@ -104,19 +145,35 @@ class EmployeeAssessment < Result
         sexualities: [
           :heterosexual, :lgbq, :not_listed, :none, :prefer_not_to_say
         ],
-        religions: [
-          :none, :christian, :buddhist, :hindu, :jewish, :muslim, :sikh,
-          :other, :prefer_not_to_say
-        ],
-        parental_statuses: [
-          :none, :parent_or_guardian, :carer, :other, :prefer_not_to_say
-        ],
-        disabilities: [:yes, :no, :prefer_not_to_say],
         ethnic_groups: [
           :other_arab, :asian_or_asian_british,
           :black_african_caribbean_or_black_british, :indigenous,
           :mixed_other, :white_other, :other_other,
           :prefer_not_to_say
+        ],
+        disabilities: [:yes, :no, :prefer_not_to_say],
+        additional_needs: [:yes, :no, :prefer_not_to_say],
+        # 🤮 pluralisation yuck
+        disability_declareds: [:yes, :no, :prefer_not_to_say],
+        identifies_disability_as: [
+          :physical, :invisible, :chronic, :neurodivergence, :learning,
+          :mental_health, :other, :prefer_not_to_say
+        ],
+        religions: [
+          :none, :christian, :buddhist, :hindu, :jewish, :muslim, :sikh,
+          :other, :prefer_not_to_say
+        ],
+        ages: [
+          :"16_19", :"20_39", :"30_39", :"40_49", :"50_59", :"60_plus",
+          :prefer_not_to_say
+        ],
+        parental_statuses: [
+          :none, :parent_or_guardian, :carer, :other, :prefer_not_to_say
+        ],
+        single_parents: [:yes, :no, :prefer_not_to_say],
+        pregnancies: [:yes, :no, :prefer_not_to_say],
+        socio_economic_statuses: [
+          :never_lower, :currently_lower, :previously_lower, :prefer_not_to_say
         ]
       }.with_indifferent_access
     end
