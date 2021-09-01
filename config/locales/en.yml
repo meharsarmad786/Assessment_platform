@@ -29,6 +29,11 @@ en:
           created: "Question created"
         update:
           updated: "Question updated"
+      recommendations:
+        collaboration: Collaboration
+        communication: Communication
+        education: Education
+        practice_and_policy: Practice & Policy
       tick_questions:
         create:
           created: "Question created"
@@ -123,7 +128,7 @@ en:
       black_caribbean: Caribbean
       black_other: Any other Black / African / Caribbean background
       indigenous: Indigenous
-      mixed_other: 
+      mixed_other:
         v1: Any other Mixed / Multiple ethnic background
         v2: Mixed or Multiple ethnic groups
       mixed_white_and_black_caribbean: White and Black Caribbean

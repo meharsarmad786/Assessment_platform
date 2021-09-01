@@ -13,7 +13,10 @@
     = f.text_area :body, required: true, class: "form-field"
   .field
     = f.label :category, class: 'form-label'
-    = f.collection_select :category, Recommendation.categories.to_a, :first, ->(c) { c.first.capitalize }, { prompt: true }, { required: true, class: "form-field" }
+    = f.collection_select :category, Recommendation.categories.to_a, :first, ->(c) { I18n.t(".admins.questions.recommendations.#{c.first}") }, { prompt: true }, { required: true, class: "form-field" }
+  .field
+    = f.label :position, class: 'form-label'
+    = f.number_field :position, required: true, class: 'form-field'
 
 %div.text-right
   = f.submit 'Save', class: 'button green mt-6'
