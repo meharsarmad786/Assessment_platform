@@ -287,6 +287,10 @@ en:
       in_progress: in progress
       submitted: submitted
       unstarted: not started
+
+  memberships:
+    how_much: How much will GEC Membership be?
+
   organisation:
     student_body_makeup:
       mixed_sex: Mixed sex

@@ -50,7 +50,7 @@ RSpec.describe 'Signup', type: :feature do
     end
 
     it 'I can preview the cost' do
-      expect(page).to have_content 'How much will Membership cost?'
+      expect(page).to have_content 'How much will GEC Membership be?'
       fill_in 'num_of_respondents', with: 12
       click_link 'Calculate'
       expect(page).to have_content '336'
