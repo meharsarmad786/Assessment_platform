@@ -11,7 +11,48 @@ RSpec.describe "When managing recommendations", type: :feature do
       fill_in "recommendation_title", with: "Recommendation title"
       fill_in "recommendation_body", with: "Recommendation body"
       select 'Education', from: "recommendation_category"
-      click_button "commit"
+      click_button "Save"
+      expect(page).to have_content 'Recommendation was successfully created.'
+    end
+
+    context 'if a recommendation already exists' do
+      let!(:recommendation) { create :recommendation, question: question }
+      it 'errors if the position has been taken' do
+        visit new_admins_question_recommendation_path(question)
+        fill_in "recommendation_title", with: "Recommendation title"
+        fill_in "recommendation_body", with: "Recommendation body"
+        select 'Education', from: "recommendation_category"
+        fill_in "recommendation_position", with: recommendation.position
+        click_button "Save"
+        expect(page).to have_content "Position has already been taken"
+      end
+    end
+  end
+
+
+  describe 'updating a recommendation' do
+    let!(:recommendation) { create :recommendation, question: question }
+    let(:new_title) { FFaker::Lorem.sentence }
+    let(:new_body) { FFaker::Lorem.paragraph }
+
+    it 'can update a recommendation' do
+      visit admins_question_recommendations_path(question)
+      click_link "Edit"
+      fill_in "recommendation_title", with: new_title
+      fill_in "recommendation_body", with: new_body
+      click_button "Save"
+      expect(page).to have_content 'Recommendation was successfully updated.'
+      expect(page).to have_content new_title
+      expect(page).to have_content new_body
+      expect(page).to_not have_content recommendation.title
+      expect(page).to_not have_content recommendation.body
+    end
+
+    it 'errors if the updated position has been taken' do
+      visit edit_admins_question_recommendation_path(question, recommendation)
+      fill_in "recommendation_title", with: ""
+      click_button "Save"
+      expect(page).to have_content "Title can't be blank"
     end
   end
 end

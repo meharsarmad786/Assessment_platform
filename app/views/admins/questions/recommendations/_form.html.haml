@@ -1,8 +1,4 @@
-- if f.object.errors.any?
-  %p.text-red.text-xl There was an issue saving the section
-  %ul 
-    - f.object.errors.each do |e|
-      %li.text-red= e.full_message
+= render 'admins/questions/shared/errors', f: f
 
 %div
   .field

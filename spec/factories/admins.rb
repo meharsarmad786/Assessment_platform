@@ -1,7 +1,7 @@
 FactoryBot.define do
   factory :admin do
     email { FFaker::Internet.email }
-    # A high min-char ensures we don't hit zxcvbn. Raise this if zxcvbn is 
+    # A high min-char ensures we don't hit zxcvbn. Raise this if zxcvbn is
     # giving you problems.
     password { FFaker::Internet.password(15) }
 

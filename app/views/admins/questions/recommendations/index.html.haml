@@ -1,6 +1,7 @@
 .w-full.mb-5.flex.justify-between.items-start
   .flex.flex-col
     %h1.title.text-xl.md:text-2xl.lg:text-3xl #{@question.number_as_text} #{@question.title} recommendations
+  .button.bg-black.text-white= link_to 'Add a recommendation', new_admins_question_recommendation_path(@question)
 
 .w-full.bg-white.border.mb-2.md:mx-0.md:my-4.p-5.space-y-4
   - @recommendations.each do |recommendation|

@@ -5,11 +5,12 @@ module Admins
 
       def index
         @question = Question.includes(:recommendations).find(params[:question_id])
-        @recommendations = @question.recommendations
+        @recommendations = @question.recommendations.order(position: :asc)
       end
 
       def new
         @recommendation = @question.recommendations.new
+        @recommendation.position = (@question.recommendations.maximum(:position) || 0) + 1
       end
 
       def create
@@ -30,7 +31,6 @@ module Admins
 
       def update
         @recommendation = Recommendation.find(params[:id])
-        @recommendations = @question.recommendations
 
         if @recommendation.update(recommendation_params)
           flash[:notice] = 'Recommendation was successfully updated.'
@@ -43,7 +43,9 @@ module Admins
 
       private
       def recommendation_params
-        params.require(:recommendation).permit(:title, :body, :category)
+        params.require(:recommendation).permit(
+          :title, :body, :category, :position
+        )
       end
 
       def load_question
