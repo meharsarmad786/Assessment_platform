@@ -12,7 +12,8 @@ class LocationsController < ApplicationController
 
   def edit
     @locations = @assessment.locations
-    render :new
+
+    render "new"
   end
 
   # This bulk_modify method is a bulk create, update and delete method.
@@ -34,7 +35,8 @@ class LocationsController < ApplicationController
         @locations = locations.map do |name|
           @assessment.locations.new(name: name)
         end
-        render :new
+
+        render "new"
         return
       end
 

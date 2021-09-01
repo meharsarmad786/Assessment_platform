@@ -75,6 +75,11 @@ module ApplicationHelper
     params.slice(*AggregatedAnswer.filterable_attributes).permit!
   end
 
+  # A fallback-based t() that we use for demographics.
+  def fallback_t(key, suffix)
+    t "#{key}.#{suffix}", default: key.to_sym
+  end
+
   private
 
   # Rails doesn't sanitise HTTP_REFERER header used in `link_to :back` (it only

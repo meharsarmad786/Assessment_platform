@@ -6,6 +6,7 @@ class OtpSecretsController < ApplicationController
   before_action :two_factor_auth_enabled?
 
   def new
+    @organisation = organisation
     @organisation_type = organisation.organisation_type
     # Call the #new method in the Otp::SetUpRoutes module
     super
@@ -13,6 +14,7 @@ class OtpSecretsController < ApplicationController
 
   def create
     # We need this to render :new, if there is an error
+    @organisation = organisation
     @organisation_type = organisation.organisation_type
     # Call the #create method in the Otp::SetUpRoutes module
     super
@@ -31,7 +33,13 @@ class OtpSecretsController < ApplicationController
     return root_path if current_user.viewable_organisation
 
     assessment = organisation.current_assessment
+
     return edit_assessment_path(assessment) if organisation.business?
+
+    if organisation.school_type ==  "multi_academy_trust"
+      organisation.update!(has_locations: true, has_departments: false)
+      return new_location_path
+    end
 
     assessment_path(assessment)
   end

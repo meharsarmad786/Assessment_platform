@@ -1,4 +1,4 @@
-.flex.bg-white.rounded-xmd.mx-auto.p-2.pr-3.md:pl-4.lg:pl-6.mb-4.md:mb-6.shadow-inner.items-center{class: 'w-2/3 dynamic-field'}
+.flex.bg-white.rounded-xmd.mx-auto.p-2.pr-3.md:pl-4.lg:pl-6.mb-4.md:mb-6.shadow-inner.items-center{ data: { target: "dynamic-fields.field" } ,class: 'w-2/3 dynamic-field' }
   -if local_assigns[:record]
     - record_id = record.persisted? ? record.id : Time.now.to_f
     = text_field_tag "#{field_type.pluralize}[#{record_id}]", record.name, placeholder: "e.g. #{placeholder}", class: 'w-full'

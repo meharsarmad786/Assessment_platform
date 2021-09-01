@@ -1,6 +1,6 @@
 - if f.object.errors.any?
   %p.text-red.text-xl There was an issue saving the survey
-  %ul 
+  %ul
     - f.object.errors.each do |e|
       %li.text-red= e.full_message
 
@@ -14,6 +14,15 @@
   .field
     = f.label :survey_type, class: 'form-label'
     = f.collection_select :respondent_type, Survey.respondent_types.to_a, :first, ->(r) { survey_type_display_name(r.first) }, { prompt: true }, { required: true, class: "bg-transparent h-full w-full py-2 px-1 md:px-4 text-left" }
+  .field
+    = f.label :demographics_version, class: 'form-label'
+    - if f.object.draft?
+      = f.collection_select :demographics_version, Survey.demographics_versions.to_a, :first, ->(d) { survey_type_display_name(d.first) }, { prompt: true }, { required: true, class: "bg-transparent h-full w-full py-2 px-1 md:px-4 text-left" }
+    - else
+      = f.collection_select :demographics_version, Survey.demographics_versions.to_a, :first, ->(d) { survey_type_display_name(d.first) }, { prompt: true }, { disabled: true, class: "bg-transparent h-full w-full py-2 px-1 md:px-4 text-left text-grey" }
+      %p.text-xs.text-red You cannot adjust the demographics version for a published survey
+
+
 
 %div.text-right
   = f.submit 'Save', class: 'button green mt-6'

@@ -3,7 +3,7 @@ en:
     banner_title:
       desktop: You are in Admin mode.
       mobile: Admin
-    impersonating_message: 
+    impersonating_message:
       desktop: "You (%{admin}) are signed in as %{user}"
       mobile: "Impersonating %{user}"
     stop_impersonating_user:
@@ -26,17 +26,17 @@ en:
         deleted: "Question deleted"
       progress_questions:
         create:
-          created: "Question created" 
+          created: "Question created"
         update:
           updated: "Question updated"
       tick_questions:
         create:
-          created: "Question created" 
+          created: "Question created"
         update:
           updated: "Question updated"
       likert_questions:
         create:
-          created: "Question created" 
+          created: "Question created"
         update:
           updated: "Question updated"
 
@@ -45,8 +45,16 @@ en:
       organisation:
         cluster_chain_or_mat: Cluster, chain of organisations or MAT
         urn: URN
+        owner_is_senior: "GEC Champion:"
       question:
         help: Help text
+    errors:
+      models:
+        organisation:
+          attributes:
+            owner_is_senior:
+              inclusion: "Please accept responsibility for GEC commitments"
+
 
   assessment:
     shared:
@@ -61,18 +69,32 @@ en:
         tooltip: This question had a least one demographic with a significant negative response.
   dashboard:
     representatives:
-      invited:
+      business_intro: Here you can see how your representatives are getting on with completing the Self Assessment.
+      business_invited:
         one: Representative has been invited to complete the assessment
         other: Representatives have been invited to complete the assessment
-      submitted:
+      business_submitted:
         one: Representative has completed the assessment and submitted their answers
         other: Representatives have completed the assessment and submitted their answers
-      in_progress:
+      business_in_progress:
         one: Representative is still in progress with their assessment
         other: Representatives are still in progress with their assessment
-      unstarted:
+      business_unstarted:
         one: Representative is still yet to start the assessment
         other: Representatives are still yet to start the assessment
+      school_intro: Here you can see how your champions are getting on with completing the Self Assessment.
+      school_invited:
+        one: Champion has been invited to complete the assessment
+        other: Champions have been invited to complete the assessment
+      school_submitted:
+        one: Champion has completed the assessment and submitted their answers
+        other: Champions have completed the assessment and submitted their answers
+      school_in_progress:
+        one: Champion is still in progress with their assessment
+        other: Champions are still in progress with their assessment
+      school_unstarted:
+        one: Champion is still yet to start the assessment
+        other: Champions are still yet to start the assessment
 
   employee_assessment:
     belief_in_equal_opportunities:
@@ -93,28 +115,42 @@ en:
       asian_bangladeshi: Bangladeshi
       asian_chinese: Chinese
       asian_indian: Indian
+      asian_or_asian_british: Asian or Asian British
       asian_other: Any other Asian background
       asian_pakistani: Pakistani
       black_african: African
+      black_african_caribbean_or_black_british: Black, African, Caribbean or Black British
       black_caribbean: Caribbean
       black_other: Any other Black / African / Caribbean background
-      mixed_other: Any other Mixed / Multiple ethnic background
+      indigenous: Indigenous
+      mixed_other: 
+        v1: Any other Mixed / Multiple ethnic background
+        v2: Mixed or Multiple ethnic groups
       mixed_white_and_black_caribbean: White and Black Caribbean
       mixed_white_and_black_african: White and Black African
       mixed_white_and_asian: White and Asian
       other_arab: Arab
-      other_other: Any other ethnic group
+      other_other:
+        v1: Any other ethnic group
+        v2: Something else
       prefer_not_to_say: I'd prefer not to say
       white_british: English / Welsh / Scottish / Northern Irish / British
       white_irish: Irish
-      white_other: Any other White background
+      white_other:
+        v1: Any other White background
+        v2: White
       white_traveller: Gypsy or Irish Traveller
     gender:
       man: Man
-      non_binary: Gender non-binary or gender non-conforming
+      matches_assignment_at_birth: My gender identity matches the sex I was assigned at birth
+      non_binary:
+        v1: Gender non-binary or gender non-conforming
+        v2: Non-binary
+      none: I do not identify as having a gender
       prefer_not_to_say: I'd prefer not to say
       trans_man: Trans-man
       trans_woman: Trans-woman
+      variant_identity: Another gender variant identity
       woman: Woman
     # Used on tooltips for flagged questions e.g.
     # 50% of x
@@ -126,11 +162,17 @@ en:
       trans_woman: trans-women
       woman: women
     parental_status:
-      carer: Carer
+      carer:
+        v1: Carer
+        v2: I'm a carer
       guardian: Guardian
-      none: Not a parent
+      none:
+        v1: Not a parent
+        v2: I'm not a parent
       parent: Parent
+      parent_or_guardian: I'm a parent or guardian
       prefer_not_to_say: I'd prefer not to say
+      other: Something else
     religion:
       buddhist: Buddhist
       christian: Christian
@@ -140,37 +182,70 @@ en:
       none: No religion
       other: Other
       prefer_not_to_say: I'd prefer not to say
+      sikh: Sikh
     sex:
-      female: Female
-      male: Male
+      intersex: Intersex
+      man:
+        v1: Male
+        v2: Man
+      none: I do not identify as having a sex
+      not_listed: I identify my sex as something that isn’t listed here
       prefer_not_to_say: I'd prefer not to say
+      trans_man: Trans man
+      trans_woman: Trans woman
+      woman:
+        v1: Female
+        v2: Woman
     sexuality:
-      heterosexual: Straight/Heterosexual
-      lgbtq: LGBTQ+
+      heterosexual:
+        v1: Straight/Heterosexual
+        v2: Heterosexual
+      lgbq:
+        v1: LGBQ+
+        v2: LGBQ+ (Lesbian, Gay, Bisexual, Queer, Pansexual, Asexual+)
+      none: I don’t identify as having an orientation
+      not_listed: Another orientation that’s not listed here
       prefer_not_to_say: I'd prefer not to say
   helpers:
     label:
       assessment:
+        age_phase: What age phase is your organisation/setting?
+        cluster_is_using_gec: Are you part of a cluster of schools, Trust or LA who are using the GEC App this year?
         equal_leadership:
           business: This organisation's leadership is gender equal (50/50 m/f) or roughly gender equal (60/40 m/f).
           school: This setting's leadership is gender equal (50/50 m/f) or roughly gender equal (60/40 m/f).
         equal_management:
           business: This organisation's management is gender equal (50/50 m/f) or roughly gender equal (60/40 m/f).
           school: This setting's management is gender equal (50/50 m/f) or roughly gender equal (60/40 m/f).
-        female_led: This organisation is female led i.e. it has female CEO(s) or female founder(s)
-        gender_pay_gap: What is your gender pay gap?
+        existing_equalities_policy: Do you have an existing Equalities policy?
         explainer_gender_pay_gap: Your gender pay gap is the percentage difference between the average hourly earnings of the males and females in your organisation.
+        explainer_part_time_staff: Please answer 'whole school' or the key stages, year groups or classes you will be focussing on.
+        explainer_students_on_role: This is either for your individual setting if you are signing up as one setting or for your cluster of educational settings.
+        female_led: This organisation is female led i.e. it has female CEO(s) or female founder(s)
+        focusing_on_whole_setting: Will you be focusing on a whole setting approach or not this year?
+        full_time_staff: Number of full-time staff
+        gender_pay_gap: What is your gender pay gap?
+        part_time_staff: Number of part-time staff
+        students_on_role: Number of students on role?
       organisation:
-        cluster_chain_or_mat: Are you part of a cluster, chain of organisations or MAT? Please include details
+        cluster_chain_or_mat: What is the context of this setting?
         educational_setting_type: Which type of organisation is this educational setting?
+        explainer_cluster_chain_or_mat: You may use recent information, for example from your website, an inspection report or MAT / cluster / chain information. Please include where you are, if you are a state/maintained setting, or private/internation.
+        explainer_represented_organisation: An organisation is a Multi Academy Trust or umbrella organisation like a local authority or a cluster of schools.
         industry: What industry is the organisation in?
+        owner_is_senior: I am a senior-level, named representative with responsibility for the Global Equality Collective commitments (GEC Champion)
         student_body_makeup: Is your student body mixed or single-sex?
         urn: What is your URN?
         reason_for_signup:
           business: Why has this organisation signed up to the GEC?
           school: Why has this educational organisation signed up to the GEC?
         website: What is your setting's website address?
+        represented_organisation: What is the name of the organisation/setting you are representing?
   location:
+    business_info: First let's add the different branches or office locations that you'd like to be able to view separately in your results.
+    school_info: Let's add the different settings that you'd like to be able to view separately in your results.
+    business_placeholder: London
+    school_placeholder: Setting name
     self_assessment_status:
       in_progress: in progress
       submitted: submitted

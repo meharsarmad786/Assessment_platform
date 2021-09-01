@@ -1,5 +1,8 @@
 .max-w-lg.lg:max-w-xl.mx-auto.text-center
-  = render "assessments/#{@organisation_type}_signup_header", current_step: 1
+  - if @organisation.school_type == "multi_academy_trust"
+    = render "assessments/multi_academy_trust_school_signup_header", current_step: 1
+  - else
+    = render "assessments/#{@organisation_type}_signup_header", current_step: 1
 
   %h1.title.text-xl.md:text-2xl.lg:text-3xl Upgrade your security
   %p

@@ -29,11 +29,11 @@
 
         = render 'form_text_area', form: organisation_form, field: :reason_for_signup, label: t('helpers.label.organisation.reason_for_signup.business')
 
-        = render 'form_checkbox', form: assessment_form, field: :female_led
+        = render 'form_checkbox', form: assessment_form, field: :female_led, required_asterisk: true
 
-        = render 'form_checkbox', form: assessment_form, field: :equal_leadership, label: t('helpers.label.assessment.equal_leadership.business')
+        = render 'form_checkbox', form: assessment_form, field: :equal_leadership, label: t('helpers.label.assessment.equal_leadership.business'), required_asterisk: true
 
-        = render 'form_checkbox', form: assessment_form, field: :equal_management, label: t('helpers.label.assessment.equal_management.business')
+        = render 'form_checkbox', form: assessment_form, field: :equal_management, label: t('helpers.label.assessment.equal_management.business'), required_asterisk: true
 
     .bg-white.rounded-lg.shadow-section-questions.text-right.px-2.md:px-5.lg:px-10
       = button_tag type: 'submit', class: "inline-block px-6 md:px-12 py-3 md:py-5 my-5 rounded-xmd bg-green capitalize shadow-emboss text-white text-base md:text-lg font-medium" do

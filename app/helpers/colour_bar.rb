@@ -64,13 +64,13 @@ class ColourBar
   # nearest whole number.
   def red_score
     # if there are no aggregated answers return 0
-    return 0 if @agg_answers_and_questions.none?
+    return 0 if none?
 
     red_width = count_responses_for(@agg_answers_and_questions, [
       :negative, :very_negative
     ])
 
-    return (100 * red_width.to_f / total_num_responses).round
+    (100 * red_width.to_f / total_num_responses).round
   end
 
   # Returns the percentage width of the red section of the colour bar. This is
@@ -83,13 +83,13 @@ class ColourBar
   # answers), rounded to the nearest whole number.
   def amber_score
     # if there are no aggregated answers return 0
-    return 0 if @agg_answers_and_questions.none?
+    return 0 if none?
 
     amber_width = count_responses_for(@agg_answers_and_questions, [
       :neutral
     ])
 
-    return (100 * amber_width.to_f / total_num_responses).round
+    (100 * amber_width.to_f / total_num_responses).round
   end
 
   # Returns the percentage width of the amber section of the colour bar.
@@ -103,13 +103,13 @@ class ColourBar
   # nearest whole number.
   def green_score
     # if there are no aggregated answers return 0
-    return 0 if @agg_answers_and_questions.none?
+    return 0 if none?
 
     green_width = count_responses_for(@agg_answers_and_questions, [
       :very_positive, :positive
     ])
 
-    return (100 * green_width.to_f / total_num_responses).round
+    (100 * green_width.to_f / total_num_responses).round
   end
 
   # Returns the percentage width of the green section of the colour bar.
@@ -122,13 +122,13 @@ class ColourBar
   # nearest whole number.
   def grey_score
     # if there are no aggregated answers return 0
-    return 0 if @agg_answers_and_questions.none?
+    return 0 if none?
 
     grey_width = count_responses_for(@agg_answers_and_questions, [
       :na
     ])
 
-    return (100 * grey_width.to_f / total_num_responses).round
+    (100 * grey_width.to_f / total_num_responses).round
   end
 
   # Returns the percentage width of the grey section of the colour bar. This is
@@ -139,11 +139,15 @@ class ColourBar
 
   private
 
+  def none?
+    @none ||= !@aggregated_answers
+      .where("jsonb_typeof(answer_value_chosen_option) = 'number'")
+      .exists?
+  end
+
   # I've tucked this down here to encourage the use of `.with_answers()`
   def initialize(aggregated_answers)
     @aggregated_answers = aggregated_answers
-      # Safety check, only numeric (likert) aggregations
-      .where("jsonb_typeof(answer_value_chosen_option) = 'number'".freeze)
   end
 
   # Returns the number of responses for an array of response options,
@@ -152,23 +156,28 @@ class ColourBar
   def count_responses_for(agg_answers_and_questions, options)
     # Likert questions can have reverse_score `true` or `false`.
     # We need the correct enum values for both.
-    normal_values = options.map{ |option| OPTIONS_MAP[option][:normal] }
-    reverse_values = options.map{ |option| OPTIONS_MAP[option][:reverse] }
+    #
+    # Convert to_s so PostgreSQL can cleanly cast to jsonb.
+    normal_values = options.map { |option| OPTIONS_MAP[option][:normal].to_s }
+    reverse_values = options.map { |option| OPTIONS_MAP[option][:reverse].to_s }
 
+    # Do not try to pre-limit aggregated_answers to only likert, and then
+    # case answer_value_chosen_option to integer. PostgreSQL's query planner
+    # will sometimes reaarrange conditionals and will put the IN clause
+    # _before_ the type check.
     agg_answers_and_questions.
       where(
-        'answer_value_chosen_option::int IN (?) AND questions.reverse_score = ?'.freeze,
+        'answer_value_chosen_option IN (?) AND questions.reverse_score = ?'.freeze,
         normal_values,
         false
       )
       .or(agg_answers_and_questions.
           where(
-            'answer_value_chosen_option::int IN (?) AND questions.reverse_score = ?'.freeze,
+            'answer_value_chosen_option IN (?) AND questions.reverse_score = ?'.freeze,
             reverse_values,
             true
           )
-      )
-      .sum(:num_of_responses)
+      ).sum(:num_of_responses)
   end
 
   # Returns the total number of responses for the @agg_answers_and_questions.

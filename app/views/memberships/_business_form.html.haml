@@ -1,0 +1,28 @@
+
+= form_with model: assessment, url: business_url, class: 'text-sm md:text-base', data: {controller: 'membership-business-cost'}  do |form|
+  .md:grid.md:grid-cols-3.md:gap-x-6.gap-y-2.text-2xl.md:text-4xl.md:px-12.mb-8
+    = hidden_field_tag :organisation_type, organisation_type
+    = number_field_tag :num_of_respondents, nil, required: true, min: 1, placeholder: "e.g. 10", data: {target: 'membership-business-cost.numberOfEmployees'}, class: "rounded-xmd bg-white shadow-inner py-2 text-center font-number mb-3 md:mb-0 w-2/3 md:w-full"
+    .md:hidden.mb-2
+      .text-base.hidden.text-red.leading-tight{ data: {target: 'membership-business-cost.minNumOfEmployeesDesktop'}}
+        Number of employees must be 1 or more
+    = link_to "#", data: {action: "membership-business-cost#calculateCost"}, class: 'button rounded-xmd bg-purple-dark px-4 text-base text-white mb-3 md:mb-0' do
+      .block.h-full.w-full.flex.items-center.justify-center.px-2.py-1.md:p-0
+        .my-auto
+          Calculate
+          = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
+    .text-lg.font-semibold.mx-4.md:hidden The total cost for a year's membership will be:
+    .rounded-xmd.bg-white.shadow-inner.py-2.inline-block.text-center.font-number.text-gray-500.my-2.md:my-0{ class: "w-2/3 md:w-full", data: {target: 'membership-business-cost.totalCost'}}
+      £
+    .hidden.md:block
+      .text-sm.hidden.text-red.leading-tight{ data: {target: 'membership-business-cost.minNumOfEmployeesMobile'}}
+        Number of employees must be 1 or more
+    %span.hide.mb:block
+    .text-base{ data: {target: 'membership-business-cost.costPerEmployee'}}
+      Cost per employee
+
+  = render 'whats_included'
+
+  = button_tag type: 'submit', disabled: true, data: {target: 'membership-business-cost.submitButton'}, class: "button bg-grey-medium-bg text-white px-8 mt-12 text-base" do
+    Continue
+    = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
