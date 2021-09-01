@@ -1,4 +1,4 @@
-- if @organisation.school_type == "multi_academy_trust"
+- if @organisation && @organisation.school_type == "multi_academy_trust"
   = render "assessments/multi_academy_trust_school_signup_header", current_step: current_step
 - else
   -# Default school header
