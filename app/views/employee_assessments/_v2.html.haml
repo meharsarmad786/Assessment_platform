@@ -22,29 +22,43 @@
   - @demographics[:ethnic_groups].each do |key, value|
     = render 'radio_button', form: form, field: :ethnic_group, value: key, label:  fallback_t("employee_assessment.ethnic_group.#{key}", "v2"), is_required: true
 
-.mb-7.lg:mb-10
-  = render 'field_label' do
-    Do you consider yourself to have a disability?
-  - @demographics[:disabilities].each do |key, value|
-    = render 'radio_button', form: form, field: :disability, value: key, label:  fallback_t("employee_assessment.disability.#{key}", "v2"), is_required: true
+%div{data: {controller: 'unfolding-demographics'}}
+  .mb-7.lg:mb-10
+    = render 'field_label' do
+      Do you consider yourself to have a disability?
+    - @demographics[:disabilities].each do |key, value|
+      = render 'radio_button', 
+        form: form, 
+        field: :disability, 
+        value: key, 
+        label: fallback_t("employee_assessment.disability.#{key}", "v2"), 
+        is_required: true, 
+        unfold_if_selected: key == 'yes'
 
-.mb-7.lg:mb-10
-  = render 'field_label' do
-    Do you consider yourself to have additional needs?
-  - @demographics[:additional_needs].each do |key, value|
-    = render 'radio_button', form: form, field: :additional_needs, value: key, label:  fallback_t("employee_assessment.additional_needs.#{key}", "v2"), is_required: true
+  .mb-7.lg:mb-10
+    = render 'field_label' do
+      Do you consider yourself to have additional needs?
+    - @demographics[:additional_needs].each do |key, value|
+      = render 'radio_button',
+        form: form,
+        field: :additional_needs,
+        value: key,
+        label: fallback_t("employee_assessment.additional_needs.#{key}", "v2"),
+        is_required: true,
+        unfold_if_selected: key == 'yes'
 
-.mb-7.lg:mb-10
-  = render 'field_label' do
-    Have you officially declared your disability at work?
-  - @demographics[:disability_declareds].each do |key, value|
-    = render 'radio_button', form: form, field: :disability_declared, value: key, label:  fallback_t("employee_assessment.disability_declared.#{key}", "v2"), is_required: false
+  %div{data: {unfolding_demographics_target: 'unfolding'}}
+    .mb-7.lg:mb-10
+      = render 'field_label' do
+        Have you officially declared your disability at work?
+      - @demographics[:disability_declareds].each do |key, value|
+        = render 'radio_button', form: form, field: :disability_declared, value: key, label:  fallback_t("employee_assessment.disability_declared.#{key}", "v2"), is_required: false
 
-.mb-7.lg:mb-10
-  = render 'field_label' do
-    How would you identify your disability or additional needs?
-  - @demographics[:identifies_disability_as].each do |key, value|
-    = render 'radio_button', form: form, field: :identifies_disability_as, value: key, label:  fallback_t("employee_assessment.identifies_disability_as.#{key}", "v2"), is_required: false
+    .mb-7.lg:mb-10
+      = render 'field_label' do
+        How would you identify your disability or additional needs?
+      - @demographics[:identifies_disability_as].each do |key, value|
+        = render 'radio_button', form: form, field: :identifies_disability_as, value: key, label:  fallback_t("employee_assessment.identifies_disability_as.#{key}", "v2"), is_required: false
 
 .mb-7.lg:mb-10
   = render 'field_label' do
@@ -58,17 +72,25 @@
   - @demographics[:ages].each do |key, value|
     = render 'radio_button', form: form, field: :age, value: key, label:  fallback_t("employee_assessment.age.#{key}", "v2"), is_required: true
 
-.mb-7.lg:mb-10
-  = render 'field_label' do
-    How would you identify your parent/carer status?
-  - @demographics[:parental_statuses].each do |key, value|
-    = render 'radio_button', form: form, field: :parental_status, value: key, label:  fallback_t("employee_assessment.parental_status.#{key}", "v2"), is_required: true
+%div{data: {controller: 'unfolding-demographics'}}
+  .mb-7.lg:mb-10
+    = render 'field_label' do
+      How would you identify your parent/carer status?
+    - @demographics[:parental_statuses].each do |key, value|
+      = render 'radio_button',
+        form: form,
+        field: :parental_status,
+        value: key,
+        label: fallback_t("employee_assessment.parental_status.#{key}", "v2"),
+        is_required: true,
+        unfold_if_selected: key == 'parent_or_guardian'
 
-.mb-7.lg:mb-10
-  = render 'field_label' do
-    Are you a single parent?
-  - @demographics[:single_parents].each do |key, value|
-    = render 'radio_button', form: form, field: :single_parent, value: key, label:  fallback_t("employee_assessment.single_parent.#{key}", "v2"), is_required: false
+  %div{data: {unfolding_demographics_target: 'unfolding'}}
+    .mb-7.lg:mb-10
+      = render 'field_label' do
+        Are you a single parent?
+      - @demographics[:single_parents].each do |key, value|
+        = render 'radio_button', form: form, field: :single_parent, value: key, label:  fallback_t("employee_assessment.single_parent.#{key}", "v2"), is_required: false
 
 .mb-7.lg:mb-10
   = render 'field_label' do
