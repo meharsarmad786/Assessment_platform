@@ -138,7 +138,7 @@ Rails.application.routes.draw do
     end
     # Re-open a questions resource for nesting
     resources :questions, only: [] do
-      resources :recommendations, only: [:new, :create, :index], module: 'questions'
+      resources :recommendations, only: [:new, :create, :index, :edit, :update], module: 'questions'
     end
     resources :active_surveys, only: [:index]
     # Destroy is the same for all question types
