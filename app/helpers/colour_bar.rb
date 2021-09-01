@@ -140,7 +140,7 @@ class ColourBar
   private
 
   def none?
-    @none ||= !@aggregated_answers
+    @none ||= !@agg_answers_and_questions
       .where("jsonb_typeof(answer_value_chosen_option) = 'number'")
       .exists?
   end
