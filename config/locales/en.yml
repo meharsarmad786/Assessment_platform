@@ -135,16 +135,15 @@ en:
       mixed_white_and_black_caribbean: White and Black Caribbean
       mixed_white_and_black_african: White and Black African
       mixed_white_and_asian: White and Asian
-      other_arab: Arab
+      other_arab: Arab or Arab British
       other_other:
         v1: Any other ethnic group
         v2: Something else
       prefer_not_to_say: I'd prefer not to say
       white_british: English / Welsh / Scottish / Northern Irish / British
       white_irish: Irish
-      white_other:
-        v1: Any other White background
-        v2: White
+      white_other: Any other White background
+      white_any: White
       white_traveller: Gypsy or Irish Traveller
     gender:
       man: Man
@@ -186,7 +185,7 @@ en:
       jewish: Jewish
       muslim: Muslim
       none: No religion
-      other: Other
+      other: Other religion
       prefer_not_to_say: I'd prefer not to say
       sikh: Sikh
     sex:
@@ -211,6 +210,44 @@ en:
         v2: LGBQ+ (Lesbian, Gay, Bisexual, Queer, Pansexual, Asexual+)
       none: I don’t identify as having an orientation
       not_listed: Another orientation that’s not listed here
+      prefer_not_to_say: I'd prefer not to say
+    additional_needs:
+      'no': 'No'
+      prefer_not_to_say: I'd prefer not to say
+      'yes': 'Yes'
+    disability_declared:
+      'no': 'No'
+      prefer_not_to_say: I'd prefer not to say
+      'yes': 'Yes'
+    identifies_disability_as:
+      physical: Physical Disability
+      invisible: Invisible Disability
+      chronic: Chronic illness/pain
+      neurodivergence: Neurodivergence (e.g. Autism, Bipolar, Dyslexia, ASD, ADHD etc.)
+      learning: Learning Disability
+      mental_health: Mental Health Condition
+      other: Something else
+      prefer_not_to_say: I'd prefer not to say
+    age:
+      "16_19": 16 - 19
+      "20_39": 20 - 29
+      "30_39": 30 - 39
+      "40_49": 40 - 49
+      "50_59": 50 - 59
+      60_plus: 60+
+      prefer_not_to_say: I'd prefer not to say
+    single_parent:
+      'no': 'No'
+      prefer_not_to_say: I'd prefer not to say
+      'yes': 'Yes'
+    pregnancy:
+      'no': 'No'
+      prefer_not_to_say: I'd prefer not to say
+      'yes': 'Yes'
+    socio_economic_status:
+      never_lower: I'm not currently (or previously) at a lower socio-economic status
+      currently_lower: I'm currently at a lower socio-economic status
+      previously_lower: I've previously been at a lower socio-economic status
       prefer_not_to_say: I'd prefer not to say
   helpers:
     label:
@@ -256,6 +293,10 @@ en:
       in_progress: in progress
       submitted: submitted
       unstarted: not started
+
+  memberships:
+    how_much: How much will GEC Membership be?
+
   organisation:
     student_body_makeup:
       mixed_sex: Mixed sex

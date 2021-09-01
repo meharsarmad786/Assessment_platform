@@ -6,7 +6,7 @@
       %p.text-4xl.md:text-5xl.text-orange-dark.font-bold.capitalize.mt-2.mb-4.leading-none= time_ago_in_words(launch_date)
 
       %h2.font-semibold.text-xl
-        Your engagement rate is:
+        Your completion rate is:
       %p.text-4xl.md:text-5xl.text-orange-dark.font-bold.capitalize= number_to_percentage(engagement_as_percent * 100, strip_insignificant_zeros: true, precision: 2)
 
       .hidden.lg:block

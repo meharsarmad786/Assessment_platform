@@ -94,6 +94,13 @@ ActiveRecord::Schema.define(version: 2021_09_01_142749) do
     t.bigint "location_id"
     t.bigint "department_id"
     t.string "comments", array: true
+    t.integer "additional_needs"
+    t.integer "disability_declared"
+    t.integer "identifies_disability_as"
+    t.integer "age"
+    t.integer "single_parent"
+    t.integer "pregnancy"
+    t.integer "socio_economic_status"
     t.index ["assessment_id"], name: "index_aggregated_answers_on_assessment_id"
     t.index ["department_id"], name: "index_aggregated_answers_on_department_id"
     t.index ["location_id"], name: "index_aggregated_answers_on_location_id"
@@ -177,6 +184,13 @@ ActiveRecord::Schema.define(version: 2021_09_01_142749) do
     t.integer "belief_in_equal_opportunities"
     t.integer "employee_id"
     t.integer "ethnic_group"
+    t.integer "additional_needs"
+    t.integer "disability_declared"
+    t.integer "identifies_disability_as"
+    t.integer "age"
+    t.integer "single_parent"
+    t.integer "pregnancy"
+    t.integer "socio_economic_status"
     t.index ["employee_id"], name: "index_employee_assessments_on_employee_id"
   end
 

@@ -15,7 +15,7 @@
       -# Hidden whilst we don't have an action plan
       =# render 'application/mobile_link', text: 'Action Plan', path: '#'
     - if @show_training_hub_link
-      = render 'application/mobile_link', text: 'Training Hub', path: resources_path, link_to_args: {target: '_blank'}
+      = render 'application/mobile_link', text: 'GEC Library', path: resources_path, link_to_args: {target: '_blank'}
 
     - if user_signed_in?
       = render 'application/mobile_link', text: 'Your account', path: edit_user_registration_path
