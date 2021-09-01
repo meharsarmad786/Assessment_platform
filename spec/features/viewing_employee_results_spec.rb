@@ -714,9 +714,9 @@ RSpec.describe 'Viewing employee results', type: :feature do
           end
         end
 
-        it_should_behave_like 'filterable', 'Pregnancy', 'Yes'
-        it_should_behave_like 'filterable', 'Pregnancy', 'Yes'
-        it_should_behave_like 'filterable', 'Additional Needs', 'Yes'
+        it_should_behave_like "filterable", "Pregnancy", "Yes"
+        it_should_behave_like "filterable", "Socio-Economic Status", "I'm not currently (or previously) at a lower socio-economic status"
+        it_should_behave_like "filterable", "Additional Needs", "Yes"
       end
     end
   end
