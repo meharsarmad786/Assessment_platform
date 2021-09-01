@@ -29,6 +29,7 @@ class EmployeeAssessment < Result
     white_irish: 1,
     white_traveller: 2,
     white_other: 3,
+    white_any: 22,
     mixed_white_and_black_caribbean: 4,
     mixed_white_and_black_african: 5,
     mixed_white_and_asian: 6,
@@ -148,7 +149,7 @@ class EmployeeAssessment < Result
         ethnic_groups: [
           :other_arab, :asian_or_asian_british,
           :black_african_caribbean_or_black_british, :indigenous,
-          :mixed_other, :white_other, :other_other,
+          :mixed_other, :white_any, :other_other,
           :prefer_not_to_say
         ],
         disabilities: [:yes, :no, :prefer_not_to_say],
