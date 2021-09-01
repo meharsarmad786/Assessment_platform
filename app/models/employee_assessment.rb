@@ -135,7 +135,7 @@ class EmployeeAssessment < Result
     def v2
       @v2 ||= {
         sexes: [
-          :man, :woman, :intersex, :trans_man, :trans_woman,
+          :man, :woman, :intersex, :trans_woman, :trans_man,
           :not_listed, :none, :prefer_not_to_say
         ],
         genders: [
