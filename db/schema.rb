@@ -10,10 +10,48 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_08_26_114738) do
+ActiveRecord::Schema.define(version: 2021_09_01_142749) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
+
+  create_table "action_text_rich_texts", force: :cascade do |t|
+    t.string "name", null: false
+    t.text "body"
+    t.string "record_type", null: false
+    t.bigint "record_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["record_type", "record_id", "name"], name: "index_action_text_rich_texts_uniqueness", unique: true
+  end
+
+  create_table "active_storage_attachments", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "record_type", null: false
+    t.bigint "record_id", null: false
+    t.bigint "blob_id", null: false
+    t.datetime "created_at", null: false
+    t.index ["blob_id"], name: "index_active_storage_attachments_on_blob_id"
+    t.index ["record_type", "record_id", "name", "blob_id"], name: "index_active_storage_attachments_uniqueness", unique: true
+  end
+
+  create_table "active_storage_blobs", force: :cascade do |t|
+    t.string "key", null: false
+    t.string "filename", null: false
+    t.string "content_type"
+    t.text "metadata"
+    t.string "service_name", null: false
+    t.bigint "byte_size", null: false
+    t.string "checksum", null: false
+    t.datetime "created_at", null: false
+    t.index ["key"], name: "index_active_storage_blobs_on_key", unique: true
+  end
+
+  create_table "active_storage_variant_records", force: :cascade do |t|
+    t.bigint "blob_id", null: false
+    t.string "variation_digest", null: false
+    t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
+  end
 
   create_table "active_surveys", force: :cascade do |t|
     t.bigint "survey_id", null: false
@@ -108,7 +146,6 @@ ActiveRecord::Schema.define(version: 2021_08_26_114738) do
     t.boolean "equal_leadership"
     t.boolean "equal_management"
     t.integer "mark"
-    t.integer "num_of_schools"
     t.string "age_phase"
     t.integer "students_on_role"
     t.integer "full_time_staff"
@@ -116,6 +153,7 @@ ActiveRecord::Schema.define(version: 2021_08_26_114738) do
     t.string "focusing_on_whole_setting"
     t.boolean "cluster_is_using_gec"
     t.boolean "existing_equalities_policy"
+    t.integer "num_of_schools"
     t.index ["organisation_id"], name: "index_assessments_on_organisation_id"
   end
 
@@ -130,7 +168,6 @@ ActiveRecord::Schema.define(version: 2021_08_26_114738) do
   create_table "employee_assessments", force: :cascade do |t|
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.integer "employee_id"
     t.integer "sex"
     t.integer "gender"
     t.integer "sexuality"
@@ -138,6 +175,7 @@ ActiveRecord::Schema.define(version: 2021_08_26_114738) do
     t.integer "parental_status"
     t.integer "disability"
     t.integer "belief_in_equal_opportunities"
+    t.integer "employee_id"
     t.integer "ethnic_group"
     t.index ["employee_id"], name: "index_employee_assessments_on_employee_id"
   end
@@ -192,9 +230,9 @@ ActiveRecord::Schema.define(version: 2021_08_26_114738) do
     t.integer "student_body_makeup"
     t.string "permitted_domains", null: false
     t.datetime "membership_active_until"
-    t.string "school_type"
     t.boolean "owner_is_senior"
     t.string "represented_organisation"
+    t.string "school_type"
     t.index ["owner_id"], name: "index_organisations_on_owner_id"
   end
 
@@ -213,8 +251,8 @@ ActiveRecord::Schema.define(version: 2021_08_26_114738) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.string "options", array: true
+    t.boolean "reverse_score", default: false
     t.boolean "important", default: false, null: false
-    t.boolean "reverse_score", default: false, null: false
     t.string "resource_one"
     t.string "resource_two"
     t.string "resource_three"
@@ -227,7 +265,6 @@ ActiveRecord::Schema.define(version: 2021_08_26_114738) do
   create_table "recommendations", force: :cascade do |t|
     t.bigint "question_id", null: false
     t.string "title", null: false
-    t.text "body", null: false
     t.integer "category", null: false
     t.integer "position", null: false
     t.datetime "created_at", precision: 6, null: false
@@ -332,6 +369,8 @@ ActiveRecord::Schema.define(version: 2021_08_26_114738) do
     t.index ["viewable_organisation_id"], name: "index_users_on_viewable_organisation_id"
   end
 
+  add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_surveys", "surveys"
   add_foreign_key "aggregated_answers", "assessments"
   add_foreign_key "aggregated_answers", "departments"

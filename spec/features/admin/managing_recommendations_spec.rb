@@ -5,11 +5,11 @@ RSpec.describe "When managing recommendations", type: :feature do
   let(:question) { create :question, :likert }
   before { admin_sign_in_and_otp admin }
 
-  describe 'creating new recommendation' do
+  describe 'creating new recommendation', js: true do
     it 'can create new recommendation' do
       visit new_admins_question_recommendation_path(question)
       fill_in "recommendation_title", with: "Recommendation title"
-      fill_in "recommendation_body", with: "Recommendation body"
+      find('trix-editor#recommendation_body').click.set("Recommendation body")
       select 'Education', from: "recommendation_category"
       click_button "Save"
       expect(page).to have_content 'Recommendation was successfully created.'
@@ -20,7 +20,7 @@ RSpec.describe "When managing recommendations", type: :feature do
       it 'errors if the position has been taken' do
         visit new_admins_question_recommendation_path(question)
         fill_in "recommendation_title", with: "Recommendation title"
-        fill_in "recommendation_body", with: "Recommendation body"
+        find('trix-editor#recommendation_body').click.set("Recommendation body")
         select 'Education', from: "recommendation_category"
         fill_in "recommendation_position", with: recommendation.position
         click_button "Save"
@@ -35,11 +35,12 @@ RSpec.describe "When managing recommendations", type: :feature do
     let(:new_title) { FFaker::Lorem.sentence }
     let(:new_body) { FFaker::Lorem.paragraph }
 
-    it 'can update a recommendation' do
+    it 'can update a recommendation', js: true do
       visit admins_question_recommendations_path(question)
       click_link "Edit"
       fill_in "recommendation_title", with: new_title
-      fill_in "recommendation_body", with: new_body
+      find('trix-editor#recommendation_body').click.set(new_body)
+
       click_button "Save"
       expect(page).to have_content 'Recommendation was successfully updated.'
       expect(page).to have_content new_title

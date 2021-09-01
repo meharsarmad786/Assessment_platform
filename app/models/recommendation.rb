@@ -1,7 +1,9 @@
 class Recommendation < ApplicationRecord
   belongs_to :question
 
-  validates :title, :body, :category, :position, presence: true
+  has_rich_text :body
+
+  validates_presence_of :title, :body, :category, :position
   validates_uniqueness_of :position
 
   enum category: {

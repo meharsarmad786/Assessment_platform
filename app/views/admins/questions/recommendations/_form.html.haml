@@ -6,7 +6,7 @@
     = f.text_field :title, required: true, class: 'form-field'
   .field
     = f.label :body, class: 'form-label'
-    = f.text_area :body, required: true, class: "form-field"
+    = f.rich_text_area :body, required: true, class: "form-field"
   .field
     = f.label :category, class: 'form-label'
     = f.collection_select :category, Recommendation.categories.to_a, :first, ->(c) { t(".#{c.first}") }, { prompt: true }, { required: true, class: "form-field" }

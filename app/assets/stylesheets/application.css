@@ -12,6 +12,7 @@
  *
  *= require_tree .
  *= require_self
+ *= "./actiontext.scss";
  */
 
 /* You're probably looking for packs/entrypoints/application.css */
