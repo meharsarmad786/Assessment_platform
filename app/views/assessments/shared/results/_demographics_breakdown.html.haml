@@ -2,6 +2,30 @@
   %h3.font-semibold.text-2xl.my-5
     Demographic breakdown
 
+  = form_with url: '#' do |form|
+    %ul.checkbox-tags.my-3
+      %li
+        = form.check_box :all
+        = form.label :all
+      %li
+        = form.check_box :gender
+        = form.label :gender
+      %li
+        = form.check_box :orientation
+        = form.label :orientation
+      %li
+        = form.check_box :race
+        = form.label :race, 'Race / Ethnicity'
+      %li
+        = form.check_box :carer
+        = form.label :carer, 'Parent / Carer'
+      %li
+        = form.check_box :disability
+        = form.label :disability, 'Disability / Neurodiversity'
+      %li
+        = form.check_box :socioecon
+        = form.label :socioecon, 'Socio-Econ.Status'
+
   .bg-grey-main-bg.rounded.p-5.md:shadow-sm
     -# Tabs
     .pt-1.md:pt-3.border-b.border-grey-5.text-grey-1.flex.justify-start.text-sm

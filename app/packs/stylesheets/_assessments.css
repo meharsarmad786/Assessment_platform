@@ -21,7 +21,7 @@
   }
 
   /* For tickbox questions on employee surveys, I'd like to act like the
-     checkbox is being hovered when any of the label is hovered. Not sure if 
+     checkbox is being hovered when any of the label is hovered. Not sure if
      this will affect others too? */
   label:hover {
     .radio-checked-purple {
@@ -134,4 +134,44 @@
   input[type="radio"]:focus + p {
     @apply text-purple-dark;
   }
+}
+
+/* checkbox tags */
+ul.checkbox-tags {
+  list-style: none;
+}
+
+ul.checkbox-tags li {
+  display: inline;
+}
+
+ul.checkbox-tags li label {
+  display: inline-block;
+  background-color: #F9FAFB;
+  color: #9C9EA5;
+  border-radius: 5px;
+  white-space: nowrap;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: all .2s;
+}
+
+ul.checkbox-tags li label {
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+ul.checkbox-tags li input[type="checkbox"]:checked + label {
+  background-color: #000000;
+  color: #ffffff;
+  transition: all .2s;
+}
+
+ul.checkbox-tags li input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
 }
