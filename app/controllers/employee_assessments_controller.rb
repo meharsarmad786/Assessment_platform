@@ -87,8 +87,7 @@ class EmployeeAssessmentsController < ApplicationController
   private
 
   def employee_assessment_params
-    params.require(:employee_assessment).permit(:sex, :gender, :ethnic_group,
-      :sexuality, :religion, :parental_status, :disability, :belief_in_equal_opportunities)
+    params.require(:employee_assessment).permit(EmployeeAssessment::ALL_DEMOGRAPHICS)
   end
 
   def fields_all_present?
@@ -97,8 +96,8 @@ class EmployeeAssessmentsController < ApplicationController
       fields = %w(sex gender sexuality ethnic_group religion
         parental_status disability belief_in_equal_opportunities)
     when "v2"
-      fields = %w(sex gender sexuality ethnic_group religion
-        parental_status disability)
+      # All demos minus optional ones and ones removed from V2
+      fields = EmployeeAssessment::ALL_DEMOGRAPHICS - [:belief_in_equal_opportunities, :disability_declared, :identifies_disability_as, :pregnancy]
     else
       raise "Unknown demographics version"
     end
