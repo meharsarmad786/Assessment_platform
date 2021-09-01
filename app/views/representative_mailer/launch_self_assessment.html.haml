@@ -2,13 +2,21 @@
   Dear #{@representative.name}
 
 %p
-  Your organisation has decided to complete The GEC Gender Equality Assessment!
+  Your organisation has decided to become a Global Equality Collective (GEC)
+  Member - and now it is time to complete the GEC Assessments!
 
 %p
   %b What does that mean?
 
 %p
-  The Gender Equality Assessment is a 2 step process. The first step in the process is to Self Assess how your organisation is doing on its journey towards gender equality. This is where you come in - you have been nominated to answer the Self Assessment on behalf of #{@location.name}.
+  The Global Equality Collective Assessment is a 2 step process.
+
+%p
+  The first step in the process is to self-assess how your organisation is
+  doing on its journey towards DE&I (Diversity, Equality/ Equity and Inclusion).
+  This is where you come in - you have been nominated to answer the
+  %b GEC Self Assessment
+  for your organisation.
 
 %p
   %b What do I do?
@@ -18,37 +26,41 @@
     = link_to "Follow this link", accept_user_invitation_url(invitation_token: @token)
   - else
     = link_to "Sign in to the GEC", new_user_session_url
-  and complete all the questions. There are 70 questions in total and it should
-  take around 15 minutes to complete in one go. Don’t worry if you can’t
-  complete it all at once, we will save your progress so you can come back
-  later.
+  and complete all the questions. Please don’t worry if you can’t complete it
+  all at once, we’ll save your progress so you can come back later.
 
 %p
-  Self Assessment questions are all mandatory and your answers in this section are not anonymous. Once you have finished, hit “submit”.
-
-%p
-  If you have any questions please contact The GEC Champion at your organisation.
+  GEC Self Assessment questions are all mandatory and your answers in this
+  section are not anonymous. Once you have finished, hit ’SUBMIT'.
+  %br If you have any questions please contact the Admin at your organisation.
 
 %p
   %b What happens after that?
 
 %p
-  Once all representatives have completed the Self Assessment your organisation qualifies for 2 things:
-
-  %ul
-    %li A Gender Equality Mark to display to customers and employees
-    %li An Employee Assessment to send out, to gain a 360 degree view of how well your organisation is doing on its gender equality journey.
+  Once all the other locations in your organisation have completed the GEC Self
+  Assessment, we will award you with the GEC Membership Mark. You can then
+  complete the next step and release your GEC Assessment to your staff.
 
 %p
   %b And after that?
 
+%p
+  Once you have chosen to close your assessments, you will be able to see your
+  own data and GEC&nbsp;
+  %b<> results
+  %span .
 
 %p
-  Once the assessment stage is complete, your organisation will be able to see its results - and use them to find gender gaps.
+  %b And after THAT?
 
 %p
-  We give your GEC Team access to our e-learning resources to help close them.
-
+  We suggest you share your successes, review your blind spots and look now to
+  close those gaps. In order to help, we have provided you with our
+  %b GEC Action Plan
+  and full access to our&nbsp;
+  %b<> GEC Library
+  , in order for you to create confident, educated teams.
 
 %p
   Happy Answering!
