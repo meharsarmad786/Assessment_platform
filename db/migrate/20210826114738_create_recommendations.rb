@@ -4,7 +4,8 @@ class CreateRecommendations < ActiveRecord::Migration[6.1]
       t.references :question, null: false, foreign_key: true
       t.string :title, null: false
       t.text :body, null: false
-      t.string :category, null: false
+      t.integer :category, null: false
+      t.integer :position, null: false
 
       t.timestamps
     end

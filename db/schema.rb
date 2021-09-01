@@ -228,7 +228,8 @@ ActiveRecord::Schema.define(version: 2021_08_26_114738) do
     t.bigint "question_id", null: false
     t.string "title", null: false
     t.text "body", null: false
-    t.string "category", null: false
+    t.integer "category", null: false
+    t.integer "position", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.index ["question_id"], name: "index_recommendations_on_question_id"
