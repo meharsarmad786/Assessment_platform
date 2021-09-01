@@ -136,9 +136,8 @@ en:
       prefer_not_to_say: I'd prefer not to say
       white_british: English / Welsh / Scottish / Northern Irish / British
       white_irish: Irish
-      white_other:
-        v1: Any other White background
-        v2: White
+      white_other: Any other White background
+      white_any: White
       white_traveller: Gypsy or Irish Traveller
     gender:
       man: Man
