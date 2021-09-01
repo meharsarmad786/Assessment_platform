@@ -12,6 +12,7 @@
             .font-bold.text-xl= recommendation.title
             .admin-box.blue= recommendation.category
         .button.bg-black.text-white= link_to 'Edit', edit_admins_question_recommendation_path(@question, recommendation)
+          .button.bg-red.text-white= link_to 'Delete', admins_question_recommendation_path(@question, recommendation), method: :delete, data: {confirm: "Are you sure?"}
       .bg-white.rounded.shadow.p-3.test-question
         .w-full.flex.justify-between.items-center.space-x-4.p-1
           %div.space-y-4

@@ -29,7 +29,6 @@ RSpec.describe "When managing recommendations", type: :feature do
     end
   end
 
-
   describe 'updating a recommendation' do
     let!(:recommendation) { create :recommendation, question: question }
     let(:new_title) { FFaker::Lorem.sentence }
@@ -54,6 +53,20 @@ RSpec.describe "When managing recommendations", type: :feature do
       fill_in "recommendation_title", with: ""
       click_button "Save"
       expect(page).to have_content "Title can't be blank"
+    end
+  end
+
+  describe 'deleting a recommendation' do
+    let!(:recommendation) { create :recommendation, question: question }
+
+    it 'can delete a recommendation' do
+      visit admins_question_recommendations_path(question)
+      expect(page).to have_content recommendation.title
+      expect(page).to have_content recommendation.body.to_plain_text
+      click_link "Delete"
+      expect(page).to have_content "Recommendation deleted"
+      expect(page).to_not have_content recommendation.title
+      expect(page).to_not have_content recommendation.body
     end
   end
 end

@@ -41,6 +41,17 @@ module Admins
         end
       end
 
+      def destroy
+        recommendation = Recommendation.find(params[:id])
+
+        if recommendation.destroy
+          flash[:notice] = "Recommendation deleted."
+        else
+          flash[:alert] = "Couldn't delete recommendation. #{recommendation.errors.full_messages.to_sentence}"
+        end
+        redirect_to admins_question_recommendations_path(@question)
+      end
+
       private
       def recommendation_params
         params.require(:recommendation).permit(
