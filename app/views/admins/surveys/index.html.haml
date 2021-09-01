@@ -8,6 +8,7 @@
       %tr.font-bold.text-xl
         %td Name:
         %td Type:
+        %td Demographic Version:
         %td
         %td
     %tbody.divide-y-4.divide-solid
@@ -15,6 +16,9 @@
         %tr
           %td.p-1= survey.name
           %td.p-1= survey.organisation_type.capitalize + " " + survey.respondent_type
+          %td.p-1
+            - if survey.employee?
+              = survey.demographics_version
           %td.p-1= survey.draft ? "Draft" : ""
           %td.p-1.flex.justify-end
             = link_to 'View', admins_survey_path(survey), class: 'button green'

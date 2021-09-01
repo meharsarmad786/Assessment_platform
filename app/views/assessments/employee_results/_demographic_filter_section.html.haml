@@ -4,5 +4,5 @@
       .border-solid.border-gray-400.border-b.py-1
         = label_tag do
           .flex.justify-between.items-center
-            = t("employee_assessment.#{type}.#{key}")
+            = fallback_t "employee_assessment.#{type}.#{key}", @assessment.employee_survey.demographics_version
             = check_box_tag "#{type}[]", value, params[type]&.include?(value.to_s), data: { target: 'filters.filter', action: 'change->filters#toggleSubmit' }

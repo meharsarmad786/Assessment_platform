@@ -12,17 +12,13 @@ class ProcessAssessmentWorker
       aggregate_tick_answers!
       calculate_mark!
       # nil all the demographic data
-      @assessment.employee_assessments.update_all({
-        employee_id: nil,
-        sex: nil,
-        gender: nil,
-        sexuality: nil,
-        religion: nil,
-        parental_status: nil,
-        disability: nil,
-        belief_in_equal_opportunities: nil,
-        ethnic_group: nil
-      })
+      nullifying_hash = {
+        employee_id: nil
+      }
+      EmployeeAssessment::ALL_DEMOGRAPHICS.each_with_object(nullifying_hash) do |d, h|
+        h[d] = nil
+      end
+      @assessment.employee_assessments.update_all nullifying_hash
       # ... then change the state of the assessment
       @assessment.transition_to! :employee_assessment_processed
     end
@@ -62,14 +58,7 @@ class ProcessAssessmentWorker
             (jsonb_each(tick_values.options)).value AS value,
             locations.id AS location_id,
             departments.id AS department_id,
-            employee_assessments.gender,
-            employee_assessments.sex,
-            employee_assessments.ethnic_group,
-            employee_assessments.sexuality,
-            employee_assessments.religion,
-            employee_assessments.parental_status,
-            employee_assessments.disability,
-            employee_assessments.belief_in_equal_opportunities,
+            #{demographics_table_str},
             COUNT(*)
           FROM
             submissions
@@ -87,8 +76,7 @@ class ProcessAssessmentWorker
             AND submissions.assessment_id = #{@assessment.id}
           GROUP BY
             submissions.assessment_id, questions.id, option, value,
-            locations.id, departments.id, gender, sex, ethnic_group, sexuality,
-            religion, parental_status, disability, belief_in_equal_opportunities
+            locations.id, departments.id, #{demographics_str}
         ),
         comments AS (
           SELECT answers.comment, answers.question_id
@@ -110,14 +98,7 @@ class ProcessAssessmentWorker
             question_id,
             location_id,
             department_id,
-            gender,
-            sex,
-            ethnic_group,
-            sexuality,
-            religion,
-            parental_status,
-            disability,
-            belief_in_equal_opportunities,
+            #{demographics_str},
             option,
             sum(value::integer * count) / sum(count) AS value,
             sum(count) AS total
@@ -125,8 +106,7 @@ class ProcessAssessmentWorker
             results
           GROUP BY
             assessment_id, question_id, option, location_id, department_id,
-            gender, sex, ethnic_group, sexuality, religion, parental_status,
-            disability, belief_in_equal_opportunities
+            #{demographics_str}
         ),
         aggregated_percentages AS (
           SELECT
@@ -135,27 +115,17 @@ class ProcessAssessmentWorker
             jsonb_object_agg(option, value) AS answer_value_chosen_option,
             location_id,
             department_id,
-            gender,
-            sex,
-            ethnic_group,
-            sexuality,
-            religion,
-            parental_status,
-            disability,
-            belief_in_equal_opportunities,
+            #{demographics_str},
             sum(total) / count(*) AS num_of_responses
           FROM
             percentages
           GROUP BY
             assessment_id, percentages.question_id, location_id, department_id,
-            gender, sex, ethnic_group, sexuality, religion, parental_status,
-            disability, belief_in_equal_opportunities
+            #{demographics_str}
         )
       INSERT INTO aggregated_answers (
         assessment_id, question_id, answer_value_chosen_option, location_id,
-        department_id, gender, sex, ethnic_group, sexuality, religion,
-        parental_status, disability, belief_in_equal_opportunities,
-        num_of_responses, comments
+        department_id, #{demographics_str}, num_of_responses, comments
       )
       SELECT
         aggregated_percentages.*,
@@ -174,23 +144,15 @@ class ProcessAssessmentWorker
     # Create a load of AggregatedAnswers
     query = <<~SQL.squish
       INSERT INTO aggregated_answers ( assessment_id, question_id,
-        answer_value_chosen_option, location_id, department_id, gender, sex,
-        ethnic_group, sexuality, religion, parental_status, disability,
-        belief_in_equal_opportunities, num_of_responses, comments )
+        answer_value_chosen_option, location_id, department_id,
+        #{demographics_str}, num_of_responses, comments )
       SELECT
         submissions.assessment_id,
         questions.id AS question_id,
         to_jsonb(likert_values.chosen_option) AS answer_value_value,
         locations.id AS location_id,
         departments.id AS department_id,
-        employee_assessments.gender,
-        employee_assessments.sex,
-        employee_assessments.ethnic_group,
-        employee_assessments.sexuality,
-        employee_assessments.religion,
-        employee_assessments.parental_status,
-        employee_assessments.disability,
-        employee_assessments.belief_in_equal_opportunities,
+        #{demographics_table_str},
         COUNT(*) AS num_of_responses,
         array_agg(comment) FILTER (WHERE comment IS NOT NULL)
       FROM submissions
@@ -212,14 +174,7 @@ class ProcessAssessmentWorker
         likert_values.chosen_option,
         locations.id,
         departments.id,
-        employee_assessments.gender,
-        employee_assessments.sex,
-        employee_assessments.ethnic_group,
-        employee_assessments.sexuality,
-        employee_assessments.religion,
-        employee_assessments.parental_status,
-        employee_assessments.disability,
-        employee_assessments.belief_in_equal_opportunities
+        #{demographics_table_str}
     SQL
 
     ActiveRecord::Base.connection.execute(query)
@@ -229,23 +184,15 @@ class ProcessAssessmentWorker
     # Create a load of AggregatedAnswers
     query = <<~SQL.squish
       INSERT INTO aggregated_answers ( assessment_id, question_id,
-        answer_value_chosen_option, location_id, department_id, gender, sex,
-        ethnic_group, sexuality, religion, parental_status, disability,
-        belief_in_equal_opportunities, num_of_responses, comments )
+        answer_value_chosen_option, location_id, department_id,
+        #{demographics_str}, num_of_responses, comments )
       SELECT
         submissions.assessment_id,
         questions.id AS question_id,
         to_jsonb(likert_na_values.chosen_option) AS answer_value_value,
         locations.id AS location_id,
         departments.id AS department_id,
-        employee_assessments.gender,
-        employee_assessments.sex,
-        employee_assessments.ethnic_group,
-        employee_assessments.sexuality,
-        employee_assessments.religion,
-        employee_assessments.parental_status,
-        employee_assessments.disability,
-        employee_assessments.belief_in_equal_opportunities,
+        #{demographics_table_str},
         COUNT(*) AS num_of_responses,
         array_agg(comment) FILTER (WHERE comment IS NOT NULL)
       FROM submissions
@@ -266,14 +213,7 @@ class ProcessAssessmentWorker
         likert_na_values.chosen_option,
         locations.id,
         departments.id,
-        employee_assessments.gender,
-        employee_assessments.sex,
-        employee_assessments.ethnic_group,
-        employee_assessments.sexuality,
-        employee_assessments.religion,
-        employee_assessments.parental_status,
-        employee_assessments.disability,
-        employee_assessments.belief_in_equal_opportunities
+        #{demographics_table_str}
     SQL
 
     ActiveRecord::Base.connection.execute(query)
@@ -338,5 +278,21 @@ class ProcessAssessmentWorker
     SQL
 
     ActiveRecord::Base.connection.execute(query)
+  end
+
+  private
+
+  # Use to refer to all the demographics in the context of the
+  # employee_assessments table.
+  def demographics_table_str
+    @demographics_table_str =
+      EmployeeAssessment::ALL_DEMOGRAPHICS.map do |demographic|
+        "employee_assessments.#{demographic}"
+      end.join(", ")
+  end
+
+  # All demographic columns with commas in between.
+  def demographics_str
+    @demographics_str ||= EmployeeAssessment::ALL_DEMOGRAPHICS.join(", ")
   end
 end

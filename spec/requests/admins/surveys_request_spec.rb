@@ -29,7 +29,8 @@ RSpec.describe 'Surveys', type: :request do
           survey: {
             name: 'My Survey',
             respondent_type: 'employee',
-            organisation_type: 'business'
+            organisation_type: 'business',
+            demographics_version: 'v1'
           }
         }
 
@@ -41,7 +42,8 @@ RSpec.describe 'Surveys', type: :request do
           survey: {
             name: 'My Survey',
             respondent_type: 'employee',
-            organisation_type: 'business'
+            organisation_type: 'business',
+            demographics_version: 'v1'
           },
           commit: 'Save'
         }
@@ -54,7 +56,8 @@ RSpec.describe 'Surveys', type: :request do
           survey: {
             name: 'My Survey',
             respondent_type: 'employee',
-            organisation_type: 'business'
+            organisation_type: 'business',
+            demographics_version: 'v1'
           },
           commit: 'Publish'
         }
@@ -68,7 +71,8 @@ RSpec.describe 'Surveys', type: :request do
           survey: {
             name: '',
             respondent_type: 'employee',
-            organisation_type: 'business'
+            organisation_type: 'business',
+            demographics_version: 'v1'
           }
         }
         expect(response.body).to include('Name can&#39;t be blank')
@@ -80,7 +84,21 @@ RSpec.describe 'Surveys', type: :request do
             survey: {
               name: 'My Survey',
               respondent_type: 'wrong',
-              organisation_type: 'business'
+              organisation_type: 'business',
+              demographics_version: 'v1'
+            }
+          }
+        }.to raise_error(ArgumentError)
+      end
+
+      it 'fails to create new survey' do
+        expect {
+          post admins_surveys_path, params: {
+            survey: {
+              name: 'My Survey',
+              respondent_type: 'employee',
+              organisation_type: 'business',
+              demographics_version: 'wrong'
             }
           }
         }.to raise_error(ArgumentError)

@@ -172,30 +172,71 @@ RSpec.describe 'Completing the Employee Assessment' do
           end
 
           context 'completing their personal details' do
-            before do
-              choose 'employee_assessment_sex_male'
-              choose 'employee_assessment_gender_man'
-              choose 'employee_assessment_ethnic_group_white_british'
-              choose 'employee_assessment_sexuality_lgbtq'
-              choose 'employee_assessment_religion_hindu'
-              choose 'employee_assessment_parental_status_carer'
-              choose 'employee_assessment_disability_no'
-              choose 'employee_assessment_belief_in_equal_opportunities_yes'
-            end
-
-            it 'shows them a thank you page' do
-              click_button 'Confirm and submit assessment'
-              expect(page).to have_content "Thank you, you did it!"
-            end
-
-            context 'if the assessment is closed before they finish submitting' do
+            context 'for a 2020 survey' do
               before do
-                assessment.transition_to! :employee_assessment_closed
+                choose 'employee_assessment_sex_man'
+                choose 'employee_assessment_gender_man'
+                choose 'employee_assessment_ethnic_group_white_british'
+                choose 'employee_assessment_sexuality_lgbq'
+                choose 'employee_assessment_religion_hindu'
+                choose 'employee_assessment_parental_status_carer'
+                choose 'employee_assessment_disability_no'
+                choose 'employee_assessment_belief_in_equal_opportunities_yes'
               end
 
-              scenario 'they are shown an error message' do
+              it 'shows them a thank you page' do
                 click_button 'Confirm and submit assessment'
-                expect(page).to have_content 'Sorry, that assessment is unavailable'
+                expect(page).to have_content "Thank you, you did it!"
+              end
+
+              context 'if the assessment is closed before they finish submitting' do
+                before do
+                  assessment.transition_to! :employee_assessment_closed
+                end
+
+                scenario 'they are shown an error message' do
+                  click_button 'Confirm and submit assessment'
+                  expect(page).to have_content 'Sorry, that assessment is unavailable'
+                end
+              end
+            end
+
+            context 'for a 2021 survey' do
+              before do
+                assessment.employee_survey.update(demographics_version: :v2)
+                # refresh the page
+                visit current_path
+              end
+
+              # JS test because eventually some of these demographics will
+              # unfold
+              #
+              # TODO: Test optional works too; only one optional one missing
+              # here
+              it 'user can fill in a new demographic fields', js: true do
+                choose 'employee_assessment_sex_intersex'
+                choose 'employee_assessment_gender_matches_assignment_at_birth'
+                choose 'employee_assessment_sexuality_none'
+                choose 'employee_assessment_ethnic_group_indigenous'
+                choose 'employee_assessment_disability_yes'
+                choose 'employee_assessment_additional_needs_yes'
+                choose 'employee_assessment_identifies_disability_as_physical'
+                choose 'employee_assessment_religion_sikh'
+                choose 'employee_assessment_parental_status_parent_or_guardian'
+                choose 'employee_assessment_single_parent_yes'
+                choose 'employee_assessment_pregnancy_yes'
+                choose 'employee_assessment_age_20_39'
+                choose 'employee_assessment_socio_economic_status_never_lower'
+                click_button 'Confirm and submit assessment'
+                expect(page).to have_content "Thank you,\nyou did it!"
+                # Check the new demographics actually save; we had a bug where
+                # they didn't. Bit of an ugly check but saves closing the 
+                # assessment and checking results.
+                expect(EmployeeAssessment.last.additional_needs).to eq('yes')
+                expect(EmployeeAssessment.last.identifies_disability_as).to eq('physical')
+                expect(EmployeeAssessment.last.single_parent).to eq('yes')
+                expect(EmployeeAssessment.last.pregnancy).to eq('yes')
+                expect(EmployeeAssessment.last.socio_economic_status).to eq('never_lower')
               end
             end
           end

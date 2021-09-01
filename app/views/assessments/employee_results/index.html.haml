@@ -41,6 +41,12 @@
                   = render 'demographic_filter_section', type: 'sex', title: 'Sex'
                   = render 'demographic_filter_section', type: 'ethnic_group', title: 'Ethnic Group'
                   = render 'demographic_filter_section', type: 'sexuality', title: 'Sexuality'
+                  - if @show_v2_filters
+                    = render 'demographic_filter_section', type: 'additional_needs', title: 'Additional Needs'
+                    = render 'demographic_filter_section', type: 'disability_declared', title: 'Disability Declared'
+                    = render 'demographic_filter_section', type: 'identifies_disability_as', title: 'Identifies Disability As'
+                    = render 'demographic_filter_section', type: 'age', title: 'Age'
+
                 .lg:ml-8{class: 'lg:w-1/2'}
                   - if @departments.any?
                     = render 'organisation_filter_section', options: @departments, type: 'department_id', title: 'Department'
@@ -48,6 +54,10 @@
                   = render 'demographic_filter_section', type: 'parental_status', title: 'Parental Status'
                   = render 'demographic_filter_section', type: 'disability', title: 'Disability'
                   = render 'demographic_filter_section', type: 'belief_in_equal_opportunities', title: 'Belief in Equal Opportunities'
+                  - if @show_v2_filters
+                    = render 'demographic_filter_section', type: 'single_parent', title: 'Single Parent'
+                    = render 'demographic_filter_section', type: 'pregnancy', title: 'Pregnancy'
+                    = render 'demographic_filter_section', type: 'socio_economic_status', title: 'Socio-Economic Status'
 
               = button_tag class: "button capitalize mt-4 lg:mb-4 py-4 px-5 block mx-auto shadow-none green disabled:bg-grey-light text-white", disabled: true, data: { target: 'filters.submit' } do
                 Filter results

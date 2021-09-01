@@ -49,14 +49,18 @@ class EmployeeAssessmentsController < ApplicationController
     redirect_to employee_assessment_section_path(employee_assessment, @section.number)
   end
 
-  def edit; end
+  # Fetchs the correct demographics for the survey.
+  def edit
+    @demographics_version = @assessment.employee_survey.demographics_version
+    @demographics = EmployeeAssessment.demographics_by_version(@demographics_version)
+  end
 
   # Updates the employee assessment with the employee's demographic details, as
   # as well as marking the submission as submitted.
   def update
     unless fields_all_present?
-      flash.now[:alert] = 'Please complete all the questions'
-      render :edit and return
+      flash[:alert] = 'Please complete all the questions'
+      redirect_to edit_employee_assessment_url and return
     end
 
     ActiveRecord::Base.transaction do
@@ -71,7 +75,7 @@ class EmployeeAssessmentsController < ApplicationController
       # argument so it doesn't use `throw` to abort its block. This results
       # in the transaction being committed, but in the next release of Rails
       # it will rollback.
-      redirect_to thank_you_path and return
+      redirect_to thank_you_path
     end
 
   rescue ActiveRecord::RecordInvalid => e
@@ -83,13 +87,21 @@ class EmployeeAssessmentsController < ApplicationController
   private
 
   def employee_assessment_params
-    params.require(:employee_assessment).permit(:sex, :gender, :ethnic_group,
-      :sexuality, :religion, :parental_status, :disability, :belief_in_equal_opportunities)
+    params.require(:employee_assessment).permit(EmployeeAssessment::ALL_DEMOGRAPHICS)
   end
 
   def fields_all_present?
-    %w(sex gender sexuality ethnic_group religion parental_status disability
-    belief_in_equal_opportunities).all? {|param| employee_assessment_params[param].present? }
+    case @assessment.employee_survey.demographics_version
+    when "v1"
+      fields = %w(sex gender sexuality ethnic_group religion
+        parental_status disability belief_in_equal_opportunities)
+    when "v2"
+      # All demos minus optional ones and ones removed from V2
+      fields = EmployeeAssessment::ALL_DEMOGRAPHICS - [:belief_in_equal_opportunities, :disability_declared, :identifies_disability_as, :pregnancy]
+    else
+      raise "Unknown demographics version"
+    end
+    fields.all? {|param| employee_assessment_params[param].present? }
   end
 
   def find_employee_assessment
