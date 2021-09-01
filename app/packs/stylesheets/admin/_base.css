@@ -38,3 +38,30 @@
   }
 
 }
+
+.admin-box {
+  @apply py-2 px-4 text-white text-xs inline-block;
+
+  /* Align any icons & text together. Make sure to put the text in a <span>
+   * so this rule applies */
+  &> * {
+    @apply align-middle;
+  }
+
+  &.green {
+    @apply bg-green;
+  }
+
+  &.blue {
+    @apply bg-blue-light-pastel;
+  }
+
+  &.orange {
+    @apply bg-orange-dark;
+  }
+
+  &.red {
+    @apply bg-red;
+  }
+
+}

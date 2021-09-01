@@ -1,1 +1,24 @@
-%h1 Hello World
+.w-full.mb-5
+  %h1.title.text-xl.md:text-2xl.lg:text-3xl New Recommendation
+  .bg-white.border.rounded-lg.p-5
+
+    = form_with url: admins_question_recommendations_path(@question), model: @recommendation, data: { turbo: false } do |f|
+      - if f.object.errors.any?
+        %p.text-red.text-xl There was an issue saving the section
+        %ul 
+          - f.object.errors.each do |e|
+            %li.text-red= e.full_message
+
+      %div
+        .field
+          = f.label :title, class: 'form-label'
+          = f.text_field :title, required: true, class: 'form-field'
+        .field
+          = f.label :body, class: 'form-label'
+          = f.text_area :body, required: true, class: "form-field"
+        .field
+          = f.label :category, class: 'form-label'
+          = f.text_field :category, required: true, class: "form-field"
+
+      %div.text-right
+        = f.submit 'Save', class: 'button green mt-6'

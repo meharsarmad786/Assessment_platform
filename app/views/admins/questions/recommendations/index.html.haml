@@ -1,0 +1,19 @@
+.w-full.mb-5.flex.justify-between.items-start
+  .flex.flex-col
+    %h1.title.text-xl.md:text-2xl.lg:text-3xl #{@question.number_as_text} #{@question.title} recommendations
+
+.w-full.bg-white.border.mb-2.md:mx-0.md:my-4.p-5.space-y-4
+  - @recommendations.each do |recommendation|
+    .bg-grey-light-bg.rounded.shadow.p-2.md:py-8.lg:py-10.md:px-5.lg:px-7.mb-2.space-y-4{id: "recommendation-#{recommendation.id}"}
+      .w-full.flex.justify-between.items-center
+        .space-y-2
+          .flex.items-center.gap-x-3
+            .font-bold.text-xl= recommendation.title
+            .admin-box.blue= recommendation.category
+        .button.bg-black.text-white= link_to 'Edit', "#"
+      .bg-white.rounded.shadow.p-3.test-question
+        .w-full.flex.justify-between.items-center.space-x-4.p-1
+          %div.space-y-4
+            %div.flex.items-center.gap-x-3
+              .font-medium.leading-tight.text-sm.md:text-base.mr-2.md:mr-4
+                = recommendation.body
