@@ -38,7 +38,7 @@
   = render 'field_label' do
     Have you officially declared your disability at work?
   - @demographics[:disability_declareds].each do |key, value|
-    = render 'radio_button', form: form, field: :disability_declareds, value: key, label:  fallback_t("employee_assessment.disability_declared.#{key}", "v2"), is_required: false
+    = render 'radio_button', form: form, field: :disability_declared, value: key, label:  fallback_t("employee_assessment.disability_declared.#{key}", "v2"), is_required: false
 
 .mb-7.lg:mb-10
   = render 'field_label' do
@@ -56,7 +56,7 @@
   = render 'field_label' do
     Age bracket:
   - @demographics[:ages].each do |key, value|
-    = render 'radio_button', form: form, field: :ages, value: key, label:  fallback_t("employee_assessment.age.#{key}", "v2"), is_required: true
+    = render 'radio_button', form: form, field: :age, value: key, label:  fallback_t("employee_assessment.age.#{key}", "v2"), is_required: true
 
 .mb-7.lg:mb-10
   = render 'field_label' do
@@ -68,16 +68,16 @@
   = render 'field_label' do
     Are you a single parent?
   - @demographics[:single_parents].each do |key, value|
-    = render 'radio_button', form: form, field: :single_parents, value: key, label:  fallback_t("employee_assessment.single_parent.#{key}", "v2"), is_required: false
+    = render 'radio_button', form: form, field: :single_parent, value: key, label:  fallback_t("employee_assessment.single_parent.#{key}", "v2"), is_required: false
 
 .mb-7.lg:mb-10
   = render 'field_label' do
     I have been pregnant whilst at this organisation
   - @demographics[:pregnancies].each do |key, value|
-    = render 'radio_button', form: form, field: :pregnancies, value: key, label:  fallback_t("employee_assessment.pregnancy.#{key}", "v2"), is_required: false
+    = render 'radio_button', form: form, field: :pregnancy, value: key, label:  fallback_t("employee_assessment.pregnancy.#{key}", "v2"), is_required: false
 
 .mb-7.lg:mb-10
   = render 'field_label' do
     Which of the following best describes your Socio-Economic Status?
   - @demographics[:socio_economic_statuses].each do |key, value|
-    = render 'radio_button', form: form, field: :socio_economic_statuses, value: key, label:  fallback_t("employee_assessment.socio_economic_status.#{key}", "v2"), is_required: true
+    = render 'radio_button', form: form, field: :socio_economic_status, value: key, label:  fallback_t("employee_assessment.socio_economic_status.#{key}", "v2"), is_required: true
