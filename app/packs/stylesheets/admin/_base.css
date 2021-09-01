@@ -40,7 +40,7 @@
 }
 
 .admin-box {
-  @apply py-2 px-4 text-white text-xs inline-block;
+  @apply rounded-sm py-1 px-4 text-black text-xs font-medium inline-block;
 
   /* Align any icons & text together. Make sure to put the text in a <span>
    * so this rule applies */
@@ -56,12 +56,11 @@
     @apply bg-blue-light-pastel;
   }
 
-  &.orange {
-    @apply bg-orange-dark;
+  &.yellow {
+    @apply bg-yellow-light;
   }
 
-  &.red {
-    @apply bg-red;
+  &.pink {
+    @apply bg-pink;
   }
-
 }
