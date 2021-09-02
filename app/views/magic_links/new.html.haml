@@ -5,7 +5,9 @@
 = content_for :top_content do
   .mb-4.text-center.font-medium.text-lg
     Enter your work email and the GEC will send you a link, so you can complete
-    the assessment anonymously. The link will work for 24 hours.
+    the assessment anonymously.
+  .text-center.font-medium.text-lg
+    The link will work for 24 hours.
 
 = content_for :bottom_content do
   = form_with url: magic_links_path, data: { turbo: false }, method: :post do
