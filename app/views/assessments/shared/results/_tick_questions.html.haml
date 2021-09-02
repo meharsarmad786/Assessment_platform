@@ -48,5 +48,5 @@
             = render 'assessments/shared/results/comments', comments: @aggregated_answers.comments_for(question), question: question
 
       -# Demographics - hidden until working
-      .p-5.md:rounded.md:shadow-sm.md:bg-white
+      .p-5.md:rounded.md:shadow-sm.md:bg-white.hidden
         = render 'assessments/shared/results/demographics_breakdown', question: question
