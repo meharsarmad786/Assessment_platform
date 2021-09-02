@@ -1,7 +1,8 @@
 .w-full.mb-5.flex.justify-between.items-start
   .flex.flex-col
-    %h1.title.text-xl.md:text-2xl.lg:text-3xl #{@question.number_as_text} #{@question.title} recommendations
-  .button.bg-black.text-white= link_to 'Add a recommendation', new_admins_question_recommendation_path(@question)
+    %h1.title.text-xl.md:text-2xl.lg:text-3xl Recommendations for:
+    .text-lg.md:text-xl.lg:text-2xl #{@question.number_as_text} #{@question.title}
+  = link_to 'Add a recommendation', new_admins_question_recommendation_path(@question), class: 'button black'
 
 .w-full.bg-white.border.mb-2.md:mx-0.md:my-4.p-5.space-y-4
   - @recommendations.each do |recommendation|
@@ -12,8 +13,8 @@
             .font-bold.text-xl= recommendation.title
             .admin-box{ class: tag_colour(recommendation.category) }= I18n.t(".admins.questions.recommendations.form.#{recommendation.category}")
         .flex.gap-x-3
-          .button.bg-black.text-white= link_to 'Edit', edit_admins_question_recommendation_path(@question, recommendation)
-          .button.bg-red.text-white= link_to 'Delete', admins_question_recommendation_path(@question, recommendation), method: :delete, data: {confirm: "Are you sure?"}
+          = link_to 'Edit', edit_admins_question_recommendation_path(@question, recommendation), class: 'button black'
+          = link_to 'Delete', admins_question_recommendation_path(@question, recommendation), method: :delete, data: {confirm: "Are you sure?"}, class: 'button red'
 
       .bg-white.rounded.shadow.p-3.test-question
         .w-full.flex.justify-between.items-center.space-x-4.p-1
