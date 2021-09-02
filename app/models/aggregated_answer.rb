@@ -26,7 +26,7 @@ class AggregatedAnswer < ApplicationRecord
       :single_parent,
       :pregnancy,
       :socio_economic_status
-    ]
+    ].freeze
   end
 
   def self.comments_for(question)
