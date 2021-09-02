@@ -32,7 +32,7 @@ RSpec.describe 'Viewing the resources' do
       end
 
       it 'lets you view resources' do
-        expect(page).to have_content 'Training Hub'
+        expect(page).to have_content 'GEC Library'
         expect(page).to have_link dashboard_business_resource_title
       end
     end
@@ -54,7 +54,7 @@ RSpec.describe 'Viewing the resources' do
       end
 
       it 'can view the resource hub' do
-        expect(page).to have_content 'eLearning Hub'
+        expect(page).to have_content "GEC Library"
         expect(page).to have_link dashboard_education_resource_title
         expect(page).to have_link not_dashboard_education_resource_title
       end
@@ -107,7 +107,7 @@ RSpec.describe 'Viewing the resources' do
 
       it 'can see the resources hub' do
         visit '/resources'
-        expect(page).to have_content 'Training Hub'
+        expect(page).to have_content 'GEC Library'
         expect(page).to have_link dashboard_business_resource_title
       end
 

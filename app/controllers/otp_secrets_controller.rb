@@ -7,7 +7,6 @@ class OtpSecretsController < ApplicationController
 
   def new
     @organisation = organisation
-    @organisation_type = organisation.organisation_type
     # Call the #new method in the Otp::SetUpRoutes module
     super
   end

@@ -24,7 +24,7 @@
           = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar.with_answers(@aggregated_answers).for_question(question)
 
 
-  .hidden.px-2.md:px-4.pb-4{ data: { target: 'results.questionDetails', 'question-number': "#{section.number}.#{question.number}" }}
+  .hidden.px-2.md:px-4.pb-4{ data: { target: 'results.questionDetails', 'question-number': question.number_as_text }}
     - if question.has_recommended_resources? || @aggregated_answers.comments_for(question).any?
       .p-2.md:px-4.md:bg-white.md:mt-4
         .my-3.md:my-4.md:mb-6.lg:mt-6.lg:mb-8

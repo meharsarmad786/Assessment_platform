@@ -1,6 +1,10 @@
-.relative.mb-4.md:mb-8.lg:mb-10.w-32.md:w-48.mx-auto
-  .absolute.z-0.w-full.h-full.pt-15px.md:pt-18px
-    .bg-grey-signup-steps-bg.h-5px.mx-auto{class: 'w-2/4'}
-  .flex.capitalize.justify-between.z-10.relative
-    - ["Purchase membership", "Final check"].each_with_index do |step, i|
-      = render 'assessments/signup_steps', number: i+1, title: step, unstarted: current_step < i+1
+- if @organisation && @organisation.school_type == "multi_academy_trust"
+  = render "assessments/multi_academy_trust_school_signup_header", current_step: current_step
+- else
+  -# Default school header
+  .relative.mb-4.md:mb-8.lg:mb-10.w-32.md:w-48.mx-auto
+    .absolute.z-0.w-full.h-full.pt-15px.md:pt-18px
+      .bg-grey-signup-steps-bg.h-5px.mx-auto{class: 'w-2/4'}
+    .flex.capitalize.justify-between.z-10.relative
+      - ["Purchase membership", "Final check"].each_with_index do |step, i|
+        = render 'assessments/signup_steps', number: i+1, title: step, unstarted: current_step < i+1
