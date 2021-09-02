@@ -5,16 +5,17 @@
 
     -# Desktop centre links
     .hidden.lg:flex.gap-8.font-semibold.antialiased.items-stretch
-      = render 'application/header_link', text: 'Dashboard', path: "/"
+      = render 'application/header_link', text: 'Dashboard', path: "/", args: nil
       - if @show_employee_results_link
-        = render 'application/header_link', text: 'Employee results', path: assessment_employee_results_path(current_user.organisation.most_recent_employee_assessment)
+        - assessment_name = @organisation.organisation_type == 'business' ? 'Employee results' : 'Staff results'
+        = render 'application/header_link', text: assessment_name, path: assessment_employee_results_path(current_user.organisation.most_recent_employee_assessment), args: nil
       - if @show_self_assessment_results_link
-        = render 'application/header_link', text: 'Self-assessment results', path: assessment_self_assessment_results_path(current_user.organisation.most_recent_self_assessment)
+        = render 'application/header_link', text: 'Self assessment results', path: assessment_self_assessment_results_path(current_user.organisation.most_recent_self_assessment), args: nil
       - if @show_action_plan_link
         -# Hidden whilst we don't have an action plan.
         =# render 'application/header_link', text: 'Action Plan', path: '#'
       - if @show_training_hub_link
-        = render 'application/header_link', text: 'GEC Library', path: resources_path, link_to_args: {target: '_blank'}
+        = render 'application/header_link', text: 'GEC Library', path: resources_path, args: ({target: '_blank'})
 
     -# Desktop RHS icons
     .hidden.lg:flex.gap-6.my-5.items-center
