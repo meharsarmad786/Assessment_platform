@@ -1,10 +1,9 @@
 module Admins
   module Questions
     class RecommendationsController < Admins::BaseController
-      before_action :load_question, except: :index
+      before_action :load_question
 
       def index
-        @question = Question.includes(:recommendations).find(params[:question_id])
         @recommendations = @question.recommendations.order(position: :asc)
       end
 
@@ -26,11 +25,11 @@ module Admins
       end
 
       def edit
-        @recommendation = Recommendation.find(params[:id])
+        @recommendation = @question.recommendations.find(params[:id])
       end
 
       def update
-        @recommendation = Recommendation.find(params[:id])
+        @recommendation = @question.recommendations.find(params[:id])
 
         if @recommendation.update(recommendation_params)
           flash[:notice] = 'Recommendation was successfully updated.'
@@ -42,7 +41,7 @@ module Admins
       end
 
       def destroy
-        recommendation = Recommendation.find(params[:id])
+        recommendation = @question.recommendations.find(params[:id])
 
         if recommendation.destroy
           flash[:notice] = "Recommendation deleted."
