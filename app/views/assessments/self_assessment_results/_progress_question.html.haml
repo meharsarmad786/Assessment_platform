@@ -43,6 +43,6 @@
       .bg-white.mt-4.md:mt-8.p-2.md:p-8.rounded
         = render 'assessments/shared/results/recommended_resources', resources: @resources.for_question(question)
 
-      -# Demographics - hidden until working
-    .bg-white.mt-4.p-5.hidden
+      -# Demographics
+    .bg-white.mt-4.p-5
       = render 'assessments/shared/results/demographics_breakdown', question: question
