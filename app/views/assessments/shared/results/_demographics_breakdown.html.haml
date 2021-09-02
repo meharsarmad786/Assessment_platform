@@ -2,7 +2,7 @@
   %h3.font-semibold.text-2xl.my-5
     Demographic breakdown
 
-  = form_with url: '#' do |form|
+  = form_with url: '#', class: 'hidden' do |form|
     %ul.checkbox-tags.my-3
       %li
         = form.check_box :all, id: "#{question.id}_all"
