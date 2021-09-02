@@ -5,6 +5,7 @@
 
     -# Desktop centre links
     .hidden.lg:flex.gap-8.font-semibold.antialiased.items-stretch
+      = render 'application/header_link', text: 'Dashboard', path: "/"
       - if @show_employee_results_link
         = render 'application/header_link', text: 'Employee results', path: assessment_employee_results_path(current_user.organisation.most_recent_employee_assessment)
       - if @show_self_assessment_results_link
