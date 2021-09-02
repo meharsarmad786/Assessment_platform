@@ -5,26 +5,26 @@
   = form_with url: '#' do |form|
     %ul.checkbox-tags.my-3
       %li
-        = form.check_box :all
-        = form.label :all
+        = form.check_box :all, id: "#{question.id}_all"
+        = form.label "#{question.id}_all", :all, class: 'mr-3 my-1'
       %li
-        = form.check_box :gender
-        = form.label :gender
+        = form.check_box :gender, id: "#{question.id}_gender"
+        = form.label "#{question.id}_gender", :gender, class: 'mr-3 my-1'
       %li
-        = form.check_box :orientation
-        = form.label :orientation
+        = form.check_box :orientation, id: "#{question.id}_orientation"
+        = form.label "#{question.id}_orientation", :orientation, class: 'mr-3 my-1'
       %li
-        = form.check_box :race
-        = form.label :race, 'Race / Ethnicity'
+        = form.check_box :race, id: "#{question.id}_race"
+        = form.label "#{question.id}_race", 'Race / Ethnicity', class: 'mr-3 my-1'
       %li
-        = form.check_box :carer
-        = form.label :carer, 'Parent / Carer'
+        = form.check_box :carer, id: "#{question.id}_carer"
+        = form.label "#{question.id}_carer", 'Parent / Carer', class: 'mr-3 my-1'
       %li
-        = form.check_box :disability
-        = form.label :disability, 'Disability / Neurodiversity'
+        = form.check_box :disability, id: "#{question.id}_disability"
+        = form.label "#{question.id}_disability", 'Disability / Neurodiversity', class: 'mr-3 my-1'
       %li
-        = form.check_box :socioecon
-        = form.label :socioecon, 'Socio-Econ.Status'
+        = form.check_box :socioecon, id: "#{question.id}_socioecon"
+        = form.label "#{question.id}_socioecon", 'Socio-Econ.Status', class: 'mr-3 my-1'
 
   .bg-grey-main-bg.rounded.p-5.md:shadow-sm
     -# Tabs
