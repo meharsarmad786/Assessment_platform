@@ -12,7 +12,7 @@
     = f.collection_select :category, Recommendation.categories.to_a, :first, ->(c) { t(".#{c.first}") }, { prompt: true }, { required: true, class: "form-field" }
   .field
     = f.label :position, class: 'form-label'
-    = f.number_field :position, required: true, class: 'form-field'
+    = f.number_field :position, required: true, class: 'form-field', min: 1
 
 %div.text-right
   = f.submit 'Save', class: 'button green mt-6'
