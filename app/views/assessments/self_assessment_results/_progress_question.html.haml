@@ -32,26 +32,14 @@
                     answer: answer,
                     score: @self_assessment_overview.question_score_for(question, enum_value)
 
-  .hidden.p-2.md:p-8{ data: { target: 'results.questionDetails', 'question-number': question.number_as_text }}
-    - if @representatives.any?
-      .bg-white.p-2.md:p-8.rounded
-        %h2.md:text-xl.font-semibold.mb-4 Breakdown
+  - if @representatives.any? || question.has_recommended_resources?
+    .hidden.p-2.md:p-8{ data: { target: 'results.questionDetails', 'question-number': question.number_as_text }}
+      - if @representatives.any?
+        .bg-white.p-2.md:p-8.rounded
+          %h2.md:text-xl.font-semibold.mb-4 Breakdown
 
-        = render 'representatives', question: question
+          = render 'representatives', question: question
 
-    - if question.has_recommended_resources?
-      .bg-white.mt-4.md:mt-8.p-2.md:p-8.rounded
-        = render 'assessments/shared/results/recommended_resources', resources: @resources.for_question(question)
-
-    .grid.grid-rows-2.lg:grid-cols-2.gap-3
-      -# Space for why this is important
-      .bg-white.mt-4.p-2.lg:p-5.invisible
-        .p-1.lg:p-5
-          %h3.font-semibold.text-2xl.my-5
-            Placeholder
-          .bg-grey-main-bg.rounded.py-5.md:shadow-sm
-            Placeholder
-
-        -# Demographics
-      .bg-white.mt-4.p-2.lg:p-5
-        = render 'assessments/shared/results/demographics_breakdown', question: question
+      - if question.has_recommended_resources?
+        .bg-white.mt-4.md:mt-8.p-2.md:p-8.rounded
+          = render 'assessments/shared/results/recommended_resources', resources: @resources.for_question(question)
