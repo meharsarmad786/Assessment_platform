@@ -9,7 +9,7 @@
 
     = render 'application/mobile_link', text: 'Dashboard', path: "/"
     - if @show_employee_results_link
-      - assessment_name = @organisation.organisation_type == 'business' ? 'Employee results' : 'Staff results'
+      - assessment_name = current_user.organisation.organisation_type == 'business' ? 'Employee results' : 'Staff results'
       = render 'application/mobile_link', text: assessment_name, path: assessment_employee_results_path(current_user.organisation.most_recent_employee_assessment)
     - if @show_self_assessment_results_link
       = render 'application/mobile_link', text: 'Self assessment', path: assessment_self_assessment_results_path(current_user.organisation.most_recent_self_assessment)
