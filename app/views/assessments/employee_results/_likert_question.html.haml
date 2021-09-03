@@ -37,9 +37,18 @@
           .my-3.md:my-4.lg:my-6
             = render 'assessments/shared/results/comments', comments: @aggregated_answers.comments_for(question), question: question
 
-    -# Demographics
-    .bg-white.mt-4.p-2.lg:p-5
-      = render 'assessments/shared/results/demographics_breakdown', question: question
+    .grid.grid-rows-2.lg:grid-cols-2.gap-3
+      -# Space for why this is important
+      .bg-white.mt-4.p-2.lg:p-5.invisible
+        .p-1.lg:p-5
+          %h3.font-semibold.text-2xl.my-5
+            Placeholder
+          .bg-grey-main-bg.rounded.py-5.md:shadow-sm
+            Placeholder
+
+      -# Demographics
+      .bg-white.mt-4.p-2.lg:p-5
+        = render 'assessments/shared/results/demographics_breakdown', question: question
 
 - if question.child_questions.any?
   = render 'child_question', child_questions: question.child_questions, section: section
