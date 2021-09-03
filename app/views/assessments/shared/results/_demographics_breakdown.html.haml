@@ -39,24 +39,26 @@
 
     .font-semibold.text-grey-cta.py-5.px-4.md:px-8.md:text-sm.text-xs
       Groups you're doing a great job for:
-    .grid.grid-cols-2.lg:grid-cols-3.lg:gap-8.px-4.md:px-8
-      .lg:col-span-1.grid.grid-rows-3.md:text-sm.text-xs
-        .flex.flex-col.justify-center Male, white
-        .flex.flex-col.justify-center Male, christian
-        .flex.flex-col.justify-center Male, straight
-      .lg:col-span-2.grid.grid-rows-3
+    .grid.grid-cols-3.lg:gap-x-8.px-4.md:px-8
+      .flex.items-center.text-sm Male, white
+      .col-span-2
         = render 'assessments/employee_results/score_bar/bar', colour_bar: DemoColourBar.with_demographics(OpenStruct.new({ green: 88, red: 3, amber: 9, grey: 0 }))
+      .flex.items-center.text-sm Male, christian
+      .col-span-2
         = render 'assessments/employee_results/score_bar/bar', colour_bar: DemoColourBar.with_demographics(OpenStruct.new({ green: 86, red: 3, amber: 11, grey: 0 }))
+      .flex.items-center.text-sm Male, straight
+      .col-span-2
         = render 'assessments/employee_results/score_bar/bar', colour_bar: DemoColourBar.with_demographics(OpenStruct.new({ green: 86, red: 3, amber: 11, grey: 0 }))
 
     .font-semibold.text-grey-cta.py-5.px-4.md:px-8.md:text-sm.text-xs
       Groups we'll help you do better for:
-    .grid.grid-cols-2.lg:grid-cols-3.lg:gap-8.px-4.md:px-8
-      .lg:col-span-1.grid.grid-rows-3.md:text-sm.text-xs
-        .flex.flex-col.justify-center Female, black
-        .flex.flex-col.justify-center Female, white
-        .flex.flex-col.justify-center LGBTQ+
-      .lg:col-span-2.grid.grid-rows-3
+    .grid.grid-cols-3.lg:gap-x-8.px-4.md:px-8
+      .flex.items-center.text-sm Female, black
+      .col-span-2
         = render 'assessments/employee_results/score_bar/bar', colour_bar: DemoColourBar.with_demographics(OpenStruct.new({ green: 75, red: 20, amber: 5, grey: 0 }))
+      .flex.items-center.text-sm Female, white
+      .col-span-2
         = render 'assessments/employee_results/score_bar/bar', colour_bar: DemoColourBar.with_demographics(OpenStruct.new({ green: 69, red: 28, amber: 13, grey: 0 }))
+      .flex.items-center.text-sm LGBTQ+
+      .col-span-2
         = render 'assessments/employee_results/score_bar/bar', colour_bar: DemoColourBar.with_demographics(OpenStruct.new({ green: 70, red: 9, amber: 21, grey: 0 }))
