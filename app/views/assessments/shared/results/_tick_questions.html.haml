@@ -16,37 +16,32 @@
           = question.title
 
   .hidden.overflow-x-auto.mx-2.md:mx-8{ data: { target: 'results.questionDetails', question_number: question.number_as_text }}
-    .flex.flex-wrap.mt-6
-      .m-3.md:rounded.md:shadow-sm.md:bg-white
-        -# Tabs
-        .pt-2.md:pt-3.border-b.border-grey-5.text-grey-1.flex.justify-start.text-sm
-          %div.mx-3.md:mx-10.cursor-pointer
-            .mb-3 Why this is important
-          %div.mx-3.md:mx-10.cursor-pointer
-            .mb-3 Employee Comments
-          -# This is the only one that can be active, for now.
-          %div.mx-3.md:mx-10.text-grey-cta.cursor-pointer
-            %div.border-b-2.border-grey-cta
-              .mb-3.font-semibold Results
+    .md:rounded.md:shadow-sm.md:bg-white
+      -# Tabs
+      .pt-2.md:pt-3.border-b.border-grey-5.text-grey-1.flex.justify-start.text-sm
+        %div.mx-3.md:mx-10.cursor-pointer.hidden
+          .mb-3 Why this is important
+        %div.mx-3.md:mx-10.cursor-pointer.hidden
+          .mb-3 Employee Comments
+        -# This is the only one that can be active, for now.
+        %div.mx-3.md:mx-10.text-grey-cta.cursor-pointer
+          %div.border-b-2.border-grey-cta
+            .mb-3.font-semibold Results
 
-        -# Answers
-        .mt-4.flex.flex-col.items-start.mx-2.md:mx-6
-          - question.options.each_with_index do |option, index|
-            .bg-grey-main-bg.px-4.py-3.flex.my-1{id: "test-question-#{question.id}-option-#{index}"}
-              .w-28.sm:w-48.mr-5.font-semibold.flex-none.text-sm= option
-              .w-52.flex-none.flex.items-center.justify-start.text-grey-2
-                .w-6.h-6.inline-block.mr-2.rounded-sm{style: "background-color: rgba(138, 103, 199, #{table.percentage_for(option, question) || 0.01})"}
-                - if table.percentage_for option, question
-                  %span><
-                    = (table.percentage_for(option, question)*100).round
-                  %span.text-xs>< %
-                - else
-                  \-
+      -# Answers
+      .mt-4.flex.flex-col.items-start.mx-2.md:mx-6
+        - question.options.each_with_index do |option, index|
+          .bg-grey-main-bg.px-4.py-3.flex.my-1{id: "test-question-#{question.id}-option-#{index}"}
+            .w-28.sm:w-48.lg:w-96.mr-5.font-semibold.mr-4.flex-none.text-sm= option
+            .w-52.flex-none.flex.items-center.justify-start.text-grey-2
+              .w-6.h-6.inline-block.mr-2.rounded-sm{style: "background-color: rgba(138, 103, 199, #{table.percentage_for(option, question) || 0.01})"}
+              - if table.percentage_for option, question
+                %span><
+                  = (table.percentage_for(option, question)*100).round
+                %span.text-xs>< %
+              - else
+                \-
 
-        - if @aggregated_answers && @aggregated_answers.comments_for(question).any?
-          .my-3.md:my-4.lg:my-6.mx-6.pb-6
-            = render 'assessments/shared/results/comments', comments: @aggregated_answers.comments_for(question), question: question
-
-      -# Demographics
-      .m-3.p-2.lg:p-5.md:rounded.md:shadow-sm.md:bg-white
-        = render 'assessments/shared/results/demographics_breakdown', question: question
+      - if @aggregated_answers && @aggregated_answers.comments_for(question).any?
+        .my-3.md:my-4.lg:my-6.mx-6.pb-6
+          = render 'assessments/shared/results/comments', comments: @aggregated_answers.comments_for(question), question: question
