@@ -687,6 +687,14 @@ RSpec.describe 'Viewing employee results', type: :feature do
           click_link 'View full employee results'
         end
 
+        it "Shouldn't show v1 filters or options", js: true do
+          click_button "Filter results"
+          expect(page).to_not have_text("Belief in equal opportunities")
+          click_button "Gender"
+          # Trans {man,woman} has moved into Sex
+          expect(page).to_not have_text "Trans man"
+        end
+
         # TODO: Again, as above, this is v. slow and should be combined into
         # one test that does all filters without the expensive set up every
         # time.
