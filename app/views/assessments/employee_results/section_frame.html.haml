@@ -5,6 +5,6 @@
         = render 'likert_question', question: question, section: @section
       - if question.tick?
         = render 'assessments/shared/results/tick_questions',
-                 question: question,
-                 section: @section,
-                 table: TickboxPivotTable.new(@aggregated_answers.where(question: question))
+                  question: question,
+                  section: @section,
+                  table: TickboxPivotTable.new(@aggregated_answers.where(question: question))

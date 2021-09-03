@@ -1,0 +1,13 @@
+.p-2.px-4.bg-white.mt-4.rounded-md
+  .mt-6.mb-8
+    .text-2xl.font-semibold.mb-6 Our recommendation
+
+    .grid.grid-flow-col.lg:grid-flow-row.grid-rows-3.lg:grid-rows-none.lg:grid-cols-3.gap-4
+      - recommendations.each do |rec|
+        .bg-grey-main-bg.p-4.rounded-md
+          .flex.justify-end
+            = render 'category_tag', category: rec.category
+          .text-2xl.font-semibold.my-2.border-l-8.pl-2{ class: border_colour(rec.category) }
+            = rec.title
+          .bg-white.font-extralight.h-64.p-4.rounded-md.overflow-auto
+            = rec.body
