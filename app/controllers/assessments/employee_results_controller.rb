@@ -69,6 +69,13 @@ class Assessments::EmployeeResultsController < ApplicationController
   def section
     @section = Section.find(params[:section_id])
 
+    # Collect the recomendations for each question.
+    @recommendations_for = {}
+    @section.questions.each do |q|
+      @recommendations_for[q.id] = q.recommendations.order(position: :asc).first(3)
+    end
+
+
     filters = {
       assessment_id: @assessment.id,
       question_id: @section.questions

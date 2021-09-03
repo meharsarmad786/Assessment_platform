@@ -37,7 +37,7 @@
           = render 'assessments/shared/results/comments', comments: @aggregated_answers.comments_for(question), question: question
 
     - if question.recommendations.any?
-      = render 'recommendations', recommendations: question.recommendations.order(:position).first(3)
+      = render 'recommendations', recommendations: @recommendations_for[question.id]
 
 - if question.child_questions.any?
   = render 'child_question', child_questions: question.child_questions, section: section
