@@ -1,5 +1,8 @@
 class DemographicsData
-  def self.demographics_for(question: question, assessment: assessment)
+
+  def self.for(assessment: assessment, question: question)
+    return [] unless AggregatedAnswer.where(assessment: assessment, question: question).present?
+
     query = <<-SQL.squish
       WITH
         absolute_values AS (
@@ -35,8 +38,8 @@ class DemographicsData
             aggregated_answers
             JOIN questions q ON aggregated_answers.question_id = q.id
           WHERE
-            question_id = 68
-            AND assessment_id = 1
+            question_id = question.id
+            AND assessment_id = assessment.id
           GROUP BY
             GROUPING SETS (
             (gender), (religion), (sex), (ethnic_group), (sexuality), (parental_status), (disability),
