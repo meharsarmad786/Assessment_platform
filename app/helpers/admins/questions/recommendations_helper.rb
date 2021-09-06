@@ -1,6 +1,6 @@
 module Admins::Questions::RecommendationsHelper
   # Returns a string for the category colour.
-  def tag_colour(category)
+  def category_tag_colour(category)
     colour_map = {
       collaboration: "blue",
       communication: "pink",
@@ -12,9 +12,9 @@ module Admins::Questions::RecommendationsHelper
   end
 
   # Returns a string for the category border colour.
-  # Note: we can interpolate from the #tag_colour method because we need
+  # Note: we can't interpolate from the #category_tag_colour method because we need
   # the classes in full so that the Tailwind JIT compiler knows to include them.
-  def border_colour(category)
+  def category_border_colour(category)
     colour_map = {
       collaboration: "border-blue-light-pastel",
       communication: "border-pink",
