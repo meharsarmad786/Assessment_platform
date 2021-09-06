@@ -7,7 +7,7 @@
 }
 
 /* You can use these to make a small coloured label, for example
- * 
+ *
  * .admin-pill
  *   = render 'icon/some-icon'
  *   %span Some label text
@@ -37,30 +37,4 @@
     @apply bg-red;
   }
 
-}
-
-.admin-box {
-  @apply rounded-sm py-1 px-4 text-black text-xs font-medium inline-block;
-
-  /* Align any icons & text together. Make sure to put the text in a <span>
-   * so this rule applies */
-  &> * {
-    @apply align-middle;
-  }
-
-  &.green {
-    @apply bg-green;
-  }
-
-  &.blue {
-    @apply bg-blue-light-pastel;
-  }
-
-  &.yellow {
-    @apply bg-yellow-light;
-  }
-
-  &.pink {
-    @apply bg-pink;
-  }
 }
