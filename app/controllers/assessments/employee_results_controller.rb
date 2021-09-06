@@ -69,11 +69,24 @@ class Assessments::EmployeeResultsController < ApplicationController
   def section
     @section = Section.find(params[:section_id])
 
-    # Collect the recomendations for each question.
-    @recommendations_for = {}
-    @section.questions.each do |q|
-      @recommendations_for[q.id] = q.recommendations.order(position: :asc).first(3)
-    end
+    # NOTE: This will be simpler when we implement a carousel.
+    # Make the relationship ordered, and then include that.
+    @recommendations_for = Recommendation
+      .from(<<~SQL.squish)
+        (
+          SELECT *,
+          ROW_NUMBER() OVER (
+            PARTITION BY question_id
+            ORDER BY position ASC
+          ) FROM recommendations
+        ) AS recommendations
+      SQL
+      .where('row_number < 4')
+      .where(question_id: @section.questions)
+      .each_with_object({}) do |recommendation, hash|
+        hash[recommendation.question_id] ||= []
+        hash[recommendation.question_id] << recommendation
+      end
 
 
     filters = {
