@@ -183,8 +183,4 @@ RSpec.describe "When managing questions", type: :feature do
       expect(page).to have_text("#{section.number}.1.2")
     end
   end
-
-  # describe 'for employee assessments', js: true do
-  #   let(:section) { create :section, survey }
-  # end
 end
