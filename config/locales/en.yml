@@ -29,6 +29,12 @@ en:
           created: "Question created"
         update:
           updated: "Question updated"
+      recommendations:
+        form:
+          collaboration: Collaboration
+          communication: Communication
+          education: Education
+          practice_and_policy: Practice & Policy
       tick_questions:
         create:
           created: "Question created"
