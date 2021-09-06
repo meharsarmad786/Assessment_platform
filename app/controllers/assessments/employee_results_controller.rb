@@ -88,7 +88,6 @@ class Assessments::EmployeeResultsController < ApplicationController
         hash[recommendation.question_id] << recommendation
       end
 
-
     filters = {
       assessment_id: @assessment.id,
       question_id: @section.questions
