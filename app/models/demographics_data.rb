@@ -16,11 +16,11 @@ class DemographicsData
   end
 
   def self.top_3_for(assessment:, question:)
-    self.all(assessment: assessment, question: question).last 3
+    self.all(assessment: assessment, question: question).take 3
   end
 
   def self.bottom_3_for(assessment:, question:)
-    self.all(assessment: assessment, question: question).take 3
+    self.all(assessment: assessment, question: question).last 3
   end
 
   def self.all(assessment:, question:)
@@ -70,12 +70,21 @@ class DemographicsData
         *, 1.0 * neutral / total AS percent_neutral,
         *, 1.0 * na / total AS percent_na
       FROM absolute_values
-      ORDER BY percent_negative ASC
+      ORDER BY percent_negative desc
     SQL
 
     data = ActiveRecord::Base.connection.exec_query(query)
 
-    data.map { |d| d.compact_blank }
+    all_data = data.map { |d| d.compact_blank }
+
+    # A side effect of grouping sets is that we end up with some data values where there is no key that
+    # matches the demographic data. This code removes those data points.
+    filtered_data = []
+    all_data.each do |data|
+      includes_key = data.keys.any? {|key| self.demographic_names.include?(key) }
+      filtered_data << data if includes_key
+    end
+    filtered_data
   end
 
   def self.demographic_names
