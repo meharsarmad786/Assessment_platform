@@ -41,6 +41,8 @@ require("channels");
 require("src/self-assessments");
 require("trix")
 require("@rails/actiontext")
+// If you're adding more admin-only JS, consider refactoring this out
+// into a separate entry point; we just didn't have time when adding trix.
 
 
 // Uncomment to copy all static images under ../images to the output folder and reference

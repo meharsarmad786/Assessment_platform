@@ -21,20 +21,35 @@
             = render 'flag'
 
         .flex-grow.md:flex-grow-0.test-scores
-          = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar.with_answers(@aggregated_answers).for_question(question)
+          .w-full.md:w-64.2xl:w-80
+            = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar.with_answers(@aggregated_answers).for_question(question)
 
 
   .hidden.px-2.md:px-4.pb-4{ data: { target: 'results.questionDetails', 'question-number': question.number_as_text }}
-    .p-2.md:px-4.md:bg-white.md:mt-4
-      .my-3.md:my-4.md:mb-6.lg:mt-6.lg:mb-8
+    - if (question.recommendations.none? && question.has_recommended_resources?) || @aggregated_answers.comments_for(question).any?
+      .p-2.md:px-4.md:bg-white.md:mt-4
+        .my-3.md:my-4.md:mb-6.lg:mt-6.lg:mb-8
 
-      - if question.recommendations.none? && question.has_recommended_resources?
-        .my-3.md:my-4.lg:my-6
-          = render 'assessments/shared/results/recommended_resources', resources: @resources.for_question(question)
+        - if question.recommendations.none? && question.has_recommended_resources?
+          .my-3.md:my-4.lg:my-6
+            = render 'assessments/shared/results/recommended_resources', resources: @resources.for_question(question)
 
-      - if @aggregated_answers.comments_for(question).any?
-        .my-3.md:my-4.lg:my-6
-          = render 'assessments/shared/results/comments', comments: @aggregated_answers.comments_for(question), question: question
+        - if @aggregated_answers.comments_for(question).any?
+          .my-3.md:my-4.lg:my-6
+            = render 'assessments/shared/results/comments', comments: @aggregated_answers.comments_for(question), question: question
+
+    .grid.grid-cols-1.xl:grid-cols-2.gap-3
+      -# Space for why this is important
+      .bg-white.mt-4.p-2.lg:p-5.hidden.lg:block.invisible
+        .p-1.lg:p-5
+          %h3.font-semibold.text-2xl.my-5
+            Placeholder
+          .bg-grey-main-bg.rounded.py-5.md:shadow-sm
+            Placeholder
+
+      -# Demographics
+      .bg-white.mt-4.p-2.lg:p-5
+        = render 'assessments/shared/results/demographics_breakdown', question: question
 
     - if question.recommendations.any?
       = render 'recommendations', recommendations: @recommendations_for[question.id]

@@ -73,6 +73,9 @@ en:
     employee_results:
       flag:
         tooltip: This question had a least one demographic with a significant negative response.
+    new:
+      school_locations: 'setting/ site, department or team:'
+      business_locations: 'location, office or branch:'
   dashboard:
     representatives:
       business_intro: Here you can see how your representatives are getting on with completing the Self Assessment.

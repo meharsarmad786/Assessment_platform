@@ -1,6 +1,6 @@
-= render 'filter_section_header', type: type, title: title do
+= render 'filter_section_header', type: type do
   .text-sm.lg:text-base{ data: { target: 'filters.filterSection', type: type }, class: params[type].nil? ? 'hidden' : nil }
-    - EmployeeAssessment.send(type.pluralize).each do |key, value|
+    - options.each do |key, value|
       .border-solid.border-gray-400.border-b.py-1
         = label_tag do
           .flex.justify-between.items-center
