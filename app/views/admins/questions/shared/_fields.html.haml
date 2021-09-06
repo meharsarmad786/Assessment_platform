@@ -34,3 +34,6 @@
         Important questions will be flagged in the results if a location
         responds negatively.
 
+.field
+  = f.label :why, 'Why is this question important?', class: 'form-label'
+  = f.rich_text_area :why, class: "form-field"

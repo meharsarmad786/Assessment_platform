@@ -92,7 +92,7 @@ RSpec.describe "When managing questions", type: :feature do
     end
   end
 
-  describe "for employee assessments" do
+  describe "for employee assessments", js: true do
     let!(:section) { create :section, :business_employee }
     let(:survey) { section.survey }
 
@@ -102,11 +102,13 @@ RSpec.describe "When managing questions", type: :feature do
 
       title = "A new question title"
       help = "Some help text"
+      why = "Some explanation for the important question"
 
       # Miss out the options
       fill_in "question_title", with: title
       fill_in "question_help", with: help
       check "question_important"
+      find('trix-editor#question_why').click.set(why)
 
       click_button "commit"
 
@@ -117,6 +119,7 @@ RSpec.describe "When managing questions", type: :feature do
       within '.test-question' do
         click_link "Edit"
       end
+      expect(page).to have_text(why)
       check "question_reverse_score"
       click_button "commit"
       expect(page).to have_text I18n.t("admins.questions.likert_questions.update.updated")
@@ -126,8 +129,9 @@ RSpec.describe "When managing questions", type: :feature do
 
       within '.test-question' do
         click_link "Delete"
+        page.accept_alert
       end
-      # If this becomes a JS test, you'll need to confirm the alert here.
+
       expect(page).to have_text I18n.t("admins.questions.destroy.deleted")
       expect(page).to_not have_text title
     end
@@ -179,4 +183,8 @@ RSpec.describe "When managing questions", type: :feature do
       expect(page).to have_text("#{section.number}.1.2")
     end
   end
+
+  # describe 'for employee assessments', js: true do
+  #   let(:section) { create :section, survey }
+  # end
 end
