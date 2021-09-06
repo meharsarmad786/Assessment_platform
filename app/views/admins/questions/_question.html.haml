@@ -14,7 +14,7 @@
           - when 'tick'
             = render 'icons/check'
           - when 'likert'
-            = render 'icons/clipboard_check_solid' 
+            = render 'icons/clipboard_check_solid'
           - when 'likert_na'
             = render 'icons/x_circle_solid'
           %span
@@ -60,8 +60,10 @@
         = link_to 'New child question', '#', data: {action: 'click->modal#toggle'}, class: 'button black'
 
         = render 'child_question_modal', question: question
-      -# 
-        A bit repetitive but reads better than trying to do it within the 
+
+      = link_to 'View recommendations', admins_question_recommendations_path(question), class: 'button black'
+      -#
+        A bit repetitive but reads better than trying to do it within the
         link_to attributes.
       - case question.response_type
       - when 'progress'

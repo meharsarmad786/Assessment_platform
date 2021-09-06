@@ -17,17 +17,16 @@
         .flex.ml-1.gap-x-1
           - ProgressValue.chosen_options.each do |answer, enum_value|
             = render 'score',
-                     answer: answer,
-                     score: @self_assessment_overview.overall_score_for(section, enum_value)
+              answer: answer,
+              score: @self_assessment_overview.overall_score_for(section, enum_value)
 
   -# Section results
-  .hidden.md:ml-8.space-y-2.md:space-y-4{ data: { target: 'results.details' }}
+  .hidden.lg:ml-8.space-y-2.md:space-y-4{ data: { target: 'results.details' }}
     - section.questions.order(number: :asc).each do |question|
       - if question.progress?
         = render 'progress_question', question: question, section: section
       - elsif question.tick?
         = render 'assessments/shared/results/tick_questions',
-                 question: question,
-                 section: section,
-                 table: SelfAssessmentTickboxPivotTable.new(@self_assessments, @assessment)
-
+          question: question,
+          section: section,
+          table: SelfAssessmentTickboxPivotTable.new(@self_assessments, @assessment)

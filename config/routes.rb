@@ -137,6 +137,10 @@ Rails.application.routes.draw do
         resources :likert_questions
       end
     end
+    # Re-open a questions resource for nesting
+    resources :questions, only: [] do
+      resources :recommendations, except: [:show], module: 'questions'
+    end
     resources :active_surveys, only: [:index]
     # Destroy is the same for all question types
     resources :questions, only: [:destroy]

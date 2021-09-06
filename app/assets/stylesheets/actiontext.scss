@@ -1,0 +1,26 @@
+@import "trix/dist/trix";
+
+// Hide the buttons that we don't want to use
+.trix-button-group--file-tools {
+  display: none !important;
+}
+.trix-button-group--block-tools {
+  display: none !important;
+}
+.trix-button--icon-strike {
+  display: none !important;
+}
+
+// Add styles for hyperlinks
+trix-editor {
+  a {
+    text-decoration: underline;
+    color: #9063cd;
+  }
+}
+.trix-content {
+  a {
+    text-decoration: underline;
+    color: #9063cd;
+  }
+}
