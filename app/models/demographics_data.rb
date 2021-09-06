@@ -1,6 +1,13 @@
 class DemographicsData
+  def self.top_3_for(assessment:, question:)
+    self.all(assessment: assessment, question: question).last 3
+  end
 
-  def self.for(assessment:, question:)
+  def self.bottom_3_for(assessment:, question:)
+    self.all(assessment: assessment, question: question).take 3
+  end
+
+  def self.all(assessment:, question:)
     return [] unless AggregatedAnswer.where(assessment_id: assessment.id, question_id: question.id).present?
     # can we have default 0 for negative & positive so there is always a percent_negative value?
     query = <<-SQL.squish
@@ -42,19 +49,15 @@ class DemographicsData
         (gender), (religion), (sex), (ethnic_group), (sexuality), (parental_status), (disability),
         (belief_in_equal_opportunities), (additional_needs), (disability_declared),
         (identifies_disability_as), (age), (single_parent), (pregnancy), (socio_economic_status)))
-      SELECT *, 1.0 * negative / total AS percent_negative
-        FROM absolute_values
-        ORDER BY percent_negative ASC
+      SELECT *, 1.0 * negative / total AS percent_negative,
+        *, 1.0 * positive / total AS percent_positive,
+        *, 1.0 * neutral / total AS percent_neutral
+      FROM absolute_values
+      ORDER BY percent_negative ASC
     SQL
 
     data = ActiveRecord::Base.connection.exec_query(query)
 
-    self.compact(data)
-  end
-
-  private
-
-  def self.compact(data)
     data.map { |d| d.compact_blank }
   end
 end
