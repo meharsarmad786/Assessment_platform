@@ -33,10 +33,10 @@
       = render 'components/save_progress_button'
 
       - if @current_section.number == @sections.size
-        = button_tag type: 'submit', class: "inline-block px-2 md:px-4 lg:px-8 py-3 lg:py-4 rounded-xmd shadow-button font-semibold text-sm lg:text-base bg-purple-dark text-white capitalize" do
+        = button_tag type: 'submit', class: "inline-block px-2 md:px-4 lg:px-8 py-3 lg:py-4 rounded-md shadow-button font-semibold text-sm lg:text-base bg-purple-dark text-white capitalize" do
           Submit Assessment
 
       - else
-        = button_tag type: 'submit', class: "inline-block px-3 md:px-4 lg:px-8 py-3 lg:py-4 rounded-xmd shadow-button font-semibold text-sm lg:text-base bg-green text-white capitalize" do
+        = button_tag type: 'submit', class: "inline-block px-3 md:px-4 lg:px-8 py-3 lg:py-4 rounded-md shadow-button font-semibold text-sm lg:text-base bg-green text-white capitalize" do
           Next
           = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 lg:h-5 inline ml-2")
