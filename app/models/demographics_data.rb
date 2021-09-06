@@ -1,4 +1,20 @@
 class DemographicsData
+  def self.colour_bar_percentages(data)
+    OpenStruct.new({
+      green: self.percentage(data['percent_positive']),
+      red: self.percentage(data['percent_negative']),
+      amber: self.percentage(data['percent_neutral']),
+      grey: self.percentage(data['percent_na'])
+    })
+  end
+
+  def self.label(data)
+    key_name = data.keys.select {|key| self.demographic_names.include?(key) }.first
+    key = key_name.pluralize
+    demographic = EmployeeAssessment.send(key)
+    demographic.key(data[key_name])
+  end
+
   def self.top_3_for(assessment:, question:)
     self.all(assessment: assessment, question: question).last 3
   end
@@ -60,5 +76,17 @@ class DemographicsData
     data = ActiveRecord::Base.connection.exec_query(query)
 
     data.map { |d| d.compact_blank }
+  end
+
+  def self.demographic_names
+    [
+      'gender', 'religion', 'sex', 'ethnic_group', 'sexuality', 'parental_status', 'disability',
+      'belief_in_equal_opportunities', 'additional_needs', 'disability_declared',
+      'identifies_disability_as', 'age', 'single_parent', 'pregnancy', 'socio_economic_status'
+    ]
+  end
+
+  def self.percentage(big_decimal)
+    big_decimal.to_f * 100
   end
 end
