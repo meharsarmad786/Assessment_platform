@@ -1,10 +1,10 @@
 %turbo-frame{ id: "section_responses" }
-  .md:ml-8.space-y-2.md:space-y-4
+  .lg:ml-8.space-y-2.md:space-y-4
     - @section.questions.where(parent_question_id: nil).order(number: :asc).each do |question|
       - if question.likert? || question.likert_na?
         = render 'likert_question', question: question, section: @section
       - if question.tick?
         = render 'assessments/shared/results/tick_questions',
-                 question: question,
-                 section: @section,
-                 table: TickboxPivotTable.new(@aggregated_answers.where(question: question))
+          question: question,
+          section: @section,
+          table: TickboxPivotTable.new(@aggregated_answers.where(question: question))
