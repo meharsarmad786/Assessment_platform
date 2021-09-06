@@ -50,7 +50,15 @@ class Assessments::EmployeeResultsController < ApplicationController
       filters[:location_id] = params['location_id']
     end
 
-    @show_v2_filters = @assessment.employee_survey.v2_demographics?
+    # Slice available demographics in half to show in filters
+    demographics = EmployeeAssessment.demographics_by_version(@assessment.employee_survey.demographics_version)
+
+    # Filter out ones we know are not allowed to be filtered. This is a bit of 
+    # a hack but all of this filtering logic is going away soon anyway.
+    demographics.filter! { |key, _| AggregatedAnswer.filterable_attributes.include? key.to_sym }
+
+    @left_demographics, @right_demographics =
+      demographics.each_slice((demographics.size / 2.0).round).to_a
 
     # Fetch SelfAssessmentOverview
     self_assessments = @assessment
