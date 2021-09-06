@@ -1,23 +1,27 @@
 .mb-7.lg:mb-10
   = render 'field_label' do
+    = render 'required'
     Your sex:
   - @demographics[:sex].each do |key, value|
     = render 'radio_button', form: form, field: :sex, value: key, label: fallback_t("employee_assessment.sex.#{key}", "v2"), is_required: true
 
 .mb-7.lg:mb-10
   = render 'field_label' do
+    = render 'required'
     Your gender identity:
   - @demographics[:gender].each do |key, value|
     = render 'radio_button', form: form, field: :gender, value: key, label:  fallback_t("employee_assessment.gender.#{key}", "v2"), is_required: true
 
 .mb-7.lg:mb-10
   = render 'field_label' do
+    = render 'required'
     Your sexuality:
   - @demographics[:sexuality].each do |key, value|
     = render 'radio_button', form: form, field: :sexuality, value: key, label:  fallback_t("employee_assessment.sexuality.#{key}", "v2"), is_required: true
 
 .mb-7.lg:mb-10
   = render 'field_label' do
+    = render 'required'
     Your ethnicity:
   - @demographics[:ethnic_group].each do |key, value|
     = render 'radio_button', form: form, field: :ethnic_group, value: key, label:  fallback_t("employee_assessment.ethnic_group.#{key}", "v2"), is_required: true
@@ -25,6 +29,7 @@
 %div{data: {controller: 'unfolding-demographics'}}
   .mb-7.lg:mb-10
     = render 'field_label' do
+      = render 'required'
       Do you consider yourself to have a disability?
     - @demographics[:disability].each do |key, value|
       = render 'radio_button', 
@@ -37,6 +42,7 @@
 
   .mb-7.lg:mb-10
     = render 'field_label' do
+      = render 'required'
       Do you consider yourself to have additional needs?
     - @demographics[:additional_needs].each do |key, value|
       = render 'radio_button',
@@ -62,12 +68,14 @@
 
 .mb-7.lg:mb-10
   = render 'field_label' do
+    = render 'required'
     Your religion:
   - @demographics[:religion].each do |key, value|
     = render 'radio_button', form: form, field: :religion, value: key, label:  fallback_t("employee_assessment.religion.#{key}", "v2"), is_required: true
 
 .mb-7.lg:mb-10
   = render 'field_label' do
+    = render 'required'
     Age bracket:
   - @demographics[:age].each do |key, value|
     = render 'radio_button', form: form, field: :age, value: key, label:  fallback_t("employee_assessment.age.#{key}", "v2"), is_required: true
@@ -75,6 +83,7 @@
 %div{data: {controller: 'unfolding-demographics'}}
   .mb-7.lg:mb-10
     = render 'field_label' do
+      = render 'required'
       How would you identify your parent/carer status?
     - @demographics[:parental_status].each do |key, value|
       = render 'radio_button',
@@ -100,6 +109,7 @@
 
 .mb-7.lg:mb-10
   = render 'field_label' do
+    = render 'required'
     Which of the following best describes your Socio-Economic Status?
   - @demographics[:socio_economic_status].each do |key, value|
     = render 'radio_button', form: form, field: :socio_economic_status, value: key, label:  fallback_t("employee_assessment.socio_economic_status.#{key}", "v2"), is_required: true
