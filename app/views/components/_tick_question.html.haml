@@ -1,4 +1,4 @@
-.bg-white.rounded-lg.shadow-results.my-4.relative
+.bg-white.rounded-sm.shadow-results.my-4.relative
   .px-2.md:px-0
     .flex.items-center.justify-start
       %p.mr-2.md:mr-3.pt-3.pb-2.md:pb-3.md:pl-4.leading-tight.font-bold.text-sm.md:text-base= question.title
@@ -7,7 +7,7 @@
 
     -#
       Make sure we _get_ this field no matter what, so we process it as a
-      submitted answer. Otherwise we skip over it. 
+      submitted answer. Otherwise we skip over it.
     = hidden_field_tag "answers[#{question.id}][_]", '1'
     .flex.flex-wrap.pb-4.grey-radio-button
       - question.options.each_with_index do |option, index|
