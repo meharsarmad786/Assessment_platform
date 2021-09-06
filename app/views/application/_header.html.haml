@@ -5,7 +5,8 @@
 
     -# Desktop centre links
     .hidden.lg:flex.gap-8.font-semibold.antialiased.items-stretch
-      = render 'application/header_link', text: 'Dashboard', path: "/", args: nil
+      - if @show_dashboard_link
+        = render 'application/header_link', text: 'Dashboard', path: "/", args: nil
       - if @show_employee_results_link
         - assessment_name = current_user.organisation.organisation_type == 'business' ? 'Employee results' : 'Staff results'
         = render 'application/header_link', text: assessment_name, path: assessment_employee_results_path(current_user.organisation.most_recent_employee_assessment), args: nil
