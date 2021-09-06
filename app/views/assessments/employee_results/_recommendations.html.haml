@@ -4,13 +4,15 @@
 
     .xl:grid.grid-flow-row.grid-rows-none.grid-cols-3.gap-4
       - recommendations.each do |rec|
-        .bg-grey-main-bg.p-4.rounded-md
+        .bg-grey-main-bg.p-4.rounded-lg
           .flex.justify-end
             = render 'category_tag', category: rec.category
           .text-2xl.font-semibold.my-2.border-l-8.pl-2{ class: category_border_colour(rec.category) }
             = rec.title
           .relative
-            .absolute.h-16.w-full.bottom-0.left-0.bg-gradient-to-t.from-white.to-transparent
-            .bg-white.font-extralight.max-h-64.xl:h-64.p-4.rounded-md.overflow-auto
-              .mb-8{ 'data-controller': 'richtext' }
-                = rec.body
+            .absolute.h-16.w-full.bottom-0.left-0.bg-gradient-to-t.from-white.to-transparent.rounded-lg
+            .bg-white.font-extralight.max-h-64.xl:h-64.py-4.pl-4.pr-2.rounded-lg.shadow.flex.items-stretch
+              -# Extra container so scrollback is within rounded corners
+              .overflow-auto
+                .mb-8{ 'data-controller': 'richtext' }
+                  = rec.body
