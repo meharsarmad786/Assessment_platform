@@ -81,8 +81,8 @@ class DemographicsData
     # matches the demographic data. This code removes those data points.
     filtered_data = []
     all_data.each do |data|
-      includes_key = data.keys.any? {|key| self.demographic_names.include?(key) }
-      filtered_data << data if includes_key
+      includes_key = data.keys.any? { |key| self.demographic_names.include?(key) }
+      filtered_data << data if includes_key && !self.in_ignore_list?(data)
     end
     filtered_data
   end
@@ -93,6 +93,17 @@ class DemographicsData
       'belief_in_equal_opportunities', 'additional_needs', 'disability_declared',
       'identifies_disability_as', 'age', 'single_parent', 'pregnancy', 'socio_economic_status'
     ]
+  end
+
+  def self.in_ignore_list?(data)
+    label_ignore_list = [ 'prefer_not_to_say', 'not_listed' ]
+    key_demographic_list = ['sex', 'gender']
+
+    ignore_this_label = label_ignore_list.include?(self.label(data))
+
+    ignore_this_keys_label = (data.keys.any? { |key| key_demographic_list.include?(key) } && self.label(data) == 'none')
+
+    return ignore_this_label || ignore_this_keys_label
   end
 
   def self.percentage(big_decimal)
