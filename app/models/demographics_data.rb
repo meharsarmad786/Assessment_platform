@@ -113,7 +113,10 @@ class DemographicsData
     ignored_keys = [ 'disability_declared', 'identifies_disability_as' ]
     ignore_this_keys = data.keys.any? { |key| key_demographic_list.include?(key) }
 
-    return ignore_this_label || ignore_this_keys || ignore_this_keys_label
+    # if the total is below 6, the demographic group is not shown in results.
+    total_less_than_6 = data['total'] <= 6
+
+    return ignore_this_label || ignore_this_keys || ignore_this_keys_label || total_less_than_6
   end
 
   def self.percentage(big_decimal)
