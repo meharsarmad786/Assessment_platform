@@ -5,7 +5,7 @@ class Question < ApplicationRecord
   has_many :aggregated_answers, dependent: :destroy
   belongs_to :parent_question, :class_name => 'Question', optional: true
   has_many :child_questions, :class_name => 'Question', :foreign_key => 'parent_question_id'
-
+  has_many :recommendations, dependent: :destroy
   enum response_type: { likert: 0, progress: 1, tick: 2, likert_na: 3 }
 
   validates :title, :number, presence: true

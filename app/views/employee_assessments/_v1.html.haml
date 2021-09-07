@@ -1,13 +1,13 @@
 .mb-7.lg:mb-10
   = render 'field_label' do
     Your sex:
-  - @demographics[:sexes].each do |key, value|
+  - @demographics[:sex].each do |key, value|
     = render 'radio_button', form: form, field: :sex, value: key, label: fallback_t("employee_assessment.sex.#{key}", "v1"), is_required: true
 
 .mb-7.lg:mb-10
   = render 'field_label' do
     Your gender:
-  - @demographics[:genders].each do |key, value|
+  - @demographics[:gender].each do |key, value|
     = render 'radio_button', form: form, field: :gender, value: key, label:  fallback_t("employee_assessment.gender.#{key}", "v1"), is_required: true
 .mb-7.lg:mb-10
   = render 'field_label' do
@@ -24,7 +24,7 @@
             = inline_svg_tag("icons/arrow-down.svg", class: "object-scale-down fill-current h-3 inline-block ml-1")
 
         .group-inner.text-xs.lg:text-sm.font-normal.leading-tight.p-2.lg:p-3{ data: { target: 'dropdown.dropdown' } }
-          - @demographics[:ethnic_groups].select{|key| key.starts_with? group}.each do |key, value|
+          - @demographics[:ethnic_group].select{|key| key.starts_with? group}.each do |key, value|
             = form.label "ethnic_group_#{key}" do
               .option.hover:bg-purple-dark.hover:text-white.p-1.md:p-2.rounded-full.cursor-pointer
                 = form.radio_button :ethnic_group, key, required: true, class: 'opacity-0 absolute', data: { action: 'change->ethnic-group-select#highlightGroup change->dropdown#toggleDropdown' }
@@ -36,25 +36,25 @@
 .mb-7.lg:mb-10
   = render 'field_label' do
     Your sexuality:
-  - @demographics[:sexualities].each do |key, value|
+  - @demographics[:sexuality].each do |key, value|
     = render 'radio_button', form: form, field: :sexuality, value: key, label: fallback_t("employee_assessment.sexuality.#{key}", "v1"), is_required: true
 
 .mb-7.lg:mb-10
   = render 'field_label' do
     Your religion:
-  - @demographics[:religions].each do |key, value|
+  - @demographics[:religion].each do |key, value|
     = render 'radio_button', form: form, field: :religion, value: key, label:  fallback_t("employee_assessment.religion.#{key}", "v1"), is_required: true
 
 .mb-7.lg:mb-10
   = render 'field_label' do
     Your parental status:
-  - @demographics[:parental_statuses].each do |key, value|
+  - @demographics[:parental_status].each do |key, value|
     = render 'radio_button', form: form, field: :parental_status, value: key, label:  fallback_t("employee_assessment.parental_status.#{key}", "v1"), is_required: true
 
 .mb-7.lg:mb-10
   = render 'field_label' do
     Do you consider yourself to have a disability?
-  - @demographics[:disabilities].each do |key, value|
+  - @demographics[:disability].each do |key, value|
     = render 'radio_button', form: form, field: :disability, value: key, label:  fallback_t("employee_assessment.disability.#{key}", "v1"), is_required: true
 
 .mb-7.lg:mb-10

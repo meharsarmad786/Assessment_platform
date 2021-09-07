@@ -79,10 +79,17 @@ class ProcessAssessmentWorker
             locations.id, departments.id, #{demographics_str}
         ),
         comments AS (
-          SELECT answers.comment, answers.question_id
+          SELECT
+            answers.comment,
+            answers.question_id,
+            location_id,
+            department_id,
+            #{demographics_str}
           FROM
             answers
             JOIN submissions on answers.submission_id = submissions.id
+            JOIN employee_assessments
+                 ON submissions.result_id = employee_assessments.id
             JOIN questions ON answers.question_id = questions.id
             JOIN sections ON questions.section_id = sections.id
             JOIN surveys ON sections.survey_id = surveys.id
@@ -133,6 +140,9 @@ class ProcessAssessmentWorker
           SELECT array_agg(comments.comment)
           FROM comments
           WHERE question_id = aggregated_percentages.question_id
+          AND #{demographics_equal_between("comments", "aggregated_percentages")}
+          AND comments.location_id IS NOT DISTINCT FROM aggregated_percentages.location_id
+          AND comments.department_id IS NOT DISTINCT FROM aggregated_percentages.department_id
         ) AS comments
       FROM aggregated_percentages
     SQL
@@ -281,6 +291,13 @@ class ProcessAssessmentWorker
   end
 
   private
+
+  # A string comparing demographics between table 1 and table 2
+  def demographics_equal_between(table_1, table_2)
+    EmployeeAssessment::ALL_DEMOGRAPHICS.map do |demographic|
+      "#{table_1}.#{demographic} IS NOT DISTINCT FROM #{table_2}.#{demographic}"
+    end.join(" AND ")
+  end
 
   # Use to refer to all the demographics in the context of the
   # employee_assessments table.

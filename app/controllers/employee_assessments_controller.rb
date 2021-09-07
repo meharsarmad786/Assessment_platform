@@ -4,7 +4,7 @@
 # employee to safeguard their anonymity.
 class EmployeeAssessmentsController < ApplicationController
   before_action :authenticate_employee!, :find_assessment_and_organisation, :find_first_section
-  before_action :find_employee_assessment, only: [:edit, :update]
+  before_action :find_employee_assessment, :load_demographics, only: [:edit, :update]
   before_action :find_departments, :find_locations, except: [:edit, :update]
 
   # Landing page for employees that have just clicked their magic link.
@@ -49,18 +49,19 @@ class EmployeeAssessmentsController < ApplicationController
     redirect_to employee_assessment_section_path(employee_assessment, @section.number)
   end
 
-  # Fetchs the correct demographics for the survey.
   def edit
-    @demographics_version = @assessment.employee_survey.demographics_version
-    @demographics = EmployeeAssessment.demographics_by_version(@demographics_version)
   end
 
   # Updates the employee assessment with the employee's demographic details, as
   # as well as marking the submission as submitted.
   def update
+    # Assign so we don't lose progress
+    @employee_assessment.attributes = employee_assessment_params
+
     unless fields_all_present?
-      flash[:alert] = 'Please complete all the questions'
-      redirect_to edit_employee_assessment_url and return
+      flash.now[:alert] = 'Please complete all the questions'
+      render :edit
+      return
     end
 
     ActiveRecord::Base.transaction do
@@ -93,15 +94,15 @@ class EmployeeAssessmentsController < ApplicationController
   def fields_all_present?
     case @assessment.employee_survey.demographics_version
     when "v1"
-      fields = %w(sex gender sexuality ethnic_group religion
-        parental_status disability belief_in_equal_opportunities)
+      fields = EmployeeAssessment.demographics_by_version("v1").keys
     when "v2"
-      # All demos minus optional ones and ones removed from V2
-      fields = EmployeeAssessment::ALL_DEMOGRAPHICS - [:belief_in_equal_opportunities, :disability_declared, :identifies_disability_as, :pregnancy]
+      # All demos minus optional ones
+      fields = EmployeeAssessment.demographics_by_version("v2").keys -
+        %w(disability_declared identifies_disability_as pregnancy single_parent)
     else
       raise "Unknown demographics version"
     end
-    fields.all? {|param| employee_assessment_params[param].present? }
+    fields.all? { |param| employee_assessment_params[param].present? }
   end
 
   def find_employee_assessment
@@ -116,7 +117,7 @@ class EmployeeAssessmentsController < ApplicationController
 
     # The assessment must be in the correct state.
     unless @assessment.in_state? :employee_assessment_launched
-      redirect_to root_path, alert: 'Sorry, that assessment is unavailable'
+      redirect_to root_path, alert: "Sorry, that assessment is unavailable"
     end
   end
 
@@ -129,15 +130,18 @@ class EmployeeAssessmentsController < ApplicationController
   end
 
   def find_first_section
-    # Find the earliest section
+    # Find the earliest section
     @section = Section.employee.where(survey: @assessment.employee_survey)
       .order(number: :asc)
       .first
 
-    if !@section
+    unless @section
       redirect_to root_url, alert: 'Sorry, you cannot complete an assessment at this time'
-      return
     end
   end
 
+  def load_demographics
+    @demographics_version = @assessment.employee_survey.demographics_version
+    @demographics = EmployeeAssessment.demographics_by_version(@demographics_version)
+  end
 end

@@ -7,7 +7,7 @@
 }
 
 /* You can use these to make a small coloured label, for example
- * 
+ *
  * .admin-pill
  *   = render 'icon/some-icon'
  *   %span Some label text

@@ -1,0 +1,6 @@
+.w-full.mb-5
+  %h1.title.text-xl.md:text-2xl.lg:text-3xl New Recommendation
+  .bg-white.border.rounded-lg.p-5
+
+    = form_with url: admins_question_recommendations_path(@question), model: @recommendation, data: { turbo: false } do |f|
+      = render 'form', f: f

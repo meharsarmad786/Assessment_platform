@@ -15,6 +15,7 @@
 @import '../stylesheets/_modal.css';
 @import '../stylesheets/_tooltip.css';
 @import '../stylesheets/_resources.css';
+@import '../stylesheets/_recommendations.css';
 
 @import "tailwindcss/components";
 @import "tailwindcss/utilities";

@@ -13,9 +13,9 @@
         Back
         = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 lg:h-5 inline ml-2")
 
-.bg-white.rounded-lg.my-12
+.bg-white.rounded-sm.my-12
   .lg:flex
-    .flex-grow.bg-red-score.rounded-t-lg.lg:rounded-l-lg.lg:rounded-tr-none#default-mark-test
+    .flex-grow.bg-red-score.rounded-sm#default-mark-test
       .text-center.mx-auto.mt-6.lg:mb-20.block.md:flex.lg:block.items-center
         .inline-block.my-8.mx-auto.rounded-full.shadow-emboss-light-bg
           = image_tag 'badges/gec-official-member-badge.png', alt: 'GEC official member badge', class: 'w-40'
@@ -33,7 +33,7 @@
           = image_tag 'badges/gec-mark-merit-badge.png', alt: 'GEC official Merit badge', class: 'w-40'
         = render 'download_assets_button', mark_string: 'Equality Merit', mark_value: :merit
 
-    .flex-grow.bg-blue-dark-sky.rounded-b-lg.lg:rounded-r-lg.lg:rounded-bl-none#distinction-mark-test
+    .flex-grow.bg-blue-dark-sky.rounded-sm#distinction-mark-test
       .text-center.mx-auto.lg:mt-6.lg:mb-20.block.md:flex.lg:block.items-center
         .inline-block.my-8.mx-auto.rounded-full.shadow-emboss-light-bg
           = image_tag 'badges/gec-mark-distinction-badge.png', alt: 'GEC official Distinction badge', class: 'w-40'

@@ -12,7 +12,6 @@ class Admins::Surveys::SectionsController < Admins::BaseController
       flash[:notice] = 'Section was successfully created.'
       redirect_to admins_survey_path(@survey)
     else
-      p params
       flash.now[:alert] = 'Oops, something went wrong. Please try again.'
       render :new
     end
