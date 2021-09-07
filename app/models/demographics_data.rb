@@ -109,6 +109,7 @@ class DemographicsData
     key_demographic_list = ['sex', 'gender']
     ignore_this_keys_label = (data.keys.any? { |key| key_demographic_list.include?(key) } && self.label(data) == 'none')
 
+    # These demographic groups are ignored in results
     ignored_keys = [ 'disability_declared', 'identifies_disability_as' ]
     ignore_this_keys = data.keys.any? { |key| key_demographic_list.include?(key) }
 
