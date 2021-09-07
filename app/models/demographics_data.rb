@@ -15,6 +15,10 @@ class DemographicsData
     demographic.key(data[key_name])
   end
 
+  def self.label_key(data)
+    data.keys.select {|key| self.demographic_names.include?(key) }.first
+  end
+
   def self.top_3_for(assessment:, question:)
     self.all(assessment: assessment, question: question).take 3
   end
@@ -82,6 +86,7 @@ class DemographicsData
     filtered_data = []
     all_data.each do |data|
       includes_key = data.keys.any? { |key| self.demographic_names.include?(key) }
+
       filtered_data << data if includes_key && !self.in_ignore_list?(data)
     end
     filtered_data
@@ -97,14 +102,17 @@ class DemographicsData
 
   def self.in_ignore_list?(data)
     # These labels are ignored in every demographic group
-    label_ignore_list = [ 'prefer_not_to_say', 'not_listed' ]
+    label_ignore_list = [ 'prefer_not_to_say', 'not_listed', 'other_other' ]
     ignore_this_label = label_ignore_list.include?(self.label(data))
 
     # These demographic groups ignore the option 'none'
     key_demographic_list = ['sex', 'gender']
     ignore_this_keys_label = (data.keys.any? { |key| key_demographic_list.include?(key) } && self.label(data) == 'none')
 
-    return ignore_this_label || ignore_this_keys_label
+    ignored_keys = [ 'disability_declared', 'identifies_disability_as' ]
+    ignore_this_keys = data.keys.any? { |key| key_demographic_list.include?(key) }
+
+    return ignore_this_label || ignore_this_keys || ignore_this_keys_label
   end
 
   def self.percentage(big_decimal)
