@@ -96,11 +96,12 @@ class DemographicsData
   end
 
   def self.in_ignore_list?(data)
+    # These labels are ignored in every demographic group
     label_ignore_list = [ 'prefer_not_to_say', 'not_listed' ]
-    key_demographic_list = ['sex', 'gender']
-
     ignore_this_label = label_ignore_list.include?(self.label(data))
 
+    # These demographic groups ignore the option 'none'
+    key_demographic_list = ['sex', 'gender']
     ignore_this_keys_label = (data.keys.any? { |key| key_demographic_list.include?(key) } && self.label(data) == 'none')
 
     return ignore_this_label || ignore_this_keys_label
