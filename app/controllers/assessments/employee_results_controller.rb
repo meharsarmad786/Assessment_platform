@@ -3,6 +3,7 @@ class Assessments::EmployeeResultsController < ApplicationController
   # TODO: This is v. similar to Assessments::SelfAssessmentResultsController
   before_action :authenticate_user!, :find_organisation!, :find_assessment!
   before_action :ensure_assessment_is_paid!
+  before_action :find_completed_assessments!, only: [:index]
 
   # This logs a _lot_. Until we reduce the SQL, silence the SQL.
   around_action :silence_logs
@@ -53,7 +54,7 @@ class Assessments::EmployeeResultsController < ApplicationController
     # Slice available demographics in half to show in filters
     demographics = EmployeeAssessment.demographics_by_version(@assessment.employee_survey.demographics_version)
 
-    # Filter out ones we know are not allowed to be filtered. This is a bit of 
+    # Filter out ones we know are not allowed to be filtered. This is a bit of
     # a hack but all of this filtering logic is going away soon anyway.
     demographics.filter! { |key, _| AggregatedAnswer.filterable_attributes.include? key.to_sym }
 
@@ -136,6 +137,16 @@ class Assessments::EmployeeResultsController < ApplicationController
   def find_assessment!
     @assessment = @organisation.assessments.find params[:assessment_id]
   end
+
+  def find_completed_assessments!
+    @completed_assessments = @organisation.assessments
+      .joins(:assessment_transitions)
+      .where(assessment_transitions: {
+        most_recent: true,
+        to_state: 'employee_assessment_processed'
+      })
+      .order(:created_at)
+    end
 
   def silence_logs
     logger.debug 'Supressing noisy SQL logs...'

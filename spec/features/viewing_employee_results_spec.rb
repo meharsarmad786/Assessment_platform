@@ -879,4 +879,102 @@ RSpec.describe 'Viewing employee results', type: :feature do
       end
     end
   end
+
+  context "for an org with two assessments", js: true do
+    context "close the first assessment" do
+      let(:year_old_section_title) { "Section from a year ago" }
+      let(:current_section_title) { "Section from this year" }
+      let(:employee_answer) { create(:answer, :likert) }
+      let(:employee_answer2) { create(:answer, :likert) }
+      let(:employee_survey) { employee_answer.question.section.survey }
+
+      before do
+        # Pair the self assessment answers with the employee answers.
+        # (Representative questions have corresponding employee assessment questions)
+        employee_answer.question.update!(number: answer.question.number)
+        employee_answer.question.section.update!(number: answer.question.section.number)
+        employee_answer2.question.update!(number: answer2.question.number)
+        employee_answer2.question.section.update!(number: answer2.question.section.number)
+        # The employees have submitted their responses
+        employee_answer.submission.update!(assessment: assessment, submitted_at: Time.now)
+        employee_answer2.submission.update!(assessment: assessment, submitted_at: Time.now)
+
+        # Make sure the questions are in the same survey
+        employee_answer2.question.section.update(survey: employee_survey)
+
+        # Tie the assessment up to the right survey
+        assessment.employee_survey = employee_answer.question.section.survey
+        employee_answer.question.section.update!(title: year_old_section_title)
+        assessment.update(created_at: 1.year.ago)
+
+        sign_in_and_otp user
+        visit '/'
+        close_assessment!
+      end
+
+      context "close the second assessment" do
+        # Create answera to a self-assessment so we can progress the assessment
+        # through all the stages.
+        let!(:answer_3) { create(:answer, :progress) }
+        let!(:answer_4) { create(:answer, :progress) }
+        # The assessment we'll be tying stuff to
+        let!(:assessment_2) { answer_3.submission.assessment }
+        let(:employee_answer_3) { create(:answer, :likert) }
+        let(:employee_answer_4) { create(:answer, :likert) }
+        let(:employee_survey_2) { employee_answer.question.section.survey }
+
+        before do
+          # Tie the assessment to the right surveys
+          assessment_2.representative_survey = answer_3.question.section.survey
+          answer_3.submission.result.update!(user: user)
+          # Set answer_3's submission answer_4's sumbission
+          answer_4.update!(submission_id: answer_3.submission.id)
+          # The user must be the organisation owner for that assessment.
+          assessment_2.update!(organisation: organisation)
+          # The assessment is in the employee assessment state
+          assessment_2.transition_to! :setting_up
+          assessment_2.transition_to! :self_assessment_launched
+          answer_3.submission.update!(submitted_at: Time.now)
+          assessment_2.transition_to! :self_assessment_closed
+          assessment_2.transition_to! :employee_assessment_launched
+
+          # Pair the self assessment answers with the employee answers.
+          # (Representative questions have corresponding employee assessment questions)
+          employee_answer_3.question.update!(number: answer_3.question.number)
+          employee_answer_3.question.section.update!(number: answer_4.question.section.number)
+          employee_answer_4.question.update!(number: answer2.question.number)
+          employee_answer_4.question.section.update!(number: answer_4.question.section.number)
+          # The employees have submitted their responses
+          employee_answer_3.submission.update!(assessment: assessment_2, submitted_at: Time.now)
+          employee_answer_4.submission.update!(assessment: assessment_2, submitted_at: Time.now)
+
+          # Make sure the questions are in the same survey
+          employee_answer_4.question.section.update(survey: employee_survey)
+
+          # Tie the assessment up to the right survey
+          assessment_2.employee_survey = employee_answer_3.question.section.survey
+          employee_answer_3.question.section.update!(title: current_section_title)
+
+          visit '/'
+          close_assessment!
+          visit "/assessments/#{assessment_2.id}/employee_results"
+        end
+
+        it "can toggle between previous results" do
+          select assessment.created_at.year, :from => "assessment[id]"
+          expect(current_path).to eq "/assessments/#{assessment.id}/employee_results"
+          select assessment_2.created_at.year, :from => "assessment[id]"
+          expect(current_path).to eq "/assessments/#{assessment_2.id}/employee_results"
+        end
+
+        it "can toggle between previous results" do
+          expect(page).to have_content current_section_title
+          select assessment.created_at.year, :from => "assessment[id]"
+          expect(page).to have_content year_old_section_title
+          select assessment_2.created_at.year, :from => "assessment[id]"
+          expect(page).to have_content current_section_title
+        end
+      end
+    end
+  end
 end
