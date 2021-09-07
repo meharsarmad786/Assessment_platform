@@ -113,7 +113,7 @@ class DemographicsData
     ignore_this_keys = data.keys.any? { |key| key_demographic_list.include?(key) }
 
     # if the total is below 6, the demographic group is not shown in results.
-    total_less_than_6 = data['total'] <= 6
+    total_less_than_6 = data['total'] < Rails.configuration.minimum_granularity
 
     return ignore_this_label || ignore_this_keys || ignore_this_keys_label || total_less_than_6
   end
