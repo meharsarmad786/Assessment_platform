@@ -75,7 +75,7 @@ module.exports = {
           'dark-pastel': '#8bcddc',
           'score': '#a4dbe8',
           'highlight': '#e5f0ff',
-          'highlighted': '#0066ff'
+          'highlighted-copy': '#0066ff'
         },
         purple: {
           'light': '#9f74d9',

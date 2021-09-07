@@ -12,7 +12,7 @@
       - @completed_assessments.each do |assessment|
         - options_styles = "block mx-1 px-4 py-2"
         - if @assessment.id == assessment.id
-          - options_styles += " text-blue-highlighted bg-blue-highlight"
+          - options_styles += " text-blue-highlighted-copy bg-blue-highlight"
         - else
           - options_styles += " hover:bg-gray-50"
         = link_to assessment.created_at.year, assessment_employee_results_path(assessment.id), {class: options_styles }
