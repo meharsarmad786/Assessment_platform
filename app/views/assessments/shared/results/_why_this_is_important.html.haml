@@ -1,0 +1,13 @@
+.p-1.lg:p-3.flex.flex-col
+  -# Tabs
+  .flex-none.border-b.border-grey-5.text-grey-1.flex.justify-between.md:text-sm.text-xs.px-4.md:px-8
+    .cursor-pointer
+      -# This is the active one for now.
+      .mb-3.lg:mr-10
+        %span{ class: true ? 'border-b-2 border-grey-cta text-grey-cta font-semibold pb-3' : 'pb-3' } Why this is important
+    .cursor-pointer.hidden
+      .mb-3.lg:mr-10
+        %span{ class: false ? 'border-b-2 border-grey-cta text-grey-cta font-semibold pb-3' : 'pb-3' } Employee comments ()
+
+  .overflow-auto{class: "h-[450px]"}
+    .py-6= question.why
