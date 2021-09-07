@@ -73,7 +73,7 @@ RSpec.describe 'Signin', type: :feature do
       # Sign out
       click_link 'Sign out', match: :first
 
-      travel 30.seconds do
+      travel 60.seconds do
         # Devise login
         click_link 'Sign in', match: :first
         expect(page).to have_content 'Welcome'
