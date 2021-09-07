@@ -3,7 +3,7 @@
     -# Header
     .flex.justify-between.items-center.flex-wrap.lg:flex-nowrap
       .flex.justify-start.items-center.w-full.lg:w-auto
-        %button.js-test-reveal-question-details.transform.question-arrow.mr-5.flex-none{ title: "Expand question #{question.number_as_text} score", data: {action: 'click->results#expandQuestionDetails', 'question-number': question.number_as_text } }
+        %button.js-test-reveal-question-details.transform.question-arrow.mr-5.flex-none{ title: "Expand question #{question.number_as_text} score", data: { action: 'click->results#expandQuestionDetails', 'question-number': question.number_as_text, test: question.title.parameterize } }
           = inline_svg_tag('icons/chevron.svg', class: 'fill-current text-grey-2 w-3 md:w-4')
 
         .hidden

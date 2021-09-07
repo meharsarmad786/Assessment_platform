@@ -41,7 +41,7 @@
       Groups we'll help you do better for:
     .grid.grid-cols-3.lg:gap-x-8.px-4.md:px-8
       - DemographicsData.bottom_3_for(assessment: @assessment, question: question).each do |data|
-        .flex.items-center.text-sm
+        .flex.items-center.text-sm{ data: { target: "bottom-3-label", value: "#{DemographicsData.label(data)}" } }
           = t("assessments.employee_results.demographics_breakdown.labels.#{DemographicsData.label_key(data)}.#{DemographicsData.label(data)}")
         .col-span-2
           = render 'assessments/employee_results/score_bar/bar', colour_bar: DemoColourBar.with_demographics(DemographicsData.colour_bar_percentages(data))
@@ -50,7 +50,7 @@
       Groups you're doing a great job for:
     .grid.grid-cols-3.lg:gap-x-8.px-4.md:px-8
       - DemographicsData.top_3_for(assessment: @assessment, question: question).each do |data|
-        .flex.items-center.text-sm
+        .flex.items-center.text-sm{ data: { target: "top-3-label", value: "#{DemographicsData.label(data)}" } }
           = t("assessments.employee_results.demographics_breakdown.labels.#{DemographicsData.label_key(data)}.#{DemographicsData.label(data)}")
         .col-span-2
           = render 'assessments/employee_results/score_bar/bar', colour_bar: DemoColourBar.with_demographics(DemographicsData.colour_bar_percentages(data))

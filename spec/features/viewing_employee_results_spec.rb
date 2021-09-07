@@ -765,4 +765,80 @@ RSpec.describe 'Viewing employee results', type: :feature do
       end
     end
   end
+
+  context 'with 7 employees of the same demographic' do
+    let!(:employee_answer_1) { create(:answer, :likert) }
+    let!(:employee_answer_2) { create(:answer, :likert) }
+    let!(:employee_answer_3) { create(:answer, :likert) }
+    let!(:employee_answer_4) { create(:answer, :likert) }
+    let!(:employee_answer_5) { create(:answer, :likert) }
+    let!(:employee_answer_6) { create(:answer, :likert) }
+    let!(:employee_answer_7) { create(:answer, :likert) }
+    let!(:happy_employee_answers) { [employee_answer_1, employee_answer_2, employee_answer_3] }
+    let!(:sad_employee_answers) { [employee_answer_4, employee_answer_5, employee_answer_6, employee_answer_7] }
+    let!(:question) { employee_answer_1.question }
+
+    before do
+      assessment.employee_survey = question.section.survey
+      # Pair the self assessment answers with the employee answers.
+      # (Representative questions have corresponding employee assessment questions)
+      question.update!(number: answer.question.number)
+      question.section.update!(number: answer.question.section.number)
+
+      happy_employee_answers.each do |answer|
+        # Set the answer values
+        answer.answer_value.update!(chosen_option: :strongly_agree)
+        answer.submission.update!(
+          assessment: assessment,
+          location_id: location1.id,
+          department_id: department1.id,
+          submitted_at: Time.now
+        )
+
+        # Set the employee demographics
+        answer.submission.result.update!({
+          gender: :woman,
+          sex: :woman,
+          ethnic_group: :asian_chinese,
+          sexuality: :lgbq,
+          religion: :muslim,
+          parental_status: :carer,
+          disability: :yes,
+          belief_in_equal_opportunities: :no
+        })
+      end
+
+      sad_employee_answers.each do |answer|
+        # Set the answer values
+        answer.answer_value.update!(chosen_option: :strongly_disagree)
+        answer.submission.update!(
+          assessment: assessment,
+          location_id: location1.id,
+          department_id: department1.id,
+          submitted_at: Time.now
+        )
+
+        # Set the employee demographics
+        answer.submission.result.update!({
+          gender: :woman,
+          sex: :woman,
+          ethnic_group: :asian_chinese,
+          sexuality: :lgbq,
+          religion: :muslim,
+          parental_status: :carer,
+          disability: :yes,
+          belief_in_equal_opportunities: :no
+        })
+      end
+      sign_in_and_otp user
+      visit '/'
+      close_assessment!
+      click_link 'View full employee results'
+    end
+
+    # it 'should display top 3 demographics for a question', js: true do
+    #   find("##{question.section.title.parameterize}").click
+    #   find(question.title.parameterize).click
+    # end
+  end
 end
