@@ -32,49 +32,49 @@ class DemographicsData
     # can we have default 0 for negative & positive so there is always a percent_negative value?
     query = <<-SQL.squish
       WITH absolute_values AS (
-      SELECT SUM(num_of_responses) FILTER (WHERE CASE
-        WHEN q.reverse_score IS FALSE
-        THEN answer_value_chosen_option IN ('0'::jsonb, '1'::jsonb)
-        ELSE answer_value_chosen_option IN ('3'::jsonb, '4'::jsonb)
-      END) AS negative,
-      SUM(num_of_responses) FILTER (WHERE answer_value_chosen_option = '2'::jsonb) AS neutral,
-      SUM(num_of_responses) FILTER (WHERE CASE
-        WHEN q.reverse_score IS FALSE
-        THEN answer_value_chosen_option IN ('3'::jsonb, '4'::jsonb)
-        ELSE answer_value_chosen_option IN ('0'::jsonb, '1'::jsonb)
-      END) AS positive,
-      SUM(num_of_responses) FILTER (WHERE answer_value_chosen_option = '5'::jsonb) AS na,
-      SUM(num_of_responses) AS total,
-        gender,
-        religion,
-        sex,
-        ethnic_group,
-        sexuality,
-        parental_status,
-        disability,
-        belief_in_equal_opportunities,
-        additional_needs,
-        disability_declared,
-        identifies_disability_as,
-        age,
-        single_parent,
-        pregnancy,
-        socio_economic_status
-      FROM aggregated_answers
-      JOIN questions q ON aggregated_answers.question_id = q.id
-        WHERE question_id = #{question.id}
-        AND assessment_id = #{assessment.id}
-      GROUP BY
-      GROUPING SETS (
-        (gender), (religion), (sex), (ethnic_group), (sexuality), (parental_status), (disability),
-        (belief_in_equal_opportunities), (additional_needs), (disability_declared),
-        (identifies_disability_as), (age), (single_parent), (pregnancy), (socio_economic_status)))
-      SELECT *, 1.0 * negative / total AS percent_negative,
-        *, 1.0 * positive / total AS percent_positive,
-        *, 1.0 * neutral / total AS percent_neutral,
-        *, 1.0 * na / total AS percent_na
-      FROM absolute_values
-      ORDER BY percent_negative desc
+        SELECT SUM(num_of_responses) FILTER (WHERE CASE
+          WHEN q.reverse_score IS FALSE
+          THEN answer_value_chosen_option IN ('0'::jsonb, '1'::jsonb)
+          ELSE answer_value_chosen_option IN ('3'::jsonb, '4'::jsonb)
+        END) AS negative,
+        SUM(num_of_responses) FILTER (WHERE answer_value_chosen_option = '2'::jsonb) AS neutral,
+        SUM(num_of_responses) FILTER (WHERE CASE
+          WHEN q.reverse_score IS FALSE
+          THEN answer_value_chosen_option IN ('3'::jsonb, '4'::jsonb)
+          ELSE answer_value_chosen_option IN ('0'::jsonb, '1'::jsonb)
+        END) AS positive,
+        SUM(num_of_responses) FILTER (WHERE answer_value_chosen_option = '5'::jsonb) AS na,
+        SUM(num_of_responses) AS total,
+          gender,
+          religion,
+          sex,
+          ethnic_group,
+          sexuality,
+          parental_status,
+          disability,
+          belief_in_equal_opportunities,
+          additional_needs,
+          disability_declared,
+          identifies_disability_as,
+          age,
+          single_parent,
+          pregnancy,
+          socio_economic_status
+        FROM aggregated_answers
+        JOIN questions q ON aggregated_answers.question_id = q.id
+          WHERE question_id = #{question.id}
+          AND assessment_id = #{assessment.id}
+        GROUP BY
+        GROUPING SETS (
+          (gender), (religion), (sex), (ethnic_group), (sexuality), (parental_status), (disability),
+          (belief_in_equal_opportunities), (additional_needs), (disability_declared),
+          (identifies_disability_as), (age), (single_parent), (pregnancy), (socio_economic_status)))
+        SELECT *, 1.0 * negative / total AS percent_negative,
+          *, 1.0 * positive / total AS percent_positive,
+          *, 1.0 * neutral / total AS percent_neutral,
+          *, 1.0 * na / total AS percent_na
+        FROM absolute_values
+        ORDER BY percent_negative desc
     SQL
     data = ActiveRecord::Base.connection.exec_query(query)
 
