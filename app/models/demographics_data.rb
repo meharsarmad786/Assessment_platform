@@ -76,7 +76,6 @@ class DemographicsData
       FROM absolute_values
       ORDER BY percent_negative desc
     SQL
-
     data = ActiveRecord::Base.connection.exec_query(query)
 
     all_data = data.map { |d| d.compact_blank }
