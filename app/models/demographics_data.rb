@@ -103,19 +103,23 @@ class DemographicsData
     # These labels are ignored in every demographic group
     label_ignore_list = [ 'prefer_not_to_say', 'not_listed', 'other_other' ]
     ignore_this_label = label_ignore_list.include?(self.label(data))
+    return true if ignore_this_label
 
     # These demographic groups ignore the option 'none'
     key_demographic_list = ['sex', 'gender']
     ignore_this_keys_label = (data.keys.any? { |key| key_demographic_list.include?(key) } && self.label(data) == 'none')
+    return true if ignore_this_keys_label
 
     # These demographic groups are ignored in results
-    ignored_keys = [ 'disability_declared', 'identifies_disability_as' ]
-    ignore_this_keys = data.keys.any? { |key| key_demographic_list.include?(key) }
+    ignored_keys = [ 'disability_declared', 'identifies_disability_as', 'belief_in_equal_opportunities' ]
+    ignore_this_keys = data.keys.any? { |key| ignored_keys.include?(key) }
+    return true if ignore_this_keys
 
     # if the total is below 6, the demographic group is not shown in results.
     total_less_than_6 = data['total'] < Rails.configuration.minimum_granularity
+    return true if total_less_than_6
 
-    return ignore_this_label || ignore_this_keys || ignore_this_keys_label || total_less_than_6
+    false
   end
 
   def self.percentage(big_decimal)
