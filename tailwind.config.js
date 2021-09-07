@@ -73,7 +73,9 @@ module.exports = {
           'dark-sky': '#0085ca',
           'light-pastel': '#a4dbe8',
           'dark-pastel': '#8bcddc',
-          'score': '#a4dbe8'
+          'score': '#a4dbe8',
+          'highlight': '#e5f0ff',
+          'highlighted': '#0066ff'
         },
         purple: {
           'light': '#9f74d9',

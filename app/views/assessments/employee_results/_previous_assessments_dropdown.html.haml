@@ -1,0 +1,18 @@
+.relative{ 'data-controller': 'employee-assessments'}
+  = button_tag class: "text-left w-56 rounded-md border border-grey-5 px-4 py-2 bg-transparent hover:bg-gray-50",  'data-action': "click->employee-assessments#openDropdown" do
+    .flex.justify-between
+      = @assessment.created_at.year
+      .my-auto#previous_assessements_down_arrow
+        = render 'icons/chevron_down'
+      .hidden.my-auto#previous_assessements_up_arrow
+        = render 'icons/chevron_up'
+
+  .hidden.absolute.mt-2.w-56.rounded-md.shadow.bg-white.z-10#previous_assessements_dropdown
+    .py-1
+      - @completed_assessments.each do |assessment|
+        - options_styles = "block mx-1 px-4 py-2"
+        - if @assessment.id == assessment.id
+          - options_styles += " text-blue-highlighted bg-blue-highlight"
+        - else
+          - options_styles += " hover:bg-gray-50"
+        = link_to assessment.created_at.year, assessment_employee_results_path(assessment.id), {class: options_styles }

@@ -3,9 +3,13 @@ import { Controller } from "stimulus"
 // This changeAssessment event fires when the user changes the assessment on
 // the employee results page.
 export default class extends Controller {
-  changeAssessment() {
-    const element = document.getElementById("assessment_id");
-    const path = `/assessments/${element.value}/employee_results`;
-    location.href = path;
+  openDropdown() {
+    const menu = document.getElementById("previous_assessements_dropdown");
+    const downArrow = document.getElementById("previous_assessements_down_arrow");
+    const upArrow = document.getElementById("previous_assessements_up_arrow");
+
+    menu.classList.toggle("hidden");
+    downArrow.classList.toggle("hidden");
+    upArrow.classList.toggle("hidden");
   }
 }

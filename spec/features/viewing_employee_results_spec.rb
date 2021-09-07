@@ -961,17 +961,21 @@ RSpec.describe 'Viewing employee results', type: :feature do
         end
 
         it "can toggle between previous results" do
-          select assessment.created_at.year, :from => "assessment[id]"
+          click_button assessment_2.created_at.year.to_s
+          click_link assessment.created_at.year.to_s
           expect(current_path).to eq "/assessments/#{assessment.id}/employee_results"
-          select assessment_2.created_at.year, :from => "assessment[id]"
+          click_button assessment.created_at.year.to_s
+          click_link assessment_2.created_at.year.to_s
           expect(current_path).to eq "/assessments/#{assessment_2.id}/employee_results"
         end
 
         it "can toggle between previous results" do
           expect(page).to have_content current_section_title
-          select assessment.created_at.year, :from => "assessment[id]"
+          click_button assessment_2.created_at.year.to_s
+          click_link assessment.created_at.year.to_s
           expect(page).to have_content year_old_section_title
-          select assessment_2.created_at.year, :from => "assessment[id]"
+          click_button assessment.created_at.year.to_s
+          click_link assessment_2.created_at.year.to_s
           expect(page).to have_content current_section_title
         end
       end
