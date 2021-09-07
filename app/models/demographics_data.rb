@@ -41,7 +41,7 @@ class DemographicsData
       SUM(num_of_responses) FILTER (WHERE CASE
         WHEN q.reverse_score IS FALSE
         THEN answer_value_chosen_option IN ('3'::jsonb, '4'::jsonb)
-        ELSE answer_value_chosen_option IN ('1'::jsonb, '2'::jsonb)
+        ELSE answer_value_chosen_option IN ('0'::jsonb, '1'::jsonb)
       END) AS positive,
       SUM(num_of_responses) FILTER (WHERE answer_value_chosen_option = '5'::jsonb) AS na,
       SUM(num_of_responses) AS total,
