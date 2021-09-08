@@ -8,6 +8,8 @@
     .cursor-pointer.hidden
       .mb-3.lg:mr-10
         %span{ class: false ? 'border-b-2 border-grey-cta text-grey-cta font-semibold pb-3' : 'pb-3' } Employee comments ()
-
-  .overflow-auto{class: "h-[450px]"}
-    .py-6= question.why
+  .relative
+    .absolute.h-16.w-full.bottom-0.left-0.bg-gradient-to-t.from-white.to-transparent.rounded-lg
+    .py-4.pl-4.pr-2.rounded-lg.flex.items-stretch.overflow-auto{ class: 'max-h-[450px]' }
+      .mb-8{ 'data-controller': 'richtext' }
+        .pt-6= question.why
