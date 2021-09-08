@@ -42,6 +42,10 @@
               - else
                 \-
 
+      - unless question.why.nil?
+        .bg-white.rounded.mt-4.p-2.lg:p-5
+          = render 'assessments/shared/results/why_this_is_important', question: question
+
       - if @aggregated_answers && @aggregated_answers.comments_for(question).any?
         .my-3.md:my-4.lg:my-6.mx-6.pb-6
           = render 'assessments/shared/results/comments', comments: @aggregated_answers.comments_for(question), question: question
