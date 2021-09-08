@@ -73,28 +73,28 @@ en:
             woman: Women
             intersex: Intersex
             trans_man: Trans men
-            trans_woman: Trans Women
+            trans_woman: Trans women
           gender:
-            non_binary: Gender Variant Identities
-            variant_identity: Gender Variant Identities
+            non_binary: Gender variant identities
+            variant_identity: Gender variant identities
           sexuality:
             lgbq: LGBQ+
             heterosexual: Heterosexual
             not_listed: LGBQ+
           religion:
-            none: No Religion
+            none: No religion
             muslim: Muslim
             hindu: Hindu
             buddhist: Buddhist
             christian: Christian
             jewish: Jewish
-            other: Other Religion
+            other: Other religion
             sikh: Sikh
           parental_status:
             parent: Parents
             carer: Carers
             guardian: Parents
-            none: not Parents
+            none: Not parents
             parent_or_guardian: Parents
             other: Other
           disability:
@@ -126,7 +126,7 @@ en:
             black_african_caribbean_or_black_british: Black
             indigenous: Indigenous
           additional_needs:
-            'yes': Disabled or Additional needs
+            'yes': Disabled or additional needs
             'no': No additional needs
           age:
             "16_19": 16 - 19
