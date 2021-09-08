@@ -22,7 +22,7 @@
 
         .flex-grow.md:flex-grow-0.test-scores
           .w-full.md:w-64.2xl:w-80
-            = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar.with_answers(@aggregated_answers).for_question(question)
+            = render 'assessments/employee_results/score_bar/bar', colour_bar: AggregatedAnswersColourBar.with_answers(@aggregated_answers).for_question(question)
 
 
   .hidden.px-2.md:px-4.pb-4{ data: { target: 'results.questionDetails', 'question-number': question.number_as_text }}

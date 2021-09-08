@@ -89,6 +89,7 @@ class DemographicsData
 
       filtered_data << data if includes_key && !self.in_ignore_list?(data)
     end
+
     filtered_data
   end
 
