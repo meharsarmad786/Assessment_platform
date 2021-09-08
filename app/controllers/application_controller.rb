@@ -27,6 +27,7 @@ class ApplicationController < ActionController::Base
 
     # Can definitely see the training hub
     @show_training_hub_link = true
+    @show_dashboard_link = true
 
     organisation = current_user.organisation
 

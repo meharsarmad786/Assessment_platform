@@ -125,12 +125,6 @@ module.exports = {
         'emboss-details': '-6px -4px 3px 0px rgb(255 255 255), 0px -7px 4px -2px rgb(255 255 255), 8px 3px 8px 0px rgba(0, 0, 0, 0.1), 3px 6px 4px 1px rgba(0, 0, 0, 0.08)',
         'emboss-details-sm': '-4px -4px 3px 0px rgb(255 255 255), 0px -5px 3px -2px rgb(255 255 255), 5px 3px 8px 0px rgba(0, 0, 0, 0.1), 1px 4px 4px 1px rgba(0, 0, 0, 0.08)'
       },
-      borderRadius: {
-        DEFAULT: '0.375rem',
-        md: '0.5rem',
-        xmd: '0.8rem',
-        lg: '1.25rem'
-      },
       spacing: {
         '2px': '2px',
         '5px': '5px',
@@ -145,13 +139,16 @@ module.exports = {
       transitionProperty: {
        'left': 'left',
        'right': 'right'
+      },
+      zIndex: {
+        '-1': '-1',
       }
     },
   },
   // We added 'disabled' to the list of pseudo-class variants.
   // TailwindCSS doesn't include any :disabled styles by default.
   // https://tailwindcss.com/docs/pseudo-class-variants/
-  variants: { 
+  variants: {
     backgroundColor: ['responsive', 'hover', 'focus', 'disabled'],
     backgroundOpacity: ['responsive', 'hover', 'focus', 'disabled'],
     cursor: ['responsive', 'hover', 'focus', 'disabled']

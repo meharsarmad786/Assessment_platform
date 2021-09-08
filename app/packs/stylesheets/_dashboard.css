@@ -1,6 +1,6 @@
 .card-container {
   &.out-of-focus .overlay {
-    @apply absolute inset-0 rounded-lg;
+    @apply absolute inset-0 rounded-sm;
     background-image: linear-gradient(rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.75));
   }
 

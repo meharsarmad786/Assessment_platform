@@ -18,7 +18,7 @@
         = render 'components/tick_question', question: question
 
       - when 'progress'
-        .md:flex.items-center.bg-white.rounded-lg.px-2.md:px-6.py-2.mb-2.md:my-4.shadow-emboss
+        .md:flex.items-center.bg-white.rounded-sm.px-2.md:px-6.py-2.mb-2.md:my-4.shadow-emboss
           .flex.justify-between.md:justify-start.md:items-center.md:pr-4.lg:pr-10{class: "w-full md:w-2/3 lg:w-3/4"}
             %p.text-sm.md:text-base.font-medium.leading-tight.mr-2.lg:mr-4= question.title
             - if question.help.present?
@@ -31,12 +31,12 @@
 
     .flex.justify-between.py-5
       = render 'components/save_progress_button'
-    
+
       - if @current_section.number == @sections.size
-        = button_tag type: 'submit', class: "inline-block px-2 md:px-4 lg:px-8 py-3 lg:py-4 rounded-xmd shadow-button font-semibold text-sm lg:text-base bg-purple-dark text-white capitalize" do
+        = button_tag type: 'submit', class: "inline-block px-2 md:px-4 lg:px-8 py-3 lg:py-4 rounded-md shadow-button font-semibold text-sm lg:text-base bg-purple-dark text-white capitalize" do
           Submit Assessment
-      
+
       - else
-        = button_tag type: 'submit', class: "inline-block px-3 md:px-4 lg:px-8 py-3 lg:py-4 rounded-xmd shadow-button font-semibold text-sm lg:text-base bg-green text-white capitalize" do
+        = button_tag type: 'submit', class: "inline-block px-3 md:px-4 lg:px-8 py-3 lg:py-4 rounded-md shadow-button font-semibold text-sm lg:text-base bg-green text-white capitalize" do
           Next
           = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 lg:h-5 inline ml-2")

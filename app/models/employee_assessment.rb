@@ -100,29 +100,29 @@ class EmployeeAssessment < Result
     def demographics_by_version(version)
       filtered_enums = {}
       send(version).each do |key, values|
-        filtered_enums[key] = EmployeeAssessment.send(key).slice(*values)
+        filtered_enums[key] = EmployeeAssessment.send(key.pluralize).slice(*values)
       end
       filtered_enums.with_indifferent_access
     end
 
     def v1
       @v1 ||= {
-        sexes: [:man, :woman, :prefer_not_to_say],
-        genders: [
+        sex: [:man, :woman, :prefer_not_to_say],
+        gender: [
           :man, :woman, :trans_man, :trans_woman,
           :non_binary, :prefer_not_to_say
         ],
-        sexualities: [:lgbq, :heterosexual, :prefer_not_to_say],
-        religions: [
+        sexuality: [:lgbq, :heterosexual, :prefer_not_to_say],
+        religion: [
           :none, :muslim, :hindu, :buddhist, :christian, :jewish,
           :other, :prefer_not_to_say
         ],
-        parental_statuses: [
+        parental_status: [
           :parent, :carer, :guardian, :none, :prefer_not_to_say
         ],
-        disabilities: [:yes, :no, :prefer_not_to_say],
+        disability: [:yes, :no, :prefer_not_to_say],
         belief_in_equal_opportunities: [:yes, :no, :prefer_not_to_say],
-        ethnic_groups: [
+        ethnic_group: [
           :white_british, :white_irish, :white_traveller,
           :white_other, :mixed_white_and_black_caribbean,
           :mixed_white_and_black_african, :mixed_white_and_asian, :mixed_other,
@@ -135,45 +135,44 @@ class EmployeeAssessment < Result
 
     def v2
       @v2 ||= {
-        sexes: [
+        sex: [
           :man, :woman, :intersex, :trans_woman, :trans_man,
           :not_listed, :none, :prefer_not_to_say
         ],
-        genders: [
+        gender: [
           :matches_assignment_at_birth, :non_binary, :variant_identity,
           :none, :prefer_not_to_say
         ],
-        sexualities: [
+        sexuality: [
           :heterosexual, :lgbq, :not_listed, :none, :prefer_not_to_say
         ],
-        ethnic_groups: [
+        ethnic_group: [
           :other_arab, :asian_or_asian_british,
           :black_african_caribbean_or_black_british, :indigenous,
           :mixed_other, :white_any, :other_other,
           :prefer_not_to_say
         ],
-        disabilities: [:yes, :no, :prefer_not_to_say],
+        disability: [:yes, :no, :prefer_not_to_say],
         additional_needs: [:yes, :no, :prefer_not_to_say],
-        # 🤮 pluralisation yuck
-        disability_declareds: [:yes, :no, :prefer_not_to_say],
+        disability_declared: [:yes, :no, :prefer_not_to_say],
         identifies_disability_as: [
           :physical, :invisible, :chronic, :neurodivergence, :learning,
           :mental_health, :other, :prefer_not_to_say
         ],
-        religions: [
+        religion: [
           :none, :christian, :buddhist, :hindu, :jewish, :muslim, :sikh,
           :other, :prefer_not_to_say
         ],
-        ages: [
+        age: [
           :"16_19", :"20_39", :"30_39", :"40_49", :"50_59", :"60_plus",
           :prefer_not_to_say
         ],
-        parental_statuses: [
+        parental_status: [
           :none, :parent_or_guardian, :carer, :other, :prefer_not_to_say
         ],
-        single_parents: [:yes, :no, :prefer_not_to_say],
-        pregnancies: [:yes, :no, :prefer_not_to_say],
-        socio_economic_statuses: [
+        single_parent: [:yes, :no, :prefer_not_to_say],
+        pregnancy: [:yes, :no, :prefer_not_to_say],
+        socio_economic_status: [
           :never_lower, :currently_lower, :previously_lower, :prefer_not_to_say
         ]
       }.with_indifferent_access

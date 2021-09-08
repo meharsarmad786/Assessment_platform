@@ -11,7 +11,7 @@
         .space-y-2
           .flex.items-center.gap-x-3
             .font-bold.text-xl= recommendation.title
-            .admin-box{ class: tag_colour(recommendation.category) }= I18n.t(".admins.questions.recommendations.form.#{recommendation.category}")
+            = render 'assessments/employee_results/category_tag', category: recommendation.category
         .flex.gap-x-3
           = link_to 'Edit', edit_admins_question_recommendation_path(@question, recommendation), class: 'button black'
           = link_to 'Delete', admins_question_recommendation_path(@question, recommendation), method: :delete, data: {confirm: "Are you sure?"}, class: 'button red'
@@ -20,5 +20,5 @@
         .w-full.flex.justify-between.items-center.space-x-4.p-1
           %div.space-y-4
             %div.flex.items-center.gap-x-3
-              .font-medium.leading-tight.text-sm.md:text-base.mr-2.md:mr-4
+              .font-medium.leading-tight.text-sm.md:text-base.mr-2.md:mr-4{ 'data-controller': 'richtext' }
                 = recommendation.body
