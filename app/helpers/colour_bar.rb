@@ -46,8 +46,9 @@ class ColourBar
   # nearest whole number.
   def red_score
     red_width = @colours.red
+    return 0 if red_width.zero?
 
-    return (100 * red_width.to_f / total_values).round
+    (red_width.to_f / total_values).round
   end
 
   # Returns the percentage width of the red section of the colour bar. This is
@@ -60,8 +61,9 @@ class ColourBar
   # answers), rounded to the nearest whole number.
   def amber_score
     amber_width = @colours.amber
+    return 0 if amber_width.zero?
 
-    return (100 * amber_width.to_f / total_values).round
+    (amber_width.to_f / total_values).round
   end
 
   # Returns the percentage width of the amber section of the colour bar.
@@ -75,8 +77,9 @@ class ColourBar
   # nearest whole number.
   def green_score
     green_width = @colours.green
+    return 0 if green_width.zero?
 
-    return (100 * green_width.to_f / total_values).round
+    (green_width.to_f / total_values).round
   end
 
   # Returns the percentage width of the green section of the colour bar.
@@ -89,8 +92,9 @@ class ColourBar
   # nearest whole number.
   def grey_score
     grey_width = @colours.grey
+    return 0 if grey_width.zero?
 
-    return (100 * grey_width.to_f / total_values).round
+    (grey_width.to_f / total_values).round
   end
 
   # Returns the percentage width of the grey section of the colour bar. This is
