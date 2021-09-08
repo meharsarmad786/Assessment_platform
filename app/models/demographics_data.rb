@@ -74,7 +74,7 @@ class DemographicsData
           *, 1.0 * neutral / total AS percent_neutral,
           *, 1.0 * na / total AS percent_na
         FROM absolute_values
-        ORDER BY percent_negative desc
+        ORDER BY percent_negative DESC, percent_neutral DESC, percent_positive DESC;
     SQL
     data = ActiveRecord::Base.connection.exec_query(query)
 
