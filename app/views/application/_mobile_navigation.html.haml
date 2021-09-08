@@ -1,16 +1,19 @@
 .mobile-navigation.fixed.lg:hidden.w-72.bg-grey-cta.h-screen.right-0.top-0.z-20.text-white.transform.transform-gpu.translate-x-full.transition-transform{data: {mobile_navigation_target: 'menu'}}
   -# Background image
-  .opacity-5.absolute.bottom-2.w-full
+  .opacity-5.absolute.bottom-2.w-full.-z-1
     = inline_svg_tag 'mobile-background.svg', class: 'w-full'
 
   .m-8
     .text-3xl.mb-10
       the GEC app
 
+    - if @show_dashboard_link
+      = render 'application/mobile_link', text: 'Dashboard', path: "/"
     - if @show_employee_results_link
-      = render 'application/mobile_link', text: 'Employee results', path: assessment_employee_results_path(current_user.organisation.most_recent_employee_assessment)
+      - assessment_name = current_user.organisation.organisation_type == 'business' ? 'Employee results' : 'Staff results'
+      = render 'application/mobile_link', text: assessment_name, path: assessment_employee_results_path(current_user.organisation.most_recent_employee_assessment)
     - if @show_self_assessment_results_link
-      = render 'application/mobile_link', text: 'Self-assessment', path: assessment_self_assessment_results_path(current_user.organisation.most_recent_self_assessment)
+      = render 'application/mobile_link', text: 'Self assessment', path: assessment_self_assessment_results_path(current_user.organisation.most_recent_self_assessment)
     - if @show_action_plan_link
       -# Hidden whilst we don't have an action plan
       =# render 'application/mobile_link', text: 'Action Plan', path: '#'

@@ -1,11 +1,11 @@
-.rounded-lg.bg-purple-dark.text-center
+.rounded-sm.bg-purple-dark.text-center
   .p-6
     %h1.font-medium.text-white.text-xl.lg:text-2xl.leading-tight What are you looking for today?
 
-  .rounded-lg.bg-white.px-4.md:px-8.py-6
+  .rounded-sm.bg-white.px-4.md:px-8.py-6
     #resources-grid-test.grid.gap-3.grid-flow-row-dense
       - @resources.each do |resource|
-        = link_to resource_path(resource.id), class: "resource rounded-md #{theme_colour_from_dato(resource.background_colour, :background)} #{theme_colour_from_dato(resource.title_colour, :text)}" do
+        = link_to resource_path(resource.id), class: "resource rounded-sm #{theme_colour_from_dato(resource.background_colour, :background)} #{theme_colour_from_dato(resource.title_colour, :text)}" do
           .p-2.md:py-3.w-full.h-full.flex.flex-col.justify-between
             = inline_svg_tag 'icons/gec-mark.svg', class: 'w-3 md:w-4'
             %h3.text-left.font-semibold.leading-none.mt-3

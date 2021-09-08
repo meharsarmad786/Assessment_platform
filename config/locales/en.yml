@@ -29,6 +29,12 @@ en:
           created: "Question created"
         update:
           updated: "Question updated"
+      recommendations:
+        form:
+          collaboration: Collaboration
+          communication: Communication
+          education: Education
+          practice_and_policy: Practice & Policy
       tick_questions:
         create:
           created: "Question created"
@@ -146,6 +152,9 @@ en:
             currently_lower: Current low SES
             previously_lower: Previously low SES
 
+    new:
+      school_locations: 'setting/ site, department or team:'
+      business_locations: 'location, office or branch:'
   dashboard:
     representatives:
       business_intro: Here you can see how your representatives are getting on with completing the Self Assessment.

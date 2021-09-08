@@ -202,6 +202,112 @@ RSpec.describe 'Viewing employee results', type: :feature do
       end
     end
 
+    context 'with a recommendations for a question' do
+      let(:section_number) { employee_answer.question.section.number }
+      let(:question_number) { employee_answer.question.number }
+      let!(:recommendation_1) { create :recommendation, question: employee_answer.question }
+      let!(:recommendation_2) { create :recommendation, question: employee_answer.question }
+      let!(:recommendation_3) { create :recommendation, question: employee_answer.question }
+      let!(:recommendation_4) { create :recommendation, question: employee_answer.question }
+
+      before do
+        close_assessment!
+      end
+
+      context 'if the organisation is a business' do
+        context "for a question without resources" do
+          before do
+            visit "/assessments/#{assessment.id}/employee_results"
+            expect(page).to have_content "Your employees are finished"
+            click_on "Expand section #{section_number} question scores"
+            click_on "Expand question #{section_number}.#{question_number} score"
+          end
+
+          it 'can view the recommended for a question', js: true do
+            expect(page).to have_content recommendation_1.title
+            expect(page).to have_content recommendation_1.body.to_plain_text
+          end
+
+          it 'only displays the top three recommendations', js: true do
+            expect(page).to have_content recommendation_1.title
+            expect(page).to have_content recommendation_2.title
+            expect(page).to have_content recommendation_3.title
+            expect(page).not_to have_content recommendation_4.title
+          end
+
+          it 'displays the recommendations in postion order', js: true do
+            expect(page) =~ /#{recommendation_1.title}.*#{recommendation_2.title}.*#{recommendation_4.title}/
+          end
+        end
+
+        context "for a question with resources" do
+          # These live in our test Dato project.
+          let(:resource_title) { 'TEST Dashboard - Business resource' }
+          let(:resource_id) { '6402214' }
+
+          before do
+            employee_answer.question.update(resource_one: resource_id)
+            visit "/assessments/#{assessment.id}/employee_results"
+          end
+
+          it 'can only view the recommendations not the resources', js: true do
+            expect(page).to have_content "Your employees are finished"
+            click_on "Expand section #{section_number} question scores"
+            click_on "Expand question #{section_number}.#{question_number} score"
+            expect(page).to have_content recommendation_1.title
+            expect(page).not_to have_content resource_title
+          end
+        end
+      end
+
+      context 'if the organisation is a school', js: true do
+        before do
+          employee_answer.question.section.survey.update(organisation_type: :school)
+          employee_answer.submission.assessment.organisation.update(
+            organisation_type: :school,
+            urn: '1234',
+            educational_setting_type: EducationalSettingType.names.sample,
+            website: FFaker::Internet.http_url,
+            cluster_chain_or_mat: 'no',
+            student_body_makeup: :mixed_sex
+          )
+        end
+
+        context "for a question without resources" do
+          before do
+            visit "/assessments/#{assessment.id}/employee_results"
+          end
+
+          it 'can view the recommended for a question', js: true do
+            expect(page).to have_content "Your employees are finished"
+            click_on "Expand section #{section_number} question scores"
+            click_on "Expand question #{section_number}.#{question_number} score"
+            expect(page).to have_content recommendation_1.title
+            expect(page).to have_content recommendation_1.body.to_plain_text
+          end
+        end
+
+        context "for a question with resources" do
+          # These live in our test Dato project.
+          let(:resource_title) { 'TEST Dashboard - Business resource' }
+          let(:resource_id) { '6402214' }
+
+          before do
+            employee_answer.question.update(resource_one: resource_id)
+            visit "/assessments/#{assessment.id}/employee_results"
+          end
+
+          it 'can only view the recommendations not the resources', js: true do
+            expect(page).to have_content "Your employees are finished"
+            click_on "Expand section #{section_number} question scores"
+            click_on "Expand question #{section_number}.#{question_number} score"
+            expect(page).to have_content recommendation_1.title
+            expect(page).not_to have_content resource_title
+          end
+        end
+      end
+      end
+
     context 'for an important question' do
       before do
         employee_answer.question.update! important: true
@@ -342,12 +448,12 @@ RSpec.describe 'Viewing employee results', type: :feature do
       it "can filter away the results", js: true do
         [['Gender', 'Man'],
          ['Sex', 'Male'],
-         ['Ethnic Group', 'Chinese'],
+         ['Ethnic group', 'Chinese'],
          ['Sexuality', 'LGBQ+'],
          ['Religion', 'Muslim'],
-         ['Parental Status', 'Carer'],
+         ['Parental status', 'Carer'],
          ['Disability', 'Yes'],
-         ['Belief in Equal Opportunities', 'No']].each do |pair|
+         ['Belief in equal opportunities', 'No']].each do |pair|
            field = pair[0]
            value = pair[1]
 
@@ -481,12 +587,12 @@ RSpec.describe 'Viewing employee results', type: :feature do
       it_should_behave_like 'filterable', 'Department', 'Sales'
       it_should_behave_like 'filterable', 'Gender', 'Woman'
       it_should_behave_like 'filterable', 'Sex', 'Female'
-      it_should_behave_like 'filterable', 'Ethnic Group', 'Chinese'
+      it_should_behave_like 'filterable', 'Ethnic group', 'Chinese'
       it_should_behave_like 'filterable', 'Sexuality', 'LGBQ+'
       it_should_behave_like 'filterable', 'Religion', 'Muslim'
-      it_should_behave_like 'filterable', 'Parental Status', 'Carer'
+      it_should_behave_like 'filterable', 'Parental status', 'Carer'
       it_should_behave_like 'filterable', 'Disability', 'Yes'
-      it_should_behave_like 'filterable', 'Belief in Equal Opportunities', 'No'
+      it_should_behave_like 'filterable', 'Belief in equal opportunities', 'No'
     end
 
     context 'if the minimum granularity is 2', js: true do
@@ -628,12 +734,12 @@ RSpec.describe 'Viewing employee results', type: :feature do
         it_should_behave_like 'filterable', 'Department', 'Sales'
         it_should_behave_like 'filterable', 'Gender', 'Woman'
         it_should_behave_like 'filterable', 'Sex', 'Female'
-        it_should_behave_like 'filterable', 'Ethnic Group', 'Chinese'
+        it_should_behave_like 'filterable', 'Ethnic group', 'Chinese'
         it_should_behave_like 'filterable', 'Sexuality', 'LGBQ+'
         it_should_behave_like 'filterable', 'Religion', 'Muslim'
-        it_should_behave_like 'filterable', 'Parental Status', 'Carer'
+        it_should_behave_like 'filterable', 'Parental status', 'Carer'
         it_should_behave_like 'filterable', 'Disability', 'Yes'
-        it_should_behave_like 'filterable', 'Belief in Equal Opportunities', 'No'
+        it_should_behave_like 'filterable', 'Belief in equal opportunities', 'No'
       end
     end
 
@@ -687,6 +793,14 @@ RSpec.describe 'Viewing employee results', type: :feature do
           click_link 'View full employee results'
         end
 
+        it "Shouldn't show v1 filters or options", js: true do
+          click_button "Filter results"
+          expect(page).to_not have_text("Belief in equal opportunities")
+          click_button "Gender"
+          # Trans {man,woman} has moved into Sex
+          expect(page).to_not have_text "Trans man"
+        end
+
         # TODO: Again, as above, this is v. slow and should be combined into
         # one test that does all filters without the expensive set up every
         # time.
@@ -715,8 +829,8 @@ RSpec.describe 'Viewing employee results', type: :feature do
         end
 
         it_should_behave_like "filterable", "Pregnancy", "Yes"
-        it_should_behave_like "filterable", "Socio-Economic Status", "I'm not currently (or previously) at a lower socio-economic status"
-        it_should_behave_like "filterable", "Additional Needs", "Yes"
+        it_should_behave_like "filterable", "Socio economic status", "I'm not currently (or previously) at a lower socio-economic status"
+        it_should_behave_like "filterable", "Additional needs", "Yes"
       end
     end
   end
