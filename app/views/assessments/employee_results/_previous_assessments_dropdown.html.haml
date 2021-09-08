@@ -1,18 +1,14 @@
-.relative{ 'data-controller': 'employee-assessments'}
-  = button_tag class: "text-left w-36 sm:w-56 rounded-md border border-grey-5 px-4 py-2 bg-transparent hover:bg-gray-50",  'data-action': "click->employee-assessments#openDropdown" do
-    .flex.justify-between
+.relative{ 'data-controller': 'employee-assessments', 'data-employee-assessments-target': 'dropdownToggle' }
+  = button_tag class: "text-left w-36 sm:w-40 rounded-md border border-grey-5 px-4 py-2 bg-transparent hover:bg-gray-50",  'data-action': "click->employee-assessments#openDropdown click@window->employee-assessments#hideDropdown" do
+    .flex.justify-between.items-center
       = @assessment.created_at.year
-      .my-auto#previous_assessements_down_arrow
+      %div{ 'data-employee-assessments-target': "downChevron" }
         = render 'icons/chevron_down'
-      .hidden.my-auto#previous_assessements_up_arrow
+      .hidden.my-auto{ 'data-employee-assessments-target': "upChevron" }
         = render 'icons/chevron_up'
 
-  .hidden.absolute.mt-2.w-full.rounded-md.shadow.bg-white.z-10#previous_assessements_dropdown
+  .hidden.absolute.mt-2.w-full.rounded-md.shadow.bg-white.z-10{ 'data-employee-assessments-target': "previousAssessementsDropdown" }
     .py-1
       - @completed_assessments.each do |assessment|
-        - options_styles = "block mx-1 px-4 py-2"
-        - if @assessment.id == assessment.id
-          - options_styles += " text-blue-highlighted-copy bg-blue-highlight"
-        - else
-          - options_styles += " hover:bg-gray-50"
+        - options_styles = "dropdown-links #{@assessment.id == assessment.id ? 'active' : 'inactive'}"
         = link_to assessment.created_at.year, assessment_employee_results_path(assessment.id), {class: options_styles }

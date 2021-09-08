@@ -1,15 +1,31 @@
 import { Controller } from "stimulus"
 
-// This changeAssessment event fires when the user changes the assessment on
-// the employee results page.
+// This openDropdown event fires when the user clicks the
+// #previous_assessements_dropdown button dropdown on the employee results page.
 export default class extends Controller {
-  openDropdown() {
-    const menu = document.getElementById("previous_assessements_dropdown");
-    const downArrow = document.getElementById("previous_assessements_down_arrow");
-    const upArrow = document.getElementById("previous_assessements_up_arrow");
+  static targets = [ "dropdownToggle", "previousAssessementsDropdown", "downChevron", "upChevron" ]
 
-    menu.classList.toggle("hidden");
-    downArrow.classList.toggle("hidden");
-    upArrow.classList.toggle("hidden");
+  openDropdown() {
+    this.previousAssessementsDropdownTarget.classList.toggle("hidden");
+    this.downChevronTarget.classList.toggle("hidden");
+    this.upChevronTarget.classList.toggle("hidden");
+  }
+
+  // This function is called when a user clicks within the window.
+  // Unless the user clicks on the dropdown or dropdown button, this funciton
+  // will hide the dropdown.
+  hideDropdown(event) {
+    if (event) {
+      const dropdownClicked = this.previousAssessementsDropdownTarget.contains(event.target);
+      const dropdownButtonClicked = this.dropdownToggleTarget.contains(event.target);
+      // If the click event was on the dropdown button or the dropdown itself,
+      // return early.
+      if (dropdownClicked || dropdownButtonClicked) { return; }
+    }
+
+    // Otherwise hide the dropdown.
+    this.previousAssessementsDropdownTarget.classList.add("hidden");
+    this.downChevronTarget.classList.remove("hidden");
+    this.upChevronTarget.classList.add("hidden");
   }
 }
