@@ -38,10 +38,19 @@
           .my-3.md:my-4.lg:my-6
             = render 'assessments/shared/results/comments', comments: @aggregated_answers.comments_for(question), question: question
 
+    -# Why this is important / Employee comments
     .block.xl:flex.xl:justify-between
-      -# Why this is important
-      .bg-white.rounded.mt-4.p-2.lg:p-5.lg:block{class: 'lg:w-2/5'}
-        = render 'assessments/shared/results/why_this_is_important', question: question
+      .bg-white.rounded.mt-4.p-2.lg:p-5{class: 'lg:w-2/5'}
+        .p-1.lg:p-3.flex.flex-col{"data-controller" => "tabs", "data-tabs-active-tab" => "border-b-2 border-grey-cta text-grey-cta font-semibold pb-3"}
+          %ul.flex-none.border-b.border-grey-5.text-grey-1.flex.justify-between.md:text-sm.text-xs.px-4.md:px-8
+            %li.cursor-pointer.mb-3.lg:mr-10{"data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
+              %a.pb-3{:href => "#"} Why this is important
+            %li.cursor-pointer.mb-3.lg:mr-10{"data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
+              %a.pb-3{:href => "#"} Employee comments ()
+          .hidden{"data-tabs-target" => "panel"}
+            = render 'assessments/shared/results/why_this_is_important', question: question
+          .hidden.py-4.px-4.border-l.border-b.border-r{"data-tabs-target" => "panel"}
+            Tab panel 2
 
       -# Demographics
       .bg-white.mt-4.p-2.lg:p-5{class: 'lg:w-7/12'}
