@@ -1,7 +1,8 @@
 .relative
   .absolute.h-16.w-full.bottom-0.left-0.bg-gradient-to-t.from-white.to-transparent.rounded-lg
-  .py-4.pl-4.pr-2.rounded-lg.flex.items-stretch{ class: 'max-h-[450px]' }
-    .overflow-auto
-      - comments.each do |comment|
-        %p.my-2.md:my-4{class: 'md:w-2/3'}
-          = comment
+  .py-4.pl-4.pr-2.rounded-lg{ class: 'max-h-[450px]' }
+    .overflow-auto{ class: 'max-h-[430px]' }
+      .flex.flex-col
+        - comments.each do |comment|
+          .my-2.md:my-4.self-end{class: 'md:max-w-2/3'}
+            .bg-grey-light.rounded.px-3.py-5= comment
