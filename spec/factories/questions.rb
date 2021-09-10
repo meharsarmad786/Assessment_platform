@@ -29,12 +29,17 @@ FactoryBot.define do
       options { 5.times.map { FFaker::Lorem.phrase } }
     end
 
+    trait :likert_na do
+      response_type { :likert_na }
+      association(:section, :business_employee)
+    end
+
     trait :optional do
       required { false }
     end
 
     trait :with_answers do
-      after(:create) do |question, evaluator|
+      after(:create) do |question, _evaluator|
         create_list :answer, 5, question.response_type, question: question
       end
     end

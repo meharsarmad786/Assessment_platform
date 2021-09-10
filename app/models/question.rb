@@ -11,6 +11,7 @@ class Question < ApplicationRecord
 
   validates :title, :number, presence: true
   validates_uniqueness_of :number, scope: [:section, :parent_question]
+  validate :mapped_to_question_of_same_type
 
   # Tickbox questions must have a set of options
   validates_presence_of :options, if: :tick?
@@ -18,6 +19,15 @@ class Question < ApplicationRecord
   scope :required, -> { where(required: true) }
   scope :not_required, -> { where(required: false) }
   scope :roots, -> { where(parent_question: nil) }
+
+  # Check that the old_question has the same response type as the question.
+  # Currently we only allow the mapping of likert questions to old likert or
+  # likert_na questions.
+  def mapped_to_question_of_same_type
+    if old_question.present? && !(old_question.likert? || old_question.likert_na?)
+      errors.add(:old_question, "must match the question's response type")
+    end
+  end
 
   # For editing
   def options_as_string

@@ -1,16 +1,42 @@
-require 'rails_helper'
+require "rails_helper"
 
 RSpec.describe Question, type: :model do
   let(:required_question) { create :question, :likert }
   let(:optional_question) { create :question, :likert, :optional }
 
-  it 'is valid' do
-    expect(build :question, :likert).to be_valid
-    expect(build :question, :progress).to be_valid
+  it "is valid" do
+    expect(build(:question, :likert)).to be_valid
+    expect(build(:question, :progress)).to be_valid
   end
 
-  describe '.required' do
-    #calling the scope
+  context "old_question mappings" do
+    context "likert -> likert" do
+      let!(:likert_question) { create :question, :likert }
+      it "is valid" do
+        required_question.old_question = likert_question
+        expect(required_question).to be_valid
+      end
+    end
+
+    context "likert -> likert_na" do
+      let!(:likert_na_question) { create :question, :likert_na }
+      it "is not valid" do
+        required_question.old_question = likert_na_question
+        expect(required_question).to be_valid
+      end
+    end
+
+    context "likert -> not likert" do
+      let!(:progress_question) { create :question, :progress }
+      it "is not valid" do
+        required_question.old_question = progress_question
+        expect(required_question).to_not be_valid
+      end
+    end
+  end
+
+  describe ".required" do
+    # calling the scope
     subject { described_class.required }
 
     before do
@@ -18,16 +44,16 @@ RSpec.describe Question, type: :model do
       optional_question
     end
 
-    it 'should contain required questions' do
+    it "should contain required questions" do
       expect(subject).to include(required_question)
     end
 
-    it 'should not contain optional questions' do
+    it "should not contain optional questions" do
       expect(subject).to_not include(optional_question)
     end
   end
 
-  describe '.not_required' do
+  describe ".not_required" do
     subject { described_class.not_required }
 
     before do
@@ -35,11 +61,11 @@ RSpec.describe Question, type: :model do
       optional_question
     end
 
-    it 'should not contain required questions' do
+    it "should not contain required questions" do
       expect(subject).to_not include(required_question)
     end
 
-    it 'should contain optional questions' do
+    it "should contain optional questions" do
       expect(subject).to include(optional_question)
     end
   end
