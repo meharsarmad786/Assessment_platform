@@ -42,7 +42,7 @@
               - else
                 \-
 
-      - unless question.why.nil?
+      - unless question.why_important.nil?
         .bg-white.rounded.mt-4.p-2.lg:p-5
           = render 'assessments/shared/results/why_this_is_important', question: question
 

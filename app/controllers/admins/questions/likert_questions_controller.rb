@@ -72,7 +72,7 @@ module Admins
         params
           .require(:question)
           .permit(
-            :response_type, :title, :number, :help, :important, :why,
+            :response_type, :title, :number, :help, :important, :why_important,
             :reverse_score, :has_comments, :required
           )
       end
