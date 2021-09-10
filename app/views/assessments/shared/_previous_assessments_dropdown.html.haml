@@ -1,0 +1,14 @@
+.relative{ 'data-controller': 'assessment-results', 'data-assessment-results-target': 'dropdownToggle' }
+  = button_tag class: "text-left w-36 sm:w-40 rounded-md border border-grey-5 px-4 py-2 bg-transparent hover:bg-gray-50",  'data-action': "click->assessment-results#openDropdown click@window->assessment-results#handleClick" do
+    .flex.justify-between.items-center
+      = @assessment.created_at.year
+      %div{ 'data-assessment-results-target': "downChevron" }
+        = render 'icons/chevron_down'
+      .hidden.my-auto{ 'data-assessment-results-target': "upChevron" }
+        = render 'icons/chevron_up'
+
+  .hidden.absolute.mt-2.w-full.rounded-md.shadow.bg-white.z-10{ 'data-assessment-results-target': "previousAssessementsDropdown" }
+    .py-1
+      - @completed_assessments.each do |assessment|
+        - options_styles = "dropdown-links #{@assessment.id == assessment.id ? 'active' : 'inactive'}"
+        = link_to assessment.created_at.year, send(path_helper, assessment.id), {class: options_styles }
