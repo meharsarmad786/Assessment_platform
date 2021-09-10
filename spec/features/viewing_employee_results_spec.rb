@@ -160,9 +160,11 @@ RSpec.describe 'Viewing employee results', type: :feature do
         # These live in our test Dato project.
         let(:resource_title) { 'TEST Dashboard - Business resource' }
         let(:resource_id) { '6402214' }
+        let(:why_important) { 'This is some text to explain why this is important' }
 
         before do
           employee_answer.question.update(resource_one: resource_id)
+          employee_answer.question.update(why_important: why_important)
           visit "/assessments/#{assessment.id}/employee_results"
         end
 
@@ -172,14 +174,23 @@ RSpec.describe 'Viewing employee results', type: :feature do
           click_on "Expand question #{section_number}.#{question_number} score"
           expect(page).to have_content resource_title
         end
+
+        it 'can view Why this is important text block', js: true do
+          expect(page).to have_content "Your employees are finished"
+          click_on "Expand section #{section_number} question scores"
+          click_on "Expand question #{section_number}.#{question_number} score"
+          expect(page).to have_content why_important
+        end
       end
 
       context 'if the organisation is a school', js: true do
         let(:resource_title) { 'TEST Dashboard - Education resource' }
         let(:resource_id) { '6402216' }
+        let(:why_important) { 'This is some text to explain why this is important' }
 
         before do
           employee_answer.question.update(resource_one: resource_id)
+          employee_answer.question.update(why_important: why_important)
           employee_answer.question.section.survey.update(organisation_type: :school)
           employee_answer.submission.assessment.organisation.update(
             organisation_type: :school,
@@ -198,6 +209,12 @@ RSpec.describe 'Viewing employee results', type: :feature do
           click_on "Expand section #{section_number} question scores"
           click_on "Expand question #{section_number}.#{question_number} score"
           expect(page).to have_content resource_title
+        end
+
+        it 'can view Why this is important text block' do
+          click_on "Expand section #{section_number} question scores"
+          click_on "Expand question #{section_number}.#{question_number} score"
+          expect(page).to have_content why_important
         end
       end
     end
