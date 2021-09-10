@@ -237,8 +237,8 @@ namespace :setup do
       "This is an area for growth here."
     ].freeze
 
-    # 1% chance of adding a comment
-    return unless rand(100).zero?
+    # 0.5% chance of adding a comment
+    return unless rand(200).zero?
 
     answer.comment = comments.sample
   end
