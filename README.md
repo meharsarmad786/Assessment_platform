@@ -113,5 +113,24 @@ heroku local
 ## Running tests
 
 ```
-bundle exec rspec
+bin/rspec
 ```
+
+## Committing
+
+This repo includes [overcommit](https://github.com/sds/overcommit), a tool for
+configuring git hooks. We use overcommit to run programmatic code checks like
+rubocop to save us time in the review & testing process.
+
+You can set up overcommit by running the following commands:
+
+```sh
+$ bundle install  # (if you haven't already) 
+$ bundle exec overcommit --install
+$ bundle exec overcommit --sign
+```
+
+You can configure overcommit using `.overcommit.yml`. If you or another
+developer changes it, you'll need to run `overcommit --sign` again
+after validating the changes (it's a security thing).
+
