@@ -79,6 +79,23 @@ RSpec.describe "When managing question mappings", type: :feature do
         expect(page).to_not have_content "Could not map this question to #{question_1.survey.name}: Question 0.#{Question.maximum(:number) + 1}"
         expect(page).to have_content "Question created"
       end
+
+      it "to a value that is invalid" do
+        visit admins_survey_path(survey)
+        click_link I18n.t("admins.surveys.show.new_likert_question")
+
+        # Fill mandatory fields
+        fill_in "question_title", with: "A new question title"
+        fill_in "question_help", with: "Some help text"
+
+        # Fill in Mapping fields with invalid data
+        select question_1.survey.name, from: "old_question_survey"
+        fill_in "old_question", with: "INVALID_QUESTION"
+        click_button "commit"
+
+        expect(page).to have_content "INVALID_QUESTION is not a valid question number"
+        expect(page).to_not have_content "Question created"
+      end
     end
 
     context "when updating a question" do
@@ -107,6 +124,20 @@ RSpec.describe "When managing question mappings", type: :feature do
 
         expect(page).to_not have_content "Could not map this question to #{question_1.survey.name}: Question 0.#{Question.maximum(:number) + 1}"
         expect(page).to have_content "Question updated"
+      end
+
+      it "to a value that is invalid" do
+        visit admins_survey_path(question_new.survey)
+
+        # Revisit the edit page to check the changes have been saved
+        within ".test-question" do
+          click_link "Edit"
+        end
+        fill_in "old_question", with: "INVALID_QUESTION"
+        click_button "commit"
+
+        expect(page).to have_content "INVALID_QUESTION is not a valid question number"
+        expect(page).to_not have_content "Question updated"
       end
     end
   end
