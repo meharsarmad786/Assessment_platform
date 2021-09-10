@@ -1,4 +1,4 @@
-require 'rails_helper'
+require "rails_helper"
 
 RSpec.describe "When managing question mappings", type: :feature do
   let(:admin) { create :admin, :previously_signed_in }
@@ -28,30 +28,30 @@ RSpec.describe "When managing question mappings", type: :feature do
     fill_in "question_help", with: "Some help text"
 
     # Fill in Mapping fields
-    select question_1.survey.name, from: "mapped_to_survey"
-    fill_in "mapped_to_question", with: question_1.number_as_text
+    select question_1.survey.name, from: "old_question_survey"
+    fill_in "old_question", with: question_1.number_as_text
     click_button "commit"
 
     # Visit edit page
-    within '.test-question' do
+    within ".test-question" do
       click_link "Edit"
     end
 
     # Check the mapping was saved
-    expect(page).to have_select('mapped_to_survey', selected: question_1.survey.name)
-    expect(page).to have_field('mapped_to_question', with: question_1.number_as_text)
+    expect(page).to have_select("old_question_survey", selected: question_1.survey.name)
+    expect(page).to have_field("old_question", with: question_1.number_as_text)
 
     # Change the Mapping
-    select question_2.survey.name, from: "mapped_to_survey"
-    fill_in "mapped_to_question", with: question_2.number_as_text
+    select question_2.survey.name, from: "old_question_survey"
+    fill_in "old_question", with: question_2.number_as_text
     click_button "commit"
 
     # Revisit the edit page to check the changes have been saved
-    within '.test-question' do
+    within ".test-question" do
       click_link "Edit"
     end
-    expect(page).to have_select('mapped_to_survey', selected: question_2.survey.name)
-    expect(page).to have_field('mapped_to_question', with: question_2.number_as_text)
+    expect(page).to have_select("old_question_survey", selected: question_2.survey.name)
+    expect(page).to have_field("old_question", with: question_2.number_as_text)
   end
 
   context "cannot map" do
@@ -65,15 +65,15 @@ RSpec.describe "When managing question mappings", type: :feature do
         fill_in "question_help", with: "Some help text"
 
         # Fill in Mapping fields with invalid data
-        select question_1.survey.name, from: "mapped_to_survey"
-        fill_in "mapped_to_question", with: "0.#{Question.maximum(:number) + 1}"
+        select question_1.survey.name, from: "old_question_survey"
+        fill_in "old_question", with: "0.#{Question.maximum(:number) + 1}"
         click_button "commit"
 
         expect(page).to have_content "Could not map this question to #{question_1.survey.name}: Question 0.#{Question.maximum(:number) + 1}"
         expect(page).to_not have_content "Question created"
 
         # Fill in Mapping fields valid data
-        fill_in "mapped_to_question", with: question_1.number_as_text
+        fill_in "old_question", with: question_1.number_as_text
         click_button "commit"
 
         expect(page).to_not have_content "Could not map this question to #{question_1.survey.name}: Question 0.#{Question.maximum(:number) + 1}"
@@ -85,24 +85,24 @@ RSpec.describe "When managing question mappings", type: :feature do
       let!(:question_new) { create :question, :likert }
 
       before do
-        question_new.update!(mapped_to: question_1)
+        question_new.update!(old_question: question_1)
       end
 
       it "to one that does not exist" do
         visit admins_survey_path(question_new.survey)
 
         # Revisit the edit page to check the changes have been saved
-        within '.test-question' do
+        within ".test-question" do
           click_link "Edit"
         end
-        fill_in "mapped_to_question", with: "0.#{Question.maximum(:number) + 1}"
+        fill_in "old_question", with: "0.#{Question.maximum(:number) + 1}"
         click_button "commit"
 
         expect(page).to have_content "Could not map this question to #{question_1.survey.name}: Question 0.#{Question.maximum(:number) + 1}"
         expect(page).to_not have_content "Question updated"
 
         # Fill in Mapping fields
-        fill_in "mapped_to_question", with: question_1.number_as_text
+        fill_in "old_question", with: question_1.number_as_text
         click_button "commit"
 
         expect(page).to_not have_content "Could not map this question to #{question_1.survey.name}: Question 0.#{Question.maximum(:number) + 1}"

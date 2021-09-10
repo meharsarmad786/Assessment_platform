@@ -11,7 +11,6 @@
 # It's strongly recommended that you check this file into your version control system.
 
 ActiveRecord::Schema.define(version: 2021_09_08_085623) do
-
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -273,8 +272,8 @@ ActiveRecord::Schema.define(version: 2021_09_08_085623) do
     t.boolean "required", default: true, null: false
     t.integer "parent_question_id"
     t.boolean "has_comments", default: false, null: false
-    t.bigint "mapped_to_id"
-    t.index ["mapped_to_id"], name: "index_questions_on_mapped_to_id"
+    t.bigint "old_question_id"
+    t.index ["old_question_id"], name: "index_questions_on_old_question_id"
     t.index ["section_id"], name: "index_questions_on_section_id"
   end
 
@@ -402,7 +401,7 @@ ActiveRecord::Schema.define(version: 2021_09_08_085623) do
   add_foreign_key "locations", "assessments"
   add_foreign_key "locations", "users", column: "representative_id"
   add_foreign_key "organisations", "users", column: "owner_id"
-  add_foreign_key "questions", "questions", column: "mapped_to_id"
+  add_foreign_key "questions", "questions", column: "old_question_id"
   add_foreign_key "questions", "sections"
   add_foreign_key "recommendations", "questions"
   add_foreign_key "sections", "surveys"
