@@ -40,11 +40,11 @@
 
     .block.xl:flex.xl:justify-between
       -# Why this is important
-      .bg-white.rounded.mt-4.p-2.lg:p-5.lg:block{class: 'lg:w-2/5'}
+      .bg-white.rounded.mt-4.p-2.xl:p-5{class: 'xl:w-2/5'}
         = render 'assessments/shared/results/why_this_is_important', question: question
 
       -# Demographics
-      .bg-white.mt-4.p-2.lg:p-5{class: 'lg:w-7/12'}
+      .bg-white.mt-4.p-2.xl:p-5{class: 'xl:w-7/12'}
         = render 'assessments/shared/results/demographics_breakdown', question: question
 
     - if question.recommendations.any?
