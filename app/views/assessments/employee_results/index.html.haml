@@ -16,6 +16,11 @@
     .text-base.md:text-3xl.mb-0.md:my-16 No results matching those filters.
   - else
     .my-4.md:my-6.results.bg-white.-mx-3.md:mx-0.md:px-8.md:py-4
+      .flex.justify-between.p-4.md:p-0
+        .text-2xl.font-semibold
+          Full Report
+        = render 'previous_assessments_dropdown'
+
       - @sections.each do |section|
         = render 'section', section: section
 

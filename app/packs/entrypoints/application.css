@@ -16,6 +16,7 @@
 @import '../stylesheets/_tooltip.css';
 @import '../stylesheets/_resources.css';
 @import '../stylesheets/_recommendations.css';
+@import '../stylesheets/_dropdown.css';
 
 @import "tailwindcss/components";
 @import "tailwindcss/utilities";
