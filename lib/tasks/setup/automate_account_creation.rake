@@ -89,8 +89,7 @@ namespace :setup do
 
     location = assessment.locations.find_by! name: ENV["LOCATION"]
 
-    ActiveRecord::Base.transaction do 
-
+    ActiveRecord::Base.transaction do
       email_domain = organisation.permitted_domains_array.first
       # To avoid clashes with employee emails when running this more than once
       # for the same business
@@ -132,6 +131,8 @@ namespace :setup do
             answer = answer_question!(submission, question)
             next unless answer
 
+            randomly_comment_on! answer
+
             answer.save!
 
             # If the question has child questions, we need to decide whether to
@@ -146,7 +147,10 @@ namespace :setup do
               # Child questions are all optional so only a 50:50 chance we'll
               # answer any. That's probably fine
               answer = answer_question!(submission, child_question)
-              answer&.save!
+              next unless answer
+
+              randomly_comment_on! answer
+              answer.save!
             end
           end
         end
@@ -217,5 +221,22 @@ namespace :setup do
       answer.answer_value = LikertNaValue.create!(chosen_option: rand(6))
     end
     answer
+  end
+
+  def randomly_comment_on!(answer)
+    comments = [
+      "This is important to me.",
+      "Not happy in this area.",
+      "Really key topic for me.",
+      "I'd love to see more focus on this.",
+      "Such an important question to ask.",
+      "This area needs focus here I feel.",
+      "This is an area for growth here."
+    ].freeze
+
+    # 1% chance of adding a comment
+    return unless rand(100).zero?
+
+    answer.comment = comments.sample
   end
 end
