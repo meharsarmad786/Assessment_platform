@@ -4,6 +4,4 @@ class LikertValue < AnswerValue
   # this organisation", strongly agree would be really bad.
   enum chosen_option: { strongly_disagree: 0, disagree: 1, neutral: 2, agree: 3, strongly_agree: 4 }
   validates_presence_of :chosen_option
-
-  # TODO: These will have free text comments too.
 end
