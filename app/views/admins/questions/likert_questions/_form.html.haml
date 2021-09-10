@@ -45,4 +45,15 @@
     = f.check_box :has_comments
     Has comments
 
+- if @question.likert? && @surveys.any?
+  .field
+    = label_tag :mapped_to_survey, class: 'form-label' do
+      Mapped to survey
+      = select_tag "mapped_to_survey", options_from_collection_for_select(@surveys, :id, :name, @mapped_to_survey_id), include_blank: true
+
+  .field
+    = label_tag :mapped_to_question, class: 'form-label' do
+      Mapped to question
+      = text_field_tag 'mapped_to_question', @mapped_to_question, class: 'form-field'
+
 = render 'admins/questions/shared/actions', f: f

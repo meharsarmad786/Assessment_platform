@@ -3,7 +3,8 @@
 module Admins
   module Questions
     class LikertQuestionsController < Admins::BaseController
-      before_action :load_section, :load_survey, :load_response_types_for_select
+      before_action :load_section, :load_survey, :load_response_types_for_select,
+        :find_previous_surveys, :store_question_mapping_params
       include Admins::HasParentQuestion
 
       def new
@@ -26,6 +27,12 @@ module Admins
 
       def edit
         @question = @section.questions.find params[:id]
+
+        # Format the data for the Question mapping fields
+        if @question.mapped_to
+          @mapped_to_survey_id = @question.mapped_to.survey.id
+          @mapped_to_question = @question.mapped_to.number_as_text
+        end
       end
 
       def create
@@ -39,6 +46,22 @@ module Admins
           @question.parent_question = parent_question
         end
 
+        # TODO: At the moment we don't alert the user if they only add one
+        # of the mapping params. If the admins start doing that we should
+        # show them a flash.
+        if mapping_params_provided?
+          unless mapping_params_valid?
+            invalid_mapping_number_error!
+            render :new
+            return
+          end
+          unless assign_question_mapping!
+            show_mapping_error!
+            render :new
+            return
+          end
+        end
+
         if @question.save
           flash[:notice] = t(".created")
           redirect_to admins_survey_path(@survey, anchor: "section-#{@section.id}")
@@ -49,8 +72,25 @@ module Admins
 
       def update
         @question = @section.questions.find params[:id]
+        @question.assign_attributes question_params
 
-        if @question.update(question_params)
+        # TODO: At the moment we don't alert the user if they only add one
+        # of the mapping params. If the admins start doing that we should
+        # show them a flash.
+        if mapping_params_provided?
+          unless mapping_params_valid?
+            invalid_mapping_number_error!
+            render :edit
+            return
+          end
+          unless assign_question_mapping!
+            show_mapping_error!
+            render :edit
+            return
+          end
+        end
+
+        if @question.save
           flash[:notice] = t(".updated")
           redirect_to admins_survey_path(@survey, anchor: "section-#{@section.id}")
         else
@@ -84,6 +124,52 @@ module Admins
           .slice("likert", "likert_na")
           .to_a
           .map { |name, _| [I18n.t("question.response_types.#{name}"), name] }
+      end
+
+      def find_previous_surveys
+        @surveys = Survey.where('created_at < ?', @survey.created_at)
+          .where(
+            respondent_type: @survey.respondent_type,
+            organisation_type: @survey.organisation_type,
+            draft: false,
+          )
+      end
+
+      def assign_question_mapping!
+        section_num, question_num = *params[:mapped_to_question].split('.')
+        mapped_to = Question.joins(section: :survey)
+          .find_by(
+            "surveys.id = ? AND sections.number = ? AND questions.number = ?",
+            params[:mapped_to_survey], section_num, question_num
+          )
+
+        @question.mapped_to = mapped_to
+      end
+
+      def mapping_params_provided?
+        [:mapped_to_survey, :mapped_to_question].all? {|k| params[k].present?}
+      end
+
+      def mapping_params_valid?
+        params[:mapped_to_question] =~ /\d+.\d+/
+      end
+
+      def show_mapping_error!
+        survey_name = Survey.find(params[:mapped_to_survey]).name
+        flash.now[:alert] = "Could not map this question to #{survey_name}: Question #{params[:mapped_to_question]}"
+      end
+
+      def invalid_mapping_number_error!
+        flash.now[:alert] = "#{params[:mapped_to_question]} is not a valid question number"
+      end
+
+      def store_question_mapping_params
+        @mapped_to_survey_id = params[:mapped_to_survey]
+        @mapped_to_question = params[:mapped_to_question]
+      end
+
+      def is_integer?(string)
+        string.to_i.to_s == string
       end
     end
   end

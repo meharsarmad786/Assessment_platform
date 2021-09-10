@@ -1,0 +1,113 @@
+require 'rails_helper'
+
+RSpec.describe "When managing question mappings", type: :feature do
+  let(:admin) { create :admin, :previously_signed_in }
+  let!(:question_1) { create :question, :likert }
+  let!(:question_2) { create :question, :likert }
+  let!(:section) { create :section, :business_employee }
+  let(:survey) { section.survey }
+
+  before do
+    admin_sign_in_and_otp admin
+    question_1.section.survey.update!(
+      created_at: 1.year.ago,
+      draft: false
+    )
+    question_2.section.survey.update!(
+      created_at: 1.year.ago,
+      draft: false
+    )
+  end
+
+  it "can create and update a likert question mapping" do
+    visit admins_survey_path(survey)
+    click_link I18n.t("admins.surveys.show.new_likert_question")
+
+    # Fill mandatory fields
+    fill_in "question_title", with: "A new question title"
+    fill_in "question_help", with: "Some help text"
+
+    # Fill in Mapping fields
+    select question_1.survey.name, from: "mapped_to_survey"
+    fill_in "mapped_to_question", with: question_1.number_as_text
+    click_button "commit"
+
+    # Visit edit page
+    within '.test-question' do
+      click_link "Edit"
+    end
+
+    # Check the mapping was saved
+    expect(page).to have_select('mapped_to_survey', selected: question_1.survey.name)
+    expect(page).to have_field('mapped_to_question', with: question_1.number_as_text)
+
+    # Change the Mapping
+    select question_2.survey.name, from: "mapped_to_survey"
+    fill_in "mapped_to_question", with: question_2.number_as_text
+    click_button "commit"
+
+    # Revisit the edit page to check the changes have been saved
+    within '.test-question' do
+      click_link "Edit"
+    end
+    expect(page).to have_select('mapped_to_survey', selected: question_2.survey.name)
+    expect(page).to have_field('mapped_to_question', with: question_2.number_as_text)
+  end
+
+  context "cannot map" do
+    context "when creating a question" do
+      it "to one that does not exist" do
+        visit admins_survey_path(survey)
+        click_link I18n.t("admins.surveys.show.new_likert_question")
+
+        # Fill mandatory fields
+        fill_in "question_title", with: "A new question title"
+        fill_in "question_help", with: "Some help text"
+
+        # Fill in Mapping fields with invalid data
+        select question_1.survey.name, from: "mapped_to_survey"
+        fill_in "mapped_to_question", with: "0.#{Question.maximum(:number) + 1}"
+        click_button "commit"
+
+        expect(page).to have_content "Could not map this question to #{question_1.survey.name}: Question 0.#{Question.maximum(:number) + 1}"
+        expect(page).to_not have_content "Question created"
+
+        # Fill in Mapping fields valid data
+        fill_in "mapped_to_question", with: question_1.number_as_text
+        click_button "commit"
+
+        expect(page).to_not have_content "Could not map this question to #{question_1.survey.name}: Question 0.#{Question.maximum(:number) + 1}"
+        expect(page).to have_content "Question created"
+      end
+    end
+
+    context "when updating a question" do
+      let!(:question_new) { create :question, :likert }
+
+      before do
+        question_new.update!(mapped_to: question_1)
+      end
+
+      it "to one that does not exist" do
+        visit admins_survey_path(question_new.survey)
+
+        # Revisit the edit page to check the changes have been saved
+        within '.test-question' do
+          click_link "Edit"
+        end
+        fill_in "mapped_to_question", with: "0.#{Question.maximum(:number) + 1}"
+        click_button "commit"
+
+        expect(page).to have_content "Could not map this question to #{question_1.survey.name}: Question 0.#{Question.maximum(:number) + 1}"
+        expect(page).to_not have_content "Question updated"
+
+        # Fill in Mapping fields
+        fill_in "mapped_to_question", with: question_1.number_as_text
+        click_button "commit"
+
+        expect(page).to_not have_content "Could not map this question to #{question_1.survey.name}: Question 0.#{Question.maximum(:number) + 1}"
+        expect(page).to have_content "Question updated"
+      end
+    end
+  end
+end
