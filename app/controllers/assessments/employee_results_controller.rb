@@ -141,12 +141,9 @@ class Assessments::EmployeeResultsController < ApplicationController
   def find_completed_assessments!
     @completed_assessments = @organisation.assessments
       .joins(:assessment_transitions)
-      .where(assessment_transitions: {
-        most_recent: true,
-        to_state: 'employee_assessment_processed'
-      })
+      .where(assessment_transitions: { to_state: 'employee_assessment_processed' })
       .order(:created_at)
-    end
+  end
 
   def silence_logs
     logger.debug 'Supressing noisy SQL logs...'
