@@ -100,10 +100,9 @@ namespace :setup do
         # 1. Creating a new in-progress submission for an employee
         # 2. Filling out all the questions. This is harder than it sounds, with
         #    unfolding optional questions particularly tricksy.
-        # 3. Adding some random comments (TBC)
-        # 4. Answering the demographic questions (again, paying careful attention
+        # 3. Answering the demographic questions (again, paying careful attention
         #    to not giving invalid answers to unfolding demographics)
-        # 5. Marking the submission as complete.
+        # 4. Marking the submission as complete.
 
         employee_email = "#{ENV["EMAIL_PREFIX"]}+#{timestamp}#{iteration}@#{email_domain}"
 
@@ -161,11 +160,15 @@ namespace :setup do
 
         demographics = EmployeeAssessment.demographics_by_version "v2"
         demographics.each do |demographic, options|
+          # Skip optional demographics if we didn't answer in a way that means
+          # we'd be shown them
           next if ["disability_declared", "identifies_disability_as"].include?(demographic) && !answer_disability_related_demographics
           next if demographic == "single_parent" && !answer_single_parent_demographic
+
           # Pick a random answer
           option = options.keys.sample
           employee_assessment[demographic] = option
+
           # If we've answered in a way that unfolds another demographic question,
           # save that so when we get to it we will answer it. This relies on
           # EmployeeAssessment#v2 returning demographics in the order they are
