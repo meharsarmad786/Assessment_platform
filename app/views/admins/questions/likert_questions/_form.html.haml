@@ -49,7 +49,7 @@
   .field
     = label_tag :old_question_survey, class: 'form-label' do
       Mapped to survey
-      = select_tag "old_question_survey", options_from_collection_for_select(@surveys, :id, :name, @old_question_survey&.id), include_blank: true
+      = select_tag "old_question_survey", options_from_collection_for_select(@surveys, :id, :name, @old_question_survey&.id), include_blank: true, class: 'form-field'
 
   .field
     = label_tag :old_question, class: 'form-label' do

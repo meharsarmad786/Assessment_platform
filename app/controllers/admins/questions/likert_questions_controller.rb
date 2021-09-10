@@ -89,6 +89,8 @@ module Admins
             render :edit
             return
           end
+        else
+          @question.old_question = nil
         end
 
         if @question.save

@@ -19,7 +19,7 @@ RSpec.describe "When managing question mappings", type: :feature do
     )
   end
 
-  it "can create and update a likert question mapping" do
+  it "can create, update and remove a likert question mapping" do
     visit admins_survey_path(survey)
     click_link I18n.t("admins.surveys.show.new_likert_question")
 
@@ -52,6 +52,18 @@ RSpec.describe "When managing question mappings", type: :feature do
     end
     expect(page).to have_select("old_question_survey", selected: question_2.survey.name)
     expect(page).to have_field("old_question", with: question_2.number_as_text)
+
+    # Nil the mapping
+    select question_2.survey.name, from: "old_question_survey"
+    fill_in "old_question", with: ""
+    click_button "commit"
+
+    # Revisit the edit page to check the changes have been saved
+    within ".test-question" do
+      click_link "Edit"
+    end
+    expect(page).to_not have_select("old_question_survey", selected: question_2.survey.name)
+    expect(page).to_not have_field("old_question", with: question_2.number_as_text)
   end
 
   context "cannot map" do
