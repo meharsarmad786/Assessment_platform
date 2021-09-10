@@ -20,24 +20,29 @@ def close_assessment!
   end
 end
 
+# Completes the self assessment for a org.
+# Takes an organisation, an assessment, a self-assessment answer.
+def complete_self_assessment(org, assessment, rep_answer)
+    # Tie the assessment to the right surveys
+    assessment.representative_survey = rep_answer.question.section.survey
+    rep_answer.submission.result.update!(user: org.owner)
+
+    # The user must be the organisation owner for that assessment.
+    assessment.update!(organisation: org)
+
+    # The assessment is in the employee assessment state
+    assessment.transition_to! :setting_up
+    assessment.transition_to! :self_assessment_launched
+    rep_answer.submission.update!(submitted_at: Time.now)
+    assessment.transition_to! :self_assessment_closed
+    assessment.transition_to! :employee_assessment_launched
+end
+
 # Creates a completed assessment
 # Takes an organisation, an assessment, a self-assessment answer and a
 # employee answer.
 def complete_assessment(org, assessment, rep_answer, empl_answer)
-  # Tie the assessment to the right surveys
-  assessment.representative_survey = rep_answer.question.section.survey
-  rep_answer.submission.result.update!(user: org.owner)
-
-  # The user must be the organisation owner for that assessment.
-  assessment.update!(organisation: org)
-
-  # The assessment is in the employee assessment state
-  assessment.transition_to! :setting_up
-  assessment.transition_to! :self_assessment_launched
-  rep_answer.submission.update!(submitted_at: Time.now)
-  assessment.transition_to! :self_assessment_closed
-  assessment.transition_to! :employee_assessment_launched
-
+  complete_self_assessment(org, assessment, rep_answer)
   # Pair the self assessment answer with the employee answer.
   # (Representative questions have corresponding employee assessment questions)
   empl_answer.question.update!(number: rep_answer.question.number)
