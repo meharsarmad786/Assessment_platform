@@ -1,0 +1,24 @@
+inherit_gem:
+  rubocop-shopify: rubocop.yml
+
+# Ruby 3 is gonna make this default anyway...in the mean time magic comments
+# are not our jam.
+Style/FrozenStringLiteralComment:
+  Enabled: false
+
+# Not really a fan of trailing commas, sorry Shopify.
+Style/TrailingCommaInHashLiteral:
+  Enabled: false
+
+# Ditto above
+Style/TrailingCommaInArrayLiteral:
+  Enabled: false
+
+# But Ruby is beautiful without them!
+Style/MethodCallWithArgsParentheses:
+  Enabled: false
+
+# The way rubocop autocorrects this is v. ugly; a hard line break and no
+# indentation.
+Layout/LineLength:
+  Enabled: false
