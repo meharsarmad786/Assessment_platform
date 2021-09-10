@@ -95,6 +95,7 @@ RSpec.describe "When managing question mappings", type: :feature do
 
         expect(page).to have_content "INVALID_QUESTION is not a valid question number"
         expect(page).to_not have_content "Question created"
+        expect(page).to have_select("old_question_survey", selected: question_1.survey.name)
       end
     end
 
@@ -138,6 +139,7 @@ RSpec.describe "When managing question mappings", type: :feature do
 
         expect(page).to have_content "INVALID_QUESTION is not a valid question number"
         expect(page).to_not have_content "Question updated"
+        expect(page).to have_select("old_question_survey", selected: question_1.survey.name)
       end
     end
   end

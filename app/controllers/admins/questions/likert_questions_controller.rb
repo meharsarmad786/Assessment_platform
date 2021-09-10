@@ -165,7 +165,9 @@ module Admins
       end
 
       def store_question_mapping_params
-        @old_question_survey_id = params[:old_question_survey]
+        if params[:old_question_survey].present?
+          @old_question_survey = Survey.find(params[:old_question_survey])
+        end
         @old_question = params[:old_question]
       end
     end
