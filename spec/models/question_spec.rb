@@ -33,6 +33,21 @@ RSpec.describe Question, type: :model do
         expect(required_question).to_not be_valid
       end
     end
+
+    context "cannot map two question in a survey to the same old question" do
+      let!(:old_question) { create :question, :likert }
+      let!(:associated_question) { create :question, :likert, old_question: old_question }
+      let!(:new_question) { create :question, :likert }
+
+      before do
+        new_question.section.update!(survey_id: associated_question.section.survey_id)
+      end
+
+      it "is not valid" do
+        new_question.old_question = old_question
+        expect(new_question).to_not be_valid
+      end
+    end
   end
 
   describe ".required" do

@@ -6,11 +6,13 @@ class Question < ApplicationRecord
   belongs_to :parent_question, class_name: "Question", optional: true
   has_many :child_questions, class_name: "Question", foreign_key: "parent_question_id"
   has_many :recommendations, dependent: :destroy
-  enum response_type: { likert: 0, progress: 1, tick: 2, likert_na: 3 }
   belongs_to :old_question, class_name: "Question", optional: true
+
+  enum response_type: { likert: 0, progress: 1, tick: 2, likert_na: 3 }
 
   validates :title, :number, presence: true
   validates_uniqueness_of :number, scope: [:section, :parent_question]
+  validate :old_question_unique_in_this_survey
   validate :mapped_to_question_of_same_type
 
   # Tickbox questions must have a set of options
@@ -26,6 +28,23 @@ class Question < ApplicationRecord
   def mapped_to_question_of_same_type
     if old_question.present? && !(old_question.likert? || old_question.likert_na?)
       errors.add(:old_question, "must match the question's response type")
+    end
+  end
+
+  # Within the scope of a survey, only one question has a
+  # particular old_question.
+  def old_question_unique_in_this_survey
+    if old_question.present?
+      not_unique = Question.joins(:section)
+        .where(
+          old_question_id: old_question.id,
+          section: { survey_id: survey.id }
+        )
+        .where.not(id: id)
+        .any?
+      if not_unique
+        errors.add(:old_question, "has already been associated with another question in this survey")
+      end
     end
   end
 
