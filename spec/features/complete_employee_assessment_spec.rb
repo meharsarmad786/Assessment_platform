@@ -214,7 +214,6 @@ RSpec.describe "Completing the Employee Assessment" do
                 choose "employee_assessment_sexuality_none"
                 choose "employee_assessment_ethnic_group_indigenous"
                 choose "employee_assessment_disability_no"
-                choose "employee_assessment_identifies_disability_as_physical"
                 choose "employee_assessment_religion_sikh"
                 choose "employee_assessment_parental_status_parent_or_guardian"
                 choose "employee_assessment_single_parent_yes"
