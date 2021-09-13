@@ -1,0 +1,11 @@
+.dropdown-links {
+  @apply block mx-1 px-4 py-2;
+
+  &.active {
+    @apply text-blue-highlighted-copy bg-blue-highlight;
+  }
+
+  &.inactive {
+    @apply hover:bg-gray-50;
+  }
+}

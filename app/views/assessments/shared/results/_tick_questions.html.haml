@@ -48,5 +48,8 @@
                     - else
                       \-
 
+    .bg-white.rounded.mt-4.p-2.lg:p-5
+      = render 'assessments/shared/results/why_this_is_important', question: question
+
     - if question.recommendations.any?
       = render 'recommendations', recommendations: @recommendations_for[question.id]

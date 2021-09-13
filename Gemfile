@@ -1,137 +1,144 @@
-source 'https://rubygems.org'
+source "https://rubygems.org"
 git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
-ruby '~> 2.7.0'
+ruby "~> 2.7.0"
 
-# Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem 'rails', '~> 6.1.3'
+# Bundle edge Rails instead: gem "rails", github: "rails/rails"
+gem "rails", "~> 6.1.3"
 # Use postgresql as the database for Active Record
-gem 'pg', '>= 0.18', '< 2.0'
+gem "pg", ">= 0.18", "< 2.0"
 # Use Puma as the app server
-gem 'puma', '~> 5.3'
+gem "puma", "~> 5.3"
 # Use SCSS for stylesheets
-gem 'sass-rails', '>= 6'
+gem "sass-rails", ">= 6"
 # Transpile app-like JavaScript. Read more: https://github.com/rails/webpacker
-gem 'webpacker', '~> 6.0.0.beta.7'
+gem "webpacker", "~> 6.0.0.beta.7"
 # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
-gem 'jbuilder', '~> 2.10'
+gem "jbuilder", "~> 2.10"
 # Use Redis adapter to run Action Cable in production
-gem 'redis', '~> 4.0'
+gem "redis", "~> 4.0"
 # Use Active Model has_secure_password
-# gem 'bcrypt', '~> 3.1.7'
+# gem "bcrypt", "~> 3.1.7"
 
 # Use Active Storage variant
-# gem 'image_processing', '~> 1.2'
+# gem "image_processing", "~> 1.2"
 
 # State machine for assessments
-gem 'statesman', '~> 8.0.3'
+gem "statesman", "~> 8.0.3"
 
 # SideKiq
-gem 'sidekiq', '~> 6.1'
+gem "sidekiq", "~> 6.1"
 
 gem "haml-rails", "~> 2.0"
 # For rendering markdown
-gem 'redcarpet'
+gem "redcarpet"
 
-gem 'devise'
+gem "devise"
 # For inviting reps to complete Self-Assessments
-gem 'devise_invitable', '~> 2.0.0'
+gem "devise_invitable", "~> 2.0.0"
 # 2FA for admins & reps
-gem 'rotp'
-gem 'rqrcode'
+gem "rotp"
+gem "rqrcode"
 
 # For styling SVGs with CSS
-gem 'inline_svg'
+gem "inline_svg"
 
 # GraphQL client, for DatoCMS
-gem 'graphlient'
+gem "graphlient"
 
 # Reduces boot times through caching; required in config/boot.rb
-gem 'bootsnap', '>= 1.4.2', require: false
+gem "bootsnap", ">= 1.4.2", require: false
 
 # For protecting the staging environment
-gem 'balrog'
+gem "balrog"
 
 # Sending emails
-gem 'postmark-rails'
+gem "postmark-rails"
 
 # Making magic (links)
-gem 'jwt'
+gem "jwt"
 
 # Report errors
-gem 'rollbar'
+gem "rollbar"
 
 # rack-mini-profiler dependencies...
-gem 'memory_profiler'
-gem 'flamegraph'
-gem 'stackprof'
+gem "memory_profiler"
+gem "flamegraph"
+gem "stackprof"
 # ...and the profiler
-gem 'rack-mini-profiler'
+gem "rack-mini-profiler"
 
-# A lil' better than the default cookie store for a few reasons.
-gem 'activerecord-session_store'
+# A lil" better than the default cookie store for a few reasons.
+gem "activerecord-session_store"
 
 # Supress logs & exception reporting for Edgescan automated security scans
-gem 'scan-suppressing-logger'
+gem "scan-suppressing-logger"
 
 # Stripe for payments
-gem 'stripe'
+gem "stripe"
 
 # For chatting to customers
-gem 'intercom-rails'
+gem "intercom-rails"
 
 # Test password strength.
-gem 'devise_zxcvbn'
+gem "devise_zxcvbn"
 
 # For Pagination
-gem 'kaminari'
+gem "kaminari"
 
 # Hotwire
-gem 'hotwire-rails'
+gem "hotwire-rails"
 
 group :development, :test do
-  # Call 'byebug' anywhere in the code to stop execution and get a debugger console
-  gem 'byebug', platforms: [:mri, :mingw, :x64_mingw]
-  gem 'rspec-rails'
+  # Call "byebug" anywhere in the code to stop execution and get a debugger console
+  gem "byebug", platforms: [:mri, :mingw, :x64_mingw]
+  gem "rspec-rails"
   # Parallel tests
-  gem 'knapsack_pro'
-  gem 'guard'
-  gem 'guard-rspec'
-  gem 'spring-commands-rspec'
+  gem "knapsack_pro"
+  gem "guard"
+  gem "guard-rspec"
+  gem "spring-commands-rspec"
+
+  # Check code for syntax
+  gem "rubocop", require: false
+  # Adopt the Shopify style guide <https://shopify.github.io/ruby-style-guide/>
+  gem "rubocop-shopify", require: false
+  # Use overcommit to run rubocop as a git-hook
+  gem "overcommit", require: false
 end
 
 group :development do
-  # Access an interactive console on exception pages or by calling 'console' anywhere in the code.
-  gem 'web-console', '>= 3.3.0'
-  gem 'listen'
+  # Access an interactive console on exception pages or by calling "console" anywhere in the code.
+  gem "web-console", ">= 3.3.0"
+  gem "listen"
   # Spring speeds up development by keeping your application running in the background. Read more: https://github.com/rails/spring
-  gem 'spring'
-  gem 'spring-watcher-listen', '~> 2.0.0'
+  gem "spring"
+  gem "spring-watcher-listen", "~> 2.0.0"
   # For generating favicons from config generated at realfavicongenerator.net
-  gem 'rails_real_favicon'
+  gem "rails_real_favicon"
 end
 
 group :test do
   # For feature tests
-  gem 'capybara'
-  gem 'selenium-webdriver'
+  gem "capybara"
+  gem "selenium-webdriver"
   # Automatically open HTML saved with `save_and_open_page`
-  gem 'launchy'
+  gem "launchy"
   # Code coverage reporting to codecov.io
-  gem 'codecov', require: false
-  gem 'factory_bot_rails'
-  gem 'ffaker'
+  gem "codecov", require: false
+  gem "factory_bot_rails"
+  gem "ffaker"
   # For nicer email matchers than accessing ActionMailer by hand
-  gem 'email_spec'
+  gem "email_spec"
   # For visual testing
-  gem 'percy-capybara'
+  gem "percy-capybara"
   # For communicating with our memcache server to cache DatoCMS calls
-  gem 'dalli'
+  gem "dalli"
 end
 
 group :production do
   # APM and DB monitoring
-  gem 'scout_apm'
+  gem "scout_apm"
 
   # Timeout slow requests. Require rack/timeout/base so we can insert it
   # ourselves in config/initializers/rack_timeout.rb
@@ -139,4 +146,4 @@ group :production do
 end
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
-gem 'tzinfo-data', platforms: [:mingw, :mswin, :x64_mingw, :jruby]
+gem "tzinfo-data", platforms: [:mingw, :mswin, :x64_mingw, :jruby]

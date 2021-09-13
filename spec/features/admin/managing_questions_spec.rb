@@ -102,13 +102,13 @@ RSpec.describe "When managing questions", type: :feature do
 
       title = "A new question title"
       help = "Some help text"
-      why = "Some explanation for the important question"
+      why_important = "Some explanation for the important question"
 
       # Miss out the options
       fill_in "question_title", with: title
       fill_in "question_help", with: help
       check "question_important"
-      find('trix-editor#question_why').click.set(why)
+      find('trix-editor#question_why_important').click.set(why_important)
 
       click_button "commit"
 
@@ -119,7 +119,7 @@ RSpec.describe "When managing questions", type: :feature do
       within '.test-question' do
         click_link "Edit"
       end
-      expect(page).to have_text(why)
+      expect(page).to have_text(why_important)
       check "question_reverse_score"
       click_button "commit"
       expect(page).to have_text I18n.t("admins.questions.likert_questions.update.updated")

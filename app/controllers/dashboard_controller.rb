@@ -1,7 +1,5 @@
 class DashboardController < ApplicationController
   def show
-    @show_renew_membership_banner = current_user && current_user.owner_of
-
     # sections for sample
     most_recent_survey = Survey.representative.business.order(created_at: :desc).first
     unless most_recent_survey
