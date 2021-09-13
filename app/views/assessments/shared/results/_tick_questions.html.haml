@@ -15,11 +15,10 @@
         .text-xs.md:text-base.md:mr-8.text-grey-cta
           = question.title
 
-
     .hidden.overflow-x-auto.mx-2.md:mx-8.pb-4{ data: { target: 'results.questionDetails', question_number: question.number_as_text }}
       .bg-white.rounded.mt-4.p-2.lg:p-5
         .p-1.lg:p-3.flex.flex-col{"data-controller" => "tabs", "data-tabs-active-tab" => "border-b-2 border-grey-cta text-grey-cta font-semibold pb-3"}
-          %ul.flex-none.border-b.border-grey-5.text-grey-1.flex.justify-between.md:text-sm.text-xs.px-4.md:px-8
+          %ul.flex-none.border-b.border-grey-5.text-grey-1.flex.justify-between.xl:justify-start.md:text-sm.text-xs.px-4.md:px-8
             %li.cursor-pointer.mb-3.lg:mr-10{"data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
               %a.pb-3 Why this is important
             %li.cursor-pointer.mb-3.lg:mr-10{"data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
@@ -35,7 +34,7 @@
             - else
               .my-3.md:my-4.lg:my-6.mx-6.pb-6 There are no comments for this question.
           .hidden{"data-tabs-target" => "panel"}
-            .mt-4.flex.flex-col.items-start.mx-2.md:mx-6
+            .mt-4.flex.flex-col.mx-2.md:mx-6
               - question.options.each_with_index do |option, index|
                 .bg-grey-main-bg.px-4.py-3.flex.my-1{id: "test-question-#{question.id}-option-#{index}"}
                   .w-28.sm:w-48.lg:w-96.mr-5.font-semibold.mr-4.flex-none.text-sm= option
@@ -47,9 +46,6 @@
                       %span.text-xs>< %
                     - else
                       \-
-
-    .bg-white.rounded.mt-4.p-2.lg:p-5
-      = render 'assessments/shared/results/why_this_is_important', question: question
 
     - if question.recommendations.any?
       = render 'recommendations', recommendations: @recommendations_for[question.id]
