@@ -30,11 +30,11 @@ export default class extends Controller {
   }
 
   get activeIndex() {
-    return parseInt(this.data.get('activeIndex') || 0)
+    return parseInt(this.data.get('active-index') || 0)
   }
 
   set activeIndex(value) {
-    this.data.set('activeIndex', value)
+    this.data.set('active-index', value)
     this.showTab()
   }
 }
