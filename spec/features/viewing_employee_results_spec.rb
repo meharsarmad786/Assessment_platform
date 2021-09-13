@@ -957,8 +957,8 @@ RSpec.describe 'Viewing employee results', type: :feature do
       expect(page).to have_content('Demographic breakdown')
       expect(page).to have_content("Groups we'll help you do better for:")
       expect(page).to have_content("Groups you're doing a great job for:")
-      expect(first("[data-target='bottom-3-label']").has_text? 'LGBQ+').to be_truthy
-      expect(first("[data-target='top-3-label']").has_text? 'Woman').to be_truthy
+      expect(first("[data-target='top-3-label']").has_text? 'LGBQ+').to be_truthy
+      expect(first("[data-target='bottom-3-label']").has_text? 'Women').to be_truthy
     end
   end
 end
