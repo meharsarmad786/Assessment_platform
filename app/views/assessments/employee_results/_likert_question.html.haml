@@ -38,17 +38,13 @@
           .my-3.md:my-4.lg:my-6
             = render 'assessments/shared/results/comments', comments: @aggregated_answers.comments_for(question), question: question
 
-    .grid.grid-cols-1.xl:grid-cols-2.gap-3
-      -# Space for why this is important
-      .bg-white.mt-4.p-2.lg:p-5.hidden.lg:block.invisible
-        .p-1.lg:p-5
-          %h3.font-semibold.text-2xl.my-5
-            Placeholder
-          .bg-grey-main-bg.rounded.py-5.md:shadow-sm
-            Placeholder
+    .block.xl:flex.xl:justify-between
+      -# Why this is important
+      .bg-white.rounded.mt-4.p-2.xl:p-5{class: 'xl:w-2/5'}
+        = render 'assessments/shared/results/why_this_is_important', question: question
 
       -# Demographics
-      .bg-white.mt-4.p-2.lg:p-5
+      .bg-white.mt-4.p-2.xl:p-5{class: 'xl:w-7/12'}
         = render 'assessments/shared/results/demographics_breakdown', question: question
 
     - if question.recommendations.any?
