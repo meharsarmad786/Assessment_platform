@@ -19,6 +19,10 @@ class DemographicsData
     data.keys.select {|key| self.demographic_names.include?(key) }.first
   end
 
+  def self.aggregated_answers_present?(assessment:, question:)
+    AggregatedAnswer.where(assessment_id: assessment.id, question_id: question.id).present?
+  end
+
   def self.top_3_for(assessment:, question:)
     self.all(assessment: assessment, question: question).take 3
   end
