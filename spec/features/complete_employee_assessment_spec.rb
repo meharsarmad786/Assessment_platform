@@ -214,7 +214,6 @@ RSpec.describe "Completing the Employee Assessment" do
                 choose "employee_assessment_sexuality_none"
                 choose "employee_assessment_ethnic_group_indigenous"
                 choose "employee_assessment_disability_no"
-                choose "employee_assessment_additional_needs_yes"
                 choose "employee_assessment_identifies_disability_as_physical"
                 choose "employee_assessment_religion_sikh"
                 choose "employee_assessment_parental_status_parent_or_guardian"
@@ -236,7 +235,6 @@ RSpec.describe "Completing the Employee Assessment" do
                 choose "employee_assessment_sexuality_none"
                 choose "employee_assessment_ethnic_group_indigenous"
                 choose "employee_assessment_disability_yes"
-                choose "employee_assessment_additional_needs_yes"
                 choose "employee_assessment_disability_declared_yes"
                 choose "employee_assessment_identifies_disability_as_physical"
                 choose "employee_assessment_religion_sikh"
@@ -250,7 +248,6 @@ RSpec.describe "Completing the Employee Assessment" do
 
                 ## Checking optional ones actually came through
                 expect(EmployeeAssessment.last.disability_declared).to eq("yes")
-                expect(EmployeeAssessment.last.additional_needs).to eq("yes")
                 expect(EmployeeAssessment.last.identifies_disability_as).to eq("physical")
                 expect(EmployeeAssessment.last.single_parent).to eq("yes")
                 expect(EmployeeAssessment.last.pregnancy).to eq("yes")

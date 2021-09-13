@@ -788,15 +788,12 @@ RSpec.describe "Viewing employee results", type: :feature do
           department_id: department2.id,
           submitted_at: Time.now
         )
-        # Set the employee genders
         employee_answer3.submission.result.update!({
           socio_economic_status: :never_lower,
-          additional_needs: :yes,
           pregnancy: :yes
         })
         employee_answer4.submission.result.update!({
           socio_economic_status: :currently_lower,
-          additional_needs: :no,
           pregnancy: :no
         })
 
@@ -847,7 +844,6 @@ RSpec.describe "Viewing employee results", type: :feature do
 
         it_should_behave_like "filterable", "Pregnancy", "Yes"
         it_should_behave_like "filterable", "Socio economic status", "I'm not currently (or previously) at a lower socio-economic status"
-        it_should_behave_like "filterable", "Additional needs", "Yes"
       end
     end
   end
