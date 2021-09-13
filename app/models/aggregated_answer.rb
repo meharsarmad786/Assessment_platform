@@ -4,6 +4,8 @@
 class AggregatedAnswer < ApplicationRecord
   belongs_to :assessment
   belongs_to :question
+  belongs_to :location, optional: true
+  belongs_to :department, optional: true
 
   def self.filterable_attributes
     [
