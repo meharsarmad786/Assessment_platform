@@ -23,14 +23,6 @@ class DemographicsData
     AggregatedAnswer.where(assessment_id: assessment.id, question_id: question.id).present?
   end
 
-  def self.top_3_for(assessment:, question:)
-    self.all(assessment: assessment, question: question).take 3
-  end
-
-  def self.bottom_3_for(assessment:, question:)
-    self.all(assessment: assessment, question: question).last 3
-  end
-
   def self.all(assessment:, question:)
     return [] unless AggregatedAnswer.where(assessment_id: assessment.id, question_id: question.id).present?
     # can we have default 0 for negative & positive so there is always a percent_negative value?
