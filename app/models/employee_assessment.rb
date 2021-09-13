@@ -94,7 +94,9 @@ class EmployeeAssessment < Result
 
   belongs_to :employee
 
-  def survey_type; :employee; end
+  def survey_type
+    :employee
+  end
 
   class << self
     def demographics_by_version(version)

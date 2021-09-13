@@ -30,10 +30,9 @@ class AggregatedAnswer < ApplicationRecord
   end
 
   def self.comments_for(question)
-    self.
-      where(question: question).
-      where.not(comments: nil).
-      pluck('comments').
-      flatten
+    where(question: question)
+      .where.not(comments: nil)
+      .pluck("comments")
+      .flatten
   end
 end
