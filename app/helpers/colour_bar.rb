@@ -48,7 +48,7 @@ class ColourBar
     red_width = @colours.red
     return 0 if red_width.zero?
 
-    (red_width.to_f / total_values).round
+    red_width.to_i
   end
 
   # Returns the percentage width of the red section of the colour bar. This is
@@ -63,7 +63,7 @@ class ColourBar
     amber_width = @colours.amber
     return 0 if amber_width.zero?
 
-    (amber_width.to_f / total_values).round
+    amber_width.to_i
   end
 
   # Returns the percentage width of the amber section of the colour bar.
@@ -79,7 +79,7 @@ class ColourBar
     green_width = @colours.green
     return 0 if green_width.zero?
 
-    (green_width.to_f / total_values).round
+    green_width.to_i
   end
 
   # Returns the percentage width of the green section of the colour bar.
@@ -94,7 +94,7 @@ class ColourBar
     grey_width = @colours.grey
     return 0 if grey_width.zero?
 
-    (grey_width.to_f / total_values).round
+    grey_width.to_i
   end
 
   # Returns the percentage width of the grey section of the colour bar. This is
