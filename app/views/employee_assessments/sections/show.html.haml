@@ -10,8 +10,10 @@
 
     - @questions.each do |question|
       - case question.response_type
-      - when 'likert', 'likert_na'
+      - when 'likert'
         = render 'likert_question', question: question
+      - when 'likert_na'
+        = render 'likert_na_question', question: question
       - when 'tick'
         = render 'components/tick_question', question: question
 
