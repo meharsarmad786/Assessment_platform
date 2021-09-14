@@ -184,7 +184,6 @@ en:
       parent: Parent
       parent_or_guardian: I'm a parent or guardian
       prefer_not_to_say: I'd prefer not to say
-      other: Something else
     religion:
       buddhist: Buddhist
       christian: Christian
