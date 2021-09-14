@@ -20,7 +20,7 @@ class EmployeeAssessment < Result
     parent: 0, carer: 1, guardian: 2, none: 3,
     prefer_not_to_say: 4, parent_or_guardian: 5, other: 6
   }, _prefix: true
-  enum disability: { yes: 0, no: 1, prefer_not_to_say: 2 }, _prefix: true
+  enum disability: { yes: 0, no: 1, prefer_not_to_say: 2, additional_needs: 3, both: 4 }, _prefix: true
   enum belief_in_equal_opportunities: {
     yes: 0, no: 1, prefer_not_to_say: 2
   }, _prefix: true
@@ -51,8 +51,6 @@ class EmployeeAssessment < Result
   }, _prefix: true
 
   # New for V2
-  enum additional_needs: { yes: 0, no: 1, prefer_not_to_say: 2 },
-    _prefix: true
   enum disability_declared: { yes: 0, no: 1, prefer_not_to_say: 2 },
     _prefix: true
   enum identifies_disability_as: {
@@ -83,7 +81,6 @@ class EmployeeAssessment < Result
     :disability,
     :belief_in_equal_opportunities,
 
-    :additional_needs,
     :disability_declared,
     :identifies_disability_as,
     :age,
@@ -94,7 +91,9 @@ class EmployeeAssessment < Result
 
   belongs_to :employee
 
-  def survey_type; :employee; end
+  def survey_type
+    :employee
+  end
 
   class << self
     def demographics_by_version(version)
@@ -152,8 +151,7 @@ class EmployeeAssessment < Result
           :mixed_other, :white_any, :other_other,
           :prefer_not_to_say
         ],
-        disability: [:yes, :no, :prefer_not_to_say],
-        additional_needs: [:yes, :no, :prefer_not_to_say],
+        disability: [:yes, :additional_needs, :both, :no, :prefer_not_to_say],
         disability_declared: [:yes, :no, :prefer_not_to_say],
         identifies_disability_as: [
           :physical, :invisible, :chronic, :neurodivergence, :learning,

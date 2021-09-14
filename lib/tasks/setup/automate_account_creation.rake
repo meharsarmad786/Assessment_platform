@@ -173,7 +173,7 @@ namespace :setup do
           # save that so when we get to it we will answer it. This relies on
           # EmployeeAssessment#v2 returning demographics in the order they are
           # answered.
-          if ["disability", "additional_needs"].include?(demographic) && option == "yes"
+          if demographic == "disability" && ["yes", "additional_needs", "both"].include?(option)
             answer_disability_related_demographics = true
           end
           if demographic == "parental_status" && option == "parent_or_guardian"

@@ -19,7 +19,7 @@
       .flex.justify-between.p-4.md:p-0
         .text-2xl.font-semibold
           Full Report
-        = render 'previous_assessments_dropdown'
+        = render 'assessments/shared/previous_assessments_dropdown', path_helper: :assessment_employee_results_path
 
       - @sections.each do |section|
         = render 'section', section: section
