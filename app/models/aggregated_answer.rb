@@ -4,6 +4,8 @@
 class AggregatedAnswer < ApplicationRecord
   belongs_to :assessment
   belongs_to :question
+  belongs_to :location, optional: true
+  belongs_to :department, optional: true
 
   def self.filterable_attributes
     [
@@ -21,7 +23,6 @@ class AggregatedAnswer < ApplicationRecord
       # V2 attributes, minus a couple of disability ones
       # which we collect, but don't allow filtering on (they're
       # for the demographic infographic, later)
-      :additional_needs,
       :age,
       :single_parent,
       :pregnancy,
@@ -30,10 +31,9 @@ class AggregatedAnswer < ApplicationRecord
   end
 
   def self.comments_for(question)
-    self.
-      where(question: question).
-      where.not(comments: nil).
-      pluck('comments').
-      flatten
+    where(question: question)
+      .where.not(comments: nil)
+      .pluck("comments")
+      .flatten
   end
 end

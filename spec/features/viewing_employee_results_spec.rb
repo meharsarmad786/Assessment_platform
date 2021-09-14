@@ -1,6 +1,6 @@
-require 'rails_helper'
+require "rails_helper"
 
-RSpec.describe 'Viewing employee results', type: :feature do
+RSpec.describe "Viewing employee results", type: :feature do
   # Create an answer to a self-assessment so we can progress the assessment
   # through all the stages.
   let!(:answer) { create(:answer, :progress) }
@@ -12,10 +12,10 @@ RSpec.describe 'Viewing employee results', type: :feature do
   let(:user) { organisation.owner }
 
   # Add some locations for filtering later.
-  let!(:location1) { create(:location, name: 'London', assessment: assessment) }
+  let!(:location1) { create(:location, name: "London", assessment: assessment) }
   let!(:location2) { create(:location, assessment: assessment) }
   # And departments
-  let!(:department1) { create(:department, name: 'Sales', assessment: assessment) }
+  let!(:department1) { create(:department, name: "Sales", assessment: assessment) }
   let!(:department2) { create(:department, assessment: assessment) }
 
   before do
@@ -36,20 +36,20 @@ RSpec.describe 'Viewing employee results', type: :feature do
     assessment.transition_to! :employee_assessment_launched
   end
 
-  context 'before the employees have submitted their responses' do
+  context "before the employees have submitted their responses" do
     before do
       sign_in_and_otp user
-      visit '/'
+      visit "/"
     end
 
-    it 'trying to view the results redirects with a nice flash message' do
+    it "trying to view the results redirects with a nice flash message" do
       visit "/assessments/#{assessment.id}/employee_results"
       expect(page).to have_content "You cannot view the assessment results. No employees have responded yet."
-      expect(page).to have_content 'You have launched your employee assessments'
+      expect(page).to have_content "You have launched your employee assessments"
     end
   end
 
-  context 'if the employees have submitted their responses' do
+  context "if the employees have submitted their responses" do
     let(:employee_answer) { create(:answer, :likert) }
     let(:employee_answer2) { create(:answer, :likert) }
     let(:employee_survey) { employee_answer.question.section.survey }
@@ -72,21 +72,21 @@ RSpec.describe 'Viewing employee results', type: :feature do
       assessment.employee_survey = employee_answer.question.section.survey
 
       sign_in_and_otp user
-      visit '/'
+      visit "/"
     end
 
-    it 'shows the Close assessment widget' do
-      expect(page).to have_content 'Close Assessment'
+    it "shows the Close assessment widget" do
+      expect(page).to have_content "Close Assessment"
     end
 
     it 'closing the assessment displays the "Assessment Processing" widget' do
-      click_link 'Close Assessment'
+      click_link "Close Assessment"
       expect(page).to have_content "Your employee assessment is being processed."
     end
 
-    it 'the results page has the section and question titles', js: true do
+    it "the results page has the section and question titles", js: true do
       close_assessment!
-      click_link 'View full employee results'
+      click_link "View full employee results"
       click_button "Expand section #{employee_answer.question.section.number} question scores"
       click_button "Expand section #{employee_answer2.question.section.number} question scores"
 
@@ -99,7 +99,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
       expect(page).to have_content employee_answer2.question.section.title
     end
 
-    context 'if something goes wrong when closing the assessment' do
+    context "if something goes wrong when closing the assessment" do
       before do
         allow_any_instance_of(Assessment)
           .to receive(:transition_to!)
@@ -107,16 +107,16 @@ RSpec.describe 'Viewing employee results', type: :feature do
           .and_raise(Statesman::TransitionFailedError)
       end
 
-      it 'the assessment is not transitioned' do
-        expect(assessment.in_state? :employee_assessment_launched).to be true
+      it "the assessment is not transitioned" do
+        expect(assessment.in_state?(:employee_assessment_launched)).to be true
       end
 
-      it 'the user is redirected to the dashboard with an error message' do
+      it "the user is redirected to the dashboard with an error message" do
         Sidekiq::Testing.inline! do
-          click_link 'Close Assessment'
+          click_link "Close Assessment"
           expect(page).to have_content "Oops, something went wrong. Please try again."
         end
-        expect(page).to have_content 'Close Assessment'
+        expect(page).to have_content "Close Assessment"
       end
     end
 
@@ -125,15 +125,15 @@ RSpec.describe 'Viewing employee results', type: :feature do
         close_assessment!
       end
 
-      it 'the dashboard shows the employee results summary widget' do
+      it "the dashboard shows the employee results summary widget" do
         expect(page).to have_content "Here are your employee results"
         expect(page).to have_content "Your employee assessment results are ready to view."
       end
 
-      it 'the dashboard colour bars match the results page'do
+      it "the dashboard colour bars match the results page" do
         def find_colour_ratios
           element_id = "#test-section-number-#{employee_answer.question.section.id}"
-          return page.find(element_id).find(".test-colour-bar").text
+          page.find(element_id).find(".test-colour-bar").text
         end
 
         # Visit the Results page
@@ -141,14 +141,14 @@ RSpec.describe 'Viewing employee results', type: :feature do
         colour_ratios_on_results_page = find_colour_ratios
 
         # Visit the dashboard
-        visit '/'
+        visit "/"
         colour_ratios_on_dashboard = find_colour_ratios
 
         expect(colour_ratios_on_dashboard).to eq colour_ratios_on_results_page
       end
     end
 
-    context 'with a recommended resource for a question' do
+    context "with a recommended resource for a question" do
       let(:section_number) { employee_answer.question.section.number }
       let(:question_number) { employee_answer.question.number }
 
@@ -156,11 +156,11 @@ RSpec.describe 'Viewing employee results', type: :feature do
         close_assessment!
       end
 
-      context 'if the organisation is a business' do
+      context "if the organisation is a business" do
         # These live in our test Dato project.
-        let(:resource_title) { 'TEST Dashboard - Business resource' }
-        let(:resource_id) { '6402214' }
-        let(:why_important) { 'This is some text to explain why this is important' }
+        let(:resource_title) { "TEST Dashboard - Business resource" }
+        let(:resource_id) { "6402214" }
+        let(:why_important) { "This is some text to explain why this is important" }
 
         before do
           employee_answer.question.update(resource_one: resource_id)
@@ -168,14 +168,14 @@ RSpec.describe 'Viewing employee results', type: :feature do
           visit "/assessments/#{assessment.id}/employee_results"
         end
 
-        it 'can view recommended resources for a question', js: true do
+        it "can view recommended resources for a question", js: true do
           expect(page).to have_content "Your employees are finished"
           click_on "Expand section #{section_number} question scores"
           click_on "Expand question #{section_number}.#{question_number} score"
           expect(page).to have_content resource_title
         end
 
-        it 'can view Why this is important text block', js: true do
+        it "can view Why this is important text block", js: true do
           expect(page).to have_content "Your employees are finished"
           click_on "Expand section #{section_number} question scores"
           click_on "Expand question #{section_number}.#{question_number} score"
@@ -183,10 +183,10 @@ RSpec.describe 'Viewing employee results', type: :feature do
         end
       end
 
-      context 'if the organisation is a school', js: true do
-        let(:resource_title) { 'TEST Dashboard - Education resource' }
-        let(:resource_id) { '6402216' }
-        let(:why_important) { 'This is some text to explain why this is important' }
+      context "if the organisation is a school", js: true do
+        let(:resource_title) { "TEST Dashboard - Education resource" }
+        let(:resource_id) { "6402216" }
+        let(:why_important) { "This is some text to explain why this is important" }
 
         before do
           employee_answer.question.update(resource_one: resource_id)
@@ -194,10 +194,10 @@ RSpec.describe 'Viewing employee results', type: :feature do
           employee_answer.question.section.survey.update(organisation_type: :school)
           employee_answer.submission.assessment.organisation.update(
             organisation_type: :school,
-            urn: '1234',
+            urn: "1234",
             educational_setting_type: EducationalSettingType.names.sample,
             website: FFaker::Internet.http_url,
-            cluster_chain_or_mat: 'no',
+            cluster_chain_or_mat: "no",
             student_body_makeup: :mixed_sex
           )
 
@@ -205,13 +205,13 @@ RSpec.describe 'Viewing employee results', type: :feature do
           visit "/assessments/#{assessment.id}/employee_results"
         end
 
-        it 'can view recommended resources for a question' do
+        it "can view recommended resources for a question" do
           click_on "Expand section #{section_number} question scores"
           click_on "Expand question #{section_number}.#{question_number} score"
           expect(page).to have_content resource_title
         end
 
-        it 'can view Why this is important text block' do
+        it "can view Why this is important text block" do
           click_on "Expand section #{section_number} question scores"
           click_on "Expand question #{section_number}.#{question_number} score"
           expect(page).to have_content why_important
@@ -219,7 +219,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
       end
     end
 
-    context 'with a recommendations for a question' do
+    context "with a recommendations for a question" do
       let(:section_number) { employee_answer.question.section.number }
       let(:question_number) { employee_answer.question.number }
       let!(:recommendation_1) { create :recommendation, question: employee_answer.question }
@@ -231,7 +231,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
         close_assessment!
       end
 
-      context 'if the organisation is a business' do
+      context "if the organisation is a business" do
         context "for a question without resources" do
           before do
             visit "/assessments/#{assessment.id}/employee_results"
@@ -240,34 +240,34 @@ RSpec.describe 'Viewing employee results', type: :feature do
             click_on "Expand question #{section_number}.#{question_number} score"
           end
 
-          it 'can view the recommended for a question', js: true do
+          it "can view the recommended for a question", js: true do
             expect(page).to have_content recommendation_1.title
             expect(page).to have_content recommendation_1.body.to_plain_text
           end
 
-          it 'only displays the top three recommendations', js: true do
+          it "only displays the top three recommendations", js: true do
             expect(page).to have_content recommendation_1.title
             expect(page).to have_content recommendation_2.title
             expect(page).to have_content recommendation_3.title
             expect(page).not_to have_content recommendation_4.title
           end
 
-          it 'displays the recommendations in postion order', js: true do
+          it "displays the recommendations in postion order", js: true do
             expect(page) =~ /#{recommendation_1.title}.*#{recommendation_2.title}.*#{recommendation_4.title}/
           end
         end
 
         context "for a question with resources" do
           # These live in our test Dato project.
-          let(:resource_title) { 'TEST Dashboard - Business resource' }
-          let(:resource_id) { '6402214' }
+          let(:resource_title) { "TEST Dashboard - Business resource" }
+          let(:resource_id) { "6402214" }
 
           before do
             employee_answer.question.update(resource_one: resource_id)
             visit "/assessments/#{assessment.id}/employee_results"
           end
 
-          it 'can only view the recommendations not the resources', js: true do
+          it "can only view the recommendations not the resources", js: true do
             expect(page).to have_content "Your employees are finished"
             click_on "Expand section #{section_number} question scores"
             click_on "Expand question #{section_number}.#{question_number} score"
@@ -277,15 +277,15 @@ RSpec.describe 'Viewing employee results', type: :feature do
         end
       end
 
-      context 'if the organisation is a school', js: true do
+      context "if the organisation is a school", js: true do
         before do
           employee_answer.question.section.survey.update(organisation_type: :school)
           employee_answer.submission.assessment.organisation.update(
             organisation_type: :school,
-            urn: '1234',
+            urn: "1234",
             educational_setting_type: EducationalSettingType.names.sample,
             website: FFaker::Internet.http_url,
-            cluster_chain_or_mat: 'no',
+            cluster_chain_or_mat: "no",
             student_body_makeup: :mixed_sex
           )
         end
@@ -295,7 +295,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
             visit "/assessments/#{assessment.id}/employee_results"
           end
 
-          it 'can view the recommended for a question', js: true do
+          it "can view the recommended for a question", js: true do
             expect(page).to have_content "Your employees are finished"
             click_on "Expand section #{section_number} question scores"
             click_on "Expand question #{section_number}.#{question_number} score"
@@ -306,15 +306,15 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
         context "for a question with resources" do
           # These live in our test Dato project.
-          let(:resource_title) { 'TEST Dashboard - Business resource' }
-          let(:resource_id) { '6402214' }
+          let(:resource_title) { "TEST Dashboard - Business resource" }
+          let(:resource_id) { "6402214" }
 
           before do
             employee_answer.question.update(resource_one: resource_id)
             visit "/assessments/#{assessment.id}/employee_results"
           end
 
-          it 'can only view the recommendations not the resources', js: true do
+          it "can only view the recommendations not the resources", js: true do
             expect(page).to have_content "Your employees are finished"
             click_on "Expand section #{section_number} question scores"
             click_on "Expand question #{section_number}.#{question_number} score"
@@ -323,14 +323,14 @@ RSpec.describe 'Viewing employee results', type: :feature do
           end
         end
       end
-      end
+    end
 
-    context 'for an important question' do
+    context "for an important question" do
       before do
         employee_answer.question.update! important: true
       end
 
-      context 'if we have a minimum threshold hiding demographic results, but overall score was bad' do
+      context "if we have a minimum threshold hiding demographic results, but overall score was bad" do
         let!(:original_minimum_granularity) { Rails.configuration.minimum_granularity }
         before do
           employee_answer.answer_value.update! chosen_option: 0
@@ -345,50 +345,50 @@ RSpec.describe 'Viewing employee results', type: :feature do
           Rails.configuration.minimum_granularity = original_minimum_granularity
         end
 
-        it 'shows a flag', js: true do
-          within '.test-flag' do
-            expect(page).to have_css('svg')
+        it "shows a flag", js: true do
+          within ".test-flag" do
+            expect(page).to have_css("svg")
             expect(page).to have_text(1)
           end
           # Expand the section
           click_on "Expand section #{employee_answer.question.section.number} question scores"
           # Check for the flag & tooltip
           within "#test-question-#{employee_answer.question.id}" do
-            expect(page).to_not have_text(I18n.t('assessments.employee_results.flag.tooltip'))
+            expect(page).to_not have_text(I18n.t("assessments.employee_results.flag.tooltip"))
             find("[data-target='tooltip.trigger']").click
-            expect(page).to have_text(I18n.t('assessments.employee_results.flag.tooltip'))
+            expect(page).to have_text(I18n.t("assessments.employee_results.flag.tooltip"))
           end
         end
       end
 
-      context 'if the answer was bad' do
-        context 'for a reverse_score: false question' do
+      context "if the answer was bad" do
+        context "for a reverse_score: false question" do
           before do
             employee_answer.answer_value.update!(chosen_option: 0)
             close_assessment!
             visit "/assessments/#{assessment.id}/employee_results"
           end
 
-          it 'shows a flag for the section, with a number' do
-            within '.test-flag' do
-              expect(page).to have_css('svg')
+          it "shows a flag for the section, with a number" do
+            within ".test-flag" do
+              expect(page).to have_css("svg")
               expect(page).to have_text(1)
             end
           end
 
-          it 'shows a flag next to the question, which shows a tooltip', js: true do
+          it "shows a flag next to the question, which shows a tooltip", js: true do
             # Expand the section
             click_on "Expand section #{employee_answer.question.section.number} question scores"
             # Check for the flag & tooltip
             within "#test-question-#{employee_answer.question.id}" do
-              expect(page).to_not have_text(I18n.t('assessments.employee_results.flag.tooltip'))
+              expect(page).to_not have_text(I18n.t("assessments.employee_results.flag.tooltip"))
               find("[data-target='tooltip.trigger']").click
-              expect(page).to have_text(I18n.t('assessments.employee_results.flag.tooltip'))
+              expect(page).to have_text(I18n.t("assessments.employee_results.flag.tooltip"))
             end
           end
         end
 
-        context 'for a reverse_score: true question' do
+        context "for a reverse_score: true question" do
           before do
             employee_answer.question.update reverse_score: true
             employee_answer.answer_value.update!(chosen_option: 4)
@@ -396,40 +396,40 @@ RSpec.describe 'Viewing employee results', type: :feature do
             visit "/assessments/#{assessment.id}/employee_results"
           end
 
-          it 'shows a flag for the section, with a number' do
-            within '.test-flag' do
-              expect(page).to have_css('svg')
+          it "shows a flag for the section, with a number" do
+            within ".test-flag" do
+              expect(page).to have_css("svg")
               expect(page).to have_text(1)
             end
           end
 
-          it 'shows a flag next to the question, which shows a tooltip', js: true do
+          it "shows a flag next to the question, which shows a tooltip", js: true do
             # Expand the section
             click_on "Expand section #{employee_answer.question.section.number} question scores"
             # Check for the flag & tooltip
             within "#test-question-#{employee_answer.question.id}" do
-              expect(page).to_not have_text(I18n.t('assessments.employee_results.flag.tooltip'))
+              expect(page).to_not have_text(I18n.t("assessments.employee_results.flag.tooltip"))
               find("[data-target='tooltip.trigger']").click
-              expect(page).to have_text(I18n.t('assessments.employee_results.flag.tooltip'))
+              expect(page).to have_text(I18n.t("assessments.employee_results.flag.tooltip"))
             end
           end
         end
       end
 
-      context 'if the answer was good' do
-        context 'for a reverse_score: false question' do
+      context "if the answer was good" do
+        context "for a reverse_score: false question" do
           before do
             employee_answer.answer_value.update!(chosen_option: 4)
             close_assessment!
             visit "/assessments/#{assessment.id}/employee_results"
           end
 
-          it 'does not show a flag' do
-            expect(page).to_not have_css('.test-flag')
+          it "does not show a flag" do
+            expect(page).to_not have_css(".test-flag")
           end
         end
 
-        context 'for a reverse_score: true question' do
+        context "for a reverse_score: true question" do
           before do
             employee_answer.question.update reverse_score: true
             employee_answer.answer_value.update!(chosen_option: 0)
@@ -437,14 +437,14 @@ RSpec.describe 'Viewing employee results', type: :feature do
             visit "/assessments/#{assessment.id}/employee_results"
           end
 
-          it 'does not show a flag' do
-            expect(page).to_not have_css('.test-flag')
+          it "does not show a flag" do
+            expect(page).to_not have_css(".test-flag")
           end
         end
       end
     end
 
-    context 'with two similar employees' do
+    context "with two similar employees" do
       before do
         demographic_data = {
           gender: :woman,
@@ -463,38 +463,38 @@ RSpec.describe 'Viewing employee results', type: :feature do
       end
 
       it "can filter away the results", js: true do
-        [['Gender', 'Man'],
-         ['Sex', 'Male'],
-         ['Ethnic group', 'Chinese'],
-         ['Sexuality', 'LGBQ+'],
-         ['Religion', 'Muslim'],
-         ['Parental status', 'Carer'],
-         ['Disability', 'Yes'],
-         ['Belief in equal opportunities', 'No']].each do |pair|
-           field = pair[0]
-           value = pair[1]
+        [["Gender", "Man"],
+         ["Sex", "Male"],
+         ["Ethnic group", "Chinese"],
+         ["Sexuality", "LGBQ+"],
+         ["Religion", "Muslim"],
+         ["Parental status", "Carer"],
+         ["Disability", "Yes"],
+         ["Belief in equal opportunities", "No"]].each do |pair|
+          field = pair[0]
+          value = pair[1]
 
-           expect(page).to have_content 'Filter Results'
-           expect(page).to_not have_link 'Clear filters'
-           expect(page).to_not have_content 'No results matching those filters.'
+          expect(page).to have_content "Filter Results"
+          expect(page).to_not have_link "Clear filters"
+          expect(page).to_not have_content "No results matching those filters."
 
-           # Apply a filter.
-           click_button 'Filter results'
-           click_button field
-           check value
-           within('.modal') do
-             click_button 'Filter results'
-           end
+          # Apply a filter.
+          click_button "Filter results"
+          click_button field
+          check value
+          within(".modal") do
+            click_button "Filter results"
+          end
 
-           expect(page).to have_link 'Clear filters'
-           expect(page).to have_content 'No results matching those filters.'
-           click_link 'Clear filters'
+          expect(page).to have_link "Clear filters"
+          expect(page).to have_content "No results matching those filters."
+          click_link "Clear filters"
         end
       end
     end
   end
 
-  context 'with two dissimilar employees' do
+  context "with two dissimilar employees" do
     let!(:employee_answer3) { create(:answer, :likert) }
     let!(:employee_answer4) { create(:answer, :likert, question: employee_answer3.question) }
 
@@ -546,7 +546,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
       })
 
       sign_in_and_otp user
-      visit '/'
+      visit "/"
     end
 
     context "with default minmum granularity set to 0" do
@@ -557,7 +557,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
       # TODO: This is v. slow to repeat over and over for every filter. Refactor
       # as above so it's one test case for all filters.
-      shared_examples 'filterable' do |field, value|
+      shared_examples "filterable" do |field, value|
         it "can filter the results by #{field}", js: true do
           within "#test-section-number-#{employee_answer4.question.section.id}" do
             # This text is what you expect when you have 1 strongly agree response
@@ -574,11 +574,11 @@ RSpec.describe 'Viewing employee results', type: :feature do
           end
 
           # Apply a filter.
-          click_button 'Filter results'
+          click_button "Filter results"
           click_button field
           check value
-          within ('.modal') do
-            click_button 'Filter results'
+          within(".modal") do
+            click_button "Filter results"
           end
 
           within "#test-section-number-#{employee_answer4.question.section.id}" do
@@ -600,19 +600,19 @@ RSpec.describe 'Viewing employee results', type: :feature do
         end
       end
 
-      it_should_behave_like 'filterable', 'Location', 'London'
-      it_should_behave_like 'filterable', 'Department', 'Sales'
-      it_should_behave_like 'filterable', 'Gender', 'Woman'
-      it_should_behave_like 'filterable', 'Sex', 'Female'
-      it_should_behave_like 'filterable', 'Ethnic group', 'Chinese'
-      it_should_behave_like 'filterable', 'Sexuality', 'LGBQ+'
-      it_should_behave_like 'filterable', 'Religion', 'Muslim'
-      it_should_behave_like 'filterable', 'Parental status', 'Carer'
-      it_should_behave_like 'filterable', 'Disability', 'Yes'
-      it_should_behave_like 'filterable', 'Belief in equal opportunities', 'No'
+      it_should_behave_like "filterable", "Location", "London"
+      it_should_behave_like "filterable", "Department", "Sales"
+      it_should_behave_like "filterable", "Gender", "Woman"
+      it_should_behave_like "filterable", "Sex", "Female"
+      it_should_behave_like "filterable", "Ethnic group", "Chinese"
+      it_should_behave_like "filterable", "Sexuality", "LGBQ+"
+      it_should_behave_like "filterable", "Religion", "Muslim"
+      it_should_behave_like "filterable", "Parental status", "Carer"
+      it_should_behave_like "filterable", "Disability", "Yes"
+      it_should_behave_like "filterable", "Belief in equal opportunities", "No"
     end
 
-    context 'if the minimum granularity is 2', js: true do
+    context "if the minimum granularity is 2", js: true do
       let!(:original_minimum_granularity) { Rails.configuration.minimum_granularity }
       before do
         Rails.configuration.minimum_granularity = 2
@@ -624,17 +624,17 @@ RSpec.describe 'Viewing employee results', type: :feature do
         Rails.configuration.minimum_granularity = original_minimum_granularity
       end
 
-      it 'returns empty results after filtering, because you are filtering too fine-grained' do
+      it "returns empty results after filtering, because you are filtering too fine-grained" do
         # Apply a filter.
-        click_button 'Filter results'
-        click_button 'Gender'
-        check 'Woman'
-        within ('.modal') do
-          click_button 'Filter results'
+        click_button "Filter results"
+        click_button "Gender"
+        check "Woman"
+        within(".modal") do
+          click_button "Filter results"
         end
 
-        expect(page).to have_text 'Filter Results'
-        expect(page).to have_text 'No results matching those filters.'
+        expect(page).to have_text "Filter Results"
+        expect(page).to have_text "No results matching those filters."
       end
     end
 
@@ -652,7 +652,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
       end
 
       it "doesn't allow you to filter" do
-        expect(page).to_not have_text 'Filter results'
+        expect(page).to_not have_text "Filter results"
         # But still shows you the results; we had a regression
         # where we also stopped showing the results, oops.
         expect(page).to have_text employee_answer3.question.section.title
@@ -660,8 +660,8 @@ RSpec.describe 'Viewing employee results', type: :feature do
     end
   end
 
-  context 'with a reverse_score likert question' do
-    context 'with two dissimilar employees' do
+  context "with a reverse_score likert question" do
+    context "with two dissimilar employees" do
       let!(:employee_answer3) { create(:answer, :reverse_likert) }
       let!(:employee_answer4) { create(:answer, :reverse_likert, question: employee_answer3.question) }
       before do
@@ -711,19 +711,19 @@ RSpec.describe 'Viewing employee results', type: :feature do
         })
 
         sign_in_and_otp user
-        visit '/'
+        visit "/"
       end
 
       context "with default minmum granularity set to 0" do
         before do
           close_assessment!
-          click_link 'View full employee results'
+          click_link "View full employee results"
         end
 
         # TODO: Again, as above, this is v. slow and should be combined into
         # one test that does all filters without the expensive set up every
         # time.
-        shared_examples 'filterable' do |field, value|
+        shared_examples "filterable" do |field, value|
           it "can filter the results by #{field}", js: true do
             within "#test-section-number-#{employee_answer4.question.section.id}" do
               # This text is what you expect when you have 1 strongly agree response
@@ -732,11 +732,11 @@ RSpec.describe 'Viewing employee results', type: :feature do
             end
 
             # Apply a filter.
-            click_button 'Filter results'
+            click_button "Filter results"
             click_button field
             check value
-            within ('.modal') do
-              click_button 'Filter results'
+            within(".modal") do
+              click_button "Filter results"
             end
 
             within "#test-section-number-#{employee_answer4.question.section.id}" do
@@ -747,20 +747,20 @@ RSpec.describe 'Viewing employee results', type: :feature do
           end
         end
 
-        it_should_behave_like 'filterable', 'Location', 'London'
-        it_should_behave_like 'filterable', 'Department', 'Sales'
-        it_should_behave_like 'filterable', 'Gender', 'Woman'
-        it_should_behave_like 'filterable', 'Sex', 'Female'
-        it_should_behave_like 'filterable', 'Ethnic group', 'Chinese'
-        it_should_behave_like 'filterable', 'Sexuality', 'LGBQ+'
-        it_should_behave_like 'filterable', 'Religion', 'Muslim'
-        it_should_behave_like 'filterable', 'Parental status', 'Carer'
-        it_should_behave_like 'filterable', 'Disability', 'Yes'
-        it_should_behave_like 'filterable', 'Belief in equal opportunities', 'No'
+        it_should_behave_like "filterable", "Location", "London"
+        it_should_behave_like "filterable", "Department", "Sales"
+        it_should_behave_like "filterable", "Gender", "Woman"
+        it_should_behave_like "filterable", "Sex", "Female"
+        it_should_behave_like "filterable", "Ethnic group", "Chinese"
+        it_should_behave_like "filterable", "Sexuality", "LGBQ+"
+        it_should_behave_like "filterable", "Religion", "Muslim"
+        it_should_behave_like "filterable", "Parental status", "Carer"
+        it_should_behave_like "filterable", "Disability", "Yes"
+        it_should_behave_like "filterable", "Belief in equal opportunities", "No"
       end
     end
 
-    context 'V2 survey with two dissimilar employees' do
+    context "V2 survey with two dissimilar employees" do
       let!(:employee_answer3) { create(:answer, :reverse_likert) }
       let!(:employee_answer4) { create(:answer, :reverse_likert, question: employee_answer3.question) }
       before do
@@ -788,26 +788,23 @@ RSpec.describe 'Viewing employee results', type: :feature do
           department_id: department2.id,
           submitted_at: Time.now
         )
-        # Set the employee genders
         employee_answer3.submission.result.update!({
           socio_economic_status: :never_lower,
-          additional_needs: :yes,
           pregnancy: :yes
         })
         employee_answer4.submission.result.update!({
           socio_economic_status: :currently_lower,
-          additional_needs: :no,
           pregnancy: :no
         })
 
         sign_in_and_otp user
-        visit '/'
+        visit "/"
       end
 
       context "with default minmum granularity set to 0" do
         before do
           close_assessment!
-          click_link 'View full employee results'
+          click_link "View full employee results"
         end
 
         it "Shouldn't show v1 filters or options", js: true do
@@ -821,7 +818,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
         # TODO: Again, as above, this is v. slow and should be combined into
         # one test that does all filters without the expensive set up every
         # time.
-        shared_examples 'filterable' do |field, value|
+        shared_examples "filterable" do |field, value|
           it "can filter the results by #{field}", js: true do
             within "#test-section-number-#{employee_answer4.question.section.id}" do
               # This text is what you expect when you have 1 strongly agree response
@@ -830,11 +827,11 @@ RSpec.describe 'Viewing employee results', type: :feature do
             end
 
             # Apply a filter.
-            click_button 'Filter results'
+            click_button "Filter results"
             click_button field
             check value
-            within ('.modal') do
-              click_button 'Filter results'
+            within(".modal") do
+              click_button "Filter results"
             end
 
             within "#test-section-number-#{employee_answer4.question.section.id}" do
@@ -847,13 +844,12 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
         it_should_behave_like "filterable", "Pregnancy", "Yes"
         it_should_behave_like "filterable", "Socio economic status", "I'm not currently (or previously) at a lower socio-economic status"
-        it_should_behave_like "filterable", "Additional needs", "Yes"
       end
     end
   end
 
-  context 'with two dissimilar self assessment submissions' do
-    let!(:answer3) { create(:answer, :progress, question: answer.question)  }
+  context "with two dissimilar self assessment submissions" do
+    let!(:answer3) { create(:answer, :progress, question: answer.question) }
 
     before do
       answer3.question.update!(section_id: answer.question.section.id)
@@ -871,7 +867,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
       )
     end
 
-    context 'and two dissimilar employees' do
+    context "and two dissimilar employees" do
       let!(:employee_answer3) { create(:answer, :likert) }
 
       before do
@@ -891,7 +887,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
         )
 
         sign_in_and_otp user
-        visit '/'
+        visit "/"
         close_assessment!
       end
     end
