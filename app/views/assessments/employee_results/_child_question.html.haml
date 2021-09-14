@@ -1,9 +1,7 @@
 - child_questions.order(number: :asc).each do |question|
   - case question.response_type
-  - when 'likert'
+  - when 'likert', 'likert_na'
     = render 'likert_question', question: question, section: section
-  - when 'likert_na'
-    = render 'likert_na_question', question: question, section: section
   - when 'tick'
     = render 'assessments/shared/results/tick_questions',
              question: question,
