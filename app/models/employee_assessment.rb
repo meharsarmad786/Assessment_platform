@@ -18,7 +18,7 @@ class EmployeeAssessment < Result
   }, _prefix: true
   enum parental_status: {
     parent: 0, carer: 1, guardian: 2, none: 3,
-    prefer_not_to_say: 4, parent_or_guardian: 5, other: 6
+    prefer_not_to_say: 4, parent_or_guardian: 5
   }, _prefix: true
   enum disability: { yes: 0, no: 1, prefer_not_to_say: 2, additional_needs: 3, both: 4 }, _prefix: true
   enum belief_in_equal_opportunities: {
@@ -166,7 +166,7 @@ class EmployeeAssessment < Result
           :prefer_not_to_say
         ],
         parental_status: [
-          :none, :parent_or_guardian, :carer, :other, :prefer_not_to_say
+          :none, :parent_or_guardian, :carer, :prefer_not_to_say
         ],
         single_parent: [:yes, :no, :prefer_not_to_say],
         pregnancy: [:yes, :no, :prefer_not_to_say],
