@@ -49,7 +49,6 @@ class DemographicsData
           parental_status,
           disability,
           belief_in_equal_opportunities,
-          additional_needs,
           disability_declared,
           identifies_disability_as,
           age,
@@ -63,7 +62,7 @@ class DemographicsData
         GROUP BY
         GROUPING SETS (
           (gender), (religion), (sex), (ethnic_group), (sexuality), (parental_status), (disability),
-          (belief_in_equal_opportunities), (additional_needs), (disability_declared),
+          (belief_in_equal_opportunities), (disability_declared),
           (identifies_disability_as), (age), (single_parent), (pregnancy), (socio_economic_status)))
         SELECT *,
           (1.0 * COALESCE(negative, 0)) / total AS percent_negative,
@@ -94,9 +93,10 @@ class DemographicsData
 
   def self.demographic_names
     [
-      "gender", "religion", "sex", "ethnic_group", "sexuality", "parental_status", "disability",
-      "belief_in_equal_opportunities", "additional_needs", "disability_declared",
-      "identifies_disability_as", "age", "single_parent", "pregnancy", "socio_economic_status"
+      "gender", "religion", "sex", "ethnic_group", "sexuality",
+      "parental_status", "disability", "belief_in_equal_opportunities",
+      "disability_declared", "identifies_disability_as", "age",
+      "single_parent", "pregnancy", "socio_economic_status"
     ]
   end
 

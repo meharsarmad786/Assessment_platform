@@ -137,9 +137,6 @@ en:
             #asian_or_asian_british: Asian
             #black_african_caribbean_or_black_british: Black
             indigenous: Indigenous
-          additional_needs:
-            'yes': Additional needs
-            'no': No additional needs
           age:
             "16_19": 16 - 19
             "20_39": 20 - 39
