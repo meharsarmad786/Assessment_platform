@@ -111,8 +111,8 @@ en:
           disability:
             'yes': Disabled
             'no': Not disabled
-            additional_needs: Aditional needs
-            both: Both disabled and aditional needs
+            additional_needs: Additional needs
+            both: Both disabled and additional needs
           belief_in_equal_opportunities:
             'yes': 'Yes'
             'no': 'No'
