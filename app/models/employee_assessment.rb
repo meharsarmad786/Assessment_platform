@@ -89,6 +89,12 @@ class EmployeeAssessment < Result
     :socio_economic_status
   ]
 
+  # Useful for knowing what demographics can be filtered, e.g. for flagging
+  # questions as important. Note that because we still support old filtering,
+  # 'belief_in_equal_opportunities' is still a filterable demographic, but
+  # should be removed once we stop supporting old filtering.
+  FILTERABLE_DEMOGRAPHICS = ALL_DEMOGRAPHICS - [:disability_declared, :identifies_disability_as]
+
   belongs_to :employee
 
   def survey_type
