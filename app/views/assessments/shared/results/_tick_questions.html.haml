@@ -25,7 +25,7 @@
               %li.cursor-pointer.mb-3.lg:mr-10{"data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
                 %a.pb-3 Why this is important
               %li.cursor-pointer.mb-3.lg:mr-10{"data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
-                %a.pb-3 Employee comments ()
+                %a.pb-3 Employee comments (#{@aggregated_answers.comments_for(question).count})
             %li.cursor-pointer.mb-3.lg:mr-10{"data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
               %a.pb-3 Results
           - if employee_assessment
