@@ -3,10 +3,6 @@ import { Controller } from 'stimulus'
 // For unfolding demographics when the user chooses a certain option, e.g.  if
 // they say they have a disability or additional needs, unfold the additional
 // questions for those demographics.
-//
-// Disability / additional needs is the trickiest here, as _both_ unfold
-// the same set of additional demographics. So we have to join those together,
-// therefore this has to support multiple 'unfold if selected' targets
 export default class extends Controller {
   static targets = ['unfoldIfSelected', 'unfolding']
 

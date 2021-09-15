@@ -69,15 +69,9 @@ class EmployeeAssessmentsController < ApplicationController
 
       # Mark the submission as submitted
       @employee_assessment.submission.update!(submitted_at: Time.now)
-
-      # DEPRECATION WARNING: Using `return`, `break` or `throw` to exit a transaction block is
-      # deprecated without replacement. If the `throw` came from
-      # `Timeout.timeout(duration)`, pass an exception class as a second
-      # argument so it doesn't use `throw` to abort its block. This results
-      # in the transaction being committed, but in the next release of Rails
-      # it will rollback.
-      redirect_to thank_you_path
     end
+
+    redirect_to thank_you_path
 
   rescue ActiveRecord::RecordInvalid => e
     Rollbar.error e, "Error submitting employee assessment #{@employee_assessment.id}"

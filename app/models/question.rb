@@ -9,6 +9,7 @@ class Question < ApplicationRecord
   belongs_to :old_question, class_name: "Question", optional: true
 
   enum response_type: { likert: 0, progress: 1, tick: 2, likert_na: 3 }
+  has_rich_text :why_important
 
   validates :title, :number, presence: true
   validates_uniqueness_of :number, scope: [:section, :parent_question]

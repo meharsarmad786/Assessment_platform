@@ -113,7 +113,11 @@ en:
     disability:
       'no': 'No'
       prefer_not_to_say: I'd prefer not to say
-      'yes': 'Yes'
+      'yes': 
+        v1: 'Yes'
+        v2: 'I have a disability'
+      'additional_needs': I have additional needs
+      both: I have both a disability and additional needs
     ethnic_group:
       groups:
         asian: Asian / Asian British
@@ -180,7 +184,6 @@ en:
       parent: Parent
       parent_or_guardian: I'm a parent or guardian
       prefer_not_to_say: I'd prefer not to say
-      other: Something else
     religion:
       buddhist: Buddhist
       christian: Christian
@@ -214,10 +217,6 @@ en:
       none: I don’t identify as having an orientation
       not_listed: Another orientation that’s not listed here
       prefer_not_to_say: I'd prefer not to say
-    additional_needs:
-      'no': 'No'
-      prefer_not_to_say: I'd prefer not to say
-      'yes': 'Yes'
     disability_declared:
       'no': 'No'
       prefer_not_to_say: I'd prefer not to say

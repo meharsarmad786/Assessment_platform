@@ -30,7 +30,7 @@
   .mb-7.lg:mb-10
     = render 'field_label' do
       = render 'required'
-      Do you consider yourself to have a disability?
+      Do you consider yourself to have a disability or additional needs?
     - @demographics[:disability].each do |key, value|
       = render 'radio_button', 
         form: form, 
@@ -38,20 +38,7 @@
         value: key, 
         label: fallback_t("employee_assessment.disability.#{key}", "v2"), 
         is_required: true, 
-        unfold_if_selected: key == 'yes'
-
-  .mb-7.lg:mb-10
-    = render 'field_label' do
-      = render 'required'
-      Do you consider yourself to have additional needs?
-    - @demographics[:additional_needs].each do |key, value|
-      = render 'radio_button',
-        form: form,
-        field: :additional_needs,
-        value: key,
-        label: fallback_t("employee_assessment.additional_needs.#{key}", "v2"),
-        is_required: true,
-        unfold_if_selected: key == 'yes'
+        unfold_if_selected: ['yes', 'additional_needs', 'both'].include?(key)
 
   %div{data: {unfolding_demographics_target: 'unfolding'}}
     .mb-7.lg:mb-10
