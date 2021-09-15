@@ -1,13 +1,13 @@
 # This class is used to construct the colour bars.
-class ColourBar
+class ColourBar::Bar
   # Returns a hash of the possible options with the corresponding enum value for
   # questions where `reverse_score` is false or true.
   OPTIONS_MAP = {
-    na:            { normal: 5, reverse: 5 },
+    na: { normal: 5, reverse: 5 },
     very_positive: { normal: 4, reverse: 0 },
-    positive:      { normal: 3, reverse: 1 },
-    neutral:       { normal: 2, reverse: 2 },
-    negative:      { normal: 1, reverse: 3 },
+    positive: { normal: 3, reverse: 1 },
+    neutral: { normal: 2, reverse: 2 },
+    negative: { normal: 1, reverse: 3 },
     very_negative: { normal: 0, reverse: 4 }
   }.freeze
 

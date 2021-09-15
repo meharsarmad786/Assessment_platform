@@ -1,36 +1,7 @@
 # This class is used to construct the colour bars for questions or sections.
-class AggregatedAnswersColourBar
-  # Returns a hash of the possible options with the corresponding enum value for
-  # questions where `reverse_score` is false or true.
-  OPTIONS_MAP = {
-    na:            { normal: 5, reverse: 5 },
-    very_positive: { normal: 4, reverse: 0 },
-    positive:      { normal: 3, reverse: 1 },
-    neutral:       { normal: 2, reverse: 2 },
-    negative:      { normal: 1, reverse: 3 },
-    very_negative: { normal: 0, reverse: 4 }
-  }.freeze
-
+class ColourBar::Summary
   # Full class names needed for Tailwind JIT to pick them up
-  CLASS_MAP = {
-    'grey' => {
-      bg: 'bg-grey',
-      text: 'text-grey'
-    },
-    'green' => {
-      bg: 'bg-green',
-      text: 'text-green'
-    },
-    'amber' => {
-      bg: 'bg-orange-dark',
-      text: 'text-orange-dark'
-    },
-    'red' => {
-      bg: 'bg-red',
-      text: 'text-red'
-    }
-  }
-
+  CLASS_MAP = ColourBar::Bar::CLASS_MAP
 
   # Initializes the ColourBar with a collection of AggregatedAnswers
   def self.with_answers(aggregated_answers)
@@ -42,7 +13,7 @@ class AggregatedAnswersColourBar
   def for_section(section)
     @agg_answers_and_questions = @aggregated_answers
       .joins(:question)
-      .where(questions: {section_id: section.id})
+      .where(questions: { section_id: section.id })
     self
   end
 
@@ -158,21 +129,22 @@ class AggregatedAnswersColourBar
     # We need the correct enum values for both.
     #
     # Convert to_s so PostgreSQL can cleanly cast to jsonb.
-    normal_values = options.map { |option| OPTIONS_MAP[option][:normal].to_s }
-    reverse_values = options.map { |option| OPTIONS_MAP[option][:reverse].to_s }
+    normal_values = options.map { |option| ColourBar::Bar::OPTIONS_MAP[option][:normal].to_s }
+    reverse_values = options.map { |option| ColourBar::Bar::OPTIONS_MAP[option][:reverse].to_s }
 
     # Do not try to pre-limit aggregated_answers to only likert, and then
     # case answer_value_chosen_option to integer. PostgreSQL's query planner
     # will sometimes reaarrange conditionals and will put the IN clause
     # _before_ the type check.
-    agg_answers_and_questions.
-      where(
+    agg_answers_and_questions
+      .where(
         'answer_value_chosen_option IN (?) AND questions.reverse_score = ?'.freeze,
         normal_values,
         false
       )
-      .or(agg_answers_and_questions.
-          where(
+      .or(
+        agg_answers_and_questions
+          .where(
             'answer_value_chosen_option IN (?) AND questions.reverse_score = ?'.freeze,
             reverse_values,
             true
@@ -182,6 +154,6 @@ class AggregatedAnswersColourBar
 
   # Returns the total number of responses for the @agg_answers_and_questions.
   def total_num_responses
-    count_responses_for(@agg_answers_and_questions, OPTIONS_MAP.keys)
+    count_responses_for(@agg_answers_and_questions, ColourBar::Bar::OPTIONS_MAP.keys)
   end
 end

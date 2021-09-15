@@ -1,10 +1,11 @@
+# Filters out unwanted demographics and sorts the demographic data from worst performing to best.
 class DemographicsData
   def self.colour_bar_percentages(data)
     OpenStruct.new({
-      green: percentage(data["percent_positive"]),
-      red: percentage(data["percent_negative"]),
-      amber: percentage(data["percent_neutral"]),
-      grey: percentage(data["percent_na"])
+      green: percentage(data['percent_positive']),
+      red: percentage(data['percent_negative']),
+      amber: percentage(data['percent_neutral']),
+      grey: percentage(data['percent_na'])
     })
   end
 
@@ -25,7 +26,6 @@ class DemographicsData
 
   def self.all(assessment:, question:)
     return [] unless AggregatedAnswer.where(assessment_id: assessment.id, question_id: question.id).present?
-    # can we have default 0 for negative & positive so there is always a percent_negative value?
     query = <<-SQL.squish
       WITH absolute_values AS (
         SELECT SUM(num_of_responses) FILTER (WHERE CASE
@@ -69,11 +69,10 @@ class DemographicsData
           (1.0 * COALESCE(positive, 0)) / total AS percent_positive,
           (1.0 * COALESCE(neutral, 0)) / total AS percent_neutral,
           (1.0 * COALESCE(na, 0)) / total AS percent_na,
-          (1.0 * (COALESCE(neutral,0)/2 + COALESCE(negative, 0))) / total AS percent_negativeish,
-          (1.0 * (COALESCE(neutral,0)/2 + COALESCE(positive, 0))) / total AS percent_positiveish
+          (1.0 * (COALESCE(neutral,0)/2 + COALESCE(positive, 0))) / total AS top_percentage
 
         FROM absolute_values
-        ORDER BY percent_positiveish ASC, percent_neutral ASC
+        ORDER BY top_percentage ASC, percent_neutral ASC
     SQL
     raw_data = ActiveRecord::Base.connection.exec_query(query)
 
@@ -93,31 +92,31 @@ class DemographicsData
 
   def self.demographic_names
     [
-      "gender", "religion", "sex", "ethnic_group", "sexuality",
-      "parental_status", "disability", "belief_in_equal_opportunities",
-      "disability_declared", "identifies_disability_as", "age",
-      "single_parent", "pregnancy", "socio_economic_status"
+      'gender', 'religion', 'sex', 'ethnic_group', 'sexuality',
+      'parental_status', 'disability', 'belief_in_equal_opportunities',
+      'disability_declared', 'identifies_disability_as', 'age',
+      'single_parent', 'pregnancy', 'socio_economic_status'
     ]
   end
 
   def self.in_ignore_list?(data)
     # if the total is below 6, the demographic group is not shown in results.
-    total_less_than_6 = data["total"] < Rails.configuration.minimum_granularity
+    total_less_than_6 = data['total'] < Rails.configuration.minimum_granularity
     return true if total_less_than_6
 
     # These demographic groups are ignored in results
-    ignored_keys = ["disability_declared", "identifies_disability_as", "belief_in_equal_opportunities"]
+    ignored_keys = ['disability_declared', 'identifies_disability_as', 'belief_in_equal_opportunities']
     ignore_this_keys = data.keys.any? { |key| ignored_keys.include?(key) }
     return true if ignore_this_keys
 
     # These labels are ignored in every demographic group
-    label_ignore_list = ["prefer_not_to_say", "not_listed", "other_other", "matches_assignment_at_birth"]
+    label_ignore_list = ['prefer_not_to_say', 'not_listed', 'other_other', 'matches_assignment_at_birth']
     ignore_this_label = label_ignore_list.include?(label(data))
     return true if ignore_this_label
 
     # These demographic groups ignore the option 'none'
-    key_demographic_list = ["sex", "gender", "sexuality"]
-    ignore_this_keys_label = (data.keys.any? { |key| key_demographic_list.include?(key) } && label(data) == "none")
+    key_demographic_list = ['sex', 'gender', 'sexuality']
+    ignore_this_keys_label = (data.keys.any? { |key| key_demographic_list.include?(key) } && label(data) == 'none')
     return true if ignore_this_keys_label
 
     false
