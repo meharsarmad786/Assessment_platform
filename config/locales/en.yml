@@ -110,9 +110,9 @@ en:
           # This question is changing to combine with additional needs, soon.
           disability:
             'yes': Disabled
-            'no': Not disabled
+            'no': Not disabled nor add. needs
             additional_needs: Additional needs
-            both: Both disabled and additional needs
+            both: Both disabled & add. needs
           belief_in_equal_opportunities:
             'yes': 'Yes'
             'no': 'No'
