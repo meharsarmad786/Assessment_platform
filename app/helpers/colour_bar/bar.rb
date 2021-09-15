@@ -83,7 +83,7 @@ class ColourBar::Bar
   end
 
   # Returns the percentage width of the green section of the colour bar.
-  # (Always 100%)
+  # See note above about this being layered on top of amber and red.
   def green_width
     green_score + red_score + amber_score
   end
@@ -97,8 +97,8 @@ class ColourBar::Bar
     grey_width.to_i
   end
 
-  # Returns the percentage width of the grey section of the colour bar. This is
-  # just the same as the grey score.
+  # Returns the percentage width of the grey section of the colour bar.
+  # (Always 100%)
   def grey_width
     100
   end
