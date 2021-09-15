@@ -1,8 +1,5 @@
 # This class is used to construct the colour bars for questions or sections.
 class ColourBar::Summary
-  # Full class names needed for Tailwind JIT to pick them up
-  CLASS_MAP = ColourBar::Bar::CLASS_MAP
-
   # Initializes the ColourBar with a collection of AggregatedAnswers
   def self.with_answers(aggregated_answers)
     new(aggregated_answers)
