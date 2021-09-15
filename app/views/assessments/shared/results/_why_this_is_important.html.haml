@@ -1,10 +1,9 @@
 .relative
   .absolute.h-16.w-full.bottom-0.left-0.bg-gradient-to-t.from-white.to-transparent.rounded-lg
-  .py-4.pl-4.pr-2.rounded-lg.flex.items-stretch{ class: 'max-h-[450px]' }
-    .overflow-auto
-      .mb-8{ 'data-controller': 'richtext' }
+  .py-4.pl-4.pr-2.rounded-lg.flex.items-stretch{ class: 'h-[420px]' }
+    .overflow-auto.flex
+      .h-full{ 'data-controller': 'richtext' }
         - if question.why_important.present?
-          .pt-6= question.why_important
+          .pb-6.pt-6.flex-1= question.why_important
         - else
-          -# .py-4.pl-4.pr-2.rounded-lg.flex.items-stretch{ class: 'max-h-[450px]' }
-          .pt-6 Currently there is no information to show.
+          .pt-6.flex-1 Currently there is no information to show.
