@@ -19,15 +19,16 @@
 
     .hidden.mx-2.md:mx-8.pb-4{ data: { target: 'results.questionDetails', question_number: question.number_as_text }, class: 'h-[490px]'}
       .bg-white.rounded.mt-4.p-2.lg:p-5
-        .p-1.lg:p-3.flex.flex-col{"data-controller" => "tabs", "data-tabs-active-tab" => "border-b-2 border-grey-cta text-grey-cta font-semibold pb-3", "data-tabs-active-index" => "#{ employee_assessment ? '2' : '0'}"}
-          %ul.flex-none.border-b.border-grey-5.text-grey-1.flex.justify-between.xl:justify-start.md:text-sm.text-xs.px-4.md:px-8
-            - if employee_assessment
+        .flex.flex-col{"data-controller" => "tabs", "data-tabs-active-tab" => "border-b-2 border-grey-cta text-grey-cta font-semibold pb-3", "data-tabs-active-index" => "#{ employee_assessment ? '2' : '0'}"}
+          .border-b.border-grey-5
+            %ul.flex-none.text-grey-1.flex.justify-between.xl:justify-start.md:text-sm.text-xs.px-4.md:px-8
+              - if employee_assessment
+                %li.cursor-pointer.lg:mr-10{"data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
+                  %a.pb-3 Why this is important
+                %li.cursor-pointer.lg:mr-10{"data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
+                  %a.pb-3 Employee comments (#{@aggregated_answers.comments_for(question).count})
               %li.cursor-pointer.lg:mr-10{"data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
-                %a.pb-3 Why this is important
-              %li.cursor-pointer.lg:mr-10{"data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
-                %a.pb-3 Employee comments (#{@aggregated_answers.comments_for(question).count})
-            %li.cursor-pointer.lg:mr-10{"data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
-              %a.pb-3 Results
+                %a.pb-3 Results
           - if employee_assessment
             .hidden{"data-tabs-target" => "panel"}
               = render 'assessments/shared/results/why_this_is_important', question: question
