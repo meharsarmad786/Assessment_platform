@@ -47,7 +47,9 @@
             - else
               .p-6 There are no comments for this question.
           .hidden{"data-tabs-target" => "panel"}
-            = render 'assessments/shared/results/demographics_breakdown', question: question
+            .relative
+              .overflow-scroll{ class: 'h-[420px]' }
+                = render 'assessments/shared/results/demographics_breakdown', question: question
 
     -# Desktop
     .hidden.xl:block.xl:flex.xl:justify-between
