@@ -18,7 +18,7 @@
           = question.title
 
     .hidden.mx-2.md:mx-8.pb-4{ data: { target: 'results.questionDetails', question_number: question.number_as_text }, class: 'h-[490px]'}
-      .bg-white.rounded.mt-4.lg:py-5
+      .md:bg-white.rounded.mt-4.lg:py-5
         .flex.flex-col{"data-controller" => "tabs", "data-tabs-active-tab" => "border-b-2 border-grey-cta text-grey-cta font-semibold pb-3", "data-tabs-active-index" => "#{ employee_assessment ? '2' : '0'}"}
           .border-b.border-grey-5
             %ul.flex-none.text-grey-1.flex.justify-between.xl:justify-start.md:text-sm.text-xs.px-4.md:px-8
