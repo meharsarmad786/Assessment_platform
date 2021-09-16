@@ -23,14 +23,4 @@
       = form.label "#{question.id}_socioecon", 'Socio-Econ.Status', class: 'mr-3 my-1'
 
 .bg-grey-main-bg.rounded.py-5.md:shadow-sm
-  -# Tabs
-  .border-b.border-grey-5.text-grey-1.grid.grid-cols-2.lg:flex.md:text-sm.text-xs.px-4.md:px-8
-    .cursor-pointer
-      -# This is the active one for now.
-      .mb-3.lg:mr-10
-        %span{ class: true ? 'border-b-2 border-grey-cta text-grey-cta font-semibold pb-3' : 'pb-3' } Top 3/ Bottom 3
-    .cursor-pointer.hidden
-      .mb-3.lg:mr-10
-        %span{ class: false ? 'border-b-2 border-grey-cta text-grey-cta font-semibold pb-3' : 'pb-3' } All
-
   = render 'assessments/shared/results/top_3_bottom_3', question: question, demographics: DemographicsData.all(assessment: @assessment, question: question)
