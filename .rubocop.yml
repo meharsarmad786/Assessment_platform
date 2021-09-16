@@ -10,6 +10,8 @@ AllCops:
     - "node_modules/**/*"
   # Enable all new cops when rubocop version change
   NewCops: enable
+  # Don't tell us to install rubocop-rails and rubocop-rspec
+  SuggestExtensions: false
 
 # Ruby 3 is gonna make this default anyway...in the mean time magic comments
 # are not our jam.
@@ -28,7 +30,21 @@ Style/TrailingCommaInArrayLiteral:
 Style/MethodCallWithArgsParentheses:
   Enabled: false
 
+# Prefer single quotes
+Style/StringLiterals:
+  EnforcedStyle: single_quotes
+
+Style/WordArray:
+  Enabled: false
+
+Style/ClassAndModuleChildren:
+  Enabled: false
+
 # The way rubocop autocorrects this is v. ugly; a hard line break and no
 # indentation.
 Layout/LineLength:
+  Enabled: false
+
+# Sometimes the multiline brace layout looks weird so we ignore it
+Layout/MultilineMethodCallBraceLayout:
   Enabled: false

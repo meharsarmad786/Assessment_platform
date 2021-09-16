@@ -61,7 +61,6 @@ en:
             owner_is_senior:
               inclusion: "Please accept responsibility for GEC commitments"
 
-
   assessment:
     shared:
       results:
@@ -73,6 +72,91 @@ en:
     employee_results:
       flag:
         tooltip: This question had a least one demographic with a significant negative response.
+      demographics_breakdown:
+        labels:
+          sex:
+            man: Men
+            woman: Women
+            intersex: Intersex
+            trans_man: Trans men
+            trans_woman: Trans women
+          gender:
+            # Will be grouped eventually
+            non_binary: Non-binary
+            variant_identity: Gender variant identity
+          sexuality:
+            # Not listed & LGBQ will be grouped eventually
+            lgbq: LGBQ+
+            heterosexual: Heterosexual
+            not_listed: Sexuality not listed
+          religion:
+            # Some of these may be grouped eventually
+            none: No religion
+            muslim: Muslim
+            hindu: Hindu
+            buddhist: Buddhist
+            christian: Christian
+            jewish: Jewish
+            other: Other religion
+            sikh: Sikh
+          parental_status:
+            # Some of these may be grouped eventually
+            parent: Parents
+            carer: Carers
+            guardian: Guardians
+            none: Not parents
+            parent_or_guardian: Parents or guardians
+            other: Other
+          # This question is changing to combine with additional needs, soon.
+          disability:
+            'yes': Disabled
+            'no': Not disabled nor add. needs
+            additional_needs: Additional needs
+            both: Both disabled & add. needs
+          belief_in_equal_opportunities:
+            'yes': 'Yes'
+            'no': 'No'
+          ethnic_group:
+            # When we have grouping, we can group these.
+            #white_british: White
+            #white_irish: White
+            #white_traveller: White
+            #white_other: White
+            #white_any: White
+            #mixed_white_and_black_caribbean: Mixed ethnicity
+            #mixed_white_and_black_african: Mixed ethnicity
+            #mixed_white_and_asian: Mixed ethnicity
+            #mixed_other: Mixed ethnicity
+            #asian_indian: Asian
+            #asian_pakistani: Asian
+            #asian_bangladeshi: Asian
+            #asian_chinese: Asian
+            #asian_other: Asian
+            #black_african: Black
+            #black_caribbean: Black
+            #black_other: Black
+            other_arab: Arab
+            #asian_or_asian_british: Asian
+            #black_african_caribbean_or_black_british: Black
+            indigenous: Indigenous
+          age:
+            "16_19": 16 - 19
+            "20_39": 20 - 39
+            "30_39": 30 - 39
+            "40_49": 40 - 49
+            "50_59": 50 - 59
+            60_plus: 60+
+          single_parent:
+            'yes': Single parents
+            'no': Not single parents
+          pregnancy:
+            'yes': Been pregnant here
+            'no': Not been pregnant here
+          socio_economic_status:
+            never_lower: Not low SES
+            currently_lower: Current low SES
+            previously_lower: Previously low SES
+
     new:
       school_locations: 'setting/ site, department or team:'
       business_locations: 'location, office or branch:'
@@ -113,7 +197,11 @@ en:
     disability:
       'no': 'No'
       prefer_not_to_say: I'd prefer not to say
-      'yes': 'Yes'
+      'yes':
+        v1: 'Yes'
+        v2: 'I have a disability'
+      'additional_needs': I have additional needs
+      both: I have both a disability and additional needs
     ethnic_group:
       groups:
         asian: Asian / Asian British
@@ -180,7 +268,6 @@ en:
       parent: Parent
       parent_or_guardian: I'm a parent or guardian
       prefer_not_to_say: I'd prefer not to say
-      other: Something else
     religion:
       buddhist: Buddhist
       christian: Christian
@@ -214,10 +301,6 @@ en:
       none: I don’t identify as having an orientation
       not_listed: Another orientation that’s not listed here
       prefer_not_to_say: I'd prefer not to say
-    additional_needs:
-      'no': 'No'
-      prefer_not_to_say: I'd prefer not to say
-      'yes': 'Yes'
     disability_declared:
       'no': 'No'
       prefer_not_to_say: I'd prefer not to say
@@ -252,6 +335,7 @@ en:
       currently_lower: I'm currently at a lower socio-economic status
       previously_lower: I've previously been at a lower socio-economic status
       prefer_not_to_say: I'd prefer not to say
+
   helpers:
     label:
       assessment:
@@ -287,6 +371,7 @@ en:
           school: Why has this educational organisation signed up to the GEC?
         website: What is your setting's website address?
         represented_organisation: What is the name of the organisation/setting you are representing?
+
   location:
     business_info: First let's add the different branches or office locations that you'd like to be able to view separately in your results.
     school_info: Let's add the different settings that you'd like to be able to view separately in your results.
@@ -304,12 +389,14 @@ en:
     student_body_makeup:
       mixed_sex: Mixed sex
       single_sex: Single-sex
+
   progress_value:
     chosen_option:
       dont_know: I don't know
       in_progress: In progress
       'no': 'No'
       'yes': 'Yes'
+
   question:
     response_types:
       likert: Likert

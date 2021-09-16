@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_09_01_142749) do
+ActiveRecord::Schema.define(version: 2021_09_13_133021) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -94,7 +94,6 @@ ActiveRecord::Schema.define(version: 2021_09_01_142749) do
     t.bigint "location_id"
     t.bigint "department_id"
     t.string "comments", array: true
-    t.integer "additional_needs"
     t.integer "disability_declared"
     t.integer "identifies_disability_as"
     t.integer "age"
@@ -153,6 +152,7 @@ ActiveRecord::Schema.define(version: 2021_09_01_142749) do
     t.boolean "equal_leadership"
     t.boolean "equal_management"
     t.integer "mark"
+    t.integer "num_of_schools"
     t.string "age_phase"
     t.integer "students_on_role"
     t.integer "full_time_staff"
@@ -160,7 +160,6 @@ ActiveRecord::Schema.define(version: 2021_09_01_142749) do
     t.string "focusing_on_whole_setting"
     t.boolean "cluster_is_using_gec"
     t.boolean "existing_equalities_policy"
-    t.integer "num_of_schools"
     t.index ["organisation_id"], name: "index_assessments_on_organisation_id"
   end
 
@@ -175,6 +174,7 @@ ActiveRecord::Schema.define(version: 2021_09_01_142749) do
   create_table "employee_assessments", force: :cascade do |t|
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.integer "employee_id"
     t.integer "sex"
     t.integer "gender"
     t.integer "sexuality"
@@ -182,9 +182,7 @@ ActiveRecord::Schema.define(version: 2021_09_01_142749) do
     t.integer "parental_status"
     t.integer "disability"
     t.integer "belief_in_equal_opportunities"
-    t.integer "employee_id"
     t.integer "ethnic_group"
-    t.integer "additional_needs"
     t.integer "disability_declared"
     t.integer "identifies_disability_as"
     t.integer "age"
@@ -244,9 +242,9 @@ ActiveRecord::Schema.define(version: 2021_09_01_142749) do
     t.integer "student_body_makeup"
     t.string "permitted_domains", null: false
     t.datetime "membership_active_until"
+    t.string "school_type"
     t.boolean "owner_is_senior"
     t.string "represented_organisation"
-    t.string "school_type"
     t.index ["owner_id"], name: "index_organisations_on_owner_id"
   end
 
@@ -265,14 +263,16 @@ ActiveRecord::Schema.define(version: 2021_09_01_142749) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.string "options", array: true
-    t.boolean "reverse_score", default: false
     t.boolean "important", default: false, null: false
+    t.boolean "reverse_score", default: false, null: false
     t.string "resource_one"
     t.string "resource_two"
     t.string "resource_three"
     t.boolean "required", default: true, null: false
     t.integer "parent_question_id"
     t.boolean "has_comments", default: false, null: false
+    t.bigint "old_question_id"
+    t.index ["old_question_id"], name: "index_questions_on_old_question_id"
     t.index ["section_id"], name: "index_questions_on_section_id"
   end
 
@@ -400,6 +400,7 @@ ActiveRecord::Schema.define(version: 2021_09_01_142749) do
   add_foreign_key "locations", "assessments"
   add_foreign_key "locations", "users", column: "representative_id"
   add_foreign_key "organisations", "users", column: "owner_id"
+  add_foreign_key "questions", "questions", column: "old_question_id"
   add_foreign_key "questions", "sections"
   add_foreign_key "recommendations", "questions"
   add_foreign_key "sections", "surveys"

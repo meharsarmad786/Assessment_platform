@@ -4,36 +4,20 @@
 class AggregatedAnswer < ApplicationRecord
   belongs_to :assessment
   belongs_to :question
+  belongs_to :location, optional: true
+  belongs_to :department, optional: true
 
   def self.filterable_attributes
-    [
+    ([
       :location_id,
       :department_id,
-      :gender,
-      :sex,
-      :ethnic_group,
-      :sexuality,
-      :religion,
-      :parental_status,
-      :disability,
-      :belief_in_equal_opportunities,
-
-      # V2 attributes, minus a couple of disability ones
-      # which we collect, but don't allow filtering on (they're
-      # for the demographic infographic, later)
-      :additional_needs,
-      :age,
-      :single_parent,
-      :pregnancy,
-      :socio_economic_status
-    ].freeze
+    ] + EmployeeAssessment::FILTERABLE_DEMOGRAPHICS).freeze
   end
 
   def self.comments_for(question)
-    self.
-      where(question: question).
-      where.not(comments: nil).
-      pluck('comments').
-      flatten
+    where(question: question)
+      .where.not(comments: nil)
+      .pluck("comments")
+      .flatten
   end
 end

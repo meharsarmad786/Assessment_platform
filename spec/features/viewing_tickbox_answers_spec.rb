@@ -1,4 +1,4 @@
-require 'rails_helper'
+require "rails_helper"
 
 RSpec.describe "Viewing tickbox answers", js: true do
   let!(:self_assessment_answer) { create(:answer, :progress) }
@@ -10,7 +10,7 @@ RSpec.describe "Viewing tickbox answers", js: true do
   let!(:location1) { create(:location, assessment: assessment) }
   let!(:location2) { create(:location, assessment: assessment) }
   let!(:department1) { create(:department, assessment: assessment) }
-  let!(:department2) { create(:department, assessment: assessment) }
+  let!(:department2) { create(:department, assessment: assessment, name: "Second department") }
 
   before do
     # Pair the self assessment answers with the employee answers.
@@ -62,7 +62,7 @@ RSpec.describe "Viewing tickbox answers", js: true do
     end
   end
 
-  context 'if someone gives positive answers' do
+  context "if someone gives positive answers" do
     let(:answer2) { create(:answer, :tick, question: question) }
 
     before do
@@ -75,21 +75,21 @@ RSpec.describe "Viewing tickbox answers", js: true do
       answer2.submission.update(assessment: assessment, submitted_at: Time.now)
     end
 
-    it 'shows the percentage result' do
+    it "shows the percentage result" do
       close_assessment!
       # This is the link title, not the copy. The copy is identical to the
       # self assessment widget.
-      click_link 'View full employee results'
+      click_link "View full employee results"
 
       click_on "Expand section #{question.section.number} question scores"
-      click_button "Expand question #{question.section.number}.#{question.number} score" 
+      click_button "Expand question #{question.section.number}.#{question.number} score"
 
       within("#test-question-#{question.id}-option-0") do
         expect(page).to have_text("50\n%")
       end
     end
 
-    context 'if employee submissions have locations and departments' do
+    context "if employee submissions have locations and departments" do
       before do
         answer.submission.update!(
           assessment: assessment,
@@ -108,9 +108,9 @@ RSpec.describe "Viewing tickbox answers", js: true do
       end
 
       it "can filter the results by location" do
-        expect(page).to have_content 'Filter Results'
-        expect(page).to_not have_link 'Clear filters'
-        expect(page).to_not have_content 'No results matching those filters.'
+        expect(page).to have_content "Filter Results"
+        expect(page).to_not have_link "Clear filters"
+        expect(page).to_not have_content "No results matching those filters."
         click_button "Expand section #{question.section.number} question scores"
         click_button "Expand question #{question.section.number}.#{question.number} score"
 
@@ -119,11 +119,11 @@ RSpec.describe "Viewing tickbox answers", js: true do
         end
 
         # Apply a filter.
-        click_button 'Filter results'
-        click_button 'Location'
+        click_button "Filter results"
+        click_button "Location"
         check location1.name
-        within ('.modal') do
-          click_button 'Filter results'
+        within(".modal") do
+          click_button "Filter results"
         end
         click_button "Expand section #{question.section.number} question scores"
         click_button "Expand question #{question.section.number}.#{question.number} score"
@@ -134,9 +134,9 @@ RSpec.describe "Viewing tickbox answers", js: true do
       end
 
       it "can filter the results by department" do
-        expect(page).to have_content 'Filter Results'
-        expect(page).to_not have_link 'Clear filters'
-        expect(page).to_not have_content 'No results matching those filters.'
+        expect(page).to have_content "Filter Results"
+        expect(page).to_not have_link "Clear filters"
+        expect(page).to_not have_content "No results matching those filters."
         click_button "Expand section #{question.section.number} question scores"
         click_button "Expand question #{question.section.number}.#{question.number} score"
 
@@ -145,11 +145,11 @@ RSpec.describe "Viewing tickbox answers", js: true do
         end
 
         # Apply a filter.
-        click_button 'Filter results'
-        click_button 'Department'
+        click_button "Filter results"
+        click_button "Department"
         check department1.name
-        within ('.modal') do
-          click_button 'Filter results'
+        within(".modal") do
+          click_button "Filter results"
         end
         click_button "Expand section #{question.section.number} question scores"
         click_button "Expand question #{question.section.number}.#{question.number} score"
