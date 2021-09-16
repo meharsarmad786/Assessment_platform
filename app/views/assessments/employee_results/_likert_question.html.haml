@@ -42,16 +42,16 @@
             = render 'assessments/shared/results/why_this_is_important', question: question
           .hidden{"data-tabs-target" => "panel"}
             - if @aggregated_answers && @aggregated_answers.comments_for(question).any?
-              .my-3.md:my-4.lg:my-6.mx-6.pb-6
+              .my-3.md:my-4.pb-6.mr-2
                 = render 'assessments/shared/results/comments', comments: @aggregated_answers.comments_for(question), question: question
             - else
-              .my-3.md:my-4.lg:my-6.mx-6.pb-6 There are no comments for this question.
+              .p-6 There are no comments for this question.
           .hidden{"data-tabs-target" => "panel"}
             = render 'assessments/shared/results/demographics_breakdown', question: question
 
     -# Desktop
     .hidden.xl:block.xl:flex.xl:justify-between
-      .bg-white.rounded.mt-4.p-2.xl:p-5{class: 'xl:w-2/5'}
+      .bg-white.rounded.mt-4.xl:py-5{class: 'xl:w-2/5'}
         .flex.flex-col{"data-controller" => "tabs", "data-tabs-active-tab" => "border-b-2 border-grey-cta text-grey-cta font-semibold pb-3"}
           .border-b.border-grey-5
             %ul.flex-none.border-b.border-grey-5.text-grey-1.flex.justify-between.md:text-sm.text-xs.px-4.md:px-8
@@ -63,10 +63,10 @@
             = render 'assessments/shared/results/why_this_is_important', question: question
           .hidden{"data-tabs-target" => "panel"}
             - if @aggregated_answers && @aggregated_answers.comments_for(question).any?
-              .my-3.md:my-4.lg:my-6.mx-6.pb-6
+              .lg:my-6.pb-6
                 = render 'assessments/shared/results/comments', comments: @aggregated_answers.comments_for(question), question: question
             - else
-              .my-3.md:my-4.lg:my-6.mx-6.pb-6 There are no comments for this question.
+              .p-6 There are no comments for this question.
       .bg-white.mt-4.p-2.xl:p-5{class: 'xl:w-7/12'}
         .p-1.lg:p-5
           %h3.font-semibold.text-2xl.my-5
@@ -76,7 +76,7 @@
     - if (question.recommendations.none? && question.has_recommended_resources?)
       .p-2.md:px-4.md:bg-white.md:mt-4
         .my-3.md:my-4.md:mb-6.lg:mt-6.lg:mb-8
-          .my-3.md:my-4.lg:my-6
+          .my-3.md:my-4.lg:my-6.mr-2
             = render 'assessments/shared/results/recommended_resources', resources: @resources.for_question(question)
 
     - if question.recommendations.any?
