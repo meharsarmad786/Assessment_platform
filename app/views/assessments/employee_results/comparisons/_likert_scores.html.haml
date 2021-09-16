@@ -1,0 +1,15 @@
+.grid.grid-cols-2.gap-6
+  .w-80.flex.items{id: "test-question-#{question.old_question&.id}-previous" }
+    .flex-none.my-auto.mr-4.font-semibold
+      = @previous_assessment.created_at.year
+    - if question.old_question
+      .flex-1
+        = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar.with_answers(@previous_aggregated_answers).for_question(question.old_question)
+    - else
+      .flex-1.flex.items-center
+        No eqivalent past question
+  .w-80.flex.items{id: "test-question-#{question.id}-current" }
+    .flex-none.my-auto.mr-4.font-semibold
+      = @assessment.created_at.year
+    .flex-1
+      = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar.with_answers(@aggregated_answers).for_question(question)

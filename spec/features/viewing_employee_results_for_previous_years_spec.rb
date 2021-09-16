@@ -19,6 +19,9 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
     assessment_1.update!(created_at: 1.year.ago)
     # Associate the assessment with the org.
     assessment_1.update!(organisation: organisation)
+    employee_answer_1.answer_value.update!(chosen_option: :strongly_disagree)
+    employee_answer_2.answer_value.update!(chosen_option: :strongly_agree)
+    employee_answer_2.question.update!(old_question: employee_answer_1.question)
 
     sign_in_and_otp organisation.owner
     complete_assessment(organisation, assessment_1, rep_answer_1, employee_answer_1)
@@ -40,5 +43,83 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
     click_link assessment_2.created_at.year.to_s
     expect(current_path).to eq "/assessments/#{assessment_2.id}/employee_results"
     expect(page).to have_content current_section_title
+  end
+
+
+  context "viewing the results year-on-year" do
+    it "can navigate to page with the drop down" do
+      visit "/assessments/#{assessment_1.id}/employee_results"
+      click_button assessment_1.created_at.year.to_s
+      click_link "Year-on-year"
+      expect(current_path).to eq "/assessments/#{assessment_1.id}/employee_results/comparisons"
+    end
+
+    it "shows the most recent assessment section titles" do
+      visit "/assessments/#{assessment_1.id}/employee_results/comparisons"
+      expect(page).to have_content current_section_title
+    end
+
+    it "shows the results for sections side by side" do
+      visit "/assessments/#{assessment_1.id}/employee_results/comparisons"
+      within "#test-section-number-#{employee_answer_2.question.section.id}-previous" do
+        expect(page).to have_content(assessment_1.created_at.year)
+        expect(page).to have_css(".test-colour-bar", visible: :hidden, text: "100-100-100-100")
+      end
+      within "#test-section-number-#{employee_answer_2.question.section.id}-current" do
+        expect(page).to have_content(assessment_2.created_at.year)
+        expect(page).to have_css(".test-colour-bar", visible: :hidden, text: "100-100-0-0")
+      end
+    end
+
+    it "shows the results for questions side by side" do
+      visit "/assessments/#{assessment_1.id}/employee_results/comparisons"
+      # Check that the expanded results match
+      click_button "Expand section #{employee_answer_2.question.section.number} question scores"
+      # Wait for it to load
+      expect(page).to_not have_text "Fetching results"
+      within "#test-question-#{employee_answer_1.question.id}-previous" do
+        expect(page).to have_content(assessment_1.created_at.year)
+        expect(page).to have_css(".test-colour-bar", visible: :hidden, text: "100-100-100-100")
+      end
+      within "#test-question-#{employee_answer_2.question.id}-current" do
+        expect(page).to have_content(assessment_2.created_at.year)
+        expect(page).to have_css(".test-colour-bar", visible: :hidden, text: "100-100-0-0")
+      end
+    end
+
+    context "if there is no old question" do
+      before do
+        employee_answer_2.question.update!(old_question: nil)
+      end
+
+      it "shows the results for sections side by side" do
+        visit "/assessments/#{assessment_1.id}/employee_results/comparisons"
+        within "#test-section-number-#{employee_answer_2.question.section.id}-previous" do
+          expect(page).to have_content("No eqivalent past question")
+          expect(page).to_not have_css(".test-colour-bar", visible: :hidden)
+        end
+        within "#test-section-number-#{employee_answer_2.question.section.id}-current" do
+          expect(page).to have_content(assessment_2.created_at.year)
+          expect(page).to have_css(".test-colour-bar", visible: :hidden, text: "100-100-0-0")
+        end
+      end
+
+      it "shows the a message if there is no old question for questions side by side" do
+        visit "/assessments/#{assessment_1.id}/employee_results/comparisons"
+        # Check that the expanded results match
+        click_button "Expand section #{employee_answer_2.question.section.number} question scores"
+        # Wait for it to load
+        expect(page).to_not have_text "Fetching results"
+        within "#test-question--previous" do
+          expect(page).to have_content(assessment_1.created_at.year)
+          expect(page).to have_content("No eqivalent past question")
+          expect(page).to_not have_css(".test-colour-bar", visible: :hidden)
+        end
+        within "#test-question-#{employee_answer_2.question.id}-current" do
+          expect(page).to have_content(assessment_2.created_at.year)
+          expect(page).to have_css(".test-colour-bar", visible: :hidden, text: "100-100-0-0")
+        end
+      end
+    end
   end
 end

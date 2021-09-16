@@ -21,8 +21,11 @@
             = render 'flag'
 
         .flex-grow.md:flex-grow-0.test-scores
-          .w-full.md:w-64.2xl:w-80
-            = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar::Summary.with_answers(@aggregated_answers).for_question(question)
+          - if @comparison
+            = render 'assessments/employee_results/comparisons/likert_scores', question: question
+          - else
+            .w-full.md:w-64.2xl:w-80
+              = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar::Summary.with_answers(@aggregated_answers).for_question(question)
 
 
   .hidden.xl:px-4.pb-4{ data: { target: 'results.questionDetails', 'question-number': question.number_as_text }}
