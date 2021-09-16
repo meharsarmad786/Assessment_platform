@@ -39,8 +39,10 @@ module DropdownHelper
 
   # Method to determine if the year-on-year option should be rendered.
   # Returns a bool.
-  def render_year_on_year?
-    current_page?(assessment_employee_results_path) ||
-      current_page?(comparison_assessment_employee_results_path)
+  def render_year_on_year?(completed_assessments)
+    completed_assessments.count > 1 && (
+      current_page?(assessment_employee_results_path) ||
+        current_page?(comparison_assessment_employee_results_path)
+    )
   end
 end
