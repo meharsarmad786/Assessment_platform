@@ -3,7 +3,7 @@
     -# Header
     .flex.justify-between.items-center.flex-wrap.lg:flex-nowrap
       .flex.justify-start.items-center.w-full.lg:w-auto
-        %button.js-test-reveal-question-details.transform.question-arrow.mr-5.flex-none{ title: "Expand question #{question.number_as_text} score", data: {action: 'click->results#expandQuestionDetails', 'question-number': question.number_as_text } }
+        %button.js-test-reveal-question-details.transform.question-arrow.mr-5.flex-none{ id: question.title.parameterize, title: "Expand question #{question.number_as_text} score", data: { action: 'click->results#expandQuestionDetails', 'question-number': question.number_as_text } }
           = inline_svg_tag('icons/chevron.svg', class: 'fill-current text-grey-2 w-3 md:w-4')
 
         .hidden
@@ -22,7 +22,7 @@
 
         .flex-grow.md:flex-grow-0.test-scores
           .w-full.md:w-64.2xl:w-80
-            = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar.with_answers(@aggregated_answers).for_question(question)
+            = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar::Summary.with_answers(@aggregated_answers).for_question(question)
 
 
   .hidden.px-2.md:px-4.pb-4{ data: { target: 'results.questionDetails', 'question-number': question.number_as_text }}
