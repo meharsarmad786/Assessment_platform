@@ -8,7 +8,7 @@
           = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar.with_answers(@previous_aggregated_answers).for_questions(section.questions.map(&:old_question))
       - else
         .flex-1.flex.items-center
-          No eqivalent past questions
+          No equivalent past questions
     .w-80.flex.items{ id: "test-section-number-#{section.id}-current" }
       .flex-none.my-auto.mr-4.font-semibold
         = @assessment.created_at.year
