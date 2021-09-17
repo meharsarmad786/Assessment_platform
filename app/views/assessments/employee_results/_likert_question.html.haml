@@ -25,10 +25,10 @@
             = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar::Summary.with_answers(@aggregated_answers).for_question(question)
 
 
-  .hidden.px-2.md:px-4.pb-4{ data: { target: 'results.questionDetails', 'question-number': question.number_as_text }}
+  .hidden.xl:px-4.pb-4{ data: { target: 'results.questionDetails', 'question-number': question.number_as_text }}
     -# Mobile and tablet
     .block.xl:hidden{ class: 'h-[490px]'}
-      .md:bg-white.rounded.mt-4.h-full
+      .rounded.mt-4.h-full
         .flex.flex-col.h-full{"data-controller" => "tabs", "data-tabs-active-tab" => "border-b-2 border-grey-cta text-grey-cta font-semibold pb-3", "data-tabs-active-index" => "2"}
           .border-b.border-grey-5
             %ul.flex-none.border-b.border-grey-5.text-grey-1.flex.md:text-sm.text-xs
