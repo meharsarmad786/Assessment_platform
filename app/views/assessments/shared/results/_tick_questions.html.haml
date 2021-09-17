@@ -17,7 +17,7 @@
         .text-xs.md:text-base.md:mr-8.text-grey-cta
           = question.title
 
-    .hidden.xl:mx-8.pb-4{ data: { target: 'results.questionDetails', question_number: question.number_as_text }, class: 'h-[490px]'}
+    .hidden.xl:mx-8.pb-4.mt-4{ data: { target: 'results.questionDetails', question_number: question.number_as_text } }
       .xl:bg-white.rounded
         .flex.flex-col{"data-controller" => "tabs", "data-tabs-active-tab" => "border-b-2 border-grey-cta text-grey-cta font-semibold pb-3", "data-tabs-active-index" => "#{ employee_assessment ? '2' : '0'}"}
           .border-b.border-grey-5
@@ -40,7 +40,7 @@
                 .p-6 There are no comments for this question.
           .hidden{"data-tabs-target" => "panel"}
             .relative
-              .mt-4.flex.flex-col.mx-2.md:mx-6.p-2.overflow-scroll{ class: 'h-[420px]' }
+              .mt-4.flex.flex-col.mx-2.md:mx-6.p-2
                 - question.options.each_with_index do |option, index|
                   .bg-grey-main-bg.px-4.py-3.flex.my-1{id: "test-question-#{question.id}-option-#{index}"}
                     .w-28.sm:w-48.lg:w-96.mr-5.font-semibold.mr-4.flex-none.text-sm= option
