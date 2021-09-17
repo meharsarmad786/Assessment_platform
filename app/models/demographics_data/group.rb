@@ -1,10 +1,44 @@
 class DemographicsData
   # A Group behaves like a Row but represents several rows as one.
   class Group
+    include ComparableDemographicDatum
+
+    # Group configuration
+    GROUPS = [
+      {
+        # I guess this belongs in locales and we could 'key' the groups
+        # instead?
+        label: 'Gender Variant Identities',
+        demographic: 'gender',
+        contains: ['non_binary', 'variant_identity']
+      },
+
+      {
+        label: 'Racially marginalised groups',
+        demographic: 'ethnic_group',
+        contains: [
+          'other_arab', 'asian_or_asian_british',
+          'black_african_caribbean_or_black_british', 'indigenous',
+          'mixed_other'
+        ]
+      }
+
+      # TODO: Needs the rest of the groups defined.
+    ]
+
     attr_reader :label
 
     # Take in demographics data and produce some groups
-    def self.from_demographics_data(rows)
+    def self.from_data(data)
+      GROUPS.map do |group_config|
+        # Find the relevant data
+        rows = data.select do |row|
+          row.label_key == group_config[:demographic] &&
+            group_config[:contains].include?(row.label)
+        end
+        # Construct a new group
+        Group.new rows, group_config[:label]
+      end
     end
 
     def label_key
@@ -16,8 +50,26 @@ class DemographicsData
       return @colour_bar_percentages if @colour_bar_percentages
       colour_bar_percentages = {}
       [:green, :red, :amber, :grey].each do |colour|
-        colour_bar_percentages[colour] = @rows.map { |row| row.colour_bar_percentages.send(colour) }.sum / @length
+        colour_bar_percentages[colour] = @rows.sum { |row| row.colour_bar_percentages.send(colour) } / @length
       end
+      @colour_bar_percentages = OpenStruct.new colour_bar_percentages
+    end
+
+    def total
+      @rows.sum { |row| row.data['total'] }
+    end
+
+    # For sorting
+    #
+    # I feel like there's a neater way to calculate averages.
+    def top_percentage
+      @top_percentage ||=
+        @rows.sum(&:top_percentage) / @length
+    end
+
+    def percent_neutral
+      @percent_neutral ||=
+        @rows.sum(&:percent_neutral) / @length
     end
 
     private

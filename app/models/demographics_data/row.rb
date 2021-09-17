@@ -1,6 +1,8 @@
 class DemographicsData
   # Wrapper around row of Demographic data.
   class Row
+    include ComparableDemographicDatum
+
     attr_reader :data
 
     def initialize(data)
@@ -26,6 +28,19 @@ class DemographicsData
         amber: percentage(@data['percent_neutral']),
         grey: percentage(@data['percent_na'])
       })
+    end
+
+    # For sorting
+    def top_percentage
+      @data['top_percentage']
+    end
+
+    def percent_neutral
+      @data['percent_neutral']
+    end
+
+    def total
+      @data['total']
     end
 
     private

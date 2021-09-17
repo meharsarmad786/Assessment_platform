@@ -81,17 +81,36 @@ class DemographicsData
       includes_key = row_data.keys.any? { |key| DEMOGRAPHIC_NAMES.include?(key) }
       includes_key && !in_ignore_list?(row)
     end
+
+    # Calculate groupings
+    groups = Group.from_data @rows
+
+    # And place them in @rows.
+    # TODO: Given that @rows is already _mostly_ sorted, it'd be swell if we
+    # could do some kind of sorted insertion here rather than concatenating
+    # and sorting. But I don't want to get hung up on premature optimisation
+    # right now.
+    #
+    # I guess we could also not bother sorting in SQL.
+    @rows = (@rows + groups).sort
+
+    # Now finally filter out any that are too small, do this after putting
+    # them all together for two reasons:
+    #
+    # 1. Groups can be composed of smaller demographics
+    # 2. Groups smaller than 6 still need to be removed
+    @rows = @rows.reject { |row| too_small?(row) }
   end
 
   def aggregated_answers_present?(assessment, question)
     AggregatedAnswer.where(assessment_id: assessment.id, question_id: question.id).present?
   end
 
-  def in_ignore_list?(row)
-    # if the total is below 6, the demographic group is not shown in results.
-    total_less_than_6 = row.data['total'] < Rails.configuration.minimum_granularity
-    return true if total_less_than_6
+  def too_small?(row)
+    row.total < Rails.configuration.minimum_granularity
+  end
 
+  def in_ignore_list?(row)
     # These demographic groups are ignored in results
     ignored_keys = ['disability_declared', 'identifies_disability_as', 'belief_in_equal_opportunities']
     ignore_this_keys = row.data.keys.any? { |key| ignored_keys.include?(key) }
