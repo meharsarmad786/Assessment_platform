@@ -18,6 +18,12 @@ namespace :setup do
       return
     end
 
+    # Heroku runs our release command (which we use to migrate the DB) before
+    # running the postdeploy script (which includes this rake task). So we need
+    # to start again to pull the latest staging DB in (heroku pg:pull doesn't
+    # work unless the database is empty)
+    %x(heroku pg:reset DATABASE)
+
     # Pull from DATABASE_URL on staging to $DATABASE_URL (which will expand
     # to this app's database)
     %x(heroku pg:pull DATABASE_URL $DATABASE_URL --app gec-assessment-staging)
