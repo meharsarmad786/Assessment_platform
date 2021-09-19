@@ -22,7 +22,7 @@ namespace :setup do
     # running the postdeploy script (which includes this rake task). So we need
     # to start again to pull the latest staging DB in (heroku pg:pull doesn't
     # work unless the database is empty)
-    reset_successful = system 'heroku pg:reset DATABASE --app $HEROKU_APP_NAME'
+    reset_successful = system 'heroku pg:reset DATABASE --app $HEROKU_APP_NAME --confirm $HEROKU_APP_NAME'
     unless reset_successful
       warn 'Failed to reset DATABASE'
       next
