@@ -12,8 +12,8 @@ namespace :setup do
       return
     end
 
-    %x(command -v heroku)
-    unless $CHILD_STATUS.success?
+    cli_present = system "/bin/sh -c 'command -v heroku'"
+    unless cli_present
       puts 'Skipping setup:import_staging, could not find Heroku CLI'
       return
     end
@@ -22,10 +22,14 @@ namespace :setup do
     # running the postdeploy script (which includes this rake task). So we need
     # to start again to pull the latest staging DB in (heroku pg:pull doesn't
     # work unless the database is empty)
-    %x(heroku pg:reset DATABASE)
+    reset_successful = system 'heroku pg:reset DATABASE'
+    unless reset_successful
+      warn 'Failed to reset DATABASE'
+      return
+    end
 
     # Pull from DATABASE_URL on staging to $DATABASE_URL (which will expand
     # to this app's database)
-    %x(heroku pg:pull DATABASE_URL $DATABASE_URL --app gec-assessment-staging)
+    system 'heroku pg:pull DATABASE_URL $DATABASE_URL --app gec-assessment-staging'
   end
 end
