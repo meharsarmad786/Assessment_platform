@@ -36,5 +36,5 @@
 
 - unless f.object.response_type == 'progress'
   .field
-    = f.label :why_important, 'Why is this question important?', required: true, class: 'form-label'
+    = f.label :why_important, 'Why is this question important?', class: 'form-label'
     = f.rich_text_area :why_important, class: "form-field"

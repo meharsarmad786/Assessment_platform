@@ -14,21 +14,21 @@
       Groups who responded most negatively:
     .grid.grid-cols-3.lg:gap-x-8.px-4.md:px-8
       -# Bottom three demographics.
-      - demographics.take(3).each do |data|
-        .flex.items-center.text-sm.py-3{ data: { target: "bottom-3-label", value: "#{DemographicsData.label(data)}" } }
-          = t("assessments.employee_results.demographics_breakdown.labels.#{DemographicsData.label_key(data)}.#{DemographicsData.label(data)}")
+      - demographics.take(3).each do |row|
+        .flex.items-center.text-sm.py-3{ data: { target: "bottom-3-label", value: "#{row.label}" } }
+          = t("assessments.employee_results.demographics_breakdown.labels.#{row.label_key}.#{row.label}")
         .col-span-2.py-3
-          = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar::Bar.new(DemographicsData.colour_bar_percentages(data))
+          = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar::Bar.new(row.colour_bar_percentages)
 
     .font-semibold.text-grey-cta.py-5.px-4.md:px-8.md:text-sm.text-xs
       Groups who responded most positively:
     .grid.grid-cols-3.lg:gap-x-8.px-4.md:px-8
       -# Top three demographics.
-      - demographics.last(3).each do |data|
-        .flex.items-center.text-sm.py-3{ data: { target: "top-3-label", value: "#{DemographicsData.label(data)}" } }
-          = t("assessments.employee_results.demographics_breakdown.labels.#{DemographicsData.label_key(data)}.#{DemographicsData.label(data)}")
+      - demographics.last(3).each do |row|
+        .flex.items-center.text-sm.py-3{ data: { target: "top-3-label", value: "#{row.label}" } }
+          = t("assessments.employee_results.demographics_breakdown.labels.#{row.label_key}.#{row.label}")
         .col-span-2.py-3
-          = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar::Bar.new(DemographicsData.colour_bar_percentages(data))
+          = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar::Bar.new(row.colour_bar_percentages)
 
 - else
   No demographic data to show
