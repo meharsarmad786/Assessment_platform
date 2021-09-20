@@ -16,7 +16,7 @@
           = question.title
 
       .flex.items-center.justify-between.w-full.lg:w-auto.flex-grow
-        .md:mr-4.w-24.flex.justify-start.lg:w-auto
+        .md:mr-4.md:w-24.flex.justify-start.lg:w-auto
           - if @important_questions.includes?(question)
             = render 'flag'
 

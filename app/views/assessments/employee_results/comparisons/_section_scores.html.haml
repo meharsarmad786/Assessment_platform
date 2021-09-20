@@ -1,16 +1,16 @@
-%div
+.max-w-3xl.lg:max-w-md.xl:max-w-xl.2xl:max-w-3xl.w-full
   .grid.grid-cols-2.gap-6
-    .w-80.flex.items{ id: "test-section-number-#{section.id}-previous" }
-      .flex-none.my-auto.mr-4.font-semibold
+    .w-full.flex.items{ id: "test-section-number-#{section.id}-previous" }
+      .flex-none.my-auto.mr-4.font-semibold.text-xs.md:text-base
         = @previous_assessment.created_at.year
       - if section.questions.map(&:old_question).any?
         .flex-1
           = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar.with_answers(@previous_aggregated_answers).for_questions(section.questions.map(&:old_question))
       - else
-        .flex-1.flex.items-center
+        .flex-1.flex.items-center.text-xs.md:text-base
           No equivalent past questions
-    .w-80.flex.items{ id: "test-section-number-#{section.id}-current" }
-      .flex-none.my-auto.mr-4.font-semibold
+    .w-full.flex.items{ id: "test-section-number-#{section.id}-current" }
+      .flex-none.my-auto.mr-4.font-semibold.text-xs.md:text-base
         = @assessment.created_at.year
       .flex-1
         = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar.with_answers(@aggregated_answers).for_section(section)
