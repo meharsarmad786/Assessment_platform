@@ -11,6 +11,7 @@ class Organisation < ApplicationRecord
     class_name: 'Assessment'
 
   has_many :viewers, class_name: 'User', foreign_key: :viewable_organisation_id
+  has_many :action_plan_items, dependent: :destroy
 
   validates :name, presence: true
   validates :industry, presence: true, allow_nil: true
