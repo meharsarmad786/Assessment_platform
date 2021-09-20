@@ -14,6 +14,23 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
   let!(:assessment_2) { rep_answer_2.submission.assessment }
   let!(:employee_answer_2) { create(:answer, :likert) }
 
+  # For testing comparing employee results, we really need a mega amount of
+  # employee answers to deal with.
+  #
+  # We need:
+  #  - Some negative _and_ positive demographics in both assessments
+  #      So we can test that top 3 / bottom 3 is in the right order in the
+  #      two different tabs
+  #  - Some demographics that overlap (in both directions)
+  #      So we can test that the results line up
+  #  - Some demographics that don't overlap (in both directions)
+  #      So we can test that we show a message about this
+  #  - Some answers across multiple questions in one old section
+  #      So we can test that we aggregate answers correctly against older
+  #      assessments.
+  #
+  # This is painful.
+
   before do
     # Give the first assessment an old created_at date
     assessment_1.update!(created_at: 1.year.ago)
