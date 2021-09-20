@@ -8,7 +8,7 @@ module Assessments
       def index
         # Redirect the user if their employees have not responded.
         if @assessment.employee_assessments.none? || @previous_assessment.employee_assessments.none?
-          flash[:alert] = "You cannot view the assessment results. No employees have responded yet."
+          flash[:alert] = 'You cannot view the assessment results. No employees have responded yet.'
           redirect_to root_path
           return
         end
@@ -27,6 +27,7 @@ module Assessments
         @important_questions = ImportantQuestions.new @assessment
 
         # Slice available demographics in half to show in filters
+        # TODO: This can all be deleted once we get rid of the filters.
         demographics = EmployeeAssessment.demographics_by_version(@assessment.employee_survey.demographics_version)
 
         # Filter out ones we know are not allowed to be filtered. This is a bit of
@@ -36,7 +37,7 @@ module Assessments
         @left_demographics, @right_demographics =
           demographics.each_slice((demographics.size / 2.0).round).to_a
 
-        render "assessments/employee_results/index"
+        render 'assessments/employee_results/index'
       end
 
       # This route is used to fetch the employee results for a section,
@@ -56,7 +57,7 @@ module Assessments
               ) FROM recommendations
             ) AS recommendations
           SQL
-          .where("row_number < 4")
+          .where('row_number < 4')
           .where(question_id: @section.questions)
           .each_with_object({}) do |recommendation, hash|
             hash[recommendation.question_id] ||= []
@@ -79,17 +80,17 @@ module Assessments
 
         @important_questions = ImportantQuestions.new @assessment
 
-        resource_type = @organisation.school? ? "Education" : "Business"
+        resource_type = @organisation.school? ? 'Education' : 'Business'
         @resources = Resource.all resource_type
 
-        render "assessments/employee_results/section_frame"
+        render 'assessments/employee_results/section_frame'
       end
 
       def find_organisation!
         @organisation = current_user.owner_of || current_user.viewable_organisation
 
         unless @organisation
-          flash[:alert] = "You must be signed in as the owner of an organisation in order to view assessment results"
+          flash[:alert] = 'You must be signed in as the owner of an organisation in order to view assessment results'
           redirect_to root_path
         end
       end
@@ -106,7 +107,7 @@ module Assessments
       def find_completed_assessments!
         @completed_assessments = @organisation.assessments
           .joins(:assessment_transitions)
-          .where(assessment_transitions: { to_state: "employee_assessment_processed" })
+          .where(assessment_transitions: { to_state: 'employee_assessment_processed' })
           .order(:created_at)
         @most_recent = @completed_assessments.order(:created_at).last
       end

@@ -1,17 +1,43 @@
-- if demographics.present?
-  .bg-grey-main-bg.rounded.py-5.md:shadow-sm
+- if sets.any?(&:any?)
+  %div{data: {controller: 'tabs', tabs: {active_tab: 'border-b-2 border-grey-cta text-grey-cta font-semibold pb-3', active_index: 0}}}
     -# Tabs
-    .border-b.border-grey-5.text-grey-1.grid.grid-cols-2.lg:flex.md:text-sm.text-xs.px-4.md:px-8
-      .cursor-pointer
-        -# This is the active one for now.
-        .mb-3.lg:mr-10
-          %span{ class: true ? 'border-b-2 border-grey-cta text-grey-cta font-semibold pb-3' : 'pb-3' } Top 3 / Bottom 3
-      .cursor-pointer.hidden
-        .mb-3.lg:mr-10
-          %span{ class: false ? 'border-b-2 border-grey-cta text-grey-cta font-semibold pb-3' : 'pb-3' } All
+    %ul.border-b.border-grey-5.text-grey-1.grid.lg:flex.md:text-sm.text-xs.px-4.md:px-8{class: "grid-cols-#{labels.length+1}"}
+      - labels.each do |label|
+        %li.cursor-pointer{data: {action: 'click->tabs#change', tabs: {target: 'tab'}}}
+          .text-center.mx-4 Top 3 / Bottom 3 (#{label})
+      %li.cursor-pointer{data: {action: 'click->tabs#change', tabs: {target: 'tab'}}}
+        .text-center.mx-4 All
 
-    .font-semibold.text-grey-cta.py-5.px-4.md:px-8.md:text-sm.text-xs
-      Side-by-side demographics go here
+    - sets.each do |set|
+      .hidden.text-xs.md:text-sm.pt-4.space-y-2{data: {tabs: {target: 'panel'}}}
+        .font-semibold.text-grey-cta
+          Groups who responded most negatively:
+
+        .grid.grid-cols-3.gap-x-4.gap-y-1
+          - labels.each_with_index do |label, i|
+            %div{class: class_names('col-start-2': i.zero?)}
+              = label
+          - set.take(3).each do |row|
+            = render 'assessments/shared/results/demographics/comparing_demographic',
+                     row: row,
+                     anchor_set: set,
+                     sets: sets
+
+        .font-semibold.text-grey-cta
+          Groups who responded most positively:
+        
+        .grid.grid-cols-3.gap-x-4.gap-y-1
+          - labels.each_with_index do |label, i|
+            %div{class: class_names('col-start-2': i.zero?)}
+              = label
+          - set.last(3).each do |row|
+            = render 'assessments/shared/results/demographics/comparing_demographic',
+                     row: row,
+                     anchor_set: set,
+                     sets: sets
+      
+    .hidden{data: {tabs: {target: 'panel'}}}
+      .text-sm All results go here
 
 - else
   No demographic data to show

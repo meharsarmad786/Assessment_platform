@@ -1,0 +1,16 @@
+= render 'assessments/shared/results/demographics/label', row: row
+- sets.each do |set|
+  - if set == anchor_set
+    -# Shortcut because we already have the row; this is the
+       data we are comparing with.
+    = render 'assessments/employee_results/score_bar/bar',
+             colour_bar: ColourBar::Bar.new(row.colour_bar_percentages)
+  - else
+    -# TODO: Remove this hack. Find the right row
+    - set.for_demographic(row.as_demographic).tap do |comparison_row|
+      - if comparison_row
+        = render 'assessments/employee_results/score_bar/bar',
+                 colour_bar: ColourBar::Bar.new(comparison_row.colour_bar_percentages)
+      - else
+        No comparable data
+
