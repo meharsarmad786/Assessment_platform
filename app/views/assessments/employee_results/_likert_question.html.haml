@@ -83,11 +83,7 @@
               .hidden{"data-tabs-target" => "panel"}
                 = render 'assessments/shared/results/demographics_breakdown', question: question
               .hidden{"data-tabs-target" => "panel"}
-                - if @aggregated_answers && @aggregated_answers.comments_for(question).any?
-                  .lg:my-6.pb-6
-                    = render 'assessments/shared/results/comments', comments: @aggregated_answers.comments_for(question), question: question
-                - else
-                  .p-6 There are no comments for this question.
+                = render 'assessments/shared/results/all_demographics', question: question, demographics: DemographicsData.all(assessment: @assessment, question: question)
 
 
     - if (question.recommendations.none? && question.has_recommended_resources?)
