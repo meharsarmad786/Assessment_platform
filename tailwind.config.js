@@ -58,7 +58,8 @@ module.exports = {
         orange: {
           'light': '#fba54b',
           'dark': '#ff9500',
-          'score': '#ff8200'
+          'score': '#ff8200',
+          'severity': '#f8903c'
         },
         yellow: {
           'light': '#fde85d',

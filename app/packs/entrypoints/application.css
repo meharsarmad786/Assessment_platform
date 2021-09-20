@@ -17,6 +17,7 @@
 @import '../stylesheets/_resources.css';
 @import '../stylesheets/_recommendations.css';
 @import '../stylesheets/_dropdown.css';
+@import '../stylesheets/_action_plan_items.css';
 
 @import "tailwindcss/components";
 @import "tailwindcss/utilities";

@@ -77,6 +77,8 @@ Rails.application.routes.draw do
   # E-learning resources
   resources :resources, only: [:index, :show]
 
+  get "action_plan", to: "action_plan_items#index"
+
   resources :departments, only: [:new, :edit] do
     collection do
       post :bulk_modify
