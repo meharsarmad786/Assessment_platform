@@ -1,5 +1,3 @@
-require 'English'
-
 namespace :setup do
   # Only applicable in a review app environment. If a HEROKU_API_KEY is
   # present, use it to pull the staging database to this review app.
@@ -14,8 +12,7 @@ namespace :setup do
 
     cli_present = system "/bin/sh -c 'command -v heroku'"
     unless cli_present
-      puts 'Skipping setup:import_staging, could not find Heroku CLI'
-      next
+      abort 'Unable to run setup:import_staging, could not find Heroku CLI'
     end
 
     # Heroku runs our release command (which we use to migrate the DB) before
@@ -24,8 +21,7 @@ namespace :setup do
     # work unless the database is empty)
     reset_successful = system 'heroku pg:reset DATABASE --app $HEROKU_APP_NAME --confirm $HEROKU_APP_NAME'
     unless reset_successful
-      warn 'Failed to reset DATABASE'
-      next
+      abort 'Failed to reset DATABASE'
     end
 
     # Pull from DATABASE_URL on staging to $DATABASE_URL (which will expand
