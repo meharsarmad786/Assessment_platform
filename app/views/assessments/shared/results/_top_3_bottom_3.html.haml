@@ -11,7 +11,7 @@
           %span{ class: false ? 'border-b-2 border-grey-cta text-grey-cta font-semibold pb-3' : 'pb-3' } All
 
     .font-semibold.text-grey-cta.py-5.px-4.md:px-8.md:text-sm.text-xs
-      Groups we'll help you do better for:
+      Groups who responded most negatively:
     .grid.grid-cols-3.lg:gap-x-8.px-4.md:px-8
       -# Bottom three demographics.
       - demographics.take(3).each do |data|
@@ -21,7 +21,7 @@
           = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar::Bar.new(DemographicsData.colour_bar_percentages(data))
 
     .font-semibold.text-grey-cta.py-5.px-4.md:px-8.md:text-sm.text-xs
-      Groups you're doing a great job for:
+      Groups who responded most positively:
     .grid.grid-cols-3.lg:gap-x-8.px-4.md:px-8
       -# Top three demographics.
       - demographics.last(3).each do |data|
