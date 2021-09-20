@@ -9,7 +9,7 @@
         .text-center.mx-4 All
 
     - sets.each do |set|
-      .hidden.text-xs.md:text-sm.pt-4.space-y-2{data: {tabs: {target: 'panel'}}}
+      .hidden.text-xs.md:text-sm.pt-4.space-y-2.lg:mx-8{data: {tabs: {target: 'panel'}}}
         .font-semibold.text-grey-cta
           Groups who responded most negatively:
 
@@ -36,8 +36,20 @@
                      anchor_set: set,
                      sets: sets
       
-    .hidden{data: {tabs: {target: 'panel'}}}
-      .text-sm All results go here
+    .hidden.text-xs.md:text-sm.pt-4.space-y-2.lg:mx-8{data: {tabs: {target: 'panel'}}}
+      .font-semibold.text-grey-cta
+        All results by demographic:
+
+      .max-h-96.overflow-y-auto
+        .grid.grid-cols-3.gap-x-4.gap-y-1
+          - labels.each_with_index do |label, i|
+            %div{class: class_names('col-start-2': i.zero?)}
+              = label
+          - sets.last.each do |row|
+            = render 'assessments/shared/results/demographics/comparing_demographic',
+                     row: row,
+                     anchor_set: sets.last,
+                     sets: sets
 
 - else
   No demographic data to show

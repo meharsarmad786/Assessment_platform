@@ -9,13 +9,13 @@ class DemographicsData
       @data = data
     end
 
+    # Return this row's demographics as an object. You can use this to see
+    # if two rows represent the same demographics, for example.
+    # {"gender": "man", "parent_carer": "no"}
     def as_demographic
       return @as_demographic if @as_demographic
 
-      demographic_keys = @data.keys -
-        ['percent_positive', 'percent_negative', 'percent_neutral', 'percent_na']
-
-      @as_demographic = @data.slice(*demographic_keys)
+      @as_demographic = @data.slice(*DEMOGRAPHIC_NAMES)
     end
 
     # Function to return the label of a row.

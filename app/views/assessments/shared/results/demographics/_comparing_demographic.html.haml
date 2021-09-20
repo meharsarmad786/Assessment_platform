@@ -12,5 +12,6 @@
         = render 'assessments/employee_results/score_bar/bar',
                  colour_bar: ColourBar::Bar.new(comparison_row.colour_bar_percentages)
       - else
-        No comparable data
+        .flex.items-center
+          No comparable data
 
