@@ -33,25 +33,6 @@ module Assessments
       def section
         @section = Section.find(params[:section_id])
 
-        # NOTE: This will be simpler when we implement a carousel.
-        # Make the relationship ordered, and then include that.
-        @recommendations_for = Recommendation
-          .from(<<~SQL.squish)
-            (
-              SELECT *,
-              ROW_NUMBER() OVER (
-                PARTITION BY question_id
-                ORDER BY position ASC
-              ) FROM recommendations
-            ) AS recommendations
-          SQL
-          .where('row_number < 4')
-          .where(question_id: @section.questions)
-          .each_with_object({}) do |recommendation, hash|
-            hash[recommendation.question_id] ||= []
-            hash[recommendation.question_id] << recommendation
-          end
-
         @aggregated_answers = AggregatedAnswer.where({
           assessment_id: @assessment.id,
           question_id: @section.questions
@@ -62,9 +43,6 @@ module Assessments
         })
 
         @important_questions = ImportantQuestions.new @assessment
-
-        resource_type = @organisation.school? ? 'Education' : 'Business'
-        @resources = Resource.all resource_type
 
         render 'assessments/employee_results/section_frame'
       end
