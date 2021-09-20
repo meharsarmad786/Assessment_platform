@@ -111,6 +111,7 @@ class Assessments::EmployeeResultsController < ApplicationController
 
     resource_type = @organisation.school? ? 'Education' : 'Business'
     @resources = Resource.all resource_type
+
     render 'section_frame'
   end
 

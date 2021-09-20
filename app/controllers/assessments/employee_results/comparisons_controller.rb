@@ -5,6 +5,8 @@ module Assessments
       before_action :ensure_assessment_is_paid!, :set_comparison!
       before_action :find_completed_assessments!, only: [:index]
 
+      around_action :silence_logs
+
       def index
         # Redirect the user if their employees have not responded.
         if @assessment.employee_assessments.none? || @previous_assessment.employee_assessments.none?
@@ -13,9 +15,6 @@ module Assessments
           return
         end
 
-        @locations = @assessment.locations
-        @departments = @assessment.departments
-        @filter_fields = AggregatedAnswer.filterable_attributes
         @aggregated_answers = AggregatedAnswer.where assessment_id: @assessment.id
         @previous_aggregated_answers = AggregatedAnswer.where assessment_id: @previous_assessment.id
 
@@ -25,17 +24,6 @@ module Assessments
           .order(number: :asc)
 
         @important_questions = ImportantQuestions.new @assessment
-
-        # Slice available demographics in half to show in filters
-        # TODO: This can all be deleted once we get rid of the filters.
-        demographics = EmployeeAssessment.demographics_by_version(@assessment.employee_survey.demographics_version)
-
-        # Filter out ones we know are not allowed to be filtered. This is a bit of
-        # a hack but all of this filtering logic is going away soon anyway.
-        demographics.filter! { |key, _| AggregatedAnswer.filterable_attributes.include? key.to_sym }
-
-        @left_demographics, @right_demographics =
-          demographics.each_slice((demographics.size / 2.0).round).to_a
 
         render 'assessments/employee_results/index'
       end
@@ -64,19 +52,14 @@ module Assessments
             hash[recommendation.question_id] << recommendation
           end
 
-        filters = {
+        @aggregated_answers = AggregatedAnswer.where({
           assessment_id: @assessment.id,
           question_id: @section.questions
-        }
-        AggregatedAnswer.filterable_attributes.each do |field|
-          filters[field] = params[field] if params[field].present?
-        end
-
-        @aggregated_answers = AggregatedAnswer.where filters
-
-        filters[:assessment_id] = @previous_assessment.id
-        filters[:question_id] = @section.questions.map(&:old_question)
-        @previous_aggregated_answers = AggregatedAnswer.where filters
+        })
+        @previous_aggregated_answers = AggregatedAnswer.where({
+          assessment_id: @previous_assessment.id,
+          question_id: @section.questions.pluck(:old_question_id)
+        })
 
         @important_questions = ImportantQuestions.new @assessment
 
@@ -110,6 +93,11 @@ module Assessments
           .where(assessment_transitions: { to_state: 'employee_assessment_processed' })
           .order(:created_at)
         @most_recent = @completed_assessments.order(:created_at).last
+      end
+
+      def silence_logs
+        logger.debug 'Supressing noisy SQL logs...'
+        ActiveRecord::Base.logger.silence { yield }
       end
     end
   end
