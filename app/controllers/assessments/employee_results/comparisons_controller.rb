@@ -19,9 +19,7 @@ module Assessments
         @previous_aggregated_answers = AggregatedAnswer.where assessment_id: @previous_assessment.id
 
         # Fetch the sections for the assessment
-        @sections = Section.employee.joins(:survey)
-          .where(survey: { id: @assessment.employee_survey, organisation_type: @organisation.organisation_type })
-          .order(number: :asc)
+        @sections = @assessment.employee_survey.sections.order(number: :asc)
 
         @important_questions = ImportantQuestions.new @assessment
 
