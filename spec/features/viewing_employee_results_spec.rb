@@ -150,7 +150,6 @@ RSpec.describe "Viewing employee results", type: :feature do
 
     context "with a recommended resource for a question" do
       let(:section_number) { employee_answer.question.section.number }
-      let(:question_number) { employee_answer.question.number }
 
       before do
         close_assessment!
@@ -221,7 +220,6 @@ RSpec.describe "Viewing employee results", type: :feature do
 
     context "with a recommendations for a question" do
       let(:section_number) { employee_answer.question.section.number }
-      let(:question_number) { employee_answer.question.number }
       let!(:recommendation_1) { create :recommendation, question: employee_answer.question }
       let!(:recommendation_2) { create :recommendation, question: employee_answer.question }
       let!(:recommendation_3) { create :recommendation, question: employee_answer.question }
@@ -965,7 +963,7 @@ RSpec.describe "Viewing employee results", type: :feature do
 
     it 'should display top 3 and bottom 3 demographics for a question', js: true do
       find("##{question.section.title.parameterize}").click
-      find("##{question.title.parameterize}").click
+      find('.js-test-reveal-question-details').click
 
       expect(page).to have_content('Demographic breakdown')
       expect(page).to have_content("Groups we'll help you do better for:")

@@ -34,7 +34,7 @@ RSpec.describe "Viewing tickbox answers", js: true do
     close_assessment!
     visit "/assessments/#{assessment.id}/employee_results"
     find("#expand-section-#{question.section.number}-question-scores").click
-    find("##{question.title.parameterize}").click
+    find('.js-test-reveal-question-details').click
 
     question.options.each do |option|
       expect(page).to have_text(option)
@@ -52,7 +52,7 @@ RSpec.describe "Viewing tickbox answers", js: true do
       close_assessment!
       visit "/assessments/#{assessment.id}/employee_results"
       find("#expand-section-#{question.section.number}-question-scores").click
-      find("##{question.title.parameterize}").click
+      find('.js-test-reveal-question-details').click
     end
 
     it "result section displays that comment" do
@@ -82,7 +82,7 @@ RSpec.describe "Viewing tickbox answers", js: true do
       click_link "View full employee results"
 
       find("#expand-section-#{question.section.number}-question-scores").click
-      find("##{question.title.parameterize}").click
+      find('.js-test-reveal-question-details').click
 
       within("#test-question-#{question.id}-option-0") do
         expect(page).to have_text("50\n%")
@@ -112,7 +112,7 @@ RSpec.describe "Viewing tickbox answers", js: true do
         expect(page).to_not have_link "Clear filters"
         expect(page).to_not have_content "No results matching those filters."
         find("#expand-section-#{question.section.number}-question-scores").click
-        find("##{question.title.parameterize}").click
+        find('.js-test-reveal-question-details').click
 
         within("#test-question-#{question.id}-option-0") do
           expect(page).to have_text("50\n%")
@@ -126,7 +126,7 @@ RSpec.describe "Viewing tickbox answers", js: true do
           click_button "Filter results"
         end
         find("#expand-section-#{question.section.number}-question-scores").click
-        find("##{question.title.parameterize}").click
+        find('.js-test-reveal-question-details').click
 
         within("#test-question-#{question.id}-option-0") do
           expect(page).to have_text("0\n%")
@@ -138,7 +138,7 @@ RSpec.describe "Viewing tickbox answers", js: true do
         expect(page).to_not have_link "Clear filters"
         expect(page).to_not have_content "No results matching those filters."
         find("#expand-section-#{question.section.number}-question-scores").click
-        find("##{question.title.parameterize}").click
+        find('.js-test-reveal-question-details').click
 
         within("#test-question-#{question.id}-option-0") do
           expect(page).to have_text("50\n%")
@@ -152,7 +152,7 @@ RSpec.describe "Viewing tickbox answers", js: true do
           click_button "Filter results"
         end
         find("#expand-section-#{question.section.number}-question-scores").click
-        find("##{question.title.parameterize}").click
+        find('.js-test-reveal-question-details').click
 
         within("#test-question-#{question.id}-option-0") do
           expect(page).to have_text("0\n%")
