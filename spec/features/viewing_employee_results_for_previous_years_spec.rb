@@ -204,7 +204,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
       end
 
       # Check question results are shown
-      within "#test-question-#{question_2020.id}-previous" do
+      within "#test-question-#{question_2021.id}-previous" do
         expect(page).to have_content(assessment_1.created_at.year)
         # Same as section level; only one question
         # TODO: Maybe we need two questions to test aggregating section results
@@ -288,6 +288,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
     context 'if there is no old question' do
       before do
         question_2021.update!(old_question: nil)
+        employee_answer_2021_alt_question.question.update!(old_question: nil)
       end
 
       it 'shows a message section & question level' do
@@ -296,23 +297,15 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
           expect(page).to have_content('No equivalent past question')
           expect(page).to_not have_css('.test-colour-bar', visible: :hidden)
         end
-        within "#test-section-number-#{question_2021.section.id}-current" do
-          expect(page).to have_content(assessment_2.created_at.year)
-          expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-0-0')
-        end
 
         # Check that the expanded results match
         click_button "Expand section #{question_2021.section.number} question scores"
         # Wait for it to load
         expect(page).to_not have_text 'Fetching results'
-        within "#test-question-#{question_2020.id}-previous" do
+        within "#test-question-#{question_2021.id}-previous" do
           expect(page).to have_content(assessment_1.created_at.year)
           expect(page).to have_content('No equivalent past question')
           expect(page).to_not have_css('.test-colour-bar', visible: :hidden)
-        end
-        within "#test-question-#{question_2021.id}-current" do
-          expect(page).to have_content(assessment_2.created_at.year)
-          expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-0-0')
         end
       end
     end
