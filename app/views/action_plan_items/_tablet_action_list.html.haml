@@ -1,7 +1,17 @@
 - @action_plan_items.each do |ap_item|
-  .grid.grid-cols-5.gap-x-6.bg-grey-main-bg.rounded.px-2.py-4
-    .flex.items-center
-      .px-1.md:px-3= inline_svg_tag('icons/chevron.svg', class: 'fill-current text-grey-2 w-4')
-      = render 'category_tag', category: ap_item.category
-    .col-span-3.text-sm.md:text-lg.font-semibold.font-brand.flex.items-center= ap_item.title
-    .flex.items-center.justify-center= render 'severity_tag', severity: ap_item.severity
+  .m-3{ data: { controller: "results", target: "results.section"}}
+    .grid.grid-cols-5.gap-x-6.bg-grey-main-bg.rounded.px-2.py-4{ data: { action: 'click->results#expandDetails' } }
+      .flex.items-center
+        .pl-3
+          = render 'assessments/shared/results/expand_button'
+        = render 'category_tag', category: ap_item.category
+      .col-span-3.text-sm.md:text-lg.font-semibold.font-brand.flex.items-center= ap_item.title
+      .flex.items-center.justify-center= render 'severity_tag', severity: ap_item.severity
+    .hidden.bg-grey-main-bg.rounded-b.-mt-1.p-3{ data: { target: 'results.details' } }
+      .grid.grid-cols-2.gap-x-4.mb-2
+        .bg-white.rounded.text-sm.font-brand.font-normal.p-4.h-full
+          = ap_item.description
+        - if ap_item.notes.present?
+          .bg-white.rounded.text-sm.font-normal.p-4.h-full
+            %span.font-semibold Notes:
+            = ap_item.notes
