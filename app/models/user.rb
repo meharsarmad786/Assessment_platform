@@ -2,7 +2,7 @@ class User < ApplicationRecord
   # Include default devise modules. Others available are:
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
   devise :invitable, :database_authenticatable, :registerable, :trackable,
-         :recoverable, :rememberable, :validatable, :confirmable, :zxcvbnable
+    :recoverable, :rememberable, :validatable, :confirmable, :zxcvbnable
 
   has_many :self_assessments, dependent: :destroy
 
@@ -21,9 +21,9 @@ class User < ApplicationRecord
     foreign_key: :representative_id
 
   belongs_to :viewable_organisation,
-             optional: true,
-             class_name: 'Organisation',
-             foreign_key: :viewable_organisation_id
+    optional: true,
+    class_name: 'Organisation',
+    foreign_key: :viewable_organisation_id
 
   def organisation
     owner_of || representative_for.first&.assessment&.organisation || viewable_organisation
@@ -35,7 +35,7 @@ class User < ApplicationRecord
   end
 
   def incomplete_self_assessments
-    representative_for.includes(:self_assessment_submission).where(submissions: {submitted_at: nil})
+    representative_for.includes(:self_assessment_submission).where(submissions: { submitted_at: nil })
   end
 
   def can_complete_self_assessment_for?(organisation, assessment)
@@ -50,5 +50,14 @@ class User < ApplicationRecord
 
   def should_sign_in_with_2fa?
     otp_enabled? && last_otp_at && !last_otp_was_at_sign_in?
+  end
+
+  # Only send password reset if invitation_token is empty.
+  def send_reset_password_instructions
+    super if invitation_token.nil?
+  end
+
+  def resend_confirmation_instructions
+    super if invitation_token.nil?
   end
 end
