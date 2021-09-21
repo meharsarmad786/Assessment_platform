@@ -1,10 +1,9 @@
 .bg-grey-main-bg.rounded.py-5.md:shadow-sm
   - if demographics.present?
     .overflow-y-auto.px-4{ class: 'max-h-[420px] xl:max-h-[480px]' }
-      -# Bottom three demographics.
       .grid.grid-cols-3.lg:gap-x-8.px-4
         - demographics.each do |row|
-          .flex.items-center.text-sm.py-3{ data: { target: "bottom-3-label", value: "#{row.label}" } }
+          .flex.items-center.text-sm.py-3{ data: { target: "all-demographics-label", value: "#{row.label}" } }
             = t("assessments.employee_results.demographics_breakdown.labels.#{row.label_key}.#{row.label}")
           .col-span-2.py-3
             = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar::Bar.new(row.colour_bar_percentages)
