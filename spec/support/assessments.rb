@@ -23,35 +23,39 @@ end
 # Completes the self assessment for a org.
 # Takes an organisation, an assessment, a self-assessment answer.
 def complete_self_assessment(org, assessment, rep_answer)
-    # Tie the assessment to the right surveys
-    assessment.representative_survey = rep_answer.question.section.survey
-    rep_answer.submission.result.update!(user: org.owner)
+  # Tie the assessment to the right surveys
+  assessment.representative_survey = rep_answer.question.section.survey
+  rep_answer.submission.result.update!(user: org.owner)
 
-    # The user must be the organisation owner for that assessment.
-    assessment.update!(organisation: org)
+  # The user must be the organisation owner for that assessment.
+  assessment.update!(organisation: org)
 
-    # The assessment is in the employee assessment state
-    assessment.transition_to! :setting_up
-    assessment.transition_to! :self_assessment_launched
-    rep_answer.submission.update!(submitted_at: Time.now)
-    assessment.transition_to! :self_assessment_closed
-    assessment.transition_to! :employee_assessment_launched
+  # The assessment is in the employee assessment state
+  assessment.transition_to! :setting_up
+  assessment.transition_to! :self_assessment_launched
+  rep_answer.submission.update!(submitted_at: Time.now)
+  assessment.transition_to! :self_assessment_closed
+  assessment.transition_to! :employee_assessment_launched
 end
 
 # Creates a completed assessment
 # Takes an organisation, an assessment, a self-assessment answer and a
 # employee answer.
-def complete_assessment(org, assessment, rep_answer, empl_answer)
+def complete_assessment(org, assessment, rep_answer, empl_answers)
+  empl_answers = [empl_answers] unless empl_answers.is_a?(Array)
   complete_self_assessment(org, assessment, rep_answer)
   # Pair the self assessment answer with the employee answer.
   # (Representative questions have corresponding employee assessment questions)
-  empl_answer.question.update!(number: rep_answer.question.number)
-  empl_answer.question.section.update!(number: rep_answer.question.section.number)
-  # The employee has submitted their responses
-  empl_answer.submission.update!(assessment: assessment, submitted_at: Time.now)
+  empl_answers.each do |empl_answer|
+    empl_answer.question.update!(number: rep_answer.question.number)
+    empl_answer.question.section.update!(number: rep_answer.question.section.number)
+    # The employee has submitted their responses
+    empl_answer.submission.update!(assessment: assessment, submitted_at: Time.now)
+  end
 
-  # Tie the assessment up to the right survey
-  assessment.update!(employee_survey: empl_answer.question.section.survey)
+  # Tie the assessment up to the right survey. Make sure you've already tied
+  # the answers up to the same question.
+  assessment.update!(employee_survey: empl_answers[0].question.section.survey)
 
   visit '/'
   close_assessment!
