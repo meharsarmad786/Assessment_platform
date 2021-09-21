@@ -178,7 +178,6 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
       click_button assessment_2.created_at.year.to_s
       click_link 'Year-on-year'
 
-      # Page loads & shows most recent section titles
       expect(current_path).to eq "/assessments/#{assessment_2.id}/employee_results/comparisons"
       expect(page).to have_css('.comparison-score-bar-area')
 
