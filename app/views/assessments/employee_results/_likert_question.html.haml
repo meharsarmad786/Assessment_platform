@@ -1,28 +1,29 @@
 .bg-grey-main-bg.mx-2.md:mx-0
   .py-3.pl-9.md:pl-6.pr-4.md:pr-8{ data: { target: 'results.question', 'question-number': question.number_as_text }, id: "test-question-#{question.id}" }
     -# Header
-    .flex.justify-between.items-center.flex-wrap.lg:flex-nowrap
-      .flex.justify-start.items-center.w-full.lg:w-auto
-        %button.js-test-reveal-question-details.transform.question-arrow.mr-5.flex-none{ id: question.title.parameterize, title: "Expand question #{question.number_as_text} score", data: { action: 'click->results#expandQuestionDetails', 'question-number': question.number_as_text } }
-          = inline_svg_tag('icons/chevron.svg', class: 'fill-current text-grey-2 w-3 md:w-4')
+    .js-test-reveal-question-details{ id: question.title.parameterize, title: "Expand question #{question.number_as_text} score", data: { action: 'click->results#expandQuestionDetails', 'question-number': question.number_as_text } }
+      .flex.justify-between.items-center.flex-wrap.lg:flex-nowrap
+        .flex.justify-start.items-center.w-full.lg:w-auto
+          %button.transform.question-arrow.mr-5.flex-none
+            = inline_svg_tag('icons/chevron.svg', class: 'fill-current text-grey-2 w-3 md:w-4')
 
-        .hidden
-          = inline_svg_tag('icons/star-empty.svg', class: 'h-4 mr-5 flex-none')
+          .hidden
+            = inline_svg_tag('icons/star-empty.svg', class: 'h-4 mr-5 flex-none')
 
-        .w-16.tracking-wider.text-grey-2.font-normal.text-xs.md:text-lg.flex-none
-          = question.number_as_text
+          .w-16.tracking-wider.text-grey-2.font-normal.text-xs.md:text-lg.flex-none
+            = question.number_as_text
 
-        .text-xs.md:text-base.md:mr-8.text-grey-cta
-          = question.title
+          .text-xs.md:text-base.md:mr-8.text-grey-cta
+            = question.title
 
-      .flex.items-center.justify-between.w-full.lg:w-auto.flex-grow
-        .md:mr-4.w-24.flex.justify-start.lg:w-auto
-          - if @important_questions.includes?(question)
-            = render 'flag'
+        .flex.items-center.justify-between.w-full.lg:w-auto.flex-grow
+          .md:mr-4.w-24.flex.justify-start.lg:w-auto
+            - if @important_questions.includes?(question)
+              = render 'flag'
 
-        .flex-grow.md:flex-grow-0.test-scores
-          .w-full.md:w-64.2xl:w-80
-            = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar::Summary.with_answers(@aggregated_answers).for_question(question)
+          .flex-grow.md:flex-grow-0.test-scores
+            .w-full.md:w-64.2xl:w-80
+              = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar::Summary.with_answers(@aggregated_answers).for_question(question)
 
 
   .hidden.xl:px-4.pb-4{ data: { target: 'results.questionDetails', 'question-number': question.number_as_text }}
