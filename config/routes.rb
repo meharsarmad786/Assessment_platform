@@ -52,7 +52,7 @@ Rails.application.routes.draw do
     resources :representatives, only: [:new, :create], module: 'assessments'
     resources :employee_results, only: :index, module: 'assessments' do
       collection do
-        get 'section/:section_id', to: 'employee_results#section' , as: :section
+        get 'section/:section_id', to: 'employee_results#section', as: :section
       end
     end
     resources :self_assessment_results, only: :index, module: 'assessments'
@@ -77,7 +77,8 @@ Rails.application.routes.draw do
   # E-learning resources
   resources :resources, only: [:index, :show]
 
-  get "action_plan", to: "action_plan_items#index"
+  get 'action_plan', to: 'action_plan_items#index'
+  post 'action_plan_item', to: 'action_plan_items#create'
 
   resources :departments, only: [:new, :edit] do
     collection do
