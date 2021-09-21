@@ -47,12 +47,12 @@ RSpec.describe 'Employee results', :js, :visual, type: :feature do
   scenario 'downloading a mark' do
     click_link 'Your Mark explained'
     expect(page).to have_content mark_license_copy
-    Percy.snapshot page, name: RSpec.current_example.description
+    page.percy_snapshot page, name: RSpec.current_example.description
   end
 
   scenario 'is visually consistent' do
     expect(page).to have_content 'Here are your employee results'
-    Percy.snapshot page, name: 'A closed assessment dashboard'
+    page.percy_snapshot page, name: 'A closed assessment dashboard'
 
     # This is the link title, not the copy. The copy is identical to the
     # self assessment widget.
@@ -60,6 +60,6 @@ RSpec.describe 'Employee results', :js, :visual, type: :feature do
 
     find("#expand-section-#{employee_answer.question.section.number}-question-scores").click
 
-    Percy.snapshot page, name: 'Viewing employee results with expanded sections'
+    page.percy_snapshot page, name: 'Viewing employee results with expanded sections'
   end
 end

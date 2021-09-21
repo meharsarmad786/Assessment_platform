@@ -72,7 +72,7 @@ blocks:
         - name: Run tests
           parallelism: 3
           commands:
-            - bundle exec rake knapsack_pro:queue:rspec
+            - yarn run percy exec -- bundle exec rake knapsack_pro:queue:rspec
 
       secrets:
         - name: Codecov
