@@ -92,6 +92,11 @@ module.exports = {
         brand: ['Raleway', 'sans-serif'],
         number: ['Roboto', 'sans-serif']
       },
+      fontSize: {
+        'tiny': ['7.44px', '7.44px'],
+        '3xs': ['10px', '10px'],
+        '2xs': ['11px', '11px'],
+      },
       minWidth: {
         '5': '1.25rem',
         '6': '1.5rem',
