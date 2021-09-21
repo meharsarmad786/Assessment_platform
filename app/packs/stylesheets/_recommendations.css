@@ -1,5 +1,5 @@
 .recommendation-category {
-  @apply rounded-sm py-1 px-4 text-black text-xs font-medium inline-block;
+  @apply rounded-sm py-1 text-black text-center text-tiny font-medium w-20 inline-block;
 
   /* Align any icons & text together. Make sure to put the text in a <span>
    * so this rule applies */

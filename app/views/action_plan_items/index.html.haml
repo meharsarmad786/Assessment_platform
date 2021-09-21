@@ -7,7 +7,7 @@
         .px-3= inline_svg_tag('icons/chevron.svg', class: 'fill-current text-grey-2 w-4')
         .flex.flex-col
           %div
-            = render 'assessments/employee_results/category_tag', category: ap_item.category
+            = render 'category_tag', category: ap_item.category
           .action-plan-severity{ class: severity_tag_colour(ap_item.severity)}
             = ap_item.severity.capitalize
           %div

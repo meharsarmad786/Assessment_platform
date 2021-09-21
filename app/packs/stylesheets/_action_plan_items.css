@@ -1,5 +1,5 @@
 .action-plan-severity {
-  @apply rounded-sm py-1 my-2 text-tiny sm:text-3xs text-center w-12 sm:w-16 font-semibold inline-block;
+  @apply rounded-sm py-1 my-2 text-tiny sm:text-2xs text-center w-12 sm:w-16 font-semibold inline-block;
 
   &.green {
     @apply bg-green bg-opacity-20 text-green;
