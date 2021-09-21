@@ -1,15 +1,13 @@
 .my-4.md:my-6.results.bg-white.-mx-3.md:mx-0.md:px-8.md:py-4
-  .text-2xl.font-semibold
-    Your recommendations
-  - @action_plan_items.each do |ap_item|
-    .grid.grid-cols-3.bg-grey-main-bg.m-3.rounded.px-2.py-8
-      .flex.items-center
-        .px-3= inline_svg_tag('icons/chevron.svg', class: 'fill-current text-grey-2 w-4')
-        .flex.flex-col
-          %div
+  .text-2xl.font-semibold.px-3.py-5
+    Your progress
+    .sm:hidden
+      = render 'mobile_action_list'
+    .hidden.sm:block
+      - @action_plan_items.each do |ap_item|
+        .grid.grid-cols-5.gap-x-6.bg-grey-main-bg.rounded.px-2.py-4
+          .flex.items-center
+            .px-1= inline_svg_tag('icons/chevron.svg', class: 'fill-current text-grey-2 w-4')
             = render 'category_tag', category: ap_item.category
-          .action-plan-severity{ class: severity_tag_colour(ap_item.severity)}
-            = ap_item.severity.capitalize
-          %div
-            Date
-      .col-span-2.text-sm= ap_item.title
+          .col-span-2.text-sm.font-semibold.font-brand.flex.items-center= ap_item.title
+          = render 'severity_tag', severity: ap_item.severity

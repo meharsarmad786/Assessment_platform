@@ -1,0 +1,8 @@
+- @action_plan_items.each do |ap_item|
+  .grid.grid-cols-3.gap-x-4.bg-grey-main-bg.m-3.rounded.px-2.py-4
+    .flex.items-center
+      .px-1= inline_svg_tag('icons/chevron.svg', class: 'fill-current text-grey-2 w-4')
+      .flex.flex-col
+        = render 'category_tag', category: ap_item.category
+        = render 'severity_tag', severity: ap_item.severity
+    .col-span-2.text-sm.font-semibold.font-brand= ap_item.title
