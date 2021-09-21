@@ -13,13 +13,18 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
   let!(:assessment_1) { rep_answer_1.submission.assessment }
   let!(:employee_answer_2020_a) { create(:answer, :likert) }
   let!(:employee_answer_2020_b) { create(:answer, :likert) }
-  let!(:employee_answer_2020_c) { create(:answer, :likert) }
+
+  # An extra answer with an extra question so we can test aggregating section
+  # data works OK
+  let!(:employee_answer_2020_alt_question) { create(:answer, :likert) }
 
   let!(:rep_answer_2) { create(:answer, :progress) }
   let!(:assessment_2) { rep_answer_2.submission.assessment }
   let!(:employee_answer_2021_a) { create(:answer, :likert) }
   let!(:employee_answer_2021_b) { create(:answer, :likert) }
-  let!(:employee_answer_2021_c) { create(:answer, :likert) }
+
+  # As above
+  let!(:employee_answer_2021_alt_question) { create(:answer, :likert) }
 
   let!(:question_2020) { employee_answer_2020_a.question }
   let!(:question_2021) { employee_answer_2021_a.question }
@@ -107,16 +112,30 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
     # Sort out how our employees feel.
     employee_answer_2020_a.answer_value.update!(chosen_option: :strongly_agree)
     employee_answer_2020_b.answer_value.update!(chosen_option: :strongly_disagree)
+    employee_answer_2020_alt_question.answer_value.update!(chosen_option: :strongly_disagree)
     employee_answer_2021_a.answer_value.update!(chosen_option: :strongly_agree)
     employee_answer_2021_b.answer_value.update!(chosen_option: :strongly_disagree)
+    employee_answer_2021_alt_question.answer_value.update!(chosen_option: :strongly_disagree)
+
     # Join employee answers to the same questions
     employee_answer_2020_b.update!(question: question_2020)
     employee_answer_2021_b.update!(question: question_2021)
+    # Except the alternate question, which should just be joined to the same
+    # section. But only for 2021; for 2020 we want to see it get pulled in to
+    # this section even though it doesn't below there.
+    employee_answer_2021_alt_question.question.update!(section: question_2021.section)
+    # Needs to be part of the right survey at least (this killed me for like...
+    # an hour. I'm sorry future devs who have to deal with these tests).
+    employee_answer_2020_alt_question.question.section.update(survey: question_2020.section.survey)
+
     # Join 2021 question up to 2020
     employee_answer_2021_a.question.update!(old_question: question_2020)
+    employee_answer_2021_alt_question.question.update!(old_question: employee_answer_2020_alt_question.question)
+
     # Give 'em deterministic section titles.
     question_2020.section.update!(title: year_old_section_title)
     question_2021.section.update!(title: current_section_title)
+
     # Sort out their demographics
     [[employee_answer_2020_a, demographic_a],
      [employee_answer_2020_b, demographic_b],
@@ -126,6 +145,12 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
     end
 
     sign_in_and_otp organisation.owner
+
+    # Manually submit the alternate question answer; the helper above is
+    # designed to join self-assessment questions to employee questions which
+    # breaks for this second question.
+    employee_answer_2020_alt_question.submission.update!(assessment: assessment_1, submitted_at: Time.now)
+    employee_answer_2021_alt_question.submission.update!(assessment: assessment_2, submitted_at: Time.now)
 
     # Finish the assessments
     complete_assessment(organisation, assessment_1, rep_answer_1, [employee_answer_2020_a, employee_answer_2020_b])
@@ -165,13 +190,17 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
       # Shows section results side-by-side
       within "#test-section-number-#{employee_answer_2021_a.question.section.id}-previous" do
         expect(page).to have_content(assessment_1.created_at.year)
-        # Two disagree, one agree
-        expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
+        # one question is 50:50, another is 100% negative, 3 answers in total
+        # so 33/67 split.
+        #
+        # Questions are from different sections, but aggregation still works
+        # (if this test passes).
+        expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-67-67')
       end
       within "#test-section-number-#{employee_answer_2021_a.question.section.id}-current" do
         expect(page).to have_content(assessment_2.created_at.year)
-        # One agree, one disagree
-        expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
+        # As above but all the questions are in the same section
+        expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-67-67')
       end
 
       # Check question results are shown
