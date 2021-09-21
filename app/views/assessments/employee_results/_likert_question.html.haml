@@ -78,17 +78,17 @@
         .p-1.lg:p-5
           %h3.font-semibold.text-2xl.my-5
             Demographic breakdown
-            .flex.flex-col{"data-controller" => "tabs", "data-tabs-active-tab" => "border-b-2 border-grey-cta text-grey-cta font-semibold pb-3"}
-              .border-b.border-grey-5
-                %ul.flex-none.border-b.border-grey-5.text-grey-1.flex.md:text-sm.text-xs.bg-grey-main-bg.pt-5
-                  %li.cursor-pointer.p-2.flex.justify-center{ class: "w-1/2", "data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
-                    %a.text-center Top 3/ Bottom 3
-                  %li.cursor-pointer.p-2.flex.justify-center{ class: "w-1/2", "data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
-                    %a.text-center All
-              .hidden{"data-tabs-target" => "panel"}
-                = render 'assessments/shared/results/demographics_breakdown', question: question
-              .hidden{"data-tabs-target" => "panel"}
-                = render 'assessments/shared/results/all_demographics', question: question, demographics: DemographicsData.all(assessment: @assessment, question: question)
+          .flex.flex-col{"data-controller" => "tabs", "data-tabs-active-tab" => "border-b-2 border-grey-cta text-grey-cta font-semibold pb-3"}
+            .border-b.border-grey-5
+              %ul.flex-none.border-b.border-grey-5.text-grey-1.flex.md:text-sm.text-xs.bg-grey-main-bg.pt-5
+                %li.cursor-pointer.p-2.flex.justify-center{ class: "w-1/2", "data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
+                  %a.text-center Top 3/ Bottom 3
+                %li.cursor-pointer.p-2.flex.justify-center{ class: "w-1/2", "data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
+                  %a.text-center All
+            .hidden{"data-tabs-target" => "panel"}
+              = render 'assessments/shared/results/demographics_breakdown', question: question
+            .hidden{"data-tabs-target" => "panel"}
+              = render 'assessments/shared/results/all_demographics', question: question, demographics: DemographicsData.all(assessment: @assessment, question: question)
 
 
     - if (question.recommendations.none? && question.has_recommended_resources?)
