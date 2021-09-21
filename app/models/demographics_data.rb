@@ -42,7 +42,7 @@ class DemographicsData
     private
 
     def percentage(big_decimal)
-      big_decimal.to_f * 100
+      (big_decimal.to_f * 100).round
     end
   end
 

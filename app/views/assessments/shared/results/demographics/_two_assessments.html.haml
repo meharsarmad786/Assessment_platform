@@ -4,9 +4,9 @@
     %ul.border-b.border-grey-5.text-grey-1.grid.lg:flex.md:text-sm.text-xs.px-4.md:px-8{class: "grid-cols-#{labels.length+1}"}
       - labels.each do |label|
         %li.cursor-pointer{data: {action: 'click->tabs#change', tabs: {target: 'tab'}}}
-          .text-center.mx-4 Top 3 / Bottom 3 (#{label})
+          %a.text-center.mx-4{href: '#'} Top 3 / Bottom 3 (#{label})
       %li.cursor-pointer{data: {action: 'click->tabs#change', tabs: {target: 'tab'}}}
-        .text-center.mx-4 All
+        %a.text-center.mx-4{href: '#'} All
 
     - sets.each do |set|
       .hidden.text-xs.md:text-sm.pt-4.space-y-2.lg:mx-8{data: {tabs: {target: 'panel'}}}

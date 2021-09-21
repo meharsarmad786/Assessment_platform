@@ -6,15 +6,20 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
 
   let!(:organisation) { create(:organisation, :complete_with_info) }
 
+  # I know these variable names won't age well, but the tests should still work
+  # as the years progress... This was also specifically about testing issues to
+  # do with migrating from V1 to V2 which coincided with 2020 and 2021 so...
   let!(:rep_answer_1) { create(:answer, :progress) }
   let!(:assessment_1) { rep_answer_1.submission.assessment }
   let!(:employee_answer_2020_a) { create(:answer, :likert) }
   let!(:employee_answer_2020_b) { create(:answer, :likert) }
+  let!(:employee_answer_2020_c) { create(:answer, :likert) }
 
   let!(:rep_answer_2) { create(:answer, :progress) }
   let!(:assessment_2) { rep_answer_2.submission.assessment }
   let!(:employee_answer_2021_a) { create(:answer, :likert) }
   let!(:employee_answer_2021_b) { create(:answer, :likert) }
+  let!(:employee_answer_2021_c) { create(:answer, :likert) }
 
   let!(:question_2020) { employee_answer_2020_a.question }
   let!(:question_2021) { employee_answer_2021_a.question }
@@ -38,7 +43,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
 
   # Define some demographic profiles.
   # 2020 Man (will agree)
-  let(:demograhic_a) do
+  let(:demographic_a) do
     {
       sex: 0,
       gender: 0,
@@ -52,7 +57,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
   end
 
   # 2020 Woman (will disagree)
-  let(:demograhic_a) do
+  let(:demographic_b) do
     {
       sex: 1,
       gender: 0,
@@ -68,7 +73,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
   # These 2021 demographic profiles are incomplete. That's OK! We don't
   # enforce any kind of column presence and the system works without it.
   # 2021 Woman (will agree)
-  let(:demograhic_a) do
+  let(:demographic_c) do
     {
       sex: 1,
       gender: 7,
@@ -81,7 +86,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
   end
 
   # 2021 Intersex (will disagree)
-  let(:demograhic_a) do
+  let(:demographic_d) do
     {
       sex: 3,
       gender: 7,
@@ -112,6 +117,13 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
     # Give 'em deterministic section titles.
     question_2020.section.update!(title: year_old_section_title)
     question_2021.section.update!(title: current_section_title)
+    # Sort out their demographics
+    [[employee_answer_2020_a, demographic_a],
+     [employee_answer_2020_b, demographic_b],
+     [employee_answer_2021_a, demographic_c],
+     [employee_answer_2021_b, demographic_d]].each do |answer, demographic|
+      answer.submission.result.update!(demographic)
+    end
 
     sign_in_and_otp organisation.owner
 
@@ -135,74 +147,141 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
   end
 
   context 'viewing the results year-on-year' do
-    it 'can navigate to page with the drop down' do
+    # Lots of expectations within one test to keep this file from being super
+    # slow.
+    it 'works' do
       click_button assessment_2.created_at.year.to_s
       click_link 'Year-on-year'
+
+      # Page loads & shows most recent section titles
       expect(current_path).to eq "/assessments/#{assessment_2.id}/employee_results/comparisons"
-    end
+      expect(page).to have_css('.comparison-score-bar-area')
 
-    it 'shows the most recent assessment section titles' do
-      visit "/assessments/#{assessment_2.id}/employee_results/comparisons"
-      expect(page).to have_content current_section_title
-    end
-
-    it 'shows the results for sections side by side' do
-      visit "/assessments/#{assessment_2.id}/employee_results/comparisons"
-      within "#test-section-number-#{employee_answer_2021_a.question.section.id}-previous" do
-        expect(page).to have_content(assessment_1.created_at.year)
-        expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-100-100')
-      end
-      within "#test-section-number-#{employee_answer_2021_a.question.section.id}-current" do
-        expect(page).to have_content(assessment_2.created_at.year)
-        expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-0-0')
-      end
-    end
-
-    it 'shows the results for questions side by side' do
-      visit "/assessments/#{assessment_2.id}/employee_results/comparisons"
-      # Check that the expanded results match
+      # Expand section
       click_button "Expand section #{employee_answer_2021_a.question.section.number} question scores"
       # Wait for it to load
       expect(page).to_not have_text 'Fetching results'
-      within "#test-question-#{employee_answer_2021_a.question.id}-previous" do
+
+      # Shows section results side-by-side
+      within "#test-section-number-#{employee_answer_2021_a.question.section.id}-previous" do
         expect(page).to have_content(assessment_1.created_at.year)
+        # Two disagree, one agree
+        expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
+      end
+      within "#test-section-number-#{employee_answer_2021_a.question.section.id}-current" do
+        expect(page).to have_content(assessment_2.created_at.year)
+        # One agree, one disagree
+        expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
+      end
+
+      # Check question results are shown
+      within "#test-question-#{question_2020.id}-previous" do
+        expect(page).to have_content(assessment_1.created_at.year)
+        # Same as section level; only one question
+        # TODO: Maybe we need two questions to test aggregating section results
+        # works?
+        expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
+      end
+      within "#test-question-#{question_2021.id}-current" do
+        expect(page).to have_content(assessment_2.created_at.year)
+        # As above
+        expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
+      end
+
+      # Expand question.
+      click_button "Expand question #{question_2021.number_as_text} score"
+
+      # Check Top 3 / Bottom 3 (current year)
+      # Intersex answered 50% negative in 2021, with no comparable data in 2020
+      within '.test-comparison-bar-index-0-sex-intersex' do
+        expect(page).to have_text 'No comparable data'
+      end
+      within '.test-comparison-bar-index-1-sex-intersex' do
         expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-100-100')
       end
-      within "#test-question-#{employee_answer_2.question.id}-current" do
-        expect(page).to have_content(assessment_2.created_at.year)
+
+      # No religion answered 50:50 both years. HEADS UP this is a brittle test
+      # because we have no guarantees that 'No religion' will be the
+      # demographic picked to display out of all the 50:50 demographics for
+      # 2021. If this test is failing, you should update DemographicsData so
+      # that it provides a stable ordering over demographics. I'm not doing
+      # this right now because we're about to modify the way we do sorting
+      # (for groups) so it'll have to be fixed twice... Plus it'll be easier
+      # to fix when we do Ruby sorting.
+      within '.test-comparison-bar-index-0-religion-none' do
+        expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
+      end
+      within '.test-comparison-bar-index-1-religion-none' do
+        expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
+      end
+
+      # Women answered 100% negatively in 2020 and 100% positively in 2021.
+      within '.test-comparison-bar-index-0-sex-woman' do
+        expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-100-100')
+      end
+      within '.test-comparison-bar-index-1-sex-woman' do
         expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-0-0')
       end
+
+      ## Test Top 3 / Bottom 3 (2020)
+      click_on "Top 3 / Bottom 3 (#{assessment_1.created_at.year})"
+      # As above, but now it's in the bottom 3.
+      # Not a perfect test I guess.
+      within '.test-comparison-bar-index-0-sex-woman' do
+        expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-100-100')
+      end
+      within '.test-comparison-bar-index-1-sex-woman' do
+        expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-0-0')
+      end
+
+      # Man (as a gender) isn't in 2021.
+      within '.test-comparison-bar-index-0-gender-man' do
+        expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
+      end
+      within '.test-comparison-bar-index-1-gender-man' do
+        expect(page).to have_text 'No comparable data'
+      end
+
+      ## Test All
+      click_on 'All'
+      # LGBQ+ should now surface where it was neither top nor bottom 3 for
+      # either year.
+      within '.test-comparison-bar-index-0-sexuality-lgbq' do
+        expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
+      end
+      within '.test-comparison-bar-index-1-sexuality-lgbq' do
+        expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
+      end
+
+      ## Phew, we made it!
     end
 
     context 'if there is no old question' do
       before do
-        employee_answer_2.question.update!(old_question: nil)
+        question_2021.update!(old_question: nil)
       end
 
-      it 'shows the results for sections side by side' do
-        visit "/assessments/#{assessment_1.id}/employee_results/comparisons"
-        within "#test-section-number-#{employee_answer_2.question.section.id}-previous" do
+      it 'shows a message section & question level' do
+        visit "/assessments/#{assessment_2.id}/employee_results/comparisons"
+        within "#test-section-number-#{question_2021.section.id}-previous" do
           expect(page).to have_content('No equivalent past question')
           expect(page).to_not have_css('.test-colour-bar', visible: :hidden)
         end
-        within "#test-section-number-#{employee_answer_2.question.section.id}-current" do
+        within "#test-section-number-#{question_2021.section.id}-current" do
           expect(page).to have_content(assessment_2.created_at.year)
           expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-0-0')
         end
-      end
 
-      it 'shows the a message if there is no old question for questions side by side' do
-        visit "/assessments/#{assessment_1.id}/employee_results/comparisons"
         # Check that the expanded results match
-        click_button "Expand section #{employee_answer_2.question.section.number} question scores"
+        click_button "Expand section #{question_2021.section.number} question scores"
         # Wait for it to load
         expect(page).to_not have_text 'Fetching results'
-        within '#test-question--previous' do
+        within "#test-question-#{question_2020.id}-previous" do
           expect(page).to have_content(assessment_1.created_at.year)
           expect(page).to have_content('No equivalent past question')
           expect(page).to_not have_css('.test-colour-bar', visible: :hidden)
         end
-        within "#test-question-#{employee_answer_2.question.id}-current" do
+        within "#test-question-#{question_2021.id}-current" do
           expect(page).to have_content(assessment_2.created_at.year)
           expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-0-0')
         end
