@@ -22,5 +22,13 @@
       = form.check_box :socioecon, id: "#{question.id}_socioecon"
       = form.label "#{question.id}_socioecon", 'Socio-Econ.Status', class: 'mr-3 my-1'
 
-.bg-grey-main-bg.rounded.py-5.md:shadow-sm
-  = render 'assessments/shared/results/top_3_bottom_3', question: question, demographics: DemographicsData.all(assessment: @assessment, question: question)
+- if @comparison && question.old_question.present?
+  = render 'assessments/shared/results/demographics/two_assessments',
+           question: question,
+           labels: [@previous_assessment.created_at.year, @assessment.created_at.year],
+           sets: [DemographicsData.all(assessment: @previous_assessment, question: question.old_question), DemographicsData.all(assessment: @assessment, question: question)]
+- else
+  = render 'assessments/shared/results/demographics/single_assessment',
+           question: question,
+           demographics: DemographicsData.all(assessment: @assessment, question: question)
+
