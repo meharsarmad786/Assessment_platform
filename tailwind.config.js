@@ -94,7 +94,8 @@ module.exports = {
       },
       fontSize: {
         'tiny': ['7.44px', '7.44px'],
-        '2xs': ['10px', '10px'],
+        '3xs': ['10px', '10px'],
+        '2xs': ['11px', '14px'],
       },
       minWidth: {
         '5': '1.25rem',
