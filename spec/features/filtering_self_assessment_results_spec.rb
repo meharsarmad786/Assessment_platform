@@ -51,7 +51,7 @@ RSpec.describe 'Filtering self assessment results', type: :feature do
       expect(page).to have_content 'Filter Results'
       expect(page).to_not have_link 'Clear filters'
 
-      section_score = find(:css, ".text-green-score")
+      section_score = find(:css, '.text-green-score')
 
       # Check we have both answers visible first
       expect(section_score).to have_text('2')
@@ -60,7 +60,7 @@ RSpec.describe 'Filtering self assessment results', type: :feature do
       click_button 'Filter results'
       click_button 'Location'
       check locations.first.name
-      within ('.modal') do
+      within('.modal') do
         click_button 'Filter results'
       end
       expect(section_score).to have_text('1')
@@ -72,9 +72,9 @@ RSpec.describe 'Filtering self assessment results', type: :feature do
 
     it 'shows the responses of the reps', js: true do
       expect(page).to have_content 'Filter Results'
-      click_button "Expand section #{question.section.number} question scores"
+      find("#expand-section-#{question.section.number}-question-scores").click
       find('.js-test-reveal-question-details').click
-      location_row = find(".js-answer-yes")
+      location_row = find('.js-answer-yes')
       expect(location_row).to have_text locations.second.representative.name
       expect(location_row).to have_text locations.second.name
     end
@@ -83,7 +83,7 @@ RSpec.describe 'Filtering self assessment results', type: :feature do
       expect(page).to have_content 'Filter Results'
       expect(page).to_not have_link 'Clear filters'
 
-      click_button "Expand section #{question.section.number} question scores"
+      find("#expand-section-#{question.section.number}-question-scores").click
       find('.js-test-reveal-question-details').click
 
       # Check both responses are there
@@ -94,11 +94,11 @@ RSpec.describe 'Filtering self assessment results', type: :feature do
       click_button 'Filter results'
       click_button 'Location'
       check locations.second.name
-      within ('.modal') do
+      within('.modal') do
         click_button 'Filter results'
       end
 
-      click_button "Expand section #{question.section.number} question scores"
+      find("#expand-section-#{question.section.number}-question-scores").click
       find('.js-test-reveal-question-details').click
 
       # Need the page to reload
@@ -113,7 +113,7 @@ RSpec.describe 'Filtering self assessment results', type: :feature do
       # This sleep is needed because the page already has this stuff on it
       # so Capybara tries to interact before the page reloads
       sleep 2
-      click_button "Expand section #{question.section.number} question scores"
+      find("#expand-section-#{question.section.number}-question-scores").click
       find('.js-test-reveal-question-details').click
 
       expect(page).to have_text locations.first.representative.name
