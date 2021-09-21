@@ -1,10 +1,10 @@
 require 'rails_helper'
 
-RSpec.feature "Adding representatives to an assessment", type: :feature, js: true do
+RSpec.feature 'Adding representatives to an assessment', type: :feature, js: true do
   let(:city) { FFaker::Address.city }
-  let!(:organisation) { FactoryBot.create :organisation}
+  let!(:organisation) { FactoryBot.create :organisation }
   let(:user) { organisation.owner }
-  let!(:assessment) { FactoryBot.create :assessment, :setting_up, organisation: organisation}
+  let!(:assessment) { FactoryBot.create :assessment, :setting_up, organisation: organisation }
 
   before do
     sign_in_and_otp user
@@ -12,7 +12,7 @@ RSpec.feature "Adding representatives to an assessment", type: :feature, js: tru
     locations_checkbox = page.find('.swanky-switch', match: :first)
     locations_checkbox.click
     click_button 'Continue'
-    fill_in placeholder: "e.g. London", with: city
+    fill_in placeholder: 'e.g. London', with: city
     click_button 'Continue'
   end
 
@@ -28,7 +28,7 @@ RSpec.feature "Adding representatives to an assessment", type: :feature, js: tru
 
     it 'I am not shown any representatives and locations on the dashboard' do
       click_link 'Confirm'
-      expect(page).to_not have_content "Here you can see how your representatives are getting on with completing the Self Assessment."
+      expect(page).to_not have_content 'Here you can see how your representatives are getting on with completing the Self Assessment.'
     end
   end
 
@@ -69,9 +69,13 @@ RSpec.feature "Adding representatives to an assessment", type: :feature, js: tru
         # Force HTML5 validation off; kinda a weird test but we have a nice
         # defensive controller, we can check it. Could also move this to a
         # controller spec I guess.
-        page.execute_script("$('form').attr('novalidate', true);")
+        page.execute_script <<~JS
+          document.querySelectorAll('form').forEach((form) => {
+            form.noValidate = true;
+          });
+        JS
         click_button 'Final check'
-        expect(page).to have_text "Please provide the name and email of one representive for each location"
+        expect(page).to have_text 'Please provide the name and email of one representive for each location'
       end
     end
 
@@ -121,7 +125,7 @@ RSpec.feature "Adding representatives to an assessment", type: :feature, js: tru
 
       it 'redirects me back to the dashboard' do
         expect(current_path).to eq root_path
-        expect(page).to have_content "Successfully created account"
+        expect(page).to have_content 'Successfully created account'
       end
 
       it 'invites the representatives' do
@@ -134,12 +138,12 @@ RSpec.feature "Adding representatives to an assessment", type: :feature, js: tru
         fill_in 'user_password', with: password
         fill_in 'user_password_confirmation', with: password
         click_button 'Set my password'
-        expect(page).to have_content "Your Dashboard"
+        expect(page).to have_content 'Your Dashboard'
         expect(page).to have_content "#{location.name} Self Assessment"
       end
 
       it 'I can see the representatives and locations widget on the dashboard' do
-        expect(page).to have_content "Here you can see how your representatives are getting on with completing the Self Assessment."
+        expect(page).to have_content 'Here you can see how your representatives are getting on with completing the Self Assessment.'
         expect(page).to have_content name
         expect(page).to have_content location.name
         expect(page).to have_content "1\nRepresentative has been invited to complete the assessment"
@@ -173,11 +177,11 @@ RSpec.feature "Adding representatives to an assessment", type: :feature, js: tru
         fill_in 'user_password', with: password
         fill_in 'user_password_confirmation', with: password
         click_button 'Set my password'
-        expect(page).to have_content "Your Dashboard"
+        expect(page).to have_content 'Your Dashboard'
         expect(page).to have_content "#{location.name} Self Assessment"
 
         # Get desktop nav in view
-        window = Capybara.current_session.current_window.resize_to(1440,900)
+        Capybara.current_session.current_window.resize_to(1440, 900)
 
         click_link 'Sign out'
         open_email(email, with_subject: "GEC Self Assessment for #{second_location.name}")
@@ -185,11 +189,10 @@ RSpec.feature "Adding representatives to an assessment", type: :feature, js: tru
         fill_in 'user_email', with: email, wait: 20
         fill_in 'user_password', with: password
         click_button 'Sign in'
-        expect(page).to have_content "Your Dashboard"
+        expect(page).to have_content 'Your Dashboard'
         expect(page).to have_content "#{location.name} Self Assessment"
         expect(page).to have_content "#{second_location.name} Self Assessment"
       end
     end
   end
-
 end

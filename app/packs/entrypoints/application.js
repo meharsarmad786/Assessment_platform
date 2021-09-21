@@ -38,7 +38,6 @@ import { Turbo, cable } from "@hotwired/turbo-rails";
 require("@rails/ujs").start();
 require("@rails/activestorage").start();
 require("channels");
-require("src/self-assessments");
 require("trix")
 require("@rails/actiontext")
 // If you're adding more admin-only JS, consider refactoring this out

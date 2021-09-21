@@ -6,8 +6,6 @@ const customConfig = {
     extensions: ['.css']
   },
   plugins: [new webpack.ProvidePlugin({
-    $: 'jquery/src/jquery',
-    jQuery: 'jquery/src/jquery',
     Rails: '@rails/ujs'
   })]
 }
