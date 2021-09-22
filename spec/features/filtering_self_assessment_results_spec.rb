@@ -73,7 +73,7 @@ RSpec.describe 'Filtering self assessment results', type: :feature do
     it 'shows the responses of the reps', js: true do
       expect(page).to have_content 'Filter Results'
       find("#expand-section-#{question.section.number}-question-scores").click
-      find('.js-test-reveal-question-details').click
+      find("#expand-#{question.id}").click
       location_row = find('.js-answer-yes')
       expect(location_row).to have_text locations.second.representative.name
       expect(location_row).to have_text locations.second.name
@@ -84,7 +84,7 @@ RSpec.describe 'Filtering self assessment results', type: :feature do
       expect(page).to_not have_link 'Clear filters'
 
       find("#expand-section-#{question.section.number}-question-scores").click
-      find('.js-test-reveal-question-details').click
+      find("#expand-#{question.id}").click
 
       # Check both responses are there
       expect(page).to have_text locations.first.representative.name
@@ -99,7 +99,7 @@ RSpec.describe 'Filtering self assessment results', type: :feature do
       end
 
       find("#expand-section-#{question.section.number}-question-scores").click
-      find('.js-test-reveal-question-details').click
+      find("#expand-#{question.id}").click
 
       # Need the page to reload
       expect(page).to_not have_css('.modal')
@@ -114,7 +114,7 @@ RSpec.describe 'Filtering self assessment results', type: :feature do
       # so Capybara tries to interact before the page reloads
       sleep 2
       find("#expand-section-#{question.section.number}-question-scores").click
-      find('.js-test-reveal-question-details').click
+      find("#expand-#{question.id}").click
 
       expect(page).to have_text locations.first.representative.name
       expect(page).to have_text locations.second.representative.name

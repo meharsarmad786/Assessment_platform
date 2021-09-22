@@ -6,7 +6,7 @@
       - recommendations.each do |rec|
         .bg-grey-main-bg.p-4.rounded-lg
           .flex.justify-end
-            = render 'category_tag', category: rec.category
+            = render 'assessments/employee_results/category_tag', category: rec.category
           .text-2xl.font-semibold.my-2.border-l-8.pl-2{ class: category_border_colour(rec.category) }
             = rec.title
           .relative

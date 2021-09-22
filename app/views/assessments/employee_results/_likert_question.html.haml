@@ -1,9 +1,9 @@
 .bg-grey-main-bg.mx-2.md:mx-0
   .py-3.pl-9.md:pl-6.pr-4.md:pr-8{ data: { target: 'results.question', 'question-number': question.number_as_text }, id: "test-question-#{question.id}" }
     -# Header
-    .js-test-reveal-question-details{ id: question.title.parameterize, title: "Expand question #{question.number_as_text} score", data: { action: 'click->results#expandQuestionDetails', 'question-number': question.number_as_text } }
+    .cursor-pointer{ id: "expand-#{question.id}", title: "Expand question #{question.number_as_text} score", data: { action: 'click->results#expandQuestionDetails', 'question-number': question.number_as_text } }
       .flex.justify-between.items-center.flex-wrap.lg:flex-nowrap
-        .flex.justify-start.items-center.w-full.lg:w-auto
+        .flex.justify-start.items-center.w-full.lg:w-auto.flex-grow
           %button.transform.question-arrow.mr-5.flex-none
             = inline_svg_tag('icons/chevron.svg', class: 'fill-current text-grey-2 w-3 md:w-4')
 
@@ -16,73 +16,23 @@
           .text-xs.md:text-base.md:mr-8.text-grey-cta
             = question.title
 
-        .flex.items-center.justify-between.w-full.lg:w-auto.flex-grow
+        .flex.items-center.justify-end.w-full.lg:w-auto.flex-grow
           .md:mr-4.w-24.flex.justify-start.lg:w-auto
             - if @important_questions.includes?(question)
-              = render 'flag'
+              = render 'assessments/employee_results/flag'
 
-          .flex-grow.md:flex-grow-0.test-scores
-            .w-full.md:w-64.2xl:w-80
-              = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar::Summary.with_answers(@aggregated_answers).for_question(question)
-
-
-  .hidden.xl:px-4.pb-4{ data: { target: 'results.questionDetails', 'question-number': question.number_as_text }}
-    -# Mobile and tablet
-    .block.xl:hidden
-      .rounded.mt-4.h-full
-        .flex.flex-col.h-full{"data-controller" => "tabs", "data-tabs-active-tab" => "border-b-2 border-grey-cta text-grey-cta font-semibold pb-3", "data-tabs-active-index" => "2"}
-          .border-b.border-grey-5
-            %ul.flex-none.border-b.border-grey-5.text-grey-1.flex.md:text-sm.text-xs
-              %li.cursor-pointer.p-2.flex.justify-center{ class: "w-1/3", "data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
-                %a.text-center Why this is important
-              %li.cursor-pointer.p-2.flex.justify-center{ class: "w-1/3", "data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
-                %a.text-center Employee comments (#{@aggregated_answers.comments_for(question).count})
-              %li.cursor-pointer.p-2.flex.justify-center{ class: "w-1/3", "data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
-                %a.text-center Demographic breakdown
-          .hidden{ class: 'max-h-[490px]', "data-tabs-target" => "panel"}
-            = render 'assessments/shared/results/why_this_is_important', question: question
-          .hidden{ class: 'max-h-[490px]', "data-tabs-target" => "panel"}
-            - if @aggregated_answers && @aggregated_answers.comments_for(question).any?
-              .my-3.md:my-4.pb-6.mr-2
-                = render 'assessments/shared/results/comments', comments: @aggregated_answers.comments_for(question), question: question
+          .test-scores.flex.flex-grow.justify-end.lg:flex-grow-0
+            - if @comparison
+              = render 'assessments/employee_results/comparisons/likert_scores', question: question
             - else
-              .p-6 There are no comments for this question.
-          .hidden{"data-tabs-target" => "panel"}
-            .relative
-              = render 'assessments/shared/results/demographics_breakdown', question: question
+              .w-full.md:w-64.2xl:w-80
+                = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar::Summary.with_answers(@aggregated_answers).for_question(question)
 
-    -# Desktop
-    .hidden.xl:block.xl:flex.xl:justify-between
-      .bg-white.rounded.mt-4.xl:py-5{class: 'xl:w-2/5'}
-        .flex.flex-col{"data-controller" => "tabs", "data-tabs-active-tab" => "border-b-2 border-grey-cta text-grey-cta font-semibold pb-3"}
-          .border-b.border-grey-5
-            %ul.flex-none.border-b.border-grey-5.text-grey-1.flex.md:text-sm.text-xs
-              %li.cursor-pointer.p-2.flex.justify-center{ class: "w-1/2", "data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
-                %a.text-center Why this is important
-              %li.cursor-pointer.p-2.flex.justify-center{ class: "w-1/2", "data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
-                %a.text-center Employee comments (#{@aggregated_answers.comments_for(question).count})
-          .hidden{"data-tabs-target" => "panel"}
-            = render 'assessments/shared/results/why_this_is_important', question: question
-          .hidden{"data-tabs-target" => "panel"}
-            - if @aggregated_answers && @aggregated_answers.comments_for(question).any?
-              .lg:my-6.pb-6
-                = render 'assessments/shared/results/comments', comments: @aggregated_answers.comments_for(question), question: question
-            - else
-              .p-6 There are no comments for this question.
-      .bg-white.mt-4.p-2.xl:p-5{class: 'xl:w-7/12'}
-        .p-1.lg:p-5
-          %h3.font-semibold.text-2xl.my-5
-            Demographic breakdown
-          = render 'assessments/shared/results/demographics_breakdown', question: question
-
-    - if (question.recommendations.none? && question.has_recommended_resources?)
-      .p-2.md:px-4.md:bg-white.md:mt-4
-        .my-3.md:my-4.md:mb-6.lg:mt-6.lg:mb-8
-          .my-3.md:my-4.lg:my-6.mr-2
-            = render 'assessments/shared/results/recommended_resources', resources: @resources.for_question(question)
-
-    - if question.recommendations.any?
-      = render 'recommendations', recommendations: @recommendations_for[question.id]
+  .hidden{ data: { target: 'results.questionDetails', 'question-number': question.number_as_text }}
+    - if @comparison
+      = render 'assessments/employee_results/likert_question_details/two_assessments', question: question
+    - else
+      = render 'assessments/employee_results/likert_question_details/single_assessment', question: question
 
 - if question.child_questions.any?
-  = render 'child_question', child_questions: question.child_questions, section: section
+  = render 'assessments/employee_results/child_question', child_questions: question.child_questions, section: section

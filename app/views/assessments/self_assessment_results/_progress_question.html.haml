@@ -1,7 +1,11 @@
 .bg-grey-main-bg.mx-2.md:mx-0
   .pl-9.md:pl-6.pr-4.md:pr-8.py-3{ data: { target: 'results.question', 'question-number': question.number_as_text }, id: "test-question-#{question.id}" }
     -# Header
-    .js-test-reveal-question-details{ id: question.title.parameterize, title: "Expand question #{question.number_as_text} score", data: {action: 'click->results#expandQuestionDetails', 'question-number': question.number_as_text } }
+    %div{ id: "expand-#{question.id}",
+      class: @representatives.any? || question.has_recommended_resources? ? 'cursor-pointer' : '',
+      title: "Expand question #{question.number_as_text} score",
+      data: { action: @representatives.any? || question.has_recommended_resources? ? 'click->results#expandQuestionDetails' : '', 'question-number': question.number_as_text }
+    }
       .flex.justify-between.items-center.flex-wrap.md:flex-nowrap
         .flex.justify-start.items-center.w-full.md:w-auto
           - if @representatives.any? || question.has_recommended_resources?

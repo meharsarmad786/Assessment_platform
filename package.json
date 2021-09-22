@@ -3,7 +3,7 @@
   "private": true,
   "license": "Copyright 2021 The Gender Equality Collective",
   "dependencies": {
-    "@hotwired/turbo-rails": "^7.0.0-beta.5",
+    "@hotwired/turbo-rails": "^7.0.0-rc.4",
     "@popperjs/core": "^2.5.3",
     "@rails/actioncable": "^6.0.0",
     "@rails/actiontext": "^6.1.3-2",
