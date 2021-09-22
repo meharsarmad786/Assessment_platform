@@ -16,4 +16,4 @@
               .overflow-auto
                 .mb-8{ 'data-controller': 'richtext' }
                   = rec.body
-          %button.w-full.button.black.text-base.mt-3{ data: { controller: "action-plan-item", action: 'click->action-plan-item#createItem', "action-plan-item-recommendation-id-value": rec.id, target: 'action-plan-item.button' } } Add to plan
+          %button.w-full.button.black.text-base.mt-3{ data: { controller: "action-plan-item", action: 'click->action-plan-item#create', "action-plan-item-recommendation-id-value": rec.id, target: 'action-plan-item.button' } } Add to plan

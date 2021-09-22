@@ -1,10 +1,14 @@
 import { Controller } from "stimulus"
 
+// This class is used to create action plan items from recommendations on the
+// employee results page.
+// NOTE: If you are looking for the stimulus controller that expands action plan
+//       items on the action plan page, it's the action-plan-controller.js
 export default class extends Controller {
   static targets = ["button"];
   static values = { recommendationId: String }
 
-  async createItem(event) {
+  async create(event) {
     event.preventDefault();
     const originalButtonCopy = this.buttonTarget.innerHTML
 
