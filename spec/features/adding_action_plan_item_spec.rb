@@ -16,7 +16,7 @@ RSpec.feature 'Adding action plan item', type: :feature, js: true do
 
     visit "/assessments/#{assessment.id}/employee_results"
     find("#expand-section-#{employee_answer.question.section.number}-question-scores").click
-    find('.js-test-reveal-question-details').click
+    find("#expand-#{employee_answer.question.id}").click
   end
 
   it 'can be done from the employee results page' do
@@ -35,7 +35,7 @@ RSpec.feature 'Adding action plan item', type: :feature, js: true do
 
       visit "/assessments/#{assessment.id}/employee_results"
       find("#expand-section-#{employee_answer.question.section.number}-question-scores").click
-      find('.js-test-reveal-question-details').click
+      find("#expand-#{employee_answer.question.id}").click
     end
 
     it 'can be done only once' do
