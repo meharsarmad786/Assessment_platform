@@ -1,31 +1,85 @@
 # Filters out unwanted demographics and sorts the demographic data from worst performing to best.
+# Data is stored as a collection of DemographicsData::Rows
 class DemographicsData
-  def self.colour_bar_percentages(data)
-    OpenStruct.new({
-      green: percentage(data['percent_positive']),
-      red: percentage(data['percent_negative']),
-      amber: percentage(data['percent_neutral']),
-      grey: percentage(data['percent_na'])
-    })
+  # Wrapper around row of Demographic data.
+  class Row
+    attr_reader :data
+
+    def initialize(data)
+      @data = data
+    end
+
+    # Return this row's demographics as an object. You can use this to see
+    # if two rows represent the same demographics, for example.
+    # {"gender": "man", "parent_carer": "no"}
+    def as_demographic
+      return @as_demographic if @as_demographic
+
+      @as_demographic = @data.slice(*DEMOGRAPHIC_NAMES)
+    end
+
+    # Function to return the label of a row.
+    def label
+      key_name = label_key
+      key = key_name.pluralize
+      demographic = EmployeeAssessment.send(key)
+      demographic.key(@data[key_name])
+    end
+
+    def label_key
+      @data.keys.select { |key| DEMOGRAPHIC_NAMES.include?(key) }.first
+    end
+
+    def colour_bar_percentages
+      OpenStruct.new({
+        green: percentage(@data['percent_positive']),
+        red: percentage(@data['percent_negative']),
+        amber: percentage(@data['percent_neutral']),
+        grey: percentage(@data['percent_na'])
+      })
+    end
+
+    private
+
+    def percentage(big_decimal)
+      (big_decimal.to_f * 100).round
+    end
   end
 
-  def self.label(data)
-    key_name = data.keys.select { |key| demographic_names.include?(key) }.first
-    key = key_name.pluralize
-    demographic = EmployeeAssessment.send(key)
-    demographic.key(data[key_name])
-  end
+  DEMOGRAPHIC_NAMES = [
+    'gender', 'religion', 'sex', 'ethnic_group', 'sexuality',
+    'parental_status', 'disability', 'belief_in_equal_opportunities',
+    'disability_declared', 'identifies_disability_as', 'age',
+    'single_parent', 'pregnancy', 'socio_economic_status'
+  ].freeze
 
-  def self.label_key(data)
-    data.keys.select { |key| demographic_names.include?(key) }.first
-  end
+  attr_reader :rows, :assessment
 
-  def self.aggregated_answers_present?(assessment:, question:)
-    AggregatedAnswer.where(assessment_id: assessment.id, question_id: question.id).present?
-  end
-
+  # Intializes an instance of DemographicsData and returns the rows.
   def self.all(assessment:, question:)
-    return [] unless AggregatedAnswer.where(assessment_id: assessment.id, question_id: question.id).present?
+    new(assessment, question)
+  end
+
+  # Pass a demographic object, which you can get from another row by calling
+  # Row#as_demographic. It's an object where the key is the demographic
+  # (e.g. 'gender') and the value is the value (e.g.
+  # 'matches_assignment_at_birth').
+  def for_demographic(demographic)
+    rows.find { |row| row.as_demographic == demographic }
+  end
+
+  # Support #each etc. on rows
+  delegate_missing_to :@rows
+
+  # NOTE: You probably wamt DemographicsData.all().
+  # Builds an instance of DemographicsData by fetching and filtering all the
+  # demographic data for an assessment and question.
+  def initialize(assessment, question)
+    @rows = []
+    @assessment = assessment
+    @question = question
+
+    return self unless aggregated_answers_present?(assessment, question)
     query = <<-SQL.squish
       WITH absolute_values AS (
         SELECT SUM(num_of_responses) FILTER (WHERE CASE
@@ -74,55 +128,42 @@ class DemographicsData
         FROM absolute_values
         ORDER BY top_percentage ASC, percent_neutral ASC
     SQL
-    raw_data = ActiveRecord::Base.connection.exec_query(query)
-
-    all_data = raw_data.map(&:compact_blank)
+    all_rows = ActiveRecord::Base.connection.exec_query(query)
+      .map { |r| Row.new(r.compact_blank) }
 
     # A side effect of grouping sets is that we end up with some data values where there is no key that
     # matches the demographic data. This code removes those data points.
-    filtered_data = []
-    all_data.each do |data|
-      includes_key = data.keys.any? { |key| demographic_names.include?(key) }
-
-      filtered_data << data if includes_key && !in_ignore_list?(data)
+    @rows = all_rows.select do |row|
+      row_data = row.data
+      includes_key = row_data.keys.any? { |key| DEMOGRAPHIC_NAMES.include?(key) }
+      includes_key && !in_ignore_list?(row)
     end
-
-    filtered_data
   end
 
-  def self.demographic_names
-    [
-      'gender', 'religion', 'sex', 'ethnic_group', 'sexuality',
-      'parental_status', 'disability', 'belief_in_equal_opportunities',
-      'disability_declared', 'identifies_disability_as', 'age',
-      'single_parent', 'pregnancy', 'socio_economic_status'
-    ]
+  def aggregated_answers_present?(assessment, question)
+    AggregatedAnswer.where(assessment_id: assessment.id, question_id: question.id).present?
   end
 
-  def self.in_ignore_list?(data)
+  def in_ignore_list?(row)
     # if the total is below 6, the demographic group is not shown in results.
-    total_less_than_6 = data['total'] < Rails.configuration.minimum_granularity
+    total_less_than_6 = row.data['total'] < Rails.configuration.minimum_granularity
     return true if total_less_than_6
 
     # These demographic groups are ignored in results
     ignored_keys = ['disability_declared', 'identifies_disability_as', 'belief_in_equal_opportunities']
-    ignore_this_keys = data.keys.any? { |key| ignored_keys.include?(key) }
+    ignore_this_keys = row.data.keys.any? { |key| ignored_keys.include?(key) }
     return true if ignore_this_keys
 
     # These labels are ignored in every demographic group
     label_ignore_list = ['prefer_not_to_say', 'not_listed', 'other_other', 'matches_assignment_at_birth']
-    ignore_this_label = label_ignore_list.include?(label(data))
+    ignore_this_label = label_ignore_list.include?(row.label)
     return true if ignore_this_label
 
     # These demographic groups ignore the option 'none'
     key_demographic_list = ['sex', 'gender', 'sexuality']
-    ignore_this_keys_label = (data.keys.any? { |key| key_demographic_list.include?(key) } && label(data) == 'none')
+    ignore_this_keys_label = (row.data.keys.any? { |key| key_demographic_list.include?(key) } && row.label == 'none')
     return true if ignore_this_keys_label
 
     false
-  end
-
-  def self.percentage(big_decimal)
-    big_decimal.to_f * 100
   end
 end

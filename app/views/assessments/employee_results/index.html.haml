@@ -7,7 +7,7 @@
     %div.my-2
       - if current_user.owner_of
         = link_to 'Manage viewers', viewers_path, class: 'button black capitalize text-xs lg:text-sm', aria: { label: 'Manage viewers' }
-      - if @filter_fields.any? { |field| params[field].present? }
+      - if @filter_fields&.any? { |field| params[field].present? }
         = link_to 'Clear filters', assessment_employee_results_path(@assessment.id), class: 'button black capitalize text-xs lg:text-sm mr-1'
       - if @filtering_available
         = button_tag 'Filter results', data: {action: 'click->filters#toggleFilterModal' }, class: 'button black capitalize text-xs lg:text-sm ', aria: { label: 'Filter results' }
@@ -22,43 +22,44 @@
         = render 'assessments/shared/previous_assessments_dropdown', path_helper: :assessment_employee_results_path
 
       - @sections.each do |section|
-        = render 'section', section: section
+        = render 'assessments/employee_results/section', section: section
 
-  .modal-container.hidden{ data: { target: 'filters.filterModal' } }
-    -# So the user can click anywhere not on the modal to close the filters.
-    .absolute.inset-0.z-0{ data: { action: 'click->filters#toggleFilterModal' } }
-    .bg-black.bg-opacity-50.h-full{ data: { target: 'filters.modalBg' } }
-      #inner-modal-container.container.py-20.lg:py-36
-        .modal.relative
-          .absolute.top-0.right-0.p-2.md:py-3.lg:p-6
-            = button_tag class: "bg-grey-light text-white rounded-full w-7 h-7 flex items-center justify-center", data: { action: 'filters#toggleFilterModal' }, aria: { label: 'Close filters' } do
-              = inline_svg_tag("icons/plus-symbol.svg", class: "object-scale-down fill-current w-6 h-6 transform rotate-45")
+  - if @left_demographics && @right_demographics
+    .modal-container.hidden{ data: { target: 'filters.filterModal' } }
+      -# So the user can click anywhere not on the modal to close the filters.
+      .absolute.inset-0.z-0{ data: { action: 'click->filters#toggleFilterModal' } }
+      .bg-black.bg-opacity-50.h-full{ data: { target: 'filters.modalBg' } }
+        #inner-modal-container.container.py-20.lg:py-36
+          .modal.relative
+            .absolute.top-0.right-0.p-2.md:py-3.lg:p-6
+              = button_tag class: "bg-grey-light text-white rounded-full w-7 h-7 flex items-center justify-center", data: { action: 'filters#toggleFilterModal' }, aria: { label: 'Close filters' } do
+                = inline_svg_tag("icons/plus-symbol.svg", class: "object-scale-down fill-current w-6 h-6 transform rotate-45")
 
-          .md:px-10.lg:py-8.lg:px-16
-            %h2.font-bold.text-2xl.lg:text-3xl Filter results
+            .md:px-10.lg:py-8.lg:px-16
+              %h2.font-bold.text-2xl.lg:text-3xl Filter results
 
-            = form_with url: assessment_employee_results_path(@assessment.id), method: :get, data: { turbo: false } do
-              .my-8.lg:flex.lg:gap-x-16
-                -#
-                  It annoys me that the left/right has to be structural, but
-                  if you try and do this with flexbox you have problems where
-                  when you expand a filter on one side, it adds space on the
-                  other side...I tried using grid but couldn't get it to bend
-                  to my will
-                .space-y-4{class: 'lg:w-1/2'}
-                  - if @locations.any?
-                    = render 'organisation_filter_section', options: @locations, type: 'location_id'
+              = form_with url: assessment_employee_results_path(@assessment.id), method: :get, data: { turbo: false } do
+                .my-8.lg:flex.lg:gap-x-16
+                  -#
+                    It annoys me that the left/right has to be structural, but
+                    if you try and do this with flexbox you have problems where
+                    when you expand a filter on one side, it adds space on the
+                    other side...I tried using grid but couldn't get it to bend
+                    to my will
+                  .space-y-4{class: 'lg:w-1/2'}
+                    - if @locations.any?
+                      = render 'assessments/employee_results/organisation_filter_section', options: @locations, type: 'location_id'
 
-                  -# Slice demographics in half, take first half this side
-                  - @left_demographics.each do |key, options|
-                    = render 'demographic_filter_section', type: key, options: options
+                    -# Slice demographics in half, take first half this side
+                    - @left_demographics.each do |key, options|
+                      = render 'assessments/employee_results/demographic_filter_section', type: key, options: options
 
-                .space-y-4{class: 'lg:w-1/2'}
-                  - if @departments.any?
-                    = render 'organisation_filter_section', options: @departments, type: 'department_id'
-                  - @right_demographics.each do |key, options|
-                    = render 'demographic_filter_section', type: key, options: options
+                  .space-y-4{class: 'lg:w-1/2'}
+                    - if @departments.any?
+                      = render 'assessments/employee_results/organisation_filter_section', options: @departments, type: 'department_id'
+                    - @right_demographics.each do |key, options|
+                      = render 'assessments/employee_results/demographic_filter_section', type: key, options: options
 
-              = button_tag class: "button capitalize mt-4 lg:mb-4 py-4 px-5 block mx-auto shadow-none green disabled:bg-grey-light text-white", disabled: true, data: { target: 'filters.submit' } do
-                Filter results
-                = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 lg:text-lg inline ml-2")
+                = button_tag class: "button capitalize mt-4 lg:mb-4 py-4 px-5 block mx-auto shadow-none green disabled:bg-grey-light text-white", disabled: true, data: { target: 'filters.submit' } do
+                  Filter results
+                  = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 lg:text-lg inline ml-2")
