@@ -5,8 +5,9 @@
       - labels.each do |label|
         %li.cursor-pointer{data: {action: 'click->tabs#change', tabs: {target: 'tab'}}}
           %a.text-center.mx-4{href: '#'} Top 3 / Bottom 3 (#{label})
-      %li.cursor-pointer{data: {action: 'click->tabs#change', tabs: {target: 'tab'}}}
-        %a.text-center.mx-4{href: '#'} All
+      - labels.each do |label|
+        %li.cursor-pointer{data: {action: 'click->tabs#change', tabs: {target: 'tab'}}}
+          %a.text-center.mx-4{href: '#'} All (#{label})
 
     - sets.each do |set|
       .hidden.text-xs.md:text-sm.pt-4.space-y-2.lg:mx-8{data: {tabs: {target: 'panel'}}}
@@ -36,20 +37,21 @@
                      anchor_set: set,
                      sets: sets
       
-    .hidden.text-xs.md:text-sm.pt-4.space-y-2.lg:mx-8{data: {tabs: {target: 'panel'}}}
-      .font-semibold.text-grey-cta
-        All results by demographic:
+    - sets.each_with_index do |set, index|
+      .hidden.text-xs.md:text-sm.pt-4.space-y-2.lg:mx-8{data: {tabs: {target: 'panel'}}}
+        .font-semibold.text-grey-cta
+          All #{labels[index]} results by demographic:
 
-      .max-h-96.overflow-y-auto
-        .grid.grid-cols-3.gap-x-4.gap-y-1
-          - labels.each_with_index do |label, i|
-            %div{class: class_names('col-start-2': i.zero?)}
-              = label
-          - sets.last.each do |row|
-            = render 'assessments/shared/results/demographics/comparing_demographic',
-                     row: row,
-                     anchor_set: sets.last,
-                     sets: sets
+        .max-h-96.overflow-y-auto
+          .grid.grid-cols-3.gap-x-4.gap-y-1
+            - labels.each_with_index do |label, i|
+              %div{class: class_names('col-start-2': i.zero?)}
+                = label
+            - set.each do |row|
+              = render 'assessments/shared/results/demographics/comparing_demographic',
+                       row: row,
+                       anchor_set: set,
+                       sets: sets
 
 - else
   No demographic data to show
