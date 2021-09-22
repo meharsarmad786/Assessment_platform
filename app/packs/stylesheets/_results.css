@@ -1,5 +1,5 @@
 /* Modifier for expanded results sections */
-.section-expanded .section-arrow, .question-expanded .question-arrow {
+.section-expanded .summary-arrow, .question-expanded .question-arrow, .summary-expanded .summary-arrow {
   @apply rotate-90;
 }
 
