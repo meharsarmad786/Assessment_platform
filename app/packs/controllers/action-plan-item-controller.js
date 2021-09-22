@@ -18,6 +18,7 @@ export default class extends Controller {
     this.buttonTarget.disabled = true;
     this.buttonTarget.innerHTML = 'Adding to plan ...'
     this.buttonTarget.classList.replace('black', 'grey');
+    this.buttonTarget.classList.add('cursor-default');
 
     const response = await fetch("/action_plan_item.json", {
       method: "POST",
@@ -39,6 +40,7 @@ export default class extends Controller {
       this.buttonTarget.disabled = false;
       this.buttonTarget.innerHTML = originalButtonCopy;
       this.buttonTarget.classList.replace('grey', 'black');
+      this.buttonTarget.classList.remove('cursor-default');
     }
   }
 }

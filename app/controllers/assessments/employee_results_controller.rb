@@ -77,6 +77,7 @@ class Assessments::EmployeeResultsController < ApplicationController
   # using hotwire.
   def section
     @section = Section.find(params[:section_id])
+    section_rec_ids = []
 
     # NOTE: This will be simpler when we implement a carousel.
     # Make the relationship ordered, and then include that.
@@ -93,9 +94,17 @@ class Assessments::EmployeeResultsController < ApplicationController
       .where('row_number < 4')
       .where(question_id: @section.questions)
       .each_with_object({}) do |recommendation, hash|
+        section_rec_ids << recommendation.id
         hash[recommendation.question_id] ||= []
         hash[recommendation.question_id] << recommendation
       end
+
+    @action_plan_rec_ids = ActionPlanItem
+      .where(
+        organisation: @organisation,
+        recommendation_id: section_rec_ids
+      )
+      .pluck(:recommendation_id)
 
     filters = {
       assessment_id: @assessment.id,

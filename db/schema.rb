@@ -21,9 +21,11 @@ ActiveRecord::Schema.define(version: 2021_09_20_111831) do
     t.integer "severity", null: false
     t.text "notes"
     t.bigint "organisation_id", null: false
+    t.bigint "recommendation_id"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.index ["organisation_id"], name: "index_action_plan_items_on_organisation_id"
+    t.index ["recommendation_id"], name: "index_action_plan_items_on_recommendation_id"
   end
 
   create_table "action_text_rich_texts", force: :cascade do |t|
@@ -395,6 +397,7 @@ ActiveRecord::Schema.define(version: 2021_09_20_111831) do
   end
 
   add_foreign_key "action_plan_items", "organisations"
+  add_foreign_key "action_plan_items", "recommendations"
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_surveys", "surveys"

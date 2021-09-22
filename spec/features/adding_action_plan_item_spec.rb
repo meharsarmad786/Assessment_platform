@@ -27,4 +27,20 @@ RSpec.feature 'Adding action plan item', type: :feature, js: true do
     click_link 'Action Plan'
     expect(page).to have_content recommendation.title
   end
+
+  context 'for a particular recommendation' do
+    before do
+      click_button 'Add to plan'
+      expect(page).to have_text 'Added to plan'
+
+      visit "/assessments/#{assessment.id}/employee_results"
+      find("#expand-section-#{employee_answer.question.section.number}-question-scores").click
+      find('.js-test-reveal-question-details').click
+    end
+
+    it 'can be done only once' do
+      expect(page).not_to have_text 'Add to plan'
+      expect(page).to have_text 'Added to plan'
+    end
+  end
 end

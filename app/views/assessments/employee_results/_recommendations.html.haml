@@ -16,4 +16,7 @@
               .overflow-auto
                 .mb-8{ 'data-controller': 'richtext' }
                   = rec.body
-          %button.w-full.button.black.text-base.mt-3{ data: { controller: "action-plan-item", action: 'click->action-plan-item#create', "action-plan-item-recommendation-id-value": rec.id, target: 'action-plan-item.button' } } Add to plan
+          - if @action_plan_rec_ids.include?(rec.id)
+            .w-full.button.green.cursor-default.text-base.text-center.mt-3{ disabled: true } Added to plan
+          - else
+            %button.w-full.button.black.text-base.mt-3{ data: { controller: "action-plan-item", action: 'click->action-plan-item#create', "action-plan-item-recommendation-id-value": rec.id, target: 'action-plan-item.button' } } Add to plan

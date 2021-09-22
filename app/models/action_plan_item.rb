@@ -1,5 +1,6 @@
 class ActionPlanItem < ApplicationRecord
   belongs_to :organisation
+  belongs_to :recommendation, optional: true
 
   validates_presence_of :title, :description, :category
 
@@ -14,7 +15,8 @@ class ActionPlanItem < ApplicationRecord
       description: rec.body,
       category: rec.category,
       severity: severities[:medium],
-      organisation: org
+      organisation: org,
+      recommendation: rec
     }
 
     create!(ap_item_attributes)
