@@ -2,6 +2,7 @@
   .pl-9.md:pl-6.pr-4.md:pr-8.py-3{ data: { target: 'results.question', 'question-number': question.number_as_text }, id: "test-question-#{question.id}" }
     -# Header
     %div{ id: "expand-#{question.id}",
+      class: @representatives.any? || question.has_recommended_resources? ? 'cursor-pointer' : '',
       title: "Expand question #{question.number_as_text} score",
       data: { action: @representatives.any? || question.has_recommended_resources? ? 'click->results#expandQuestionDetails' : '', 'question-number': question.number_as_text }
     }
