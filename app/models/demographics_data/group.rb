@@ -12,7 +12,6 @@ class DemographicsData
         demographic: 'gender',
         contains: ['non_binary', 'variant_identity']
       },
-
       {
         label: 'Racially marginalised groups',
         demographic: 'ethnic_group',
@@ -21,9 +20,22 @@ class DemographicsData
           'black_african_caribbean_or_black_british', 'indigenous',
           'mixed_other'
         ]
+      },
+      {
+        label: 'Disabled or additional needs',
+        demographic: 'disability',
+        contains: ['yes', 'additional_needs', 'both']
+      },
+      {
+        label: 'LGBQ+',
+        demographic: 'sexuality',
+        contains: ['lgbq', 'not_listed']
+      },
+      {
+        label: 'Parents and carers',
+        demographic: 'parental_status',
+        contains: ['carer', 'parent', 'parent_or_guardian', 'guardian']
       }
-
-      # TODO: Needs the rest of the groups defined.
     ]
 
     attr_reader :label
