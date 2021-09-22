@@ -1,0 +1,11 @@
+.bg-grey-main-bg.rounded.py-5.md:shadow-sm
+  - if demographics.present?
+    .overflow-y-auto.px-4{ class: 'max-h-[420px] xl:max-h-[480px]' }
+      .grid.grid-cols-3.lg:gap-x-8.px-4
+        - demographics.each do |row|
+          = render 'assessments/shared/results/demographics/label', row: row, target: 'all-demographics-label'
+          .col-span-2.py-3
+            = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar::Bar.new(row.colour_bar_percentages)
+
+  - else
+    No demographic data to show

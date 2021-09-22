@@ -27,7 +27,6 @@
             .w-full.md:w-64.2xl:w-80
               = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar::Summary.with_answers(@aggregated_answers).for_question(question)
 
-
   .hidden{ data: { target: 'results.questionDetails', 'question-number': question.number_as_text }}
     - if @comparison
       = render 'assessments/employee_results/likert_question_details/two_assessments', question: question
