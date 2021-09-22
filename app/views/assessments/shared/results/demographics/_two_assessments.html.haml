@@ -1,0 +1,57 @@
+- if sets.any?(&:any?)
+  %div{data: {controller: 'tabs', tabs: {active_tab: 'border-b-2 border-grey-cta text-grey-cta font-semibold pb-3', active_index: labels.length-1}}}
+    -# Tabs
+    %ul.border-b.border-grey-5.text-grey-1.grid.lg:flex.md:text-sm.text-xs.px-4.md:px-8{class: "grid-cols-#{labels.length+1}"}
+      - labels.each do |label|
+        %li.cursor-pointer{data: {action: 'click->tabs#change', tabs: {target: 'tab'}}}
+          %a.text-center.mx-4{href: '#'} Top 3 / Bottom 3 (#{label})
+      - labels.each do |label|
+        %li.cursor-pointer{data: {action: 'click->tabs#change', tabs: {target: 'tab'}}}
+          %a.text-center.mx-4{href: '#'} All (#{label})
+
+    - sets.each do |set|
+      .hidden.text-xs.md:text-sm.pt-4.space-y-2.lg:mx-8{data: {tabs: {target: 'panel'}}}
+        .font-semibold.text-grey-cta
+          Groups who responded most negatively:
+
+        .grid.grid-cols-3.gap-x-4.gap-y-1
+          - labels.each_with_index do |label, i|
+            %div{class: class_names('col-start-2': i.zero?)}
+              = label
+          - set.take(3).each do |row|
+            = render 'assessments/shared/results/demographics/comparing_demographic',
+                     row: row,
+                     anchor_set: set,
+                     sets: sets
+
+        .font-semibold.text-grey-cta
+          Groups who responded most positively:
+        
+        .grid.grid-cols-3.gap-x-4.gap-y-1
+          - labels.each_with_index do |label, i|
+            %div{class: class_names('col-start-2': i.zero?)}
+              = label
+          - set.last(3).each do |row|
+            = render 'assessments/shared/results/demographics/comparing_demographic',
+                     row: row,
+                     anchor_set: set,
+                     sets: sets
+      
+    - sets.each_with_index do |set, index|
+      .hidden.text-xs.md:text-sm.pt-4.space-y-2.lg:mx-8{data: {tabs: {target: 'panel'}}}
+        .font-semibold.text-grey-cta
+          All #{labels[index]} results by demographic:
+
+        .max-h-96.overflow-y-auto
+          .grid.grid-cols-3.gap-x-4.gap-y-1
+            - labels.each_with_index do |label, i|
+              %div{class: class_names('col-start-2': i.zero?)}
+                = label
+            - set.each do |row|
+              = render 'assessments/shared/results/demographics/comparing_demographic',
+                       row: row,
+                       anchor_set: set,
+                       sets: sets
+
+- else
+  No demographic data to show

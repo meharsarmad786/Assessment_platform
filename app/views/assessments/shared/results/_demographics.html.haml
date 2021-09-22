@@ -1,0 +1,34 @@
+= form_with url: '#', class: 'hidden' do |form|
+  %ul.checkbox-tags.my-3
+    %li
+      = form.check_box :all, id: "#{question.id}_all"
+      = form.label "#{question.id}_all", :all, class: 'mr-3 my-1'
+    %li
+      = form.check_box :gender, id: "#{question.id}_gender"
+      = form.label "#{question.id}_gender", :gender, class: 'mr-3 my-1'
+    %li
+      = form.check_box :orientation, id: "#{question.id}_orientation"
+      = form.label "#{question.id}_orientation", :orientation, class: 'mr-3 my-1'
+    %li
+      = form.check_box :race, id: "#{question.id}_race"
+      = form.label "#{question.id}_race", 'Race / Ethnicity', class: 'mr-3 my-1'
+    %li
+      = form.check_box :carer, id: "#{question.id}_carer"
+      = form.label "#{question.id}_carer", 'Parent / Carer', class: 'mr-3 my-1'
+    %li
+      = form.check_box :disability, id: "#{question.id}_disability"
+      = form.label "#{question.id}_disability", 'Disability / Neurodiversity', class: 'mr-3 my-1'
+    %li
+      = form.check_box :socioecon, id: "#{question.id}_socioecon"
+      = form.label "#{question.id}_socioecon", 'Socio-Econ.Status', class: 'mr-3 my-1'
+
+- if @comparison && question.old_question.present?
+  = render 'assessments/shared/results/demographics/two_assessments',
+           question: question,
+           labels: [@previous_assessment.created_at.year, @assessment.created_at.year],
+           sets: [DemographicsData.all(assessment: @previous_assessment, question: question.old_question), DemographicsData.all(assessment: @assessment, question: question)]
+- else
+  = render 'assessments/shared/results/demographics/single_assessment',
+           question: question,
+           demographics: DemographicsData.all(assessment: @assessment, question: question)
+

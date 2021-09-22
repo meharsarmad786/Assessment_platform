@@ -1,3 +1,9 @@
 # Disable annoying line-by-line annotations on PRs.
 github_checks:
   annotations: false
+
+# Disable project targets on PRs because more often than not they are
+# inaccurate and aren't useful for gating merges or deploys
+coverage:
+  status:
+    project: off

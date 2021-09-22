@@ -6,7 +6,8 @@ class ColourBar::Summary
   end
 
   # This method is needed if the colour bar is for a section.
-  # Takes a section and sets @aggregated_answers and return the ColourBar instance.
+  # Takes a section and sets @agg_answers_and_questions and
+  # returns the ColourBar instance.
   def for_section(section)
     @agg_answers_and_questions = @aggregated_answers
       .joins(:question)
@@ -15,11 +16,24 @@ class ColourBar::Summary
   end
 
   # This method is needed if the colour bar is for a question.
-  # Takes a question and sets @aggregated_answers and return the ColourBar instance.
+  # Takes a question and sets @agg_answers_and_questions and
+  # returns the ColourBar instance.
   def for_question(question)
     @agg_answers_and_questions = @aggregated_answers
       .joins(:question)
       .where(question_id: question.id)
+    self
+  end
+
+  # This method is needed if the colour bar is for a section from a "previous
+  # assessement". Because the old questions might have been we spread across
+  # different sections, we cannot use the #for_section method.
+  # Takes a collection of and sets @agg_answers_and_questions
+  # and returns the ColourBar instance.
+  def for_questions(questions)
+    @agg_answers_and_questions = @aggregated_answers
+      .joins(:question)
+      .where(question_id: questions)
     self
   end
 

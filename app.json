@@ -78,6 +78,14 @@
       },
       "addons": [
         "heroku-redis"
+      ],
+      "buildpacks": [
+        {
+          "url": "heroku-community/cli"
+        },
+        {
+          "url": "heroku/ruby"
+        }
       ]
     }
   }
