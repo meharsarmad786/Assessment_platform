@@ -973,8 +973,8 @@ RSpec.describe 'Viewing employee results', type: :feature do
     end
 
     it 'should display all demographics for a question', js: true do
-      find("##{question.section.title.parameterize}").click
-      find_button(question.title.parameterize).click
+      find("#expand-section-#{question.section.number}-question-scores").click
+      find("#expand-#{question.id}").click
 
       expect(page).to have_content('All demographics')
       find('#all-demographics-label').click
