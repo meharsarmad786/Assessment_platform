@@ -1,51 +1,6 @@
 # Filters out unwanted demographics and sorts the demographic data from worst performing to best.
 # Data is stored as a collection of DemographicsData::Rows
 class DemographicsData
-  # Wrapper around row of Demographic data.
-  class Row
-    attr_reader :data
-
-    def initialize(data)
-      @data = data
-    end
-
-    # Return this row's demographics as an object. You can use this to see
-    # if two rows represent the same demographics, for example.
-    # {"gender": "man", "parent_carer": "no"}
-    def as_demographic
-      return @as_demographic if @as_demographic
-
-      @as_demographic = @data.slice(*DEMOGRAPHIC_NAMES)
-    end
-
-    # Function to return the label of a row.
-    def label
-      key_name = label_key
-      key = key_name.pluralize
-      demographic = EmployeeAssessment.send(key)
-      demographic.key(@data[key_name])
-    end
-
-    def label_key
-      @data.keys.select { |key| DEMOGRAPHIC_NAMES.include?(key) }.first
-    end
-
-    def colour_bar_percentages
-      OpenStruct.new({
-        green: percentage(@data['percent_positive']),
-        red: percentage(@data['percent_negative']),
-        amber: percentage(@data['percent_neutral']),
-        grey: percentage(@data['percent_na'])
-      })
-    end
-
-    private
-
-    def percentage(big_decimal)
-      (big_decimal.to_f * 100).round
-    end
-  end
-
   DEMOGRAPHIC_NAMES = [
     'gender', 'religion', 'sex', 'ethnic_group', 'sexuality',
     'parental_status', 'disability', 'belief_in_equal_opportunities',
