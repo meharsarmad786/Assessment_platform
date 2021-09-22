@@ -7,14 +7,8 @@ class ActionPlanItemsController < ApplicationController
 
   def create
     rec = Recommendation.find(params[:recommendation_id])
-    ap_item_attributes = {
-      title: rec.title,
-      description: 'This is where the description would be.',
-      category: rec.category,
-      severity: ActionPlanItem.severities[:medium],
-      organisation_id: @organisation.id
-    }
-    ActionPlanItem.create!(ap_item_attributes)
+
+    ActionPlanItem.create_from_recommendation!(rec, @organisation)
   end
 
   private

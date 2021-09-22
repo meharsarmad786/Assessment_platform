@@ -5,7 +5,6 @@ class CreateActionPlanItems < ActiveRecord::Migration[6.1]
       t.string :title, null: false
       t.integer :category, null: false
       t.integer :severity, null: false
-      t.text :description, null: false
       t.text :notes
 
       t.references :organisation, null: false, foreign_key: true

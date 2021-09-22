@@ -19,7 +19,6 @@ ActiveRecord::Schema.define(version: 2021_09_20_111831) do
     t.string "title", null: false
     t.integer "category", null: false
     t.integer "severity", null: false
-    t.text "description", null: false
     t.text "notes"
     t.bigint "organisation_id", null: false
     t.datetime "created_at", precision: 6, null: false

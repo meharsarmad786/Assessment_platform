@@ -10,7 +10,7 @@
             = render 'severity_tag', severity: ap_item.severity
       .col-span-3.text-sm.font-semibold.font-brand= ap_item.title
     .hidden.bg-grey-main-bg.rounded-b.-mt-1.p-3{ data: { target: 'action-plan.details' } }
-      .bg-white.rounded.text-xs.font-brand.font-normal.p-2.mb-2
+      .bg-white.rounded.text-xs.font-brand.font-normal.p-2.mb-2{ 'data-controller': 'richtext' }
         = ap_item.description
       - if ap_item.notes.present?
         .bg-white.rounded.text-2xs.font-normal.p-2
