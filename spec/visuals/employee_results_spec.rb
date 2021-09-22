@@ -34,6 +34,11 @@ RSpec.describe 'Employee results', :js, :visual, type: :feature do
     employee_answer.question.section.update!(number: answer.question.section.number)
     # The employees have submitted their responses
     employee_answer.submission.update!(assessment: assessment, submitted_at: Time.now)
+    # Add a comment so we can check what they look like
+    employee_answer.update!(comment: 'This is a comment for Percy to check how it looks')
+    # Add 'why this is important' to the question so we can check what that
+    # looks like
+    employee_answer.question.update!(why_important: 'This is important because Percy needs to check how it looks')
 
     sign_in user
     visit '/'
@@ -59,7 +64,15 @@ RSpec.describe 'Employee results', :js, :visual, type: :feature do
     click_link 'View full employee results'
 
     find("#expand-section-#{employee_answer.question.section.number}-question-scores").click
+    expect(page).to_not have_text 'Fetching results...'
+    find("#expand-#{employee_answer.question.id}").click
 
     page.percy_snapshot page, name: 'Viewing employee results with expanded sections'
+
+    find('.text-center', text: 'Employee comments (1)').click
+    page.percy_snapshot page, name: 'Viewing comments on question results'
+
+    find('.text-center', text: 'Why this is important').click
+    page.percy_snapshot page, name: 'Viewing why this question is important'
   end
 end

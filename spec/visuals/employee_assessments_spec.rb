@@ -13,6 +13,9 @@ RSpec.describe 'Employee assessments', :js, :visual, type: :feature do
 
   before do
     assessment.employee_survey = section.survey
+    # We really want to visually test V2 demographics, not V1
+    section.survey.update!(demographics_version: 1)
+
     token = MagicLink.for(email, organisation)
     visit employees_sign_in_path(token: token)
     click_link "Let's do this!"
@@ -41,14 +44,16 @@ RSpec.describe 'Employee assessments', :js, :visual, type: :feature do
 
     # Complete details
     choose 'employee_assessment_sex_man'
-    choose 'employee_assessment_gender_man'
-    click_on 'White'
-    choose 'employee_assessment_ethnic_group_white_british'
+    choose 'employee_assessment_gender_matches_assignment_at_birth'
     choose 'employee_assessment_sexuality_lgbq'
+    choose 'employee_assessment_ethnic_group_other_arab'
+    choose 'employee_assessment_age_16_19'
+    # Unfold disability
+    choose 'employee_assessment_disability_yes'
     choose 'employee_assessment_religion_hindu'
-    choose 'employee_assessment_parental_status_carer'
-    choose 'employee_assessment_disability_no'
-    choose 'employee_assessment_belief_in_equal_opportunities_yes'
+    # Unfold parental status
+    choose 'employee_assessment_parental_status_parent_or_guardian'
+    choose 'employee_assessment_socio_economic_status_never_lower'
 
     click_button 'Confirm and submit assessment'
     expect(page).to have_content "Thank you,\nyou did it!"
