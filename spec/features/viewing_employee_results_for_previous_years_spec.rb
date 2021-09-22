@@ -271,7 +271,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
       end
 
       ## Test All
-      click_on 'All'
+      click_on "All (#{assessment_2.created_at.year})"
       # LGBQ+ should now surface where it was neither top nor bottom 3 for
       # either year.
       within '.test-comparison-bar-index-0-sexuality-lgbq' do
@@ -279,6 +279,15 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
       end
       within '.test-comparison-bar-index-1-sexuality-lgbq' do
         expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
+      end
+
+      click_on "All (#{assessment_1.created_at.year})"
+      # Should now see stuff that's just for 2020
+      within '.test-comparison-bar-index-0-gender-man' do
+        expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
+      end
+      within '.test-comparison-bar-index-1-gender-man' do
+        expect(page).to have_text 'No comparable data'
       end
 
       ## Phew, we made it!
