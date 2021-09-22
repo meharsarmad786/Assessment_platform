@@ -30,15 +30,17 @@ class DemographicsData
 
     # Take in demographics data and produce some groups
     def self.from_data(data)
+      arr = []
       GROUPS.map do |group_config|
         # Find the relevant data
         rows = data.select do |row|
-          row.label_key == group_config[:demographic] &&
-            group_config[:contains].include?(row.label)
+          row.label_key == group_config[:demographic] && group_config[:contains].include?(row.label)
         end
+        next unless rows.any?
         # Construct a new group
-        Group.new rows, group_config[:label]
+        arr << Group.new(rows, group_config[:label])
       end
+      arr
     end
 
     def label_key
