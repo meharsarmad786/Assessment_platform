@@ -1,0 +1,6 @@
+.flex.items-center.text-sm.py-3{ data: { target: "bottom-3-label", value: "#{row.label}" } }
+  -# Safety check that we have a label & label key
+  - if row.label.present? && row.label_key.present?
+    = t("assessments.employee_results.demographics_breakdown.labels.#{row.label_key}.#{row.label}")
+  - else
+    Unknown demographic

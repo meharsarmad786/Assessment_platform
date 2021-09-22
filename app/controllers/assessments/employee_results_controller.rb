@@ -39,9 +39,7 @@ class Assessments::EmployeeResultsController < ApplicationController
     end
 
     # Fetch the sections for the assessment
-    @sections = Section.employee.joins(:survey)
-      .where(survey: { id: @assessment.employee_survey, organisation_type: @organisation.organisation_type })
-      .order(number: :asc)
+    @sections = @assessment.employee_survey.sections.order(number: :asc)
 
     @important_questions = ImportantQuestions.new @assessment
 
@@ -111,6 +109,7 @@ class Assessments::EmployeeResultsController < ApplicationController
 
     resource_type = @organisation.school? ? 'Education' : 'Business'
     @resources = Resource.all resource_type
+
     render 'section_frame'
   end
 

@@ -10,6 +10,9 @@
           %p.text-grey-cta.font-normal.antialiased.text-sm.md:text-xl.md:mr-7.flex-grow
             = section.title
 
+      - if @comparison
+        = render "assessments/employee_results/comparisons/section_scores", section: section
+      - else
         .flex.items-center.justify-between.w-full.lg:w-auto.flex-grow
           .w-32.flex-none.md:flex.lg:w-auto
             = render 'assessments/shared/results/section_flag', count: @important_questions.count_for_section(section), number: section.number
@@ -19,7 +22,9 @@
               = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar::Summary.with_answers(@aggregated_answers).for_section(section)
 
   .hidden{ data: { target: 'results.details' }}
-    %turbo-frame{ id: "section_responses", src: section_assessment_employee_results_path(@assessment, section, filterable_attr_params) }
-      .flex.justify-center
-        .font-bold.my-20
-          Fetching results&hellip;
+    - if @comparison
+      %turbo-frame{ id: "section_responses", src: section_comparison_assessment_employee_results_path(@assessment, section, filterable_attr_params) }
+        = render 'assessments/employee_results/fetching_results'
+    - else
+      %turbo-frame{ id: "section_responses", src: section_assessment_employee_results_path(@assessment, section, filterable_attr_params) }
+        = render 'assessments/employee_results/fetching_results'
