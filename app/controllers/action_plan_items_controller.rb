@@ -9,7 +9,7 @@ class ActionPlanItemsController < ApplicationController
   def create
     rec = Recommendation.find(params[:recommendation_id])
 
-    ActionPlanItem.create_from_recommendation!(rec, @organisation)
+    ActionPlanItem.create_from_recommendation!(rec, @organisation, plan_item_params)
   end
 
   private
@@ -34,5 +34,9 @@ class ActionPlanItemsController < ApplicationController
       flash[:alert] = 'You must complete the assessment in order to view the action plan.'
       redirect_to root_path
     end
+  end
+
+  def plan_item_params
+    params.permit(:severity, :notes)
   end
 end

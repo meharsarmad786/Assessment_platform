@@ -1,6 +1,7 @@
 require 'rails_helper'
 
 RSpec.feature 'Adding action plan item', type: :feature, js: true do
+  let!(:notes) { 'Notes for the Action Plan Item' }
   let!(:organisation) { create(:organisation, :complete_with_info) }
 
   let!(:rep_answer) { create(:answer, :progress) }
@@ -20,18 +21,42 @@ RSpec.feature 'Adding action plan item', type: :feature, js: true do
   end
 
   it 'can be done from the employee results page' do
+    # Open the modal
     click_button 'Add to plan'
-    expect(page).not_to have_text 'Add to plan'
-    expect(page).to have_text 'Added to plan'
+
+    # Fill in additional details
+    within '.modal-container' do
+      select 'Low', from: 'severity'
+      fill_in 'notes', with: notes
+      click_button 'Add to plan'
+      expect(page).not_to have_button 'Add to plan'
+      expect(page).to have_button('Added to plan', disabled: true)
+    end
+    # Check that the modal has been removed from the DOM and the
+    # button has been disabled.
+    expect(page).not_to have_selector '.modal-container'
+    expect(page).to have_button('Added to plan', disabled: true)
+
+    # Visit the Action plan page
     click_link 'Open menu'
     click_link 'Action Plan'
+    find('.summary-arrow').click
+
+    # Check for the new
     expect(page).to have_content recommendation.title
+    expect(page).to have_content 'Low'
+    expect(page).to have_content notes
   end
 
   context 'for a particular recommendation' do
     before do
       click_button 'Add to plan'
-      expect(page).to have_text 'Added to plan'
+      within '.modal-container' do
+        click_button 'Add to plan'
+        expect(page).to have_button('Added to plan', disabled: true)
+      end
+      expect(page).not_to have_selector '.modal-container'
+      expect(page).to have_button('Added to plan', disabled: true)
 
       visit "/assessments/#{assessment.id}/employee_results"
       find("#expand-section-#{employee_answer.question.section.number}-question-scores").click
