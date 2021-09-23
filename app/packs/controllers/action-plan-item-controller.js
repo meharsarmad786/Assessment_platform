@@ -33,7 +33,6 @@ export default class extends Controller {
       // Modify button so that it is in the "success" state
       this.buttonTarget.innerHTML = 'Added to plan';
       this.buttonTarget.classList.replace('grey', 'green');
-      this.buttonTarget.classList.add('disabled');
     } else {
       // Raise an alert and reset the button
       alert("Something went wrong. Please try adding the recommendation to your action plan again.");
