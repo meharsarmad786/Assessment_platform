@@ -970,8 +970,8 @@ RSpec.describe 'Viewing employee results', type: :feature do
       expect(page).to have_content('Demographic breakdown')
       expect(page).to have_content('Groups who responded most negatively:')
       expect(page).to have_content('Groups who responded most positively:')
-      expect(first("[data-target='top-3-label']").has_text?('LGBQ+')).to be_truthy
-      expect(first("[data-target='bottom-3-label']").has_text?('Woman')).to be_truthy # currently woman because gender hasnt been grouped and has no label in the translations.
+      expect(first("[data-target='top-3-label']").has_text?('Disabled Or Additional Needs')).to be_truthy
+      expect(first("[data-target='bottom-3-label']").has_text?('Parents And Carers')).to be_truthy # currently woman because gender hasnt been grouped and has no label in the translations.
     end
 
     it 'should display all demographics for a question', js: true do
@@ -981,7 +981,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
       expect(page).to have_content('All demographics')
       find('#all-demographics-label').click
 
-      expect(first("[data-target='all-demographics-label']").has_text?('Woman')).to be_truthy # currently woman because gender hasnt been grouped and has no label in the translations.
+      expect(first("[data-target='all-demographics-label']").has_text?('Parents And Carers')).to be_truthy # currently woman because gender hasnt been grouped and has no label in the translations.
     end
   end
 end

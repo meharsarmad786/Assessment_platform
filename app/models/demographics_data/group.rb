@@ -55,6 +55,10 @@ class DemographicsData
       arr
     end
 
+    def as_demographic
+      { label => 'group' }
+    end
+
     def label_key
       # The label key is the same for all rows, so just pick one of them.
       @rows.first.label_key

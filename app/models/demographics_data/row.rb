@@ -9,6 +9,12 @@ class DemographicsData
       @data = data
     end
 
+    def as_demographic
+      return @as_demographic if @as_demographic
+
+      @as_demographic = @data.slice(*DEMOGRAPHIC_NAMES)
+    end
+
     # Function to return the label of a row.
     def label
       key_name = label_key
