@@ -6,7 +6,10 @@ import { Controller } from "stimulus"
 //       items on the action plan page, it's the action-plan-controller.js
 export default class extends Controller {
   static targets = ["button"];
-  static values = { recommendationId: String }
+  static values = {
+    recommendationId: String,
+    createPath: String
+  }
 
   async create(event) {
     event.preventDefault();
@@ -20,7 +23,7 @@ export default class extends Controller {
     this.buttonTarget.classList.replace('black', 'grey');
     this.buttonTarget.classList.add('cursor-default');
 
-    const response = await fetch("/action_plan_item.json", {
+    const response = await fetch(this.createPathValue, {
       method: "POST",
       headers: {
         "X-CSRF-Token": Rails.csrfToken(),
