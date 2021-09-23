@@ -15,7 +15,7 @@ class Organisation < ApplicationRecord
   validates :name, presence: true
   validates :industry, presence: true, allow_nil: true
   validates :reason_for_signup, :educational_setting_type, :urn, :website, :cluster_chain_or_mat, :student_body_makeup, :reason_for_signup, :represented_organisation, presence: true, allow_nil: true
-  validates :owner_is_senior, inclusion: { in: [ true, nil ] }
+  validates :owner_is_senior, inclusion: { in: [true, nil] }
 
   validates :permitted_domains, presence: true
 
@@ -35,7 +35,6 @@ class Organisation < ApplicationRecord
       .order(created_at: :desc)
       .first
   end
-
 
   # For friendly landing pages. By putting the ID at the start, it'll always
   # get converted to just an ID when looking up by ID.
@@ -58,14 +57,14 @@ class Organisation < ApplicationRecord
 
   # Returns the permitted domains as an array of strings, stripped of whitespace.
   def permitted_domains_array
-    permitted_domains.split(',').map(&:strip)
+    permitted_domains.split(',').map(&:strip).uniq
   end
 
   def membership_active?
-    return membership_active_until < Date.today
+    membership_active_until < Date.today
   end
 
   def membership_about_to_expire_or_expired?
-    return membership_active_until < 8.weeks.from_now
+    membership_active_until < 8.weeks.from_now
   end
 end
