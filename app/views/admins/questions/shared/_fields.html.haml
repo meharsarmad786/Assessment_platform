@@ -35,7 +35,7 @@
           Important questions will be flagged in the results if a location
           responds negatively.
 
-- unless f.object.response_type == 'progress'
+- unless f.object.response_type == 'progress' || f.object.response_type == 'tick'
   .field
     = f.label :why_important, 'Why is this question important?', class: 'form-label'
     = f.rich_text_area :why_important, class: "form-field"
