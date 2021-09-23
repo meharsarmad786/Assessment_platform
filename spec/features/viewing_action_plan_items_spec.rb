@@ -40,4 +40,23 @@ RSpec.describe 'Viewing action plan items', type: :feature, js: true do
       expect(page).to_not have_text action_plan_item.title
     end
   end
+
+  context 'without any action plan items' do
+    let(:organisation) { create :organisation, :complete_with_info }
+    let(:user) { organisation.owner }
+    let!(:assessment) { create(:assessment, :employee_assessment_launched, organisation: organisation) }
+
+    before do
+      assessment.transition_to! :employee_assessment_closed
+      assessment.transition_to! :employee_assessment_processed
+
+      sign_in_and_otp user
+      visit '/action_plan'
+    end
+
+    it 'helpful message is visible' do
+      expect(page).to have_text 'Currently there are no items in your action plan.'
+      expect(page).to have_text 'You can add them in the employee results page.'
+    end
+  end
 end
