@@ -1,165 +1,165 @@
 require 'rails_helper'
 
-RSpec.describe "When managing questions", type: :feature do
+RSpec.describe 'When managing questions', type: :feature do
   let(:admin) { create :admin, :previously_signed_in }
   before { admin_sign_in_and_otp admin }
 
-  describe "for self assessments" do
+  describe 'for self assessments' do
     let!(:section) { create :section, :business_representative }
     let(:survey) { section.survey }
 
-    it "can create, update and delete progress questions" do
+    it 'can create, update and delete progress questions' do
       visit admins_survey_path(survey)
-      click_link I18n.t("admins.surveys.show.new_progress_question")
+      click_link I18n.t('admins.surveys.show.new_progress_question')
 
-      title = "A new question title"
-      help = "Some help text"
+      title = 'A new question title'
+      help = 'Some help text'
 
       # Miss out the title
-      fill_in "question_title", with: " "
-      fill_in "question_help", with: help
-      check "question_important"
+      fill_in 'question_title', with: ' '
+      fill_in 'question_help', with: help
+      check 'question_important'
 
-      click_button "commit"
+      click_button 'commit'
       expect(page).to have_text("Title can't be blank")
-      fill_in "question_title", with: title
-      click_button "commit"
+      fill_in 'question_title', with: title
+      click_button 'commit'
 
-      expect(page).to have_text I18n.t("admins.questions.progress_questions.create.created")
+      expect(page).to have_text I18n.t('admins.questions.progress_questions.create.created')
       expect(page).to have_text title
 
       # Edit
 
-      title = "A different question title"
+      title = 'A different question title'
       within '.test-question' do
-        click_link "Edit"
+        click_link 'Edit'
       end
-      fill_in "question_title", with: title
-      click_button "commit"
-      expect(page).to have_text I18n.t("admins.questions.progress_questions.update.updated")
+      fill_in 'question_title', with: title
+      click_button 'commit'
+      expect(page).to have_text I18n.t('admins.questions.progress_questions.update.updated')
       expect(page).to have_text title
 
       # Delete
 
       within '.test-question' do
-        click_link "Delete"
+        click_link 'Delete'
       end
       # If this becomes a JS test, you'll need to confirm the alert here.
-      expect(page).to have_text I18n.t("admins.questions.destroy.deleted")
+      expect(page).to have_text I18n.t('admins.questions.destroy.deleted')
       expect(page).to_not have_text title
     end
 
-    it "can create, update and delete tickbox questions" do
+    it 'can create, update and delete tickbox questions' do
       visit admins_survey_path(survey)
-      click_link I18n.t("admins.surveys.show.new_tick_question")
+      click_link I18n.t('admins.surveys.show.new_tick_question')
 
-      title = "A new question title"
-      help = "Some help text"
-      options = ["Option 1", "Option 2"]
+      title = 'A new question title'
+      help = 'Some help text'
+      options = ['Option 1', 'Option 2']
 
       # Miss out the options
-      fill_in "question_title", with: title
-      fill_in "question_help", with: help
+      fill_in 'question_title', with: title
+      fill_in 'question_help', with: help
 
-      click_button "commit"
+      click_button 'commit'
       expect(page).to have_text("Options can't be blank")
-      fill_in "question_options_as_string", with: options.join("\n")
-      click_button "commit"
+      fill_in 'question_options_as_string', with: options.join("\n")
+      click_button 'commit'
 
-      expect(page).to have_text I18n.t("admins.questions.tick_questions.create.created")
+      expect(page).to have_text I18n.t('admins.questions.tick_questions.create.created')
       expect(page).to have_text title
       expect(page).to have_text '2 options'
 
       # Edit
-      options.push "Option 3"
+      options.push 'Option 3'
       within '.test-question' do
-        click_link "Edit"
+        click_link 'Edit'
       end
 
-      fill_in "question_options_as_string", with: options.join("\n")
-      click_button "commit"
-      expect(page).to have_text I18n.t("admins.questions.progress_questions.update.updated")
+      fill_in 'question_options_as_string', with: options.join("\n")
+      click_button 'commit'
+      expect(page).to have_text I18n.t('admins.questions.progress_questions.update.updated')
       expect(page).to have_text '3 options'
 
       # Delete
 
       within '.test-question' do
-        click_link "Delete"
+        click_link 'Delete'
       end
       # If this becomes a JS test, you'll need to confirm the alert here.
-      expect(page).to have_text I18n.t("admins.questions.destroy.deleted")
+      expect(page).to have_text I18n.t('admins.questions.destroy.deleted')
       expect(page).to_not have_text title
     end
   end
 
-  describe "for employee assessments", js: true do
+  describe 'for employee assessments', js: true do
     let!(:section) { create :section, :business_employee }
     let(:survey) { section.survey }
 
-    it "can create, update and delete likert questions" do
+    it 'can create, update and delete likert questions' do
       visit admins_survey_path(survey)
-      click_link I18n.t("admins.surveys.show.new_likert_question")
+      click_link I18n.t('admins.surveys.show.new_likert_question')
 
-      title = "A new question title"
-      help = "Some help text"
-      why_important = "Some explanation for the important question"
+      title = 'A new question title'
+      help = 'Some help text'
+      why_important = 'Some explanation for the important question'
 
       # Miss out the options
-      fill_in "question_title", with: title
-      fill_in "question_help", with: help
-      check "question_important"
+      fill_in 'question_title', with: title
+      fill_in 'question_help', with: help
+      check 'question_important'
       find('trix-editor#question_why_important').click.set(why_important)
 
-      click_button "commit"
+      click_button 'commit'
 
-      expect(page).to have_text I18n.t("admins.questions.likert_questions.create.created")
+      expect(page).to have_text I18n.t('admins.questions.likert_questions.create.created')
       expect(page).to have_text title
 
       # Edit
       within '.test-question' do
-        click_link "Edit"
+        click_link 'Edit'
       end
       expect(page).to have_text(why_important)
-      check "question_reverse_score"
-      click_button "commit"
-      expect(page).to have_text I18n.t("admins.questions.likert_questions.update.updated")
-      expect(page).to have_text "Reverse score"
+      check 'question_reverse_score'
+      click_button 'commit'
+      expect(page).to have_text I18n.t('admins.questions.likert_questions.update.updated')
+      expect(page).to have_text 'Reverse score'
 
       # Delete
 
       within '.test-question' do
-        click_link "Delete"
+        click_link 'Delete'
         page.accept_alert
       end
 
-      expect(page).to have_text I18n.t("admins.questions.destroy.deleted")
+      expect(page).to have_text I18n.t('admins.questions.destroy.deleted')
       expect(page).to_not have_text title
     end
 
-    it "can manage child questions", js: true do
+    it 'can manage child questions', js: true do
       visit admins_survey_path(survey)
-      click_link I18n.t("admins.surveys.show.new_likert_question")
+      click_link I18n.t('admins.surveys.show.new_likert_question')
 
-      title = "A new question title"
-      help = "Some help text"
+      title = 'A new question title'
+      help = 'Some help text'
 
       # Miss out the options
-      fill_in "question_title", with: title
-      fill_in "question_help", with: help
-      check "question_important"
+      fill_in 'question_title', with: title
+      fill_in 'question_help', with: help
+      check 'question_important'
 
-      click_button "commit"
+      click_button 'commit'
 
       # Test Likert question creation
 
-      click_link "New child question"
-      click_link "Likert"
+      click_link 'New child question'
+      click_link 'Likert'
 
-      title = "A new child question title"
-      fill_in "question_title", with: title
-      click_button "commit"
+      title = 'A new child question title'
+      fill_in 'question_title', with: title
+      click_button 'commit'
 
-      expect(page).to have_text I18n.t("admins.questions.likert_questions.create.created")
+      expect(page).to have_text I18n.t('admins.questions.likert_questions.create.created')
       expect(page).to have_text(title)
       expect(page).to have_text("#{section.number}.1.1")
 
@@ -170,15 +170,15 @@ RSpec.describe "When managing questions", type: :feature do
       end
 
       # Test tickbox question creation
-      click_link "New child question"
-      click_link "Tickbox"
+      click_link 'New child question'
+      click_link 'Tickbox'
 
-      title = "A new tickbox child question title"
-      fill_in "question_title", with: title
-      fill_in "question_options_as_string", with: "Some\nOptions"
-      click_button "commit"
+      title = 'A new tickbox child question title'
+      fill_in 'question_title', with: title
+      fill_in 'question_options_as_string', with: "Some\nOptions"
+      click_button 'commit'
 
-      expect(page).to have_text I18n.t("admins.questions.tick_questions.create.created")
+      expect(page).to have_text I18n.t('admins.questions.tick_questions.create.created')
       expect(page).to have_text(title)
       expect(page).to have_text("#{section.number}.1.2")
     end
