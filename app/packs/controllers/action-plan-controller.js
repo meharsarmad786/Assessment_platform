@@ -7,7 +7,7 @@ import { Controller } from "stimulus";
 export default class extends Controller {
   static targets = ["details", "summary", "notesSummary"];
 
-  expandDetails() {
+  toggleDetails() {
     this.detailsTarget.classList.toggle("hidden");
     this.summaryTarget.classList.toggle("summary-expanded");
     this.notesSummaryTarget.classList.toggle("invisible");

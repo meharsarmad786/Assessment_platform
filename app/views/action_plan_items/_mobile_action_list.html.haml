@@ -1,6 +1,6 @@
 - @action_plan_items.each do |ap_item|
   .m-3{ data: { controller: 'action-plan', target: 'action-plan.summary' } }
-    .grid.grid-cols-5.gap-x-2.bg-grey-main-bg.rounded.pt-4.py-4{ data: { action: 'click->action-plan#expandDetails' } }
+    .grid.grid-cols-5.gap-x-2.bg-grey-main-bg.rounded.pt-4.py-4{ data: { action: 'click->action-plan#toggleDetails' } }
       .col-span-2
         .flex.items-center
           .pl-3
