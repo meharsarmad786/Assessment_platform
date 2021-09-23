@@ -60,7 +60,6 @@ RSpec.describe "When managing questions", type: :feature do
       # Miss out the options
       fill_in "question_title", with: title
       fill_in "question_help", with: help
-      check "question_important"
 
       click_button "commit"
       expect(page).to have_text("Options can't be blank")
@@ -76,6 +75,7 @@ RSpec.describe "When managing questions", type: :feature do
       within '.test-question' do
         click_link "Edit"
       end
+
       fill_in "question_options_as_string", with: options.join("\n")
       click_button "commit"
       expect(page).to have_text I18n.t("admins.questions.progress_questions.update.updated")
@@ -168,7 +168,7 @@ RSpec.describe "When managing questions", type: :feature do
       within("#test-question-#{question_id}") do
         expect(page).to_not have_text('Required')
       end
-      
+
       # Test tickbox question creation
       click_link "New child question"
       click_link "Tickbox"
