@@ -16,7 +16,7 @@
               .overflow-auto
                 .mb-8{ 'data-controller': 'richtext' }
                   = rec.body
-          - if @action_plan_rec_ids.include?(rec.id)
+          - if rec.on_action_plan
             .w-full.button.green.cursor-default.text-base.text-center.mt-3{ disabled: true } Added to plan
           - else
             %button.w-full.button.black.text-base.mt-3{ data: { controller: "action-plan-item", action: 'click->action-plan-item#create',  target: 'action-plan-item.button', "action-plan-item-recommendation-id-value": rec.id, 'action-plan-item-create-path-value': action_plan_items_path } } Add to plan
