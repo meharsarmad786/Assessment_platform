@@ -81,7 +81,6 @@ class DemographicsData
           (1.0 * (COALESCE(neutral,0)/2 + COALESCE(positive, 0))) / total AS top_percentage
 
         FROM absolute_values
-        ORDER BY top_percentage ASC, percent_neutral ASC
     SQL
     all_rows = ActiveRecord::Base.connection.exec_query(query)
       .map { |r| Row.new(r.compact_blank) }
@@ -98,12 +97,7 @@ class DemographicsData
     groups = Group.from_data @rows
 
     # And place them in @rows.
-    # TODO: Given that @rows is already _mostly_ sorted, it'd be swell if we
-    # could do some kind of sorted insertion here rather than concatenating
-    # and sorting. But I don't want to get hung up on premature optimisation
-    # right now.
-    #
-    # I guess we could also not bother sorting in SQL.
+
     @rows = (@rows + groups).sort
 
     # Now finally filter out any that are too small, do this after putting

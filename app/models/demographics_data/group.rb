@@ -6,8 +6,6 @@ class DemographicsData
     # Group configuration
     GROUPS = [
       {
-        # I guess this belongs in locales and we could 'key' the groups
-        # instead?
         label: 'Gender Variant Identities',
         demographic: 'gender',
         contains: ['non_binary', 'variant_identity']

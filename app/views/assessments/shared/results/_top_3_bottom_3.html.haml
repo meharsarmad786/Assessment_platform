@@ -24,7 +24,7 @@
       Groups you're doing a great job for:
     .grid.grid-cols-3.lg:gap-x-8.px-4.md:px-8
       -# Top three demographics.
-      - demographics.each do |row|
+      - demographics.last(3) do |row|
         .flex.items-center.text-sm.py-3{ data: { target: "top-3-label", value: "#{row.label}" } }
           = t("assessments.employee_results.demographics_breakdown.labels.#{row.label_key}.#{row.label}")
         .col-span-2.py-3
