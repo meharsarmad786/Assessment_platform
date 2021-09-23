@@ -80,8 +80,8 @@ Rails.application.routes.draw do
   # E-learning resources
   resources :resources, only: [:index, :show]
 
+  resources :action_plan_items, only: :create
   get 'action_plan', to: 'action_plan_items#index'
-  post 'action_plan_item', to: 'action_plan_items#create'
 
   resources :departments, only: [:new, :edit] do
     collection do
