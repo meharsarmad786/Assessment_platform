@@ -43,7 +43,7 @@
         %h2.font-semibold.text-2xl.mb-4 Organisation settings
 
         %p.font-semibold.mb-1 Permitted email addresses
-        - resource.owner_of.permitted_domains.split(',').each do |domain|
+        - resource.owner_of.permitted_domains_array.each do |domain|
           %p @#{domain}
 
         = link_to 'Edit permitted domains', permitted_domains_path, class: 'button black mt-4'

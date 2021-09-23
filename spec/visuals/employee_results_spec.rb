@@ -58,7 +58,7 @@ RSpec.describe 'Employee results', :js, :visual, type: :feature do
     # self assessment widget.
     click_link 'View full employee results'
 
-    click_on "Expand section #{employee_answer.question.section.number} question scores"
+    find("#expand-section-#{employee_answer.question.section.number}-question-scores").click
 
     Percy.snapshot page, name: 'Viewing employee results with expanded sections'
   end

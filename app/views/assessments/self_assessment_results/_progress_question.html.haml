@@ -1,36 +1,41 @@
 .bg-grey-main-bg.mx-2.md:mx-0
   .pl-9.md:pl-6.pr-4.md:pr-8.py-3{ data: { target: 'results.question', 'question-number': question.number_as_text }, id: "test-question-#{question.id}" }
     -# Header
-    .flex.justify-between.items-center.flex-wrap.md:flex-nowrap
-      .flex.justify-start.items-center.w-full.md:w-auto
-        - if @representatives.any? || question.has_recommended_resources?
-          %button.js-test-reveal-question-details.transform.question-arrow.mr-5.flex-none{ title: "Expand question #{question.number_as_text} score", data: {action: 'click->results#expandQuestionDetails', 'question-number': question.number_as_text } }
-            = inline_svg_tag('icons/chevron.svg', class: 'fill-current text-grey-2 w-3 md:w-4')
-        - else
-          -# Spacer
-          .mr-5.invisible.flex-none
-            = inline_svg_tag('icons/chevron.svg', class: 'w-3 md:w-4')
+    %div{ id: "expand-#{question.id}",
+      class: @representatives.any? || question.has_recommended_resources? ? 'cursor-pointer' : '',
+      title: "Expand question #{question.number_as_text} score",
+      data: { action: @representatives.any? || question.has_recommended_resources? ? 'click->results#expandQuestionDetails' : '', 'question-number': question.number_as_text }
+    }
+      .flex.justify-between.items-center.flex-wrap.md:flex-nowrap
+        .flex.justify-start.items-center.w-full.md:w-auto
+          - if @representatives.any? || question.has_recommended_resources?
+            %button.transform.question-arrow.mr-5.flex-none
+              = inline_svg_tag('icons/chevron.svg', class: 'fill-current text-grey-2 w-3 md:w-4')
+          - else
+            -# Spacer
+            .mr-5.invisible.flex-none
+              = inline_svg_tag('icons/chevron.svg', class: 'w-3 md:w-4')
 
-        .hidden
-          = inline_svg_tag('icons/star-empty.svg', class: 'h-4 mr-5 flex-none')
+          .hidden
+            = inline_svg_tag('icons/star-empty.svg', class: 'h-4 mr-5 flex-none')
 
-        .w-16.tracking-wider.text-grey-2.font-normal.text-xs.md:text-lg.flex-none
-          = question.number_as_text
+          .w-16.tracking-wider.text-grey-2.font-normal.text-xs.md:text-lg.flex-none
+            = question.number_as_text
 
-        .text-xs.md:text-base.md:mr-8
-          = question.title
+          .text-xs.md:text-base.md:mr-8
+            = question.title
 
-      .flex.items-center.justify-between.w-full.md:w-auto.flex-grow
-        .flex
-          - if @self_assessment_overview.flagged_locations_for(question).any?
-            -# TODO: Missing tooltip about which locations
-            = render 'assessments/shared/results/important_flag', count: @self_assessment_overview.flagged_locations_for(question).length
+        .flex.items-center.justify-between.w-full.md:w-auto.flex-grow
+          .flex
+            - if @self_assessment_overview.flagged_locations_for(question).any?
+              -# TODO: Missing tooltip about which locations
+              = render 'assessments/shared/results/important_flag', count: @self_assessment_overview.flagged_locations_for(question).length
 
-        .flex.ml-1.gap-x-1
-          - ProgressValue.chosen_options.each do |answer, enum_value|
-            = render 'score',
-                    answer: answer,
-                    score: @self_assessment_overview.question_score_for(question, enum_value)
+          .flex.ml-1.gap-x-1
+            - ProgressValue.chosen_options.each do |answer, enum_value|
+              = render 'score',
+                      answer: answer,
+                      score: @self_assessment_overview.question_score_for(question, enum_value)
 
   - if @representatives.any? || question.has_recommended_resources?
     .hidden.p-2.md:p-8{ data: { target: 'results.questionDetails', 'question-number': question.number_as_text }}

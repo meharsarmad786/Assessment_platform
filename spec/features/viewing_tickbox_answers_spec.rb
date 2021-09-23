@@ -33,8 +33,8 @@ RSpec.describe "Viewing tickbox answers", js: true do
   it "works" do
     close_assessment!
     visit "/assessments/#{assessment.id}/employee_results"
-    click_button "Expand section #{question.section.number} question scores"
-    click_button "Expand question #{question.section.number}.#{question.number} score"
+    find("#expand-section-#{question.section.number}-question-scores").click
+    find("#expand-#{question.id}").click
 
     question.options.each do |option|
       expect(page).to have_text(option)
@@ -51,8 +51,8 @@ RSpec.describe "Viewing tickbox answers", js: true do
       answer.update!(comment: "Hello!!")
       close_assessment!
       visit "/assessments/#{assessment.id}/employee_results"
-      click_button "Expand section #{question.section.number} question scores"
-      click_button "Expand question #{question.section.number}.#{question.number} score"
+      find("#expand-section-#{question.section.number}-question-scores").click
+      find("#expand-#{question.id}").click
     end
 
     it "result section displays that comment" do
@@ -81,8 +81,8 @@ RSpec.describe "Viewing tickbox answers", js: true do
       # self assessment widget.
       click_link "View full employee results"
 
-      click_on "Expand section #{question.section.number} question scores"
-      click_button "Expand question #{question.section.number}.#{question.number} score"
+      find("#expand-section-#{question.section.number}-question-scores").click
+      find("#expand-#{question.id}").click
 
       within("#test-question-#{question.id}-option-0") do
         expect(page).to have_text("50\n%")
@@ -111,8 +111,8 @@ RSpec.describe "Viewing tickbox answers", js: true do
         expect(page).to have_content "Filter Results"
         expect(page).to_not have_link "Clear filters"
         expect(page).to_not have_content "No results matching those filters."
-        click_button "Expand section #{question.section.number} question scores"
-        click_button "Expand question #{question.section.number}.#{question.number} score"
+        find("#expand-section-#{question.section.number}-question-scores").click
+        find("#expand-#{question.id}").click
 
         within("#test-question-#{question.id}-option-0") do
           expect(page).to have_text("50\n%")
@@ -125,8 +125,8 @@ RSpec.describe "Viewing tickbox answers", js: true do
         within(".modal") do
           click_button "Filter results"
         end
-        click_button "Expand section #{question.section.number} question scores"
-        click_button "Expand question #{question.section.number}.#{question.number} score"
+        find("#expand-section-#{question.section.number}-question-scores").click
+        find("#expand-#{question.id}").click
 
         within("#test-question-#{question.id}-option-0") do
           expect(page).to have_text("0\n%")
@@ -137,8 +137,8 @@ RSpec.describe "Viewing tickbox answers", js: true do
         expect(page).to have_content "Filter Results"
         expect(page).to_not have_link "Clear filters"
         expect(page).to_not have_content "No results matching those filters."
-        click_button "Expand section #{question.section.number} question scores"
-        click_button "Expand question #{question.section.number}.#{question.number} score"
+        find("#expand-section-#{question.section.number}-question-scores").click
+        find("#expand-#{question.id}").click
 
         within("#test-question-#{question.id}-option-0") do
           expect(page).to have_text("50\n%")
@@ -151,8 +151,8 @@ RSpec.describe "Viewing tickbox answers", js: true do
         within(".modal") do
           click_button "Filter results"
         end
-        click_button "Expand section #{question.section.number} question scores"
-        click_button "Expand question #{question.section.number}.#{question.number} score"
+        find("#expand-section-#{question.section.number}-question-scores").click
+        find("#expand-#{question.id}").click
 
         within("#test-question-#{question.id}-option-0") do
           expect(page).to have_text("0\n%")
