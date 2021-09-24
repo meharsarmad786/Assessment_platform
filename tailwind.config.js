@@ -58,7 +58,8 @@ module.exports = {
         orange: {
           'light': '#fba54b',
           'dark': '#ff9500',
-          'score': '#ff8200'
+          'score': '#ff8200',
+          'severity': '#f8903c'
         },
         yellow: {
           'light': '#fde85d',
@@ -90,6 +91,11 @@ module.exports = {
         sans: ['Inter', 'sans-serif'],
         brand: ['Raleway', 'sans-serif'],
         number: ['Roboto', 'sans-serif']
+      },
+      fontSize: {
+        'tiny': ['7.44px', '7.44px'],
+        '3xs': ['10px', '10px'],
+        '2xs': ['11px', '14px'],
       },
       minWidth: {
         '5': '1.25rem',
@@ -154,5 +160,8 @@ module.exports = {
     backgroundColor: ['responsive', 'hover', 'focus', 'disabled'],
     backgroundOpacity: ['responsive', 'hover', 'focus', 'disabled'],
     cursor: ['responsive', 'hover', 'focus', 'disabled']
-  }
+  },
+  plugins: [
+    require('@tailwindcss/line-clamp')
+  ]
 };

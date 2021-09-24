@@ -1,0 +1,18 @@
+- @action_plan_items.each do |ap_item|
+  .m-3{ data: { controller: 'action-plan', target: 'action-plan.summary' } }
+    .grid.grid-cols-5.gap-x-2.bg-grey-main-bg.rounded.pt-4.py-4{ data: { action: 'click->action-plan#toggleDetails' } }
+      .col-span-2
+        .flex.items-center
+          .pl-3
+            = render 'assessments/shared/results/expand_button'
+          .flex.flex-col
+            = render 'category_tag', category: ap_item.category
+            = render 'severity_tag', severity: ap_item.severity
+      .col-span-3.text-sm.font-semibold.font-brand.pl-4= ap_item.title
+    .hidden.bg-grey-main-bg.rounded-b.-mt-1.p-3{ data: { target: 'action-plan.details' } }
+      .bg-white.rounded.text-xs.font-brand.font-normal.p-2.mb-2{ 'data-controller': 'richtext' }
+        = ap_item.description
+      - if ap_item.notes.present?
+        .bg-white.rounded.text-2xs.font-normal.p-2
+          %span.font-semibold Notes:
+          = ap_item.notes

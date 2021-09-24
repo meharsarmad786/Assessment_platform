@@ -90,6 +90,15 @@ class Assessments::EmployeeResultsController < ApplicationController
       SQL
       .where('row_number < 4')
       .where(question_id: @section.questions)
+      .select(<<~SQL.squish)
+        *,
+        (
+          SELECT 1
+          FROM action_plan_items
+          WHERE organisation_id = #{@organisation.id}
+          AND recommendation_id = recommendations.id
+        ) AS on_action_plan
+      SQL
       .each_with_object({}) do |recommendation, hash|
         hash[recommendation.question_id] ||= []
         hash[recommendation.question_id] << recommendation

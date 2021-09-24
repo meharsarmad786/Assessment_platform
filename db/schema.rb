@@ -10,10 +10,23 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_09_13_133021) do
+ActiveRecord::Schema.define(version: 2021_09_20_111831) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
+
+  create_table "action_plan_items", force: :cascade do |t|
+    t.string "title", null: false
+    t.integer "category", null: false
+    t.integer "severity", null: false
+    t.text "notes"
+    t.bigint "organisation_id", null: false
+    t.bigint "recommendation_id"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["organisation_id"], name: "index_action_plan_items_on_organisation_id"
+    t.index ["recommendation_id"], name: "index_action_plan_items_on_recommendation_id"
+  end
 
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
@@ -383,6 +396,8 @@ ActiveRecord::Schema.define(version: 2021_09_13_133021) do
     t.index ["viewable_organisation_id"], name: "index_users_on_viewable_organisation_id"
   end
 
+  add_foreign_key "action_plan_items", "organisations"
+  add_foreign_key "action_plan_items", "recommendations"
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_surveys", "surveys"
