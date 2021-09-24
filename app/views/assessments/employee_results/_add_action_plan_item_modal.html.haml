@@ -4,9 +4,9 @@
   .bg-black.bg-opacity-50.h-full
     .container.pt-20
       .modal.relative.max-w-5xl
-        .flex.justify-between.w-full
+        .flex.justify-between.w-full.p-3
           %h2.text-lg.font-semibold Add to action plan
-          = button_tag class: "bg-grey-light text-white rounded-full w-7 h-7 flex items-center justify-center", data: { action: 'action-plan-item#toggleModal' }, aria: { label: 'Close Modal' } do
+          = button_tag class: "text-grey-light w-7 h-7 flex items-center justify-center", data: { action: 'action-plan-item#toggleModal' }, aria: { label: 'Close Modal' } do
             = inline_svg_tag("icons/plus-symbol.svg", class: "object-scale-down fill-current w-6 h-6 transform rotate-45")
 
         .bg-grey-main-bg.p-4.rounded-lg.mt-3
