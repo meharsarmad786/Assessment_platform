@@ -10,7 +10,7 @@ class Assessments::RepresentativesController < ApplicationController
 
   def create
     unless params[:representatives].present?
-      flash.now[:alert] = "Please choose whether you would like to add representatives to help fill out your Self Assessment"
+      flash.now[:alert] = 'Please choose whether you would like to add representatives to help fill out your Self Assessment'
 
       render "new_#{@organisation.organisation_type}"
       return
@@ -28,26 +28,28 @@ class Assessments::RepresentativesController < ApplicationController
     if params[:representatives] == 'yes'
       params[:locations].each do |id, rep|
         location = @locations.find(id)
-        name = rep["name"]
-        email = rep["email"]
+        name = rep['name']
+        email = rep['email']
 
         # Set the temporary names and emails, we'll create the users once the
         # assessment is launched.
         location.update(temp_representative_name: name, temp_representative_email: email)
 
-        if @organisation.school_type == "multi_academy_trust"
-          parsed_email = Mail::Address.new(email)
+        next unless @organisation.school_type == 'multi_academy_trust'
+
+        parsed_email = Mail::Address.new(email)
+        unless @organisation.permitted_domains.include? parsed_email.domain
           @organisation.permitted_domains += ",#{parsed_email.domain}"
         end
       end
 
-      @organisation.save! if @organisation.school_type == "multi_academy_trust"
+      @organisation.save! if @organisation.school_type == 'multi_academy_trust'
 
       if @locations.reload.all?(&:has_temp_representative?)
         # All is well, go to final check.
         redirect_to assessment_path(@assessment)
       else
-        flash.now[:alert] = "Please provide the name and email of one representive for each location"
+        flash.now[:alert] = 'Please provide the name and email of one representive for each location'
         render "new_#{@organisation.organisation_type}"
       end
     end
@@ -56,7 +58,7 @@ class Assessments::RepresentativesController < ApplicationController
   private
 
   def check_if_representatives_added
-    @representatives_added = @locations.any? &:has_temp_representative?
+    @representatives_added = @locations.any?(&:has_temp_representative?)
   end
 
   def find_assessment

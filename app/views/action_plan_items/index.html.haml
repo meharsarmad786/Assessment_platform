@@ -1,7 +1,7 @@
 .my-4.md:my-6.results.bg-white.-mx-3.md:mx-0
   .text-2xl.font-semibold.px-3.py-5
     Your progress
-    - if @action_plan_items
+    - if @action_plan_items.any?
       .sm:hidden
         = render 'mobile_action_list'
       .hidden.sm:block

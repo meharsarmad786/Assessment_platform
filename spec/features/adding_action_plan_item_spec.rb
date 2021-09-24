@@ -3,14 +3,13 @@ require 'rails_helper'
 RSpec.feature 'Adding action plan item', type: :feature, js: true do
   let!(:notes) { 'Notes for the Action Plan Item' }
   let!(:organisation) { create(:organisation, :complete_with_info) }
-
-  let!(:rep_answer) { create(:answer, :progress) }
+  let(:rep_answer) { create(:answer, :progress) }
   let!(:assessment) { rep_answer.submission.assessment }
-  let!(:employee_answer) { create(:answer, :likert) }
-
+  let(:employee_answer) { create(:answer, :likert) }
   let!(:recommendation) { create :recommendation, question: employee_answer.question }
 
   before do
+    Capybara.current_session.current_window.resize_to(1440, 900)
     assessment.update!(organisation: organisation)
     sign_in_and_otp organisation.owner
     complete_assessment(organisation, assessment, rep_answer, employee_answer)
@@ -38,7 +37,6 @@ RSpec.feature 'Adding action plan item', type: :feature, js: true do
     expect(page).to have_button('Added to plan', disabled: true)
 
     # Visit the Action plan page
-    click_link 'Open menu'
     click_link 'Action Plan'
     find('.summary-arrow').click
 
