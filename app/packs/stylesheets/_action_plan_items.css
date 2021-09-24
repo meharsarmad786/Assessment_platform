@@ -1,0 +1,15 @@
+.action-plan-severity {
+  @apply rounded-sm py-1 my-2 text-tiny sm:text-3xs text-center w-12 sm:w-16 font-semibold inline-block;
+
+  &.green {
+    @apply bg-green bg-opacity-20 text-green;
+  }
+
+  &.orange {
+    @apply bg-orange-severity bg-opacity-20 text-orange-severity;
+  }
+
+  &.red {
+    @apply bg-red-score bg-opacity-20 text-red-score;
+  }
+}
