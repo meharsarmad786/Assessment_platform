@@ -93,12 +93,16 @@ class DemographicsData
       includes_key && !in_ignore_list?(row)
     end
 
-    # Calculate groupings
-    groups = Group.from_data @rows
+    if assessment.employee_survey.v2_demographics?
+      # Calculate groupings if using V2 demographics
+      groups = Group.from_data @rows
 
-    # And place them in @rows.
+      # And place them in @rows.
+      @rows = (@rows + groups)
+    end
 
-    @rows = (@rows + groups).sort
+    # Now sort them
+    @rows.sort!
 
     # Now finally filter out any that are too small, do this after putting
     # them all together for two reasons:

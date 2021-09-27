@@ -905,6 +905,8 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
     before do
       assessment.employee_survey = question.section.survey
+      # It's a V2 survey
+      assessment.employee_survey.update! demographics_version: 'v2'
       # Pair the self assessment answers with the employee answers.
       # (Representative questions have corresponding employee assessment questions)
       question.update!(number: answer.question.number)
@@ -990,9 +992,9 @@ RSpec.describe 'Viewing employee results', type: :feature do
       find("#expand-#{question.id}").click
 
       expect(page).to have_text('All demographics')
-      find('.text-all-demographics-tab-link').click
+      find('.test-all-demographics-tab-link').click
 
-      expect(page).to have_css("[data-target='all-demographics-label']", text: 'Parents and carers')
+      expect(page).to have_css('.test-all-demographics-label', text: 'Parents and carers')
     end
   end
 end
