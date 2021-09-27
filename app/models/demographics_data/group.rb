@@ -6,12 +6,12 @@ class DemographicsData
     # Group configuration
     GROUPS = [
       {
-        label: 'Gender Variant Identities',
+        label: 'variant_identities',
         demographic: 'gender',
         contains: ['non_binary', 'variant_identity']
       },
       {
-        label: 'Racially marginalised groups',
+        label: 'marginalised',
         demographic: 'ethnic_group',
         contains: [
           'other_arab', 'asian_or_asian_british',
@@ -20,17 +20,26 @@ class DemographicsData
         ]
       },
       {
-        label: 'Disabled or additional needs',
+        label: 'marginalisaed',
+        demographic: 'religion',
+        contains: [
+          'muslim', 'hindu', 'buddhist', 'jewish', 'sikh'
+        ]
+      },
+      {
+        label: 'disabled_or_additional_needs',
         demographic: 'disability',
         contains: ['yes', 'additional_needs', 'both']
       },
       {
-        label: 'LGBQ+',
+        # TODO: Awaiting a final label for this as this
+        # clashes with the non-grouped label.
+        label: 'lgbq',
         demographic: 'sexuality',
         contains: ['lgbq', 'not_listed']
       },
       {
-        label: 'Parents and carers',
+        label: 'parents_and_carers',
         demographic: 'parental_status',
         contains: ['carer', 'parent', 'parent_or_guardian', 'guardian']
       }
