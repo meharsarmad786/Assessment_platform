@@ -20,7 +20,7 @@ class DemographicsData
         ]
       },
       {
-        label: 'marginalisaed',
+        label: 'marginalised',
         demographic: 'religion',
         contains: [
           'muslim', 'hindu', 'buddhist', 'jewish', 'sikh'
