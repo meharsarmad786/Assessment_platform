@@ -979,10 +979,10 @@ RSpec.describe 'Viewing employee results', type: :feature do
       expect(page).to have_text('Groups who responded most negatively:')
       expect(page).to have_text('Groups who responded most positively:')
       # I've also picked a group, here, to try and cover that too.
-      expect(page).to have_css("[data-target='top-3-label']", text: 'Parents and carers')
-      expect(page).to have_css("[data-target='top-3-label']", text: 'Women')
+      expect(page).to have_css('.test-top-3-label', text: 'Parents and carers')
+      expect(page).to have_css('.test-top-3-label', text: 'Women')
 
-      expect(page).to have_css("[data-target='bottom-3-label']", text: 'Men')
+      expect(page).to have_css('.test-bottom-3-label', text: 'Men')
     end
 
     it 'should display all demographics for a question', js: true do
@@ -990,7 +990,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
       find("#expand-#{question.id}").click
 
       expect(page).to have_text('All demographics')
-      find('#all-demographics-label').click
+      find('.text-all-demographics-tab-link').click
 
       expect(page).to have_css("[data-target='all-demographics-label']", text: 'Parents and carers')
     end
