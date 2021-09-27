@@ -1,7 +1,7 @@
 # Handles price calculations
 module PriceCalculator
   # All constants are in pence
-  MIN_BUSINESS_COST = 300 * 100
+  MIN_BUSINESS_COST = 500 * 100
   MAX_BUSINESS_COST = 45_000 * 100
   SCHOOL_COST = 150 * 100 # Default school cost
   NON_MAINTAINED_SCHOOL_COST = 500 * 100 # Default school cost
@@ -18,11 +18,11 @@ module PriceCalculator
     # where I've then pulled them through Wolfram Alpha to reduce them to the
     # simplest possible fraction.
     when 11..99
-      (16000/9.0) * number_of_employees + (110000/9.0)
+      (16000 / 9.0) * number_of_employees + (110000 / 9.0)
     when 100..999
-      (8600/9.0) * number_of_employees + (850000/9.0)
+      (8600 / 9.0) * number_of_employees + (850000 / 9.0)
     when 1000..15_000
-      (1725/7.0) * number_of_employees + (5625000/7.0)
+      (1725 / 7.0) * number_of_employees + (5625000 / 7.0)
     else
       MAX_BUSINESS_COST
     end
