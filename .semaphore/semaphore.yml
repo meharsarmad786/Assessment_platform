@@ -72,6 +72,8 @@ blocks:
         - name: Run tests
           parallelism: 3
           commands:
+            - export PERCY_PARALLEL_NONCE=$SEMAPHORE_WORKFLOW_ID
+            - export PERCY_PARALLEL_TOTAL=3
             - yarn run percy exec -- bundle exec rake knapsack_pro:queue:rspec
 
       secrets:
