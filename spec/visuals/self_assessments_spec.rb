@@ -12,7 +12,7 @@ RSpec.describe 'Self assessments', :js, :visual, type: :feature do
       sign_in user
       visit '/'
       click_link 'Complete Self Assessment'
-      expect(page).to have_content section.title
+      expect(page).to have_content section.questions.first.title
       page.percy_snapshot page, name: 'A school self assessment section'
     end
   end
@@ -27,7 +27,7 @@ RSpec.describe 'Self assessments', :js, :visual, type: :feature do
       sign_in user
       visit '/'
       click_link 'Complete Self Assessment'
-      expect(page).to have_content section.title
+      expect(page).to have_content section.questions.first.title
       page.percy_snapshot page, name: 'An organisation self assessment section'
     end
   end
