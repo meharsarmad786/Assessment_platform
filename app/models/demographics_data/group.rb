@@ -34,7 +34,10 @@ class DemographicsData
       {
         # TODO: Awaiting a final label for this as this
         # clashes with the non-grouped label.
-        label: 'lgbq',
+        #
+        # Don't leave it as LGBQ if you also have a non-group called LGBQ,
+        # otherwise it's harder to test because you get id/class clashes
+        label: 'lgbq_all',
         demographic: 'sexuality',
         contains: ['lgbq', 'not_listed']
       },

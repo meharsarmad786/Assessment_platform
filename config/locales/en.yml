@@ -87,6 +87,7 @@ en:
             variant_identities: Gender Variant Identities
           sexuality:
             lgbq: LGBQ+
+            lgbq_all: LGBQ+
             heterosexual: Heterosexual
             not_listed: Sexuality not listed
           religion:
