@@ -81,16 +81,16 @@ en:
             trans_man: Trans men
             trans_woman: Trans women
           gender:
-            # Will be grouped eventually
             non_binary: Non-binary
             variant_identity: Gender variant identity
+            # Group
+            variant_identities: Gender Variant Identities
           sexuality:
-            # Not listed & LGBQ will be grouped eventually
             lgbq: LGBQ+
+            lgbq_all: LGBQ+
             heterosexual: Heterosexual
             not_listed: Sexuality not listed
           religion:
-            # Some of these may be grouped eventually
             none: No religion
             muslim: Muslim
             hindu: Hindu
@@ -99,46 +99,52 @@ en:
             jewish: Jewish
             other: Other religion
             sikh: Sikh
+            # Group
+            marginalised: Religiously marginalised groups
           parental_status:
-            # Some of these may be grouped eventually
             parent: Parents
             carer: Carers
             guardian: Guardians
             none: Not parents
             parent_or_guardian: Parents or guardians
             other: Other
-          # This question is changing to combine with additional needs, soon.
+            # Group
+            parents_and_carers: Parents and carers
           disability:
             'yes': Disabled
             'no': Not disabled nor add. needs
             additional_needs: Additional needs
             both: Both disabled & add. needs
+            # Group
+            disabled_or_additional_needs: Disabled or additional needs
           belief_in_equal_opportunities:
             'yes': 'Yes'
             'no': 'No'
           ethnic_group:
-            # When we have grouping, we can group these.
-            #white_british: White
-            #white_irish: White
-            #white_traveller: White
-            #white_other: White
-            #white_any: White
-            #mixed_white_and_black_caribbean: Mixed ethnicity
-            #mixed_white_and_black_african: Mixed ethnicity
-            #mixed_white_and_asian: Mixed ethnicity
-            #mixed_other: Mixed ethnicity
-            #asian_indian: Asian
-            #asian_pakistani: Asian
-            #asian_bangladeshi: Asian
-            #asian_chinese: Asian
-            #asian_other: Asian
-            #black_african: Black
-            #black_caribbean: Black
-            #black_other: Black
+            white_british: White British
+            white_irish: White Irish
+            white_traveller: White Traveller
+            white_other: White (Other)
+            white_any: White
+            mixed_white_and_black_caribbean: Mixed White and Black Carribean
+            mixed_white_and_black_african: Mixed White and Black African
+            mixed_white_and_asian: Mixed White and Asian
+            mixed_other: Mixed ethnicity
+            asian_indian: Asian Indian
+            asian_pakistani: Asian Pakistani
+            asian_bangladeshi: Asian Bangladeshi
+            asian_chinese: Asian Chinese
+            asian_other: Asian (Other)
+            black_african: Black African
+            black_caribbean: Black Carribean
+            black_other: Black (Other)
             other_arab: Arab
-            #asian_or_asian_british: Asian
-            #black_african_caribbean_or_black_british: Black
+            asian_or_asian_british: Asian
+            black_african_caribbean_or_black_british: Black
             indigenous: Indigenous
+
+            # Group
+            marginalised: All racially marginalised groups
           age:
             "16_19": 16 - 19
             "20_39": 20 - 39

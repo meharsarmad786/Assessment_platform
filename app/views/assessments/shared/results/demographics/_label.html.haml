@@ -1,4 +1,4 @@
-.flex.items-center.text-sm.py-3{ data: { target: local_assigns[:target], value: "#{row.label}" } }
+.flex.items-center.text-sm.py-3{class: local_assigns[:class]}
   -# Safety check that we have a label & label key
   - if row.label.present? && row.label_key.present?
     = t("assessments.employee_results.demographics_breakdown.labels.#{row.label_key}.#{row.label}")

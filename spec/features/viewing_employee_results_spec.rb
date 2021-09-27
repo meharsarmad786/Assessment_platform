@@ -905,6 +905,8 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
     before do
       assessment.employee_survey = question.section.survey
+      # It's a V2 survey
+      assessment.employee_survey.update! demographics_version: 'v2'
       # Pair the self assessment answers with the employee answers.
       # (Representative questions have corresponding employee assessment questions)
       question.update!(number: answer.question.number)
@@ -920,16 +922,21 @@ RSpec.describe 'Viewing employee results', type: :feature do
           submitted_at: Time.now
         )
 
+        # Join all the answers up to the same question
+        answer.update!(question: question)
+
         # Set the employee demographics
+        # (These are v2 demographics)
         answer.submission.result.update!({
-          gender: :woman,
           sex: :woman,
-          ethnic_group: :asian_chinese,
-          sexuality: :lgbq,
-          religion: :muslim,
-          parental_status: :carer,
-          disability: :yes,
-          belief_in_equal_opportunities: :no
+          gender: :matches_assignment_at_birth,
+          ethnic_group: :asian_or_asian_british,
+          sexuality: :heterosexual,
+          religion: :christian,
+          parental_status: :parent,
+          disability: :no,
+          age: :'30_39',
+          socio_economic_status: :never_lower
         })
       end
 
@@ -943,16 +950,21 @@ RSpec.describe 'Viewing employee results', type: :feature do
           submitted_at: Time.now
         )
 
+        # Join all the answers up to the same question
+        answer.update!(question: question)
+
         # Set the employee demographics
+        # (as above, are v2)
         answer.submission.result.update!({
-          gender: :woman,
-          sex: :woman,
-          ethnic_group: :asian_chinese,
-          sexuality: :lgbq,
-          religion: :muslim,
-          parental_status: :carer,
-          disability: :yes,
-          belief_in_equal_opportunities: :no
+          sex: :man,
+          gender: :matches_assignment_at_birth,
+          ethnic_group: :asian_or_asian_british,
+          sexuality: :heterosexual,
+          religion: :christian,
+          parental_status: :parent,
+          disability: :no,
+          age: :'30_39',
+          socio_economic_status: :never_lower
         })
       end
       sign_in_and_otp user
@@ -965,21 +977,24 @@ RSpec.describe 'Viewing employee results', type: :feature do
       find("#expand-section-#{question.section.number}-question-scores").click
       find("#expand-#{question.id}").click
 
-      expect(page).to have_content('Demographic breakdown')
-      expect(page).to have_content('Groups who responded most negatively:')
-      expect(page).to have_content('Groups who responded most positively:')
-      expect(first("[data-target='top-3-label']").has_text?('LGBQ+')).to be_truthy
-      expect(first("[data-target='bottom-3-label']").has_text?('Woman')).to be_truthy # currently woman because gender hasnt been grouped and has no label in the translations.
+      expect(page).to have_text('Demographic breakdown')
+      expect(page).to have_text('Groups who responded most negatively:')
+      expect(page).to have_text('Groups who responded most positively:')
+      # I've also picked a group, here, to try and cover that too.
+      expect(page).to have_css('.test-top-3-label', text: 'Parents and carers')
+      expect(page).to have_css('.test-top-3-label', text: 'Women')
+
+      expect(page).to have_css('.test-bottom-3-label', text: 'Men')
     end
 
     it 'should display all demographics for a question', js: true do
       find("#expand-section-#{question.section.number}-question-scores").click
       find("#expand-#{question.id}").click
 
-      expect(page).to have_content('All demographics')
-      find('#all-demographics-label').click
+      expect(page).to have_text('All demographics')
+      find('.test-all-demographics-tab-link').click
 
-      expect(first("[data-target='all-demographics-label']").has_text?('Woman')).to be_truthy # currently woman because gender hasnt been grouped and has no label in the translations.
+      expect(page).to have_css('.test-all-demographics-label', text: 'Parents and carers')
     end
   end
 end

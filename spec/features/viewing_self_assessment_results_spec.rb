@@ -112,11 +112,11 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
           expect(page).to have_text(question.title)
 
           # Get one of the scores
-          answer_count = question.
-            answers.
-            joins('INNER JOIN progress_values ON answers.answer_value_id = progress_values.id').
-            where(progress_values: {chosen_option: ProgressValue.chosen_options[:yes]}).
-            count
+          answer_count = question
+            .answers
+            .joins('INNER JOIN progress_values ON answers.answer_value_id = progress_values.id')
+            .where(progress_values: { chosen_option: ProgressValue.chosen_options[:yes] })
+            .count
 
           # Find the score area for this question
           question_area = page.find(
@@ -128,7 +128,7 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
           # one 'YES' answer, because if there are none we don't show the number
           # in the score circle.
           within(question_area) do
-            section_score = find(:css, ".text-green-score")
+            section_score = find(:css, '.text-green-score')
             expect(section_score).to have_text(answer_count)
           end
         end
@@ -173,7 +173,7 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
                 part_time_staff: rand(1000),
                 cluster_is_using_gec: false,
                 existing_equalities_policy: false,
-                focusing_on_whole_setting: "Yes"
+                focusing_on_whole_setting: 'Yes'
               )
               visit '/'
             end
