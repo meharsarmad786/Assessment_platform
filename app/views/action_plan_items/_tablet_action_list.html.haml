@@ -13,10 +13,12 @@
             %span.font-semibold Notes:
             = ap_item.notes
     .hidden.bg-grey-main-bg.rounded-b.-mt-1.p-3{ data: { target: 'action-plan.details' } }
-      .grid.grid-cols-2.gap-x-4.mb-2
-        .bg-white.rounded.text-sm.font-brand.font-normal.p-4.h-full{ class: "#{ "col-span-2" unless ap_item.notes.present?}", 'data-controller': 'richtext' }
+      .grid.grid-cols-6.gap-x-4.mb-2
+        .bg-white.rounded.text-sm.font-brand.font-normal.p-4.h-full{ class: "#{ ap_item.notes.present? ? 'col-span-2' : 'col-span-5'}", 'data-controller': 'richtext' }
           = ap_item.description
         - if ap_item.notes.present?
-          .bg-white.rounded.text-sm.font-normal.p-4.h-full
+          .col-span-3.bg-white.rounded.text-sm.font-normal.p-4.h-full
             %span.font-semibold Notes:
             = ap_item.notes
+        .flex.flex-col
+          = link_to 'Delete', action_plan_item_path(ap_item), method: :delete, data: {confirm: "Are you sure?"}, class: 'button red text-center'
