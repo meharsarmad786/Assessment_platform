@@ -18,7 +18,7 @@ module PriceCalculator
     # where I've then pulled them through Wolfram Alpha to reduce them to the
     # simplest possible fraction.
     when 11..99
-      (16000 / 9.0) * number_of_employees + (110000 / 9.0)
+      (14000 / 9.0) * number_of_employees + (310000 / 9.0)
     when 100..999
       (8600 / 9.0) * number_of_employees + (850000 / 9.0)
     when 1000..15_000
