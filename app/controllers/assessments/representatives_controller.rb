@@ -22,7 +22,8 @@ class Assessments::RepresentativesController < ApplicationController
       @locations.each do |location|
         location.update(temp_representative_name: nil, temp_representative_email: nil)
       end
-      redirect_to assessment_path(@assessment) && return
+      redirect_to assessment_path(@assessment)
+      return
     end
 
     if params[:representatives] == 'yes'
