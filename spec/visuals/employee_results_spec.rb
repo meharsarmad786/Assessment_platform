@@ -15,7 +15,7 @@ RSpec.describe 'Employee results', :js, :visual, type: :feature do
 
   before do
     # The user has the name 'Cat'
-    user.update!(name: "Cat")
+    user.update!(name: 'Cat')
     # Join assessment up with survey being answered
     assessment.employee_survey = employee_answer.question.section.survey
     assessment.representative_survey = answer.question.section.survey
@@ -51,14 +51,14 @@ RSpec.describe 'Employee results', :js, :visual, type: :feature do
   end
 
   scenario 'is visually consistent' do
-    expect(page).to have_content "Here are your employee results"
+    expect(page).to have_content 'Here are your employee results'
     Percy.snapshot page, name: 'A closed assessment dashboard'
 
     # This is the link title, not the copy. The copy is identical to the
     # self assessment widget.
     click_link 'View full employee results'
 
-    click_on "Expand section #{employee_answer.question.section.number} question scores"
+    find("#expand-section-#{employee_answer.question.section.number}-question-scores").click
 
     Percy.snapshot page, name: 'Viewing employee results with expanded sections'
   end

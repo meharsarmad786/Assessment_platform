@@ -87,8 +87,8 @@ RSpec.describe 'Viewing employee results', type: :feature do
     it 'the results page has the section and question titles', js: true do
       close_assessment!
       click_link 'View full employee results'
-      click_button "Expand section #{employee_answer.question.section.number} question scores"
-      click_button "Expand section #{employee_answer2.question.section.number} question scores"
+      find("#expand-section-#{employee_answer.question.section.number}-question-scores").click
+      find("#expand-section-#{employee_answer2.question.section.number}-question-scores").click
 
       # Give the page more height; the second section might be off screen
       page.current_window.resize_to 1_920, 1200
@@ -150,7 +150,6 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
     context 'with a recommended resource for a question' do
       let(:section_number) { employee_answer.question.section.number }
-      let(:question_number) { employee_answer.question.number }
 
       before do
         close_assessment!
@@ -170,15 +169,15 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
         it 'can view recommended resources for a question', js: true do
           expect(page).to have_content 'Your employees are finished'
-          click_on "Expand section #{section_number} question scores"
-          click_on "Expand question #{section_number}.#{question_number} score"
+          find("#expand-section-#{section_number}-question-scores").click
+          find("#expand-#{employee_answer.question.id}").click
           expect(page).to have_content resource_title
         end
 
         it 'can view Why this is important text block', js: true do
           expect(page).to have_content 'Your employees are finished'
-          click_on "Expand section #{section_number} question scores"
-          click_on "Expand question #{section_number}.#{question_number} score"
+          find("#expand-section-#{section_number}-question-scores").click
+          find("#expand-#{employee_answer.question.id}").click
           expect(page).to have_content why_important
         end
       end
@@ -206,14 +205,14 @@ RSpec.describe 'Viewing employee results', type: :feature do
         end
 
         it 'can view recommended resources for a question' do
-          click_on "Expand section #{section_number} question scores"
-          click_on "Expand question #{section_number}.#{question_number} score"
+          find("#expand-section-#{section_number}-question-scores").click
+          find("#expand-#{employee_answer.question.id}").click
           expect(page).to have_content resource_title
         end
 
         it 'can view Why this is important text block' do
-          click_on "Expand section #{section_number} question scores"
-          click_on "Expand question #{section_number}.#{question_number} score"
+          find("#expand-section-#{section_number}-question-scores").click
+          find("#expand-#{employee_answer.question.id}").click
           expect(page).to have_content why_important
         end
       end
@@ -221,7 +220,6 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
     context 'with a recommendations for a question' do
       let(:section_number) { employee_answer.question.section.number }
-      let(:question_number) { employee_answer.question.number }
       let!(:recommendation_1) { create :recommendation, question: employee_answer.question }
       let!(:recommendation_2) { create :recommendation, question: employee_answer.question }
       let!(:recommendation_3) { create :recommendation, question: employee_answer.question }
@@ -236,8 +234,8 @@ RSpec.describe 'Viewing employee results', type: :feature do
           before do
             visit "/assessments/#{assessment.id}/employee_results"
             expect(page).to have_content 'Your employees are finished'
-            click_on "Expand section #{section_number} question scores"
-            click_on "Expand question #{section_number}.#{question_number} score"
+            find("#expand-section-#{section_number}-question-scores").click
+            find("#expand-#{employee_answer.question.id}").click
           end
 
           it 'can view the recommended for a question', js: true do
@@ -269,8 +267,8 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
           it 'can only view the recommendations not the resources', js: true do
             expect(page).to have_content 'Your employees are finished'
-            click_on "Expand section #{section_number} question scores"
-            click_on "Expand question #{section_number}.#{question_number} score"
+            find("#expand-section-#{section_number}-question-scores").click
+            find("#expand-#{employee_answer.question.id}").click
             expect(page).to have_content recommendation_1.title
             expect(page).not_to have_content resource_title
           end
@@ -297,8 +295,8 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
           it 'can view the recommended for a question', js: true do
             expect(page).to have_content 'Your employees are finished'
-            click_on "Expand section #{section_number} question scores"
-            click_on "Expand question #{section_number}.#{question_number} score"
+            find("#expand-section-#{section_number}-question-scores").click
+            find("#expand-#{employee_answer.question.id}").click
             expect(page).to have_content recommendation_1.title
             expect(page).to have_content recommendation_1.body.to_plain_text
           end
@@ -316,8 +314,8 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
           it 'can only view the recommendations not the resources', js: true do
             expect(page).to have_content 'Your employees are finished'
-            click_on "Expand section #{section_number} question scores"
-            click_on "Expand question #{section_number}.#{question_number} score"
+            find("#expand-section-#{section_number}-question-scores").click
+            find("#expand-#{employee_answer.question.id}").click
             expect(page).to have_content recommendation_1.title
             expect(page).not_to have_content resource_title
           end
@@ -351,7 +349,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
             expect(page).to have_text(1)
           end
           # Expand the section
-          click_on "Expand section #{employee_answer.question.section.number} question scores"
+          find("#expand-section-#{employee_answer.question.section.number}-question-scores").click
           # Check for the flag & tooltip
           within "#test-question-#{employee_answer.question.id}" do
             expect(page).to_not have_text(I18n.t('assessments.employee_results.flag.tooltip'))
@@ -378,7 +376,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
           it 'shows a flag next to the question, which shows a tooltip', js: true do
             # Expand the section
-            click_on "Expand section #{employee_answer.question.section.number} question scores"
+            find("#expand-section-#{employee_answer.question.section.number}-question-scores").click
             # Check for the flag & tooltip
             within "#test-question-#{employee_answer.question.id}" do
               expect(page).to_not have_text(I18n.t('assessments.employee_results.flag.tooltip'))
@@ -405,7 +403,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
           it 'shows a flag next to the question, which shows a tooltip', js: true do
             # Expand the section
-            click_on "Expand section #{employee_answer.question.section.number} question scores"
+            find("#expand-section-#{employee_answer.question.section.number}-question-scores").click
             # Check for the flag & tooltip
             within "#test-question-#{employee_answer.question.id}" do
               expect(page).to_not have_text(I18n.t('assessments.employee_results.flag.tooltip'))
@@ -566,7 +564,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
           end
 
           # Check that the expanded results match too
-          click_button "Expand section #{employee_answer4.question.section.number} question scores"
+          find("#expand-section-#{employee_answer4.question.section.number}-question-scores").click
           # Wait for it to load
           expect(page).to_not have_text 'Fetching results'
           within "#test-question-#{employee_answer4.question.id}" do
@@ -591,7 +589,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
           # when we added turbo-frames to load these results and we weren't
           # passing through the filters. So the overview bar was fine but the
           # expanded data was not!
-          click_button "Expand section #{employee_answer4.question.section.number} question scores"
+          find("#expand-section-#{employee_answer4.question.section.number}-question-scores").click
           # Wait for it to load
           expect(page).to_not have_text 'Fetching results'
           within "#test-question-#{employee_answer4.question.id}" do
@@ -922,16 +920,21 @@ RSpec.describe 'Viewing employee results', type: :feature do
           submitted_at: Time.now
         )
 
+        # Join all the answers up to the same question
+        answer.update!(question: question)
+
         # Set the employee demographics
+        # (These are v2 demographics)
         answer.submission.result.update!({
-          gender: :woman,
           sex: :woman,
-          ethnic_group: :asian_chinese,
-          sexuality: :lgbq,
-          religion: :muslim,
-          parental_status: :carer,
-          disability: :yes,
-          belief_in_equal_opportunities: :no
+          gender: :matches_assignment_at_birth,
+          ethnic_group: :asian_or_asian_british,
+          sexuality: :heterosexual,
+          religion: :christian,
+          parental_status: :parent,
+          disability: :no,
+          age: :'30_39',
+          socio_economic_status: :never_lower
         })
       end
 
@@ -945,16 +948,21 @@ RSpec.describe 'Viewing employee results', type: :feature do
           submitted_at: Time.now
         )
 
+        # Join all the answers up to the same question
+        answer.update!(question: question)
+
         # Set the employee demographics
+        # (as above, are v2)
         answer.submission.result.update!({
-          gender: :woman,
-          sex: :woman,
-          ethnic_group: :asian_chinese,
-          sexuality: :lgbq,
-          religion: :muslim,
-          parental_status: :carer,
-          disability: :yes,
-          belief_in_equal_opportunities: :no
+          sex: :man,
+          gender: :matches_assignment_at_birth,
+          ethnic_group: :asian_or_asian_british,
+          sexuality: :heterosexual,
+          religion: :christian,
+          parental_status: :parent,
+          disability: :no,
+          age: :'30_39',
+          socio_economic_status: :never_lower
         })
       end
       sign_in_and_otp user
@@ -964,24 +972,27 @@ RSpec.describe 'Viewing employee results', type: :feature do
     end
 
     it 'should display top 3 and bottom 3 demographics for a question', js: true do
-      find("##{question.section.title.parameterize}").click
-      find_button(question.title.parameterize).click
+      find("#expand-section-#{question.section.number}-question-scores").click
+      find("#expand-#{question.id}").click
 
-      expect(page).to have_content('Demographic breakdown')
-      expect(page).to have_content('Groups who responded most negatively:')
-      expect(page).to have_content('Groups who responded most positively:')
-      expect(first("[data-target='top-3-label']").has_text?('Disabled Or Additional Needs')).to be_truthy
-      expect(first("[data-target='bottom-3-label']").has_text?('Parents And Carers')).to be_truthy # currently woman because gender hasnt been grouped and has no label in the translations.
+      expect(page).to have_text('Demographic breakdown')
+      expect(page).to have_text('Groups who responded most negatively:')
+      expect(page).to have_text('Groups who responded most positively:')
+      # I've also picked a group, here, to try and cover that too.
+      expect(page).to have_css("[data-target='top-3-label']", text: 'Parents and carers')
+      expect(page).to have_css("[data-target='top-3-label']", text: 'Women')
+
+      expect(page).to have_css("[data-target='bottom-3-label']", text: 'Men')
     end
 
     it 'should display all demographics for a question', js: true do
-      find("##{question.section.title.parameterize}").click
-      find_button(question.title.parameterize).click
+      find("#expand-section-#{question.section.number}-question-scores").click
+      find("#expand-#{question.id}").click
 
-      expect(page).to have_content('All demographics')
+      expect(page).to have_text('All demographics')
       find('#all-demographics-label').click
 
-      expect(first("[data-target='all-demographics-label']").has_text?('Parents And Carers')).to be_truthy # currently woman because gender hasnt been grouped and has no label in the translations.
+      expect(page).to have_css("[data-target='all-demographics-label']", text: 'Parents and carers')
     end
   end
 end

@@ -43,8 +43,8 @@ RSpec.describe 'Employee tickbox answers', :js, :visual, type: :feature do
     # self assessment widget.
     click_link 'View full employee results'
 
-    click_on "Expand section #{question.section.number} question scores"
+    find("#expand-section-#{question.section.number}-question-scores").click
+
     Percy.snapshot page, name: RSpec.current_example.description
   end
-
 end

@@ -182,7 +182,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
       expect(page).to have_css('.comparison-score-bar-area')
 
       # Expand section
-      click_button "Expand section #{employee_answer_2021_a.question.section.number} question scores"
+      find("#expand-section-#{employee_answer_2021_a.question.section.number}-question-scores").click
       # Wait for it to load
       expect(page).to_not have_text 'Fetching results'
 
@@ -217,7 +217,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
       end
 
       # Expand question.
-      click_button "Expand question #{question_2021.number_as_text} score"
+      find("#expand-#{question_2021.id}").click
 
       # Check Top 3 / Bottom 3 (current year)
       # Intersex answered 50% negative in 2021, with no comparable data in 2020
@@ -307,7 +307,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
         end
 
         # Check that the expanded results match
-        click_button "Expand section #{question_2021.section.number} question scores"
+        find("#expand-section-#{question_2021.section.number}-question-scores").click
         # Wait for it to load
         expect(page).to_not have_text 'Fetching results'
         within "#test-question-#{question_2021.id}-previous" do

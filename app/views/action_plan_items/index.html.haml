@@ -1,0 +1,12 @@
+.my-4.md:my-6.results.bg-white.-mx-3.md:mx-0
+  .text-2xl.font-semibold.px-3.py-5
+    Your progress
+    - if @action_plan_items.any?
+      .sm:hidden
+        = render 'mobile_action_list'
+      .hidden.sm:block
+        = render 'tablet_action_list'
+    - else
+      .text-lg.font-normal.mt-5
+        %div Currently there are no items in your action plan.
+        %div You can add them in the employee results page.

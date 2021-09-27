@@ -107,16 +107,16 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
           expect(page).to have_content 'Your Self Assessment is finished'
           expect(page).to have_content 'Take a detailed look at your results'
 
-          click_on "Expand section #{question.section.number} question scores"
+          find("#expand-section-#{question.section.number}-question-scores").click
 
           expect(page).to have_text(question.title)
 
           # Get one of the scores
-          answer_count = question.
-            answers.
-            joins('INNER JOIN progress_values ON answers.answer_value_id = progress_values.id').
-            where(progress_values: {chosen_option: ProgressValue.chosen_options[:yes]}).
-            count
+          answer_count = question
+            .answers
+            .joins('INNER JOIN progress_values ON answers.answer_value_id = progress_values.id')
+            .where(progress_values: { chosen_option: ProgressValue.chosen_options[:yes] })
+            .count
 
           # Find the score area for this question
           question_area = page.find(
@@ -128,7 +128,7 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
           # one 'YES' answer, because if there are none we don't show the number
           # in the score circle.
           within(question_area) do
-            section_score = find(:css, ".text-green-score")
+            section_score = find(:css, '.text-green-score')
             expect(section_score).to have_text(answer_count)
           end
         end
@@ -137,7 +137,6 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
           let(:resource_title) { 'TEST Dashboard - Business resource' }
           let(:resource_id) { '6402214' }
           let(:section_number) { question.section.number }
-          let(:question_number) { question.number }
 
           before do
             answer.question.update(resource_one: resource_id)
@@ -145,8 +144,8 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
 
           it 'can view recommended resources for a question', js: true do
             click_link 'View full results'
-            click_on "Expand section #{section_number} question scores"
-            click_on "Expand question #{section_number}.#{question_number} score"
+            find("#expand-section-#{section_number}-question-scores").click
+            find("#expand-#{question.id}").click
             expect(page).to have_content resource_title
           end
 
@@ -174,15 +173,15 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
                 part_time_staff: rand(1000),
                 cluster_is_using_gec: false,
                 existing_equalities_policy: false,
-                focusing_on_whole_setting: "Yes"
+                focusing_on_whole_setting: 'Yes'
               )
               visit '/'
             end
 
             it 'can view recommended resources for a question', js: true do
               click_link 'View full results'
-              click_on "Expand section #{section_number} question scores"
-              click_on "Expand question #{section_number}.#{question_number} score"
+              find("#expand-section-#{section_number}-question-scores").click
+              find("#expand-#{question.id}").click
               expect(page).to have_content resource_title
             end
           end

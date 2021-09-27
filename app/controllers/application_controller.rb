@@ -1,5 +1,5 @@
 class ApplicationController < ActionController::Base
-  before_action :authenticate_with_balrog! if ENV["BALROG"]
+  before_action :authenticate_with_balrog! if ENV['BALROG']
   before_action :authenticate_with_otp!
   before_action :decide_available_navbar_items
   protect_from_forgery prepend: true
@@ -7,7 +7,7 @@ class ApplicationController < ActionController::Base
   # Show rack-mini-profiler in review apps, or in any app if the current user is
   # a developer
   before_action do
-    if ENV["HEROKU_PR_NUMBER"].present? || current_user&.developer?
+    if ENV['HEROKU_PR_NUMBER'].present? || current_user&.developer?
       Rack::MiniProfiler.authorize_request
     end
   end
@@ -39,7 +39,7 @@ class ApplicationController < ActionController::Base
     if organisation.assessments.in_state('employee_assessment_processed').any?
       @show_employee_results_link = true
       @show_self_assessment_results_link = true
-      @show_action_plan_link = true
+      @show_action_plan_link = current_user.owner_of.present?
       return
     end
 
@@ -63,7 +63,7 @@ class ApplicationController < ActionController::Base
 
   # TODO: Might want to move all this employee stuff into a file.
 
-  # Sign an employee in by storing their ID in the session
+  # Sign an employee in by storing their ID in the session
   def sign_in_employee(employee)
     # Sign out the current user, otherwise it might start feeling a bit...
     # weird...
@@ -86,7 +86,7 @@ class ApplicationController < ActionController::Base
     redirect_to root_url, alert: 'You must be signed in as an employee of an organisation do that' unless current_employee
   end
 
-  # So that Rollbar can report on either the user or the employee.
+  # So that Rollbar can report on either the user or the employee.
   def current_rollbar_user
     current_user || current_employee
   end
@@ -100,9 +100,7 @@ class ApplicationController < ActionController::Base
     if current_user
       current_user.owner_of || current_user.representative_for
     end
-    if current_employee
-      current_employee.organisation
-    end
+    current_employee&.organisation
   end
 
   # intercom_rails_auto_include is called by the intercom gem, but we don't
