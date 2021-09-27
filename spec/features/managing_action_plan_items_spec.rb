@@ -10,6 +10,7 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
   let!(:recommendation) { create :recommendation, question: employee_answer.question }
 
   before do
+    Capybara.current_session.current_window.resize_to(1440, 900)
     assessment.update!(organisation: organisation)
     sign_in_and_otp organisation.owner
     complete_assessment(organisation, assessment, rep_answer, employee_answer)
@@ -24,7 +25,6 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
       click_button 'Add to plan'
       expect(page).not_to have_text 'Add to plan'
       expect(page).to have_text 'Added to plan'
-      click_link 'Open menu'
       click_link 'Action Plan'
       expect(page).to have_content recommendation.title
     end
@@ -49,11 +49,10 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
   context 'with an already existing action plan item', js: true do
     let!(:action_plan_item) { create :action_plan_item, organisation: organisation }
     before do
-      click_link 'Open menu'
       click_link 'Action Plan'
     end
 
-    it 'can successfully delete it on the action plan page' do
+    it 'can be successfully deleted from the action plan page' do
       expect(page).to have_content action_plan_item.title
       find('.summary-arrow').click
 
