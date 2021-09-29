@@ -53,9 +53,21 @@ Rails.application.routes.draw do
     resources :employee_results, only: :index, module: 'assessments' do
       collection do
         get 'section/:section_id', to: 'employee_results#section', as: :section
-
         get 'comparisons', to: 'employee_results/comparisons#index', as: :comparison
         get 'comparisons/section/:section_id', to: 'employee_results/comparisons#section', as: :section_comparison
+
+        # TODO: Far too much nesting here.
+        resources :sections, module: 'employee_results/sections', only: [] do
+          resource :bar, only: :show do
+            collection do
+              get :preview
+            end
+          end
+        end
+
+        resources :questions, module: 'employee_results', only: [:show] do
+          resource :bar, only: :show, module: 'questions'
+        end
       end
     end
     resources :self_assessment_results, only: :index, module: 'assessments'

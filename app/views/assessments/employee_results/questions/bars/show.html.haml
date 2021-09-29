@@ -1,0 +1,2 @@
+= turbo_frame_tag "question-bar-#{@question.id}" do
+  = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar::Summary.with_answers(@aggregated_answers).just_answers

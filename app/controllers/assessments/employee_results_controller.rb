@@ -76,60 +76,19 @@ class Assessments::EmployeeResultsController < ApplicationController
   def section
     @section = Section.find(params[:section_id])
 
-    # NOTE: This will be simpler when we implement a carousel.
-    # Make the relationship ordered, and then include that.
-    @recommendations_for = Recommendation
-      .from(<<~SQL.squish)
-        (
-          SELECT *,
-          ROW_NUMBER() OVER (
-            PARTITION BY question_id
-            ORDER BY position ASC
-          ) FROM recommendations
-        ) AS recommendations
-      SQL
-      .where('row_number < 4')
-      .where(question_id: @section.questions)
-      .select(<<~SQL.squish)
-        *,
-        (
-          SELECT 1
-          FROM action_plan_items
-          WHERE organisation_id = #{@organisation.id}
-          AND recommendation_id = recommendations.id
-        ) AS on_action_plan
-      SQL
-      .each_with_object({}) do |recommendation, hash|
-        hash[recommendation.question_id] ||= []
-        hash[recommendation.question_id] << recommendation
-      end
-
-    filters = {
-      assessment_id: @assessment.id,
-      question_id: @section.questions
-    }
-    AggregatedAnswer.filterable_attributes.each do |field|
-      filters[field] = params[field] if params[field].present?
-    end
-
-    @aggregated_answers = AggregatedAnswer.where filters
-
     @important_questions = ImportantQuestions.new @assessment
 
-    resource_type = @organisation.school? ? 'Education' : 'Business'
-    @resources = Resource.all resource_type
-
-    render 'section_frame'
+    render 'section_frame', layout: false
   end
 
   private
 
   def total
-    question_id = @aggregated_answers.last.question_id
-    answers_for_question = @aggregated_answers.select do |agg_answer|
-      agg_answer.question_id == question_id
-    end
-    answers_for_question.sum(&:num_of_responses)
+    # Pick a random question
+    question_id = @aggregated_answers.limit(1).first.question_id
+
+    # Sum number of responses
+    @aggregated_answers.where(question_id: question_id).sum('num_of_responses')
   end
 
   def find_organisation!

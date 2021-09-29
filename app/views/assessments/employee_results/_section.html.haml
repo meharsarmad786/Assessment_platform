@@ -16,14 +16,17 @@
           .w-32.flex-none.md:flex.lg:w-auto
             = render 'assessments/shared/results/section_flag', count: @important_questions.count_for_section(section), number: section.number
 
-          .flex-grow.md:flex-grow-0{ id: "test-section-number-#{section.id}" }
+          .flex-grow.md:flex-grow-0
             .w-full.md:w-64.2xl:w-80
-              = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar::Summary.with_answers(@aggregated_answers).for_section(section)
+              = turbo_frame_tag "test-section-number-#{section.id}",
+                src: assessment_section_bar_path(@assessment, section, filterable_attr_params),
+                loading: 'lazy'
+
 
   .hidden{ data: { target: 'results.details' }}
     - if @comparison
-      %turbo-frame{ id: "section_responses", src: section_comparison_assessment_employee_results_path(@assessment, section, filterable_attr_params) }
+      %turbo-frame{ id: "section_responses", src: section_comparison_assessment_employee_results_path(@assessment, section, filterable_attr_params), loading: 'lazy' }
         = render 'assessments/employee_results/fetching_results'
     - else
-      %turbo-frame{ id: "section_responses", src: section_assessment_employee_results_path(@assessment, section, filterable_attr_params) }
+      %turbo-frame{ id: "section_responses", src: section_assessment_employee_results_path(@assessment, section, filterable_attr_params), loading: 'lazy' }
         = render 'assessments/employee_results/fetching_results'

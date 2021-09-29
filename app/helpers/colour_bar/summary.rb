@@ -5,6 +5,13 @@ class ColourBar::Summary
     new(aggregated_answers)
   end
 
+  # TODO: REmove this hack. I used this in comparison POC too.
+  def just_answers
+    @agg_answers_and_questions = @aggregated_answers
+      .joins(:question)
+    self
+  end
+
   # This method is needed if the colour bar is for a section.
   # Takes a section and sets @agg_answers_and_questions and
   # returns the ColourBar instance.

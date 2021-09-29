@@ -1,0 +1,3 @@
+-# Needs a better ID
+= turbo_frame_tag "test-section-number-#{@section.id}" do
+  = render 'dashboard/utility/score_bar', colour_bar: ColourBar::Summary.with_answers(@aggregated_answers).for_section(@section)
