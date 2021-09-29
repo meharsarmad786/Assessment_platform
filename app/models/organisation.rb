@@ -10,7 +10,7 @@ class Organisation < ApplicationRecord
     ->(organisation) { organisation.assessments.order(created_at: :desc) },
     class_name: 'Assessment'
 
-  has_many :viewers, class_name: 'User', foreign_key: :viewable_organisation_id
+  has_many :viewers, class_name: 'User', foreign_key: :viewable_organisation_id, dependent: :nullify
   has_many :action_plan_items, dependent: :destroy
 
   validates :name, presence: true

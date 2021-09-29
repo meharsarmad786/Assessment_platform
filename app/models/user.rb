@@ -18,7 +18,8 @@ class User < ApplicationRecord
   has_many :representative_for,
     class_name: 'Location',
     inverse_of: :representative,
-    foreign_key: :representative_id
+    foreign_key: :representative_id,
+    dependent: :nullify
 
   belongs_to :viewable_organisation,
     optional: true,
