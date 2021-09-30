@@ -39,9 +39,11 @@ class Assessments::EmployeeResults::QuestionsController < ApplicationController
     @important_questions = ImportantQuestions.new @assessment
 
     if @question.likert? || @question.likert_na?
-      render 'likert', layout: false
+      render 'details/likert', layout: false
     elsif @question.tick?
-      render 'tick', layout: false
+      # Construct the table data
+      @table = TickboxPivotTable.new @aggregated_answers
+      render 'details/tick', layout: false
     end
   end
 

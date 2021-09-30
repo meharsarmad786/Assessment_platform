@@ -105,6 +105,10 @@ group :development, :test do
   gem 'rubocop-shopify', require: false
   # Use overcommit to run rubocop as a git-hook
   gem 'overcommit', require: false
+
+  # Better error pages in development
+  gem 'better_errors'
+  gem 'binding_of_caller'
 end
 
 group :development do
