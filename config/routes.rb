@@ -5,7 +5,6 @@ require 'sidekiq/web'
 Sidekiq::Web.disable(:sessions)
 
 Rails.application.routes.draw do
-  # For details on the DSL available within this file, see https://guides.rubyonrails.org/routing.html
   resources :self_assessments, only: [:new, :create] do
     resources :sections, only: [:show], param: :number, module: 'representatives'
     resources :answers, only: [:create], module: 'representatives'
@@ -52,13 +51,12 @@ Rails.application.routes.draw do
     resources :representatives, only: [:new, :create], module: 'assessments'
     resources :employee_results, only: :index, module: 'assessments' do
       collection do
-        get 'section/:section_id', to: 'employee_results#section', as: :section
         get 'comparisons', to: 'employee_results/comparisons#index', as: :comparison
         get 'comparisons/section/:section_id', to: 'employee_results/comparisons#section', as: :section_comparison
 
         # TODO: Far too much nesting here.
-        resources :sections, module: 'employee_results/sections', only: [] do
-          resource :bar, only: :show do
+        resources :sections, module: 'employee_results', only: [:show] do
+          resource :bar, module: 'sections', only: :show do
             collection do
               get :preview
             end

@@ -1,7 +1,7 @@
 # For rendering the details of a question (with AJAX)
 class Assessments::EmployeeResults::QuestionsController < ApplicationController
   # Pinched from Questions::BarsController
-  before_action :find_organisation!, :load_assessment, :load_question, :load_aggregated_answers
+  before_action :authenticate_user!, :find_organisation!, :load_assessment, :load_question, :load_aggregated_answers
 
   def show
     # TODO: Handle comparisons
@@ -39,11 +39,11 @@ class Assessments::EmployeeResults::QuestionsController < ApplicationController
     @important_questions = ImportantQuestions.new @assessment
 
     if @question.likert? || @question.likert_na?
-      render 'details/likert', layout: false
+      render 'assessments/employee_results/questions/details/likert', layout: false
     elsif @question.tick?
       # Construct the table data
       @table = TickboxPivotTable.new @aggregated_answers
-      render 'details/tick', layout: false
+      render 'assessments/employee_results/questions/details/tick', layout: false
     end
   end
 

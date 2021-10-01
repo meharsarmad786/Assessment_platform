@@ -71,16 +71,6 @@ class Assessments::EmployeeResultsController < ApplicationController
     )
   end
 
-  # This route is used to fetch the employee results for a section,
-  # using hotwire.
-  def section
-    @section = Section.find(params[:section_id])
-
-    @important_questions = ImportantQuestions.new @assessment
-
-    render 'section_frame', layout: false
-  end
-
   private
 
   def total

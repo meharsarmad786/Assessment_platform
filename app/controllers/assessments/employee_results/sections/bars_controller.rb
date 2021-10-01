@@ -65,6 +65,7 @@ class Assessments::EmployeeResults::Sections::BarsController < ApplicationContro
     @section = Section.find params[:section_id]
   end
 
+  # TODO: We should filters these to the section _here_ not in the view/colour bar. Surely?
   def load_aggregated_answers
     @aggregated_answers = @assessment.aggregated_answers
   end

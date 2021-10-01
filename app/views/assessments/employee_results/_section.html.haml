@@ -28,5 +28,5 @@
       %turbo-frame{ id: "section_responses", src: section_comparison_assessment_employee_results_path(@assessment, section, filterable_attr_params), loading: 'lazy' }
         = render 'assessments/employee_results/fetching_results'
     - else
-      %turbo-frame{ id: "section_responses", src: section_assessment_employee_results_path(@assessment, section, filterable_attr_params), loading: 'lazy' }
+      %turbo-frame{ id: "section_responses", src: assessment_section_path(@assessment, section, filterable_attr_params), loading: 'lazy' }
         = render 'assessments/employee_results/fetching_results'
