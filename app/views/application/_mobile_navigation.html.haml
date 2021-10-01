@@ -15,7 +15,7 @@
     - if @show_self_assessment_results_link
       = render 'application/mobile_link', text: 'Self assessment', path: assessment_self_assessment_results_path(current_user.organisation.most_recent_self_assessment)
     - if @show_action_plan_link
-      = render 'application/mobile_link', text: 'Action Plan', path: action_plan_path
+      = render 'application/mobile_link', text: 'Action plan', path: action_plan_path
     - if @show_training_hub_link
       = render 'application/mobile_link', text: 'GEC Library', path: resources_path, link_to_args: {target: '_blank'}
 
