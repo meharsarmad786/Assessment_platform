@@ -4,7 +4,6 @@ class Assessments::EmployeeResults::QuestionsController < ApplicationController
   before_action :authenticate_user!, :find_organisation!, :load_assessment, :load_question, :load_aggregated_answers
 
   def show
-    # TODO: Handle comparisons
     @recommendations = @question
       .recommendations
       .where('position < 4')
