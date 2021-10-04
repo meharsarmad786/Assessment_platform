@@ -58,7 +58,9 @@ Rails.application.routes.draw do
 
         get 'comparisons', to: 'employee_results/comparisons/assessments#show', as: :comparison
 
-        # TODO: Far too much nesting here.
+        # We're pretty nastily nested here (Rails recommends no more than 3
+        # deep). We could unpeel it into individual routes, if this gets
+        # confusing.
         resources :sections, module: 'employee_results', only: [:show] do
           member do
             resource :bar, module: 'sections', only: :show, as: 'section_bar' do
