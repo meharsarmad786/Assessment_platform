@@ -4,9 +4,13 @@ module Assessments
       class QuestionsController < BaseController
         def show
           @question = @assessment.employee_survey.questions.find params[:id]
-          # TODO: Don't let this render if the question isn't a likert/likert_na
 
-          # TODO: Copy-pasted from main questions controller
+          unless @question.likert? || @question.likert_na?
+            render status: 404, plain: 'Not found'
+            return
+          end
+
+          # Copy-pasted from main questions controller
           @recommendations = @question
             .recommendations
             .where('position < 4')
