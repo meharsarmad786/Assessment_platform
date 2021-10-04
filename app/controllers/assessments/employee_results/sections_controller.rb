@@ -2,7 +2,7 @@
 module Assessments
   module EmployeeResults
     class SectionsController < BaseController
-      before_action :load_section, :load_aggregated_answers
+      before_action :load_section, :load_aggregated_answers, :filter_answers
 
       def show
         @important_questions = ImportantQuestions.new @assessment
@@ -18,12 +18,6 @@ module Assessments
 
       def load_section
         @section = Section.find params[:id]
-      end
-
-      # For old-school filtering
-      def total
-        # Sum number of responses
-        @aggregated_answers.sum('num_of_responses')
       end
     end
   end

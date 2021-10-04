@@ -2,8 +2,6 @@ module Assessments
   module EmployeeResults
     module Comparisons
       class QuestionsController < BaseController
-        # TODO: Stop using @comparison and start using separate views where
-        # it makes sense
         def show
           @question = @assessment.employee_survey.questions.find params[:id]
           # TODO: Don't let this render if the question isn't a likert/likert_na

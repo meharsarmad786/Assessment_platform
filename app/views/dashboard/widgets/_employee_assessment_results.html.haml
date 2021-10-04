@@ -5,7 +5,7 @@
     .border-dotted.border-b-2.flex.justify-between
       %p.font-semibold.py-1.md:py-2.flex-grow.pr-2.text-xs.md:text-sm.lg:text-base.leading-tight #{section.number}. #{section.title}
       .flex-shrink.flex.justify-between.items-center
-        = turbo_frame_tag "test-section-number-#{section.id}",
+        = turbo_frame_tag "preview-bar-section-#{section.id}",
           src: preview_assessment_section_bar_path(@assessment, section),
           loading: 'lazy'
 

@@ -2,7 +2,7 @@
 module Assessments
   module EmployeeResults
     class QuestionsController < BaseController
-      before_action :load_question, :load_aggregated_answers
+      before_action :load_question, :load_aggregated_answers, :filter_answers
 
       def show
         @recommendations = @question
@@ -17,24 +17,6 @@ module Assessments
               AND recommendation_id = recommendations.id
             ) AS on_action_plan
           SQL
-
-        # This will go away when we remove this kind of filtering.
-        # Check that there are enough results to even allow filtering.
-        @filtering_available = total >= Rails.configuration.minimum_granularity
-
-        @filter_fields = AggregatedAnswer.filterable_attributes
-        if @filtering_available
-          filters = {}
-          @filter_fields.each do |field|
-            filters[field] = params[field] if params[field].present?
-          end
-          @aggregated_answers = @aggregated_answers.where filters
-
-          # Check again that they've not found the needle in the haystack
-          if @aggregated_answers.any? && total < Rails.configuration.minimum_granularity
-            @aggregated_answers = AggregatedAnswer.none
-          end
-        end
 
         @important_questions = ImportantQuestions.new @assessment
 
@@ -64,6 +46,26 @@ module Assessments
       def total
         # Sum number of responses
         @aggregated_answers.sum('num_of_responses')
+      end
+
+      def filter_answers
+        # This will go away when we remove this kind of filtering.
+        # Check that there are enough results to even allow filtering.
+        @filtering_available = total >= Rails.configuration.minimum_granularity
+
+        @filter_fields = AggregatedAnswer.filterable_attributes
+        if @filtering_available
+          filters = {}
+          @filter_fields.each do |field|
+            filters[field] = params[field] if params[field].present?
+          end
+          @aggregated_answers = @aggregated_answers.where filters
+
+          # Check again that they've not found the needle in the haystack
+          if @aggregated_answers.any? && total < Rails.configuration.minimum_granularity
+            @aggregated_answers = AggregatedAnswer.none
+          end
+        end
       end
     end
   end
