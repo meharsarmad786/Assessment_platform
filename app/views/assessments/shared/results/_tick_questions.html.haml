@@ -54,6 +54,6 @@
                       - else
                         \-
 
-    .pl-9.md:pl-6.pr-4.md:pr-8
-      - if question.recommendations.any?
-        = render 'recommendations', recommendations: @recommendations_for[question.id]
+      .pl-9.md:pl-6.pr-4.md:pr-8
+        - if question.recommendations.any?
+          = render 'recommendations', recommendations: @recommendations_for[question.id]
