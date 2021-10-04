@@ -37,6 +37,9 @@ class Assessments::EmployeeResults::QuestionsController < ApplicationController
 
     @important_questions = ImportantQuestions.new @assessment
 
+    resource_type = @organisation.school? ? 'Education' : 'Business'
+    @resources = Resource.all(resource_type).for_question(@question)
+
     if @question.likert? || @question.likert_na?
       render 'assessments/employee_results/questions/details/likert', layout: false
     elsif @question.tick?

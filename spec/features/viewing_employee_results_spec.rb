@@ -130,10 +130,11 @@ RSpec.describe 'Viewing employee results', type: :feature do
         expect(page).to have_content 'Your employee assessment results are ready to view.'
       end
 
-      it 'the dashboard colour bars match the results page' do
+      it 'the dashboard colour bars match the results page', js: true do
         def find_colour_ratios
           element_id = "#test-section-number-#{employee_answer.question.section.id}"
-          page.find(element_id).find('.test-colour-bar').text
+          expect(page).to have_css("#{element_id} .test-colour-bar", visible: false)
+          page.find(element_id).find('.test-colour-bar', visible: false).text
         end
 
         # Visit the Results page
@@ -220,10 +221,10 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
     context 'with a recommendations for a question' do
       let(:section_number) { employee_answer.question.section.number }
-      let!(:recommendation_1) { create :recommendation, question: employee_answer.question }
-      let!(:recommendation_2) { create :recommendation, question: employee_answer.question }
-      let!(:recommendation_3) { create :recommendation, question: employee_answer.question }
-      let!(:recommendation_4) { create :recommendation, question: employee_answer.question }
+      let!(:recommendation_1) { create :recommendation, question: employee_answer.question, position: 1 }
+      let!(:recommendation_2) { create :recommendation, question: employee_answer.question, position: 2 }
+      let!(:recommendation_3) { create :recommendation, question: employee_answer.question, position: 3 }
+      let!(:recommendation_4) { create :recommendation, question: employee_answer.question, position: 4 }
 
       before do
         close_assessment!
