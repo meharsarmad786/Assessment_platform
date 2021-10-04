@@ -60,15 +60,19 @@ Rails.application.routes.draw do
 
         # TODO: Far too much nesting here.
         resources :sections, module: 'employee_results', only: [:show] do
-          resource :bar, module: 'sections', only: :show do
-            collection do
-              get :preview
+          member do
+            resource :bar, module: 'sections', only: :show, as: 'section_bar' do
+              collection do
+                get :preview
+              end
             end
           end
         end
 
         resources :questions, module: 'employee_results', only: [:show] do
-          resource :bar, only: :show, module: 'questions'
+          member do
+            resource :bar, only: :show, module: 'questions', as: 'question_bar'
+          end
         end
       end
     end
