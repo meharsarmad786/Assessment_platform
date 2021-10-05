@@ -324,7 +324,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
       end
     end
 
-    context 'for a child question', js: true, focus: true do
+    context 'for a child question', js: true do
       context 'with no answers' do
         # Make a new question but don't answer it.
         let!(:question) do
