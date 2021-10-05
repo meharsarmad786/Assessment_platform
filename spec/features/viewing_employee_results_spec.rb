@@ -130,10 +130,11 @@ RSpec.describe 'Viewing employee results', type: :feature do
         expect(page).to have_content 'Your employee assessment results are ready to view.'
       end
 
-      it 'the dashboard colour bars match the results page' do
-        def find_colour_ratios
-          element_id = "#test-section-number-#{employee_answer.question.section.id}"
-          page.find(element_id).find('.test-colour-bar').text
+      it 'the dashboard colour bars match the results page', js: true do
+        def find_colour_ratios(preview = false)
+          element_id = "##{"preview-" if preview}bar-section-#{employee_answer.question.section.id}"
+          expect(page).to have_css("#{element_id} .test-colour-bar", visible: false)
+          page.find(element_id).find('.test-colour-bar', visible: false).text
         end
 
         # Visit the Results page
@@ -142,7 +143,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
         # Visit the dashboard
         visit '/'
-        colour_ratios_on_dashboard = find_colour_ratios
+        colour_ratios_on_dashboard = find_colour_ratios(true)
 
         expect(colour_ratios_on_dashboard).to eq colour_ratios_on_results_page
       end
@@ -220,10 +221,10 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
     context 'with a recommendations for a question' do
       let(:section_number) { employee_answer.question.section.number }
-      let!(:recommendation_1) { create :recommendation, question: employee_answer.question }
-      let!(:recommendation_2) { create :recommendation, question: employee_answer.question }
-      let!(:recommendation_3) { create :recommendation, question: employee_answer.question }
-      let!(:recommendation_4) { create :recommendation, question: employee_answer.question }
+      let!(:recommendation_1) { create :recommendation, question: employee_answer.question, position: 1 }
+      let!(:recommendation_2) { create :recommendation, question: employee_answer.question, position: 2 }
+      let!(:recommendation_3) { create :recommendation, question: employee_answer.question, position: 3 }
+      let!(:recommendation_4) { create :recommendation, question: employee_answer.question, position: 4 }
 
       before do
         close_assessment!
@@ -294,7 +295,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
           end
 
           it 'can view the recommended for a question', js: true do
-            expect(page).to have_content 'Your employees are finished'
+            expect(page).to have_content 'Your staff are finished'
             find("#expand-section-#{section_number}-question-scores").click
             find("#expand-#{employee_answer.question.id}").click
             expect(page).to have_content recommendation_1.title
@@ -313,7 +314,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
           end
 
           it 'can only view the recommendations not the resources', js: true do
-            expect(page).to have_content 'Your employees are finished'
+            expect(page).to have_content 'Your staff are finished'
             find("#expand-section-#{section_number}-question-scores").click
             find("#expand-#{employee_answer.question.id}").click
             expect(page).to have_content recommendation_1.title
@@ -557,7 +558,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
       # as above so it's one test case for all filters.
       shared_examples 'filterable' do |field, value|
         it "can filter the results by #{field}", js: true do
-          within "#test-section-number-#{employee_answer4.question.section.id}" do
+          within "#bar-section-#{employee_answer4.question.section.id}" do
             # This text is what you expect when you have 1 strongly agree response
             # and 1 strongly disagree response.
             expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-50-50')
@@ -579,7 +580,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
             click_button 'Filter results'
           end
 
-          within "#test-section-number-#{employee_answer4.question.section.id}" do
+          within "#bar-section-#{employee_answer4.question.section.id}" do
             # Having filtered away the strongly disagree response, the colour bar
             # shows only the strongly agree.
             expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '0-100-0-0')
@@ -723,7 +724,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
         # time.
         shared_examples 'filterable' do |field, value|
           it "can filter the results by #{field}", js: true do
-            within "#test-section-number-#{employee_answer4.question.section.id}" do
+            within "#bar-section-#{employee_answer4.question.section.id}" do
               # This text is what you expect when you have 1 strongly agree response
               # and 1 strongly disagree response.
               expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-50-50')
@@ -737,7 +738,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
               click_button 'Filter results'
             end
 
-            within "#test-section-number-#{employee_answer4.question.section.id}" do
+            within "#bar-section-#{employee_answer4.question.section.id}" do
               # Having filtered away the strongly disagree response, the colour bar
               # shows only the strongly disagree.
               expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-0-0')
@@ -818,7 +819,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
         # time.
         shared_examples 'filterable' do |field, value|
           it "can filter the results by #{field}", js: true do
-            within "#test-section-number-#{employee_answer4.question.section.id}" do
+            within "#bar-section-#{employee_answer4.question.section.id}" do
               # This text is what you expect when you have 1 strongly agree response
               # and 1 strongly disagree response.
               expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-50-50')
@@ -832,7 +833,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
               click_button 'Filter results'
             end
 
-            within "#test-section-number-#{employee_answer4.question.section.id}" do
+            within "#bar-section-#{employee_answer4.question.section.id}" do
               # Having filtered away the strongly disagree response, the colour bar
               # shows only the strongly disagree.
               expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-0-0')
@@ -905,6 +906,8 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
     before do
       assessment.employee_survey = question.section.survey
+      # It's a V2 survey
+      assessment.employee_survey.update! demographics_version: 'v2'
       # Pair the self assessment answers with the employee answers.
       # (Representative questions have corresponding employee assessment questions)
       question.update!(number: answer.question.number)
@@ -920,16 +923,21 @@ RSpec.describe 'Viewing employee results', type: :feature do
           submitted_at: Time.now
         )
 
+        # Join all the answers up to the same question
+        answer.update!(question: question)
+
         # Set the employee demographics
+        # (These are v2 demographics)
         answer.submission.result.update!({
-          gender: :woman,
           sex: :woman,
-          ethnic_group: :asian_chinese,
-          sexuality: :lgbq,
-          religion: :muslim,
-          parental_status: :carer,
-          disability: :yes,
-          belief_in_equal_opportunities: :no
+          gender: :matches_assignment_at_birth,
+          ethnic_group: :asian_or_asian_british,
+          sexuality: :heterosexual,
+          religion: :christian,
+          parental_status: :parent,
+          disability: :no,
+          age: :'30_39',
+          socio_economic_status: :never_lower
         })
       end
 
@@ -943,16 +951,21 @@ RSpec.describe 'Viewing employee results', type: :feature do
           submitted_at: Time.now
         )
 
+        # Join all the answers up to the same question
+        answer.update!(question: question)
+
         # Set the employee demographics
+        # (as above, are v2)
         answer.submission.result.update!({
-          gender: :woman,
-          sex: :woman,
-          ethnic_group: :asian_chinese,
-          sexuality: :lgbq,
-          religion: :muslim,
-          parental_status: :carer,
-          disability: :yes,
-          belief_in_equal_opportunities: :no
+          sex: :man,
+          gender: :matches_assignment_at_birth,
+          ethnic_group: :asian_or_asian_british,
+          sexuality: :heterosexual,
+          religion: :christian,
+          parental_status: :parent,
+          disability: :no,
+          age: :'30_39',
+          socio_economic_status: :never_lower
         })
       end
       sign_in_and_otp user
@@ -965,21 +978,24 @@ RSpec.describe 'Viewing employee results', type: :feature do
       find("#expand-section-#{question.section.number}-question-scores").click
       find("#expand-#{question.id}").click
 
-      expect(page).to have_content('Demographic breakdown')
-      expect(page).to have_content('Groups who responded most negatively:')
-      expect(page).to have_content('Groups who responded most positively:')
-      expect(first("[data-target='top-3-label']").has_text?('LGBQ+')).to be_truthy
-      expect(first("[data-target='bottom-3-label']").has_text?('Woman')).to be_truthy # currently woman because gender hasnt been grouped and has no label in the translations.
+      expect(page).to have_text('Demographic breakdown')
+      expect(page).to have_text('Groups who responded most negatively:')
+      expect(page).to have_text('Groups who responded most positively:')
+      # I've also picked a group, here, to try and cover that too.
+      expect(page).to have_css('.test-top-3-label', text: 'Parents and carers')
+      expect(page).to have_css('.test-top-3-label', text: 'Women')
+
+      expect(page).to have_css('.test-bottom-3-label', text: 'Men')
     end
 
     it 'should display all demographics for a question', js: true do
       find("#expand-section-#{question.section.number}-question-scores").click
       find("#expand-#{question.id}").click
 
-      expect(page).to have_content('All demographics')
-      find('#all-demographics-label').click
+      expect(page).to have_text('All demographics')
+      find('.test-all-demographics-tab-link').click
 
-      expect(first("[data-target='all-demographics-label']").has_text?('Woman')).to be_truthy # currently woman because gender hasnt been grouped and has no label in the translations.
+      expect(page).to have_css('.test-all-demographics-label', text: 'Parents and carers')
     end
   end
 end

@@ -18,6 +18,9 @@ RSpec.describe 'When managing questions', type: :feature do
       # Miss out the title
       fill_in 'question_title', with: ' '
       fill_in 'question_help', with: help
+
+      # this field should be present on progress questions
+      page.assert_selector(:id, 'question_important')
       check 'question_important'
 
       click_button 'commit'
@@ -29,11 +32,11 @@ RSpec.describe 'When managing questions', type: :feature do
       expect(page).to have_text title
 
       # Edit
-
       title = 'A different question title'
       within '.test-question' do
         click_link 'Edit'
       end
+
       fill_in 'question_title', with: title
       click_button 'commit'
       expect(page).to have_text I18n.t('admins.questions.progress_questions.update.updated')
@@ -60,12 +63,14 @@ RSpec.describe 'When managing questions', type: :feature do
       # Miss out the options
       fill_in 'question_title', with: title
       fill_in 'question_help', with: help
-      check 'question_important'
 
       click_button 'commit'
       expect(page).to have_text("Options can't be blank")
       fill_in 'question_options_as_string', with: options.join("\n")
       click_button 'commit'
+
+      # This field should not show on tickbox questions
+      page.assert_no_selector(:id, 'question_important')
 
       expect(page).to have_text I18n.t('admins.questions.tick_questions.create.created')
       expect(page).to have_text title
@@ -76,6 +81,7 @@ RSpec.describe 'When managing questions', type: :feature do
       within '.test-question' do
         click_link 'Edit'
       end
+
       fill_in 'question_options_as_string', with: options.join("\n")
       click_button 'commit'
       expect(page).to have_text I18n.t('admins.questions.progress_questions.update.updated')
@@ -107,7 +113,11 @@ RSpec.describe 'When managing questions', type: :feature do
       # Miss out the options
       fill_in 'question_title', with: title
       fill_in 'question_help', with: help
+
+      # this field should be present on likert
+      page.assert_selector(:id, 'question_important')
       check 'question_important'
+
       find('trix-editor#question_why_important').click.set(why_important)
 
       click_button 'commit'
@@ -119,6 +129,7 @@ RSpec.describe 'When managing questions', type: :feature do
       within '.test-question' do
         click_link 'Edit'
       end
+
       expect(page).to have_text(why_important)
       check 'question_reverse_score'
       click_button 'commit'
@@ -146,6 +157,9 @@ RSpec.describe 'When managing questions', type: :feature do
       # Miss out the options
       fill_in 'question_title', with: title
       fill_in 'question_help', with: help
+
+      # this field should be present on likert
+      page.assert_selector(:id, 'question_important')
       check 'question_important'
 
       click_button 'commit'
@@ -175,7 +189,7 @@ RSpec.describe 'When managing questions', type: :feature do
 
       title = 'A new tickbox child question title'
       fill_in 'question_title', with: title
-      fill_in 'question_options_as_string', with: 'Some\nOptions'
+      fill_in 'question_options_as_string', with: "Some\nOptions"
       click_button 'commit'
 
       expect(page).to have_text I18n.t('admins.questions.tick_questions.create.created')

@@ -47,5 +47,4 @@ RSpec.describe 'Employee tickbox answers', :js, :visual, type: :feature do
 
     Percy.snapshot page, name: RSpec.current_example.description
   end
-
 end

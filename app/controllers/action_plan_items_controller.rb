@@ -12,6 +12,17 @@ class ActionPlanItemsController < ApplicationController
     ActionPlanItem.create_from_recommendation!(rec, @organisation, plan_item_params)
   end
 
+  def destroy
+    action_plan_item = @organisation.action_plan_items.find(params[:id])
+
+    if action_plan_item.destroy
+      flash[:notice] = 'Action plan item deleted.'
+    else
+      flash[:alert] = "Couldn't delete action plan item. #{action_plan_item.errors.full_messages.to_sentence}"
+    end
+    redirect_to action_plan_path
+  end
+
   private
 
   def find_organisation!

@@ -27,7 +27,7 @@
       - if question.progress?
         = render 'progress_question', question: question, section: section
       - elsif question.tick?
-        = render 'assessments/shared/results/tick_questions',
+        = render 'tick_question',
           question: question,
           section: section,
           table: SelfAssessmentTickboxPivotTable.new(@self_assessments, @assessment)

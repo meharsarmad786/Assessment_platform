@@ -7,7 +7,9 @@ export default class extends Controller {
   toggle(e) {
     e.preventDefault();
     // Check the width of the mobile nav for this magic number.
-    this.pageTarget.classList.toggle('-translate-x-72')
+    ['transform', 'transform-gpu', 'transition-transform', '-translate-x-72'].forEach((klass) => {
+      this.pageTarget.classList.toggle(klass);
+    });
     this.menuTarget.classList.toggle('translate-x-full');
 
     this.openIconTarget.classList.toggle('hidden');

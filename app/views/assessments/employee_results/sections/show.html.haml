@@ -1,0 +1,12 @@
+%turbo-frame{ id: "section_responses" }
+  .lg:ml-8.space-y-2.md:space-y-4
+    - @section.questions.where(parent_question_id: nil).order(number: :asc).each do |question|
+      - if question.likert? || question.likert_na?
+        = render 'assessments/employee_results/questions/overview/likert',
+          question: question,
+          section: @section,
+          comparison: @comparison
+      - if question.tick?
+        = render 'assessments/employee_results/questions/overview/tick',
+          question: question,
+          section: @section

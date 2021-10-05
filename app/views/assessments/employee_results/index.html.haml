@@ -1,7 +1,7 @@
 %div{ data: { controller: 'filters' } }
   .md:flex.justify-between
     %div
-      %h1.title.text-base.md:text-3xl.mb-0.md:mb-2= "Hey #{current_user.name}! Your employees are finished."
+      %h1.title.text-base.md:text-3xl.mb-0.md:mb-2= "Hey #{current_user.name}! Your #{pluralized_employee_name_for(@organisation)} are finished."
       %p.text-xs.md:text-lg.leading-tight Take a detailed look at their results
 
     %div.my-2
@@ -22,7 +22,7 @@
         = render 'assessments/shared/previous_assessments_dropdown', path_helper: :assessment_employee_results_path
 
       - @sections.each do |section|
-        = render 'assessments/employee_results/section', section: section
+        = render 'assessments/employee_results/section', section: section, comparison: @comparison
 
   - if @left_demographics && @right_demographics
     .modal-container.hidden{ data: { target: 'filters.filterModal' } }

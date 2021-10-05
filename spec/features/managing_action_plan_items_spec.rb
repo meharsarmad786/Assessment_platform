@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.feature 'Adding action plan item', type: :feature, js: true do
+RSpec.feature 'When managing action plan items', type: :feature, js: true do
   let!(:notes) { 'Notes for the Action Plan Item' }
   let!(:organisation) { create(:organisation, :complete_with_info) }
   let(:rep_answer) { create(:answer, :progress) }
@@ -37,7 +37,7 @@ RSpec.feature 'Adding action plan item', type: :feature, js: true do
     expect(page).to have_button('Added to plan', disabled: true)
 
     # Visit the Action plan page
-    click_link 'Action Plan'
+    click_link 'Action plan'
     find('.summary-arrow').click
 
     # Check for the new
@@ -64,6 +64,25 @@ RSpec.feature 'Adding action plan item', type: :feature, js: true do
     it 'can be done only once' do
       expect(page).not_to have_text 'Add to plan'
       expect(page).to have_text 'Added to plan'
+    end
+  end
+
+  context 'with an already existing action plan item', js: true do
+    let!(:action_plan_item) { create :action_plan_item, organisation: organisation }
+    before do
+      click_link 'Action plan'
+    end
+
+    it 'can be successfully deleted from the action plan page' do
+      expect(page).to have_content action_plan_item.title
+      find('.summary-arrow').click
+
+      expect(page).to have_link 'Delete'
+      click_on 'Delete'
+      page.accept_alert
+
+      expect(page).not_to have_content action_plan_item.title
+      expect(page).to have_text 'Currently there are no items in your action plan.'
     end
   end
 end
