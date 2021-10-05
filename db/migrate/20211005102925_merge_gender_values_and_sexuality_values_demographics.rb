@@ -8,24 +8,24 @@ class MergeGenderValuesAndSexualityValuesDemographics < ActiveRecord::Migration[
       UPDATE
         aggregated_answers
       SET sexuality = 0
-      WHERE sexuality = 3
+      WHERE sexuality = 3;
 
       /* Update variant_identity to non_binary for gender options */
       UPDATE
         aggregated_answers
       SET gender = 4
-      WHERE gender = 7
+      WHERE gender = 7;
 
       /* Do the same for in-progress assessments */
       UPDATE
         employee_assessments
       SET sexuality = 0
-      WHERE sexuality = 3
+      WHERE sexuality = 3;
 
       UPDATE
         employee_assessments
       SET gender = 4
-      WHERE gender = 7
+      WHERE gender = 7;
     SQL
   end
 
