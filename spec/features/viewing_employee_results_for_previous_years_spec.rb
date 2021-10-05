@@ -236,10 +236,10 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
       # this right now because we're about to modify the way we do sorting
       # (for groups) so it'll have to be fixed twice... Plus it'll be easier
       # to fix when we do Ruby sorting.
-      within '.test-comparison-bar-index-0-religion-none' do
+      within '.test-comparison-bar-index-0-sexuality-lgbq' do
         expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
       end
-      within '.test-comparison-bar-index-1-religion-none' do
+      within '.test-comparison-bar-index-1-sexuality-lgbq' do
         expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
       end
 
