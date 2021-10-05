@@ -136,14 +136,6 @@ RSpec.describe Question, type: :model do
         @hidden_question = answer.question
       end
 
-      context 'with an in progress assessment' do
-        it 'returns the right questions' do
-          result = Question.with_minimum_response_counts_for(@assessment)
-          expect(result).to include(@visible_question)
-          expect(result).to_not include(@hidden_question)
-        end
-      end
-
       context 'with a completed assessment' do
         before do
           # *cough*

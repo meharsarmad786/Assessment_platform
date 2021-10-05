@@ -25,39 +25,18 @@ class Question < ApplicationRecord
 
   # Limit a set of questions to only ones that have been responded to by enough
   # people in an assessment.
-  def self.with_minimum_response_counts_for(assessment)
-    # We get 'response counts' from either:
-    #
-    # a) Aggregated answers, if the assessment is closed, or
-    # b) completed submissions, if the assessment is still open.
-
+  def self.with_minimum_response_counts_for(aggregated_answers)
     # Construct a string of SQL that acts as the conditional clause that we
     # can use to filter the question relation we are acting upon
-    subquery_for_conditional = if assessment.in_state? :employee_assessment_processed
+    subquery_for_conditional =
       # Use aggregated answers
-      AggregatedAnswer
+      aggregated_answers
         .select('question_id')
-        .where(assessment: assessment)
         .where(question: all)
         .group('question_id')
         .having('sum(num_of_responses) > ?', Rails.configuration.minimum_granularity)
         .to_sql
-    else
-      # Use submissions.
-      #
-      # I wrote this so that this method is useful in both situations (where an
-      # assessment is closed, and where it is still open), but we'll probably
-      # never need it...
-      Answer
-        .select('question_id')
-        .joins(:submission)
-        .where(question: all)
-        .where(submissions: { assessment: assessment })
-        .where.not(submissions: { submitted_at: nil })
-        .group('question_id')
-        .having('count(answers.id) > ?', Rails.configuration.minimum_granularity)
-        .to_sql
-    end
+
     where("questions.id IN (#{subquery_for_conditional})")
   end
 
