@@ -1,4 +1,4 @@
-- child_questions.order(number: :asc).each do |question|
+- child_questions.order(number: :asc).with_minimum_response_counts_for(@assessment).each do |question|
   - if question.likert? || question.likert_na?
     = render 'assessments/employee_results/questions/overview/likert',
       question: question,

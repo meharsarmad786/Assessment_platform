@@ -103,4 +103,65 @@ RSpec.describe Question, type: :model do
       expect(tick_question.errors.full_messages.first).to eq('Tick can not be important')
     end
   end
+
+  describe 'with_minimum_response_counts_for(assessment)' do
+    context 'with minimum granularity set to something other than 0' do
+      let!(:original_minimum_granularity) { Rails.configuration.minimum_granularity }
+      around do |example|
+        Rails.configuration.minimum_granularity = 1
+        example.run
+        Rails.configuration.minimum_granularity = original_minimum_granularity
+      end
+
+      before do
+        # Answer twice for one question
+        2.times { create :answer, :likert }
+        Answer.update_all question_id: Question.first.id
+
+        # Answer once for another
+        answer = create :answer, :likert
+
+        # Make sure they're all part of the same assessment, and that
+        # the submissions are submitted
+        Submission.update_all(
+          assessment_id: Assessment.first.id,
+          submitted_at: Time.now
+        )
+
+        @assessment = Assessment.first
+        # Make sure the questions are all part of the employee survey
+        Section.update_all(survey_id: @assessment.employee_survey.id)
+
+        @visible_question = Question.first
+        @hidden_question = answer.question
+      end
+
+      context 'with an in progress assessment' do
+        it 'returns the right questions' do
+          result = Question.with_minimum_response_counts_for(@assessment)
+          expect(result).to include(@visible_question)
+          expect(result).to_not include(@hidden_question)
+        end
+      end
+
+      context 'with a completed assessment' do
+        before do
+          # *cough*
+          @assessment.transition_to! :setting_up
+          @assessment.transition_to! :self_assessment_launched
+          @assessment.transition_to! :self_assessment_closed
+          @assessment.transition_to! :employee_assessment_launched
+          @assessment.transition_to! :employee_assessment_closed
+          # Close the assessment
+          ProcessAssessmentWorker.new.perform(@assessment.id)
+        end
+
+        it 'returns the right questions' do
+          result = Question.with_minimum_response_counts_for(@assessment)
+          expect(result).to include(@visible_question)
+          expect(result).to_not include(@hidden_question)
+        end
+      end
+    end
+  end
 end

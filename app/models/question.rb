@@ -23,6 +23,34 @@ class Question < ApplicationRecord
   scope :not_required, -> { where(required: false) }
   scope :roots, -> { where(parent_question: nil) }
 
+  # Limit a set of questions to only ones that have been responded to by enough
+  # people in an assessment.
+  def self.with_minimum_response_counts_for(assessment)
+    conditional_clause = if assessment.in_state? :employee_assessment_processed
+      # Use aggregated answers
+      AggregatedAnswer
+        .where(assessment: assessment)
+        .where(question: all)
+        .having('sum(num_of_responses) > ?', Rails.configuration.minimum_granularity)
+        .group('question_id')
+        .select('question_id')
+        .to_sql
+    else
+      # Use submissions
+      Answer
+        .joins(:submission)
+        .where(question: all)
+        .where(submissions: { assessment: assessment })
+        .where.not(submissions: { submitted_at: nil })
+        .group('question_id')
+        .having('count(answers.id) > ?', Rails.configuration.minimum_granularity)
+        .select('question_id')
+        .to_sql
+    end
+
+    where("questions.id IN (#{conditional_clause})")
+  end
+
   def question_can_be_important
     return unless response_type == 'tick' && important == true
 
