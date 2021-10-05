@@ -24,7 +24,7 @@ RSpec.feature 'Adding action plan item', type: :feature, js: true do
     click_button 'Add to plan'
 
     # Fill in additional details
-    within '.modal-container' do
+    within '.modal' do
       select 'Low', from: 'severity'
       fill_in 'notes', with: notes
       click_button 'Add to plan'
@@ -33,7 +33,7 @@ RSpec.feature 'Adding action plan item', type: :feature, js: true do
     end
     # Check that the modal has been removed from the DOM and the
     # button has been disabled.
-    expect(page).not_to have_selector '.modal-container'
+    expect(page).not_to have_selector '.modal'
     expect(page).to have_button('Added to plan', disabled: true)
 
     # Visit the Action plan page
@@ -49,11 +49,11 @@ RSpec.feature 'Adding action plan item', type: :feature, js: true do
   context 'for a particular recommendation' do
     before do
       click_button 'Add to plan'
-      within '.modal-container' do
+      within '.modal' do
         click_button 'Add to plan'
         expect(page).to have_button('Added to plan', disabled: true)
       end
-      expect(page).not_to have_selector '.modal-container'
+      expect(page).not_to have_selector '.modal'
       expect(page).to have_button('Added to plan', disabled: true)
 
       visit "/assessments/#{assessment.id}/employee_results"
