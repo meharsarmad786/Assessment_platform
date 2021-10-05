@@ -7,13 +7,6 @@ class AggregatedAnswer < ApplicationRecord
   belongs_to :location, optional: true
   belongs_to :department, optional: true
 
-  def self.filterable_attributes
-    ([
-      :location_id,
-      :department_id,
-    ] + EmployeeAssessment::FILTERABLE_DEMOGRAPHICS).freeze
-  end
-
   def self.comments
     where.not(comments: nil)
       .pluck('comments')

@@ -1,4 +1,4 @@
-%div{ data: { controller: 'filters' } }
+%div
   .md:flex.justify-between
     %div
       %h1.title.text-base.md:text-3xl.mb-0.md:mb-2 Hey! Your Self Assessment is finished
@@ -7,11 +7,6 @@
     %div.my-2
       - if current_user.owner_of
         = link_to 'Manage viewers', viewers_path, class: 'button black capitalize text-xs lg:text-sm', aria: { label: 'Manage viewers' }
-      - if @representatives.any?
-        - if params[:locations].present?
-          = link_to 'Clear filters', assessment_self_assessment_results_path(@assessment.id), class: 'button black capitalize text-xs lg:text-sm mr-1'
-        = button_tag 'Filter results', data: {action: 'click->filters#toggleFilterModal' }, class: 'button black capitalize text-xs lg:text-sm', aria: { label: 'Filter results' }
-
 
   .my-4.md:my-6.results.bg-white.-mx-3.md:mx-0.md:px-8.md:py-4
     .flex.justify-between.p-4.md:p-0
@@ -21,5 +16,3 @@
 
     - @sections.each do |section|
       = render 'section', section: section
-
-    = render 'filter_modal'
