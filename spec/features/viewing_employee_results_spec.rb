@@ -295,7 +295,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
           end
 
           it 'can view the recommended for a question', js: true do
-            expect(page).to have_content 'Your employees are finished'
+            expect(page).to have_content 'Your staff are finished'
             find("#expand-section-#{section_number}-question-scores").click
             find("#expand-#{employee_answer.question.id}").click
             expect(page).to have_content recommendation_1.title
@@ -314,7 +314,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
           end
 
           it 'can only view the recommendations not the resources', js: true do
-            expect(page).to have_content 'Your employees are finished'
+            expect(page).to have_content 'Your staff are finished'
             find("#expand-section-#{section_number}-question-scores").click
             find("#expand-#{employee_answer.question.id}").click
             expect(page).to have_content recommendation_1.title

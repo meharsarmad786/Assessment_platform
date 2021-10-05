@@ -25,7 +25,7 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
       click_button 'Add to plan'
       expect(page).not_to have_text 'Add to plan'
       expect(page).to have_text 'Added to plan'
-      click_link 'Action Plan'
+      click_link 'Action plan'
       expect(page).to have_content recommendation.title
     end
 
@@ -49,7 +49,7 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
   context 'with an already existing action plan item', js: true do
     let!(:action_plan_item) { create :action_plan_item, organisation: organisation }
     before do
-      click_link 'Action Plan'
+      click_link 'Action plan'
     end
 
     it 'can be successfully deleted from the action plan page' do

@@ -1,6 +1,6 @@
 = render 'dashboard/utility/card_container' do
-  %h2.title.text-xl.xl:text-2xl Here are your employee results
-  %p.mb-8.leading-5.text-sm.md:text-base Your employee assessment results are ready to view.
+  %h2.title.text-xl.xl:text-2xl= "Here are your #{employee_name_for(@organisation)} results"
+  %p.mb-8.leading-5.text-sm.md:text-base= "Your #{employee_name_for(@organisation)} assessment results are ready to view."
   - @employee_assessments_sections.each do |section|
     .border-dotted.border-b-2.flex.justify-between
       %p.font-semibold.py-1.md:py-2.flex-grow.pr-2.text-xs.md:text-sm.lg:text-base.leading-tight #{section.number}. #{section.title}
