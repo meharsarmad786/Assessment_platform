@@ -243,12 +243,11 @@ en:
       matches_assignment_at_birth: My gender identity matches the sex I was assigned at birth
       non_binary:
         v1: Gender non-binary or gender non-conforming
-        v2: Non-binary
+        v2: Non-binary / gender variant
       none: I do not identify as having a gender
       prefer_not_to_say: I'd prefer not to say
       trans_man: Trans-man
       trans_woman: Trans-woman
-      variant_identity: Another gender variant identity
       woman: Woman
     # Used on tooltips for flagged questions e.g.
     # 50% of x
@@ -301,7 +300,6 @@ en:
         v1: LGBQ+
         v2: LGBQ+ (Lesbian, Gay, Bisexual, Queer, Pansexual, Asexual+)
       none: I don’t identify as having an orientation
-      not_listed: Another orientation that’s not listed here
       prefer_not_to_say: I'd prefer not to say
     disability_declared:
       'no': 'No'
