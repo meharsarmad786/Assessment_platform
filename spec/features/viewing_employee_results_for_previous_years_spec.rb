@@ -228,14 +228,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
         expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-100-100')
       end
 
-      # No religion answered 50:50 both years. HEADS UP this is a brittle test
-      # because we have no guarantees that 'No religion' will be the
-      # demographic picked to display out of all the 50:50 demographics for
-      # 2021. If this test is failing, you should update DemographicsData so
-      # that it provides a stable ordering over demographics. I'm not doing
-      # this right now because we're about to modify the way we do sorting
-      # (for groups) so it'll have to be fixed twice... Plus it'll be easier
-      # to fix when we do Ruby sorting.
+      # LGBQ+ answered 50:50 both years
       within '.test-comparison-bar-index-0-sexuality-lgbq' do
         expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
       end
