@@ -5,12 +5,10 @@ class EmployeeAssessment < Result
   }, _prefix: true
   enum gender: {
     man: 0, woman: 1, trans_man: 2, trans_woman: 3, non_binary: 4,
-    prefer_not_to_say: 5, matches_assignment_at_birth: 6, variant_identity: 7,
-    none: 8
+    prefer_not_to_say: 5, matches_assignment_at_birth: 6, none: 8
   }, _prefix: true
   enum sexuality: {
-    lgbq: 0, heterosexual: 1, prefer_not_to_say: 2,
-    not_listed: 3, none: 4
+    lgbq: 0, heterosexual: 1, prefer_not_to_say: 2, none: 4
   }, _prefix: true
   enum religion: {
     none: 0, muslim: 1, hindu: 2, buddhist: 3, christian: 4, jewish: 5,
@@ -145,11 +143,11 @@ class EmployeeAssessment < Result
           :not_listed, :none, :prefer_not_to_say
         ],
         gender: [
-          :matches_assignment_at_birth, :non_binary, :variant_identity,
+          :matches_assignment_at_birth, :non_binary,
           :none, :prefer_not_to_say
         ],
         sexuality: [
-          :heterosexual, :lgbq, :not_listed, :none, :prefer_not_to_say
+          :heterosexual, :lgbq, :none, :prefer_not_to_say
         ],
         ethnic_group: [
           :other_arab, :asian_or_asian_british,

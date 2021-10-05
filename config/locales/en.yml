@@ -81,13 +81,9 @@ en:
             trans_man: Trans men
             trans_woman: Trans women
           gender:
-            non_binary: Non-binary
-            variant_identity: Gender variant identity
-            # Group
-            variant_identities: Gender Variant Identities
+            non_binary: Non-binary / gender variant
           sexuality:
             lgbq: LGBQ+
-            lgbq_all: LGBQ+
             heterosexual: Heterosexual
             not_listed: Sexuality not listed
           religion:

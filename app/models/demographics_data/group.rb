@@ -32,16 +32,6 @@ class DemographicsData
         contains: ['yes', 'additional_needs', 'both']
       },
       {
-        # TODO: Awaiting a final label for this as this
-        # clashes with the non-grouped label.
-        #
-        # Don't leave it as LGBQ if you also have a non-group called LGBQ,
-        # otherwise it's harder to test because you get id/class clashes
-        label: 'lgbq_all',
-        demographic: 'sexuality',
-        contains: ['lgbq', 'not_listed']
-      },
-      {
         label: 'parents_and_carers',
         demographic: 'parental_status',
         contains: ['carer', 'parent', 'parent_or_guardian', 'guardian']
