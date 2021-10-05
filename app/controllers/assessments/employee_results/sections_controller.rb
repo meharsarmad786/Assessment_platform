@@ -2,7 +2,7 @@
 module Assessments
   module EmployeeResults
     class SectionsController < BaseController
-      before_action :load_section, :load_aggregated_answers, :filter_answers
+      before_action :load_section
 
       def show
         @important_questions = ImportantQuestions.new @assessment
@@ -11,10 +11,6 @@ module Assessments
       end
 
       private
-
-      def load_aggregated_answers
-        @aggregated_answers = @assessment.aggregated_answers
-      end
 
       def load_section
         @section = Section.find params[:id]

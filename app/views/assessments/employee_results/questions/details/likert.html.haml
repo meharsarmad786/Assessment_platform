@@ -1,6 +1,0 @@
-= turbo_frame_tag "question-show-#{@question.id}" do
-  -# TODO: I think comparison belongs in its own controller action
-  - if @comparison
-    = render 'assessments/employee_results/likert_question_details/two_assessments', question: @question
-  - else
-    = render 'assessments/employee_results/likert_question_details/single_assessment', question: @question

@@ -24,7 +24,7 @@ module Assessments
               ) AS on_action_plan
             SQL
 
-          render 'assessments/employee_results/questions/details/likert', layout: false
+          render 'assessments/employee_results/questions/details/likert/two_assessments', layout: false
         end
 
         private
