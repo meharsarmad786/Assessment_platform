@@ -11,7 +11,7 @@ module Assessments
           @organisation = current_user.owner_of || current_user.viewable_organisation
 
           unless @organisation
-            flash[:alert] = 'You must be signed in as the owner of an organisation in order to view assessment results'
+            flash[:alert] = 'You must be signed in as the owner or viewer of an organisation in order to view assessment results'
             redirect_to root_path
           end
         end

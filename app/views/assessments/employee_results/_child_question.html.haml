@@ -3,7 +3,7 @@
     = render 'assessments/employee_results/questions/overview/likert',
       question: question,
       section: @section,
-      comparison: @comparison
+      comparison: local_assigns[:comparison]
   - if question.tick?
     = render 'assessments/employee_results/questions/overview/tick',
       question: question,

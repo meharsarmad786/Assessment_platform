@@ -24,7 +24,7 @@
 
 
   .hidden{ data: { target: 'results.details' }}
-    - if @comparison
+    - if local_assigns[:comparison]
       %turbo-frame{ id: "section_responses", src: assessment_comparisons_section_path(@assessment, section), loading: 'lazy' }
         = render 'assessments/employee_results/fetching_results'
     - else

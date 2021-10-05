@@ -22,7 +22,7 @@
         = render 'assessments/shared/previous_assessments_dropdown', path_helper: :assessment_employee_results_path
 
       - @sections.each do |section|
-        = render 'assessments/employee_results/section', section: section
+        = render 'assessments/employee_results/section', section: section, comparison: @comparison
 
   - if @left_demographics && @right_demographics
     .modal-container.hidden{ data: { target: 'filters.filterModal' } }

@@ -64,9 +64,7 @@ Rails.application.routes.draw do
         resources :sections, module: 'employee_results', only: [:show] do
           member do
             resource :bar, module: 'sections', only: :show, as: 'section_bar' do
-              collection do
-                get :preview
-              end
+              collection { get :preview }
             end
           end
         end

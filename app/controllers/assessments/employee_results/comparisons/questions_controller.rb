@@ -13,7 +13,7 @@ module Assessments
           # Copy-pasted from main questions controller
           @recommendations = @question
             .recommendations
-            .where('position < 4')
+            .order(position: :asc)
             .select(<<~SQL.squish)
               *,
               (
@@ -23,14 +23,9 @@ module Assessments
                 AND recommendation_id = recommendations.id
               ) AS on_action_plan
             SQL
+            .limit(3)
 
           render 'assessments/employee_results/questions/details/likert/two_assessments', layout: false
-        end
-
-        private
-
-        # Borrowed from non-comparison questions controller
-        def find_question!
         end
       end
     end
