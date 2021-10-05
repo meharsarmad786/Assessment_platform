@@ -19,31 +19,33 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
     find("#expand-#{employee_answer.question.id}").click
   end
 
-  it 'can be done from the employee results page' do
-    # Open the modal
-    click_button 'Add to plan'
-
-    # Fill in additional details
-    within '.modal' do
-      select 'Low', from: 'severity'
-      fill_in 'notes', with: notes
+  context 'creating and adding an action plan item to the list' do
+    it 'can be done from the employee results page' do
+      # Open the modal
       click_button 'Add to plan'
-      expect(page).not_to have_button 'Add to plan'
+
+      # Fill in additional details
+      within '.modal' do
+        select 'Low', from: 'severity'
+        fill_in 'notes', with: notes
+        click_button 'Add to plan'
+        expect(page).not_to have_button 'Add to plan'
+        expect(page).to have_button('Added to plan', disabled: true)
+      end
+      # Check that the modal has been removed from the DOM and the
+      # button has been disabled.
+      expect(page).not_to have_selector '.modal'
       expect(page).to have_button('Added to plan', disabled: true)
+
+      # Visit the Action plan page
+      click_link 'Action plan'
+      find('.summary-arrow').click
+
+      # Check for the new
+      expect(page).to have_content recommendation.title
+      expect(page).to have_content 'Low'
+      expect(page).to have_content notes
     end
-    # Check that the modal has been removed from the DOM and the
-    # button has been disabled.
-    expect(page).not_to have_selector '.modal'
-    expect(page).to have_button('Added to plan', disabled: true)
-
-    # Visit the Action plan page
-    click_link 'Action plan'
-    find('.summary-arrow').click
-
-    # Check for the new
-    expect(page).to have_content recommendation.title
-    expect(page).to have_content 'Low'
-    expect(page).to have_content notes
   end
 
   context 'for a particular recommendation' do
