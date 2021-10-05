@@ -14,10 +14,14 @@ class AggregatedAnswer < ApplicationRecord
     ] + EmployeeAssessment::FILTERABLE_DEMOGRAPHICS).freeze
   end
 
+  def self.comments
+    where.not(comments: nil)
+      .pluck('comments')
+      .flatten
+  end
+
   def self.comments_for(question)
     where(question: question)
-      .where.not(comments: nil)
-      .pluck("comments")
-      .flatten
+      .comments
   end
 end

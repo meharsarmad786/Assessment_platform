@@ -5,7 +5,6 @@ require 'sidekiq/web'
 Sidekiq::Web.disable(:sessions)
 
 Rails.application.routes.draw do
-  # For details on the DSL available within this file, see https://guides.rubyonrails.org/routing.html
   resources :self_assessments, only: [:new, :create] do
     resources :sections, only: [:show], param: :number, module: 'representatives'
     resources :answers, only: [:create], module: 'representatives'
@@ -52,10 +51,29 @@ Rails.application.routes.draw do
     resources :representatives, only: [:new, :create], module: 'assessments'
     resources :employee_results, only: :index, module: 'assessments' do
       collection do
-        get 'section/:section_id', to: 'employee_results#section', as: :section
+        namespace 'comparisons', module: 'employee_results/comparisons' do
+          resources :sections, only: [:show]
+          resources :questions, only: [:show]
+        end
 
-        get 'comparisons', to: 'employee_results/comparisons#index', as: :comparison
-        get 'comparisons/section/:section_id', to: 'employee_results/comparisons#section', as: :section_comparison
+        get 'comparisons', to: 'employee_results/comparisons/assessments#show', as: :comparison
+
+        # We're pretty nastily nested here (Rails recommends no more than 3
+        # deep). We could unpeel it into individual routes, if this gets
+        # confusing.
+        resources :sections, module: 'employee_results', only: [:show] do
+          member do
+            resource :bar, module: 'sections', only: :show, as: 'section_bar' do
+              collection { get :preview }
+            end
+          end
+        end
+
+        resources :questions, module: 'employee_results', only: [:show] do
+          member do
+            resource :bar, only: :show, module: 'questions', as: 'question_bar'
+          end
+        end
       end
     end
     resources :self_assessment_results, only: :index, module: 'assessments'
