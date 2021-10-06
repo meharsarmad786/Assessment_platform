@@ -38,12 +38,6 @@ module Assessments
           redirect_to root_path
         end
       end
-
-      # For old-school filtering
-      def total
-        # Sum number of responses
-        @aggregated_answers.sum('num_of_responses')
-      end
     end
   end
 end
