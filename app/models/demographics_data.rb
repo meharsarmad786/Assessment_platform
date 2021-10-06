@@ -34,6 +34,7 @@ class DemographicsData
     @assessment = assessment
     @question = question
     demographics = filters.present? ? filters : EmployeeAssessment::ALL_DEMOGRAPHICS
+    grouping_sets = filters.present? ? filtered_groupings(demographics) : default_groupings
 
     return self unless aggregated_answers_present?(assessment, question)
     query = <<-SQL.squish
@@ -56,7 +57,7 @@ class DemographicsData
           WHERE question_id = #{question.id}
           AND assessment_id = #{assessment.id}
         GROUP BY
-        GROUPING SETS (#{groupings_of(demographics)}))
+        GROUPING SETS (#{grouping_sets}))
         SELECT *,
           (1.0 * COALESCE(negative, 0)) / total AS percent_negative,
           (1.0 * COALESCE(positive, 0)) / total AS percent_positive,
@@ -125,7 +126,12 @@ class DemographicsData
 
   private
 
-  def groupings_of(attributes)
-    attributes.map { |a| "(#{a})" }.join(',')
+  def default_groupings
+    demographics = EmployeeAssessment::ALL_DEMOGRAPHICS
+    demographics.map { |demographic| "(#{demographic})" }.join(',')
+  end
+
+  def filtered_groupings(filtered_demographics)
+    '(' + filtered_demographics.join(',') + ')'
   end
 end
