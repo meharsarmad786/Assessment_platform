@@ -11,13 +11,6 @@ RSpec.describe 'Viewing employee results', type: :feature do
   let(:organisation) { create(:organisation, :complete_with_info) }
   let(:user) { organisation.owner }
 
-  # Add some locations for filtering later.
-  let!(:location1) { create(:location, name: 'London', assessment: assessment) }
-  let!(:location2) { create(:location, assessment: assessment) }
-  # And departments
-  let!(:department1) { create(:department, name: 'Sales', assessment: assessment) }
-  let!(:department2) { create(:department, assessment: assessment) }
-
   before do
     # Tie the assessment to the right surveys
     assessment.representative_survey = answer.question.section.survey
@@ -482,14 +475,10 @@ RSpec.describe 'Viewing employee results', type: :feature do
       employee_answer4.answer_value.update!(chosen_option: :strongly_disagree)
       employee_answer3.submission.update!(
         assessment: assessment,
-        location_id: location1.id,
-        department_id: department1.id,
         submitted_at: Time.now
       )
       employee_answer4.submission.update!(
         assessment: assessment,
-        location_id: location2.id,
-        department_id: department2.id,
         submitted_at: Time.now
       )
       # Set the employee genders
@@ -537,14 +526,10 @@ RSpec.describe 'Viewing employee results', type: :feature do
         employee_answer4.answer_value.update!(chosen_option: :strongly_agree)
         employee_answer3.submission.update!(
           assessment: assessment,
-          location_id: location1.id,
-          department_id: department1.id,
           submitted_at: Time.now
         )
         employee_answer4.submission.update!(
           assessment: assessment,
-          location_id: location2.id,
-          department_id: department2.id,
           submitted_at: Time.now
         )
         # Set the employee genders
@@ -592,14 +577,10 @@ RSpec.describe 'Viewing employee results', type: :feature do
         employee_answer4.answer_value.update!(chosen_option: :strongly_agree)
         employee_answer3.submission.update!(
           assessment: assessment,
-          location_id: location1.id,
-          department_id: department1.id,
           submitted_at: Time.now
         )
         employee_answer4.submission.update!(
           assessment: assessment,
-          location_id: location2.id,
-          department_id: department2.id,
           submitted_at: Time.now
         )
         employee_answer3.submission.result.update!({
@@ -624,14 +605,10 @@ RSpec.describe 'Viewing employee results', type: :feature do
       answer3.question.update!(section_id: answer.question.section.id)
       answer.submission.update!(
         assessment: assessment,
-        location_id: location1.id,
-        department_id: department1.id,
         submitted_at: Time.now
       )
       answer3.submission.update!(
         assessment: assessment,
-        location_id: location2.id,
-        department_id: department2.id,
         submitted_at: Time.now
       )
     end
@@ -651,7 +628,6 @@ RSpec.describe 'Viewing employee results', type: :feature do
         employee_answer3.answer_value.update!(chosen_option: :strongly_agree)
         employee_answer3.submission.update!(
           assessment: assessment,
-          location_id: location1.id,
           submitted_at: Time.now
         )
 
@@ -688,8 +664,6 @@ RSpec.describe 'Viewing employee results', type: :feature do
         answer.answer_value.update!(chosen_option: :strongly_agree)
         answer.submission.update!(
           assessment: assessment,
-          location_id: location1.id,
-          department_id: department1.id,
           submitted_at: Time.now
         )
 
@@ -716,8 +690,6 @@ RSpec.describe 'Viewing employee results', type: :feature do
         answer.answer_value.update!(chosen_option: :strongly_disagree)
         answer.submission.update!(
           assessment: assessment,
-          location_id: location1.id,
-          department_id: department1.id,
           submitted_at: Time.now
         )
 
