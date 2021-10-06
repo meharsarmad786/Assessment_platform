@@ -8,13 +8,13 @@
   %ul.checkbox-tags.my-3.px-6.lg:px-8
     %li
       = check_box_tag "#{partial_id}__all", [], true, data: { target: 'demographics.all', action: 'change->demographics#resetFilters' }
-      = label_tag "#{partial_id}__all", :all, class: 'mr-3 my-1'
+      = label_tag "#{partial_id}__all", 'All', class: 'mr-3 my-1'
     %li
       = check_box_tag "#{partial_id}__gender", 'gender', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }
-      = label_tag "#{partial_id}__gender", :gender, class: 'mr-3 my-1'
+      = label_tag "#{partial_id}__gender", 'Gender', class: 'mr-3 my-1'
     %li
       = check_box_tag "#{partial_id}__sexuality", 'sexuality', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }
-      = label_tag "#{partial_id}__sexuality", :sexuality, class: 'mr-3 my-1'
+      = label_tag "#{partial_id}__sexuality", 'Sexuality', class: 'mr-3 my-1'
     %li
       = check_box_tag "#{partial_id}__ethnic_group", 'ethnic_group', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }
       = label_tag "#{partial_id}__ethnic_group", 'Race / Ethnicity', class: 'mr-3 my-1'
