@@ -9,12 +9,13 @@ class ActionPlanItem < ApplicationRecord
   enum category: Recommendation.categories
   enum severity: { low: 0, medium: 1, high: 2 }
 
-  def self.create_from_recommendation!(rec, org)
+  def self.create_from_recommendation!(rec, org, plan_item_params)
     ap_item_attributes = {
       title: rec.title,
       description: rec.body,
+      notes: plan_item_params[:notes],
       category: rec.category,
-      severity: severities[:medium],
+      severity: plan_item_params[:severity],
       organisation: org,
       recommendation: rec
     }

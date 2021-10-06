@@ -2,7 +2,7 @@
 module Assessments
   module EmployeeResults
     class SectionsController < BaseController
-      before_action :load_section
+      before_action :load_section, :load_aggregated_answers
 
       def show
         @important_questions = ImportantQuestions.new @assessment
@@ -11,6 +11,15 @@ module Assessments
       end
 
       private
+
+      # The _only_ reason the sections controller needs aggregated answers is
+      # so that it can decide whether some child questions should not be
+      # shown due to fewer than 6 results. This is pretty painful...
+      def load_aggregated_answers
+        @aggregated_answers = @assessment.aggregated_answers
+          .joins(:question)
+          .where(questions: { section_id: @section })
+      end
 
       def load_section
         @section = Section.find params[:id]

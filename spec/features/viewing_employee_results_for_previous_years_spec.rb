@@ -81,7 +81,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
   let(:demographic_c) do
     {
       sex: 1,
-      gender: 7,
+      gender: 4,
       sexuality: 0,
       religion: 0,
       parental_status: 3,
@@ -94,7 +94,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
   let(:demographic_d) do
     {
       sex: 3,
-      gender: 7,
+      gender: 4,
       sexuality: 0,
       religion: 0,
       parental_status: 3,

@@ -4,19 +4,32 @@
 
     .xl:grid.grid-flow-row.grid-rows-none.grid-cols-3.gap-4
       - recommendations.each do |rec|
-        .bg-grey-main-bg.p-4.rounded-lg
-          .flex.justify-end
-            = render 'assessments/employee_results/category_tag', category: rec.category
-          .text-2xl.font-semibold.my-2.border-l-8.pl-2{ class: category_border_colour(rec.category) }
-            = rec.title
-          .relative
-            .absolute.h-16.w-full.bottom-0.left-0.bg-gradient-to-t.from-white.to-transparent.rounded-lg
-            .bg-white.font-extralight.max-h-64.xl:h-64.py-4.pl-4.pr-2.rounded-lg.shadow.flex.items-stretch
-              -# Extra container so scrollback is within rounded corners
-              .overflow-auto
-                .mb-8{ 'data-controller': 'richtext' }
-                  = rec.body
-          - if rec.on_action_plan
-            .w-full.button.green.cursor-default.text-base.text-center.mt-3{ disabled: true } Added to plan
-          - else
-            %button.w-full.button.black.text-base.mt-3{ data: { controller: "action-plan-item", action: 'click->action-plan-item#create',  target: 'action-plan-item.button', "action-plan-item-recommendation-id-value": rec.id, 'action-plan-item-create-path-value': action_plan_items_path } } Add to plan
+        %div{
+          data: {
+            controller: 'action-plan-item',
+            'action-plan-item-recommendation-id-value': rec.id,
+            'action-plan-item-create-path-value': action_plan_items_path
+            }
+          }
+          .bg-grey-main-bg.p-4.rounded-lg
+            .flex.justify-end
+              = render 'assessments/employee_results/category_tag', category: rec.category
+            .text-2xl.font-semibold.my-2.border-l-8.pl-2{ class: category_border_colour(rec.category) }
+              = rec.title
+            .relative
+              .absolute.h-16.w-full.bottom-0.left-0.bg-gradient-to-t.from-white.to-transparent.rounded-lg
+              .bg-white.font-extralight.max-h-64.xl:h-64.py-4.pl-4.pr-2.rounded-lg.shadow.flex.items-stretch
+                -# Extra container so scrollback is within rounded corners
+                .overflow-auto
+                  .mb-8{ 'data-controller': 'richtext' }
+                    = rec.body
+            - if rec.on_action_plan
+              .w-full.button.green.cursor-default.text-base.text-center.mt-3{ disabled: true } Added to plan
+            - else
+              %button.w-full.button.black.text-base.mt-3{
+                data: {
+                  action: 'click->action-plan-item#toggleModal',
+                  target: 'action-plan-item.openModal'
+                }
+              } Add to plan
+          = render 'assessments/employee_results/add_action_plan_item_modal', rec: rec
