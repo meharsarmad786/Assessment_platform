@@ -29,7 +29,7 @@ export default class extends Controller {
     const selected = [];
     this.filterTargets.forEach((filter) => {
       if (filter.checked) {
-        selected.push(filter.id);
+        selected.push(filter.value);
       }
     });
     return selected;
