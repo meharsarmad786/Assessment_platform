@@ -6,11 +6,6 @@ class DemographicsData
     # Group configuration
     GROUPS = [
       {
-        label: 'variant_identities',
-        demographic: 'gender',
-        contains: ['non_binary', 'variant_identity']
-      },
-      {
         label: 'marginalised',
         demographic: 'ethnic_group',
         contains: [
@@ -30,16 +25,6 @@ class DemographicsData
         label: 'disabled_or_additional_needs',
         demographic: 'disability',
         contains: ['yes', 'additional_needs', 'both']
-      },
-      {
-        # TODO: Awaiting a final label for this as this
-        # clashes with the non-grouped label.
-        #
-        # Don't leave it as LGBQ if you also have a non-group called LGBQ,
-        # otherwise it's harder to test because you get id/class clashes
-        label: 'lgbq_all',
-        demographic: 'sexuality',
-        contains: ['lgbq', 'not_listed']
       },
       {
         label: 'parents_and_carers',
