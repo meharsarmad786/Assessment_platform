@@ -29,19 +29,11 @@ class Assessments::EmployeeResultsController < ApplicationController
 
     @important_questions = ImportantQuestions.new @assessment
 
-    # Can this go as well?
-    # Check for Location filters when fetching self-assessments
-    filters = { assessment_id: @assessment.id }
-    if params['location_id'].present?
-      filters[:location_id] = params['location_id']
-    end
-
     # Fetch SelfAssessmentOverview
     self_assessments = @assessment
       .self_assessments
       .submitted
       .includes(:submission)
-      .where(submissions: filters)
 
     @self_assessment_overview = SelfAssessmentOverview.new(
       self_assessments, @assessment
