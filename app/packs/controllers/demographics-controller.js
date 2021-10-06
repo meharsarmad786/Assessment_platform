@@ -5,11 +5,17 @@ export default class extends Controller {
   static targets = ['filter', 'dataContainer', 'all'];
   static values = { url: String };
 
-  async applyFilter() {
+  async applyFilter(e) {
     this.handleAllOption();
+    // TODO:
+    // Need to sort out the groupings and labels for multiple filters.
+    // before this can work with multiple.
+    // For now restrict the filters to just one at a time.
+    this.handleFilters(e);
+    const selectedFilters = this.selectedFilters();
 
     const requestBody = new Blob(
-      [JSON.stringify({ filters: this.selectedFilters() }, null, 2)],
+      [JSON.stringify({ filters: selectedFilters }, null, 2)],
       { type : 'application/json' }
     );
 
@@ -57,6 +63,17 @@ export default class extends Controller {
       }
     });
     return selected;
+  }
+
+  // Until multiple filters are working, uncheck all others
+  handleFilters(e) {
+    if (this.filterTargets.length > 0) {
+      this.filterTargets.forEach((filter) => {
+        if (e.target !== filter) {
+          filter.checked = false;
+        }
+      });
+    }
   }
 
   // Keep the all option selected if there are no filters applied.
