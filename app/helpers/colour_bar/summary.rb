@@ -9,8 +9,7 @@ class ColourBar::Summary
   # Takes a section and sets @agg_answers_and_questions and
   # returns the ColourBar instance.
   def for_section(section)
-    @agg_answers_and_questions = @aggregated_answers
-      .joins(:question)
+    @agg_answers_and_questions = @agg_answers_and_questions
       .where(questions: { section_id: section.id })
     self
   end
@@ -19,8 +18,7 @@ class ColourBar::Summary
   # Takes a question and sets @agg_answers_and_questions and
   # returns the ColourBar instance.
   def for_question(question)
-    @agg_answers_and_questions = @aggregated_answers
-      .joins(:question)
+    @agg_answers_and_questions = @agg_answers_and_questions
       .where(question_id: question.id)
     self
   end
@@ -31,8 +29,7 @@ class ColourBar::Summary
   # Takes a collection of and sets @agg_answers_and_questions
   # and returns the ColourBar instance.
   def for_questions(questions)
-    @agg_answers_and_questions = @aggregated_answers
-      .joins(:question)
+    @agg_answers_and_questions = @agg_answers_and_questions
       .where(question_id: questions)
     self
   end
@@ -130,6 +127,9 @@ class ColourBar::Summary
   # I've tucked this down here to encourage the use of `.with_answers()`
   def initialize(aggregated_answers)
     @aggregated_answers = aggregated_answers
+      .joins(:question)
+    # Bit weird, but this gets further filtered by for_question etc.
+    @agg_answers_and_questions = @aggregated_answers
   end
 
   # Returns the number of responses for an array of response options,

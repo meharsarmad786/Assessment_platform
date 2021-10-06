@@ -1,0 +1,2 @@
+= turbo_frame_tag "preview-bar-section-#{@section.id}" do
+  = render 'dashboard/utility/score_bar', colour_bar: ColourBar::Summary.with_answers(@aggregated_answers)

@@ -3,10 +3,10 @@ class Question < ApplicationRecord
   has_one :survey, through: :section
   has_many :answers, dependent: :destroy
   has_many :aggregated_answers, dependent: :destroy
-  belongs_to :parent_question, class_name: "Question", optional: true
-  has_many :child_questions, class_name: "Question", foreign_key: "parent_question_id"
+  belongs_to :parent_question, class_name: 'Question', optional: true
+  has_many :child_questions, class_name: 'Question', foreign_key: 'parent_question_id'
   has_many :recommendations, dependent: :destroy
-  belongs_to :old_question, class_name: "Question", optional: true
+  belongs_to :old_question, class_name: 'Question', optional: true
 
   enum response_type: { likert: 0, progress: 1, tick: 2, likert_na: 3 }
   has_rich_text :why_important
@@ -15,13 +15,19 @@ class Question < ApplicationRecord
   validates_uniqueness_of :number, scope: [:section, :parent_question]
   validate :old_question_unique_in_this_survey
   validate :mapped_to_question_of_same_type
-
+  validate :question_can_be_important
   # Tickbox questions must have a set of options
   validates_presence_of :options, if: :tick?
 
   scope :required, -> { where(required: true) }
   scope :not_required, -> { where(required: false) }
   scope :roots, -> { where(parent_question: nil) }
+
+  def question_can_be_important
+    return unless response_type == 'tick' && important == true
+
+    errors.add(:tick, 'can not be important')
+  end
 
   # Check that the old_question has the same response type as the question.
   # Currently we only allow the mapping of likert questions to old likert or
@@ -44,7 +50,7 @@ class Question < ApplicationRecord
         .where.not(id: id)
         .any?
       if not_unique
-        errors.add(:old_question, "has already been associated with another question in this survey")
+        errors.add(:old_question, 'has already been associated with another question in this survey')
       end
     end
   end

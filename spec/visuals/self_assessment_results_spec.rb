@@ -60,5 +60,4 @@ RSpec.describe 'Self assessment results', :js, :visual, type: :feature do
 
     Percy.snapshot page, name: 'Viewing self assessment results'
   end
-
 end

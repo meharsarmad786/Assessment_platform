@@ -9,7 +9,18 @@ class ActionPlanItemsController < ApplicationController
   def create
     rec = Recommendation.find(params[:recommendation_id])
 
-    ActionPlanItem.create_from_recommendation!(rec, @organisation)
+    ActionPlanItem.create_from_recommendation!(rec, @organisation, plan_item_params)
+  end
+
+  def destroy
+    action_plan_item = @organisation.action_plan_items.find(params[:id])
+
+    if action_plan_item.destroy
+      flash[:notice] = 'Action plan item deleted.'
+    else
+      flash[:alert] = "Couldn't delete action plan item. #{action_plan_item.errors.full_messages.to_sentence}"
+    end
+    redirect_to action_plan_path
   end
 
   private
@@ -34,5 +45,9 @@ class ActionPlanItemsController < ApplicationController
       flash[:alert] = 'You must complete the assessment in order to view the action plan.'
       redirect_to root_path
     end
+  end
+
+  def plan_item_params
+    params.permit(:severity, :notes)
   end
 end

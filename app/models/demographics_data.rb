@@ -1,51 +1,6 @@
 # Filters out unwanted demographics and sorts the demographic data from worst performing to best.
 # Data is stored as a collection of DemographicsData::Rows
 class DemographicsData
-  # Wrapper around row of Demographic data.
-  class Row
-    attr_reader :data
-
-    def initialize(data)
-      @data = data
-    end
-
-    # Return this row's demographics as an object. You can use this to see
-    # if two rows represent the same demographics, for example.
-    # {"gender": "man", "parent_carer": "no"}
-    def as_demographic
-      return @as_demographic if @as_demographic
-
-      @as_demographic = @data.slice(*DEMOGRAPHIC_NAMES)
-    end
-
-    # Function to return the label of a row.
-    def label
-      key_name = label_key
-      key = key_name.pluralize
-      demographic = EmployeeAssessment.send(key)
-      demographic.key(@data[key_name])
-    end
-
-    def label_key
-      @data.keys.select { |key| DEMOGRAPHIC_NAMES.include?(key) }.first
-    end
-
-    def colour_bar_percentages
-      OpenStruct.new({
-        green: percentage(@data['percent_positive']),
-        red: percentage(@data['percent_negative']),
-        amber: percentage(@data['percent_neutral']),
-        grey: percentage(@data['percent_na'])
-      })
-    end
-
-    private
-
-    def percentage(big_decimal)
-      (big_decimal.to_f * 100).round
-    end
-  end
-
   DEMOGRAPHIC_NAMES = [
     'gender', 'religion', 'sex', 'ethnic_group', 'sexuality',
     'parental_status', 'disability', 'belief_in_equal_opportunities',
@@ -126,7 +81,6 @@ class DemographicsData
           (1.0 * (COALESCE(neutral,0)/2 + COALESCE(positive, 0))) / total AS top_percentage
 
         FROM absolute_values
-        ORDER BY top_percentage ASC, percent_neutral ASC
     SQL
     all_rows = ActiveRecord::Base.connection.exec_query(query)
       .map { |r| Row.new(r.compact_blank) }
@@ -138,17 +92,35 @@ class DemographicsData
       includes_key = row_data.keys.any? { |key| DEMOGRAPHIC_NAMES.include?(key) }
       includes_key && !in_ignore_list?(row)
     end
+
+    if assessment.employee_survey.v2_demographics?
+      # Calculate groupings if using V2 demographics
+      groups = Group.from_data @rows
+
+      # And place them in @rows.
+      @rows = (@rows + groups)
+    end
+
+    # Now sort them
+    @rows.sort!
+
+    # Now finally filter out any that are too small, do this after putting
+    # them all together for two reasons:
+    #
+    # 1. Groups can be composed of smaller demographics
+    # 2. Groups smaller than 6 still need to be removed
+    @rows = @rows.reject { |row| too_small?(row) }
   end
 
   def aggregated_answers_present?(assessment, question)
     AggregatedAnswer.where(assessment_id: assessment.id, question_id: question.id).present?
   end
 
-  def in_ignore_list?(row)
-    # if the total is below 6, the demographic group is not shown in results.
-    total_less_than_6 = row.data['total'] < Rails.configuration.minimum_granularity
-    return true if total_less_than_6
+  def too_small?(row)
+    row.total < Rails.configuration.minimum_granularity
+  end
 
+  def in_ignore_list?(row)
     # These demographic groups are ignored in results
     ignored_keys = ['disability_declared', 'identifies_disability_as', 'belief_in_equal_opportunities']
     ignore_this_keys = row.data.keys.any? { |key| ignored_keys.include?(key) }

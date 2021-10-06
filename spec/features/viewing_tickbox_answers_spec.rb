@@ -1,6 +1,6 @@
-require "rails_helper"
+require 'rails_helper'
 
-RSpec.describe "Viewing tickbox answers", js: true do
+RSpec.describe 'Viewing tickbox answers', js: true do
   let!(:self_assessment_answer) { create(:answer, :progress) }
   let!(:answer) { create(:answer, :tick) }
   let(:question) { answer.question }
@@ -10,7 +10,7 @@ RSpec.describe "Viewing tickbox answers", js: true do
   let!(:location1) { create(:location, assessment: assessment) }
   let!(:location2) { create(:location, assessment: assessment) }
   let!(:department1) { create(:department, assessment: assessment) }
-  let!(:department2) { create(:department, assessment: assessment, name: "Second department") }
+  let!(:department2) { create(:department, assessment: assessment, name: 'Second department') }
 
   before do
     # Pair the self assessment answers with the employee answers.
@@ -27,10 +27,10 @@ RSpec.describe "Viewing tickbox answers", js: true do
     assessment.transition_to! :employee_assessment_launched
 
     sign_in_and_otp organisation.owner
-    visit "/"
+    visit '/'
   end
 
-  it "works" do
+  it 'works' do
     close_assessment!
     visit "/assessments/#{assessment.id}/employee_results"
     find("#expand-section-#{question.section.number}-question-scores").click
@@ -46,23 +46,23 @@ RSpec.describe "Viewing tickbox answers", js: true do
     end
   end
 
-  context "if someone writes a comment with their answer" do
+  context 'if someone writes a comment with their answer' do
     before do
-      answer.update!(comment: "Hello!!")
+      answer.update!(comment: 'Hello!!')
       close_assessment!
       visit "/assessments/#{assessment.id}/employee_results"
       find("#expand-section-#{question.section.number}-question-scores").click
       find("#expand-#{question.id}").click
     end
 
-    it "result section displays that comment" do
-      expect(page).to have_text("Employee comments (1)")
+    it 'result section displays that comment' do
+      expect(page).to have_text('Employee comments (1)')
       find('.text-center', text: 'Employee comments (1)').click
-      expect(page).to have_content("Hello!!")
+      expect(page).to have_content('Hello!!')
     end
   end
 
-  context "if someone gives positive answers" do
+  context 'if someone gives positive answers' do
     let(:answer2) { create(:answer, :tick, question: question) }
 
     before do
@@ -75,11 +75,11 @@ RSpec.describe "Viewing tickbox answers", js: true do
       answer2.submission.update(assessment: assessment, submitted_at: Time.now)
     end
 
-    it "shows the percentage result" do
+    it 'shows the percentage result' do
       close_assessment!
       # This is the link title, not the copy. The copy is identical to the
       # self assessment widget.
-      click_link "View full employee results"
+      click_link 'View full employee results'
 
       find("#expand-section-#{question.section.number}-question-scores").click
       find("#expand-#{question.id}").click
@@ -89,7 +89,7 @@ RSpec.describe "Viewing tickbox answers", js: true do
       end
     end
 
-    context "if employee submissions have locations and departments" do
+    context 'if employee submissions have locations and departments' do
       before do
         answer.submission.update!(
           assessment: assessment,
@@ -107,10 +107,10 @@ RSpec.describe "Viewing tickbox answers", js: true do
         visit "/assessments/#{assessment.id}/employee_results"
       end
 
-      it "can filter the results by location" do
-        expect(page).to have_content "Filter Results"
-        expect(page).to_not have_link "Clear filters"
-        expect(page).to_not have_content "No results matching those filters."
+      it 'can filter the results by location' do
+        expect(page).to have_content 'Filter Results'
+        expect(page).to_not have_link 'Clear filters'
+        expect(page).to_not have_content 'No results matching those filters.'
         find("#expand-section-#{question.section.number}-question-scores").click
         find("#expand-#{question.id}").click
 
@@ -119,11 +119,11 @@ RSpec.describe "Viewing tickbox answers", js: true do
         end
 
         # Apply a filter.
-        click_button "Filter results"
-        click_button "Location"
+        click_button 'Filter results'
+        click_button 'Location'
         check location1.name
-        within(".modal") do
-          click_button "Filter results"
+        within('.modal') do
+          click_button 'Filter results'
         end
         find("#expand-section-#{question.section.number}-question-scores").click
         find("#expand-#{question.id}").click
@@ -133,10 +133,10 @@ RSpec.describe "Viewing tickbox answers", js: true do
         end
       end
 
-      it "can filter the results by department" do
-        expect(page).to have_content "Filter Results"
-        expect(page).to_not have_link "Clear filters"
-        expect(page).to_not have_content "No results matching those filters."
+      it 'can filter the results by department' do
+        expect(page).to have_content 'Filter Results'
+        expect(page).to_not have_link 'Clear filters'
+        expect(page).to_not have_content 'No results matching those filters.'
         find("#expand-section-#{question.section.number}-question-scores").click
         find("#expand-#{question.id}").click
 
@@ -145,11 +145,11 @@ RSpec.describe "Viewing tickbox answers", js: true do
         end
 
         # Apply a filter.
-        click_button "Filter results"
-        click_button "Department"
+        click_button 'Filter results'
+        click_button 'Department'
         check department1.name
-        within(".modal") do
-          click_button "Filter results"
+        within('.modal') do
+          click_button 'Filter results'
         end
         find("#expand-section-#{question.section.number}-question-scores").click
         find("#expand-#{question.id}").click

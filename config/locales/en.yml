@@ -81,16 +81,12 @@ en:
             trans_man: Trans men
             trans_woman: Trans women
           gender:
-            # Will be grouped eventually
-            non_binary: Non-binary
-            variant_identity: Gender variant identity
+            non_binary: Non-binary / gender variant
           sexuality:
-            # Not listed & LGBQ will be grouped eventually
             lgbq: LGBQ+
             heterosexual: Heterosexual
             not_listed: Sexuality not listed
           religion:
-            # Some of these may be grouped eventually
             none: No religion
             muslim: Muslim
             hindu: Hindu
@@ -99,46 +95,52 @@ en:
             jewish: Jewish
             other: Other religion
             sikh: Sikh
+            # Group
+            marginalised: Religiously marginalised groups
           parental_status:
-            # Some of these may be grouped eventually
             parent: Parents
             carer: Carers
             guardian: Guardians
             none: Not parents
             parent_or_guardian: Parents or guardians
             other: Other
-          # This question is changing to combine with additional needs, soon.
+            # Group
+            parents_and_carers: Parents and carers
           disability:
             'yes': Disabled
             'no': Not disabled nor add. needs
             additional_needs: Additional needs
             both: Both disabled & add. needs
+            # Group
+            disabled_or_additional_needs: Disabled or additional needs
           belief_in_equal_opportunities:
             'yes': 'Yes'
             'no': 'No'
           ethnic_group:
-            # When we have grouping, we can group these.
-            #white_british: White
-            #white_irish: White
-            #white_traveller: White
-            #white_other: White
-            #white_any: White
-            #mixed_white_and_black_caribbean: Mixed ethnicity
-            #mixed_white_and_black_african: Mixed ethnicity
-            #mixed_white_and_asian: Mixed ethnicity
-            #mixed_other: Mixed ethnicity
-            #asian_indian: Asian
-            #asian_pakistani: Asian
-            #asian_bangladeshi: Asian
-            #asian_chinese: Asian
-            #asian_other: Asian
-            #black_african: Black
-            #black_caribbean: Black
-            #black_other: Black
+            white_british: White British
+            white_irish: White Irish
+            white_traveller: White Traveller
+            white_other: White (Other)
+            white_any: White
+            mixed_white_and_black_caribbean: Mixed White and Black Carribean
+            mixed_white_and_black_african: Mixed White and Black African
+            mixed_white_and_asian: Mixed White and Asian
+            mixed_other: Mixed ethnicity
+            asian_indian: Asian Indian
+            asian_pakistani: Asian Pakistani
+            asian_bangladeshi: Asian Bangladeshi
+            asian_chinese: Asian Chinese
+            asian_other: Asian (Other)
+            black_african: Black African
+            black_caribbean: Black Carribean
+            black_other: Black (Other)
             other_arab: Arab
-            #asian_or_asian_british: Asian
-            #black_african_caribbean_or_black_british: Black
+            asian_or_asian_british: Asian
+            black_african_caribbean_or_black_british: Black
             indigenous: Indigenous
+
+            # Group
+            marginalised: All racially marginalised groups
           age:
             "16_19": 16 - 19
             "20_39": 20 - 29
@@ -241,12 +243,11 @@ en:
       matches_assignment_at_birth: My gender identity matches the sex I was assigned at birth
       non_binary:
         v1: Gender non-binary or gender non-conforming
-        v2: Non-binary
+        v2: Non-binary / gender variant
       none: I do not identify as having a gender
       prefer_not_to_say: I'd prefer not to say
       trans_man: Trans-man
       trans_woman: Trans-woman
-      variant_identity: Another gender variant identity
       woman: Woman
     # Used on tooltips for flagged questions e.g.
     # 50% of x
@@ -299,7 +300,6 @@ en:
         v1: LGBQ+
         v2: LGBQ+ (Lesbian, Gay, Bisexual, Queer, Pansexual, Asexual+)
       none: I don’t identify as having an orientation
-      not_listed: Another orientation that’s not listed here
       prefer_not_to_say: I'd prefer not to say
     disability_declared:
       'no': 'No'

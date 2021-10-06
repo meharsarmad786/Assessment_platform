@@ -22,19 +22,20 @@
     This is shown in a tooltip when the user hovers over the question mark
     near the question title.
 
-.field
-  = f.label :important, class: 'form-label' do
-    = f.check_box :important
-    Important
-    %p.text-xs.font-normal
-      - if f.object.survey.employee?
-        Important questions will be flagged in the results if a demographic
-        responds negatively.
-      - else
-        Important questions will be flagged in the results if a location
-        responds negatively.
+- unless f.object.tick?
+  .field
+    = f.label :important, class: 'form-label' do
+      = f.check_box :important
+      Important
+      %p.text-xs.font-normal
+        - if f.object.survey.employee?
+          Important questions will be flagged in the results if a demographic
+          responds negatively.
+        - else
+          Important questions will be flagged in the results if a location
+          responds negatively.
 
-- unless f.object.response_type == 'progress' || f.object.response_type == 'tick'
+- unless f.object.progress? || f.object.tick?
   .field
     = f.label :why_important, 'Why is this question important?', class: 'form-label'
     = f.rich_text_area :why_important, class: "form-field"
