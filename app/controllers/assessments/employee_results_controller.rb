@@ -40,6 +40,10 @@ class Assessments::EmployeeResultsController < ApplicationController
     )
   end
 
+  # PATCH /assessments/:assessment_id/employee_results/questions/:question_id/demographics
+  def demographics
+  end
+
   private
 
   def total

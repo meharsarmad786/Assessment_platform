@@ -1,0 +1,10 @@
+%div{ data: { target: 'demographics.dataContainer' } }
+  - if @comparison && question.old_question.present?
+    = render 'assessments/shared/results/demographics/two_assessments',
+      question: question,
+      labels: [@previous_assessment.created_at.year, @assessment.created_at.year],
+      sets: [DemographicsData.all(assessment: @previous_assessment, question: question.old_question), DemographicsData.all(assessment: @assessment, question: question)]
+  - else
+    = render 'assessments/shared/results/demographics/single_assessment',
+      question: question,
+      demographics: DemographicsData.all(assessment: @assessment, question: question)
