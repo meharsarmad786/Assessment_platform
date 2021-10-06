@@ -149,7 +149,8 @@ RSpec.describe Question, type: :model do
         end
 
         it 'returns the right questions' do
-          result = Question.with_minimum_response_counts_for(@assessment)
+          aggregated_answers = AggregatedAnswer.where(assessment: @assessment)
+          result = Question.with_minimum_response_counts_for(aggregated_answers)
           expect(result).to include(@visible_question)
           expect(result).to_not include(@hidden_question)
         end
