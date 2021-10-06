@@ -26,7 +26,7 @@
             .relative
               = render 'assessments/shared/results/demographics', question: @question
           .hidden{"data-tabs-target" => "panel"}
-            = render 'assessments/shared/results/all_demographics', question: @question, demographics: DemographicsData.all(assessment: @assessment, question: @question)
+            = render 'assessments/shared/results/all_demographics', question: @question, demographics: DemographicsData.all(@assessment, @question)
 
 
     -# Desktop
@@ -61,7 +61,7 @@
             .hidden{"data-tabs-target" => "panel"}
               = render 'assessments/shared/results/demographics', question: @question
             .hidden{"data-tabs-target" => "panel"}
-              = render 'assessments/shared/results/all_demographics', question: @question, demographics: DemographicsData.all(assessment: @assessment, question: @question)
+              = render 'assessments/shared/results/all_demographics', question: @question, demographics: DemographicsData.all(@assessment, @question)
 
     - if (@question.recommendations.none? && @question.has_recommended_resources?)
       .p-2.md:px-4.md:bg-white.md:mt-4
@@ -71,4 +71,3 @@
 
     - if @recommendations.any?
       = render 'assessments/employee_results/recommendations', recommendations: @recommendations
-

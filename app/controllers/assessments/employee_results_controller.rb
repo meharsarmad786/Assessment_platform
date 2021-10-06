@@ -40,8 +40,16 @@ class Assessments::EmployeeResultsController < ApplicationController
     )
   end
 
+  # Used for filtering the top 3/ bottom 3 demographics results - demographics-controller.js
   # PATCH /assessments/:assessment_id/employee_results/questions/:question_id/demographics
   def demographics
+    @question = Question.find(params[:question_id])
+    @section = @question.section
+    @aggregated_answers = AggregatedAnswer.where(assessment: @assessment, question: @section.questions)
+    @filters = params[:filters]
+    @demographics_data = DemographicsData.all(@assessment, @question, @filters)
+
+    render 'demographics_data', layout: false
   end
 
   private

@@ -11,8 +11,8 @@ class DemographicsData
   attr_reader :rows, :assessment
 
   # Intializes an instance of DemographicsData and returns the rows.
-  def self.all(assessment:, question:)
-    new(assessment, question)
+  def self.all(assessment, question, filters = [])
+    new(assessment, question, filters)
   end
 
   # Pass a demographic object, which you can get from another row by calling
@@ -29,10 +29,11 @@ class DemographicsData
   # NOTE: You probably wamt DemographicsData.all().
   # Builds an instance of DemographicsData by fetching and filtering all the
   # demographic data for an assessment and question.
-  def initialize(assessment, question)
+  def initialize(assessment, question, filters)
     @rows = []
     @assessment = assessment
     @question = question
+    demographics = filters.present? ? filters : default_demographics
 
     return self unless aggregated_answers_present?(assessment, question)
     query = <<-SQL.squish
@@ -49,30 +50,13 @@ class DemographicsData
           ELSE answer_value_chosen_option IN ('0'::jsonb, '1'::jsonb)
         END) AS positive,
         SUM(num_of_responses) FILTER (WHERE answer_value_chosen_option = '5'::jsonb) AS na,
-        SUM(num_of_responses) AS total,
-          gender,
-          religion,
-          sex,
-          ethnic_group,
-          sexuality,
-          parental_status,
-          disability,
-          belief_in_equal_opportunities,
-          disability_declared,
-          identifies_disability_as,
-          age,
-          single_parent,
-          pregnancy,
-          socio_economic_status
+        SUM(num_of_responses) AS total, #{demographics.join(",")}
         FROM aggregated_answers
         JOIN questions q ON aggregated_answers.question_id = q.id
           WHERE question_id = #{question.id}
           AND assessment_id = #{assessment.id}
         GROUP BY
-        GROUPING SETS (
-          (gender), (religion), (sex), (ethnic_group), (sexuality), (parental_status), (disability),
-          (belief_in_equal_opportunities), (disability_declared),
-          (identifies_disability_as), (age), (single_parent), (pregnancy), (socio_economic_status)))
+        GROUPING SETS (#{groupings_of(demographics)}))
         SELECT *,
           (1.0 * COALESCE(negative, 0)) / total AS percent_negative,
           (1.0 * COALESCE(positive, 0)) / total AS percent_positive,
@@ -137,5 +121,31 @@ class DemographicsData
     return true if ignore_this_keys_label
 
     false
+  end
+
+  private
+
+  # TODO: refactor to use EmployeeAssessment::ALL_DEMOGRAPHICS
+  def default_demographics
+    [
+      'gender',
+      'sex',
+      'ethnic_group',
+      'sexuality',
+      'religion',
+      'parental_status',
+      'disability',
+      'belief_in_equal_opportunities',
+      'disability_declared',
+      'identifies_disability_as',
+      'age',
+      'single_parent',
+      'pregnancy',
+      'socio_economic_status'
+    ]
+  end
+
+  def groupings_of(attributes)
+    attributes.map { |a| "(#{a})" }.join(',')
   end
 end

@@ -6,7 +6,7 @@ export default class extends Controller {
   static values = { url: String };
 
   async applyFilter() {
-    const blob = new Blob(
+    const requestBody = new Blob(
       [JSON.stringify({ filters: this.selected_filters() }, null, 2)],
       { type : 'application/json' }
     );
@@ -16,10 +16,13 @@ export default class extends Controller {
       headers: {
         "X-CSRF-Token": Rails.csrfToken()
       },
-      body: blob
+      body: requestBody
     });
 
-    console.log(response)
+    const html = await response.text();
+
+    const container = this.dataContainerTarget;
+    container.innerHTML = html;
   }
 
   selected_filters() {
