@@ -10,7 +10,16 @@ module ComparableDemographicDatum
     # Simulate our SQL ordering. Order by top_percentage unless they're
     # identical in which case order by percent_neutral
     if top_percentage == other.top_percentage
-      percent_neutral <=> other.percent_neutral
+      if percent_neutral == other.percent_neutral
+        # NOTE: This almost never happens but if the assessment has some
+        # weird data, we don't want to error.
+        return -1 if label.nil?
+        return 1 if other.label.nil?
+
+        label <=> other.label
+      else
+        percent_neutral <=> other.percent_neutral
+      end
     else
       top_percentage <=> other.top_percentage
     end
