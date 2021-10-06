@@ -24,7 +24,7 @@
               .p-6 There are no comments for this question.
           .hidden{"data-tabs-target" => "panel"}
             .relative
-              = render 'assessments/shared/results/demographics', question: @question, partial_id: 'single_assessment_mobile'
+              = render 'assessments/shared/results/demographics', question: @question, partial_id: "#{@question.id}_single_assessment_mobile"
           .hidden{"data-tabs-target" => "panel"}
             = render 'assessments/shared/results/all_demographics', question: @question, demographics: DemographicsData.all(@assessment, @question)
 
@@ -59,7 +59,7 @@
                 %li.cursor-pointer.p-2.flex.justify-center.test-all-demographics-tab-link{ class: "w-1/2", "data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
                   %a.text-center All demographics
             .hidden{"data-tabs-target" => "panel"}
-              = render 'assessments/shared/results/demographics', question: @question, partial_id: 'single_assessment_desktop'
+              = render 'assessments/shared/results/demographics', question: @question, partial_id: "#{@question.id}_single_assessment_desktop"
             .hidden{"data-tabs-target" => "panel"}
               = render 'assessments/shared/results/all_demographics', question: @question, demographics: DemographicsData.all(@assessment, @question)
 
