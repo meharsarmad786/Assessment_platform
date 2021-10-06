@@ -2,12 +2,14 @@ import { Controller } from 'stimulus';
 
 // Controls behaviour for demographics filters when viewing results.
 export default class extends Controller {
-  static targets = ['filter', 'dataContainer'];
+  static targets = ['filter', 'dataContainer', 'all'];
   static values = { url: String };
 
   async applyFilter() {
+    this.handleAllOption();
+
     const requestBody = new Blob(
-      [JSON.stringify({ filters: this.selected_filters() }, null, 2)],
+      [JSON.stringify({ filters: this.selectedFilters() }, null, 2)],
       { type : 'application/json' }
     );
 
@@ -25,7 +27,29 @@ export default class extends Controller {
     container.innerHTML = html;
   }
 
-  selected_filters() {
+  async resetFilters() {
+    this.unCheckFilters();
+
+    const requestBody = new Blob(
+      [JSON.stringify({ filters: [] }, null, 2)],
+      { type : 'application/json' }
+    );
+
+    const response = await fetch(this.urlValue, {
+      method: 'PATCH',
+      headers: {
+        "X-CSRF-Token": Rails.csrfToken()
+      },
+      body: requestBody
+    });
+
+    const html = await response.text();
+
+    const container = this.dataContainerTarget;
+    container.innerHTML = html;
+  }
+
+  selectedFilters() {
     const selected = [];
     this.filterTargets.forEach((filter) => {
       if (filter.checked) {
@@ -33,5 +57,18 @@ export default class extends Controller {
       }
     });
     return selected;
+  }
+
+  // Keep the all option selected if there are no filters applied.
+  handleAllOption() {
+    if (this.selectedFilters().length > 0) {
+      this.allTarget.checked = false;
+    } else {
+      this.allTarget.checked = true;
+    }
+  }
+
+  unCheckFilters() {
+    this.filterTargets.forEach((filter) => filter.checked = false);
   }
 }
