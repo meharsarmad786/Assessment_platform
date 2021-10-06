@@ -5,7 +5,9 @@ import { Controller } from "stimulus"
 // NOTE: If you are looking for the stimulus controller that expands action plan
 //       items on the action plan page, it's the action-plan-controller.js
 export default class extends Controller {
-  static targets = ['openModal', 'modal', 'notes', 'severity', 'submit'];
+  static targets = [
+    'openModal', 'modal', 'notes', 'severity', 'dueDate', 'submit'
+  ];
   static values = {
     recommendationId: String,
     createPath: String
@@ -22,7 +24,8 @@ export default class extends Controller {
     const params = {
       recommendation_id: this.recommendationIdValue,
       notes: this.notesTarget.value,
-      severity: this.severityTarget.value
+      severity: this.severityTarget.value,
+      due_date: this.dueDateTarget.value
     };
 
     // Modify button so that it is in the "pending" state
