@@ -33,7 +33,7 @@ class DemographicsData
     @rows = []
     @assessment = assessment
     @question = question
-    demographics = filters.present? ? filters : default_demographics
+    demographics = filters.present? ? filters : EmployeeAssessment::ALL_DEMOGRAPHICS
 
     return self unless aggregated_answers_present?(assessment, question)
     query = <<-SQL.squish
@@ -124,26 +124,6 @@ class DemographicsData
   end
 
   private
-
-  # TODO: refactor to use EmployeeAssessment::ALL_DEMOGRAPHICS
-  def default_demographics
-    [
-      'gender',
-      'sex',
-      'ethnic_group',
-      'sexuality',
-      'religion',
-      'parental_status',
-      'disability',
-      'belief_in_equal_opportunities',
-      'disability_declared',
-      'identifies_disability_as',
-      'age',
-      'single_parent',
-      'pregnancy',
-      'socio_economic_status'
-    ]
-  end
 
   def groupings_of(attributes)
     attributes.map { |a| "(#{a})" }.join(',')
