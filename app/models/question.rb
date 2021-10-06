@@ -23,6 +23,27 @@ class Question < ApplicationRecord
   scope :not_required, -> { where(required: false) }
   scope :roots, -> { where(parent_question: nil) }
 
+  # Limit a set of questions to only ones that have been responded to by enough
+  # people in an assessment.
+  #
+  # It's important to use aggregated answers here, not the assessment overall,
+  # because the answers may have been filtered, and in that situation we would
+  # also need to hide the child question.
+  def self.with_minimum_response_counts_for(aggregated_answers)
+    # Construct a string of SQL that acts as the conditional clause that we
+    # can use to filter the question relation we are acting upon
+    subquery_for_conditional =
+      # Use aggregated answers
+      aggregated_answers
+        .select('question_id')
+        .where(question: all)
+        .group('question_id')
+        .having('sum(num_of_responses) > ?', Rails.configuration.minimum_granularity)
+        .to_sql
+
+    where("questions.id IN (#{subquery_for_conditional})")
+  end
+
   def question_can_be_important
     return unless response_type == 'tick' && important == true
 
