@@ -6,11 +6,6 @@ class DemographicsData
     # Group configuration
     GROUPS = [
       {
-        label: 'variant_identities',
-        demographic: 'gender',
-        contains: ['non_binary', 'variant_identity']
-      },
-      {
         label: 'marginalised',
         demographic: 'ethnic_group',
         contains: [
