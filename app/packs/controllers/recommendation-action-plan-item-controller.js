@@ -1,20 +1,16 @@
-import { Controller } from "stimulus"
+import  APModalController from "./action-plan-modal-controller"
 
 // This class is used to create action plan items from recommendations on the
 // employee results page.
 // NOTE: If you are looking for the stimulus controller that expands action plan
 //       items on the action plan page, it's the action-plan-controller.js
-export default class extends Controller {
+export default class extends APModalController {
   static targets = [
-    'openModal', 'modal', 'notes', 'severity', 'dueDate', 'submit'
+    'openModal', 'notes', 'severity', 'dueDate', 'submit'
   ];
   static values = {
     recommendationId: String,
     createPath: String
-  }
-
-  toggleModal() {
-    this.modalTarget.classList.toggle("hidden");
   }
 
   async create(event) {

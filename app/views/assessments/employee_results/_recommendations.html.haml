@@ -6,9 +6,9 @@
       - recommendations.each do |rec|
         %div{
           data: {
-            controller: 'action-plan-item',
-            'action-plan-item-recommendation-id-value': rec.id,
-            'action-plan-item-create-path-value': action_plan_items_path
+            controller: 'recommendation-action-plan-item',
+            'recommendation-action-plan-item-recommendation-id-value': rec.id,
+            'recommendation-action-plan-item-create-path-value': action_plan_items_path
             }
           }
           .bg-grey-main-bg.p-4.rounded-lg
@@ -28,8 +28,8 @@
             - else
               %button.w-full.button.black.text-base.mt-3{
                 data: {
-                  action: 'click->action-plan-item#toggleModal',
-                  target: 'action-plan-item.openModal'
+                  action: 'click->recommendation-action-plan-item#toggleModal',
+                  target: 'recommendation-action-plan-item.openModal'
                 }
               } Add to plan
           = render 'assessments/employee_results/add_action_plan_item_modal', rec: rec
