@@ -20,8 +20,7 @@ class DashboardController < ApplicationController
     end
 
     # Show a sample dashboard if the user isn't signed in
-    render 'show'
-    return unless user_signed_in?
+    render 'show' and return unless user_signed_in?
 
     # If the user isn't a rep, has no org & org assessment, then also show
     # a sample
@@ -66,8 +65,7 @@ class DashboardController < ApplicationController
       load_self_assessment_results!
       load_employee_assessment_results!
 
-      render 'viewers'
-      return
+      render 'viewers' and return
     end
 
     # At this point, let's assume the user has an organisation...I think
@@ -83,8 +81,7 @@ class DashboardController < ApplicationController
     end
 
     if @assessment.in_state? :unpaid
-      render 'dashboard/owners/assessment_unpaid'
-      return
+      render 'dashboard/owners/assessment_unpaid' and return
     end
 
     # We already fetch some resources above for the logged-out sample, but at
@@ -135,6 +132,11 @@ class DashboardController < ApplicationController
     load_self_assessment_results!
     load_employee_assessment_sections!
 
+    @percentage_employees_submitted = @assessment.employee_assessments.submitted.count / @assessment.num_of_respondents.to_f
+
+    @launch_date = @assessment.last_transition.created_at
+    @new_magic_link_url = new_magic_link_url(current_user.owner_of)
+
     @department_submissions = Department.includes(:submissions).where(assessment_id: @assessment.id)
       .group_by { |department| [department.name, department.submissions.count] }
       .map { |k, _v| k }
@@ -143,9 +145,6 @@ class DashboardController < ApplicationController
       .group_by { |location| [location.name, location.submissions.count] }
       .map { |k, _v| k }
 
-    @percentage_employees_submitted = @assessment.employee_assessments.submitted.count / @assessment.num_of_respondents.to_f
-    @launch_date = @assessment.last_transition.created_at
-    @new_magic_link_url = new_magic_link_url(current_user.owner_of)
     render 'dashboard/owners/employee_assessment_launched'
   end
 
