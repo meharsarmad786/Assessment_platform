@@ -1,8 +1,8 @@
 .flex.justify-between.w-full.p-3
   %h2.text-lg.font-semibold Add a custom item to action plan
-  = button_tag class: "text-grey-light w-7 h-7 flex items-center justify-center", data: { action: 'custom-action-plan-item#toggleModal' }, aria: { label: 'Close Modal' } do
+  = button_tag class: "text-grey-light w-7 h-7 flex items-center justify-center", data: { action: 'action-plan-modal#toggleModal' }, aria: { label: 'Close Modal' } do
     = inline_svg_tag("icons/plus-symbol.svg", class: "object-scale-down fill-current w-6 h-6 transform rotate-45")
 
 .mt-4.font-base.w-full.text-xs.font-sans
-  = label_tag 'title', 'Pick a title'
-= text_field_tag 'title', nil, class: "mt-2 px-5 py-3 border rounded font-extralight w-full", data: { target: 'custom-action-plan-item.title' }
+  = f.label :title, 'Pick a title'
+= f.text_field :title, class: "mt-2 px-5 py-3 border rounded font-extralight w-full", required: true

@@ -13,13 +13,14 @@
           %div= "You can add them in the #{employee_name_for(@organisation)} results page."
     .flex.justify-center.lg:justify-end.w-full{
         data: {
-          controller: 'custom-action-plan-item',
-          'custom-action-plan-item-create-path-value': action_plan_items_path
+          controller: 'action-plan-modal',
+          'action-plan-modal-create-path-value': action_plan_items_path,
+          'action-plan-modal-item-type-value': 'custom'
         }
       }
       %button.button.black.text-base.mx-8.px-10.w-full.sm:w-72{
           data: {
-            action: 'click->custom-action-plan-item#toggleModal'
+            action: 'action-plan-modal#toggleModal'
           }
         } Add custom item
       = render 'assessments/employee_results/add_action_plan_item_modal', custom: true
