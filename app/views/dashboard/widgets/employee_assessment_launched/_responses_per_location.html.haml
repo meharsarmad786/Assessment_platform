@@ -1,6 +1,6 @@
 - if @locations.any?
-  = render '/dashboard/utility/card_container' do
-    %h2.title.text-xl.xl:text-2xl= "#{employee_name_for(@organisation).capitalize} assessment responses per location:"
+  = render 'dashboard/utility/card_container' do
+    %h2.title.text-xl.xl:text-2xl #{employee_name_for(@organisation).capitalize} assessment responses per location:
     - @locations.each do |location|
       .flex.justify-between.border-dotted.border-gray.border-b-2
         .py-2= location.name
