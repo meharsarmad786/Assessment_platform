@@ -113,7 +113,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
       end
     end
 
-    context 'closing the assessment and then visiting the dashbaord' do
+    context 'closing the assessment and then visiting the dashboard' do
       before do
         close_assessment!
       end
@@ -805,6 +805,21 @@ RSpec.describe 'Viewing employee results', type: :feature do
       find('.test-all-demographics-tab-link').click
 
       expect(page).to have_css('.test-all-demographics-label', text: 'Parents and carers')
+    end
+
+    it 'can filter by demographics', js: true do
+      find("#expand-section-#{question.section.number}-question-scores").click
+      find("#expand-#{question.id}").click
+
+      # Wait for it to load
+      expect(page).not_to have_text 'Loading...'
+
+      # Expect to see men strongly disagree
+      expect(page).to have_css('.test-bottom-3-label', text: 'Men')
+
+      # Filter men away
+      check("#{question.id}_single_assessment_mobile__sexuality", allow_label_click: true)
+      expect(page).not_to have_css('.test-bottom-3-label', text: 'Men')
     end
   end
 end

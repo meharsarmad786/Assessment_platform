@@ -11,7 +11,7 @@
   %div{ data: { controller: 'demographics', demographics: { url: { value: question_demographics_assessment_employee_results_path(@assessment, question) } } } }
     %ul.checkbox-tags.my-3.px-6.lg:px-8
       %li
-        = check_box_tag "#{partial_id}__all", [], true, data: { target: 'demographics.all', action: 'change->demographics#resetFilters' }
+        = check_box_tag "#{partial_id}__all", 'all', true, data: { target: 'demographics.all', action: 'change->demographics#resetFilters' }
         = label_tag "#{partial_id}__all", 'All', class: 'mr-3 my-1'
       %li
         = check_box_tag "#{partial_id}__gender", 'gender', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }
