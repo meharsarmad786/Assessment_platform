@@ -1,5 +1,5 @@
 .rounded-sm.px-4.md:px-8.py-6
-  .grid.grid-cols-3.gap-4.align-top
+  .grid.grid-cols-1.md:grid-cols-3.gap-1.align-top
     - @resources.each do |resource|
       = link_to resource_path(resource.id), class: "resource rounded-sm text-white" do
         .p-2.md:py-3.w-full.h-full.flex.flex-col
