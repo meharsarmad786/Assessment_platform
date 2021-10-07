@@ -5,6 +5,8 @@
 -# views but that feels like an edge case.
 - if @comparison && question.old_question.present?
   = render '/assessments/employee_results/demographics_data', question: question, active_filters: @filters || []
+  %div
+    = render 'assessments/shared/results/demographics/not_enough_data'
 - else
   %div{ data: { controller: 'demographics', demographics: { url: { value: question_demographics_assessment_employee_results_path(@assessment, question) } } } }
     %ul.checkbox-tags.my-3.px-6.lg:px-8
