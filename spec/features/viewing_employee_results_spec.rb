@@ -324,6 +324,73 @@ RSpec.describe 'Viewing employee results', type: :feature do
       end
     end
 
+    context 'for a child question', js: true do
+      context 'with no answers' do
+        # Make a new question but don't answer it.
+        let!(:question) do
+          create :question, :likert, section: employee_answer.question.section, parent_question: employee_answer.question
+        end
+        let(:section_number) { question.section.number }
+
+        it 'does not show the question', js: true do
+          close_assessment!
+          visit "/assessments/#{assessment.id}/employee_results"
+          find("#expand-section-#{section_number}-question-scores").click
+          # Wait for it to load
+          expect(page).to have_text employee_answer.question.title
+          expect(page).to_not have_text question.title
+        end
+      end
+
+      context 'with some answers' do
+        let!(:original_minimum_granularity) { Rails.configuration.minimum_granularity }
+        let(:section_number) { employee_answer.question.section.number }
+
+        before do
+          # Make a new answer for a new question
+          @answer = create :answer, :likert
+          @answer.submission.update!(assessment: assessment, submitted_at: Time.now)
+          # Mark that question as a child of another question that already exists
+          @answer.question.update!(
+            parent_question: employee_answer.question,
+            section: employee_answer.question.section
+          )
+          Rails.configuration.minimum_granularity = 1
+        end
+
+        after do
+          Rails.configuration.minimum_granularity = original_minimum_granularity
+        end
+
+        context 'if there are not enough answers' do
+          it 'does not show the question' do
+            close_assessment!
+            visit "/assessments/#{assessment.id}/employee_results"
+            find("#expand-section-#{section_number}-question-scores").click
+            # Wait for it to load
+            expect(page).to have_text employee_answer.question.title
+            expect(page).to_not have_text @answer.question.title
+          end
+        end
+
+        context 'if there are enough answers' do
+          before do
+            @answer2 = create :answer, :likert, question: @answer.question
+            @answer2.submission.update!(assessment: assessment, submitted_at: Time.now)
+          end
+
+          it 'does show the question' do
+            close_assessment!
+            visit "/assessments/#{assessment.id}/employee_results"
+            find("#expand-section-#{section_number}-question-scores").click
+            # Wait for it to load
+            expect(page).to have_text employee_answer.question.title
+            expect(page).to have_text @answer.question.title
+          end
+        end
+      end
+    end
+
     context 'for an important question' do
       before do
         employee_answer.question.update! important: true

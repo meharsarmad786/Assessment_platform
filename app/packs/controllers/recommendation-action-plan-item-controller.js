@@ -5,9 +5,7 @@ import  APModalController from "./action-plan-modal-controller"
 // NOTE: If you are looking for the stimulus controller that expands action plan
 //       items on the action plan page, it's the action-plan-controller.js
 export default class extends APModalController {
-  static targets = [
-    'openModal', 'notes', 'severity', 'dueDate', 'submit'
-  ];
+  static targets = [ 'openModal', 'notes', 'severity', 'dueDate', 'submit' ];
   static values = {
     recommendationId: String,
     createPath: String
