@@ -1,8 +1,7 @@
 - if @locations.any?
   = render '/dashboard/utility/card_container' do
     %h2.title.text-xl.xl:text-2xl= "#{employee_name_for(@organisation).capitalize} assessment responses per location:"
-    .flex.flex-col
-      - @locations.each do |location|
-        .flex.justify-between 
-          %div= location.name
-          %div= location.submissions.where.not(submissions: {submitted_at: nil}).count
+    - @locations.each do |location|
+      .flex.justify-between
+        %div= location.name
+        %div= location.submissions.where.not(submissions: {submitted_at: nil}).count
