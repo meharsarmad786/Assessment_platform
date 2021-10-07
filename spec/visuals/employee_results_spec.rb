@@ -57,6 +57,8 @@ RSpec.describe 'Employee results', :js, :visual, type: :feature do
 
   scenario 'is visually consistent' do
     expect(page).to have_content 'Here are your employee results'
+    # Wait for the section bar to load
+    expect(page).to have_css '.test-colour-bar', visible: false
     page.percy_snapshot page, name: 'A closed assessment dashboard'
 
     # This is the link title, not the copy. The copy is identical to the
