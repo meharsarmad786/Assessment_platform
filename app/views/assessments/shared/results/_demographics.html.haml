@@ -28,4 +28,6 @@
       = check_box_tag "#{partial_id}__socio_economic_status", 'socio_economic_status', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }
       = label_tag "#{partial_id}__socio_economic_status", 'Socio-Econ. Status', class: 'mr-3 my-1'
 
-    = render '/assessments/employee_results/demographics_data', question: question, active_filters: @filters || []
+  = render '/assessments/employee_results/demographics_data', question: question, active_filters: @filters || []
+
+  = render 'assessments/shared/results/demographics/not_enough_data'

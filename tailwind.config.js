@@ -56,6 +56,7 @@ module.exports = {
           'score': '#f9423a'
         },
         orange: {
+          'light-pastel': '#fff8f3',
           'light': '#fba54b',
           'dark': '#ff9500',
           'score': '#ff8200',
