@@ -137,13 +137,9 @@ class DashboardController < ApplicationController
     @launch_date = @assessment.last_transition.created_at
     @new_magic_link_url = new_magic_link_url(current_user.owner_of)
 
-    @department_submissions = Department.includes(:submissions).where(assessment_id: @assessment.id)
-      .group_by { |department| [department.name, department.submissions.count] }
-      .map { |k, _v| k }
+    @departments = @assessment.departments
 
-    @location_submissions = Location.includes(:submissions).where(assessment_id: @assessment.id)
-      .group_by { |location| [location.name, location.submissions.count] }
-      .map { |k, _v| k }
+    @locations = @assessment.locations
 
     render 'dashboard/owners/employee_assessment_launched'
   end
