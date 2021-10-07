@@ -174,6 +174,8 @@ class DashboardController < ApplicationController
   def load_self_assessment_results!
     @self_assessments = @assessment.self_assessments.submitted
     @self_assessment_overview = SelfAssessmentOverview.new @self_assessments, @assessment
+    # Overload the sample sections with the real ones for this assessment
+    @self_assessments_sections = @assessment.representative_survey.sections
   end
 
   def load_employee_assessment_results!
