@@ -15,6 +15,7 @@ class ActionPlanItem < ApplicationRecord
       description: rec.body,
       notes: plan_item_params[:notes],
       category: rec.category,
+      due_date: plan_item_params[:due_date],
       severity: plan_item_params[:severity],
       organisation: org,
       recommendation: rec

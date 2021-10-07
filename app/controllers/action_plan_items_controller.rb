@@ -48,6 +48,6 @@ class ActionPlanItemsController < ApplicationController
   end
 
   def plan_item_params
-    params.permit(:severity, :notes)
+    params.permit(:due_date, :severity, :notes)
   end
 end

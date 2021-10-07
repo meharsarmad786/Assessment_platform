@@ -8,6 +8,7 @@
           .flex.flex-col
             = render 'category_tag', category: ap_item.category
             = render 'severity_tag', severity: ap_item.severity
+            .text-grey-2.text-2xs= ap_item.due_date.strftime('%d %b %y') if ap_item.due_date.present?
       .col-span-3.text-sm.font-semibold.font-brand.pl-4= ap_item.title
     .hidden.bg-grey-main-bg.rounded-b.-mt-1.p-3{ data: { target: 'action-plan.details' } }
       .bg-white.rounded.text-xs.font-brand.font-normal.p-2.mb-2{ 'data-controller': 'richtext' }

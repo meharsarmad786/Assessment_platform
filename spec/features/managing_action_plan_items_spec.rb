@@ -26,6 +26,7 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
 
       # Fill in additional details
       within '.modal' do
+        fill_in 'due_date', with: Date.tomorrow
         select 'Low', from: 'severity'
         fill_in 'notes', with: notes
         click_button 'Add to plan'
@@ -45,6 +46,7 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
       expect(page).to have_content recommendation.title
       expect(page).to have_content 'Low'
       expect(page).to have_content notes
+      expect(page).to have_content Date.tomorrow.strftime('%d %b %y')
     end
   end
 

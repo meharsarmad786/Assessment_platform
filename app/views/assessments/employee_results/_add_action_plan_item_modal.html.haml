@@ -24,9 +24,15 @@
                 .mb-8{ 'data-controller': 'richtext' }
                   = rec.body
 
-        .mt-4.font-base.w-full.text-xs.font-sans
-          = label_tag 'severity', 'Assign an priority level'
-        = select_tag "severity", options_for_select(ActionPlanItem.severities.map { |str, _value| [str.capitalize, str] }, 'medium' ), class: "mt-1 p-3 border rounded font-extralight w-full", data: { target: 'action-plan-item.severity' }
+        .grid.grid-cols-2.gap-4
+          %div
+            .mt-4.font-base.w-full.text-xs.font-sans
+              = label_tag 'due_date', 'Assign a deadline'
+            = date_field_tag "due_date", nil, min: Date.tomorrow, class: "mt-1 p-3 border rounded font-extralight w-full", data: { target: 'action-plan-item.dueDate' }
+          %div
+            .mt-4.font-base.w-full.text-xs.font-sans
+              = label_tag 'severity', 'Assign an priority level'
+            = select_tag "severity", options_for_select(ActionPlanItem.severities.map { |str, _value| [str.capitalize, str] }, 'medium' ), class: "mt-1 p-3 border rounded font-extralight w-full", data: { target: 'action-plan-item.severity' }
         = text_area_tag 'notes', nil, placeholder: 'Your notes', rows: 5, class: "mt-4 p-5 border rounded font-extralight w-full", data: { target: 'action-plan-item.notes' }
         %button.w-full.button.black.text-base.mt-3{
           data: {
