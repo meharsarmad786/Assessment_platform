@@ -21,9 +21,6 @@ class Assessments::EmployeeResultsController < ApplicationController
     @departments = @assessment.departments
     @aggregated_answers = AggregatedAnswer.where assessment_id: @assessment.id
 
-    # Check that there are enough results to allow filtering.
-    # @filtering_available = total >= Rails.configuration.minimum_granularity
-
     # Fetch the sections for the assessment
     @sections = @assessment.employee_survey.sections.order(number: :asc)
 
