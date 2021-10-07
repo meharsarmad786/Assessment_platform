@@ -16,7 +16,13 @@ export default class extends Controller {
   }
 
   async create(event) {
-    this.formTarget.validate();
+    // NOTE: This is super dodgey. 😬
+    // If the form is invalid, we return before preventDefault(),
+    // triggering the HTML 5 validations. As the form is invalid, these
+    // should stop the form being submitted. If the form is valid, we
+    // preventDefault() and make an ajax call.
+    if(!this.formTarget.checkValidity()) { return; }
+
     event.preventDefault();
     const originalButtonCopy = this.submitTarget.innerHTML;
 
