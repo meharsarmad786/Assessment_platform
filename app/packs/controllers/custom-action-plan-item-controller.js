@@ -5,7 +5,7 @@ import  APModalController from "./action-plan-modal-controller"
 //       items on the action plan page, it's the action-plan-controller.js
 export default class extends APModalController {
   static targets = [
-    'openModal', 'title', 'notes', 'severity', 'dueDate', 'submit', 'category',
+    'title', 'notes', 'severity', 'dueDate', 'submit', 'category',
   ];
   static values = { createPath: String };
 
