@@ -5,4 +5,4 @@
       - @departments.each do |department|
         .flex.justify-between 
           %div= department.name
-          %div= department.submissions.count
+          %div= department.submissions.where.not(submissions: {submitted_at: nil}).count

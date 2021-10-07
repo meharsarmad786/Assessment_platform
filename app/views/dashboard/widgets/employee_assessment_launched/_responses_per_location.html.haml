@@ -5,4 +5,4 @@
       - @locations.each do |location|
         .flex.justify-between 
           %div= location.name
-          %div= location.submissions.count
+          %div= location.submissions.where.not(submissions: {submitted_at: nil}).count
