@@ -1,12 +1,12 @@
 - @action_plan_items.each do |ap_item|
   .m-3{ data: { controller: "action-plan", target: "action-plan.summary"}}
-    .grid.grid-cols-6.lg:grid-cols-6.gap-x-6.bg-grey-main-bg.rounded.px-2.py-4{ data: { action: 'click->action-plan#toggleDetails' } }
-      .flex.items-center
+    .grid.grid-cols-12.gap-x-6.bg-grey-main-bg.rounded.px-2.py-4{ data: { action: 'click->action-plan#toggleDetails' } }
+      .col-span-3.lg:col-span-2.flex.items-center
         .pl-3
           = render 'assessments/shared/results/expand_button'
         = render 'category_tag', category: ap_item.category
-      .col-span-3.lg:col-span-2.text-sm.md:text-lg.font-semibold.font-brand.flex.items-center= ap_item.title
-      .col-span-2.lg:col-span-3.grid.grid-cols-2.lg:grid-cols-5.gap-4
+      .col-span-5.lg:col-span-4.text-sm.md:text-lg.font-semibold.font-brand.flex.items-center= ap_item.title
+      .col-span-4.lg:col-span-6.grid.grid-cols-2.lg:grid-cols-5.gap-4
         .flex.items-center.justify-center.text-grey-2.text-xs= ap_item.due_date.strftime('%d %b %y') if ap_item.due_date.present?
         .flex.items-center.justify-center= render 'severity_tag', severity: ap_item.severity
         .hidden.lg:flex.col-span-3.font-normal.text-sm.items-center.mr-8{ data: { target: 'action-plan.notesSummary' } }
@@ -16,11 +16,18 @@
               = ap_item.notes
     .hidden.bg-grey-main-bg.rounded-b.-mt-1.p-3{ data: { target: 'action-plan.details' } }
       .grid.grid-cols-6.gap-x-4.mb-2
-        .bg-white.rounded.text-sm.font-brand.font-normal.p-4.h-full{ class: "#{ ap_item.notes.present? ? 'col-span-2' : 'col-span-5'}", 'data-controller': 'richtext' }
-          = ap_item.description
-        - if ap_item.notes.present?
+        - if ap_item.description.present? && ap_item.notes.present?
+          .bg-white.rounded.text-sm.font-brand.font-normal.p-4.h-full.col-span-2{ 'data-controller': 'richtext' }
+            = ap_item.description
           .col-span-3.bg-white.rounded.text-sm.font-normal.p-4.h-full
             %span.font-semibold Notes:
             = ap_item.notes
+        - else
+          .bg-white.rounded.text-sm.font-brand.font-normal.p-4.h-full.col-span-5{ 'data-controller': 'richtext' }
+            - if ap_item.description.present?
+              = ap_item.description
+            - else
+              %span.font-semibold Notes:
+              = ap_item.notes if ap_item.notes.present?
         .flex.flex-col
           = link_to 'Delete', action_plan_item_path(ap_item), method: :delete, data: {confirm: "Are you sure?"}, class: 'button red text-center'

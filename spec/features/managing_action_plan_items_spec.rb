@@ -55,6 +55,7 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
       click_button 'Add to plan'
       within '.modal' do
         click_button 'Add to plan'
+        expect(page).not_to have_button 'Add to plan'
         expect(page).to have_button('Added to plan', disabled: true)
       end
       expect(page).not_to have_selector '.modal'
@@ -87,6 +88,59 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
 
       expect(page).not_to have_content action_plan_item.title
       expect(page).to have_text 'Currently there are no items in your action plan.'
+    end
+  end
+
+  context 'on the action plan page', js: true do
+    let(:title) { 'Custom Title' }
+    before do
+      click_link 'Action plan'
+    end
+
+    it 'can create a custom action plan item' do
+      # Open the modal
+      click_button 'Add custom item'
+
+      # Fill in additional details
+      within '.modal' do
+        fill_in 'title', with: title
+        fill_in 'due_date', with: Date.tomorrow
+        select 'High', from: 'severity'
+        select 'Communication', from: 'category'
+        fill_in 'notes', with: notes
+        click_button 'Add to plan'
+        expect(page).not_to have_button 'Add to plan'
+      end
+
+      expect(page).to have_content title
+      find('.summary-arrow').click
+      expect(page).to have_content 'High'
+      expect(page).to have_content 'Communication'
+      expect(page).to have_content notes
+      expect(page).to have_content Date.tomorrow.strftime('%d %b %y')
+    end
+
+    it 'cannot create a custom action plan item without a title' do
+      # Open the modal
+      click_button 'Add custom item'
+
+      # Fill in additional details
+      within '.modal' do
+        fill_in 'due_date', with: Date.tomorrow
+        select 'High', from: 'severity'
+        select 'Education', from: 'category'
+        fill_in 'notes', with: notes
+        click_button 'Add to plan'
+
+        message = page.find('input[name="title"]').native.attribute('validationMessage')
+        expect(message).to eq 'Please fill out this field.'
+
+        fill_in 'title', with: title
+        click_button 'Add to plan'
+        expect(page).not_to have_button 'Add to plan'
+      end
+
+      expect(page).to have_content title
     end
   end
 end

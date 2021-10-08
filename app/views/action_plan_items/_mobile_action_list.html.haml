@@ -11,9 +11,10 @@
             .text-grey-2.text-2xs= ap_item.due_date.strftime('%d %b %y') if ap_item.due_date.present?
       .col-span-3.text-sm.font-semibold.font-brand.pl-4= ap_item.title
     .hidden.bg-grey-main-bg.rounded-b.-mt-1.p-3{ data: { target: 'action-plan.details' } }
-      .bg-white.rounded.text-xs.font-brand.font-normal.p-2.mb-2{ 'data-controller': 'richtext' }
-        = ap_item.description
-      - if ap_item.notes.present?
+      - if ap_item.description.present?
+        .bg-white.rounded.text-xs.font-brand.font-normal.p-2.mb-2{ 'data-controller': 'richtext' }
+          = ap_item.description
+      - else ap_item.notes.present? || ap_item.description.nil?
         .bg-white.rounded.text-2xs.font-normal.p-2
           %span.font-semibold Notes:
           = ap_item.notes
