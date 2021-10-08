@@ -38,7 +38,7 @@ module ApplicationHelper
     'red' => { text: 'text-red', background: 'bg-red' },
     'white' => { text: 'text-white', background: 'bg-white' },
     'pink' => { text: 'text-pink', background: 'bg-pink' },
-    'black' => { text: 'text-white', background: 'bg-white' },
+    'black' => { text: 'text-black', background: 'bg-black' },
     'green' => { text: 'text-green', background: 'bg-green' }
   }
 
