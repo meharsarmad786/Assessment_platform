@@ -105,8 +105,8 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
       within '.modal' do
         fill_in 'title', with: title
         fill_in 'due_date', with: Date.tomorrow
-        select 'Low', from: 'severity'
-        select 'Education', from: 'category'
+        select 'High', from: 'severity'
+        select 'Communication', from: 'category'
         fill_in 'notes', with: notes
         click_button 'Add to plan'
         expect(page).not_to have_button 'Add to plan'
@@ -114,8 +114,8 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
 
       expect(page).to have_content title
       find('.summary-arrow').click
-      expect(page).to have_content 'Low'
-      expect(page).to have_content 'Education'
+      expect(page).to have_content 'High'
+      expect(page).to have_content 'Communication'
       expect(page).to have_content notes
       expect(page).to have_content Date.tomorrow.strftime('%d %b %y')
     end
@@ -127,7 +127,7 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
       # Fill in additional details
       within '.modal' do
         fill_in 'due_date', with: Date.tomorrow
-        select 'Low', from: 'severity'
+        select 'High', from: 'severity'
         select 'Education', from: 'category'
         fill_in 'notes', with: notes
         click_button 'Add to plan'

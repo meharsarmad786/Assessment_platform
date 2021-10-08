@@ -18,11 +18,11 @@
             %div
               .mt-4.font-base.w-full.text-xs.font-sans
                 = f.label :severity, 'Assign a priority level'
-              = f.select :severity, options_for_select(ActionPlanItem.severities.map { |str, _value| [str.capitalize, str] }, 'medium' ), {}, class: "mt-1 px-4 h-14 border rounded font-extralight w-full bg-white"
+              = f.select :severity, options_for_select(option_formatter(:severity), 'medium' ), {}, class: "mt-1 px-4 h-14 border rounded font-extralight w-full bg-white"
             - if local_assigns[:custom]
               %div
                 .mt-4.font-base.w-full.text-xs.font-sans
                   = f.label :category, 'Assign a category'
-                = f.select :category, options_for_select(ActionPlanItem.categories.map { |str, _value| [str.humanize, str] }), {}, class: "mt-1 px-4 h-14 border rounded font-extralight w-full bg-white"
+                = f.select :category, options_for_select(option_formatter(:category)), {}, class: "mt-1 px-4 h-14 border rounded font-extralight w-full bg-white"
           = f.text_area :notes, placeholder: 'Your notes', rows: 5, class: "mt-4 p-5 border rounded font-extralight w-full"
           = f.submit 'Add to plan', class: 'w-full button black text-base mt-3', data: { action: 'action-plan-modal#create', target: 'action-plan-modal.submit' }
