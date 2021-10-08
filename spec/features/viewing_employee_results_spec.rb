@@ -744,7 +744,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
           sex: :woman,
           gender: :matches_assignment_at_birth,
           ethnic_group: :asian_or_asian_british,
-          sexuality: :heterosexual,
+          sexuality: :lgbq,
           religion: :christian,
           parental_status: :parent,
           disability: :no,
@@ -818,8 +818,8 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
       # Wait for it to load
       expect(page).not_to have_text 'Loading...'
-
-      all = find('.test-filter-all', obscured: false) # not sure why capybara thinks it's obscured
+      # There are multiple on the page hidden, find the one that is not obscured
+      all = all('.test-filter-all', obscured: false).first
 
       expect(all.checked?).to be true
     end
@@ -833,13 +833,14 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
       # Expect to see men strongly disagree
       expect(page).to have_css('.test-bottom-3-label', text: 'Men')
-
+      # There are multiple on the page hidden, find the one that is not obscured
+      filter = all('.test-filter-sexuality', obscured: false).first
       # Filter so men does not display
-      check("sexuality__#{question.id}_single_assessment_mobile", allow_label_click: true)
+      filter.click
       expect(page).not_to have_css('.test-bottom-3-label', text: 'Men')
 
       # Click All
-      check("all__#{question.id}_single_assessment_mobile", allow_label_click: true)
+      find('.test-filter-all', obscured: false).click
 
       # Expect to see men again
       expect(page).to have_css('.test-bottom-3-label', text: 'Men')
@@ -854,12 +855,12 @@ RSpec.describe 'Viewing employee results', type: :feature do
       # Wait for it to load
       expect(page).not_to have_text 'Loading...'
 
-      # filter by gender
-      check("gender__#{question.id}_single_assessment_mobile", allow_label_click: true)
-
-      # should be 3 happy women and 4 unhappy men! expect women to not be hidden
-      expect(page).not_to have_css('.test-top-3-label', text: 'Women')
-      expect(page).to have_css('.test-bottom-3-label', text: 'Men')
+      # There are multiple on the page hidden, find the one that is not obscured
+      filter = all('.test-filter-sexuality', obscured: false).first
+      filter.click
+      # should be 3 happy LGBQ+s and 4 unhappy Heterosexuals! expect LGBQ+ to not be hidden
+      expect(page).not_to have_css('.test-top-3-label', text: 'LGBQ+')
+      expect(page).to have_css('.test-bottom-3-label', text: 'Heterosexual')
     end
   end
 end

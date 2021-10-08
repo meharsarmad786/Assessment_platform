@@ -9,7 +9,7 @@
     = render 'assessments/shared/results/demographics/not_enough_data'
 - else
   - if filtering_enabled(@assessment, question)
-    %div{ data: { controller: 'demographics', demographics: { url: { value: question_demographics_assessment_employee_results_path(@assessment, question) } } } }
+    %div{ data: { controller: 'demographics', demographics: { url: { value: filtered_demographics_assessment_employee_results_path(@assessment, question) } } } }
       %ul.checkbox-tags.my-3.px-6.lg:px-8
         %li
           = check_box_tag "all__#{partial_id}", 'all', true, data: { target: 'demographics.all', action: 'change->demographics#resetFilters' }, class: 'test-filter-all'
@@ -18,7 +18,7 @@
           = check_box_tag "gender__#{partial_id}", 'gender', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }
           = label_tag "gender__#{partial_id}", 'Gender', class: 'mr-3 my-1'
         %li
-          = check_box_tag "sexuality__#{partial_id}", 'sexuality', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }
+          = check_box_tag "sexuality__#{partial_id}", 'sexuality', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }, class: 'test-filter-sexuality'
           = label_tag "sexuality__#{partial_id}", 'Sexuality', class: 'mr-3 my-1'
         %li
           = check_box_tag "ethnic_group__#{partial_id}", 'ethnic_group', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }
