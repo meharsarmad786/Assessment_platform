@@ -5,7 +5,7 @@
 -# views but that feels like an edge case.
 - if @comparison && question.old_question.present?
   = render '/assessments/employee_results/demographics_data', question: question, active_filters: @filters || []
-  %div
+  .mx-6.xl:mx-0
     = render 'assessments/shared/results/demographics/not_enough_data'
 - else
   - if filtering_enabled(@assessment, question)
@@ -34,9 +34,9 @@
           = label_tag "#{partial_id}__socio_economic_status", 'Socio-Econ. Status', class: 'mr-3 my-1'
 
       = render '/assessments/employee_results/demographics_data', question: question, active_filters: @filters || []
-    %div
+    .mx-6.xl:mx-0
       = render 'assessments/shared/results/demographics/not_enough_data'
   - else
     = render '/assessments/employee_results/demographics_data', question: question, active_filters: @filters || []
-    %div
+    .mx-6.xl:mx-0
       = render 'assessments/shared/results/demographics/not_enough_data'
