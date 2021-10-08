@@ -32,11 +32,6 @@ export default class extends Controller {
   async resetFilters() {
     this.unCheckFilters();
 
-    const requestBody = new Blob(
-      [JSON.stringify({ filters: [] }, null, 2)],
-      { type : 'application/json' }
-    );
-
     const response = await fetch(this.urlValue, {
       method: 'PATCH',
       headers: {
