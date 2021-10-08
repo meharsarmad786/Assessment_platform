@@ -15,6 +15,10 @@ class ActionPlanItemsController < ApplicationController
     end
   end
 
+  def edit
+    @action_plan_item = ActionPlanItem.find(params[:id])
+  end
+
   def destroy
     action_plan_item = @organisation.action_plan_items.find(params[:id])
 

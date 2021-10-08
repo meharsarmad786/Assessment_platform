@@ -18,4 +18,12 @@
         .bg-white.rounded.text-2xs.font-normal.p-2
           %span.font-semibold Notes:
           = ap_item.notes
+      %div{ data: { controller: 'action-plan-modal' }}
+        %button.button.black.text-base.mt-3{
+          data: {
+            action: 'click->action-plan-modal#toggleModal',
+            target: 'action-plan-modal.openModal'
+          }
+        } Edit
+        = render 'edit_action_plan_item_modal'
       = link_to 'Delete', action_plan_item_path(ap_item), method: :delete, data: {confirm: "Are you sure?"}, class: 'button red w-1/3 text-center'
