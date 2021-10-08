@@ -14,17 +14,13 @@ export default class extends Controller {
     this.handleFilters(e);
     const selectedFilters = this.selectedFilters();
 
-    const requestBody = new Blob(
-      [JSON.stringify({ filters: selectedFilters }, null, 2)],
-      { type : 'application/json' }
-    );
-
     const response = await fetch(this.urlValue, {
       method: 'PATCH',
       headers: {
-        "X-CSRF-Token": Rails.csrfToken()
+        'Content-Type': 'application/json',
+        'X-CSRF-Token': Rails.csrfToken()
       },
-      body: requestBody
+      body: JSON.stringify({ filters: selectedFilters })
     });
 
     const html = await response.text();
@@ -44,9 +40,10 @@ export default class extends Controller {
     const response = await fetch(this.urlValue, {
       method: 'PATCH',
       headers: {
-        "X-CSRF-Token": Rails.csrfToken()
+        'Content-Type': 'application/json',
+        'X-CSRF-Token': Rails.csrfToken()
       },
-      body: requestBody
+      body: JSON.stringify({ filters: [] })
     });
 
     const html = await response.text();
