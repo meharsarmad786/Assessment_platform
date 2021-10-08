@@ -2,24 +2,7 @@
 %html{lang: 'en'}
   = render 'application/head'
 
-  %body.bg-black
-    .relative.min-h-screen.md:flex.text-1xl
-      -# mobile menu bar
-      .text-gray-100.flex.justify-between.md:hidden
-        = link_to root_path do
-          = image_tag 'gec-logo.png', alt: 'GEC', class: 'h-14 m-5'
-
-      -# side nav
-      .sidebar.pt-7.pb-3.px-2.absolute.inset-y-0.left-0.transform.-translate-x-full.md:relative.md:translate-x-0.transition.ease-in-out.hidden.md:block{:class => "w-1/5"}
-        = link_to root_path do
-          = image_tag 'gec-logo.png', alt: 'GEC', class: 'lg:w-full my-2'
-
-        %h1.text-left.font-semibold.leading-none.text-white.text-center.text-1xl.md:text-2xl.sm:hidden.md:block
-          GEC Library
-        %a.block.py-2.5.px-4.rounded.transition.duration-200.hover:text-white{ href: "#" }
-          hello there
-
-      -# content
-      .flex-1.font-bold
-        = yield
+  %body.bg-grey-library-bg
+    .relative.min-h-screen.text-1xl
+      = yield
 

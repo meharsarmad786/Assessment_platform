@@ -1,11 +1,19 @@
-.rounded-sm.px-4.md:px-8.py-6
-  .grid.grid-cols-1.md:grid-cols-3.gap-1.align-top
-    - @resources.each do |resource|
-      = link_to resource_path(resource.id), class: "resource rounded-sm text-white" do
-        .p-2.md:py-3.w-full.h-full.flex.flex-col
-          .mx-auto.rounded-md.w-full.h-36{class: theme_colour_from_dato(resource.background_colour, :background)}
+-# mobile menu bar
+.md:flex
+  .md:hidden
+    = render 'application/library_top_nav'
+  -# side nav
+  = render 'application/library_side_nav'
 
-          .max-w-lg.p-3
-            %h3.text-left.font-semibold.leading-none
-              = resource.title
-            .font-normal.text-gray-700.mb-3
+  .flex-1.font-bold
+    .rounded-sm.px-4.md:px-8.py-6
+      .grid.grid-cols-1.sm:grid-cols-2.md:grid-cols-3.gap-1.align-top
+        - @resources.each do |resource|
+          = link_to resource_path(resource.id), class: "resource rounded-sm text-white" do
+            .p-2.md:py-3.w-full.h-full.flex.flex-col
+              .mx-auto.rounded-md.w-full.h-36{class: theme_colour_from_dato(resource.background_colour, :background)}
+
+              .max-w-lg.p-3
+                %h3.text-left.font-semibold.leading-none
+                  = resource.title
+                .font-normal.text-gray-700.mb-3
