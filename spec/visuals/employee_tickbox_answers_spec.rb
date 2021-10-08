@@ -44,7 +44,10 @@ RSpec.describe 'Employee tickbox answers', :js, :visual, type: :feature do
     click_link 'View full employee results'
 
     find("#expand-section-#{question.section.number}-question-scores").click
+    expect(page).to have_text(question.title)
+    find("#expand-#{question.id}").click
+    expect(page).to have_text(question.options.first)
 
-    Percy.snapshot page, name: RSpec.current_example.description
+    page.percy_snapshot page, name: RSpec.current_example.description
   end
 end

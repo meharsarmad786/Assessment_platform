@@ -2,9 +2,9 @@ require 'rails_helper'
 
 RSpec.describe 'Representatives', :js, :visual, type: :feature do
   let(:city) { FFaker::Address.city }
-  let!(:organisation) { FactoryBot.create :organisation}
+  let!(:organisation) { FactoryBot.create :organisation }
   let(:user) { organisation.owner }
-  let!(:assessment) { FactoryBot.create :assessment, :setting_up, organisation: organisation}
+  let!(:assessment) { FactoryBot.create :assessment, :setting_up, organisation: organisation }
 
   let(:name) { FFaker::Name.name }
   let(:email) { FFaker::Internet.email }
@@ -16,7 +16,7 @@ RSpec.describe 'Representatives', :js, :visual, type: :feature do
     locations_checkbox = page.find('.swanky-switch', match: :first)
     locations_checkbox.click
     click_button 'Continue'
-    fill_in placeholder: "e.g. London", with: city
+    fill_in placeholder: 'e.g. London', with: city
     click_button 'Continue'
     page.find('#test-representatives-yes').click
     fill_in "locations[#{location.id}][name]", with: name
@@ -26,13 +26,12 @@ RSpec.describe 'Representatives', :js, :visual, type: :feature do
 
   scenario 'having added a representative' do
     expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
-    Percy.snapshot page, name: 'Having added a representative'
+    page.percy_snapshot page, name: 'Having added a representative'
   end
 
   scenario 'A dashboard after launching an assessment with a rep' do
     click_link 'Confirm'
-    expect(page).to have_content "Here you can see how your representatives are getting on with completing the Self Assessment."
-    Percy.snapshot page, name: 'A dashboard after launching an assessment with a rep'
+    expect(page).to have_content 'Here you can see how your representatives are getting on with completing the Self Assessment.'
+    page.percy_snapshot page, name: 'A dashboard after launching an assessment with a rep'
   end
-
 end
