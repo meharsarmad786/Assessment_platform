@@ -705,7 +705,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
     end
   end
 
-  context 'with 7 employees of the same demographic' do
+  context 'with 7 employees' do
     let!(:employee_answer_1) { create(:answer, :likert) }
     let!(:employee_answer_2) { create(:answer, :likert) }
     let!(:employee_answer_3) { create(:answer, :likert) }
@@ -716,6 +716,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
     let!(:happy_employee_answers) { [employee_answer_1, employee_answer_2, employee_answer_3] }
     let!(:sad_employee_answers) { [employee_answer_4, employee_answer_5, employee_answer_6, employee_answer_7] }
     let!(:question) { employee_answer_1.question }
+    let!(:original_minimum_granularity) { Rails.configuration.minimum_granularity }
 
     before do
       assessment.employee_survey = question.section.survey
@@ -783,6 +784,10 @@ RSpec.describe 'Viewing employee results', type: :feature do
       click_link 'View full employee results'
     end
 
+    after do
+      Rails.configuration.minimum_granularity = original_minimum_granularity
+    end
+
     it 'should display top 3 and bottom 3 demographics for a question', js: true do
       find("#expand-section-#{question.section.number}-question-scores").click
       find("#expand-#{question.id}").click
@@ -807,7 +812,19 @@ RSpec.describe 'Viewing employee results', type: :feature do
       expect(page).to have_css('.test-all-demographics-label', text: 'Parents and carers')
     end
 
-    it 'can filter by demographics', js: true do
+    it 'renders all demographics in top 3 / bottom 3 by default', js: true do
+      find("#expand-section-#{question.section.number}-question-scores").click
+      find("#expand-#{question.id}").click
+
+      # Wait for it to load
+      expect(page).not_to have_text 'Loading...'
+
+      all = find('.test-filter-all', obscured: false) # not sure why capybara thinks it's obscured
+
+      expect(all.checked?).to be true
+    end
+
+    it 'can filter by demographics in top 3 / bottom 3', js: true do
       find("#expand-section-#{question.section.number}-question-scores").click
       find("#expand-#{question.id}").click
 
@@ -817,9 +834,32 @@ RSpec.describe 'Viewing employee results', type: :feature do
       # Expect to see men strongly disagree
       expect(page).to have_css('.test-bottom-3-label', text: 'Men')
 
-      # Filter men away
-      check("#{question.id}_single_assessment_mobile__sexuality", allow_label_click: true)
+      # Filter so men does not display
+      check("sexuality__#{question.id}_single_assessment_mobile", allow_label_click: true)
       expect(page).not_to have_css('.test-bottom-3-label', text: 'Men')
+
+      # Click All
+      check("all__#{question.id}_single_assessment_mobile", allow_label_click: true)
+
+      # Expect to see men again
+      expect(page).to have_css('.test-bottom-3-label', text: 'Men')
+    end
+
+    it 'does not show results below threshold after filtering by demographics', js: true do
+      Rails.configuration.minimum_granularity = 4
+
+      find("#expand-section-#{question.section.number}-question-scores").click
+      find("#expand-#{question.id}").click
+
+      # Wait for it to load
+      expect(page).not_to have_text 'Loading...'
+
+      # filter by gender
+      check("gender__#{question.id}_single_assessment_mobile", allow_label_click: true)
+
+      # should be 3 happy women and 4 unhappy men! expect women to not be hidden
+      expect(page).not_to have_css('.test-top-3-label', text: 'Women')
+      expect(page).to have_css('.test-bottom-3-label', text: 'Men')
     end
   end
 end
