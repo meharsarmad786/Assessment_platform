@@ -3,34 +3,31 @@
 -# as the ids are not unique. Providing a unique partial_id ensures they operate as independent forms.
 -# It also means they don't hold the checked state when switching between desktop & mobile
 -# views but that feels like an edge case.
-- if @comparison && question.old_question.present?
-  = render '/assessments/employee_results/demographics_data', question: question, active_filters: @filters || []
-- else
-  - if filtering_enabled(@assessment, question)
-    %div{ data: { controller: 'demographics', demographics: { url: { value: filtered_demographics_assessment_employee_results_path(@assessment, question) } } } }
-      %ul.checkbox-tags.my-3.px-6.lg:px-8
-        %li
-          = check_box_tag "all__#{partial_id}", 'all', true, data: { target: 'demographics.all', action: 'change->demographics#resetFilters' }, class: 'test-filter-all'
-          = label_tag "all__#{partial_id}", 'All', class: 'mr-3 my-1'
-        %li
-          = check_box_tag "gender__#{partial_id}", 'gender', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }
-          = label_tag "gender__#{partial_id}", 'Gender', class: 'mr-3 my-1'
-        %li
-          = check_box_tag "sexuality__#{partial_id}", 'sexuality', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }, class: 'test-filter-sexuality'
-          = label_tag "sexuality__#{partial_id}", 'Sexuality', class: 'mr-3 my-1'
-        %li
-          = check_box_tag "ethnic_group__#{partial_id}", 'ethnic_group', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }
-          = label_tag "ethnic_group__#{partial_id}", 'Race / Ethnicity', class: 'mr-3 my-1'
-        %li
-          = check_box_tag "parental_status__#{partial_id}", 'parental_status', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }
-          = label_tag "parental_status__#{partial_id}", 'Parent / Carer', class: 'mr-3 my-1'
-        %li
-          = check_box_tag "disability__#{partial_id}", 'disability', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }
-          = label_tag "disability__#{partial_id}", 'Disability / Neurodiversity', class: 'mr-3 my-1'
-        %li
-          = check_box_tag "socio_economic_status__#{partial_id}", 'socio_economic_status', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }
-          = label_tag "socio_economic_status__#{partial_id}", 'Socio-Econ. Status', class: 'mr-3 my-1'
+- if filtering_enabled(@assessment, question)
+  %div{ data: { controller: 'demographics', demographics: { url: { value: filtered_demographics_assessment_employee_results_path(@assessment, question) } } } }
+    %ul.checkbox-tags.my-3.px-6.lg:px-8
+      %li
+        = check_box_tag "all__#{partial_id}", 'all', true, data: { target: 'demographics.all', action: 'change->demographics#resetFilters' }, class: 'test-filter-all'
+        = label_tag "all__#{partial_id}", 'All', class: 'mr-3 my-1'
+      %li
+        = check_box_tag "gender__#{partial_id}", 'gender', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }
+        = label_tag "gender__#{partial_id}", 'Gender', class: 'mr-3 my-1'
+      %li
+        = check_box_tag "sexuality__#{partial_id}", 'sexuality', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }, class: 'test-filter-sexuality'
+        = label_tag "sexuality__#{partial_id}", 'Sexuality', class: 'mr-3 my-1'
+      %li
+        = check_box_tag "ethnic_group__#{partial_id}", 'ethnic_group', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }
+        = label_tag "ethnic_group__#{partial_id}", 'Race / Ethnicity', class: 'mr-3 my-1'
+      %li
+        = check_box_tag "parental_status__#{partial_id}", 'parental_status', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }
+        = label_tag "parental_status__#{partial_id}", 'Parent / Carer', class: 'mr-3 my-1'
+      %li
+        = check_box_tag "disability__#{partial_id}", 'disability', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }
+        = label_tag "disability__#{partial_id}", 'Disability / Neurodiversity', class: 'mr-3 my-1'
+      %li
+        = check_box_tag "socio_economic_status__#{partial_id}", 'socio_economic_status', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }
+        = label_tag "socio_economic_status__#{partial_id}", 'Socio-Econ. Status', class: 'mr-3 my-1'
 
-      = render '/assessments/employee_results/demographics_data', question: question, active_filters: @filters || []
-  - else
     = render '/assessments/employee_results/demographics_data', question: question, active_filters: @filters || []
+- else
+  = render '/assessments/employee_results/demographics_data', question: question, active_filters: @filters || []
