@@ -4,29 +4,30 @@
 -# It also means they don't hold the checked state when switching between desktop & mobile
 -# views but that feels like an edge case.
 - if filtering_enabled(@assessment, question)
-  %div{ data: { controller: 'demographics', demographics: { comparison: { value: is_comparison }, url: { value: filtered_demographics_assessment_employee_results_path(@assessment, question) } } } }
+  -# had to `is_comparison.to_s` because capybara gets upset! :(
+  %div{ data: { controller: 'demographics', demographics: { type: { value: type }, url: { value: filtered_demographics_assessment_employee_results_path(@assessment, question) } } } }
     %ul.checkbox-tags.my-3.px-6.lg:px-8
       %li
-        = check_box_tag "all__#{question.id}_#{comparison_type(is_comparison)}_#{screen_type}", 'all', true, data: { target: 'demographics.all', action: 'change->demographics#resetFilters' }, class: 'test-filter-all'
-        = label_tag "all__#{question.id}_#{comparison_type(is_comparison)}_#{screen_type}", 'All', class: 'mr-3 my-1'
+        = check_box_tag "all__#{question.id}_#{type}_#{screen_type}", 'all', true, data: { target: 'demographics.all', action: 'change->demographics#resetFilters' }, class: 'test-filter-all'
+        = label_tag "all__#{question.id}_#{type}_#{screen_type}", 'All', class: 'mr-3 my-1'
       %li
-        = check_box_tag "gender__#{question.id}_#{comparison_type(is_comparison)}_#{screen_type}", 'gender', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }
-        = label_tag "gender__#{question.id}_#{comparison_type(is_comparison)}_#{screen_type}", 'Gender', class: 'mr-3 my-1'
+        = check_box_tag "gender__#{question.id}_#{type}_#{screen_type}", 'gender', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }
+        = label_tag "gender__#{question.id}_#{type}_#{screen_type}", 'Gender', class: 'mr-3 my-1'
       %li
-        = check_box_tag "sexuality__#{question.id}_#{comparison_type(is_comparison)}_#{screen_type}", 'sexuality', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }, class: 'test-filter-sexuality'
-        = label_tag "sexuality__#{question.id}_#{comparison_type(is_comparison)}_#{screen_type}", 'Sexuality', class: 'mr-3 my-1'
+        = check_box_tag "sexuality__#{question.id}_#{type}_#{screen_type}", 'sexuality', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }, class: 'test-filter-sexuality'
+        = label_tag "sexuality__#{question.id}_#{type}_#{screen_type}", 'Sexuality', class: 'mr-3 my-1'
       %li
-        = check_box_tag "ethnic_group__#{question.id}_#{comparison_type(is_comparison)}_#{screen_type}", 'ethnic_group', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }
-        = label_tag "ethnic_group__#{question.id}_#{comparison_type(is_comparison)}_#{screen_type}", 'Race / Ethnicity', class: 'mr-3 my-1'
+        = check_box_tag "ethnic_group__#{question.id}_#{type}_#{screen_type}", 'ethnic_group', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }
+        = label_tag "ethnic_group__#{question.id}_#{type}_#{screen_type}", 'Race / Ethnicity', class: 'mr-3 my-1'
       %li
-        = check_box_tag "parental_status__#{question.id}_#{comparison_type(is_comparison)}_#{screen_type}", 'parental_status', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }
-        = label_tag "parental_status__#{question.id}_#{comparison_type(is_comparison)}_#{screen_type}", 'Parent / Carer', class: 'mr-3 my-1'
+        = check_box_tag "parental_status__#{question.id}_#{type}_#{screen_type}", 'parental_status', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }
+        = label_tag "parental_status__#{question.id}_#{type}_#{screen_type}", 'Parent / Carer', class: 'mr-3 my-1'
       %li
-        = check_box_tag "disability__#{question.id}_#{comparison_type(is_comparison)}_#{screen_type}", 'disability', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }
-        = label_tag "disability__#{question.id}_#{comparison_type(is_comparison)}_#{screen_type}", 'Disability / Neurodiversity', class: 'mr-3 my-1'
+        = check_box_tag "disability__#{question.id}_#{type}_#{screen_type}", 'disability', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }
+        = label_tag "disability__#{question.id}_#{type}_#{screen_type}", 'Disability / Neurodiversity', class: 'mr-3 my-1'
       %li
-        = check_box_tag "socio_economic_status__#{question.id}_#{comparison_type(is_comparison)}_#{screen_type}", 'socio_economic_status', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }
-        = label_tag "socio_economic_status__#{question.id}_#{comparison_type(is_comparison)}_#{screen_type}", 'Socio-Econ. Status', class: 'mr-3 my-1'
+        = check_box_tag "socio_economic_status__#{question.id}_#{type}_#{screen_type}", 'socio_economic_status', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }
+        = label_tag "socio_economic_status__#{question.id}_#{type}_#{screen_type}", 'Socio-Econ. Status', class: 'mr-3 my-1'
 
     = render '/assessments/employee_results/demographics_data', question: question, active_filters: @filters || []
 - else

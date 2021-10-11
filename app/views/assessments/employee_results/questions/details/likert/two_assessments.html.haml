@@ -10,7 +10,7 @@
 
       -# And the results are nested _again_, but only on desktop
       .lg:bg-grey-main-bg.lg:rounded.lg:py-4.lg:mb-4
-        = render 'assessments/shared/results/demographics', question: @question, is_comparison: @comparison, screen_type: 'desktop'
+        = render 'assessments/shared/results/demographics', question: @question, type: 'comparison', screen_type: 'desktop'
 
     - if @recommendations.any?
       = render 'assessments/employee_results/recommendations', recommendations: @recommendations

@@ -12,4 +12,4 @@
       - @completed_assessments.each do |assessment|
         = link_to assessment.created_at.year, send(path_helper, assessment.id), {class: year_styles(assessment) }
       - if render_year_on_year?(@completed_assessments)
-        = link_to "Year-on-year", comparison_assessment_employee_results_path(@assessment.id), {class: comparison_styles }
+        = link_to "Year-on-year", comparison_assessment_employee_results_path(@assessment.id), { class: comparison_styles }

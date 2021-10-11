@@ -45,9 +45,9 @@ class Assessments::EmployeeResultsController < ApplicationController
     @aggregated_answers = AggregatedAnswer.where(assessment: @assessment, question: @section.questions)
     @filters = filtered_demographics_params.dig(:employee_result, :filters)
     @demographics_data = DemographicsData.all(@assessment, @question, @filters)
-    @comparison = filtered_demographics_params[:is_comparison]
+    @comparison = filtered_demographics_params[:comparison_type] == 'comparison'
 
-    if @comparison == true # @comparison can be '' which is truthy
+    if @comparison
       @previous_assessment = @organisation.assessments.order(:created_at).second_to_last
       render 'demographics_data_comparison', layout: false
     else
@@ -58,7 +58,7 @@ class Assessments::EmployeeResultsController < ApplicationController
   private
 
   def filtered_demographics_params
-    params.permit({ employee_result: { filters: [] } }, :is_comparison, :question_id)
+    params.permit({ employee_result: { filters: [] } }, :comparison_type, :question_id)
   end
 
   def total
