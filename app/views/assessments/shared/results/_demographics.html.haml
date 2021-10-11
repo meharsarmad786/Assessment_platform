@@ -4,7 +4,6 @@
 -# It also means they don't hold the checked state when switching between desktop & mobile
 -# views but that feels like an edge case.
 - if filtering_enabled(@assessment, question)
-  -# had to `is_comparison.to_s` because capybara gets upset! :(
   %div{ data: { controller: 'demographics', demographics: { comparison: { value: comparison_type }, url: { value: filtered_demographics_assessment_employee_results_path(@assessment, question) } } } }
     %ul.checkbox-tags.my-3.px-6.lg:px-8
       %li
