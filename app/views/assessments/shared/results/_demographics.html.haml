@@ -5,8 +5,6 @@
 -# views but that feels like an edge case.
 - if @comparison && question.old_question.present?
   = render '/assessments/employee_results/demographics_data', question: question, active_filters: @filters || []
-  .mx-6.xl:mx-0
-    = render 'assessments/shared/results/demographics/not_enough_data'
 - else
   - if filtering_enabled(@assessment, question)
     %div{ data: { controller: 'demographics', demographics: { url: { value: filtered_demographics_assessment_employee_results_path(@assessment, question) } } } }
@@ -34,9 +32,5 @@
           = label_tag "socio_economic_status__#{partial_id}", 'Socio-Econ. Status', class: 'mr-3 my-1'
 
       = render '/assessments/employee_results/demographics_data', question: question, active_filters: @filters || []
-    .mx-6.xl:mx-0
-      = render 'assessments/shared/results/demographics/not_enough_data'
   - else
     = render '/assessments/employee_results/demographics_data', question: question, active_filters: @filters || []
-    .mx-6.xl:mx-0
-      = render 'assessments/shared/results/demographics/not_enough_data'
