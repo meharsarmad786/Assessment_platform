@@ -60,7 +60,7 @@
                   %a.text-center All demographics
             .hidden{"data-tabs-target" => "panel"}
               = render 'assessments/shared/results/demographics', question: @question, partial_id: "#{@question.id}_single_assessment_desktop"
-            .hidden{"data-tabs-target" => "panel"}
+            .hidden.fade-in{"data-tabs-target" => "panel"}
               = render 'assessments/shared/results/all_demographics', question: @question, demographics: DemographicsData.all(@assessment, @question)
 
     - if (@question.recommendations.none? && @question.has_recommended_resources?)
