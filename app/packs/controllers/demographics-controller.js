@@ -3,7 +3,7 @@ import { Controller } from 'stimulus';
 // Controls behaviour for demographics filters when viewing results.
 export default class extends Controller {
   static targets = ['filter', 'dataContainer', 'all'];
-  static values = { url: String };
+  static values = { url: String, comparison: String };
 
   async applyFilter(e) {
     this.handleAllOption();
@@ -20,7 +20,7 @@ export default class extends Controller {
         'Content-Type': 'application/json',
         'X-CSRF-Token': Rails.csrfToken()
       },
-      body: JSON.stringify({ filters: selectedFilters })
+      body: JSON.stringify({ filters: selectedFilters, is_comparison: this.comparisonValue })
     });
 
     const html = await response.text();
@@ -38,7 +38,7 @@ export default class extends Controller {
         'Content-Type': 'application/json',
         'X-CSRF-Token': Rails.csrfToken()
       },
-      body: JSON.stringify({ filters: [] })
+      body: JSON.stringify({ filters: [], is_comparison: this.comparisonValue })
     });
 
     const html = await response.text();

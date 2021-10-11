@@ -1,0 +1,7 @@
+-# Rendered via demographics-controller.js after applying filters.
+-# Also see action: Assessments::EmployeeResultsController#filtered_demographics
+.fade-in{ data: { target: 'demographics.dataContainer' } }
+  = render 'assessments/shared/results/demographics/two_assessments',
+    question: @question,
+    labels: [@previous_assessment.created_at.year, @assessment.created_at.year],
+    sets: [DemographicsData.all(@previous_assessment, @question.old_question, @filters), DemographicsData.all(@assessment, @question, @filters)]

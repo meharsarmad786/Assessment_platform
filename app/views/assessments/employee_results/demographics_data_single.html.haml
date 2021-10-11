@@ -1,0 +1,6 @@
+-# Rendered via demographics-controller.js after applying filters.
+-# Also see action: Assessments::EmployeeResultsController#filtered_demographics
+.fade-in{ data: { target: 'demographics.dataContainer' } }
+  = render 'assessments/shared/results/demographics/single_assessment',
+    question: @question,
+    demographics: DemographicsData.all(@assessment, @question, @filters)

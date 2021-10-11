@@ -40,16 +40,26 @@ class Assessments::EmployeeResultsController < ApplicationController
   # Used for filtering the top 3/ bottom 3 demographics results - demographics-controller.js
   # PATCH /assessments/:assessment_id/employee_results/questions/:question_id/filtered_demographics
   def filtered_demographics
-    @question = Question.find(params[:question_id])
+    @question = Question.find(filtered_demographics_params[:question_id])
     @section = @question.section
     @aggregated_answers = AggregatedAnswer.where(assessment: @assessment, question: @section.questions)
-    @filters = params[:filters]
+    @filters = filtered_demographics_params.dig(:employee_result, :filters)
     @demographics_data = DemographicsData.all(@assessment, @question, @filters)
+    @comparison = filtered_demographics_params[:is_comparison]
 
-    render 'demographics_data', layout: false
+    if @comparison == true # @comparison can be '' which is truthy
+      @previous_assessment = @organisation.assessments.order(:created_at).second_to_last
+      render 'demographics_data_comparison', layout: false
+    else
+      render 'demographics_data_single', layout: false
+    end
   end
 
   private
+
+  def filtered_demographics_params
+    params.permit({ employee_result: { filters: [] } }, :is_comparison, :question_id)
+  end
 
   def total
     # Pick a random question
