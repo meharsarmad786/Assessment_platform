@@ -51,6 +51,8 @@ module.exports = {
           '4': '#DAE1E8',
           '5': '#E5E7EB',
           '6': '#5A5856',
+          'library-bg': '#151515',
+          'side-nav-bg': '#0D0D0D'
         },
         red: {
           DEFAULT: '#FF3B30',
