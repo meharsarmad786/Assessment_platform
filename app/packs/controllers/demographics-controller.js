@@ -3,7 +3,7 @@ import { Controller } from 'stimulus';
 // Controls behaviour for demographics filters when viewing results.
 export default class extends Controller {
   static targets = ['filter', 'dataContainer', 'all'];
-  static values = { url: String, type: String };
+  static values = { url: String, comparison: String };
 
   async applyFilter(e) {
     this.handleAllOption();
@@ -13,14 +13,14 @@ export default class extends Controller {
     // For now restrict the filters to just one at a time.
     this.handleFilters(e);
     const selectedFilters = this.selectedFilters();
-    console.log('*********************************', this.typeValue)
+
     const response = await fetch(this.urlValue, {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',
         'X-CSRF-Token': Rails.csrfToken()
       },
-      body: JSON.stringify({ filters: selectedFilters, comparison_type: this.typeValue })
+      body: JSON.stringify({ filters: selectedFilters, comparison_type: this.comparisonValue })
     });
 
     const html = await response.text();
@@ -31,14 +31,14 @@ export default class extends Controller {
 
   async resetFilters() {
     this.unCheckFilters();
-    console.log('*********************************', this.typeValue)
+
     const response = await fetch(this.urlValue, {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',
         'X-CSRF-Token': Rails.csrfToken()
       },
-      body: JSON.stringify({ filters: [], comparison_type: this.typeValue })
+      body: JSON.stringify({ filters: [], comparison_type: this.comparisonValue })
     });
 
     const html = await response.text();
