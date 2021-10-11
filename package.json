@@ -33,7 +33,7 @@
   },
   "version": "0.1.0",
   "devDependencies": {
-    "@percy/agent": "^0.28.4",
+    "@percy/cli": "^1.0.0-beta.68",
     "@webpack-cli/serve": "^1.5.1",
     "webpack-dev-server": "^3.11.2"
   },

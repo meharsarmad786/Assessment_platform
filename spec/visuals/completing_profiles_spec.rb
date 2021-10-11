@@ -14,7 +14,7 @@ RSpec.describe 'Completing profiles', :js, :visual, type: :feature do
       visit '/'
       click_link 'Complete profile'
       select industry, from: 'organisation_industry'
-      Percy.snapshot page, name: RSpec.current_example.description
+      page.percy_snapshot page, name: RSpec.current_example.description
     end
   end
 
@@ -25,11 +25,10 @@ RSpec.describe 'Completing profiles', :js, :visual, type: :feature do
 
     scenario 'Completing a school profile' do
       sign_in_and_otp organisation.owner
-      visit "/"
+      visit '/'
       click_link 'Complete profile'
       fill_in 'organisation_urn', with: '111111'
-      Percy.snapshot page, name: 'Completing a school profile'
+      page.percy_snapshot page, name: 'Completing a school profile'
     end
   end
 end
-

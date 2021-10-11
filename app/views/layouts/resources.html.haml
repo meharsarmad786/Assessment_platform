@@ -2,14 +2,7 @@
 %html{lang: 'en'}
   = render 'application/head'
 
-  %body.bg-grey-main-bg
-    %header.flex.items-center
-      .bg-white.p-4.pb-2.lg:px-6.md:pt-5.rounded-b-lg.shadow-emboss.mx-auto.text-center
-        = link_to resources_path do
-          = image_tag 'gec-logo.png', alt: 'GEC', class: 'w-24 mx-auto my-1'
-          %h1.text-lg.lg:text-2xl.m1-2.font-bold GEC Library
+  %body.bg-grey-library-bg
+    .relative.min-h-screen.text-1xl
+      = yield
 
-    %main.px-4
-      .md:max-w-screen-md.lg:max-w-screen-lg.mx-auto.py-4.lg:py-12
-        = render 'application/flash'
-        = yield

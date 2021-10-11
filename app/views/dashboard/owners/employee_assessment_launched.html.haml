@@ -1,10 +1,14 @@
 %div
   - if @percentage_employees_submitted > 0
     = render 'dashboard/widgets/employee_assessment_launched/engagement_thermometer', engagement_as_percent: @percentage_employees_submitted, launch_date: @launch_date, magic_link_url: @new_magic_link_url
+    = render 'dashboard/widgets/employee_assessment_launched/responses_per_department'
     = render 'dashboard/widgets/actions/close_employee_assessment'
-  = render 'dashboard/widgets/self_assessment_results'
+  - else
+    = render 'dashboard/widgets/employee_assessment_launched/responses_per_department'
+    = render 'dashboard/widgets/self_assessment_results'
 
 %div
+  = render 'dashboard/widgets/employee_assessment_launched/responses_per_location'
   - if @percentage_employees_submitted == 0
     = render 'dashboard/widgets/employee_assessment_launched/engagement_thermometer_sample', magic_link_url: @new_magic_link_url
   - else
