@@ -33,7 +33,6 @@ class DashboardController < ApplicationController
     # If they're not an org owner, but they are a rep, show a 'show' dashboard
     # which lets them complete their self assessments
     if !current_user.owner_of && current_user.representative_for.any?
-
       if current_user.incomplete_self_assessments.empty?
         @organisation = current_user.organisation
         @assessment = @organisation.current_assessment
