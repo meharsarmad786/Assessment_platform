@@ -1,8 +1,3 @@
--# The label and checkbox ids need to be match and be unique for the label to work.
--# This partial is rendered multiple times on the same page the checkboxes break
--# as the ids are not unique. Providing a unique partial_id ensures they operate as independent forms.
--# It also means they don't hold the checked state when switching between desktop & mobile
--# views but that feels like an edge case.
 - if filtering_enabled(@assessment, question)
   %div{ data: { controller: 'demographics', demographics: { comparison: { value: comparison_type }, url: { value: filtered_demographics_assessment_employee_results_path(@assessment, question) } } } }
     %ul.checkbox-tags.my-3.px-6.lg:px-8
