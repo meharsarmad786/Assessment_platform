@@ -68,16 +68,20 @@ module ApplicationHelper
     organisation.organisation_type == 'business' ? 'organisation' : 'setting'
   end
 
-  # Use this to preserve filter params between requests. Made originally for
-  # ensuring when we load section results via AJAX we pass all the filter
-  # params through
-  def filterable_attr_params
-    params.slice(*AggregatedAnswer.filterable_attributes).permit!
-  end
-
   # A fallback-based t() that we use for demographics.
   def fallback_t(key, suffix)
     t "#{key}.#{suffix}", default: key.to_sym
+  end
+
+  def filtering_enabled(assessment, question)
+    aggregated_answers = AggregatedAnswer.where(assessment: assessment, question: question)
+    return false unless aggregated_answers.present?
+
+    # Pick a random question
+    question_id = aggregated_answers.limit(1).first.question_id
+    # Sum number of responses
+    total = aggregated_answers.where(question_id: question_id).sum('num_of_responses')
+    total >= Rails.configuration.minimum_granularity
   end
 
   private

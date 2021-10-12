@@ -11,13 +11,6 @@ RSpec.describe 'Viewing employee results', type: :feature do
   let(:organisation) { create(:organisation, :complete_with_info) }
   let(:user) { organisation.owner }
 
-  # Add some locations for filtering later.
-  let!(:location1) { create(:location, name: 'London', assessment: assessment) }
-  let!(:location2) { create(:location, assessment: assessment) }
-  # And departments
-  let!(:department1) { create(:department, name: 'Sales', assessment: assessment) }
-  let!(:department2) { create(:department, assessment: assessment) }
-
   before do
     # Tie the assessment to the right surveys
     assessment.representative_survey = answer.question.section.survey
@@ -120,7 +113,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
       end
     end
 
-    context 'closing the assessment and then visiting the dashbaord' do
+    context 'closing the assessment and then visiting the dashboard' do
       before do
         close_assessment!
       end
@@ -527,36 +520,6 @@ RSpec.describe 'Viewing employee results', type: :feature do
         close_assessment!
         visit "/assessments/#{assessment.id}/employee_results"
       end
-
-      it 'can filter away the results', js: true do
-        [['Gender', 'Man'],
-         ['Sex', 'Male'],
-         ['Ethnic group', 'Chinese'],
-         ['Sexuality', 'LGBQ+'],
-         ['Religion', 'Muslim'],
-         ['Parental status', 'Carer'],
-         ['Disability', 'Yes'],
-         ['Belief in equal opportunities', 'No']].each do |pair|
-          field = pair[0]
-          value = pair[1]
-
-          expect(page).to have_content 'Filter Results'
-          expect(page).to_not have_link 'Clear filters'
-          expect(page).to_not have_content 'No results matching those filters.'
-
-          # Apply a filter.
-          click_button 'Filter results'
-          click_button field
-          check value
-          within('.modal') do
-            click_button 'Filter results'
-          end
-
-          expect(page).to have_link 'Clear filters'
-          expect(page).to have_content 'No results matching those filters.'
-          click_link 'Clear filters'
-        end
-      end
     end
   end
 
@@ -579,14 +542,10 @@ RSpec.describe 'Viewing employee results', type: :feature do
       employee_answer4.answer_value.update!(chosen_option: :strongly_disagree)
       employee_answer3.submission.update!(
         assessment: assessment,
-        location_id: location1.id,
-        department_id: department1.id,
         submitted_at: Time.now
       )
       employee_answer4.submission.update!(
         assessment: assessment,
-        location_id: location2.id,
-        department_id: department2.id,
         submitted_at: Time.now
       )
       # Set the employee genders
@@ -614,116 +573,6 @@ RSpec.describe 'Viewing employee results', type: :feature do
       sign_in_and_otp user
       visit '/'
     end
-
-    context 'with default minmum granularity set to 0' do
-      before do
-        close_assessment!
-        visit "/assessments/#{assessment.id}/employee_results"
-      end
-
-      # TODO: This is v. slow to repeat over and over for every filter. Refactor
-      # as above so it's one test case for all filters.
-      shared_examples 'filterable' do |field, value|
-        it "can filter the results by #{field}", js: true do
-          within "#bar-section-#{employee_answer4.question.section.id}" do
-            # This text is what you expect when you have 1 strongly agree response
-            # and 1 strongly disagree response.
-            expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-50-50')
-          end
-
-          # Check that the expanded results match too
-          find("#expand-section-#{employee_answer4.question.section.number}-question-scores").click
-          # Wait for it to load
-          expect(page).to_not have_text 'Fetching results'
-          within "#test-question-#{employee_answer4.question.id}" do
-            expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-50-50')
-          end
-
-          # Apply a filter.
-          click_button 'Filter results'
-          click_button field
-          check value
-          within('.modal') do
-            click_button 'Filter results'
-          end
-
-          within "#bar-section-#{employee_answer4.question.section.id}" do
-            # Having filtered away the strongly disagree response, the colour bar
-            # shows only the strongly agree.
-            expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '0-100-0-0')
-          end
-
-          # Check that the expanded results match too. This catches a regression
-          # when we added turbo-frames to load these results and we weren't
-          # passing through the filters. So the overview bar was fine but the
-          # expanded data was not!
-          find("#expand-section-#{employee_answer4.question.section.number}-question-scores").click
-          # Wait for it to load
-          expect(page).to_not have_text 'Fetching results'
-          within "#test-question-#{employee_answer4.question.id}" do
-            expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-0-0')
-          end
-        end
-      end
-
-      it_should_behave_like 'filterable', 'Location', 'London'
-      it_should_behave_like 'filterable', 'Department', 'Sales'
-      it_should_behave_like 'filterable', 'Gender', 'Woman'
-      it_should_behave_like 'filterable', 'Sex', 'Female'
-      it_should_behave_like 'filterable', 'Ethnic group', 'Chinese'
-      it_should_behave_like 'filterable', 'Sexuality', 'LGBQ+'
-      it_should_behave_like 'filterable', 'Religion', 'Muslim'
-      it_should_behave_like 'filterable', 'Parental status', 'Carer'
-      it_should_behave_like 'filterable', 'Disability', 'Yes'
-      it_should_behave_like 'filterable', 'Belief in equal opportunities', 'No'
-    end
-
-    context 'if the minimum granularity is 2', js: true do
-      let!(:original_minimum_granularity) { Rails.configuration.minimum_granularity }
-      before do
-        Rails.configuration.minimum_granularity = 2
-        close_assessment!
-        visit "/assessments/#{assessment.id}/employee_results"
-      end
-
-      after do
-        Rails.configuration.minimum_granularity = original_minimum_granularity
-      end
-
-      it 'returns empty results after filtering, because you are filtering too fine-grained' do
-        # Apply a filter.
-        click_button 'Filter results'
-        click_button 'Gender'
-        check 'Woman'
-        within('.modal') do
-          click_button 'Filter results'
-        end
-
-        expect(page).to have_text 'Filter Results'
-        expect(page).to have_text 'No results matching those filters.'
-      end
-    end
-
-    context 'if the minimum granularity is over 2', js: true do
-      let!(:original_minimum_granularity) { Rails.configuration.minimum_granularity }
-
-      before do
-        Rails.configuration.minimum_granularity = 3
-        close_assessment!
-        visit "/assessments/#{assessment.id}/employee_results"
-      end
-
-      after do
-        Rails.configuration.minimum_granularity = original_minimum_granularity
-      end
-
-      it "doesn't allow you to filter" do
-        expect(page).to_not have_text 'Filter results'
-        # But still shows you the results; we had a regression
-        # where we also stopped showing the results, oops.
-        expect(page).to have_text employee_answer3.question.section.title
-      end
-    end
   end
 
   context 'with a reverse_score likert question' do
@@ -744,14 +593,10 @@ RSpec.describe 'Viewing employee results', type: :feature do
         employee_answer4.answer_value.update!(chosen_option: :strongly_agree)
         employee_answer3.submission.update!(
           assessment: assessment,
-          location_id: location1.id,
-          department_id: department1.id,
           submitted_at: Time.now
         )
         employee_answer4.submission.update!(
           assessment: assessment,
-          location_id: location2.id,
-          department_id: department2.id,
           submitted_at: Time.now
         )
         # Set the employee genders
@@ -779,51 +624,6 @@ RSpec.describe 'Viewing employee results', type: :feature do
         sign_in_and_otp user
         visit '/'
       end
-
-      context 'with default minmum granularity set to 0' do
-        before do
-          close_assessment!
-          click_link 'View full employee results'
-        end
-
-        # TODO: Again, as above, this is v. slow and should be combined into
-        # one test that does all filters without the expensive set up every
-        # time.
-        shared_examples 'filterable' do |field, value|
-          it "can filter the results by #{field}", js: true do
-            within "#bar-section-#{employee_answer4.question.section.id}" do
-              # This text is what you expect when you have 1 strongly agree response
-              # and 1 strongly disagree response.
-              expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-50-50')
-            end
-
-            # Apply a filter.
-            click_button 'Filter results'
-            click_button field
-            check value
-            within('.modal') do
-              click_button 'Filter results'
-            end
-
-            within "#bar-section-#{employee_answer4.question.section.id}" do
-              # Having filtered away the strongly disagree response, the colour bar
-              # shows only the strongly disagree.
-              expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-0-0')
-            end
-          end
-        end
-
-        it_should_behave_like 'filterable', 'Location', 'London'
-        it_should_behave_like 'filterable', 'Department', 'Sales'
-        it_should_behave_like 'filterable', 'Gender', 'Woman'
-        it_should_behave_like 'filterable', 'Sex', 'Female'
-        it_should_behave_like 'filterable', 'Ethnic group', 'Chinese'
-        it_should_behave_like 'filterable', 'Sexuality', 'LGBQ+'
-        it_should_behave_like 'filterable', 'Religion', 'Muslim'
-        it_should_behave_like 'filterable', 'Parental status', 'Carer'
-        it_should_behave_like 'filterable', 'Disability', 'Yes'
-        it_should_behave_like 'filterable', 'Belief in equal opportunities', 'No'
-      end
     end
 
     context 'V2 survey with two dissimilar employees' do
@@ -844,14 +644,10 @@ RSpec.describe 'Viewing employee results', type: :feature do
         employee_answer4.answer_value.update!(chosen_option: :strongly_agree)
         employee_answer3.submission.update!(
           assessment: assessment,
-          location_id: location1.id,
-          department_id: department1.id,
           submitted_at: Time.now
         )
         employee_answer4.submission.update!(
           assessment: assessment,
-          location_id: location2.id,
-          department_id: department2.id,
           submitted_at: Time.now
         )
         employee_answer3.submission.result.update!({
@@ -866,51 +662,6 @@ RSpec.describe 'Viewing employee results', type: :feature do
         sign_in_and_otp user
         visit '/'
       end
-
-      context 'with default minmum granularity set to 0' do
-        before do
-          close_assessment!
-          click_link 'View full employee results'
-        end
-
-        it "Shouldn't show v1 filters or options", js: true do
-          click_button 'Filter results'
-          expect(page).to_not have_text('Belief in equal opportunities')
-          click_button 'Gender'
-          # Trans {man,woman} has moved into Sex
-          expect(page).to_not have_text 'Trans man'
-        end
-
-        # TODO: Again, as above, this is v. slow and should be combined into
-        # one test that does all filters without the expensive set up every
-        # time.
-        shared_examples 'filterable' do |field, value|
-          it "can filter the results by #{field}", js: true do
-            within "#bar-section-#{employee_answer4.question.section.id}" do
-              # This text is what you expect when you have 1 strongly agree response
-              # and 1 strongly disagree response.
-              expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-50-50')
-            end
-
-            # Apply a filter.
-            click_button 'Filter results'
-            click_button field
-            check value
-            within('.modal') do
-              click_button 'Filter results'
-            end
-
-            within "#bar-section-#{employee_answer4.question.section.id}" do
-              # Having filtered away the strongly disagree response, the colour bar
-              # shows only the strongly disagree.
-              expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-0-0')
-            end
-          end
-        end
-
-        it_should_behave_like 'filterable', 'Pregnancy', 'Yes'
-        it_should_behave_like 'filterable', 'Socio economic status', "I'm not currently (or previously) at a lower socio-economic status"
-      end
     end
   end
 
@@ -921,14 +672,10 @@ RSpec.describe 'Viewing employee results', type: :feature do
       answer3.question.update!(section_id: answer.question.section.id)
       answer.submission.update!(
         assessment: assessment,
-        location_id: location1.id,
-        department_id: department1.id,
         submitted_at: Time.now
       )
       answer3.submission.update!(
         assessment: assessment,
-        location_id: location2.id,
-        department_id: department2.id,
         submitted_at: Time.now
       )
     end
@@ -948,7 +695,6 @@ RSpec.describe 'Viewing employee results', type: :feature do
         employee_answer3.answer_value.update!(chosen_option: :strongly_agree)
         employee_answer3.submission.update!(
           assessment: assessment,
-          location_id: location1.id,
           submitted_at: Time.now
         )
 
@@ -959,7 +705,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
     end
   end
 
-  context 'with 7 employees of the same demographic' do
+  context 'with 7 employees' do
     let!(:employee_answer_1) { create(:answer, :likert) }
     let!(:employee_answer_2) { create(:answer, :likert) }
     let!(:employee_answer_3) { create(:answer, :likert) }
@@ -970,6 +716,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
     let!(:happy_employee_answers) { [employee_answer_1, employee_answer_2, employee_answer_3] }
     let!(:sad_employee_answers) { [employee_answer_4, employee_answer_5, employee_answer_6, employee_answer_7] }
     let!(:question) { employee_answer_1.question }
+    let!(:original_minimum_granularity) { Rails.configuration.minimum_granularity }
 
     before do
       assessment.employee_survey = question.section.survey
@@ -985,8 +732,6 @@ RSpec.describe 'Viewing employee results', type: :feature do
         answer.answer_value.update!(chosen_option: :strongly_agree)
         answer.submission.update!(
           assessment: assessment,
-          location_id: location1.id,
-          department_id: department1.id,
           submitted_at: Time.now
         )
 
@@ -999,7 +744,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
           sex: :woman,
           gender: :matches_assignment_at_birth,
           ethnic_group: :asian_or_asian_british,
-          sexuality: :heterosexual,
+          sexuality: :lgbq,
           religion: :christian,
           parental_status: :parent,
           disability: :no,
@@ -1013,8 +758,6 @@ RSpec.describe 'Viewing employee results', type: :feature do
         answer.answer_value.update!(chosen_option: :strongly_disagree)
         answer.submission.update!(
           assessment: assessment,
-          location_id: location1.id,
-          department_id: department1.id,
           submitted_at: Time.now
         )
 
@@ -1041,6 +784,10 @@ RSpec.describe 'Viewing employee results', type: :feature do
       click_link 'View full employee results'
     end
 
+    after do
+      Rails.configuration.minimum_granularity = original_minimum_granularity
+    end
+
     it 'should display top 3 and bottom 3 demographics for a question', js: true do
       find("#expand-section-#{question.section.number}-question-scores").click
       find("#expand-#{question.id}").click
@@ -1063,6 +810,57 @@ RSpec.describe 'Viewing employee results', type: :feature do
       find('.test-all-demographics-tab-link').click
 
       expect(page).to have_css('.test-all-demographics-label', text: 'Parents and carers')
+    end
+
+    it 'renders all demographics in top 3 / bottom 3 by default', js: true do
+      find("#expand-section-#{question.section.number}-question-scores").click
+      find("#expand-#{question.id}").click
+
+      # Wait for it to load
+      expect(page).not_to have_text 'Loading...'
+      # There are multiple on the page hidden, find the one that is not obscured
+      all = all('.test-filter-all', obscured: false).first
+
+      expect(all.checked?).to be true
+    end
+
+    it 'can filter by demographics in top 3 / bottom 3', js: true do
+      find("#expand-section-#{question.section.number}-question-scores").click
+      find("#expand-#{question.id}").click
+
+      # Wait for it to load
+      expect(page).not_to have_text 'Loading...'
+
+      # Expect to see men strongly disagree
+      expect(page).to have_css('.test-bottom-3-label', text: 'Men')
+      # There are multiple on the page hidden, find the one that is not obscured
+      filter = all('.test-filter-sexuality', obscured: false).first
+      # Filter so men does not display
+      filter.click
+      expect(page).not_to have_css('.test-bottom-3-label', text: 'Men')
+
+      # Click All
+      find('.test-filter-all', obscured: false).click
+
+      # Expect to see men again
+      expect(page).to have_css('.test-bottom-3-label', text: 'Men')
+    end
+
+    it 'does not show results below threshold after filtering by demographics', js: true do
+      Rails.configuration.minimum_granularity = 4
+
+      find("#expand-section-#{question.section.number}-question-scores").click
+      find("#expand-#{question.id}").click
+
+      # Wait for it to load
+      expect(page).not_to have_text 'Loading...'
+
+      # There are multiple on the page hidden, find the one that is not obscured
+      filter = all('.test-filter-sexuality', obscured: false).first
+      filter.click
+      # should be 3 happy LGBQ+s and 4 unhappy Heterosexuals! expect LGBQ+ to not be hidden
+      expect(page).not_to have_css('.test-top-3-label', text: 'LGBQ+')
+      expect(page).to have_css('.test-bottom-3-label', text: 'Heterosexual')
     end
   end
 end

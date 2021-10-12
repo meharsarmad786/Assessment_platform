@@ -19,56 +19,34 @@ class Assessments::EmployeeResultsController < ApplicationController
     end
     @locations = @assessment.locations
     @departments = @assessment.departments
-    @filter_fields = AggregatedAnswer.filterable_attributes
     @aggregated_answers = AggregatedAnswer.where assessment_id: @assessment.id
-
-    # Check that there are enough results to even allow filtering.
-    @filtering_available = total >= Rails.configuration.minimum_granularity
-
-    if @filtering_available
-      filters = {}
-      @filter_fields.each do |field|
-        filters[field] = params[field] if params[field].present?
-      end
-      @aggregated_answers = @aggregated_answers.where filters
-
-      # Check again that they've not found the needle in the haystack
-      if @aggregated_answers.any? && total < Rails.configuration.minimum_granularity
-        @aggregated_answers = AggregatedAnswer.none
-      end
-    end
 
     # Fetch the sections for the assessment
     @sections = @assessment.employee_survey.sections.order(number: :asc)
 
     @important_questions = ImportantQuestions.new @assessment
 
-    # Check for Location filters when fetching self-assessments
-    filters = { assessment_id: @assessment.id }
-    if params['location_id'].present?
-      filters[:location_id] = params['location_id']
-    end
-
-    # Slice available demographics in half to show in filters
-    demographics = EmployeeAssessment.demographics_by_version(@assessment.employee_survey.demographics_version)
-
-    # Filter out ones we know are not allowed to be filtered. This is a bit of
-    # a hack but all of this filtering logic is going away soon anyway.
-    demographics.filter! { |key, _| AggregatedAnswer.filterable_attributes.include? key.to_sym }
-
-    @left_demographics, @right_demographics =
-      demographics.each_slice((demographics.size / 2.0).round).to_a
-
     # Fetch SelfAssessmentOverview
     self_assessments = @assessment
       .self_assessments
       .submitted
       .includes(:submission)
-      .where(submissions: filters)
 
     @self_assessment_overview = SelfAssessmentOverview.new(
       self_assessments, @assessment
     )
+  end
+
+  # Used for filtering the top 3/ bottom 3 demographics results - demographics-controller.js
+  # PATCH /assessments/:assessment_id/employee_results/questions/:question_id/filtered_demographics
+  def filtered_demographics
+    @question = Question.find(params[:question_id])
+    @section = @question.section
+    @aggregated_answers = AggregatedAnswer.where(assessment: @assessment, question: @section.questions)
+    @filters = params[:filters]
+    @demographics_data = DemographicsData.all(@assessment, @question, @filters)
+
+    render 'demographics_data', layout: false
   end
 
   private

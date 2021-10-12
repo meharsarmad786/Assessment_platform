@@ -2,7 +2,7 @@
 module Assessments
   module EmployeeResults
     class SectionsController < BaseController
-      before_action :load_section, :load_aggregated_answers, :filter_answers
+      before_action :load_section, :load_aggregated_answers
 
       def show
         @important_questions = ImportantQuestions.new @assessment

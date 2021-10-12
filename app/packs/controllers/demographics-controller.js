@@ -1,0 +1,83 @@
+import { Controller } from 'stimulus';
+
+// Controls behaviour for demographics filters when viewing results.
+export default class extends Controller {
+  static targets = ['filter', 'dataContainer', 'all'];
+  static values = { url: String };
+
+  async applyFilter(e) {
+    this.handleAllOption();
+    // TODO:
+    // Need to sort out the groupings and labels for multiple filters.
+    // before this can work with multiple.
+    // For now restrict the filters to just one at a time.
+    this.handleFilters(e);
+    const selectedFilters = this.selectedFilters();
+
+    const response = await fetch(this.urlValue, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRF-Token': Rails.csrfToken()
+      },
+      body: JSON.stringify({ filters: selectedFilters })
+    });
+
+    const html = await response.text();
+
+    const container = this.dataContainerTarget;
+    container.innerHTML = html;
+  }
+
+  async resetFilters() {
+    this.unCheckFilters();
+
+    const response = await fetch(this.urlValue, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRF-Token': Rails.csrfToken()
+      },
+      body: JSON.stringify({ filters: [] })
+    });
+
+    const html = await response.text();
+
+    const container = this.dataContainerTarget;
+    container.innerHTML = html;
+  }
+
+  selectedFilters() {
+    const selected = [];
+    this.filterTargets.forEach((filter) => {
+      if (filter.checked) {
+        selected.push(filter.value);
+      }
+    });
+    return selected;
+  }
+
+  // Until multiple filters are working, uncheck all others
+  handleFilters(e) {
+    if (this.filterTargets.length > 0) {
+      this.filterTargets.forEach((filter) => {
+        if (e.target !== filter) {
+          filter.checked = false;
+        }
+      });
+    }
+  }
+
+  // Keep the all option selected if there are no filters applied.
+  handleAllOption() {
+    if (this.selectedFilters().length > 0) {
+      this.allTarget.checked = false;
+    } else {
+      this.allTarget.checked = true;
+    }
+  }
+
+  unCheckFilters() {
+    this.filterTargets.forEach((filter) => filter.checked = false);
+  }
+}
