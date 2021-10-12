@@ -41,7 +41,7 @@ class DashboardController < ApplicationController
         @self_assessment_overview = SelfAssessmentOverview.new @self_assessments, @assessment
         @self_assessments_sections = @assessment.representative_survey.sections
 
-        render 'dashboard/representatives/self_assessment_closed'
+        render 'dashboard/representatives/self_assessment_complete'
         return
       end
 
