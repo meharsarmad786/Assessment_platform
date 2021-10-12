@@ -113,7 +113,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
       end
     end
 
-    context 'closing the assessment and then visiting the dashbaord' do
+    context 'closing the assessment and then visiting the dashboard' do
       before do
         close_assessment!
       end
@@ -705,7 +705,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
     end
   end
 
-  context 'with 7 employees of the same demographic' do
+  context 'with 7 employees' do
     let!(:employee_answer_1) { create(:answer, :likert) }
     let!(:employee_answer_2) { create(:answer, :likert) }
     let!(:employee_answer_3) { create(:answer, :likert) }
@@ -716,6 +716,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
     let!(:happy_employee_answers) { [employee_answer_1, employee_answer_2, employee_answer_3] }
     let!(:sad_employee_answers) { [employee_answer_4, employee_answer_5, employee_answer_6, employee_answer_7] }
     let!(:question) { employee_answer_1.question }
+    let!(:original_minimum_granularity) { Rails.configuration.minimum_granularity }
 
     before do
       assessment.employee_survey = question.section.survey
@@ -743,7 +744,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
           sex: :woman,
           gender: :matches_assignment_at_birth,
           ethnic_group: :asian_or_asian_british,
-          sexuality: :heterosexual,
+          sexuality: :lgbq,
           religion: :christian,
           parental_status: :parent,
           disability: :no,
@@ -783,6 +784,10 @@ RSpec.describe 'Viewing employee results', type: :feature do
       click_link 'View full employee results'
     end
 
+    after do
+      Rails.configuration.minimum_granularity = original_minimum_granularity
+    end
+
     it 'should display top 3 and bottom 3 demographics for a question', js: true do
       find("#expand-section-#{question.section.number}-question-scores").click
       find("#expand-#{question.id}").click
@@ -805,6 +810,57 @@ RSpec.describe 'Viewing employee results', type: :feature do
       find('.test-all-demographics-tab-link').click
 
       expect(page).to have_css('.test-all-demographics-label', text: 'Parents and carers')
+    end
+
+    it 'renders all demographics in top 3 / bottom 3 by default', js: true do
+      find("#expand-section-#{question.section.number}-question-scores").click
+      find("#expand-#{question.id}").click
+
+      # Wait for it to load
+      expect(page).not_to have_text 'Loading...'
+      # There are multiple on the page hidden, find the one that is not obscured
+      all = all('.test-filter-all', obscured: false).first
+
+      expect(all.checked?).to be true
+    end
+
+    it 'can filter by demographics in top 3 / bottom 3', js: true do
+      find("#expand-section-#{question.section.number}-question-scores").click
+      find("#expand-#{question.id}").click
+
+      # Wait for it to load
+      expect(page).not_to have_text 'Loading...'
+
+      # Expect to see men strongly disagree
+      expect(page).to have_css('.test-bottom-3-label', text: 'Men')
+      # There are multiple on the page hidden, find the one that is not obscured
+      filter = all('.test-filter-sexuality', obscured: false).first
+      # Filter so men does not display
+      filter.click
+      expect(page).not_to have_css('.test-bottom-3-label', text: 'Men')
+
+      # Click All
+      find('.test-filter-all', obscured: false).click
+
+      # Expect to see men again
+      expect(page).to have_css('.test-bottom-3-label', text: 'Men')
+    end
+
+    it 'does not show results below threshold after filtering by demographics', js: true do
+      Rails.configuration.minimum_granularity = 4
+
+      find("#expand-section-#{question.section.number}-question-scores").click
+      find("#expand-#{question.id}").click
+
+      # Wait for it to load
+      expect(page).not_to have_text 'Loading...'
+
+      # There are multiple on the page hidden, find the one that is not obscured
+      filter = all('.test-filter-sexuality', obscured: false).first
+      filter.click
+      # should be 3 happy LGBQ+s and 4 unhappy Heterosexuals! expect LGBQ+ to not be hidden
+      expect(page).not_to have_css('.test-top-3-label', text: 'LGBQ+')
+      expect(page).to have_css('.test-bottom-3-label', text: 'Heterosexual')
     end
   end
 end

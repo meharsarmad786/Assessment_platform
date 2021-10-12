@@ -21,9 +21,6 @@ class Assessments::EmployeeResultsController < ApplicationController
     @departments = @assessment.departments
     @aggregated_answers = AggregatedAnswer.where assessment_id: @assessment.id
 
-    # Check that there are enough results to allow filtering.
-    # @filtering_available = total >= Rails.configuration.minimum_granularity
-
     # Fetch the sections for the assessment
     @sections = @assessment.employee_survey.sections.order(number: :asc)
 
@@ -38,6 +35,18 @@ class Assessments::EmployeeResultsController < ApplicationController
     @self_assessment_overview = SelfAssessmentOverview.new(
       self_assessments, @assessment
     )
+  end
+
+  # Used for filtering the top 3/ bottom 3 demographics results - demographics-controller.js
+  # PATCH /assessments/:assessment_id/employee_results/questions/:question_id/filtered_demographics
+  def filtered_demographics
+    @question = Question.find(params[:question_id])
+    @section = @question.section
+    @aggregated_answers = AggregatedAnswer.where(assessment: @assessment, question: @section.questions)
+    @filters = params[:filters]
+    @demographics_data = DemographicsData.all(@assessment, @question, @filters)
+
+    render 'demographics_data', layout: false
   end
 
   private

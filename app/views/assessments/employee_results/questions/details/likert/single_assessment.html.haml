@@ -1,7 +1,7 @@
 = turbo_frame_tag "question-show-#{@question.id}" do
   .xl:px-8.xl:py-4
     -# Mobile and tablet
-    .block.xl:hidden.pb-4
+    .block.xl:hidden
       .rounded.mt-4.h-full
         .flex.flex-col.h-full{"data-controller" => "tabs", "data-tabs-active-tab" => "border-b-2 border-grey-cta text-grey-cta font-semibold pb-3", "data-tabs-active-index" => "2"}
           .border-b.border-grey-5
@@ -24,9 +24,9 @@
               .p-6 There are no comments for this question.
           .hidden{"data-tabs-target" => "panel"}
             .relative
-              = render 'assessments/shared/results/demographics', question: @question
+              = render 'assessments/shared/results/demographics', question: @question, partial_id: "#{@question.id}_single_assessment_mobile"
           .hidden{"data-tabs-target" => "panel"}
-            = render 'assessments/shared/results/all_demographics', question: @question, demographics: DemographicsData.all(assessment: @assessment, question: @question)
+            = render 'assessments/shared/results/all_demographics', question: @question, demographics: DemographicsData.all(@assessment, @question)
 
 
     -# Desktop
@@ -59,16 +59,15 @@
                 %li.cursor-pointer.p-2.flex.justify-center.test-all-demographics-tab-link{ class: "w-1/2", "data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
                   %a.text-center All demographics
             .hidden{"data-tabs-target" => "panel"}
-              = render 'assessments/shared/results/demographics', question: @question
-            .hidden{"data-tabs-target" => "panel"}
-              = render 'assessments/shared/results/all_demographics', question: @question, demographics: DemographicsData.all(assessment: @assessment, question: @question)
+              = render 'assessments/shared/results/demographics', question: @question, partial_id: "#{@question.id}_single_assessment_desktop"
+            .hidden.fade-in{"data-tabs-target" => "panel"}
+              = render 'assessments/shared/results/all_demographics', question: @question, demographics: DemographicsData.all(@assessment, @question)
 
     - if (@question.recommendations.none? && @question.has_recommended_resources?)
-      .p-2.md:px-4.md:bg-white.md:mt-4
+      .p-2.md:px-4.md:bg-white
         .my-3.md:my-4.md:mb-6.lg:mt-6.lg:mb-8
           .my-3.md:my-4.lg:my-6.mr-2
             = render 'assessments/shared/results/recommended_resources', resources: @resources
 
     - if @recommendations.any?
       = render 'assessments/employee_results/recommendations', recommendations: @recommendations
-
