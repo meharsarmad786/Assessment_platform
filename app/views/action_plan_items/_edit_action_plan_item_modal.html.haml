@@ -3,8 +3,30 @@
     .fixed.inset-0.bg-black.bg-opacity-50.transition-opacity{ data: { action: 'click->action-plan-modal#toggleModal' } }
     %span.hidden.sm:inline-block.sm:align-middle.sm:h-screen &#8203;
     .inline-block.align-bottom.bg-white.rounded-lg.text-left.overflow-hidden.transform.transition-all.sm:my-8.sm:align-middle.sm:max-w-xl.lg:max-w-3xl.sm:w-full
-      .modal.relative.max-w-5xl.p-4
-        .flex.justify-between.w-full.p-3
-          %h2.text-lg.font-semibold Edit action plan item
-          = button_tag class: "text-grey-light w-7 h-7 flex items-center justify-center", data: { action: 'action-plan-modal#toggleModal' }, aria: { label: 'Close Modal' } do
-            = inline_svg_tag("icons/plus-symbol.svg", class: "object-scale-down fill-current w-6 h-6 transform rotate-45")
+      = form_with model: local_assigns[:action_plan_item], data: { target: 'action-plan-modal.form' }, remote: true do |f|
+        .modal.relative.max-w-5xl.p-4
+          .flex.justify-between.w-full.p-3
+            %h2.text-lg.font-semibold Edit action plan item
+            = button_tag class: "text-grey-light w-7 h-7 flex items-center justify-center", data: { action: 'action-plan-modal#toggleModal' }, aria: { label: 'Close Modal' } do
+              = inline_svg_tag("icons/plus-symbol.svg", class: "object-scale-down fill-current w-6 h-6 transform rotate-45")
+
+          .mt-4.font-base.w-full.text-xs.font-sans.font-extralight
+            = f.label :title, 'Title'
+            = f.text_field :title, class: "mt-2 px-5 py-3 border rounded w-full", required: true
+
+          .grid.grid-cols-1.gap-x-4.sm:grid-cols-3
+            %div
+              .mt-4.font-base.w-full.text-xs.font-sans.font-extralight
+                = f.label :due_date, 'Assign a deadline'
+                = f.date_field :due_date, min: Date.tomorrow, class: "mt-1 px-4 h-14 border rounded font-extralight w-full bg-white"
+            %div
+              .mt-4.font-base.w-full.text-xs.font-sans.font-extralight
+                = f.label :severity, 'Assign a priority level'
+                = f.select :severity, options_for_select(option_formatter(:severity), 'medium' ), {}, class: "mt-1 px-4 h-14 border rounded font-extralight w-full bg-white"
+
+            %div
+              .mt-4.font-base.w-full.text-xs.font-sans.font-extralight
+                = f.label :category, 'Assign a category'
+                = f.select :category, options_for_select(option_formatter(:category)), {}, class: "mt-1 px-4 h-14 border rounded font-extralight w-full bg-white"
+          = f.text_area :notes, placeholder: 'Your notes', rows: 5, class: "mt-4 p-5 border rounded text-xs font-sans font-extralight w-full"
+          = f.submit 'Save', class: 'w-full button black text-base mt-3'

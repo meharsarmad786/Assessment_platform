@@ -30,4 +30,12 @@
               %span.font-semibold Notes:
               = ap_item.notes if ap_item.notes.present?
         .flex.flex-col
-          = link_to 'Delete', action_plan_item_path(ap_item), method: :delete, data: {confirm: "Are you sure?"}, class: 'button red text-center'
+          .m-3{ data: { controller: 'action-plan-modal' }}
+            %button.button.black.w-full{
+              data: {
+                action: 'click->action-plan-modal#toggleModal',
+                target: 'action-plan-modal.openModal'
+              }
+            } Edit
+            = render 'edit_action_plan_item_modal', action_plan_item: ap_item
+          = link_to 'Delete', action_plan_item_path(ap_item), method: :delete, data: {confirm: "Are you sure?"}, class: 'button red text-center m-3'
