@@ -47,7 +47,7 @@ class Assessments::EmployeeResultsController < ApplicationController
     @demographics_data = DemographicsData.all(@assessment, @question, @filters)
     @comparison = filtered_demographics_params[:comparison_type] == 'comparison'
 
-    if @comparison
+    if @comparison && @question.old_question.present?
       @previous_assessment = @organisation.assessments.order(:created_at).second_to_last
       render 'demographics_data_comparison', layout: false
     else
