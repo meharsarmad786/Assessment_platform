@@ -48,25 +48,20 @@ RSpec.describe 'Filtering self assessment results', type: :feature do
     end
 
     it 'can filter results', js: true do
-      expect(page).to have_content 'Filter Results'
-      expect(page).to_not have_link 'Clear filters'
-
       section_score = find(:css, '.text-green-score')
 
       # Check we have both answers visible first
       expect(section_score).to have_text('2')
 
-      # Apply a filter.
-      click_button 'Filter results'
-      click_button 'Location'
-      check locations.first.name
-      within('.modal') do
-        click_button 'Filter results'
-      end
+      # View a single locations results.
+      click_button 'Overall'
+      click_link locations.first.name
+      expect(page).to have_current_path(assessment_self_assessment_results_path(assessment, location: locations.first.id))
       expect(section_score).to have_text('1')
 
-      # And clear the filters.
-      click_link 'Clear filters'
+      # View the overall results.
+      click_button locations.first.name
+      click_link 'Overall'
       expect(section_score).to have_text('2')
     end
 
@@ -80,9 +75,6 @@ RSpec.describe 'Filtering self assessment results', type: :feature do
     end
 
     it 'can filter away representatives responses', js: true do
-      expect(page).to have_content 'Filter Results'
-      expect(page).to_not have_link 'Clear filters'
-
       find("#expand-section-#{question.section.number}-question-scores").click
       find("#expand-#{question.id}").click
 
@@ -91,28 +83,23 @@ RSpec.describe 'Filtering self assessment results', type: :feature do
       expect(page).to have_text locations.second.representative.name
 
       # Apply a filter.
-      click_button 'Filter results'
-      click_button 'Location'
-      check locations.second.name
-      within('.modal') do
-        click_button 'Filter results'
-      end
-
+      click_button 'Overall'
+      click_link locations.second.name
+      # This sleep is needed because the page already has this stuff on it
+      # so Capybara tries to interact before the page reloads
+      sleep 0.2
       find("#expand-section-#{question.section.number}-question-scores").click
       find("#expand-#{question.id}").click
-
-      # Need the page to reload
-      expect(page).to_not have_css('.modal')
 
       expect(page).to_not have_text locations.first.representative.name
       expect(page).to have_text locations.second.representative.name
 
-      # And clear the filters.
-      click_link 'Clear filters'
-
+      # View the overall results.
+      click_button locations.second.name
+      click_link 'Overall'
       # This sleep is needed because the page already has this stuff on it
       # so Capybara tries to interact before the page reloads
-      sleep 2
+      sleep 0.2
       find("#expand-section-#{question.section.number}-question-scores").click
       find("#expand-#{question.id}").click
 
