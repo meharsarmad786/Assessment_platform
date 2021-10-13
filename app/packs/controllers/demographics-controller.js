@@ -53,8 +53,12 @@ export default class extends Controller {
 
     const html = await response.text();
 
-    const container = this.dataContainerTarget;
-    container.innerHTML = html;
+    const containers = this.dataContainerTargets;
+
+    // sometimes there are multiple containers due to different screen widths
+    containers.forEach(container => {
+      container.innerHTML = html;
+    })
   }
 
   selectedFilters() {
