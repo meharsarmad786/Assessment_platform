@@ -1,0 +1,21 @@
+.flex.justify-between.w-full.p-3
+  %h2.text-lg.font-semibold Add to action plan
+  = button_tag class: "text-grey-light w-7 h-7 flex items-center justify-center", data: { action: 'action-plan-modal#toggleModal' }, aria: { label: 'Close Modal' } do
+    = inline_svg_tag("icons/plus-symbol.svg", class: "object-scale-down fill-current w-6 h-6 transform rotate-45")
+
+.bg-grey-main-bg.py-4.px-1.sm:px-8.rounded-lg.mt-3
+  .flex.justify-between.items-center
+    .text-2xl.font-semibold.my-2.border-l-8.pl-2{ class: category_border_colour(rec.category) }
+      = rec.title
+    .h-full
+      = render 'assessments/employee_results/category_tag', category: rec.category
+
+  .relative
+    .absolute.h-16.w-full.bottom-0.left-0.bg-gradient-to-t.from-white.to-transparent.rounded-lg
+    .bg-white.font-extralight.max-h-64.xl:h-64.py-4.pl-4.pr-2.rounded-lg.flex.items-stretch
+      -# Extra container so scrollback is within rounded corners
+      .overflow-auto
+        .mb-8{ 'data-controller': 'richtext' }
+          = rec.body
+
+  = f.hidden_field :recommendation_id, value: rec.id

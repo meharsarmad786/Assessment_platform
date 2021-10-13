@@ -1,7 +1,5 @@
 import { Controller } from 'stimulus'
 
-// We might want to re-use this in the FiltersController, where I've copied
-// a lot of this from...
 export default class extends Controller {
   static targets = ['content', 'container', 'bg', 'innerContainer']
 

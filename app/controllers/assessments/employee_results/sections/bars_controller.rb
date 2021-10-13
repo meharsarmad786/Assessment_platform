@@ -3,7 +3,7 @@ module Assessments
     module Sections
       # Needs the same data as SectionsController but just displays bars.
       class BarsController < SectionsController
-        before_action :load_aggregated_answers, :filter_answers
+        before_action :load_aggregated_answers
 
         # For displaying a proper bar of section results e.g. with numbers on it
         def show

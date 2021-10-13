@@ -7,46 +7,46 @@ module ApplicationHelper
   # Section nodules
   def colours
     [
-      { background: 'white', icon: 'black'},
-      { background: 'pink', icon: 'red'},
-      { background: 'yellow-dark', icon: 'green'},
-      { background: 'blue-light-pastel', icon: 'purple-dark'},
-      { background: 'orange-dark', icon: 'pink'},
-      { background: 'green', icon: 'blue-light-pastel'},
-      { background: 'red', icon: 'pink'},
-      { background: 'yellow-dark', icon: 'red'},
-      { background: 'pink', icon: 'green'},
-      { background: 'blue-light-pastel', icon: 'red'},
+      { background: 'white', icon: 'black' },
+      { background: 'pink', icon: 'red' },
+      { background: 'yellow-dark', icon: 'green' },
+      { background: 'blue-light-pastel', icon: 'purple-dark' },
+      { background: 'orange-dark', icon: 'pink' },
+      { background: 'green', icon: 'blue-light-pastel' },
+      { background: 'red', icon: 'pink' },
+      { background: 'yellow-dark', icon: 'red' },
+      { background: 'pink', icon: 'green' },
+      { background: 'blue-light-pastel', icon: 'red' },
       # TODO: change these to different colour combinations. I've just reused
       # the first two so we have the same number of colours as there are sections
       # in the longest assessment.
-      { background: 'white', icon: 'black'},
-      { background: 'pink', icon: 'red'},
-      { background: 'yellow-dark', icon: 'green'},
-      { background: 'blue-light-pastel', icon: 'purple-dark'},
-      { background: 'orange-dark', icon: 'pink'},
-      { background: 'green', icon: 'blue-light-pastel'},
+      { background: 'white', icon: 'black' },
+      { background: 'pink', icon: 'red' },
+      { background: 'yellow-dark', icon: 'green' },
+      { background: 'blue-light-pastel', icon: 'purple-dark' },
+      { background: 'orange-dark', icon: 'pink' },
+      { background: 'green', icon: 'blue-light-pastel' },
     ]
   end
 
   DATO_COLOUR_MAP = {
-    "dark blue" => { text: "text-blue-dark-sky", background: "bg-blue-dark-sky" },
-    "light blue" => { text: "text-blue-light-pastel", background: "bg-blue-light-pastel" },
-    "purple" => { text: "text-purple-dark", background: "bg-purple-dark" },
-    "yellow" => { text: "text-yellow-dark", background: "bg-yellow-dark" },
-    "orange" => { text: "text-orange-dark", background: "bg-orange-dark" },
-    "red" => { text: "text-red", background: "bg-red" },
-    "white" => { text: "text-white", background: "bg-white" },
-    "pink" => { text: "text-pink", background: "bg-pink" },
-    "black" => { text: "text-black", background: "bg-black" },
-    "green" => { text: "text-green", background: "bg-green" }
+    'dark blue' => { text: 'text-blue-dark-sky', background: 'bg-blue-dark-sky' },
+    'light blue' => { text: 'text-blue-light-pastel', background: 'bg-blue-light-pastel' },
+    'purple' => { text: 'text-purple-dark', background: 'bg-purple-dark' },
+    'yellow' => { text: 'text-yellow-dark', background: 'bg-yellow-dark' },
+    'orange' => { text: 'text-orange-dark', background: 'bg-orange-dark' },
+    'red' => { text: 'text-red', background: 'bg-red' },
+    'white' => { text: 'text-white', background: 'bg-white' },
+    'pink' => { text: 'text-pink', background: 'bg-pink' },
+    'black' => { text: 'text-black', background: 'bg-black' },
+    'green' => { text: 'text-green', background: 'bg-green' }
   }
 
   # Takes a colour from a Dato resource and returns the matching Tailwind theme
   # colour so that it can be used for backgrounds & text.
   def theme_colour_from_dato(dato_colour, type)
     colour_map = DATO_COLOUR_MAP[dato_colour]
-    return "" unless colour_map
+    return '' unless colour_map
     colour_map[type]
   end
 
@@ -68,16 +68,20 @@ module ApplicationHelper
     organisation.organisation_type == 'business' ? 'organisation' : 'setting'
   end
 
-  # Use this to preserve filter params between requests. Made originally for
-  # ensuring when we load section results via AJAX we pass all the filter
-  # params through
-  def filterable_attr_params
-    params.slice(*AggregatedAnswer.filterable_attributes).permit!
-  end
-
   # A fallback-based t() that we use for demographics.
   def fallback_t(key, suffix)
     t "#{key}.#{suffix}", default: key.to_sym
+  end
+
+  def filtering_enabled(assessment, question)
+    aggregated_answers = AggregatedAnswer.where(assessment: assessment, question: question)
+    return false unless aggregated_answers.present?
+
+    # Pick a random question
+    question_id = aggregated_answers.limit(1).first.question_id
+    # Sum number of responses
+    total = aggregated_answers.where(question_id: question_id).sum('num_of_responses')
+    total >= Rails.configuration.minimum_granularity
   end
 
   private

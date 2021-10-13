@@ -7,9 +7,12 @@ class ActionPlanItemsController < ApplicationController
   end
 
   def create
-    rec = Recommendation.find(params[:recommendation_id])
-
-    ActionPlanItem.create_from_recommendation!(rec, @organisation, plan_item_params)
+    if params[:recommendation_id]
+      rec = Recommendation.find(params[:recommendation_id])
+      ActionPlanItem.create_from_recommendation!(rec, @organisation, plan_item_params)
+    else
+      ActionPlanItem.create_custom!(@organisation, plan_item_params)
+    end
   end
 
   def destroy
@@ -48,6 +51,6 @@ class ActionPlanItemsController < ApplicationController
   end
 
   def plan_item_params
-    params.permit(:due_date, :severity, :notes)
+    params.permit(:due_date, :severity, :notes, :title, :category)
   end
 end

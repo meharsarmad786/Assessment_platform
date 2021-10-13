@@ -1,8 +1,8 @@
 require 'rails_helper'
 
 RSpec.describe 'Viewing self-assessment results', type: :feature, js: true do
-  let!(:year_old_section_title) { "Section from a year ago" }
-  let!(:current_section_title) { "Section from this year" }
+  let!(:year_old_section_title) { 'Section from a year ago' }
+  let!(:current_section_title) { 'Section from this year' }
 
   let!(:organisation) { create(:organisation, :complete_with_info) }
 
@@ -29,7 +29,7 @@ RSpec.describe 'Viewing self-assessment results', type: :feature, js: true do
     visit "/assessments/#{assessment_2.id}/self_assessment_results"
   end
 
-  it "can toggle between previous results" do
+  it 'can toggle between previous results' do
     expect(page).to have_content current_section_title
     click_button assessment_2.created_at.year.to_s
     click_link assessment_1.created_at.year.to_s
