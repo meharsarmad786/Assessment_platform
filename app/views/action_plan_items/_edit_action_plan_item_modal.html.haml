@@ -11,23 +11,23 @@
             = button_tag class: "text-grey-light w-7 h-7 flex items-center justify-center", data: { action: 'action-plan-modal#toggleModal' }, aria: { label: 'Close Modal' } do
               = inline_svg_tag("icons/plus-symbol.svg", class: "object-scale-down fill-current w-6 h-6 transform rotate-45")
 
-          .mt-4.font-base.w-full.text-xs.font-sans.font-extralight
+          .mt-4.font-base.w-full.font-sans.text-xs.font-extralight
             = f.label :title, 'Title'
-            = f.text_field :title, class: "mt-2 px-5 py-3 border rounded w-full", required: true
+            = f.text_field :title, class: "mt-2 px-5 py-3 border rounded w-full text-base", required: true
 
           .grid.grid-cols-1.gap-x-4.sm:grid-cols-3
             %div
               .mt-4.font-base.w-full.text-xs.font-sans.font-extralight
-                = f.label :due_date, 'Assign a deadline'
-                = f.date_field :due_date, value: action_plan_item.due_date&.to_date, class: "mt-1 px-4 h-14 border rounded font-extralight w-full bg-white"
+                = f.label :due_date, 'Deadline'
+                = f.date_field :due_date, value: action_plan_item.due_date&.to_date, class: "mt-1 px-4 h-14 border rounded font-extralight w-full bg-white text-base"
             %div
               .mt-4.font-base.w-full.text-xs.font-sans.font-extralight
-                = f.label :severity, 'Assign a priority level'
-                = f.select :severity, options_for_select(option_formatter(:severity), action_plan_item.severity), {}, class: "mt-1 px-4 h-14 border rounded font-extralight w-full bg-white"
+                = f.label :severity, 'Priority level'
+                = f.select :severity, options_for_select(option_formatter(:severity), action_plan_item.severity), {}, class: "mt-1 px-4 h-14 border rounded font-extralight text-base w-full bg-white"
 
             %div
               .mt-4.font-base.w-full.text-xs.font-sans.font-extralight
-                = f.label :category, 'Assign a category'
-                = f.select :category, options_for_select(option_formatter(:category), action_plan_item.category), {}, class: "mt-1 px-4 h-14 border rounded font-extralight w-full bg-white"
-          = f.text_area :notes, placeholder: 'Your notes', rows: 5, class: "mt-4 p-5 border rounded text-xs font-sans font-extralight w-full"
+                = f.label :category, 'Category'
+                = f.select :category, options_for_select(option_formatter(:category), action_plan_item.category), {}, class: "mt-1 px-4 h-14 border rounded font-extralight text-base w-full bg-white"
+          = f.text_area :notes, placeholder: 'Your notes', rows: 5, class: "mt-4 p-5 border rounded text-base font-sans font-extralight w-full"
           = f.submit 'Save', class: 'w-full button black text-base mt-3', data: { action: 'action-plan-modal#update', target: 'action-plan-modal.submit' }
