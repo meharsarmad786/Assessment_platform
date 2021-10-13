@@ -48,3 +48,6 @@ Layout/LineLength:
 # Sometimes the multiline brace layout looks weird so we ignore it
 Layout/MultilineMethodCallBraceLayout:
   Enabled: false
+
+Style/GlobalVars:
+  Enabled: false

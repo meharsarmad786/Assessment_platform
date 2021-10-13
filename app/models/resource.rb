@@ -3,17 +3,17 @@
 # completed their first self-assessment, and we also recommend resources for
 # specific questions of the assessment.
 class Resource
-  CACHE_EXPIRY = Rails.env.test? ? 48.hours : 1.hour
+  CACHE_EXPIRY = 1.second # Rails.env.test? ? 48.hours : 1.hour
 
   class Set < Array
     def find_with_id(id)
-      find_in_array{|x| x.id == id}
+      find_in_array { |x| x.id == id }
     end
 
     # Whittle resources down to just ones for this question. A little domain
     # specific, but it reads nice in the view.
     def for_question(question)
-      question.resource_ids.map{|id| find_with_id(id)}.compact
+      question.resource_ids.map { |id| find_with_id(id) }.compact
     end
 
     # Override the inbuilt find method with #find_with_id. This allows us to
@@ -72,8 +72,55 @@ class Resource
     data.resource
   end
 
-  private
-  
+  def self.categories
+    data = query <<~GRAPHQL
+      {
+        categories: allCategories {
+          name
+          id
+        }
+      }
+    GRAPHQL
+
+    data.categories
+  end
+
+  def self.category_names(categories)
+    names = []
+
+    categories.each do |category|
+      names << category.name
+    end
+
+    names
+  end
+
+  def self.organised_categories(categories, resources)
+    full_category_list = [{ name: 'All', id: 000, data: [] }]
+
+    categories.each do |ca|
+      obj = { name: ca.name, id: ca.id, data: [] }
+      full_category_list << obj
+    end
+
+    resources.each do |resource|
+      if resource.category.present?
+        resource.category.each do |category|
+          cat = full_category_list.select { |single_category| single_category[:name] == category.name }
+          cat.first[:data] << resource
+          puts cat.first[:data]
+        end
+      else
+        cat = full_category_list.select { |single_category| single_category[:name] == 'All' }
+        cat.first[:data] << resource
+      end
+    end
+
+    category_list = full_category_list.select { |single_category| single_category[:data].present? }
+
+    category_list
+  end
+
   def self.query(query)
     # Generate a suitable cache key; we're not doing key-based expiry so the
     # same query always gives the same cache key. Make sure you're expiring
@@ -81,7 +128,7 @@ class Resource
     cache_key = Digest::MD5.hexdigest(query)
 
     # Cache a raw GraphQL response for this particular query.
-    result = Rails.cache.fetch(cache_key, expires_in: CACHE_EXPIRY) do 
+    result = Rails.cache.fetch(cache_key, expires_in: CACHE_EXPIRY) do
       # Log something so we can spot cache misses.
       puts "[DATOCMS] Query #{query.gsub("\n", " ").truncate(50)}" unless Rails.env.test?
 
@@ -105,7 +152,7 @@ class Resource
     # Pull out the data, and extensions. Probably don't care about extensions
     # anyway. Note that I've skipped any kind of re-hydrating of errors, on
     # the assumption that it'd be weird if we cached an error response.
-    data, extensions = result.values_at("data", "extensions")
+    data, extensions = result.values_at('data', 'extensions')
 
     # Create a response object just like #query does.
     GraphQL::Client::Response.new(
@@ -123,6 +170,7 @@ class Resource
         title
         backgroundColour
         titleColour
+        thumbnailIntro
         intro
         blocks {
           ... on SectionRecord {
@@ -160,6 +208,10 @@ class Resource
               alt
             }
           }
+        }
+        category {
+          name
+          id
         }
       }
     GRAPHQL

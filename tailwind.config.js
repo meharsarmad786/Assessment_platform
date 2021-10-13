@@ -164,6 +164,7 @@ module.exports = {
     cursor: ['responsive', 'hover', 'focus', 'disabled']
   },
   plugins: [
-    require('@tailwindcss/line-clamp')
+    require('@tailwindcss/line-clamp'),
+    require('@tailwindcss/aspect-ratio')
   ]
 };

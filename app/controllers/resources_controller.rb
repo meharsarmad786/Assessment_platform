@@ -5,6 +5,8 @@ class ResourcesController < ApplicationController
   def index
     resource_type = @organisation.school? ? 'Education' : 'Business'
     @resources = Resource.all resource_type
+    @categories = Resource.categories
+    @organised_categories = Resource.organised_categories(@categories, @resources)
   end
 
   def show
@@ -24,7 +26,7 @@ class ResourcesController < ApplicationController
                                     'owner to view resources'
     end
 
-    if @organisation && @organisation.membership_active?
+    if @organisation && @organisation&.membership_active?
       redirect_to root_path, alert: 'You must have an active membership to '\
       'view resources'
     end
