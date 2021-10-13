@@ -1,12 +1,3 @@
 -# Rendered when first loading the employee results.
-- if @comparison && question.old_question.present?
-  .fade-in{ data: { target: 'demographics.dataContainer' } }
-    = render 'assessments/shared/results/demographics/two_assessments',
-      question: question,
-      labels: [@previous_assessment.created_at.year, @assessment.created_at.year],
-      sets: [DemographicsData.all(@previous_assessment, question.old_question, active_filters), DemographicsData.all(@assessment, question, active_filters)]
-- else
-  .fade-in{ data: { target: 'demographics.dataContainer' } }
-    = render 'assessments/shared/results/demographics/single_assessment',
-      question: question,
-      demographics: DemographicsData.all(@assessment, question, active_filters)
+
+Don't think this is in use.
