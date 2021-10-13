@@ -19,8 +19,7 @@
             %div
               .mt-4.font-base.w-full.text-xs.font-sans.font-extralight
                 = f.label :due_date, 'Assign a deadline'
-                - pp action_plan_item.due_date
-                = f.date_field :due_date, min: Date.tomorrow, value: action_plan_item.due_date&.to_date, class: "mt-1 px-4 h-14 border rounded font-extralight w-full bg-white"
+                = f.date_field :due_date, value: action_plan_item.due_date&.to_date, class: "mt-1 px-4 h-14 border rounded font-extralight w-full bg-white"
             %div
               .mt-4.font-base.w-full.text-xs.font-sans.font-extralight
                 = f.label :severity, 'Assign a priority level'
