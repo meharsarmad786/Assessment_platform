@@ -103,7 +103,8 @@ module.exports = {
         '5': '1.25rem',
         '6': '1.5rem',
         '7': '1.75rem',
-        '8': '2rem'
+        '8': '2rem',
+        '24': '20rem'
       },
       boxShadow: {
         bottom: '0px 4px 6px 0px rgba(0, 0, 0, 0.03)',
