@@ -25,14 +25,20 @@ export default class extends Controller {
         anchor_assessment: this.assessmentValue
       })
     });
-
-    const html = await response.text();
+    // There are multiple containers due to different screen width styling.
     const containers = this.dataContainerTargets;
 
-    // sometimes there are multiple containers due to different screen widths
-    containers.forEach(container => {
-      container.innerHTML = html;
-    })
+    if (response.ok) {
+      const html = await response.text();
+
+      containers && containers.forEach(container => {
+        container.innerHTML = html;
+      });
+    } else {
+      containers && containers.forEach(container => {
+        container.innerHTML = 'Something went wrong';
+      });
+    }
   }
 
   async resetFilters() {
@@ -50,15 +56,20 @@ export default class extends Controller {
         anchor_assessment: this.assessmentValue
       })
     });
-
-    const html = await response.text();
-
+    // There are multiple containers due to different screen width styling.
     const containers = this.dataContainerTargets;
 
-    // sometimes there are multiple containers due to different screen widths
-    containers.forEach(container => {
-      container.innerHTML = html;
-    })
+    if (response.ok) {
+      const html = await response.text();
+
+      containers && containers.forEach(container => {
+        container.innerHTML = html;
+      });
+    } else {
+      containers && containers.forEach(container => {
+        container.innerHTML = 'Something went wrong';
+      });
+    }
   }
 
   selectedFilters() {
