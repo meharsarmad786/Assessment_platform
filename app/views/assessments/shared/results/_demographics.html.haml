@@ -1,17 +1,1 @@
-- if @comparison && question.old_question.present?
-  = render 'assessments/shared/results/demographics/two_assessments',
-    assessment: @assessment,
-    question: question,
-    labels: [@comparison_assessment.created_at.year, @assessment.created_at.year],
-    sets: [DemographicsData.all(@comparison_assessment, question.old_question, @filters), DemographicsData.all(@assessment, question, @filters)]
-- else
-  %div{ data: { controller: 'demographics', demographics: { assessment: { value: @assessment.id }, comparison: { value: 'single' }, url: { value: filtered_demographics_assessment_employee_results_path(@assessment, question) } } } }
-    = render '/assessments/shared/results/demographics/filters',
-      assessment: @assessment,
-      question: question,
-      comparison_type: 'single'
-    .fade-in{ data: { target: 'demographics.dataContainer' } }
-      = render 'assessments/shared/results/demographics/single_assessment',
-        assessment: @assessment,
-        question: question,
-        demographics: DemographicsData.all(@assessment, question, @filters)
+Don't think this is in use now

@@ -48,7 +48,6 @@ class Assessments::EmployeeResultsController < ApplicationController
     @comparison = filtered_demographics_params[:comparison_type] == 'comparison'
 
     if @comparison && @question.old_question.present?
-
       current_year = Date.today.year
       year_of_assessment = @assessment.created_at.year
       if year_of_assessment == current_year

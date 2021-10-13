@@ -2,7 +2,7 @@ import { Controller } from 'stimulus';
 
 // Controls behaviour for demographics filters when viewing results.
 export default class extends Controller {
-  static targets = ['filter', 'dataContainer', 'all'];
+  static targets = ['filter', 'dataContainer', 'mobileDataContainer', 'all'];
   static values = { url: String, comparison: String, assessment: String };
 
   async applyFilter(e) {
@@ -13,7 +13,6 @@ export default class extends Controller {
     // For now restrict the filters to just one at a time.
     this.handleFilters(e);
     const selectedFilters = this.selectedFilters();
-
     const response = await fetch(this.urlValue, {
       method: 'PATCH',
       headers: {
@@ -28,9 +27,12 @@ export default class extends Controller {
     });
 
     const html = await response.text();
+    const containers = this.dataContainerTargets;
 
-    const container = this.dataContainerTarget;
-    container.innerHTML = html;
+    // sometimes there are multiple containers due to different screen widths
+    containers.forEach(container => {
+      container.innerHTML = html;
+    })
   }
 
   async resetFilters() {
@@ -79,9 +81,13 @@ export default class extends Controller {
   // Keep the all option selected if there are no filters applied.
   handleAllOption() {
     if (this.selectedFilters().length > 0) {
-      this.allTarget.checked = false;
+      this.allTargets.forEach(allFilter => {
+        allFilter.checked = false;
+      })
     } else {
-      this.allTarget.checked = true;
+      this.allTargets.forEach(allFilter => {
+        allFilter.checked = true;
+      })
     }
   }
 
