@@ -19,7 +19,12 @@
           %span.font-semibold Notes:
           = ap_item.notes
       .flex.justify-between
-        .flex-1.m-3{ data: { controller: 'action-plan-modal' }}
+        .flex-1.m-3{
+          data: {
+            controller: 'action-plan-modal',
+            'action-plan-modal-update-path-value': action_plan_item_path(ap_item),
+            }
+          }
           %button.button.black.w-full{
             data: {
               action: 'click->action-plan-modal#toggleModal',

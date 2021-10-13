@@ -19,6 +19,12 @@ class ActionPlanItemsController < ApplicationController
     @action_plan_item = ActionPlanItem.find(params[:id])
   end
 
+  def update
+    @action_plan_item = ActionPlanItem.find(params[:id])
+
+    @action_plan_item.update!(update_plan_item_params)
+  end
+
   def destroy
     action_plan_item = @organisation.action_plan_items.find(params[:id])
 
@@ -56,5 +62,9 @@ class ActionPlanItemsController < ApplicationController
 
   def plan_item_params
     params.permit(:due_date, :severity, :notes, :title, :category)
+  end
+
+  def update_plan_item_params
+    params.require(:action_plan_item).permit(:due_date, :severity, :notes, :title, :category)
   end
 end

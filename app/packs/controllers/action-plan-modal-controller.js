@@ -8,6 +8,7 @@ export default class extends Controller {
   static values = {
     recommendationId: String,
     createPath: String,
+    updatePath: String,
     itemType: String,
   };
 
@@ -66,7 +67,6 @@ export default class extends Controller {
               setTimeout(() => this.modalTarget.remove(), 1000);
               break;
           }
-
         } else {
           // Raise an alert and reset the button
           alert("Something went wrong. Please try adding the recommendation to your action plan again.");
@@ -79,5 +79,33 @@ export default class extends Controller {
       1000,
       response
     );
+  }
+
+  async update(event) {
+    if(!this.formTarget.checkValidity()) { return; }
+
+    event.preventDefault();
+    
+    const formData = new FormData(this.formTarget);
+
+    // Modify button so that it is in the "pending" state
+    this.submitTarget.disabled = true;
+    
+    const response = await fetch(this.updatePathValue, {
+      method: "PATCH",
+      headers: {
+        "X-CSRF-Token": Rails.csrfToken()
+      },
+      body: formData
+    });
+
+    if (response.ok) {
+      location.reload();
+    }
+    else {
+      alert("Something went wrong. Please try updating your action plan again.");
+      this.submitModalTarget.classList.remove('cursor-default');
+      this.submitModalTarget.disabled = false;
+    }
   }
 }
