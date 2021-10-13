@@ -1,8 +1,11 @@
 -# Rendered via demographics-controller.js after applying filters.
 -# Also see action: Assessments::EmployeeResultsController#filtered_demographics
 .fade-in{ data: { target: 'demographics.dataContainer' } }
-  = render 'assessments/shared/results/demographics/two_assessments',
-    assessment: @assessment,
-    question: @question,
+  = render 'assessments/shared/results/demographics/comparison_set',
     labels: [@previous_assessment.created_at.year, @assessment.created_at.year],
-    sets: [DemographicsData.all(@previous_assessment, @question.old_question, @filters), DemographicsData.all(@assessment, @question, @filters)]
+    sets: [DemographicsData.all(@previous_assessment, @question.old_question, @filters), DemographicsData.all(@assessment, @question, @filters)],
+    set: [DemographicsData.all(@previous_assessment, @question.old_question, @filters), DemographicsData.all(@assessment, @question, @filters)].first,
+    question: @question
+-# set these in controller
+-# probable need to pass more data in request to work out the set
+-# will this dataContainer work, might be outside the controller?

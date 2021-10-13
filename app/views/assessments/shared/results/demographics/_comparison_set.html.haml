@@ -1,0 +1,26 @@
+.fade-in{ data: { target: 'demographics.dataContainer' } }
+  .font-semibold.text-grey-cta
+    Groups who responded most negatively:
+
+  .grid.grid-cols-3.gap-x-4.gap-y-1
+    - labels.each_with_index do |label, i|
+      %div{class: class_names('col-start-2': i.zero?)}
+        = label
+    - set.take(3).each do |row|
+      = render 'assessments/shared/results/demographics/comparing_demographic',
+        row: row,
+        anchor_set: set,
+        sets: sets
+
+  .font-semibold.text-grey-cta
+    Groups who responded most positively:
+
+  .grid.grid-cols-3.gap-x-4.gap-y-1
+    - labels.each_with_index do |label, i|
+      %div{class: class_names('col-start-2': i.zero?)}
+        = label
+    - set.last(3).each do |row|
+      = render 'assessments/shared/results/demographics/comparing_demographic',
+        row: row,
+        anchor_set: set,
+        sets: sets
