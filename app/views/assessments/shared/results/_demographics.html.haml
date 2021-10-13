@@ -2,10 +2,10 @@
   = render 'assessments/shared/results/demographics/two_assessments',
     assessment: @assessment,
     question: question,
-    labels: [@previous_assessment.created_at.year, @assessment.created_at.year],
-    sets: [DemographicsData.all(@previous_assessment, question.old_question, @filters), DemographicsData.all(@assessment, question, @filters)]
+    labels: [@comparison_assessment.created_at.year, @assessment.created_at.year],
+    sets: [DemographicsData.all(@comparison_assessment, question.old_question, @filters), DemographicsData.all(@assessment, question, @filters)]
 - else
-  %div{ data: { controller: 'demographics', demographics: { comparison: { value: 'single' }, url: { value: filtered_demographics_assessment_employee_results_path(@assessment, question) } } } }
+  %div{ data: { controller: 'demographics', demographics: { assessment: { value: @assessment.id }, comparison: { value: 'single' }, url: { value: filtered_demographics_assessment_employee_results_path(@assessment, question) } } } }
     = render '/assessments/shared/results/demographics/filters',
       assessment: @assessment,
       question: question,
