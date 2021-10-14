@@ -72,25 +72,6 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
     end
   end
 
-  context 'with an already existing action plan item', js: true do
-    let!(:action_plan_item) { create :action_plan_item, organisation: organisation }
-    before do
-      click_link 'Action plan'
-    end
-
-    it 'can be successfully deleted from the action plan page' do
-      expect(page).to have_content action_plan_item.title
-      find('.summary-arrow').click
-
-      expect(page).to have_link 'Delete'
-      click_on 'Delete'
-      page.accept_alert
-
-      expect(page).not_to have_content action_plan_item.title
-      expect(page).to have_text 'Currently there are no items in your action plan.'
-    end
-  end
-
   context 'on the action plan page', js: true do
     let(:title) { 'Custom Title' }
     before do
@@ -141,6 +122,56 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
       end
 
       expect(page).to have_content title
+    end
+  end
+
+  context 'with an already existing action plan item', js: true do
+    let!(:action_plan_item) do
+      create :action_plan_item,
+        category: 1,
+        due_date: 2.days.from_now.to_date,
+        severity: 0,
+        organisation: organisation
+    end
+
+    before do
+      click_link 'Action plan'
+    end
+
+    it 'can be edited from the action plan page' do
+      pp action_plan_item
+      expect(page).to have_content action_plan_item.title
+      find('.summary-arrow').click
+
+      expect(page).to have_button 'Edit'
+      click_on 'Edit'
+
+      within '.modal' do
+        fill_in 'action_plan_item_title', with: 'New title'
+        fill_in 'action_plan_item_notes', with: 'Notes!'
+        select 'High', from: 'action_plan_item_severity'
+        fill_in 'action_plan_item_due_date', with: Date.tomorrow
+        click_button 'Save'
+      end
+
+      expect(page).to have_content 'New title'
+      expect(page).to have_content 'Notes!'
+      expect(page).to_not have_content 'Low'
+      expect(page).to have_content 'High'
+      expect(page).to_not have_content 2.days.from_now.to_date.strftime('%d %b %y')
+      expect(page).to have_content Date.tomorrow.strftime('%d %b %y')
+    end
+
+    it 'can be successfully deleted from the action plan page' do
+      expect(page).to have_content action_plan_item.title
+      find('.summary-arrow').click
+
+      expect(page).to have_link 'Delete'
+      click_on 'Delete'
+      page.accept_alert
+
+      expect(page).not_to have_content action_plan_item.title
+      expect(page).to have_text 'Currently there are no items in your action plan.'
     end
   end
 end
