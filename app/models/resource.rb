@@ -101,9 +101,7 @@ class Resource
       end
     end
 
-    category_list = full_category_list.select { |single_category| single_category[:data].present? }
-
-    category_list
+    full_category_list.select { |single_category| single_category[:data].present? }
   end
 
   def self.query(query)

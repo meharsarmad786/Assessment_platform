@@ -104,10 +104,11 @@ module.exports = {
         '6': '1.5rem',
         '7': '1.75rem',
         '8': '2rem',
-        '16': '16rem'
+        '14': '14rem',
+        '18': '18rem'
       },
       maxWidth: {
-        '16': '16rem'
+        '18': '18rem'
       },
       boxShadow: {
         bottom: '0px 4px 6px 0px rgba(0, 0, 0, 0.03)',
