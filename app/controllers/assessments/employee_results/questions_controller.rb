@@ -2,7 +2,7 @@
 module Assessments
   module EmployeeResults
     class QuestionsController < BaseController
-      before_action :load_question, :load_aggregated_answers, :filter_answers
+      before_action :load_question, :load_aggregated_answers
 
       def show
         @recommendations = @question

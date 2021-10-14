@@ -35,13 +35,13 @@ module.exports = {
           DEFAULT: '#bababa',
           'light': '#d4d4d4',
           'light-bg': '#f7f8fa',
+          'main': '#cecece',
           'main-bg': '#F9FAFB',
           'medium-bg': '#e1e5e6',
           'nav': '#efefef',
-          'main': '#cecece',
-          'text': '#727070',
           'signup-steps-bg': '#c8d0d5',
           'signup-steps-text': '#9caab2',
+          'text': '#727070',
 
           // New V2 colours from style guide in Figma.
           'cta': '#18181B',
@@ -49,13 +49,17 @@ module.exports = {
           '2': '#9C9EA5',
           '3': '#C5CFD6',
           '4': '#DAE1E8',
-          '5': '#E5E7EB'
+          '5': '#E5E7EB',
+          '6': '#5A5856',
+          'library-bg': '#151515',
+          'side-nav-bg': '#0D0D0D'
         },
         red: {
           DEFAULT: '#FF3B30',
           'score': '#f9423a'
         },
         orange: {
+          'light-pastel': '#fff8f3',
           'light': '#fba54b',
           'dark': '#ff9500',
           'score': '#ff8200',

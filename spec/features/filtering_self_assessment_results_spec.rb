@@ -66,7 +66,6 @@ RSpec.describe 'Filtering self assessment results', type: :feature do
     end
 
     it 'shows the responses of the reps', js: true do
-      expect(page).to have_content 'Filter Results'
       find("#expand-section-#{question.section.number}-question-scores").click
       find("#expand-#{question.id}").click
       location_row = find('.js-answer-yes')
