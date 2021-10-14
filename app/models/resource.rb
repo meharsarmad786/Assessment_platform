@@ -3,7 +3,7 @@
 # completed their first self-assessment, and we also recommend resources for
 # specific questions of the assessment.
 class Resource
-  CACHE_EXPIRY = 1.second # Rails.env.test? ? 48.hours : 1.hour
+  CACHE_EXPIRY = Rails.env.test? ? 48.hours : 1.hour
 
   class Set < Array
     def find_with_id(id)
@@ -96,7 +96,7 @@ class Resource
   end
 
   def self.organised_categories(categories, resources)
-    full_category_list = [{ name: 'All', id: 000, data: [] }]
+    full_category_list = []
 
     categories.each do |ca|
       obj = { name: ca.name, id: ca.id, data: [] }
@@ -104,15 +104,10 @@ class Resource
     end
 
     resources.each do |resource|
-      if resource.category.present?
-        resource.category.each do |category|
-          cat = full_category_list.select { |single_category| single_category[:name] == category.name }
-          cat.first[:data] << resource
-          puts cat.first[:data]
-        end
-      else
-        cat = full_category_list.select { |single_category| single_category[:name] == 'All' }
+      resource.category.each do |category|
+        cat = full_category_list.select { |single_category| single_category[:name] == category.name }
         cat.first[:data] << resource
+        puts cat.first[:data]
       end
     end
 
