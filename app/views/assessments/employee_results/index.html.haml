@@ -19,7 +19,7 @@
       .flex.justify-between.p-4.md:p-0
         .text-2xl.font-semibold
           Full Report
-        = render 'assessments/shared/previous_assessments_dropdown', path_helper: :assessment_employee_results_path
+        = render 'assessments/shared/dropdowns', locations: @locations, completed_assessments: @completed_assessments, path_helper: :assessment_employee_results_path
 
       - @sections.each do |section|
         = render 'assessments/employee_results/section', section: section, comparison: @comparison

@@ -33,9 +33,22 @@ class DashboardController < ApplicationController
     # If they're not an org owner, but they are a rep, show a 'show' dashboard
     # which lets them complete their self assessments
     if !current_user.owner_of && current_user.representative_for.any?
+      @organisation = current_user.organisation
+      @assessment = @organisation.current_assessment
+
+      if @assessment.in_state? :employee_assessment_processed
+        @self_assessments = @assessment.self_assessments.submitted.where(user: current_user)
+        @self_assessment_overview = SelfAssessmentOverview.new @self_assessments, @assessment
+        @self_assessments_sections = @assessment.representative_survey.sections
+
+        load_employee_assessment_sections!
+        load_employee_assessment_results!
+
+        render 'dashboard/representatives/employee_assessment_processed'
+        return
+      end
+
       if current_user.incomplete_self_assessments.empty?
-        @organisation = current_user.organisation
-        @assessment = @organisation.current_assessment
         @self_assessments = @assessment.self_assessments.submitted.where(user: current_user)
         @self_assessment_overview = SelfAssessmentOverview.new @self_assessments, @assessment
         @self_assessments_sections = @assessment.representative_survey.sections

@@ -19,6 +19,13 @@ module Assessments
         @aggregated_answers = @assessment.aggregated_answers
           .joins(:question)
           .where(questions: { section_id: @section })
+
+        if params[:location].present?
+          @aggregated_answers = @aggregated_answers
+            .where(
+              location_id: params[:location]
+            )
+        end
       end
 
       def load_section

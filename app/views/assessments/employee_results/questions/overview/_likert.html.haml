@@ -28,7 +28,7 @@
             - else
               .w-full.md:w-64.2xl:w-80
                 = turbo_frame_tag "question-bar-#{question.id}",
-                  src: assessment_question_bar_path(@assessment, question, filterable_attr_params),
+                  src: assessment_question_bar_path(@assessment, question, filterable_attr_params, location_params),
                   loading: 'lazy'
 
   .hidden{ data: { target: 'results.questionDetails', 'question-number': question.number_as_text }}
