@@ -12,11 +12,12 @@
     - sets.each do |set|
       .text-xs.md:text-sm.pt-4.space-y-2.lg:mx-8{data: {tabs: {target: 'panel'}}}
         %div{ data: { controller: 'demographics', demographics: { assessment: { value: set.assessment.id }, comparison: { value: 'comparison' }, url: { value: filtered_demographics_assessment_employee_results_path(set.assessment, question) } } } }
-          = render '/assessments/shared/results/demographics/filters',
-            assessment: set.assessment,
-            question: question,
-            comparison_type: 'comparison',
-            screen_type: 'default'
+          .mb-3
+            = render '/assessments/shared/results/demographics/filters',
+              assessment: set.assessment,
+              question: question,
+              comparison_type: 'comparison',
+              screen_type: 'default'
           = render 'assessments/shared/results/demographics/comparison_set',
             labels: labels,
             sets: sets,

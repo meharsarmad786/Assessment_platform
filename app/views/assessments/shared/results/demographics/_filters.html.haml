@@ -1,5 +1,5 @@
 - if filtering_enabled(assessment, question)
-  %ul.checkbox-tags.my-3.px-6.lg:px-8
+  %ul.checkbox-tags.text-xs
     %li
       = check_box_tag "all__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", 'all', true, data: { target: 'demographics.all', action: 'change->demographics#resetFilters' }, class: 'test-filter-all'
       = label_tag "all__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", 'All', class: 'mr-3 my-1'
