@@ -85,16 +85,6 @@ class Resource
     data.categories
   end
 
-  def self.category_names(categories)
-    names = []
-
-    categories.each do |category|
-      names << category.name
-    end
-
-    names
-  end
-
   def self.organised_categories(categories, resources)
     full_category_list = []
 
