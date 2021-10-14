@@ -85,23 +85,24 @@ class Resource
     data.categories
   end
 
+  # DatoCMS doesnt allow you to get all resources within its parent category. This method
+  # creates the data structre needed
   def self.organised_categories(categories, resources)
-    full_category_list = []
+    category_list = []
 
     categories.each do |ca|
       obj = { name: ca.name, id: ca.id, data: [] }
-      full_category_list << obj
+      category_list << obj
     end
 
     resources.each do |resource|
       resource.category.each do |category|
-        cat = full_category_list.select { |single_category| single_category[:name] == category.name }
-        cat.first[:data] << resource
-        puts cat.first[:data]
+        cat = category_list.find { |single_category| single_category[:name] == category.name }
+        cat[:data] << resource
       end
     end
 
-    full_category_list.select { |single_category| single_category[:data].present? }
+    category_list.select { |category| category[:data].present? }
   end
 
   def self.query(query)
