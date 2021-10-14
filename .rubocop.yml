@@ -49,5 +49,10 @@ Layout/LineLength:
 Layout/MultilineMethodCallBraceLayout:
   Enabled: false
 
+# We use one for the DatoCMS URL
 Style/GlobalVars:
+  Enabled: false
+
+# Silence for cases such as 'and return'
+Style/AndOr:
   Enabled: false

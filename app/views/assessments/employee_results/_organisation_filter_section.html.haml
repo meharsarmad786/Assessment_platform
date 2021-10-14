@@ -1,8 +1,0 @@
-= render 'filter_section_header', type: type do
-  .text-sm.lg:text-base{ data: { target: 'filters.filterSection', type: type }, class: params[type].nil? ? 'hidden' : nil }
-    - options.each do |option|
-      .border-solid.border-gray-400.border-b.py-1
-        = label_tag do
-          .flex.justify-between.items-center
-            = option.name
-            = check_box_tag "#{type}[]", option.id, params[type]&.include?(option.id.to_s), data: { target: 'filters.filter', action: 'change->filters#toggleSubmit' }
