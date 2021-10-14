@@ -126,6 +126,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
     employee_answer_2021_alt_question.question.update!(section: question_2021.section)
     # Needs to be part of the right survey at least (this killed me for like...
     # an hour. I'm sorry future devs who have to deal with these tests).
+    # :sob:
     employee_answer_2020_alt_question.question.section.update(survey: question_2020.section.survey)
 
     # Join 2021 question up to 2020
@@ -137,10 +138,12 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
     question_2021.section.update!(title: current_section_title)
 
     # Sort out their demographics
-    [[employee_answer_2020_a, demographic_a],
-     [employee_answer_2020_b, demographic_b],
-     [employee_answer_2021_a, demographic_c],
-     [employee_answer_2021_b, demographic_d]].each do |answer, demographic|
+    [
+      [employee_answer_2020_a, demographic_a],
+      [employee_answer_2020_b, demographic_b],
+      [employee_answer_2021_a, demographic_c],
+      [employee_answer_2021_b, demographic_d]
+    ].each do |answer, demographic|
       answer.submission.result.update!(demographic)
     end
 
@@ -265,7 +268,10 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
         expect(page).to have_text 'No comparable data'
       end
 
-      ## Test Top 3 / Bottom 3 (2020) filters
+      ## Test Top 3 / Bottom 3 (2021) filters
+      # This is the assessment where filtering is enabled for this question
+      click_on "Top 3 / Bottom 3 (#{assessment_2.created_at.year})"
+
       all_filter = all('.test-filter-all', obscured: false).first
       # Test 'All' filter is checked by default
       expect(all_filter.checked?).to be true
