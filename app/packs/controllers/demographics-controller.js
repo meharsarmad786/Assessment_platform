@@ -2,7 +2,7 @@ import { Controller } from 'stimulus';
 
 // Controls behaviour for demographics filters when viewing results.
 export default class extends Controller {
-  static targets = ['filter', 'dataContainer', 'mobileDataContainer', 'all'];
+  static targets = ['filter', 'dataContainer', 'all'];
   static values = { url: String, comparison: String, assessment: String };
 
   async applyFilter(e) {
