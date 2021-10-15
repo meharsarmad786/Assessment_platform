@@ -1,9 +1,9 @@
 require 'rails_helper'
 
 RSpec.describe 'Filling out a self-assessment', type: :feature do
-  let!(:school_section) { FactoryBot.create(:section, :school_representative, :with_questions, number: 1)}
-  let!(:section) { FactoryBot.create(:section, :business_representative, :with_questions, number: 1)}
-  let!(:section_2) { FactoryBot.create(:section, :business_representative, :with_questions, number: 2, survey: section.survey)}
+  let!(:school_section) { FactoryBot.create(:section, :school_representative, :with_questions, number: 1) }
+  let!(:section) { FactoryBot.create(:section, :business_representative, :with_questions, number: 1) }
+  let!(:section_2) { FactoryBot.create(:section, :business_representative, :with_questions, number: 2, survey: section.survey) }
   let(:user) { FactoryBot.create :user, :confirmed }
   let(:organisation) { FactoryBot.create :organisation, :complete_with_info, owner: user }
   let!(:assessment) { FactoryBot.create :assessment, :self_assessment_launched, representative_survey: section.survey }
@@ -24,7 +24,6 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
     end
 
     context 'for a school' do
-
       before do
         organisation.update(organisation_type: :school)
         assessment.representative_survey = school_section.survey
@@ -123,11 +122,11 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
 
         context 'if the organisation information is complete' do
           before do
-            assessment.organisation.update(name: FFaker::Company.name, industry:Industry.names.sample, reason_for_signup: FFaker::Company.catch_phrase)
+            assessment.organisation.update(name: FFaker::Company.name, industry: Industry.names.sample, reason_for_signup: FFaker::Company.catch_phrase)
           end
 
           it 'works' do
-            click_link "Complete Self Assessment"
+            click_link 'Complete Self Assessment'
             complete_self_assessment_section(section)
             click_button 'Next'
             complete_self_assessment_section(section_2)
@@ -151,7 +150,7 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
             context 'filling out both self-assessments' do
               it 'works' do
                 within("#test-self-assessment-#{locations.first.id}") do
-                  click_link("Complete Self Assessment")
+                  click_link('Complete Self Assessment')
                 end
                 complete_self_assessment_section(section)
                 click_button 'Next'
@@ -160,7 +159,7 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
                 expect(page).to have_content 'Thank you for completing your Self Assessment'
                 expect(page).to_not have_content "#{locations.first.name} Self Assessment"
                 expect(page).to have_content "#{locations.second.name} Self Assessment"
-                click_link("Complete Self Assessment")
+                click_link('Complete Self Assessment')
                 complete_self_assessment_section(section)
                 click_button 'Next'
                 complete_self_assessment_section(section_2)
@@ -174,74 +173,4 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
       end
     end
   end
-
-  context 'as a rep' do
-    let!(:locations) { FactoryBot.create_list :location, 5, :with_representative, assessment: assessment }
-    let(:rep) { locations.first.representative }
-
-    before do
-      rep.update(confirmed_at: Time.now)
-      sign_in rep
-      visit '/'
-    end
-
-    it 'can see the self-assessment widget on the dashboard' do
-      expect(page).to have_content "#{rep.representative_for.first.name} Self Assessment"
-    end
-
-    context 'completing the self assessment' do
-      before do
-        click_link "Complete Self Assessment"
-        complete_self_assessment_section(section)
-        click_button 'Next'
-        complete_self_assessment_section(section_2)
-        click_button 'Submit Assessment'
-      end
-
-      it 'works' do
-        expect(page).to have_current_path root_path
-        expect(page).to have_content 'Thank you for completing your Self Assessment'
-      end
-
-      it 'removes the location self-assessment widget from the dashboard' do
-        expect(page).to have_current_path root_path
-        expect(page).to_not have_content "#{locations.first.name} Self Assessment"
-      end
-    end
-
-    context 'for two locations' do
-      before do
-        locations.second.update(representative: rep)
-        visit '/'
-      end
-
-      it 'can see two widgets on the dashboard' do
-        expect(page).to have_content "#{locations.first.name} Self Assessment"
-        expect(page).to have_content "#{locations.second.name} Self Assessment"
-      end
-
-      context 'filling out both self-assessments' do
-        it 'works' do
-          within("#test-self-assessment-#{locations.first.id}") do
-            click_link("Complete Self Assessment")
-          end
-          complete_self_assessment_section(section)
-          click_button 'Next'
-          complete_self_assessment_section(section_2)
-          click_button 'Submit Assessment'
-          expect(page).to have_content 'Thank you for completing your Self Assessment'
-          expect(page).to_not have_content "#{locations.first.name} Self Assessment"
-          expect(page).to have_content "#{locations.second.name} Self Assessment"
-          click_link("Complete Self Assessment")
-          complete_self_assessment_section(section)
-          click_button 'Next'
-          complete_self_assessment_section(section_2)
-          click_button 'Submit Assessment'
-          expect(page).to_not have_content "#{locations.first.name} Self Assessment"
-          expect(page).to_not have_content "#{locations.second.name} Self Assessment"
-        end
-      end
-    end
-  end
-
 end
