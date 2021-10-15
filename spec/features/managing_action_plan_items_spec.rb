@@ -151,7 +151,10 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
         fill_in 'action_plan_item_notes', with: 'Notes!'
         select 'High', from: 'action_plan_item_severity'
         fill_in 'action_plan_item_due_date', with: Date.tomorrow
+
         click_button 'Save'
+        expect(page).not_to have_button 'Save'
+        expect(page).to have_button('Item updated', disabled: true)
       end
 
       expect(page).to have_content 'New title'
@@ -166,8 +169,7 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
       expect(page).to have_content action_plan_item.title
       find('.summary-arrow').click
 
-      expect(page).to have_link 'Delete'
-      click_on 'Delete'
+      find("#test-delete-#{action_plan_item.id}").click
       page.accept_alert
 
       expect(page).not_to have_content action_plan_item.title
