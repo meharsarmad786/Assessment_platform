@@ -1,6 +1,6 @@
 .flex.items-center.text-sm.py-3{class: local_assigns[:class]}
-  -# Safety check that we have a label & label key
-  - if row.label.present? && row.label_key.present?
+  - if row.label.present?
+    -# = row.label
     = t("assessments.employee_results.demographics_breakdown.labels.#{row.label_key}.#{row.label}")
   - else
     Unknown demographic

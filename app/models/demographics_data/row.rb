@@ -17,10 +17,13 @@ class DemographicsData
 
     # Function to return the label of a row.
     def label
-      key_name = label_key
-      key = key_name.pluralize
-      demographic = EmployeeAssessment.send(key)
-      demographic.key(@data[key_name])
+      key_name = label_key # 'gender'
+      key = key_name.pluralize # 'genders'
+      demographic_group = EmployeeAssessment.send(key) # {"man"=>0, "woman"=>1, "trans_man"=>2, "trans_woman"=>3, "non_binary"=>4, "prefer_not_to_say"=>5, "matches_assignment_at_birth"=>6, "none"=>8}
+      value = @data[key_name] # 0
+      demographic = demographic_group.key(value) # "man"
+      I18n.t("assessments.employee_results.demographics_breakdown.labels.#{key_name}.#{demographic}")
+      demographic
     end
 
     def label_key
