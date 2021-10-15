@@ -29,18 +29,19 @@
             - else
               %span.font-semibold Notes:
               = ap_item.notes if ap_item.notes.present?
-        .flex.flex-col
-          .m-3{
-            data: {
-              controller: 'action-plan-modal',
-              'action-plan-modal-update-path-value': action_plan_item_path(ap_item),
-              }
+        .flex.items-start.justify-between{
+          data: {
+            controller: 'action-plan-modal',
+            'action-plan-modal-update-path-value': action_plan_item_path(ap_item),
             }
-            %button.button.black.w-full{
-              data: {
-                action: 'click->action-plan-modal#toggleModal',
-                target: 'action-plan-modal.openModal'
-              }
-            } Edit
-            = render 'edit_action_plan_item_modal', action_plan_item: ap_item
-          = link_to 'Delete', action_plan_item_path(ap_item), method: :delete, data: {confirm: "Are you sure?"}, class: 'button red text-center m-3'
+          }
+          %button.button.white.border.border-8.border-black.text-lg.m-2.h-14.mr-2{
+            class: 'w-2/3',
+            data: {
+              action: 'click->action-plan-modal#toggleModal',
+              target: 'action-plan-modal.openModal'
+            }
+          } Edit
+          = render 'edit_action_plan_item_modal', action_plan_item: ap_item
+          = link_to action_plan_item_path(ap_item), method: :delete, data: {confirm: "Are you sure?"}, class: 'button white rounded border-8 border border-black w-1/3 text-center h-14 m-2' do
+            = inline_svg_tag("icons/bin.svg", class: "object-scale-down fill-current h-8 inline")
