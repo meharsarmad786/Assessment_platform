@@ -32,6 +32,14 @@ class DemographicsData
       @data.keys.select { |key| DEMOGRAPHIC_NAMES.include?(key) }
     end
 
+    # TODO: find a label from a label key = maybe move to EmployeeAssessment class
+    def find_label(label_key)
+      key = label_key.pluralize # 'genders'
+      demographic_group = EmployeeAssessment.send(key) # {"man"=>0, "woman"=>1, "trans_man"=>2, "trans_woman"=>3, "non_binary"=>4, "prefer_not_to_say"=>5, "matches_assignment_at_birth"=>6, "none"=>8}
+      value = @data[label_key] # 0
+      demographic_group.key(value) # "man"
+    end
+
     # TODO: remove once not in use
     def label
       key = label_key.pluralize # 'genders'

@@ -37,13 +37,17 @@ class DemographicsData
     def self.from_data(data)
       arr = []
       GROUPS.map do |group_config|
-        # Find the relevant data
-        # TODO: handle multiple labels
         rows = data.select do |row|
-          row.label_key == group_config[:demographic] && group_config[:contains].include?(row.label)
+          row.label_keys.any? do |label_key|
+            # get any row.label_keys that match group_config[:demographic]
+            # and there is a matching label
+            label_key == group_config[:demographic] && group_config[:contains].include?(row.find_label(label_key))
+          end
         end
+
         next unless rows.any?
         # Construct a new group
+        # TODO: just check rows.label_keys are all the same still?
         arr << Group.new(rows, group_config[:label])
       end
       arr
@@ -54,14 +58,16 @@ class DemographicsData
     end
 
     # TODO: rename once original label is gone
-    # TODO: actually return the correct label
     def new_label
-      'Group'
+      # make sure the label is the group label
+      all_labels = @rows.map(&:new_label)
+      all_labels.compact.join(', ')
     end
 
     # TODO
     def label_keys
-      @rows.all(&:label_keys)
+      # are they all the same or do I need to map...
+      @rows.first.label_keys
     end
 
     # TODO: remove once not in use

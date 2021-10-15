@@ -81,7 +81,6 @@ class DemographicsData
     if assessment.employee_survey.v2_demographics?
       # Calculate groupings if using V2 demographics
       groups = Group.from_data @rows
-
       # And place them in @rows.
       @rows = (@rows + groups)
     end
