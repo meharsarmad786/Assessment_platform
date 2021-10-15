@@ -1,14 +1,14 @@
 require 'rails_helper'
 
 RSpec.describe 'Viewing the resources' do
-  let(:dashboard_business_resource_title) { "TEST Dashboard - Business resource" }
-  let(:not_dashboard_business_resource_title) { "TEST Not dashboard - Business resource" }
-  let(:dashboard_education_resource_title) { "TEST Dashboard - Education resource" }
-  let(:not_dashboard_education_resource_title) { "TEST Not dashboard - Education resource" }
+  let(:dashboard_business_resource_title) { 'TEST Dashboard - Business resource' }
+  let(:not_dashboard_business_resource_title) { 'TEST Not dashboard - Business resource' }
+  let(:dashboard_education_resource_title) { 'TEST Dashboard - Education resource' }
+  let(:not_dashboard_education_resource_title) { 'TEST Not dashboard - Education resource' }
 
-  it "doesn't work if you're not signed in" do
+  it 'doesnt work if you are not signed in' do
     visit '/resources'
-    expect(page).to have_content "You need to sign in or sign up before continuing"
+    expect(page).to have_content 'You need to sign in or sign up before continuing'
   end
 
   context 'signed in as an organisation owner who has not yet launched their assessment' do
@@ -54,20 +54,20 @@ RSpec.describe 'Viewing the resources' do
       end
 
       it 'can view the resource hub' do
-        expect(page).to have_content "GEC Library"
+        expect(page).to have_content 'GEC Library'
         expect(page).to have_link dashboard_education_resource_title
         expect(page).to have_link not_dashboard_education_resource_title
       end
 
       it 'can view a single resource' do
-        click_link dashboard_education_resource_title
+        resource_link = all("##{dashboard_education_resource_title.parameterize}").first
+        resource_link.click
         expect(page).to have_content dashboard_education_resource_title
         expect(page).to have_content 'This is the intro copy for the education resource'
       end
     end
 
     context 'for a business' do
-
       context 'on the dashboard' do
         it 'shows a sample of resources' do
           expect(page).to have_content 'Your eLearning modules will appear here'
@@ -101,7 +101,6 @@ RSpec.describe 'Viewing the resources' do
           it 'does not show education resources' do
             expect(page).to_not have_content dashboard_education_resource_title
           end
-
         end
       end
 
@@ -133,7 +132,7 @@ RSpec.describe 'Viewing the resources' do
 
     it 'does not work' do
       visit '/resources'
-      expect(page).to have_content "You must be signed in as an organisation owner"
+      expect(page).to have_content 'You must be signed in as an organisation owner'
     end
   end
 end
