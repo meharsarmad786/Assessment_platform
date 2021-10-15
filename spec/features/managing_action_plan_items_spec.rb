@@ -126,11 +126,12 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
   end
 
   context 'with an already existing action plan item', js: true do
+    let(:old_due_date) { 2.days.from_now.to_date }
     let!(:action_plan_item) do
       create :action_plan_item,
-        category: 1,
-        due_date: 2.days.from_now.to_date,
-        severity: 0,
+        category: :communication,
+        due_date: old_due_date,
+        severity: :low,
         organisation: organisation
     end
 
@@ -157,7 +158,7 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
       expect(page).to have_content 'Notes!'
       expect(page).to_not have_content 'Low'
       expect(page).to have_content 'High'
-      expect(page).to_not have_content 2.days.from_now.to_date.strftime('%d %b %y')
+      expect(page).to_not have_content old_due_date.strftime('%d %b %y')
       expect(page).to have_content Date.tomorrow.strftime('%d %b %y')
     end
 
