@@ -10,7 +10,7 @@ module Assessments
             question_id: @section.questions
           })
           @previous_aggregated_answers = AggregatedAnswer.where({
-            assessment_id: @previous_assessment.id,
+            assessment_id: @comparison_assessment.id,
             question_id: @section.questions.pluck(:old_question_id)
           })
 

@@ -18,7 +18,8 @@ RSpec.describe 'Resources', :js, :visual, type: :feature do
       visit '/resources'
       expect(page).to have_content 'GEC Library'
       page.percy_snapshot page, name: 'Education resources hub'
-      click_link dashboard_education_resource_title
+      resource_link = all("##{dashboard_education_resource_title.parameterize}").first
+      resource_link.click
       expect(page).to have_text 'This is the intro copy', wait: 15
       page.percy_snapshot page, name: 'Education single resource'
     end
@@ -30,7 +31,8 @@ RSpec.describe 'Resources', :js, :visual, type: :feature do
       visit '/resources'
       expect(page).to have_content 'GEC Library'
       page.percy_snapshot page, name: 'Business resources hub'
-      click_link dashboard_business_resource_title
+      resource_link = all("##{dashboard_business_resource_title.parameterize}").first
+      resource_link.click
       expect(page).to have_content 'Assess and Address', wait: 15
       page.percy_snapshot page, name: 'Single business resource'
     end

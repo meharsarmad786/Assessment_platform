@@ -126,6 +126,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
     employee_answer_2021_alt_question.question.update!(section: question_2021.section)
     # Needs to be part of the right survey at least (this killed me for like...
     # an hour. I'm sorry future devs who have to deal with these tests).
+    # :sob:
     employee_answer_2020_alt_question.question.section.update(survey: question_2020.section.survey)
 
     # Join 2021 question up to 2020
@@ -137,10 +138,12 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
     question_2021.section.update!(title: current_section_title)
 
     # Sort out their demographics
-    [[employee_answer_2020_a, demographic_a],
-     [employee_answer_2020_b, demographic_b],
-     [employee_answer_2021_a, demographic_c],
-     [employee_answer_2021_b, demographic_d]].each do |answer, demographic|
+    [
+      [employee_answer_2020_a, demographic_a],
+      [employee_answer_2020_b, demographic_b],
+      [employee_answer_2021_a, demographic_c],
+      [employee_answer_2021_b, demographic_d]
+    ].each do |answer, demographic|
       answer.submission.result.update!(demographic)
     end
 
@@ -174,7 +177,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
   context 'viewing the results year-on-year' do
     # Lots of expectations within one test to keep this file from being super
     # slow.
-    it 'works' do
+    it 'works', js: true do
       click_button assessment_2.created_at.year.to_s
       click_link 'Year-on-year'
 
@@ -218,6 +221,8 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
 
       # Expand question.
       find("#expand-#{question_2021.id}").click
+      # Wait for it to load (helps to avoid random failures)
+      expect(page).not_to have_text 'Loading...'
 
       # Check Top 3 / Bottom 3 (current year)
       # Intersex answered 50% negative in 2021, with no comparable data in 2020
@@ -262,6 +267,38 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
       within '.test-comparison-bar-index-1-gender-man' do
         expect(page).to have_text 'No comparable data'
       end
+
+      ## Test Top 3 / Bottom 3 (2021) filters
+      # This is the assessment where filtering is enabled for this question
+      click_on "Top 3 / Bottom 3 (#{assessment_2.created_at.year})"
+
+      all_filter = all('.test-filter-all', obscured: false).first
+      # Test 'All' filter is checked by default
+      expect(all_filter.checked?).to be true
+
+      # Test clicking 1 filter works
+      # Women should be displayed initially
+      expect(page).to have_css('.test-comparison-bar-index-0-sex-woman')
+      expect(page).to have_css('.test-comparison-bar-index-1-sex-woman')
+
+      # Filter by sexuality
+      sexuality_filter = all('.test-filter-sexuality', obscured: false).first
+      sexuality_filter.click
+
+      # Women should now not display
+      expect(page).not_to have_css('.test-comparison-bar-index-0-sex-woman')
+      expect(page).not_to have_css('.test-comparison-bar-index-1-sex-woman')
+
+      # LGBQ+ should be there
+      expect(page).to have_css('.test-comparison-bar-index-0-sexuality-lgbq')
+      expect(page).to have_css('.test-comparison-bar-index-1-sexuality-lgbq')
+
+      # Click All
+      find('.test-filter-all', obscured: false).click
+
+      # Expect to see Women again
+      expect(page).to have_css('.test-comparison-bar-index-0-sex-woman')
+      expect(page).to have_css('.test-comparison-bar-index-1-sex-woman')
 
       ## Test All
       click_on "All (#{assessment_2.created_at.year})"

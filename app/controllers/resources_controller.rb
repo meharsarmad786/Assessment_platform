@@ -5,6 +5,8 @@ class ResourcesController < ApplicationController
   def index
     resource_type = @organisation.school? ? 'Education' : 'Business'
     @resources = Resource.all resource_type
+    @categories = Resource.categories
+    @organised_categories = Resource.organised_categories(@categories, @resources)
   end
 
   def show
