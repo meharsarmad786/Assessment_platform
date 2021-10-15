@@ -36,6 +36,18 @@ RSpec.feature 'Viewing the dashboard as a rep', type: :feature, js: true do
         expect(page).to have_current_path root_path
         expect(page).to_not have_content "#{locations.first.name} Self Assessment"
       end
+
+      context 'viewing resources' do
+        it 'can see the resources widget on the dashboard' do
+          expect(page).to have_content 'Here are some recommended resources'
+          expect(page).to have_link 'View all resources'
+        end
+
+        it 'rep can view resources page' do
+          click_link 'View all resources'
+          expect(page).to have_content 'TEST Dashboard - Business resource'
+        end
+      end
     end
 
     context 'for two locations' do
