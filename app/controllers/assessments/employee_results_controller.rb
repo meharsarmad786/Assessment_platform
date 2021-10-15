@@ -46,6 +46,7 @@ class Assessments::EmployeeResultsController < ApplicationController
     @filters = filtered_demographics_params.dig(:employee_result, :filters)
     @demographics_data = DemographicsData.all(@assessment, @question, @filters)
     @comparison = filtered_demographics_params[:comparison_type] == 'comparison'
+    top_3_bottom_3_enabled = total(@aggregated_answers, @question) >= Rails.configuration.minimum_granularity
 
     begin
       if @comparison && @question.old_question.present?
@@ -70,7 +71,11 @@ class Assessments::EmployeeResultsController < ApplicationController
 
         render 'demographics_data_comparison', layout: false
       else
-        render 'demographics_data_single', layout: false
+
+        render json: {
+          'top_3_bottom_3_enabled' => top_3_bottom_3_enabled,
+          'html' => render_to_string(partial: 'demographics_data_single.html.haml')
+        }
       end
     rescue ActionView::Template::Error
       render json: 'Something went wrong.', status: :internal_server_error
@@ -83,12 +88,9 @@ class Assessments::EmployeeResultsController < ApplicationController
     params.permit({ employee_result: { filters: [] } }, :comparison_type, :question_id, :anchor_assessment)
   end
 
-  def total
-    # Pick a random question
-    question_id = @aggregated_answers.limit(1).first.question_id
-
+  def total(aggregated_answers, question)
     # Sum number of responses
-    @aggregated_answers.where(question_id: question_id).sum('num_of_responses')
+    aggregated_answers.where(question: question).sum('num_of_responses')
   end
 
   def find_organisation!
