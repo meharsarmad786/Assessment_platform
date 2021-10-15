@@ -846,7 +846,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
       expect(page).to have_css('.test-bottom-3-label', text: 'Men')
     end
 
-    it 'does not show results below threshold after filtering by demographics', js: true do
+    it 'does not show results below the minimum granularity after filtering by demographics', js: true do
       Rails.configuration.minimum_granularity = 4
 
       find("#expand-section-#{question.section.number}-question-scores").click
@@ -861,6 +861,24 @@ RSpec.describe 'Viewing employee results', type: :feature do
       # should be 3 happy LGBQ+s and 4 unhappy Heterosexuals! expect LGBQ+ to not be hidden
       expect(page).not_to have_css('.test-top-3-label', text: 'LGBQ+')
       expect(page).to have_css('.test-bottom-3-label', text: 'Heterosexual')
+    end
+
+    it 'shows a message if there is no data above the minimum granularity', js: true do
+      Rails.configuration.minimum_granularity = 6
+
+      find("#expand-section-#{question.section.number}-question-scores").click
+      find("#expand-#{question.id}").click
+
+      # Wait for it to load
+      expect(page).not_to have_text 'Loading...'
+
+      # There are multiple on the page hidden, find the one that is not obscured
+      filter = all('.test-filter-sexuality', obscured: false).first
+      filter.click
+      # should be 3 happy LGBQ+s and 4 unhappy Heterosexuals! expect LGBQ+ to not be hidden
+      expect(page).not_to have_css('.test-top-3-label', text: 'LGBQ+')
+      expect(page).not_to have_css('.test-bottom-3-label', text: 'Heterosexual')
+      expect(page).to have_text('Demographic groups representing fewer than 6 employees/staff cannot be displayed, as to protect their anonymity.')
     end
   end
 end

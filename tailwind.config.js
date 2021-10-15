@@ -105,7 +105,12 @@ module.exports = {
         '5': '1.25rem',
         '6': '1.5rem',
         '7': '1.75rem',
-        '8': '2rem'
+        '8': '2rem',
+        '14': '14rem',
+        '18': '18rem'
+      },
+      maxWidth: {
+        '18': '18rem'
       },
       boxShadow: {
         bottom: '0px 4px 6px 0px rgba(0, 0, 0, 0.03)',
@@ -166,6 +171,7 @@ module.exports = {
     cursor: ['responsive', 'hover', 'focus', 'disabled']
   },
   plugins: [
-    require('@tailwindcss/line-clamp')
+    require('@tailwindcss/line-clamp'),
+    require('@tailwindcss/aspect-ratio')
   ]
 };
