@@ -10,6 +10,10 @@ class ResourcesController < ApplicationController
   end
 
   def category
+    resource_type = @organisation.school? ? 'Education' : 'Business'
+    category_id = params['category_id']
+    @category = Resource.category(category_id)
+    @resources = Resource.category_resources(resource_type, category_id)
   end
 
   def show
