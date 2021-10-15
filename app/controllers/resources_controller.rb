@@ -9,6 +9,9 @@ class ResourcesController < ApplicationController
     @organised_categories = Resource.organised_categories(@categories, @resources)
   end
 
+  def category
+  end
+
   def show
     @resource = Resource.fetch_by_id params[:id]
     unless @resource
