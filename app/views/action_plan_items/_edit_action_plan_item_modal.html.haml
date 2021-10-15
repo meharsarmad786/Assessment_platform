@@ -3,7 +3,7 @@
     .fixed.inset-0.bg-black.bg-opacity-50.transition-opacity{ data: { action: 'click->action-plan-modal#toggleModal' } }
     %span.hidden.sm:inline-block.sm:align-middle.sm:h-screen &#8203;
     .inline-block.align-bottom.bg-white.rounded-lg.text-left.overflow-hidden.transform.transition-all.sm:my-8.sm:align-middle.sm:max-w-xl.lg:max-w-3xl.sm:w-full
-      = form_with model: action_plan_item, url: action_plan_item_path(action_plan_item), data: { target: 'action-plan-modal.form' } do |f|
+      = form_with model: action_plan_item, data: { target: 'action-plan-modal.form' } do |f|
         .modal.relative.max-w-5xl.p-4
           .flex.justify-between.w-full.p-3
             %h2.text-lg.font-semibold Edit action plan item
