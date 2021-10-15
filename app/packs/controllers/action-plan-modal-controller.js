@@ -31,7 +31,7 @@ export default class extends Controller {
 
     // Modify button so that it is in the "pending" state
     this.submitTarget.disabled = true;
-    this.submitTarget.innerHTML = 'Adding to plan ...';
+    this.submitTarget.value = 'Adding to plan ...';
     this.submitTarget.classList.replace('black', 'grey');
     this.submitTarget.classList.add('cursor-default');
 
@@ -71,7 +71,7 @@ export default class extends Controller {
           // Raise an alert and reset the button
           alert("Something went wrong. Please try adding the recommendation to your action plan again.");
           this.submitTarget.disabled = false;
-          this.submitTarget.innerHTML = originalButtonCopy;
+          this.submitTarget.value = originalButtonCopy;
           this.submitTarget.classList.replace('grey', 'black');
           this.submitTarget.classList.remove('cursor-default');
         }
@@ -90,6 +90,10 @@ export default class extends Controller {
 
     // Modify button so that it is in the "pending" state
     this.submitTarget.disabled = true;
+    this.submitTarget.value = 'Updating item...';
+    this.submitTarget.classList.replace('black', 'grey');
+    this.submitTarget.classList.add('cursor-default');
+
     
     const response = await fetch(this.updatePathValue, {
       method: "PATCH",
@@ -99,12 +103,22 @@ export default class extends Controller {
       body: formData
     });
 
-    if (response.ok) {
-      location.reload();
-    } else {
-      alert("Something went wrong. Please try updating your action plan again.");
-      this.submitModalTarget.classList.remove('cursor-default');
-      this.submitModalTarget.disabled = false;
-    }
+    setTimeout(
+      response => {
+        if (response.ok) {
+          // Modify button so that it is in the "success" state
+          this.submitTarget.value = 'Item updated';
+          this.submitTarget.classList.replace('grey', 'green');
+          setTimeout(() => location.reload(), 1000);
+        } else {
+          alert("Something went wrong. Please try updating your action plan again.");
+          this.submitModalTarget.classList.remove('cursor-default');
+          this.submitModalTarget.disabled = false;
+        }
+      },
+      1000,
+      response
+    )
+
   }
 }
