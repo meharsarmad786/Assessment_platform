@@ -1,0 +1,25 @@
+- if filtering_enabled(assessment, question)
+  %ul.checkbox-tags.text-xs
+    %li
+      = check_box_tag "all__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", 'all', true, data: { target: 'demographics.all', action: 'change->demographics#resetFilters' }, class: 'test-filter-all'
+      = label_tag "all__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", 'All', class: 'mr-3 my-1'
+    %li
+      = check_box_tag "gender__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", 'gender', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }
+      = label_tag "gender__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", 'Gender', class: 'mr-3 my-1'
+    %li
+      = check_box_tag "sexuality__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", 'sexuality', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }, class: 'test-filter-sexuality'
+      = label_tag "sexuality__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", 'Sexuality', class: 'mr-3 my-1'
+    %li
+      = check_box_tag "ethnic_group__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", 'ethnic_group', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }
+      = label_tag "ethnic_group__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", 'Race / Ethnicity', class: 'mr-3 my-1'
+    %li
+      = check_box_tag "parental_status__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", 'parental_status', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }
+      = label_tag "parental_status__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", 'Parent / Carer', class: 'mr-3 my-1'
+    %li
+      = check_box_tag "disability__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", 'disability', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }
+      = label_tag "disability__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", 'Disability / Neurodiversity', class: 'mr-3 my-1'
+    %li
+      = check_box_tag "socio_economic_status__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", 'socio_economic_status', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }
+      = label_tag "socio_economic_status__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", 'Socio-Econ. Status', class: 'mr-3 my-1'
+- else
+  - nil
