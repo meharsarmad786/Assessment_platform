@@ -21,7 +21,7 @@
             - else
               .p-6 There are no comments for this question.
           .hidden{"data-tabs-target" => "panel"}
-            - if meets_minimum_granularity(@assessment, @question)
+            - if @top_3_bottom_3_enabled
               .mt-3.px-6.lg:px-8
                 = render '/assessments/shared/results/demographics/filters',
                   assessment: @assessment,
@@ -42,7 +42,8 @@
                       question: @question,
                       demographics: DemographicsData.all(@assessment, @question, @filters)
                 .hidden{"data-tabs-target" => "panel"}
-                  = render 'assessments/shared/results/all_demographics', question: @question, demographics: DemographicsData.all(@assessment, @question)
+                  .fade-in{ data: { target: 'demographics.allTabContainer' } }
+                    = render 'assessments/shared/results/all_demographics', question: @question, demographics: DemographicsData.all(@assessment, @question)
             - else
               = render 'assessments/shared/results/all_demographics', question: @question, demographics: DemographicsData.all(@assessment, @question)
 
@@ -69,7 +70,7 @@
         .p-1.lg:p-5
           %h3.font-semibold.text-2xl.my-5
             Demographic breakdown
-          - if meets_minimum_granularity(@assessment, @question)
+          - if @top_3_bottom_3_enabled
             .py-5.space-y-2.px-6.lg:px-8
               = render '/assessments/shared/results/demographics/filters',
                 assessment: @assessment,

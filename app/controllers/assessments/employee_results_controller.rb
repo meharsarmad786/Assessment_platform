@@ -20,6 +20,10 @@ class Assessments::EmployeeResultsController < ApplicationController
     @locations = @assessment.locations
     @departments = @assessment.departments
     @aggregated_answers = AggregatedAnswer.where assessment_id: @assessment.id
+    # Pick a random question
+    question = @aggregated_answers.limit(1).first.question
+    @demographic_data = DemographicsData.all(@assessment, question)
+    @top_3_bottom_3_enabled = @demographic_data.count >= 6
 
     # Fetch the sections for the assessment
     @sections = @assessment.employee_survey.sections.order(number: :asc)
@@ -37,6 +41,7 @@ class Assessments::EmployeeResultsController < ApplicationController
     )
   end
 
+  # I am so sorry
   # Used for filtering the top 3/ bottom 3 demographics results - demographics-controller.js
   # PATCH /assessments/:assessment_id/employee_results/questions/:question_id/filtered_demographics
   def filtered_demographics
@@ -46,7 +51,7 @@ class Assessments::EmployeeResultsController < ApplicationController
     @filters = filtered_demographics_params.dig(:employee_result, :filters)
     @demographics_data = DemographicsData.all(@assessment, @question, @filters)
     @comparison = filtered_demographics_params[:comparison_type] == 'comparison'
-    top_3_bottom_3_enabled = total(@aggregated_answers, @question) >= Rails.configuration.minimum_granularity
+    @top_3_bottom_3_enabled = @demographics_data.count >= 6
 
     begin
       if @comparison && @question.old_question.present?
@@ -69,13 +74,15 @@ class Assessments::EmployeeResultsController < ApplicationController
         anchor_assessment = Assessment.find(filtered_demographics_params[:anchor_assessment])
         @anchor_set = @sets.find { |set| set.assessment == anchor_assessment }
 
-        render 'demographics_data_comparison', layout: false
+        if @top_3_bottom_3_enabled
+          render json: { 'html' => render_to_string(partial: 'demographics_data_comparison.html.haml') }
+        else
+          render json: { 'html' => render_to_string(partial: 'assessments/shared/results/all_demographics.html.haml', locals: { demographics: @demographics_data }) }
+        end
+      elsif !@comparison && @top_3_bottom_3_enabled
+        render json: { 'html' => render_to_string(partial: 'demographics_data_single.html.haml') }
       else
-
-        render json: {
-          'top_3_bottom_3_enabled' => top_3_bottom_3_enabled,
-          'html' => render_to_string(partial: 'demographics_data_single.html.haml')
-        }
+        render json: { 'html' => render_to_string(partial: 'assessments/shared/results/all_demographics.html.haml', locals: { demographics: @demographics_data }) }
       end
     rescue ActionView::Template::Error
       render json: 'Something went wrong.', status: :internal_server_error

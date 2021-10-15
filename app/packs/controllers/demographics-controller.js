@@ -34,59 +34,16 @@ export default class extends Controller {
     }).then(response => response.json())
       .then(data => {
         const html = data.html;
-        if (data.top_3_bottom_3_enabled) {
-          const containers = this.dataContainerTargets; // consider renaming now to top3Bottom3
-          containers && this.renderContent(containers, html)
-        } else {
-          const containers = this.allTabContainerTargets;
-          containers && this.renderContent(containers, html)
-        }
+        const containers = this.dataContainerTargets; // consider renaming now to top3Bottom3
+        containers && this.renderContent(containers, html)
       })
       .catch(console.error);
   }
 
-  // async applyFilter(e) {
-  //   this.handleAllOption();
-  //   // TODO:
-  //   // Need to sort out the groupings and labels for multiple filters.
-  //   // before this can work with multiple.
-  //   // For now restrict the filters to just one at a time.
-  //   this.handleFilters(e);
-  //   const selectedFilters = this.selectedFilters();
-  //   const response = await fetch(this.urlValue, {
-  //     method: 'PATCH',
-  //     headers: {
-  //       'Content-Type': 'application/json',
-  //       'X-CSRF-Token': Rails.csrfToken()
-  //     },
-  //     body: JSON.stringify({
-  //       filters: selectedFilters,
-  //       comparison_type: this.comparisonValue,
-  //       anchor_assessment: this.assessmentValue
-  //     })
-  //   });
-  //   // There are multiple containers due to different screen width styling.
-  //   const containers = this.dataContainerTargets;
-  //   if (response.ok) {
-  //     response.json().then(data => {
-  //       console.log(data)
-  //     });
-  //     const html = await response.text();
-
-  //     containers && containers.forEach(container => {
-  //       container.innerHTML = html;
-  //     });
-  //   } else {
-  //     containers && containers.forEach(container => {
-  //       container.innerHTML = 'Something went wrong';
-  //     });
-  //   }
-  // }
-
   async resetFilters() {
     this.unCheckFilters();
 
-    const response = await fetch(this.urlValue, {
+    fetch(this.urlValue, {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',
@@ -97,21 +54,13 @@ export default class extends Controller {
         comparison_type: this.comparisonValue,
         anchor_assessment: this.assessmentValue
       })
-    });
-    // There are multiple containers due to different screen width styling.
-    const containers = this.dataContainerTargets;
-
-    if (response.ok) {
-      const html = await response.text();
-
-      containers && containers.forEach(container => {
-        container.innerHTML = html;
-      });
-    } else {
-      containers && containers.forEach(container => {
-        container.innerHTML = 'Something went wrong';
-      });
-    }
+    }).then(response => response.json())
+      .then(data => {
+        const html = data.html;
+        const containers = this.dataContainerTargets; // consider renaming now to top3Bottom3
+        containers && this.renderContent(containers, html)
+      })
+      .catch(console.error);
   }
 
   selectedFilters() {
