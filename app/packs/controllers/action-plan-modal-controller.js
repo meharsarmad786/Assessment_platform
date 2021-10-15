@@ -101,8 +101,7 @@ export default class extends Controller {
 
     if (response.ok) {
       location.reload();
-    }
-    else {
+    } else {
       alert("Something went wrong. Please try updating your action plan again.");
       this.submitModalTarget.classList.remove('cursor-default');
       this.submitModalTarget.disabled = false;

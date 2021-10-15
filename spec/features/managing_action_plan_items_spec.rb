@@ -139,7 +139,6 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
     end
 
     it 'can be edited from the action plan page' do
-      pp action_plan_item
       expect(page).to have_content action_plan_item.title
       find('.summary-arrow').click
 
