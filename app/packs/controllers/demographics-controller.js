@@ -7,11 +7,7 @@ export default class extends Controller {
 
   async applyFilter(e) {
     this.handleAllOption();
-    // TODO:
-    // Need to sort out the groupings and labels for multiple filters.
-    // before this can work with multiple.
-    // For now restrict the filters to just one at a time.
-    this.handleFilters(e);
+
     const selectedFilters = this.selectedFilters();
     const response = await fetch(this.urlValue, {
       method: 'PATCH',
@@ -80,17 +76,6 @@ export default class extends Controller {
       }
     });
     return selected;
-  }
-
-  // Until multiple filters are working, uncheck all others
-  handleFilters(e) {
-    if (this.filterTargets.length > 0) {
-      this.filterTargets.forEach((filter) => {
-        if (e.target !== filter) {
-          filter.checked = false;
-        }
-      });
-    }
   }
 
   // Keep the all option selected if there are no filters applied.

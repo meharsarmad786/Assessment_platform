@@ -81,7 +81,11 @@ en:
             trans_man: Trans men
             trans_woman: Trans women
           gender:
+            man: Men
+            woman: Woman
             non_binary: Non-binary / gender variant
+            trans_man: Trans men
+            trans_woman: Trans women
           sexuality:
             lgbq: LGBQ+
             heterosexual: Heterosexual

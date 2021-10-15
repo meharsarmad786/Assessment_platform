@@ -15,17 +15,32 @@ class DemographicsData
       @as_demographic = @data.slice(*DEMOGRAPHIC_NAMES)
     end
 
-    # Function to return the label of a row.
-    def label
-      key_name = label_key # 'gender'
-      key = key_name.pluralize # 'genders'
-      demographic_group = EmployeeAssessment.send(key) # {"man"=>0, "woman"=>1, "trans_man"=>2, "trans_woman"=>3, "non_binary"=>4, "prefer_not_to_say"=>5, "matches_assignment_at_birth"=>6, "none"=>8}
-      value = @data[key_name] # 0
-      demographic = demographic_group.key(value) # "man"
-      I18n.t("assessments.employee_results.demographics_breakdown.labels.#{key_name}.#{demographic}")
-      demographic
+    def new_label
+      all_labels = label_keys.map do |label_key|
+        key = label_key.pluralize # 'genders'
+        demographic_group = EmployeeAssessment.send(key) # {"man"=>0, "woman"=>1, "trans_man"=>2, "trans_woman"=>3, "non_binary"=>4, "prefer_not_to_say"=>5, "matches_assignment_at_birth"=>6, "none"=>8}
+        value = @data[label_key] # 0
+        demographic = demographic_group.key(value) # "man"
+        next unless demographic.present? # some enums were removed so some old data will not have a translation.
+
+        I18n.t("assessments.employee_results.demographics_breakdown.labels.#{label_key}.#{demographic}")
+      end
+      all_labels.compact.join(', ')
     end
 
+    def label_keys
+      @data.keys.select { |key| DEMOGRAPHIC_NAMES.include?(key) }
+    end
+
+    # TODO: remove once not in use
+    def label
+      key = label_key.pluralize # 'genders'
+      demographic_group = EmployeeAssessment.send(key) # {"man"=>0, "woman"=>1, "trans_man"=>2, "trans_woman"=>3, "non_binary"=>4, "prefer_not_to_say"=>5, "matches_assignment_at_birth"=>6, "none"=>8}
+      value = @data[label_key] # 0
+      demographic_group.key(value) # "man"
+    end
+
+    # TODO: remove once not in use
     def label_key
       @data.keys.select { |key| DEMOGRAPHIC_NAMES.include?(key) }.first
     end

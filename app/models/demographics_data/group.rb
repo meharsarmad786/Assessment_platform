@@ -33,13 +33,12 @@ class DemographicsData
       }
     ]
 
-    attr_reader :label
-
     # Take in demographics data and produce some groups
     def self.from_data(data)
       arr = []
       GROUPS.map do |group_config|
         # Find the relevant data
+        # TODO: handle multiple labels
         rows = data.select do |row|
           row.label_key == group_config[:demographic] && group_config[:contains].include?(row.label)
         end
@@ -54,6 +53,23 @@ class DemographicsData
       { label => 'group' }
     end
 
+    # TODO: rename once original label is gone
+    # TODO: actually return the correct label
+    def new_label
+      'Group'
+    end
+
+    # TODO
+    def label_keys
+      @rows.all(&:label_keys)
+    end
+
+    # TODO: remove once not in use
+    def label
+      @label
+    end
+
+    # TODO: remove once not in use
     def label_key
       # The label key is the same for all rows, so just pick one of them.
       @rows.first.label_key
