@@ -878,7 +878,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
       # should be 3 happy LGBQ+s and 4 unhappy Heterosexuals! expect LGBQ+ to not be hidden
       expect(page).not_to have_css('.test-top-3-label', text: 'LGBQ+')
       expect(page).not_to have_css('.test-bottom-3-label', text: 'Heterosexual')
-      expect(page).to have_text('Demographic groups representing fewer than 6 employees cannot be displayed, as to protect their anonymity.')
+      expect(page).to have_text('Demographic groups representing fewer than 6 employees/staff cannot be displayed, as to protect their anonymity.')
     end
   end
 end

@@ -17,7 +17,7 @@
       = label_tag "parental_status__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", 'Parent / Carer', class: 'mr-3 my-1'
     %li
       = check_box_tag "disability__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", 'disability', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }
-      = label_tag "disability__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", 'Disability / Neurodiversity', class: 'mr-3 my-1'
+      = label_tag "disability__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", 'Disability / Additional Needs', class: 'mr-3 my-1'
     %li
       = check_box_tag "socio_economic_status__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", 'socio_economic_status', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }
       = label_tag "socio_economic_status__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", 'Socio-Econ. Status', class: 'mr-3 my-1'
