@@ -1,4 +1,4 @@
-- if filtering_enabled(assessment, question)
+- if meets_minimum_granularity(assessment, question)
   %ul.checkbox-tags.text-xs
     %li
       = check_box_tag "all__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", 'all', true, data: { target: 'demographics.all', action: 'change->demographics#resetFilters' }, class: 'test-filter-all'
