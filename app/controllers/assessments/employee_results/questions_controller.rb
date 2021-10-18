@@ -41,7 +41,7 @@ module Assessments
 
       def load_aggregated_answers
         @aggregated_answers = @assessment.aggregated_answers.where(question: @question)
-        if current_user.owner_of.nil? && current_user.representative_for.present?
+        if current_user.non_owner_rep?
           @aggregated_answers = @aggregated_answers
             .where(location_id: current_user.representative_for)
         end
