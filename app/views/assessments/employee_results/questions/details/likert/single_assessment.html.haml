@@ -1,5 +1,5 @@
 = turbo_frame_tag "question-show-#{@question.id}" do
-  .xl:px-8.xl:py-4{ data: { controller: 'demographics', demographics: { assessment: { value: @assessment.id }, comparison: { value: 'single' }, url: { value: filtered_demographics_assessment_employee_results_path(@assessment, @question) } } } }
+  .xl:px-8.xl:py-4{ data: { controller: 'demographics', demographics: { assessment: { value: @assessment.id }, comparison: { value: 'single' }, url: { value: filter_single_assessment_demographics_assessment_employee_results_path(@assessment, @question) } } } }
     -# Mobile and tablet
     .block.xl:hidden
       .rounded.mt-4.h-full
@@ -91,7 +91,7 @@
                     question: @question,
                     demographics: DemographicsData.all(@assessment, @question, @filters)
               .hidden.fade-in{"data-tabs-target" => "panel"}
-                .fade-in{ data: { target: 'demographics.allContainer' } }
+                .fade-in{ data: { target: 'demographics.allTabContainer' } }
                   = render 'assessments/shared/results/all_demographics', question: @question, demographics: DemographicsData.all(@assessment, @question)
           - else
             = render 'assessments/shared/results/all_demographics', question: @question, demographics: DemographicsData.all(@assessment, @question)

@@ -5,12 +5,6 @@ export default class extends Controller {
   static targets = ['filter', 'dataContainer', 'allTabContainer', 'all'];
   static values = { url: String, comparison: String, assessment: String };
 
-  renderContent(containers, html) {
-    containers.forEach(container => {
-      container.innerHTML = html;
-    });
-  }
-
   async applyFilter(e) {
     this.handleAllOption();
     // TODO:
@@ -28,14 +22,24 @@ export default class extends Controller {
       },
       body: JSON.stringify({
         filters: selectedFilters,
-        comparison_type: this.comparisonValue,
+        targetType: 'all',
         anchor_assessment: this.assessmentValue
       })
     }).then(response => response.json())
       .then(data => {
-        const html = data.html;
-        const containers = this.dataContainerTargets; // consider renaming now to top3Bottom3
-        containers && this.renderContent(containers, html)
+        const top3Bottom3containers = this.dataContainerTargets; // consider renaming to top3Bottom3ContainerTarget
+        const allDemographicsContainers = this.allTabContainerTargets;
+        const top3Bottom3Enabled = data.top_3_bottom_3_enabled;
+        const top3Bottom3Html = data.top_3_bottom_3_html;
+        const allHtml = data.all_html;
+
+        if (top3Bottom3Enabled) {
+          top3Bottom3containers && this.renderContent(top3Bottom3containers, top3Bottom3Html)
+        } else {
+          top3Bottom3containers && this.renderContent(top3Bottom3containers, allHtml)
+        }
+
+        allDemographicsContainers && this.renderContent(allDemographicsContainers, allHtml)
       })
       .catch(console.error);
   }
@@ -51,14 +55,12 @@ export default class extends Controller {
       },
       body: JSON.stringify({
         filters: [],
-        comparison_type: this.comparisonValue,
+        targetType: 'all',
         anchor_assessment: this.assessmentValue
       })
     }).then(response => response.json())
       .then(data => {
-        const html = data.html;
-        const containers = this.dataContainerTargets; // consider renaming now to top3Bottom3
-        containers && this.renderContent(containers, html)
+        this.updateContainers(data);
       })
       .catch(console.error);
   }
@@ -99,5 +101,27 @@ export default class extends Controller {
 
   unCheckFilters() {
     this.filterTargets.forEach((filter) => filter.checked = false);
+  }
+
+  updateContainers(data) {
+    const top3Bottom3containers = this.dataContainerTargets; // consider renaming to top3Bottom3ContainerTarget
+    const allDemographicsContainers = this.allTabContainerTargets;
+    const top3Bottom3Enabled = data.top_3_bottom_3_enabled;
+    const top3Bottom3Html = data.top_3_bottom_3_html;
+    const allHtml = data.all_html;
+
+    if (top3Bottom3Enabled) {
+      top3Bottom3containers && this.renderContent(top3Bottom3containers, top3Bottom3Html)
+    } else {
+      top3Bottom3containers && this.renderContent(top3Bottom3containers, allHtml)
+    }
+
+    allDemographicsContainers && this.renderContent(allDemographicsContainers, allHtml)
+  }
+
+  renderContent(containers, html) {
+    containers.forEach(container => {
+      container.innerHTML = html;
+    });
   }
 }

@@ -11,7 +11,7 @@
 
     - sets.each do |set|
       .text-xs.md:text-sm.pt-4.space-y-2.lg:mx-8{data: {tabs: {target: 'panel'}}}
-        %div{ data: { controller: 'demographics', demographics: { assessment: { value: set.assessment.id }, comparison: { value: 'comparison' }, url: { value: filtered_demographics_assessment_employee_results_path(set.assessment, question) } } } }
+        %div{ data: { controller: 'demographics', demographics: { assessment: { value: set.assessment.id }, comparison: { value: 'comparison' }, url: { value: filter_two_assessments_demographics_assessment_employee_results_path(set.assessment, question) } } } }
           .mb-3
             = render '/assessments/shared/results/demographics/filters',
               assessment: set.assessment,

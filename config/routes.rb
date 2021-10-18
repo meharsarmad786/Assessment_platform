@@ -57,7 +57,8 @@ Rails.application.routes.draw do
         end
 
         get 'comparisons', to: 'employee_results/comparisons/assessments#show', as: :comparison
-        patch 'questions/:question_id/filtered_demographics', to: 'employee_results#filtered_demographics', as: :filtered_demographics
+        patch 'questions/:question_id/filter_single_assessment_demographics', to: 'employee_results#filter_single_assessment_demographics', as: :filter_single_assessment_demographics
+        patch 'questions/:question_id/filter_two_assessments_demographics', to: 'employee_results#filter_two_assessments_demographics', as: :filter_two_assessments_demographics
 
         # We're pretty nastily nested here (Rails recommends no more than 3
         # deep). We could unpeel it into individual routes, if this gets

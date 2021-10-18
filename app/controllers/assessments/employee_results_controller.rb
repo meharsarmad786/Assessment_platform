@@ -4,6 +4,7 @@ class Assessments::EmployeeResultsController < ApplicationController
   before_action :authenticate_user!, :find_organisation!, :find_assessment!
   before_action :ensure_assessment_is_paid!
   before_action :find_completed_assessments!, only: [:index]
+  before_action :find_aggregated_answers!, :find_demographics_data!, only: [:filter_single_assessment_demographics, :filter_two_assessments_demographics]
 
   # This logs a _lot_. Until we reduce the SQL, silence the SQL.
   around_action :silence_logs
@@ -41,29 +42,40 @@ class Assessments::EmployeeResultsController < ApplicationController
     )
   end
 
-  # I am so sorry
+  # Used for filtering the demographics results for single assessments- demographics-controller.js
+  # PATCH /assessments/:assessment_id/employee_results/questions/:question_id/filter_single_assessment_demographics
+  def filter_single_assessment_demographics
+    @top_3_bottom_3_enabled = @demographics_data.count >= 6
+
+    begin
+      render json: {
+        'top_3_bottom_3_enabled' => @top_3_bottom_3_enabled,
+        'top_3_bottom_3_html' => render_to_string(partial: 'demographics_data_single.html.haml'),
+        'all_html' => render_to_string(partial: 'assessments/shared/results/all_demographics.html.haml', locals: { demographics: @demographics_data })
+      }
+    rescue ActionView::Template::Error
+      render json: 'Something went wrong.', status: :internal_server_error
+    end
+  end
+
   # Used for filtering the top 3/ bottom 3 demographics results - demographics-controller.js
-  # PATCH /assessments/:assessment_id/employee_results/questions/:question_id/filtered_demographics
-  def filtered_demographics
-    @question = Question.find(filtered_demographics_params[:question_id])
-    @section = @question.section
-    @aggregated_answers = AggregatedAnswer.where(assessment: @assessment, question: @section.questions)
-    @filters = filtered_demographics_params.dig(:employee_result, :filters)
-    @demographics_data = DemographicsData.all(@assessment, @question, @filters)
-    @comparison = filtered_demographics_params[:comparison_type] == 'comparison'
+  # PATCH /assessments/:assessment_id/employee_results/questions/:question_id/filter_two_assessments_demographics
+  def filter_two_assessments_demographics
+    @comparison = true
     @top_3_bottom_3_enabled = @demographics_data.count >= 6
 
     begin
       if @comparison && @question.old_question.present?
         current_year = Date.today.year
         year_of_assessment = @assessment.created_at.year
+
         if year_of_assessment == current_year
-          # last years assessment
+          # set comparison_assessment to last years assessment
           @comparison_assessment = @organisation.assessments.order(:created_at).second_to_last
           @labels = [@comparison_assessment.created_at.year, @assessment.created_at.year]
           @sets = [DemographicsData.all(@comparison_assessment, @question.old_question, @filters), DemographicsData.all(@assessment, @question, @filters)]
         elsif year_of_assessment == current_year - 1
-          # this years assessment
+          # set comparison_assessment to this years assessment
           @comparison_assessment = @organisation.assessments.order(:created_at).last
           @labels = [@assessment.created_at.year, @comparison_assessment.created_at.year]
           @sets = [DemographicsData.all(@assessment, @question, @filters), DemographicsData.all(@comparison_assessment, @question.old_question, @filters)]
@@ -79,9 +91,8 @@ class Assessments::EmployeeResultsController < ApplicationController
         else
           render json: { 'html' => render_to_string(partial: 'assessments/shared/results/all_demographics.html.haml', locals: { demographics: @demographics_data }) }
         end
-      elsif !@comparison && @top_3_bottom_3_enabled
-        render json: { 'html' => render_to_string(partial: 'demographics_data_single.html.haml') }
       else
+        # how are we handling it if there is no old_question?
         render json: { 'html' => render_to_string(partial: 'assessments/shared/results/all_demographics.html.haml', locals: { demographics: @demographics_data }) }
       end
     rescue ActionView::Template::Error
@@ -90,6 +101,17 @@ class Assessments::EmployeeResultsController < ApplicationController
   end
 
   private
+
+  def find_aggregated_answers!
+    @question = Question.find(filtered_demographics_params[:question_id])
+    @section = @question.section
+    @aggregated_answers = AggregatedAnswer.where(assessment: @assessment, question: @section.questions)
+  end
+
+  def find_demographics_data!
+    @filters = filtered_demographics_params.dig(:employee_result, :filters)
+    @demographics_data = DemographicsData.all(@assessment, @question, @filters)
+  end
 
   def filtered_demographics_params
     params.permit({ employee_result: { filters: [] } }, :comparison_type, :question_id, :anchor_assessment)
