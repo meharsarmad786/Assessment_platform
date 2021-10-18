@@ -27,19 +27,12 @@ export default class extends Controller {
       })
     }).then(response => response.json())
       .then(data => {
-        const top3Bottom3containers = this.dataContainerTargets; // consider renaming to top3Bottom3ContainerTarget
-        const allDemographicsContainers = this.allTabContainerTargets;
-        const top3Bottom3Enabled = data.top_3_bottom_3_enabled;
-        const top3Bottom3Html = data.top_3_bottom_3_html;
-        const allHtml = data.all_html;
-
-        if (top3Bottom3Enabled) {
-          top3Bottom3containers && this.renderContent(top3Bottom3containers, top3Bottom3Html)
+        if (this.comparisonValue === 'comparison') {
+          console.log('comparison not handled yet')
+          this.updateContainersSingleAssessment(data);
         } else {
-          top3Bottom3containers && this.renderContent(top3Bottom3containers, allHtml)
+          this.updateContainersSingleAssessment(data);
         }
-
-        allDemographicsContainers && this.renderContent(allDemographicsContainers, allHtml)
       })
       .catch(console.error);
   }
@@ -60,7 +53,12 @@ export default class extends Controller {
       })
     }).then(response => response.json())
       .then(data => {
-        this.updateContainers(data);
+        if (this.comparisonValue === 'comparison') {
+          console.log('comparison not handled yet')
+          this.updateContainersSingleAssessment(data);
+        } else {
+          this.updateContainersSingleAssessment(data);
+        }
       })
       .catch(console.error);
   }
@@ -103,7 +101,7 @@ export default class extends Controller {
     this.filterTargets.forEach((filter) => filter.checked = false);
   }
 
-  updateContainers(data) {
+  updateContainersSingleAssessment(data) {
     const top3Bottom3containers = this.dataContainerTargets; // consider renaming to top3Bottom3ContainerTarget
     const allDemographicsContainers = this.allTabContainerTargets;
     const top3Bottom3Enabled = data.top_3_bottom_3_enabled;

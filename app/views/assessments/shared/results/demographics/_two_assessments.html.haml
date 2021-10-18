@@ -11,13 +11,7 @@
 
     - sets.each do |set|
       .text-xs.md:text-sm.pt-4.space-y-2.lg:mx-8{data: {tabs: {target: 'panel'}}}
-        %div{ data: { controller: 'demographics', demographics: { assessment: { value: set.assessment.id }, comparison: { value: 'comparison' }, url: { value: filter_two_assessments_demographics_assessment_employee_results_path(set.assessment, question) } } } }
-          .mb-3
-            = render '/assessments/shared/results/demographics/filters',
-              assessment: set.assessment,
-              question: question,
-              comparison_type: 'comparison',
-              screen_type: 'default'
+        .fade-in{ data: { target: 'demographics.dataContainer' } }
           = render 'assessments/shared/results/demographics/comparison_set',
             labels: labels,
             sets: sets,
@@ -29,16 +23,10 @@
         .font-semibold.text-grey-cta
           All #{labels[index]} results by demographic:
 
-        .max-h-96.overflow-y-auto
-          .grid.grid-cols-3.gap-x-4.gap-y-1
-            - labels.each_with_index do |label, i|
-              %div{class: class_names('col-start-2': i.zero?)}
-                = label
-            - set.each do |row|
-              = render 'assessments/shared/results/demographics/comparing_demographic',
-                row: row,
-                anchor_set: set,
-                sets: sets
+          = render 'assessments/shared/results/demographics/compare_all_demographics',
+            labels: labels,
+            sets: sets,
+            set: set
 
 - else
   .mx-6.xl:mx-0

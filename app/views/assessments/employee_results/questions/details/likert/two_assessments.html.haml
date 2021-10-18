@@ -8,11 +8,18 @@
       -# And the results are nested _again_, but only on desktop
       .lg:bg-grey-main-bg.lg:rounded.lg:py-4.lg:mb-4
         - if @comparison && @question.old_question.present?
-          = render 'assessments/shared/results/demographics/two_assessments',
-            assessment: @assessment,
-            question: @question,
-            labels: [@comparison_assessment.created_at.year, @assessment.created_at.year],
-            sets: [DemographicsData.all(@comparison_assessment, @question.old_question, @filters), DemographicsData.all(@assessment, @question, @filters)]
+          %div{ data: { controller: 'demographics', demographics: { assessment: { value: @assessment.id }, comparison: { value: 'comparison' }, url: { value: filter_two_assessments_demographics_assessment_employee_results_path(@assessment, @question) } } } }
+            .mb-3
+              = render '/assessments/shared/results/demographics/filters',
+                assessment: @assessment,
+                question: @question,
+                comparison_type: 'comparison',
+                screen_type: 'default'
+            = render 'assessments/shared/results/demographics/two_assessments',
+              assessment: @assessment,
+              question: @question,
+              labels: [@comparison_assessment.created_at.year, @assessment.created_at.year],
+              sets: [DemographicsData.all(@comparison_assessment, @question.old_question, @filters), DemographicsData.all(@assessment, @question, @filters)]
         - else
           %div{ data: { controller: 'demographics', demographics: { assessment: { value: @assessment.id }, comparison: { value: 'single' }, url: { value: filter_single_assessment_demographics_assessment_employee_results_path(@assessment, @question) } } } }
             = render '/assessments/shared/results/demographics/filters',
