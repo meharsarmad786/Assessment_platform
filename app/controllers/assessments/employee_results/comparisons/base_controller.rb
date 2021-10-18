@@ -18,7 +18,7 @@ module Assessments
 
         def find_assessments!
           @assessment = @organisation.assessments.order(:created_at).last
-          @previous_assessment = @organisation.assessments.order(:created_at).second_to_last
+          @comparison_assessment = @organisation.assessments.order(:created_at).second_to_last
         end
 
         def set_comparison!

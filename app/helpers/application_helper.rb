@@ -77,10 +77,8 @@ module ApplicationHelper
     aggregated_answers = AggregatedAnswer.where(assessment: assessment, question: question)
     return false unless aggregated_answers.present?
 
-    # Pick a random question
-    question_id = aggregated_answers.limit(1).first.question_id
     # Sum number of responses
-    total = aggregated_answers.where(question_id: question_id).sum('num_of_responses')
+    total = aggregated_answers.where(question: question).sum('num_of_responses')
     total >= Rails.configuration.minimum_granularity
   end
 

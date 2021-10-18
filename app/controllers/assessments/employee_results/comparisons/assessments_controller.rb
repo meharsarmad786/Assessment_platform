@@ -11,14 +11,14 @@ module Assessments
         # be the best approach, let's see...
         def show
           # Redirect the user if their employees have not responded.
-          if @assessment.employee_assessments.none? || @previous_assessment.employee_assessments.none?
+          if @assessment.employee_assessments.none? || @comparison_assessment.employee_assessments.none?
             flash[:alert] = 'You cannot view the assessment results. No employees have responded yet.'
             redirect_to root_path
             return
           end
 
           @aggregated_answers = AggregatedAnswer.where assessment_id: @assessment.id
-          @previous_aggregated_answers = AggregatedAnswer.where assessment_id: @previous_assessment.id
+          @previous_aggregated_answers = AggregatedAnswer.where assessment_id: @comparison_assessment.id
 
           # Fetch the sections for the assessment
           @sections = @assessment.employee_survey.sections.order(number: :asc)
