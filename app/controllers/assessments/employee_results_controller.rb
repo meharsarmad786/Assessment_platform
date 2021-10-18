@@ -86,14 +86,13 @@ class Assessments::EmployeeResultsController < ApplicationController
         anchor_assessment = Assessment.find(filtered_demographics_params[:anchor_assessment])
         @anchor_set = @sets.find { |set| set.assessment == anchor_assessment }
 
-        if @top_3_bottom_3_enabled
-          render json: { 'html' => render_to_string(partial: 'demographics_data_comparison.html.haml') }
-        else
-          render json: { 'html' => render_to_string(partial: 'assessments/shared/results/all_demographics.html.haml', locals: { demographics: @demographics_data }) }
-        end
+        render json: {
+          'top_3_bottom_3_enabled' => @top_3_bottom_3_enabled,
+          'top_3_bottom_3_html' => render_to_string(partial: 'demographics_data_comparison.html.haml'),
+          'all_html' => render_to_string(partial: 'assessments/shared/results/all_demographics.html.haml', locals: { demographics: @demographics_data })
+        }
       else
-        # how are we handling it if there is no old_question?
-        render json: { 'html' => render_to_string(partial: 'assessments/shared/results/all_demographics.html.haml', locals: { demographics: @demographics_data }) }
+        render json: 'Something went wrong.', status: :internal_server_error
       end
     rescue ActionView::Template::Error
       render json: 'Something went wrong.', status: :internal_server_error
