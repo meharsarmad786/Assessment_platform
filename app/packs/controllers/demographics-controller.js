@@ -5,7 +5,47 @@ export default class extends Controller {
   static targets = ['filter', 'dataContainer', 'allTabContainer', 'all'];
   static values = { url: String, comparison: String, assessment: String };
 
+  initialize() {
+    this.assessmentYear = new Date().getFullYear().toString();
+    this.activeFilters = [];
+    console.log('initialize year', this.assessmentYear)
+    console.log('initialize filters', this.activeFilters)
+  }
+
+  setYear(event) {
+    this.assessmentYear = event.target.attributes.label.value;
+    console.log('setYear', this.assessmentYear)
+  }
+
+  handleTabChange(event) {
+    this.setYear(event);
+    console.log('handleTabChange filters', this.activeFilters)
+
+    fetch(this.urlValue, {
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-CSRF-Token': Rails.csrfToken()
+    },
+    body: JSON.stringify({
+      filters: this.activeFilters, // get filters from state
+      assessment_year: this.assessmentYear,
+      anchor_assessment: this.assessmentValue
+    })
+  }).then(response => response.json())
+    .then(data => {
+      if (this.comparisonValue === 'comparison') {
+        console.log('comparison not handled yet')
+        this.updateContainersSingleAssessment(data);
+      } else {
+        this.updateContainersSingleAssessment(data);
+      }
+    })
+    .catch(console.error);
+  }
+
   async applyFilter(e) {
+    console.log('applyFilter', this.assessmentYear)
     this.handleAllOption();
     // TODO:
     // Need to sort out the groupings and labels for multiple filters.
@@ -22,7 +62,7 @@ export default class extends Controller {
       },
       body: JSON.stringify({
         filters: selectedFilters,
-        targetType: 'all',
+        assessment_year: this.assessmentYear,
         anchor_assessment: this.assessmentValue
       })
     }).then(response => response.json())
@@ -38,6 +78,7 @@ export default class extends Controller {
   }
 
   async resetFilters() {
+    console.log('resetsFilters', this.assessmentYear)
     this.unCheckFilters();
 
     fetch(this.urlValue, {
@@ -48,7 +89,7 @@ export default class extends Controller {
       },
       body: JSON.stringify({
         filters: [],
-        targetType: 'all',
+        assessment_year: this.assessmentYear,
         anchor_assessment: this.assessmentValue
       })
     }).then(response => response.json())
@@ -70,6 +111,9 @@ export default class extends Controller {
         selected.push(filter.value);
       }
     });
+    console.log(selected)
+    this.activeFilters = selected;
+    console.log('selectedFilters filters', this.activeFilters)
     return selected;
   }
 
@@ -98,6 +142,7 @@ export default class extends Controller {
   }
 
   unCheckFilters() {
+    this.activeFilters = []; // reset
     this.filterTargets.forEach((filter) => filter.checked = false);
   }
 

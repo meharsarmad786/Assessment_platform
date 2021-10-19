@@ -67,7 +67,7 @@ class Assessments::EmployeeResultsController < ApplicationController
     begin
       if @comparison && @question.old_question.present?
         current_year = Date.today.year
-        year_of_assessment = @assessment.created_at.year
+        year_of_assessment = filtered_demographics_params[:assessment_year].to_i
 
         if year_of_assessment == current_year
           # set comparison_assessment to last years assessment
@@ -113,7 +113,7 @@ class Assessments::EmployeeResultsController < ApplicationController
   end
 
   def filtered_demographics_params
-    params.permit({ employee_result: { filters: [] } }, :comparison_type, :question_id, :anchor_assessment)
+    params.permit({ employee_result: { filters: [] } }, :question_id, :anchor_assessment, :assessment_year)
   end
 
   def total(aggregated_answers, question)

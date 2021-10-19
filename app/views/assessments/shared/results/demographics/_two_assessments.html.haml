@@ -3,11 +3,11 @@
     -# Tabs
     %ul.border-b.border-grey-5.text-grey-1.grid.lg:flex.md:text-sm.text-xs.px-4.md:px-8{class: "grid-cols-#{labels.length+1}"}
       - labels.each do |label|
-        %li.cursor-pointer{data: {action: 'click->tabs#change', tabs: {target: 'tab'}}}
-          %a.text-center.mx-4{href: '#'} Top 3 / Bottom 3 (#{label})
+        %li.cursor-pointer{data: { action: 'click->demographics#handleTabChange click->tabs#change', tabs: {target: 'tab'}}}
+          %a.text-center.mx-4{ label: label, href: '#' } Top 3 / Bottom 3 (#{label})
       - labels.each do |label|
-        %li.cursor-pointer{data: {action: 'click->tabs#change', tabs: {target: 'tab'}}}
-          %a.text-center.mx-4{href: '#'} All (#{label})
+        %li.cursor-pointer{data: { action: 'click->demographics#handleTabChange click->tabs#change', tabs: {target: 'tab'}}}
+          %a.text-center.mx-4{ label: label, href: '#' } All (#{label})
 
     - sets.each do |set|
       .text-xs.md:text-sm.pt-4.space-y-2.lg:mx-8{data: {tabs: {target: 'panel'}}}
