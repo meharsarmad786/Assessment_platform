@@ -230,6 +230,10 @@ class Resource
         thumbnailImage {
           url
         }
+        mediaType {
+          name
+          backgroundColour
+        }
       }
     GRAPHQL
   end
