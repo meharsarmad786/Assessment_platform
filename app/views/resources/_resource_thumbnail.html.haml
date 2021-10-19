@@ -1,5 +1,8 @@
 .w-full.h-0.aspect-w-16.aspect-h-9.rounded-xl.overflow-hidden
   - if resource.thumbnail_image.present?
     = image_tag resource.thumbnail_image.url, class: 'rounded-xl object-cover'
+    %div
+      .bg-red-300.w-auto.absolute.top-1.right-1.rounded-lg.p-1.text-sm hello
   - else
     .rounded-xl{class: theme_colour_from_dato(resource.background_colour, :background)}
+      .bg-red-300.w-auto.absolute.top-1.right-1.rounded-lg.p-1.text-sm hello
