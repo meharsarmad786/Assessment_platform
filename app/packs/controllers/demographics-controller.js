@@ -3,10 +3,10 @@ import { Controller } from 'stimulus';
 // Controls behaviour for demographics filters when viewing results.
 export default class extends Controller {
   static targets = ['filter', 'dataContainer', 'allTabContainer', 'all', 'dataTab', 'allTab', 'dataPanel', 'allPanel'];
-  static values = { url: String, comparison: String, assessment: String };
+  static values = { url: String, comparison: String, activeAssessmentYear: String };
 
   initialize() {
-    this.activeAssessmentYear = new Date().getFullYear().toString();
+    this.activeAssessmentYear = this.activeAssessmentYearValue;
     this.activeFilters = [];
   }
 
@@ -121,31 +121,30 @@ export default class extends Controller {
 
   handleTabs(data) {
     if (!data.top_3_bottom_3_enabled) {
-      const activeYearAllPanel = this.allPanelTargets.find((panel) => panel.dataset.demographicsId === this.activeAssessmentYear)
+      const activeYearAllPanels = this.allPanelTargets.filter((panel) => panel.dataset.demographicsId === this.activeAssessmentYear);
+      console.log('activeYearAllPanels', activeYearAllPanels)
+      const activeYearAllTabs = this.allTabTargets.filter((panel) => panel.dataset.demographicsId === this.activeAssessmentYear);
+      console.log('activeYearAllTabs', activeYearAllTabs)
 
       // show the all tab for the correct year
       this.allPanelTargets.forEach((panel) => {
-        if (panel === activeYearAllPanel) {
+        if (activeYearAllPanels.includes(panel)) {
           panel.classList.remove('hidden');
         } else {
           panel.classList.add('hidden');
         }
       })
-
       // hide all top 3 / bottom 3 panels
       this.dataPanelTargets.forEach((panel) => {
         panel.classList.add('hidden');
       })
-
       // de-activate any top 3 / bottom 3 tabs
       this.dataTabTargets.forEach((tab) => {
         tab.classList.remove(...this.activeTabClasses());
       })
-
-      const activeYearAllTab = this.allTabTargets.find((panel) => panel.dataset.demographicsId === this.activeAssessmentYear)
       // activate the all tab for the correct year
       this.allTabTargets.forEach((tab) => {
-        if (tab === activeYearAllTab) {
+        if (activeYearAllTabs.includes(tab)) {
           tab.classList.add(...this.activeTabClasses());
         } else {
           tab.classList.remove(...this.activeTabClasses());
