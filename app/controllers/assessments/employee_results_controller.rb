@@ -63,29 +63,27 @@ class Assessments::EmployeeResultsController < ApplicationController
   def filter_two_assessments_demographics
     @comparison = true
     @top_3_bottom_3_enabled = @demographics_data.count >= 6
+    current_year = Date.today.year
+    year_of_assessment = filtered_demographics_params[:assessment_year].to_i
+    @assessment = @organisation.assessments.where('extract(year from created_at) = ?', year_of_assessment).first # should only be one per year
 
     begin
       if @comparison && @question.old_question.present?
-        current_year = Date.today.year
-        year_of_assessment = filtered_demographics_params[:assessment_year].to_i
-
         if year_of_assessment == current_year
           # set comparison_assessment to last years assessment
-          @comparison_assessment = @organisation.assessments.order(:created_at).second_to_last
+          @comparison_assessment = @organisation.assessments.where('extract(year from created_at) = ?', year_of_assessment - 1).first
           @labels = [@comparison_assessment.created_at.year, @assessment.created_at.year]
           @sets = [DemographicsData.all(@comparison_assessment, @question.old_question, @filters), DemographicsData.all(@assessment, @question, @filters)]
         elsif year_of_assessment == current_year - 1
-          # set comparison_assessment to this years assessment
-          # TODO: There is a bug here where @assessment and @current_assessment are the same
-          @comparison_assessment = @organisation.assessments.order(:created_at).last
+          # set comparison_assessment to the following years assessment
+          @comparison_assessment = @organisation.assessments.where('extract(year from created_at) = ?', year_of_assessment + 1).first
           @labels = [@assessment.created_at.year, @comparison_assessment.created_at.year]
           @sets = [DemographicsData.all(@assessment, @question, @filters), DemographicsData.all(@comparison_assessment, @question.old_question, @filters)]
         else
           raise
         end
 
-        anchor_assessment = Assessment.find(filtered_demographics_params[:anchor_assessment])
-        @anchor_set = @sets.find { |set| set.assessment == anchor_assessment }
+        @anchor_set = @sets.find { |set| set.assessment == @assessment }
 
         render json: {
           'top_3_bottom_3_enabled' => @top_3_bottom_3_enabled,
@@ -114,7 +112,7 @@ class Assessments::EmployeeResultsController < ApplicationController
   end
 
   def filtered_demographics_params
-    params.permit({ employee_result: { filters: [] } }, :question_id, :anchor_assessment, :assessment_year)
+    params.permit({ employee_result: { filters: [] } }, :question_id, :assessment_year)
   end
 
   def total(aggregated_answers, question)

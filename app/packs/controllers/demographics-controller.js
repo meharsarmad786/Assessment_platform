@@ -6,11 +6,11 @@ export default class extends Controller {
   static values = { url: String, comparison: String, assessment: String };
 
   initialize() {
-    this.assessmentYear = new Date().getFullYear().toString();
+    this.activeAssessmentYear = new Date().getFullYear().toString();
     this.activeFilters = [];
   }
 
-  filterDemographics(filters, assessment_year, anchor_assessment) {
+  filterDemographics(filters) {
     fetch(this.urlValue, {
       method: 'PATCH',
       headers: {
@@ -19,8 +19,7 @@ export default class extends Controller {
       },
       body: JSON.stringify({
         filters: filters,
-        assessment_year: assessment_year,
-        anchor_assessment: anchor_assessment
+        assessment_year: this.activeAssessmentYear
       })
     }).then(response => response.json())
       .then(data => {
@@ -32,11 +31,7 @@ export default class extends Controller {
   handleTabChange(event) {
     this.setYear(event);
     // get filters from state, they don't change between tab switches.
-    this.filterDemographics(
-      this.activeFilters,
-      this.assessmentYear,
-      this.assessmentValue
-    );
+    this.filterDemographics(this.activeFilters);
   }
 
   async applyFilter(e) {
@@ -48,25 +43,17 @@ export default class extends Controller {
     this.handleFilters(e);
 
     // find the currently selected filters.
-    this.filterDemographics(
-      this.selectedFilters(),
-      this.assessmentYear,
-      this.assessmentValue
-    )
+    this.filterDemographics(this.selectedFilters())
   }
 
   async resetFilters() {
     this.unCheckFilters();
     // no filters, return all demographics.
-    this.filterDemographics(
-      [],
-      this.assessmentYear,
-      this.assessmentValue
-    )
+    this.filterDemographics([])
   }
 
   setYear(event) {
-    this.assessmentYear = event.target.attributes.label.value;
+    this.activeAssessmentYear = event.target.attributes.label.value;
   }
 
   selectedFilters() {
