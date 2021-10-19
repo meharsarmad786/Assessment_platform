@@ -9,6 +9,15 @@ RSpec.describe Assessments::EmployeeResultsController do
   before do
     assessment.representative_survey = question.section.survey
     assessment.transition_to! :setting_up
+    # close the assessment
+    answer.submission.update!(assessment: assessment, submitted_at: Time.now)
+    answer.answer_value.update!(chosen_option: :agree)
+    answer.question.section.update(survey: assessment.employee_survey)
+    assessment.transition_to! :self_assessment_launched
+    assessment.transition_to! :self_assessment_closed
+    assessment.transition_to! :employee_assessment_launched
+    assessment.transition_to! :employee_assessment_closed
+    ProcessAssessmentWorker.new.perform(assessment.id)
   end
 
   context 'signed in user is not the organisation owner' do
@@ -20,10 +29,18 @@ RSpec.describe Assessments::EmployeeResultsController do
       expect(response).to redirect_to(root_path)
     end
 
-    it 'denies access to filtered_demographics' do
+    it 'denies access to filter_single_assessment_demographics' do
       sign_in unauthorised_user
 
-      patch :filtered_demographics, params: { assessment_id: assessment.id, question_id: question.id }
+      patch :filter_single_assessment_demographics, params: { assessment_id: assessment.id, question_id: question.id }
+      expect(flash[:alert]).to include 'must be signed in as the owner of an organisation'
+      expect(response).to redirect_to(root_path)
+    end
+
+    it 'denies access to filter_two_assessments_demographics' do
+      sign_in unauthorised_user
+
+      patch :filter_two_assessments_demographics, params: { assessment_id: assessment.id, question_id: question.id }
       expect(flash[:alert]).to include 'must be signed in as the owner of an organisation'
       expect(response).to redirect_to(root_path)
     end
@@ -47,9 +64,9 @@ RSpec.describe Assessments::EmployeeResultsController do
       expect(response).to be_successful
     end
 
-    it 'successfully patches filtered_demographics' do
+    it 'successfully patches filter_single_assessment_demographics' do
       sign_in assessment.organisation.owner
-      patch :filtered_demographics, params: { assessment_id: assessment.id, question_id: question.id }
+      patch :filter_single_assessment_demographics, params: { assessment_id: assessment.id, question_id: question.id }
 
       expect(response).to be_successful
     end
