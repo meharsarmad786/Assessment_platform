@@ -20,6 +20,10 @@ RSpec.feature 'Viewing the dashboard as a rep', type: :feature, js: true do
       expect(page).to have_content "#{rep.representative_for.first.name} Self Assessment"
     end
 
+    it 'can see the sample resources widget on the dashboard' do
+      expect(page).to have_content 'Your eLearning modules will appear here'
+    end
+
     context 'completing the self assessment' do
       before do
         click_link 'Complete Self Assessment'
@@ -35,6 +39,18 @@ RSpec.feature 'Viewing the dashboard as a rep', type: :feature, js: true do
       it 'removes the location self-assessment widget from the dashboard' do
         expect(page).to have_current_path root_path
         expect(page).to_not have_content "#{locations.first.name} Self Assessment"
+      end
+
+      context 'viewing resources' do
+        it 'can see the resources widget on the dashboard' do
+          expect(page).to have_content 'Here are some recommended resources'
+          expect(page).to have_link 'View all resources'
+        end
+
+        it 'rep can view resources page' do
+          click_link 'View all resources'
+          expect(page).to have_content 'TEST Dashboard - Business resource'
+        end
       end
     end
 

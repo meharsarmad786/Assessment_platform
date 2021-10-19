@@ -72,6 +72,19 @@ class Resource
     data.resource
   end
 
+  def self.category(id)
+    data = query <<~GRAPHQL
+      {
+        category(filter: {id: {eq: #{id}}}) {
+          name
+          id
+        }
+      }
+    GRAPHQL
+
+    data.category
+  end
+
   def self.categories
     data = query <<~GRAPHQL
       {
@@ -83,6 +96,22 @@ class Resource
     GRAPHQL
 
     data.categories
+  end
+
+  def self.category_resources(resource_type, category_id)
+    data = query <<~GRAPHQL
+      {
+        resources: allResources (
+          filter: {
+            resourceType: {eq: "#{resource_type}"},
+            category: {anyIn: [#{category_id}]}
+          },
+          first: "100"
+        ) #{content_query_snippet}
+      }
+    GRAPHQL
+
+    data.resources
   end
 
   # DatoCMS doesnt allow you to get all resources within its parent category. This method
