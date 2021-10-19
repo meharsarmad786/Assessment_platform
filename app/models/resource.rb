@@ -141,8 +141,8 @@ class Resource
     cache_key = Digest::MD5.hexdigest(query)
 
     # Cache a raw GraphQL response for this particular query.
-    result = Rails.cache.fetch(cache_key, force: true) do # this is here incase you need to force the cache to expire
-      # result = Rails.cache.fetch(cache_key, expires_in: CACHE_EXPIRY) do
+    # result = Rails.cache.fetch(cache_key, force: true) do # this is here incase you need to force the cache to expire
+    result = Rails.cache.fetch(cache_key, expires_in: CACHE_EXPIRY) do
       # Log something so we can spot cache misses.
       puts "[DATOCMS] Query #{query.gsub("\n", " ").truncate(50)}" unless Rails.env.test?
 
