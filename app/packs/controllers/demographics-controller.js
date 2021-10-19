@@ -122,9 +122,7 @@ export default class extends Controller {
   handleTabs(data) {
     if (!data.top_3_bottom_3_enabled) {
       const activeYearAllPanels = this.allPanelTargets.filter((panel) => panel.dataset.demographicsId === this.activeAssessmentYear);
-      console.log('activeYearAllPanels', activeYearAllPanels)
       const activeYearAllTabs = this.allTabTargets.filter((panel) => panel.dataset.demographicsId === this.activeAssessmentYear);
-      console.log('activeYearAllTabs', activeYearAllTabs)
 
       // show the all tab for the correct year
       this.allPanelTargets.forEach((panel) => {
