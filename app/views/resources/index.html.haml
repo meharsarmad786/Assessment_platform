@@ -1,16 +1,9 @@
--# mobile menu bar
-.md:flex
-  .md:hidden
-    = render 'application/library_top_nav'
-  -# side nav
-  = render 'application/library_side_nav'
-
-  .flex-1.font-bold.text-2xl
-    .rounded-sm.px-4.md:px-8.py-6
-      .grid.grid-cols-1
+.flex-1.font-bold.text-2xl
+  .rounded-sm.px-4.md:px-8.py-6
+    .grid.grid-cols-1
       - @organised_categories.each do |category|
         %h1.text-left.font-semibold.leading-none.text-white
-          = category[:name]
+          = link_to "#{category[:name]} >", category_path(category_id: category[:id])
 
         .rounded-sm.py-3.overflow-x-auto
           .flex.flex-no-wrap.align-top.overflow-x-auto.mr-3

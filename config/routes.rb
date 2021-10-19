@@ -99,6 +99,7 @@ Rails.application.routes.draw do
 
   # E-learning resources
   resources :resources, only: [:index, :show]
+  get 'category', to: 'resources#category'
 
   resources :action_plan_items, only: [:create, :destroy]
   get 'action_plan', to: 'action_plan_items#index'

@@ -61,4 +61,8 @@ class User < ApplicationRecord
   def resend_confirmation_instructions
     super if invitation_token.nil?
   end
+
+  def non_owner_rep?
+    owner_of.nil? && representative_for.any?
+  end
 end
