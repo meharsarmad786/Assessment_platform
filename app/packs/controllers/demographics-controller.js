@@ -2,7 +2,7 @@ import { Controller } from 'stimulus';
 
 // Controls behaviour for demographics filters when viewing results.
 export default class extends Controller {
-  static targets = ['filter', 'dataContainer', 'allTabContainer', 'all'];
+  static targets = ['filter', 'dataContainer', 'allTabContainer', 'all', 'dataTab', 'allTab', 'dataPanel', 'allPanel'];
   static values = { url: String, comparison: String, assessment: String };
 
   initialize() {
@@ -23,6 +23,7 @@ export default class extends Controller {
       })
     }).then(response => response.json())
       .then(data => {
+        this.handleTabs(data);
         this.updateContainers(data);
       })
       .catch(console.error);
@@ -116,5 +117,44 @@ export default class extends Controller {
     containers.forEach(container => {
       container.innerHTML = html;
     });
+  }
+
+  handleTabs(data) {
+    if (!data.top_3_bottom_3_enabled) {
+      const activeYearAllPanel = this.allPanelTargets.find((panel) => panel.dataset.demographicsId === this.activeAssessmentYear)
+
+      // show the all tab for the correct year
+      this.allPanelTargets.forEach((panel) => {
+        if (panel === activeYearAllPanel) {
+          panel.classList.remove('hidden');
+        } else {
+          panel.classList.add('hidden');
+        }
+      })
+
+      // hide all top 3 / bottom 3 panels
+      this.dataPanelTargets.forEach((panel) => {
+        panel.classList.add('hidden');
+      })
+
+      // de-activate any top 3 / bottom 3 tabs
+      this.dataTabTargets.forEach((tab) => {
+        tab.classList.remove(...this.activeTabClasses());
+      })
+
+      const activeYearAllTab = this.allTabTargets.find((panel) => panel.dataset.demographicsId === this.activeAssessmentYear)
+      // activate the all tab for the correct year
+      this.allTabTargets.forEach((tab) => {
+        if (tab === activeYearAllTab) {
+          tab.classList.add(...this.activeTabClasses());
+        } else {
+          tab.classList.remove(...this.activeTabClasses());
+        }
+      })
+    }
+  }
+
+  activeTabClasses() {
+    return ['border-b-2', 'border-grey-cta', 'text-grey-cta', 'font-semibold', 'pb-3'];
   }
 }

@@ -3,15 +3,14 @@
     -# Tabs
     %ul.border-b.border-grey-5.text-grey-1.grid.lg:flex.md:text-sm.text-xs.px-4.md:px-8{class: "grid-cols-#{labels.length+1}"}
       - labels.each do |label|
-        %li.cursor-pointer{data: { action: 'click->demographics#handleTabChange click->tabs#change', tabs: {target: 'tab'}}}
+        %li.cursor-pointer{ data: { action: 'click->demographics#handleTabChange click->tabs#change', demographics: { id: label, target: 'dataTab' }, tabs: { target: 'tab' } } }
           %a.text-center.mx-4{ label: label, href: '#' } Top 3 / Bottom 3 (#{label})
       - labels.each do |label|
-        %li.cursor-pointer{data: { action: 'click->demographics#handleTabChange click->tabs#change', tabs: {target: 'tab'}}}
+        %li.cursor-pointer{ data: { action: 'click->demographics#handleTabChange click->tabs#change', demographics: { id: label, target: 'allTab' }, tabs: { target: 'tab' } } }
           %a.text-center.mx-4{ label: label, href: '#' } All (#{label})
 
-    - sets.each do |current_set|
-
-      .text-xs.md:text-sm.pt-4.space-y-2.lg:mx-8{data: {tabs: {target: 'panel'}}}
+    - sets.each_with_index do |current_set, index|
+      .text-xs.md:text-sm.pt-4.space-y-2.lg:mx-8{ data: { demographics: { id: labels[index], target: 'dataPanel' }, tabs: { target: 'panel' } } }
         .fade-in{ data: { target: 'demographics.dataContainer' } }
           = render 'assessments/shared/results/demographics/comparison_set',
             labels: labels,
@@ -20,7 +19,7 @@
             question: question
 
     - sets.each_with_index do |current_set, index|
-      .hidden.text-xs.md:text-sm.pt-4.space-y-2.lg:mx-8{data: {tabs: {target: 'panel'}}}
+      .hidden.text-xs.md:text-sm.pt-4.space-y-2.lg:mx-8{ data: { demographics: { id: labels[index], target: 'allPanel' }, tabs: { target: 'panel' } } }
         .font-semibold.text-grey-cta
           All #{labels[index]} results by demographic:
 
