@@ -19,16 +19,16 @@ class ResourcesController < ApplicationController
   private
 
   def find_organisation!
-    @organisation = current_user.owner_of || current_user.viewable_organisation
+    @organisation = current_user.organisation || current_user.viewable_organisation
 
     unless @organisation
       redirect_to root_path, alert: 'You must be signed in as an organisation '\
-                                    'owner to view resources'
+                                    'owner or rep to view resources'
     end
 
-    if @organisation && @organisation&.membership_active?
+    if @organisation.present? && @organisation.membership_active?
       redirect_to root_path, alert: 'You must have an active membership to '\
-      'view resources'
+                                    'view resources'
     end
   end
 
