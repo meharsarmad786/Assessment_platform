@@ -9,7 +9,15 @@ class ResourcesController < ApplicationController
     @organised_categories = Resource.organised_categories(@categories, @resources)
   end
 
+  def category
+    resource_type = @organisation.school? ? 'Education' : 'Business'
+    category_id = params['category_id']
+    @category = Resource.category(category_id)
+    @resources = Resource.category_resources(resource_type, category_id)
+  end
+
   def show
+    @only_show_top_nav = true
     @resource = Resource.fetch_by_id params[:id]
     unless @resource
       redirect_to resources_path, alert: "Sorry, we couldn't find that resource!"
