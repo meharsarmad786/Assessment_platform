@@ -88,7 +88,7 @@ class Assessments::EmployeeResultsController < ApplicationController
         render json: {
           'top_3_bottom_3_enabled' => @top_3_bottom_3_enabled,
           'top_3_bottom_3_html' => render_to_string(partial: 'demographics_data_comparison.html.haml'),
-          'all_html' => render_to_string(partial: 'assessments/shared/results/demographics/compare_all_demographics.html.haml', locals: { set: @anchor_set, sets: @sets, labels: @labels }) # is the set the anchor?
+          'all_html' => render_to_string(partial: 'assessments/shared/results/demographics/compare_all_demographics.html.haml', locals: { set: @anchor_set, sets: @sets, labels: @labels })
         }
       else
         render json: 'Something went wrong.', status: :internal_server_error

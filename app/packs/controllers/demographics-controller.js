@@ -36,9 +36,8 @@ export default class extends Controller {
 
   async applyFilter(e) {
     this.handleAllOption();
-    // TODO:
+    // TODO: multiple filters
     // Need to sort out the groupings and labels for multiple filters.
-    // before this can work with multiple.
     // For now restrict the filters to just one at a time.
     this.handleFilters(e);
 
