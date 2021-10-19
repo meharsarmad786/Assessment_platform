@@ -31,17 +31,17 @@
               .flex.flex-col{"data-controller" => "tabs", "data-tabs-active-tab" => "border-b-2 border-grey-cta text-grey-cta font-semibold pb-3"}
                 .border-b.border-grey-5
                   %ul.flex-none.border-b.border-grey-5.text-grey-1.flex.md:text-sm.text-xs.bg-grey-main-bg.pt-5
-                    %li.cursor-pointer.p-2.flex.justify-center{ class: "w-1/2", "data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
+                    %li.cursor-pointer.p-2.flex.justify-center{ class: "w-1/2", "data-action" => "click->tabs#change", "data-tabs-target" => "tab", "data-demographics-id" => @assessment.created_at.year, "data-demographics-target" => "dataTab" }
                       %a.text-center Top 3/ Bottom 3
-                    %li.cursor-pointer.p-2.flex.justify-center.test-all-demographics-tab-link{ class: "w-1/2", "data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
+                    %li.cursor-pointer.p-2.flex.justify-center.test-all-demographics-tab-link{ class: "w-1/2", "data-action" => "click->tabs#change", "data-demographics-id" => @assessment.created_at.year, "data-tabs-target" => "tab", "data-demographics-target" => "allTab" }
                       %a.text-center All demographics
-                .hidden{"data-tabs-target" => "panel"}
+                .hidden{ "data-tabs-target" => "panel", "data-demographics-id" => @assessment.created_at.year, "data-demographics-target" => "dataPanel" }
                   .fade-in{ data: { target: 'demographics.dataContainer' } }
                     = render 'assessments/shared/results/demographics/single_assessment',
                       assessment: @assessment,
                       question: @question,
                       demographics: DemographicsData.all(@assessment, @question, @filters)
-                .hidden{"data-tabs-target" => "panel"}
+                .hidden{ "data-tabs-target" => "panel", "data-demographics-id" => @assessment.created_at.year, "data-demographics-target" => "allPanel" }
                   .fade-in{ data: { target: 'demographics.allTabContainer' } }
                     = render 'assessments/shared/results/all_demographics', question: @question, demographics: DemographicsData.all(@assessment, @question)
             - else
@@ -80,17 +80,17 @@
             .flex.flex-col{"data-controller" => "tabs", "data-tabs-active-tab" => "border-b-2 border-grey-cta text-grey-cta font-semibold pb-3"}
               .border-b.border-grey-5
                 %ul.flex-none.border-b.border-grey-5.text-grey-1.flex.md:text-sm.text-xs.bg-grey-main-bg.pt-5
-                  %li.cursor-pointer.p-2.flex.justify-center{ class: "w-1/2", "data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
+                  %li.cursor-pointer.p-2.flex.justify-center{ class: "w-1/2", "data-action" => "click->tabs#change", "data-tabs-target" => "tab", "data-demographics-id" => @assessment.created_at.year, "data-demographics-target" => "dataTab" }
                     %a.text-center Top 3/ Bottom 3
-                  %li.cursor-pointer.p-2.flex.justify-center.test-all-demographics-tab-link{ class: "w-1/2", "data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
+                  %li.cursor-pointer.p-2.flex.justify-center.test-all-demographics-tab-link{ class: "w-1/2", "data-action" => "click->tabs#change", "data-demographics-id" => @assessment.created_at.year, "data-tabs-target" => "tab", "data-demographics-target" => "allTab" }
                     %a.text-center All demographics
-              .hidden{"data-tabs-target" => "panel"}
+              .hidden{ "data-tabs-target" => "panel", "data-demographics-id" => @assessment.created_at.year, "data-demographics-target" => "dataPanel" }
                 .fade-in{ data: { target: 'demographics.dataContainer' } }
                   = render 'assessments/shared/results/demographics/single_assessment',
                     assessment: @assessment,
                     question: @question,
                     demographics: DemographicsData.all(@assessment, @question, @filters)
-              .hidden.fade-in{"data-tabs-target" => "panel"}
+              .hidden.fade-in{ "data-tabs-target" => "panel", "data-demographics-id" => @assessment.created_at.year, "data-demographics-target" => "allPanel" }
                 .fade-in{ data: { target: 'demographics.allTabContainer' } }
                   = render 'assessments/shared/results/all_demographics', question: @question, demographics: DemographicsData.all(@assessment, @question)
           - else
