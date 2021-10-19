@@ -17,6 +17,7 @@ class ResourcesController < ApplicationController
   end
 
   def show
+    @only_show_top_nav = true
     @resource = Resource.fetch_by_id params[:id]
     unless @resource
       redirect_to resources_path, alert: "Sorry, we couldn't find that resource!"
