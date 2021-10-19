@@ -41,6 +41,15 @@ module Assessments
 
       def load_aggregated_answers
         @aggregated_answers = @assessment.aggregated_answers.where(question: @question)
+        if current_user.non_owner_rep?
+          @aggregated_answers = @aggregated_answers
+            .where(location_id: current_user.representative_for)
+        end
+
+        if params[:location].present?
+          @aggregated_answers = @aggregated_answers
+            .where(location_id: params[:location])
+        end
       end
     end
   end

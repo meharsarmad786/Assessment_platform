@@ -26,6 +26,21 @@ class Assessments::EmployeeResultsController < ApplicationController
 
     @important_questions = ImportantQuestions.new @assessment
 
+    if current_user.owner_of.present?
+      @location = Location.find(params[:location]) if params[:location].present?
+    elsif current_user.representative_for.present?
+      @locations = @locations.where(representative: current_user)
+      @location = if params[:location].present?
+        Location.find(params[:location])
+      else
+        # NOTE: We lazy load the colour bars. By adding the location to the
+        # params here, all the lazy loaded colour bars are scoped to the
+        # first location. Is there a better way to do this? 🤔
+        params[:location] = @locations.first.id
+        @locations.first
+      end
+    end
+
     # Fetch SelfAssessmentOverview
     self_assessments = @assessment
       .self_assessments
@@ -92,11 +107,12 @@ class Assessments::EmployeeResultsController < ApplicationController
   end
 
   def find_organisation!
-    @organisation = current_user.owner_of || current_user.viewable_organisation
+    @organisation = current_user.organisation || current_user.viewable_organisation
 
     unless @organisation
       flash[:alert] = 'You must be signed in as the owner of an organisation '\
-                      'in order to view assessment results'
+                      'or a representative of the organisation in order to '\
+                      'view assessment results'
       redirect_to root_path
     end
   end

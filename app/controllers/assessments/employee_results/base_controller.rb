@@ -18,6 +18,15 @@ module Assessments
           assessments = Assessment.where(organisation: current_user.owner_of)
         end
 
+        # Rep's assessments
+        if current_user.representative_for.present?
+          assessments = assessments.or(
+            Assessment.where(
+              organisation: current_user.representative_for.last&.assessment&.organisation
+            )
+          )
+        end
+
         # And viewable ones
         if current_user.viewable_organisation.present?
           assessments = assessments.or(
@@ -30,11 +39,12 @@ module Assessments
       end
 
       def find_organisation!
-        @organisation = current_user.owner_of || current_user.viewable_organisation
+        @organisation = current_user.organisation || current_user.viewable_organisation
 
         unless @organisation
-          flash[:alert] = 'You must be signed in as the owner or viewer of an organisation '\
-                          'in order to view assessment results'
+          flash[:alert] = 'You must be signed in as the owner of an organisation '\
+                          'or a representative of the organisation in order to '\
+                          'view assessment results'
           redirect_to root_path
         end
       end
