@@ -7,6 +7,13 @@
           .col-span-2
             = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar::Bar.new(row.colour_bar_percentages)
 
+    - unless @top_3_bottom_3_enabled
+      .bg-orange-light-pastel.border.border-orange-severity.rounded.my-5.py-3.space-y-2.px-6.md:shadow-sm.lg:px-8
+        .flex.gap-3.text-xs.text-grey-6
+          .flex.items-center
+            = render 'icons/info_circle'
+          Not enough Demographics to show the Top and Bottom 3.
+
   - else
     .mx-6.xl:mx-0
       = render 'assessments/shared/results/demographics/not_enough_data'
