@@ -9,16 +9,17 @@
         %li.cursor-pointer{data: { action: 'click->demographics#handleTabChange click->tabs#change', tabs: {target: 'tab'}}}
           %a.text-center.mx-4{ label: label, href: '#' } All (#{label})
 
-    - sets.each do |set|
+    - sets.each do |current_set|
+
       .text-xs.md:text-sm.pt-4.space-y-2.lg:mx-8{data: {tabs: {target: 'panel'}}}
         .fade-in{ data: { target: 'demographics.dataContainer' } }
           = render 'assessments/shared/results/demographics/comparison_set',
             labels: labels,
             sets: sets,
-            set: set,
+            set: current_set,
             question: question
 
-    - sets.each_with_index do |set, index|
+    - sets.each_with_index do |current_set, index|
       .hidden.text-xs.md:text-sm.pt-4.space-y-2.lg:mx-8{data: {tabs: {target: 'panel'}}}
         .font-semibold.text-grey-cta
           All #{labels[index]} results by demographic:
@@ -26,7 +27,7 @@
           = render 'assessments/shared/results/demographics/compare_all_demographics',
             labels: labels,
             sets: sets,
-            set: set
+            set: current_set
 
 - else
   .mx-6.xl:mx-0

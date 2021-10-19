@@ -78,7 +78,7 @@ class Assessments::EmployeeResultsController < ApplicationController
           # set comparison_assessment to the following years assessment
           @comparison_assessment = @organisation.assessments.where('extract(year from created_at) = ?', year_of_assessment + 1).first
           @labels = [@assessment.created_at.year, @comparison_assessment.created_at.year]
-          @sets = [DemographicsData.all(@assessment, @question, @filters), DemographicsData.all(@comparison_assessment, @question.old_question, @filters)]
+          @sets = [DemographicsData.all(@assessment, @question.old_question, @filters), DemographicsData.all(@comparison_assessment, @question, @filters)]
         else
           raise
         end
