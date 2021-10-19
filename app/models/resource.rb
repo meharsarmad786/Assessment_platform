@@ -227,6 +227,9 @@ class Resource
           name
           id
         }
+        thumbnailImage {
+          url
+        }
       }
     GRAPHQL
   end
