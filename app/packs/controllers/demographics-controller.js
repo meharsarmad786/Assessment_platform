@@ -8,44 +8,38 @@ export default class extends Controller {
   initialize() {
     this.assessmentYear = new Date().getFullYear().toString();
     this.activeFilters = [];
-    console.log('initialize year', this.assessmentYear)
-    console.log('initialize filters', this.activeFilters)
   }
 
-  setYear(event) {
-    this.assessmentYear = event.target.attributes.label.value;
-    console.log('setYear', this.assessmentYear)
+  filterDemographics(filters, assessment_year, anchor_assessment) {
+    fetch(this.urlValue, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRF-Token': Rails.csrfToken()
+      },
+      body: JSON.stringify({
+        filters: filters,
+        assessment_year: assessment_year,
+        anchor_assessment: anchor_assessment
+      })
+    }).then(response => response.json())
+      .then(data => {
+        this.updateContainers(data);
+      })
+      .catch(console.error);
   }
 
   handleTabChange(event) {
     this.setYear(event);
-    console.log('handleTabChange filters', this.activeFilters)
-
-    fetch(this.urlValue, {
-    method: 'PATCH',
-    headers: {
-      'Content-Type': 'application/json',
-      'X-CSRF-Token': Rails.csrfToken()
-    },
-    body: JSON.stringify({
-      filters: this.activeFilters, // get filters from state
-      assessment_year: this.assessmentYear,
-      anchor_assessment: this.assessmentValue
-    })
-  }).then(response => response.json())
-    .then(data => {
-      if (this.comparisonValue === 'comparison') {
-        console.log('comparison not handled yet')
-        this.updateContainersSingleAssessment(data);
-      } else {
-        this.updateContainersSingleAssessment(data);
-      }
-    })
-    .catch(console.error);
+    // get filters from state, they don't change between tab switches.
+    this.filterDemographics(
+      this.activeFilters,
+      this.assessmentYear,
+      this.assessmentValue
+    );
   }
 
   async applyFilter(e) {
-    console.log('applyFilter', this.assessmentYear)
     this.handleAllOption();
     // TODO:
     // Need to sort out the groupings and labels for multiple filters.
@@ -53,55 +47,26 @@ export default class extends Controller {
     // For now restrict the filters to just one at a time.
     this.handleFilters(e);
 
-    const selectedFilters = this.selectedFilters();
-    fetch(this.urlValue, {
-      method: 'PATCH',
-      headers: {
-        'Content-Type': 'application/json',
-        'X-CSRF-Token': Rails.csrfToken()
-      },
-      body: JSON.stringify({
-        filters: selectedFilters,
-        assessment_year: this.assessmentYear,
-        anchor_assessment: this.assessmentValue
-      })
-    }).then(response => response.json())
-      .then(data => {
-        if (this.comparisonValue === 'comparison') {
-          console.log('comparison not handled yet')
-          this.updateContainersSingleAssessment(data);
-        } else {
-          this.updateContainersSingleAssessment(data);
-        }
-      })
-      .catch(console.error);
+    // find the currently selected filters.
+    this.filterDemographics(
+      this.selectedFilters(),
+      this.assessmentYear,
+      this.assessmentValue
+    )
   }
 
   async resetFilters() {
-    console.log('resetsFilters', this.assessmentYear)
     this.unCheckFilters();
+    // no filters, return all demographics.
+    this.filterDemographics(
+      [],
+      this.assessmentYear,
+      this.assessmentValue
+    )
+  }
 
-    fetch(this.urlValue, {
-      method: 'PATCH',
-      headers: {
-        'Content-Type': 'application/json',
-        'X-CSRF-Token': Rails.csrfToken()
-      },
-      body: JSON.stringify({
-        filters: [],
-        assessment_year: this.assessmentYear,
-        anchor_assessment: this.assessmentValue
-      })
-    }).then(response => response.json())
-      .then(data => {
-        if (this.comparisonValue === 'comparison') {
-          console.log('comparison not handled yet')
-          this.updateContainersSingleAssessment(data);
-        } else {
-          this.updateContainersSingleAssessment(data);
-        }
-      })
-      .catch(console.error);
+  setYear(event) {
+    this.assessmentYear = event.target.attributes.label.value;
   }
 
   selectedFilters() {
@@ -111,9 +76,7 @@ export default class extends Controller {
         selected.push(filter.value);
       }
     });
-    console.log(selected)
     this.activeFilters = selected;
-    console.log('selectedFilters filters', this.activeFilters)
     return selected;
   }
 
@@ -146,7 +109,7 @@ export default class extends Controller {
     this.filterTargets.forEach((filter) => filter.checked = false);
   }
 
-  updateContainersSingleAssessment(data) {
+  updateContainers(data) {
     const top3Bottom3containers = this.dataContainerTargets; // consider renaming to top3Bottom3ContainerTarget
     const allDemographicsContainers = this.allTabContainerTargets;
     const top3Bottom3Enabled = data.top_3_bottom_3_enabled;

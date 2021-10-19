@@ -76,6 +76,7 @@ class Assessments::EmployeeResultsController < ApplicationController
           @sets = [DemographicsData.all(@comparison_assessment, @question.old_question, @filters), DemographicsData.all(@assessment, @question, @filters)]
         elsif year_of_assessment == current_year - 1
           # set comparison_assessment to this years assessment
+          # TODO: There is a bug here where @assessment and @current_assessment are the same
           @comparison_assessment = @organisation.assessments.order(:created_at).last
           @labels = [@assessment.created_at.year, @comparison_assessment.created_at.year]
           @sets = [DemographicsData.all(@assessment, @question, @filters), DemographicsData.all(@comparison_assessment, @question.old_question, @filters)]
