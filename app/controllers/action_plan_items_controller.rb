@@ -18,7 +18,15 @@ class ActionPlanItemsController < ApplicationController
   def update
     @action_plan_item = ActionPlanItem.find(params[:id])
 
-    @action_plan_item.update!(update_plan_item_params)
+    if @action_plan_item.update!(update_plan_item_params)
+      render json: { message: 'Updated' }, status: :ok
+    else
+      render json: { error: 'it did not update' }, status: :bad_request
+    end
+  rescue ActiveRecord::RecordNotFound => e
+    render json: { error: e.message }, status: :not_found
+  rescue ActiveRecord::ActiveRecordError => e
+    render json: { error: e.message }, status: :internal_server_error
   end
 
   def destroy
