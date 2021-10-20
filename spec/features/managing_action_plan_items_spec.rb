@@ -194,7 +194,7 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
 
       context 'and there is a generic ActiveRecord error' do
         before do
-          allow_any_instance_of(ActionPlanItem).to receive(:update!).and_raise(ActiveRecord::ActiveRecordError)
+          allow_any_instance_of(ActionPlanItem).to receive(:update).and_return(false)
         end
 
         it 'is handled smoothly' do
