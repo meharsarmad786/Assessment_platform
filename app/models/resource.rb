@@ -233,6 +233,10 @@ class Resource
             srcSet
           }
         }
+        mediaType {
+          name
+          backgroundColour
+        }
       }
     GRAPHQL
   end
