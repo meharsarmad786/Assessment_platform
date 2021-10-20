@@ -1,5 +1,5 @@
 .aspect-w-16.aspect-h-9.rounded-xl
   - if resource.thumbnail_image.present?
-    = image_tag resource.thumbnail_image.url, class: 'rounded-xl object-cover'
+    = image_tag resource.thumbnail_image.url, srcset: resource.thumbnail_image.responsive_image.src_set, class: 'rounded-xl object-cover'
   - else
     .rounded-xl{class: theme_colour_from_dato(resource.background_colour, :background)}

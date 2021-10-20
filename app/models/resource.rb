@@ -229,6 +229,9 @@ class Resource
         }
         thumbnailImage {
           url
+          responsiveImage {
+            srcSet
+          }
         }
       }
     GRAPHQL
