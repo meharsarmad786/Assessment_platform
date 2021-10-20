@@ -66,12 +66,16 @@ export default class extends Controller {
     return selected;
   }
 
-  // Until multiple filters are working, uncheck all others
+  // Until multiple filters are working, uncheck all others.
   handleFilters(e) {
     if (this.filterTargets.length > 0) {
       this.filterTargets.forEach((filter) => {
-        if (e.target !== filter) {
+        if (e.target.value !== filter.value) {
           filter.checked = false;
+        } else {
+          // for single assessment there are 2 sets of filters on the page,
+          // for mobile/desktop this keeps them in sync.
+          filter.checked = true;
         }
       });
     }
