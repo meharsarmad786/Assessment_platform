@@ -1,5 +1,5 @@
 = render 'assessments/shared/custom_dropdown', dropdown_button_copy: location_dropdown_copy do
   - if current_user.owner_of == @assessment.organisation
-    = link_to "Overall", assessment_self_assessment_results_path(@assessment), class: combined_location_styles
+    = link_to "Overall", send(path_helper, @assessment.id), class: combined_location_styles
   - @locations.each do |location|
-    = link_to location.name, assessment_self_assessment_results_path(@assessment, location: location.id), class: location_styles(location)
+    = link_to location.name, send(path_helper, @assessment.id, location: location.id), class: location_styles(location)

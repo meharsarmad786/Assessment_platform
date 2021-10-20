@@ -159,17 +159,15 @@ RSpec.describe 'Viewing the resources' do
 
   context 'signed in as a rep' do
     let!(:location) { create :location, :with_representative }
-    # let!(:organisation) { create :organisation }
-    # let!(:assessment) { create :assessment, organisation: organisation }
 
     before do
       location.representative.update!(confirmed_at: Time.now)
       sign_in location.representative
     end
 
-    it 'does not work' do
+    it 'works' do
       visit '/resources'
-      expect(page).to have_content 'You must be signed in as an organisation owner'
+      expect(page).to have_content 'TEST Dashboard - Business resource'
     end
   end
 end
