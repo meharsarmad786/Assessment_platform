@@ -64,6 +64,20 @@ RSpec.feature 'Adding representatives to an assessment', type: :feature, js: tru
       end
     end
 
+    context "new rep's email is associated with another org" do
+      let!(:other_organisation) { FactoryBot.create :organisation }
+      let(:email) { other_organisation.owner.email }
+
+      it 'shows helpful error message' do
+        fill_in "locations[#{location.id}][name]", with: name
+        fill_in "locations[#{location.id}][email]", with: email
+
+        click_button 'Final check'
+        expect(page).to have_content "#{email} is associated with another organisation."
+        expect(page).to have_content "Now let's think about completing the Self Assessment"
+      end
+    end
+
     context 'if I miss off a name & email' do
       it 'shows an error' do
         # Force HTML5 validation off; kinda a weird test but we have a nice
@@ -197,6 +211,21 @@ RSpec.feature 'Adding representatives to an assessment', type: :feature, js: tru
         expect(page).to have_content 'Your Dashboard'
         expect(page).to have_content "#{location.name} Self Assessment"
         expect(page).to have_content "#{second_location.name} Self Assessment"
+      end
+    end
+
+    context "new rep's email is associated with another org" do
+      before do
+        fill_in "locations[#{location.id}][name]", with: name
+        fill_in "locations[#{location.id}][email]", with: email
+        click_button 'Final check'
+        org = FactoryBot.create :organisation
+        org.owner.update!(email: email)
+      end
+
+      it 'shows a helpful error message' do
+        click_link 'Confirm'
+        expect(page).to have_content "#{email} is associated with another organisation."
       end
     end
   end

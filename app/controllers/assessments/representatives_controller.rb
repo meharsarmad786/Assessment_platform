@@ -32,6 +32,13 @@ class Assessments::RepresentativesController < ApplicationController
         name = rep['name']
         email = rep['email']
 
+        existing_user = User.find_by(email: rep['email'])
+        if existing_user.present? && existing_user.assoc_with_another_org?(@organisation)
+          flash.now[:alert] = "#{rep["email"]} is associated with another organisation."
+          render "new_#{@organisation.organisation_type}"
+          return
+        end
+
         # Set the temporary names and emails, we'll create the users once the
         # assessment is launched.
         location.update(temp_representative_name: name, temp_representative_email: email)
