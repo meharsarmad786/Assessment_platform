@@ -156,13 +156,39 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
         expect(page).not_to have_button 'Save'
         expect(page).to have_button('Item updated', disabled: true)
       end
-
       expect(page).to have_content 'New title'
       expect(page).to have_content 'Notes!'
       expect(page).to_not have_content 'Low'
       expect(page).to have_content 'High'
       expect(page).to_not have_content old_due_date.strftime('%d %b %y')
       expect(page).to have_content Date.tomorrow.strftime('%d %b %y')
+    end
+
+    context 'if something goes wrong' do
+      before do
+        allow(ActionPlanItem).to receive(:find).and_raise
+      end
+
+      it 'handles errors smoothly' do
+        expect(page).to have_content action_plan_item.title
+        find('.summary-arrow').click
+
+        expect(page).to have_button 'Edit'
+        click_on 'Edit'
+
+        within '.modal' do
+          fill_in 'action_plan_item_title', with: 'New title'
+          fill_in 'action_plan_item_notes', with: 'Notes!'
+          select 'High', from: 'action_plan_item_severity'
+          fill_in 'action_plan_item_due_date', with: Date.tomorrow
+
+          click_button 'Save'
+          expect(page).not_to have_button 'Save'
+          expect(page).to have_button('Updating item...', disabled: true)
+          page.accept_alert
+          expect(page).to have_button 'Save'
+        end
+      end
     end
 
     it 'can be successfully deleted from the action plan page' do

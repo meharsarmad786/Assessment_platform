@@ -94,7 +94,6 @@ export default class extends Controller {
     this.submitTarget.classList.replace('black', 'grey');
     this.submitTarget.classList.add('cursor-default');
 
-    
     const response = await fetch(this.updatePathValue, {
       method: "PATCH",
       headers: {
@@ -112,8 +111,11 @@ export default class extends Controller {
           setTimeout(() => location.reload(), 1000);
         } else {
           alert("Something went wrong. Please try updating your action plan again.");
-          this.submitModalTarget.classList.remove('cursor-default');
-          this.submitModalTarget.disabled = false;
+          
+          this.submitTarget.disabled = false;
+          this.submitTarget.classList.replace('grey', 'black');
+          this.submitTarget.classList.remove('cursor-default');
+          this.submitTarget.value = 'Save';
         }
       },
       1000,
