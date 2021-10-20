@@ -8,6 +8,8 @@
           = resource.media_type.name
   - else
     .rounded-xl{class: theme_colour_from_dato(resource.background_colour, :background)}
+      .absolute.inset-0.bg-gradient-to-b.from-grey-library-bg.via-transparent.to-transparent.opacity-50
       - if resource.media_type.present?
-        .w-auto.absolute.top-2.right-2.rounded-sm.p-1.text-xs{class: theme_colour_from_dato(resource.media_type.background_colour, :background)}
-          = resource.media_type.name
+        %div
+          .w-auto.absolute.top-2.right-2.rounded-sm.p-1.text-xs.opacity-100{class: theme_colour_from_dato(resource.media_type.background_colour, :background)}
+            = resource.media_type.name
