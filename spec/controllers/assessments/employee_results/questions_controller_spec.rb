@@ -10,14 +10,14 @@ RSpec.describe Assessments::EmployeeResults::QuestionsController do
     it 'denies access to filter_demographics' do
       sign_in unauthorised_user
 
-      patch :filter_demographics, params: { assessment_id: assessment.id, question_id: question.id }
+      get :filter_demographics, params: { assessment_id: assessment.id, question_id: question.id }
       expect(flash[:alert]).to include 'must be signed in as the owner of an organisation'
       expect(response).to redirect_to(root_path)
     end
   end
 
   context 'authorised user' do
-    it 'successfully patches filter_demographics' do
+    it 'successfully gets filter_demographics' do
       # arrange
       assessment.representative_survey = question.section.survey
       assessment.transition_to! :setting_up
@@ -32,7 +32,7 @@ RSpec.describe Assessments::EmployeeResults::QuestionsController do
       sign_in assessment.organisation.owner
 
       # act
-      patch :filter_demographics, params: { assessment_id: assessment.id, question_id: question.id }
+      get :filter_demographics, params: { assessment_id: assessment.id, question_id: question.id }
 
       # assert
       expect(response).to be_successful

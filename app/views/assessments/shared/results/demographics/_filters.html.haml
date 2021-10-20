@@ -1,37 +1,12 @@
 - if meets_minimum_granularity(assessment, question)
   %ul.checkbox-tags.text-xs
-    - demographics_for_version = EmployeeAssessment.demographics_by_version(question.section.survey.demographics_version).keys
+    - demographics_for_version = EmployeeAssessment.filterable_demographics_by_version(question.section.survey.demographics_version)
     %li
       = check_box_tag "all__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", 'all', true, data: { target: 'demographics.all', action: 'change->demographics#resetFilters' }, class: 'test-filter-all'
       = label_tag "all__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", 'All', class: 'mr-3 my-1'
-    - if demographics_for_version.include?('gender')
+    - demographics_for_version.each do |demographic|
       %li
-        = check_box_tag "gender__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", 'gender', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }
-        = label_tag "gender__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", 'Gender', class: 'mr-3 my-1'
-    - if demographics_for_version.include?('sexuality')
-      %li
-        = check_box_tag "sexuality__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", 'sexuality', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }, class: 'test-filter-sexuality'
-        = label_tag "sexuality__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", 'Sexuality', class: 'mr-3 my-1'
-    - if demographics_for_version.include?('ethnic_group')
-      %li
-        = check_box_tag "ethnic_group__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", 'ethnic_group', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }
-        = label_tag "ethnic_group__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", 'Race / Ethnicity', class: 'mr-3 my-1'
-    - if demographics_for_version.include?('age')
-      %li
-        = check_box_tag "age__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", 'age', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }
-        = label_tag "age__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", 'Age', class: 'mr-3 my-1'
-    - if demographics_for_version.include?('parental_status')
-      %li
-        = check_box_tag "parental_status__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", 'parental_status', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }
-        = label_tag "parental_status__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", 'Parent / Carer', class: 'mr-3 my-1'
-    - if demographics_for_version.include?('disability')
-      %li
-        = check_box_tag "disability__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", 'disability', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }
-        = label_tag "disability__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", 'Disability / Additional Needs', class: 'mr-3 my-1'
-    - if demographics_for_version.include?('socio_economic_status')
-      %li
-        = check_box_tag "socio_economic_status__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", 'socio_economic_status', nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }
-        = label_tag "socio_economic_status__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", 'Socio-Econ. Status', class: 'mr-3 my-1'
-
+        = check_box_tag "#{demographic}__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", demographic, nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }, class: "test-filter-#{demographic}"
+        = label_tag "#{demographic}__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", demographic.humanize, class: 'mr-3 my-1'
 - else
   - nil

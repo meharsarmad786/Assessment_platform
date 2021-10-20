@@ -38,13 +38,12 @@ module Assessments
       # Used for filtering the demographics results of a single assessment - via demographics-controller.js
       # PATCH /assessments/:assessment_id/employee_results/questions/:question_id/filter_demographics
       def filter_demographics
-        @question = Question.find(filtered_demographics_params[:question_id])
+        @question = Question.find(params[:question_id])
         @section = @question.section
         @aggregated_answers = AggregatedAnswer.where(assessment: @assessment, question: @section.questions)
-        @filters = filtered_demographics_params[:filters]
+        @filters = params[:filters].present? ? params[:filters].split(',').uniq : []
         @demographics_data = DemographicsData.all(@assessment, @question, @filters)
         @top_3_bottom_3_enabled = @demographics_data.count >= 6
-
         begin
           render json: {
             'top_3_bottom_3_enabled' => @top_3_bottom_3_enabled,
@@ -73,10 +72,6 @@ module Assessments
           @aggregated_answers = @aggregated_answers
             .where(location_id: params[:location])
         end
-      end
-
-      def filtered_demographics_params
-        params.permit(:question_id, :assessment_year, filters: [])
       end
     end
   end

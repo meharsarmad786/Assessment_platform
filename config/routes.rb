@@ -54,7 +54,7 @@ Rails.application.routes.draw do
         namespace 'comparisons', module: 'employee_results/comparisons' do
           resources :sections, only: [:show]
           resources :questions, only: [:show] do
-            patch 'filter_demographics', to: 'questions#filter_demographics', as: :filter_demographics
+            get 'filter_demographics', to: 'questions#filter_demographics', as: :filter_demographics
           end
         end
 
@@ -71,7 +71,7 @@ Rails.application.routes.draw do
         end
 
         resources :questions, module: 'employee_results', only: [:show] do
-          patch 'filter_demographics', to: 'questions#filter_demographics', as: :filter_demographics
+          get 'filter_demographics', to: 'questions#filter_demographics', as: :filter_demographics
 
           member do
             resource :bar, only: :show, module: 'questions', as: 'question_bar'

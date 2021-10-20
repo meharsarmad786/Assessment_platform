@@ -11,16 +11,12 @@ export default class extends Controller {
   }
 
   filterDemographics(filters) {
-    fetch(this.urlValue, {
-      method: 'PATCH',
+    fetch(`${this.urlValue}?filters=${filters}&assessment_year=${this.activeAssessmentYear}`, {
+      method: 'GET',
       headers: {
         'Content-Type': 'application/json',
         'X-CSRF-Token': Rails.csrfToken()
-      },
-      body: JSON.stringify({
-        filters: filters,
-        assessment_year: this.activeAssessmentYear
-      })
+      }
     }).then(response => response.json())
       .then(data => {
         this.handleTabs(data);
@@ -47,6 +43,9 @@ export default class extends Controller {
   }
 
   async resetFilters() {
+    this.allTargets.forEach(allFilter => {
+      allFilter.checked = true;
+    })
     this.unCheckFilters();
     // no filters, return all demographics.
     this.filterDemographics([])
@@ -69,7 +68,7 @@ export default class extends Controller {
 
   // Until multiple filters are working, uncheck all others.
   handleFilters(e) {
-    if (this.filterTargets.length > 0) {
+    if (this.filterTargets.length > 0 && this.selectedFilters().length > 0) {
       this.filterTargets.forEach((filter) => {
         if (e.target.value !== filter.value) {
           filter.checked = false;
