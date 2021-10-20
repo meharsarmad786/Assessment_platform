@@ -1,5 +1,5 @@
 = turbo_frame_tag "question-show-#{@question.id}" do
-  .xl:px-8.xl:py-4{ data: { controller: 'demographics', demographics: { 'active-assessment-year' => { value: @assessment.created_at.year }, comparison: { value: 'single' }, url: { value: filter_single_assessment_demographics_assessment_employee_results_path(@assessment, @question) } } } }
+  .xl:px-8.xl:py-4{ data: { controller: 'demographics', demographics: { 'active-assessment-year' => { value: @assessment.created_at.year }, assessment: { value: @assessment.id }, comparison: { value: 'single' }, url: { value: assessment_question_filter_demographics_path(@assessment, @question) } } } }
     -# Mobile and tablet
     .block.xl:hidden
       .rounded.mt-4.h-full
