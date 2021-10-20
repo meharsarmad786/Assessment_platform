@@ -1,28 +1,24 @@
-.fixed.z-10.inset-0.overflow-y-auto.hidden{ data: { target: 'action-plan-modal.modal' } }
-  .flex.items-end.justify-center.min-h-screen.pt-4.px-4.pb-20.text-center.sm:block.sm:p-0
-    .fixed.inset-0.bg-black.bg-opacity-50.transition-opacity{ data: { action: 'click->action-plan-modal#toggleModal' } }
-    %span.hidden.sm:inline-block.sm:align-middle.sm:h-screen &#8203;
-    .inline-block.align-bottom.bg-white.rounded-lg.text-left.overflow-hidden.transform.transition-all.sm:my-8.sm:align-middle.sm:max-w-xl.lg:max-w-3xl.sm:w-full
-      = form_with data: { target: 'action-plan-modal.form' } do |f|
-        .modal.relative.max-w-5xl.p-4
-          - if local_assigns[:custom]
-            = render "assessments/employee_results/action_plan_item_modal/custom_title", f: f
-          - else
-            = render "assessments/employee_results/action_plan_item_modal/recommendation_data", rec: rec, f: f
+= render 'assessments/employee_results/action_plan_item_modal/wrapper' do
+  = form_with data: { target: 'action-plan-modal.form' } do |f|
+    .modal.relative.max-w-5xl.p-4
+      - if local_assigns[:custom]
+        = render "assessments/employee_results/action_plan_item_modal/custom_title", f: f
+      - else
+        = render "assessments/employee_results/action_plan_item_modal/recommendation_data", rec: rec, f: f
 
-          .grid.grid-cols-1.gap-x-4{ class: "#{local_assigns[:custom] ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}" }
-            %div
-              .mt-4.font-base.w-full.text-xs.font-sans
-                = f.label :due_date, 'Assign a deadline'
-              = f.date_field :due_date, min: Date.tomorrow, class: "mt-1 px-4 h-14 border rounded font-extralight w-full bg-white"
-            %div
-              .mt-4.font-base.w-full.text-xs.font-sans
-                = f.label :severity, 'Assign a priority level'
-              = f.select :severity, options_for_select(option_formatter(:severity), 'medium' ), {}, class: "mt-1 px-4 h-14 border rounded font-extralight w-full bg-white"
-            - if local_assigns[:custom]
-              %div
-                .mt-4.font-base.w-full.text-xs.font-sans
-                  = f.label :category, 'Assign a category'
-                = f.select :category, options_for_select(option_formatter(:category)), {}, class: "mt-1 px-4 h-14 border rounded font-extralight w-full bg-white"
-          = f.text_area :notes, placeholder: 'Your notes', rows: 5, class: "mt-4 p-5 border rounded font-extralight w-full"
-          = f.submit 'Add to plan', class: 'w-full button black text-base mt-3', data: { action: 'action-plan-modal#create', target: 'action-plan-modal.submit' }
+      .grid.grid-cols-1.gap-x-4{ class: "#{local_assigns[:custom] ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}" }
+        %div
+          .mt-4.font-base.w-full.text-xs.font-sans
+            = f.label :due_date, 'Assign a deadline'
+          = f.date_field :due_date, min: Date.tomorrow, class: "mt-1 px-4 h-14 border rounded font-extralight w-full bg-white"
+        %div
+          .mt-4.font-base.w-full.text-xs.font-sans
+            = f.label :severity, 'Assign a priority level'
+          = f.select :severity, options_for_select(option_formatter(:severity), 'medium' ), {}, class: "mt-1 px-4 h-14 border rounded font-extralight w-full bg-white"
+        - if local_assigns[:custom]
+          %div
+            .mt-4.font-base.w-full.text-xs.font-sans
+              = f.label :category, 'Assign a category'
+            = f.select :category, options_for_select(option_formatter(:category)), {}, class: "mt-1 px-4 h-14 border rounded font-extralight w-full bg-white"
+      = f.text_area :notes, placeholder: 'Your notes', rows: 5, class: "mt-4 p-5 border rounded font-extralight w-full"
+      = f.submit 'Add to plan', class: 'w-full button black text-base mt-3', data: { action: 'action-plan-modal#create', target: 'action-plan-modal.submit' }

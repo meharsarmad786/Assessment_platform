@@ -15,6 +15,18 @@ class ActionPlanItemsController < ApplicationController
     end
   end
 
+  def update
+    @action_plan_item = ActionPlanItem.find(params[:id])
+
+    if @action_plan_item.update(update_plan_item_params)
+      render json: { message: 'Updated' }, status: :ok
+    else
+      render json: { error: 'Was not updated' }, status: :bad_request
+    end
+  rescue ActiveRecord::RecordNotFound => e
+    render json: { error: e.message }, status: :not_found
+  end
+
   def destroy
     action_plan_item = @organisation.action_plan_items.find(params[:id])
 
@@ -52,5 +64,9 @@ class ActionPlanItemsController < ApplicationController
 
   def plan_item_params
     params.permit(:due_date, :severity, :notes, :title, :category)
+  end
+
+  def update_plan_item_params
+    params.require(:action_plan_item).permit(:due_date, :severity, :notes, :title, :category)
   end
 end

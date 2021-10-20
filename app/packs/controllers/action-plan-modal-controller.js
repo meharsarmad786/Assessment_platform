@@ -8,6 +8,7 @@ export default class extends Controller {
   static values = {
     recommendationId: String,
     createPath: String,
+    updatePath: String,
     itemType: String,
   };
 
@@ -30,7 +31,7 @@ export default class extends Controller {
 
     // Modify button so that it is in the "pending" state
     this.submitTarget.disabled = true;
-    this.submitTarget.innerHTML = 'Adding to plan ...';
+    this.submitTarget.value = 'Adding to plan ...';
     this.submitTarget.classList.replace('black', 'grey');
     this.submitTarget.classList.add('cursor-default');
 
@@ -66,12 +67,11 @@ export default class extends Controller {
               setTimeout(() => this.modalTarget.remove(), 1000);
               break;
           }
-
         } else {
           // Raise an alert and reset the button
           alert("Something went wrong. Please try adding the recommendation to your action plan again.");
           this.submitTarget.disabled = false;
-          this.submitTarget.innerHTML = originalButtonCopy;
+          this.submitTarget.value = originalButtonCopy;
           this.submitTarget.classList.replace('grey', 'black');
           this.submitTarget.classList.remove('cursor-default');
         }
@@ -79,5 +79,48 @@ export default class extends Controller {
       1000,
       response
     );
+  }
+
+  async update(event) {
+    if(!this.formTarget.checkValidity()) { return; }
+
+    event.preventDefault();
+    
+    const formData = new FormData(this.formTarget);
+
+    // Modify button so that it is in the "pending" state
+    this.submitTarget.disabled = true;
+    this.submitTarget.value = 'Updating item...';
+    this.submitTarget.classList.replace('black', 'grey');
+    this.submitTarget.classList.add('cursor-default');
+
+    const response = await fetch(this.updatePathValue, {
+      method: "PATCH",
+      headers: {
+        "X-CSRF-Token": Rails.csrfToken()
+      },
+      body: formData
+    });
+
+    setTimeout(
+      response => {
+        if (response.ok) {
+          // Modify button so that it is in the "success" state
+          this.submitTarget.value = 'Item updated';
+          this.submitTarget.classList.replace('grey', 'green');
+          setTimeout(() => location.reload(), 1000);
+        } else {
+          alert("Something went wrong. Please try updating your action plan again.");
+          
+          this.submitTarget.disabled = false;
+          this.submitTarget.classList.replace('grey', 'black');
+          this.submitTarget.classList.remove('cursor-default');
+          this.submitTarget.value = 'Save';
+        }
+      },
+      1000,
+      response
+    )
+
   }
 }
