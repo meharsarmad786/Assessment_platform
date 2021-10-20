@@ -24,8 +24,8 @@ class Location < ApplicationRecord
     orgs << representative.viewable_organisation
 
     if representative.representative_for.any?
-      representative.representative_for.each_with_object(orgs) do |location, orgs_array|
-        orgs_array << location.assessment.organisation
+      representative.representative_for.each do |location|
+        orgs << location.assessment.organisation
       end
     end
 
