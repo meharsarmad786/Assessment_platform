@@ -7,7 +7,7 @@
         Question results breakdown
       -# And the results are nested _again_, but only on desktop
       - if @comparison && @question.old_question.present?
-        %div{ data: { controller: 'demographics', demographics: { assessment: { value: @assessment.id }, comparison: { value: 'comparison' }, url: { value: filter_two_assessments_demographics_assessment_employee_results_path(@assessment, @question) } } } }
+        %div{ data: { controller: 'demographics', demographics: { assessment: { value: @assessment.id }, comparison: { value: 'comparison' }, url: { value: assessment_comparisons_question_filter_demographics_path(@assessment, @question) } } } }
           .mb-3
             = render '/assessments/shared/results/demographics/filters',
               assessment: @assessment,
@@ -21,7 +21,7 @@
               labels: [@comparison_assessment.created_at.year, @assessment.created_at.year],
               sets: [DemographicsData.all(@comparison_assessment, @question.old_question, @filters), DemographicsData.all(@assessment, @question, @filters)]
       - else
-        %div{ data: { controller: 'demographics', demographics: { assessment: { value: @assessment.id }, comparison: { value: 'single' }, url: { value: filter_single_assessment_demographics_assessment_employee_results_path(@assessment, @question) } } } }
+        %div{ data: { controller: 'demographics', demographics: { assessment: { value: @assessment.id }, comparison: { value: 'single' }, url: { value: assessment_question_filter_demographics_path(@assessment, @question) } } } }
           .mb-3
             = render '/assessments/shared/results/demographics/filters',
               assessment: @assessment,

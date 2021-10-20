@@ -28,22 +28,6 @@ RSpec.describe Assessments::EmployeeResultsController do
       expect(flash[:alert]).to include 'must be signed in as the owner of an organisation'
       expect(response).to redirect_to(root_path)
     end
-
-    it 'denies access to filter_single_assessment_demographics' do
-      sign_in unauthorised_user
-
-      patch :filter_single_assessment_demographics, params: { assessment_id: assessment.id, question_id: question.id }
-      expect(flash[:alert]).to include 'must be signed in as the owner of an organisation'
-      expect(response).to redirect_to(root_path)
-    end
-
-    it 'denies access to filter_two_assessments_demographics' do
-      sign_in unauthorised_user
-
-      patch :filter_two_assessments_demographics, params: { assessment_id: assessment.id, question_id: question.id }
-      expect(flash[:alert]).to include 'must be signed in as the owner of an organisation'
-      expect(response).to redirect_to(root_path)
-    end
   end
 
   context "trying to view someone else's results" do
@@ -60,13 +44,6 @@ RSpec.describe Assessments::EmployeeResultsController do
     it 'successfully shows index' do
       sign_in assessment.organisation.owner
       get :index, params: { assessment_id: assessment.id }
-
-      expect(response).to be_successful
-    end
-
-    it 'successfully patches filter_single_assessment_demographics' do
-      sign_in assessment.organisation.owner
-      patch :filter_single_assessment_demographics, params: { assessment_id: assessment.id, question_id: question.id }
 
       expect(response).to be_successful
     end

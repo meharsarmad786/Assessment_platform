@@ -53,13 +53,12 @@ Rails.application.routes.draw do
       collection do
         namespace 'comparisons', module: 'employee_results/comparisons' do
           resources :sections, only: [:show]
-          resources :questions, only: [:show]
+          resources :questions, only: [:show] do
+            patch 'filter_demographics', to: 'questions#filter_demographics', as: :filter_demographics
+          end
         end
 
         get 'comparisons', to: 'employee_results/comparisons/assessments#show', as: :comparison
-        patch 'questions/:question_id/filter_single_assessment_demographics', to: 'employee_results#filter_single_assessment_demographics', as: :filter_single_assessment_demographics
-        patch 'questions/:question_id/filter_two_assessments_demographics', to: 'employee_results#filter_two_assessments_demographics', as: :filter_two_assessments_demographics
-
         # We're pretty nastily nested here (Rails recommends no more than 3
         # deep). We could unpeel it into individual routes, if this gets
         # confusing.
@@ -72,6 +71,8 @@ Rails.application.routes.draw do
         end
 
         resources :questions, module: 'employee_results', only: [:show] do
+          patch 'filter_demographics', to: 'questions#filter_demographics', as: :filter_demographics
+
           member do
             resource :bar, only: :show, module: 'questions', as: 'question_bar'
           end

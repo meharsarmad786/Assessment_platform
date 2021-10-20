@@ -2,7 +2,7 @@
 module Assessments
   module EmployeeResults
     class QuestionsController < BaseController
-      before_action :load_question, :load_aggregated_answers
+      before_action :load_question, :load_aggregated_answers, only: [:show]
 
       def show
         @recommendations = @question
@@ -35,6 +35,27 @@ module Assessments
         end
       end
 
+      # Used for filtering the demographics results of a single assessment - via demographics-controller.js
+      # PATCH /assessments/:assessment_id/employee_results/questions/:question_id/filter_demographics
+      def filter_demographics
+        @question = Question.find(filtered_demographics_params[:question_id])
+        @section = @question.section
+        @aggregated_answers = AggregatedAnswer.where(assessment: @assessment, question: @section.questions)
+        @filters = filtered_demographics_params[:filters]
+        @demographics_data = DemographicsData.all(@assessment, @question, @filters)
+        @top_3_bottom_3_enabled = @demographics_data.count >= 6
+
+        begin
+          render json: {
+            'top_3_bottom_3_enabled' => @top_3_bottom_3_enabled,
+            'top_3_bottom_3_html' => render_to_string(partial: 'demographics_data_single'),
+            'all_html' => render_to_string(partial: 'assessments/shared/results/all_demographics', locals: { demographics: @demographics_data })
+          }
+        rescue ActionView::Template::Error
+          render json: 'Something went wrong.', status: :internal_server_error
+        end
+      end
+
       private
 
       def load_question
@@ -52,6 +73,10 @@ module Assessments
           @aggregated_answers = @aggregated_answers
             .where(location_id: params[:location])
         end
+      end
+
+      def filtered_demographics_params
+        params.permit(:question_id, :assessment_year, filters: [])
       end
     end
   end
