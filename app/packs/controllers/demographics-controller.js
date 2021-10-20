@@ -42,6 +42,9 @@ export default class extends Controller {
   }
 
   async resetFilters() {
+    this.allTargets.forEach(allFilter => {
+      allFilter.checked = true;
+    })
     this.unCheckFilters();
     // no filters, return all demographics.
     this.filterDemographics([])
@@ -64,7 +67,7 @@ export default class extends Controller {
 
   // Until multiple filters are working, uncheck all others.
   handleFilters(e) {
-    if (this.filterTargets.length > 0) {
+    if (this.filterTargets.length > 0 && this.selectedFilters().length > 0) {
       this.filterTargets.forEach((filter) => {
         if (e.target.value !== filter.value) {
           filter.checked = false;
