@@ -227,6 +227,12 @@ class Resource
           name
           id
         }
+        thumbnailImage {
+          url
+          responsiveImage {
+            srcSet
+          }
+        }
       }
     GRAPHQL
   end
