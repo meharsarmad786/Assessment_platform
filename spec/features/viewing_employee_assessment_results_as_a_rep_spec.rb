@@ -75,7 +75,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
   context 'as a rep' do
     before do
       Capybara.current_session.current_window.resize_to(1440, 900)
-      sign_in rep
+      sign_in rep.reload
       visit '/'
       click_link(title: 'View full employee results')
     end
