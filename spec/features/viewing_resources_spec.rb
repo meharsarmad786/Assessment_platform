@@ -75,10 +75,14 @@ RSpec.describe 'Viewing the resources' do
         # click category page link
         click_link 'Category 1'
         # on category page
+        # expect page title
         expect(page).to have_content 'Category 1'
         expect(page).not_to have_content 'Category 2'
+        # expect resources
         expect(page).to have_link category_dashboard_education_resource_title
         expect(page).not_to have_link dashboard_education_resource_title
+        # media types
+        expect(page).to have_content 'Playbook'
       end
     end
 
@@ -141,10 +145,14 @@ RSpec.describe 'Viewing the resources' do
         # click category page link
         click_link 'Category 1'
         # on category page
+        # expect page title
         expect(page).to have_content 'Category 1'
         expect(page).not_to have_content 'Category 2'
+        # expect resources
         expect(page).to have_link category_dashboard_business_resource_title
         expect(page).not_to have_link dashboard_business_resource_title
+        # expect media types
+        expect(page).to have_content 'Playbook'
       end
     end
   end
