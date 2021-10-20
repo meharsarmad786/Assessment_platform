@@ -11,16 +11,12 @@ export default class extends Controller {
   }
 
   filterDemographics(filters) {
-    fetch(this.urlValue, {
-      method: 'PATCH',
+    fetch(`${this.urlValue}?filters=${filters}&assessment_year=${this.activeAssessmentYear}`, {
+      method: 'GET',
       headers: {
         'Content-Type': 'application/json',
         'X-CSRF-Token': Rails.csrfToken()
-      },
-      body: JSON.stringify({
-        filters: filters,
-        assessment_year: this.activeAssessmentYear
-      })
+      }
     }).then(response => response.json())
       .then(data => {
         this.updateContainers(data);

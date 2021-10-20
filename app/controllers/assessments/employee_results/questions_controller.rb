@@ -41,10 +41,9 @@ module Assessments
         @question = Question.find(params[:question_id])
         @section = @question.section
         @aggregated_answers = AggregatedAnswer.where(assessment: @assessment, question: @section.questions)
-        @filters = params[:filters]
+        @filters = params[:filters].present? ? params[:filters].split(',').uniq : []
         @demographics_data = DemographicsData.all(@assessment, @question, @filters)
         @top_3_bottom_3_enabled = @demographics_data.count >= 6
-
         begin
           render json: {
             'top_3_bottom_3_enabled' => @top_3_bottom_3_enabled,

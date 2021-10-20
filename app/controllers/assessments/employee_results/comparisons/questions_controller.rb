@@ -35,7 +35,7 @@ module Assessments
         def filter_demographics
           @top_3_bottom_3_enabled = @demographics_data.count >= 6
           current_year = Date.today.year
-          year_of_assessment = filtered_demographics_params[:assessment_year].to_i
+          year_of_assessment = params[:assessment_year].to_i
           @assessment = @organisation.assessments.where('extract(year from created_at) = ?', year_of_assessment).first # should only be one per year
 
           begin
@@ -72,18 +72,14 @@ module Assessments
         private
 
         def find_aggregated_answers!
-          @question = Question.find(filtered_demographics_params[:question_id])
+          @question = Question.find(params[:question_id])
           @section = @question.section
           @aggregated_answers = AggregatedAnswer.where(assessment: @assessment, question: @section.questions)
         end
 
         def find_demographics_data!
-          @filters = filtered_demographics_params[:filters]
+          @filters = params[:filters].present? ? params[:filters].split(',').uniq : []
           @demographics_data = DemographicsData.all(@assessment, @question, @filters)
-        end
-
-        def filtered_demographics_params
-          params.permit(:question_id, :assessment_year, filters: [])
         end
       end
     end
