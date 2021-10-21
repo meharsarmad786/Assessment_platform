@@ -68,22 +68,7 @@ class ApplicationController < ActionController::Base
     # Sign out the current user, otherwise it might start feeling a bit...
     # weird...
     sign_out :user if user_signed_in?
-    session[:current_employee_id] = employee.id
-  end
-
-  # Get the current employee, if they're signed in.
-  # Weird things may happen if the user is signed in as a representative.
-  # Beware!
-  def current_employee
-    return @current_employee if @current_employee
-
-    return nil unless session[:current_employee_id]
-
-    @current_employee = Employee.find_by id: session[:current_employee_id]
-  end
-
-  def authenticate_employee!
-    redirect_to root_url, alert: 'You must be signed in as an employee of an organisation do that' unless current_employee
+    sign_in employee
   end
 
   # So that Rollbar can report on either the user or the employee.

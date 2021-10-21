@@ -1,9 +1,18 @@
 class Employee < ApplicationRecord
   belongs_to :organisation
+  # We don't use Devise for authentication - we handle that manually with our
+  # magic links. But we do want to use Devise for its lifecycle methods
+  # (like sign_in) and other models.
+  #
+  # TODO: If/when we add passwords to employees, we'll have an easier time if
+  # we turn our magic links implementation into a Devise strategy a la
+  # <https://github.com/abevoelker/devise-passwordless/> (shame @abevoelker
+  # wrote that after we built the GEC).
+  devise
 
   has_many :employee_assessments, dependent: :destroy
   has_one :current_assessment,
-    -> (employee) { employee.employee_assessments.in_progress.order(created_at: :desc)},
+    -> (employee) { employee.employee_assessments.in_progress.order(created_at: :desc) },
     class_name: 'EmployeeAssessment'
 
   validates_presence_of :email
