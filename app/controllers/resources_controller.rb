@@ -1,6 +1,6 @@
 # Responsible for the e-learning hub resources.
 class ResourcesController < ApplicationController
-  before_action :authenticate_user!, :find_organisation!, :ensure_paid!
+  before_action :authenticate_correct_user_type!, :find_organisation!, :ensure_paid!
 
   def index
     resource_type = @organisation.school? ? 'Education' : 'Business'
@@ -27,7 +27,11 @@ class ResourcesController < ApplicationController
   private
 
   def find_organisation!
-    @organisation = current_user.organisation || current_user.viewable_organisation
+    @organisation = if current_employee.present?
+      current_employee.organisation
+    else
+      current_user.organisation || current_user.viewable_organisation
+    end
 
     unless @organisation
       redirect_to root_path, alert: 'You must be signed in as an organisation '\
@@ -44,6 +48,14 @@ class ResourcesController < ApplicationController
     if @organisation.current_assessment.in_state? :unpaid
       redirect_to root_path, alert: 'You need to finish setting up your '\
                                     'assessment to view resources'
+    end
+  end
+
+  def authenticate_correct_user_type!
+    if current_employee.present?
+      authenticate_employee!
+    else
+      authenticate_user!
     end
   end
 end

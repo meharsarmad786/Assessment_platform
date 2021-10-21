@@ -35,6 +35,7 @@ class DashboardController < ApplicationController
     if current_user.non_owner_rep?
       @organisation = current_user.organisation
       @assessment = @organisation.current_assessment
+      @new_library_magic_link = new_library_magic_link_url(@organisation)
 
       if @assessment.in_state? :employee_assessment_processed
         @self_assessments = @assessment.self_assessments.submitted.where(user: current_user)
@@ -93,6 +94,7 @@ class DashboardController < ApplicationController
     Rails.logger.info '[Dashboard] User is an organisation owner'
     @organisation = current_user.owner_of
     @assessment = @organisation&.current_assessment
+    @new_library_magic_link = new_library_magic_link_url(@organisation)
 
     if !@organisation || !@assessment
       # User is in an invalid state; you can't be a user without an
