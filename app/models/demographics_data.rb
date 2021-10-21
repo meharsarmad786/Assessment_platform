@@ -75,8 +75,7 @@ class DemographicsData
     # A side effect of grouping sets is that we end up with some data values where there is no key that
     # matches the demographic data. This code removes those data points.
     @rows = all_rows.select do |row|
-      row_data = row.data
-      includes_key = row_data.keys.any? { |key| DEMOGRAPHIC_NAMES.include?(key) }
+      includes_key = row.label_keys.any?
       includes_key && !in_ignore_list?(row)
     end
 
@@ -106,20 +105,24 @@ class DemographicsData
     row.total < Rails.configuration.minimum_granularity
   end
 
+  # if any of the row's demographics are one we should ignore then ignore the whole row - TODO: double check this behaviour
   def in_ignore_list?(row)
+    keys = row.label_keys
+    labels = row.raw_labels
+
     # These demographic groups are ignored in results
     ignored_keys = ['disability_declared', 'identifies_disability_as', 'belief_in_equal_opportunities']
-    ignore_this_keys = row.data.keys.any? { |key| ignored_keys.include?(key) }
+    ignore_this_keys = keys.any? { |key| ignored_keys.include?(key) }
     return true if ignore_this_keys
 
     # These labels are ignored in every demographic group
     label_ignore_list = ['prefer_not_to_say', 'not_listed', 'other_other', 'matches_assignment_at_birth']
-    ignore_this_label = label_ignore_list.include?(row.label)
+    ignore_this_label = (labels & label_ignore_list).any?
     return true if ignore_this_label
 
     # These demographic groups ignore the option 'none'
     key_demographic_list = ['sex', 'gender', 'sexuality']
-    ignore_this_keys_label = (row.data.keys.any? { |key| key_demographic_list.include?(key) } && row.label == 'none')
+    ignore_this_keys_label = keys.any? { |key| key_demographic_list.include?(key) && row.raw_label(key) == 'none' }
     return true if ignore_this_keys_label
 
     false

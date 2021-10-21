@@ -1,6 +1,6 @@
 .flex.items-center.text-sm.py-3{class: local_assigns[:class]}
   -# TODO: rename to label once complete.
-  - if row.new_label.present?
-    = row.new_label
+  - if row.display_label.present?
+    = row.display_label
   - else
     Unknown demographic

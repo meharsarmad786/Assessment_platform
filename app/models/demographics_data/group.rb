@@ -41,7 +41,7 @@ class DemographicsData
           row.label_keys.any? do |label_key|
             # get any row.label_keys that match group_config[:demographic]
             # and there is a matching label
-            label_key == group_config[:demographic] && group_config[:contains].include?(row.find_label(label_key))
+            label_key == group_config[:demographic] && group_config[:contains].include?(row.raw_label(label_key))
           end
         end
 
@@ -57,16 +57,26 @@ class DemographicsData
       { label => 'group' }
     end
 
-    # TODO: rename once original label is gone
-    def new_label
-      # make sure the label is the group label
-      all_labels = @rows.map(&:new_label)
-      all_labels.compact.join(', ')
+    def all_display_labels
+      @rows.map(&:display_label).compact
     end
 
-    # TODO
+    def raw_labels
+      @rows.map(&:raw_labels)
+    end
+
+    # not sure what this should be for a group, not even sure it's needed for row or group..
+    def raw_label(_renamethislabel_key)
+      display_label
+    end
+
+    # TODO: rename once original label is gone
+    def display_label
+      all_display_labels.join(', ')
+    end
+
+    # TODO: are all rows label_keys the same or do I need to map?
     def label_keys
-      # are they all the same or do I need to map...
       @rows.first.label_keys
     end
 
@@ -109,7 +119,7 @@ class DemographicsData
 
     private
 
-    # You probably want #from_demographics_data
+    # You probably want #from_data
     def initialize(rows, label)
       @rows = rows
       @label = label
