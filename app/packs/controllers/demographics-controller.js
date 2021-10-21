@@ -7,7 +7,6 @@ export default class extends Controller {
 
   initialize() {
     this.activeAssessmentYear = this.activeAssessmentYearValue;
-    this.activeFilters = [];
   }
 
   fetchDemographics(filters) {
@@ -28,7 +27,7 @@ export default class extends Controller {
   handleTabChange(event) {
     this.activeAssessmentYear = event.target.attributes.label.value;
     // get filters from state, they don't change between tab switches.
-    this.fetchDemographics(this.activeFilters);
+    this.fetchDemographics(this.selectedFilters());
   }
 
   applyFilter(event) {
@@ -41,16 +40,14 @@ export default class extends Controller {
 
   // reset all filters to get fetch demographics.
   resetFilters() {
-    this.activeFilters = [];
     this.allTargets.forEach((allFilter) => { allFilter.checked = true });
     this.filterTargets.forEach((filter) => filter.checked = false);
-    this.fetchDemographics(this.activeFilters);
+    this.fetchDemographics([]);
   }
 
   selectedFilters() {
     const selected = [];
     this.filterTargets.forEach((filter) => { filter.checked && selected.push(filter.value) });
-    this.activeFilters = selected;
     return selected;
   }
 
