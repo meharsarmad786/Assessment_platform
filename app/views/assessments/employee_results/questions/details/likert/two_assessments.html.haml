@@ -7,20 +7,14 @@
         Question results breakdown
       -# And the results are nested _again_, but only on desktop
       %div{ data: { controller: 'demographics', demographics: { 'active-assessment-year' => { value: @assessment.created_at.year }, assessment: { value: @assessment.id }, comparison: { value: 'comparison' }, url: { value: assessment_comparisons_question_filter_demographics_path(@assessment, @question) } } } }
-        .mb-3
-          = render '/assessments/shared/results/demographics/filters',
-            assessment: @assessment,
-            question: @question,
-            comparison_type: 'comparison',
-            screen_type: 'default',
-            selected_filters: @filters || []
-
-        .lg:bg-grey-main-bg.lg:rounded.lg:py-4.lg:mb-4
-          = render 'assessments/shared/results/demographics/two_assessments',
-            assessment: @assessment,
-            question: @question,
-            labels: [@comparison_assessment.created_at.year, @assessment.created_at.year],
-            sets: [DemographicsData.all(@comparison_assessment, @question.old_question, @filters), DemographicsData.all(@assessment, @question, @filters)]
+        = render 'demographics_data_comparison',
+          all_tab: 'false',
+          active_year: @assessment.created_at.year,
+          comparison_type: 'comparison',
+          screen_type: 'default',
+          selected_filters: @filters || [],
+          labels: [@comparison_assessment.created_at.year, @assessment.created_at.year],
+          sets: [DemographicsData.all(@comparison_assessment, @question.old_question, @filters), DemographicsData.all(@assessment, @question, @filters)]
 
     - if @recommendations.any?
       = render 'assessments/employee_results/recommendations', recommendations: @recommendations
