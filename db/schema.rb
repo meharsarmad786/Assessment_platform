@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_10_06_095201) do
+ActiveRecord::Schema.define(version: 2021_10_21_112701) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -25,6 +25,7 @@ ActiveRecord::Schema.define(version: 2021_10_06_095201) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.datetime "due_date"
+    t.boolean "completed", default: false
     t.index ["organisation_id"], name: "index_action_plan_items_on_organisation_id"
     t.index ["recommendation_id"], name: "index_action_plan_items_on_recommendation_id"
   end
