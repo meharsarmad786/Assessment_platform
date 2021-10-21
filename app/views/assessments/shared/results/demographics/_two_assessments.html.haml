@@ -10,7 +10,7 @@
           %li.cursor-pointer{ data: { action: 'click->tabs#change click->demographics#setAttributes', tabs: { target: 'tab' } } }
             %a.text-center.mx-4{ year: label, all: 'true', href: '#' } All (#{label})
       - sets.each_with_index do |current_set, index|
-        .text-xs.md:text-sm.pt-4.space-y-2.lg:mx-8{ data: { demographics: { id: labels[index], target: 'dataPanel' }, tabs: { target: 'panel' } } }
+        .text-xs.md:text-sm.pt-4.space-y-2.lg:mx-8{ data: { tabs: { target: 'panel' } } }
           = render 'assessments/shared/results/demographics/comparison_set',
             labels: labels,
             sets: sets,
@@ -18,7 +18,7 @@
             question: question
 
       - sets.each_with_index do |current_set, index|
-        .hidden.text-xs.md:text-sm.pt-4.space-y-2.lg:mx-8{ data: { demographics: { id: labels[index], target: 'allPanel' }, tabs: { target: 'panel' } } }
+        .hidden.text-xs.md:text-sm.pt-4.space-y-2.lg:mx-8{ data: { tabs: { target: 'panel' } } }
           .font-semibold.text-grey-cta
             All #{labels[index]} results by demographic:
             = render 'assessments/shared/results/demographics/compare_all_demographics',
@@ -34,7 +34,7 @@
             %a.text-center.mx-4{ year: label, all: 'true', href: '#' } All (#{label})
 
       - sets.each_with_index do |current_set, index|
-        .hidden.text-xs.md:text-sm.pt-4.space-y-2.lg:mx-8{ data: { demographics: { id: labels[index], target: 'allPanel' }, tabs: { target: 'panel' } } }
+        .hidden.text-xs.md:text-sm.pt-4.space-y-2.lg:mx-8{ data: { tabs: { target: 'panel' } } }
           .font-semibold.text-grey-cta
             All #{labels[index]} results by demographic:
             = render 'assessments/shared/results/demographics/compare_all_demographics',

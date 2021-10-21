@@ -2,7 +2,7 @@ import { Controller } from 'stimulus';
 
 // Controls behaviour for demographics filters when viewing results.
 export default class extends Controller {
-  static targets = ['filter', 'dataContainer', 'allTabContainer', 'all', 'dataTab', 'allTab', 'dataPanel', 'allPanel'];
+  static targets = ['filter', 'dataContainer', 'all'];
   static values = { url: String, comparison: String, activeAssessmentYear: String };
 
   initialize() {
@@ -26,9 +26,7 @@ export default class extends Controller {
 
   // Called when switching tabs in the year-on-year view to remember the active tab when reloading the partial.
   setAttributes(event) {
-    console.log(event.target.attributes.year.value);
     this.activeAssessmentYear = event.target.attributes.year.value;
-    console.log(event.target.attributes.all.value);
     this.isAllTab = event.target.attributes.all.value;
   }
 
@@ -79,58 +77,4 @@ export default class extends Controller {
   handleAllOption() {
     this.allTargets.forEach(allFilter => { allFilter.checked = this.selectedFilters().length === 0; });
   }
-
-  // updateContainers(data) {
-  //   const { top_3_bottom_3_enabled: top3Bottom3Enabled, top_3_bottom_3_html: top3Bottom3Html, all_html: allHtml } = data;
-  //   const top3Bottom3containers = this.dataContainerTargets;
-  //   const allDemographicsContainers = this.allTabContainerTargets;
-
-  //   if (top3Bottom3Enabled) {
-  //     top3Bottom3containers && this.renderContent(top3Bottom3containers, top3Bottom3Html);
-  //     allDemographicsContainers && this.renderContent(allDemographicsContainers, allHtml);
-  //   } else {
-  //     top3Bottom3containers && this.renderContent(top3Bottom3containers, allHtml);
-  //     allDemographicsContainers && this.renderContent(allDemographicsContainers, allHtml);
-  //   }
-  // }
-
-  // renderContent(containers, html) {
-  //   containers.forEach((container) => { container.innerHTML = html });
-  // }
-
-  // handleTabs(data) {
-  //   if (!data.top_3_bottom_3_enabled) {
-  //     const activeYearAllPanels = this.allPanelTargets.filter((panel) => panel.dataset.demographicsId === this.activeAssessmentYear);
-  //     const activeYearAllTabs = this.allTabTargets.filter((panel) => panel.dataset.demographicsId === this.activeAssessmentYear);
-
-  //     // show the all tab for the correct year
-  //     this.allPanelTargets.forEach((panel) => {
-  //       if (activeYearAllPanels.includes(panel)) {
-  //         panel.classList.remove('hidden');
-  //       } else {
-  //         panel.classList.add('hidden');
-  //       }
-  //     })
-  //     // hide all top 3 / bottom 3 panels
-  //     this.dataPanelTargets.forEach((panel) => {
-  //       panel.classList.add('hidden');
-  //     })
-  //     // de-activate any top 3 / bottom 3 tabs
-  //     this.dataTabTargets.forEach((tab) => {
-  //       tab.classList.remove(...this.activeTabClasses());
-  //     })
-  //     // activate the all tab for the correct year
-  //     this.allTabTargets.forEach((tab) => {
-  //       if (activeYearAllTabs.includes(tab)) {
-  //         tab.classList.add(...this.activeTabClasses());
-  //       } else {
-  //         tab.classList.remove(...this.activeTabClasses());
-  //       }
-  //     })
-  //   }
-  // }
-
-  // activeTabClasses() {
-  //   return ['border-b-2', 'border-grey-cta', 'text-grey-cta', 'font-semibold', 'pb-3'];
-  // }
 }
