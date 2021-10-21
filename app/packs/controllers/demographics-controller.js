@@ -31,7 +31,7 @@ export default class extends Controller {
     this.filterDemographics(this.activeFilters);
   }
 
-  async applyFilter(e) {
+  applyFilter(e) {
     this.handleAllOption();
     // TODO: multiple filters
     // Need to sort out the groupings and labels for multiple filters.
@@ -39,16 +39,16 @@ export default class extends Controller {
     this.handleFilters(e);
 
     // find the currently selected filters.
-    this.filterDemographics(this.selectedFilters())
+    this.filterDemographics(this.selectedFilters());
   }
 
-  async resetFilters() {
+  resetFilters() {
     this.allTargets.forEach(allFilter => {
       allFilter.checked = true;
     })
     this.unCheckFilters();
     // no filters, return all demographics.
-    this.filterDemographics([])
+    this.filterDemographics([]);
   }
 
   setYear(event) {
@@ -100,19 +100,17 @@ export default class extends Controller {
   }
 
   updateContainers(data) {
-    const top3Bottom3containers = this.dataContainerTargets; // consider renaming to top3Bottom3ContainerTarget
+    const { top_3_bottom_3_enabled: top3Bottom3Enabled, top_3_bottom_3_html: top3Bottom3Html, all_html: allHtml } = data;
+    const top3Bottom3containers = this.dataContainerTargets;
     const allDemographicsContainers = this.allTabContainerTargets;
-    const top3Bottom3Enabled = data.top_3_bottom_3_enabled;
-    const top3Bottom3Html = data.top_3_bottom_3_html;
-    const allHtml = data.all_html;
 
     if (top3Bottom3Enabled) {
-      top3Bottom3containers && this.renderContent(top3Bottom3containers, top3Bottom3Html)
+      top3Bottom3containers && this.renderContent(top3Bottom3containers, top3Bottom3Html);
     } else {
-      top3Bottom3containers && this.renderContent(top3Bottom3containers, allHtml)
+      top3Bottom3containers && this.renderContent(top3Bottom3containers, allHtml);
     }
 
-    allDemographicsContainers && this.renderContent(allDemographicsContainers, allHtml)
+    allDemographicsContainers && this.renderContent(allDemographicsContainers, allHtml);
   }
 
   renderContent(containers, html) {
