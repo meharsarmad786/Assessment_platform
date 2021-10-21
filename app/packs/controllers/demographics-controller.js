@@ -10,7 +10,7 @@ export default class extends Controller {
     this.activeFilters = [];
   }
 
-  filterDemographics(filters, screenType) {
+  fetchDemographics(filters, screenType) {
     fetch(`${this.urlValue}?filters=${filters}&assessment_year=${this.activeAssessmentYear}&screen_type=${screenType}`, {
       method: 'GET',
       headers: {
@@ -27,32 +27,32 @@ export default class extends Controller {
   }
 
   handleTabChange(event) {
-    this.setYear(event);
+    this.activeAssessmentYear = event.target.attributes.label.value;
     // get filters from state, they don't change between tab switches.
-    this.filterDemographics(this.activeFilters);
+    this.fetchDemographics(this.activeFilters);
   }
 
-  applyFilter(e) {
-    console.log(e.target.dataset.screenType)
+  applyFilter(event) {
     this.handleAllOption();
-    // TODO: multiple filters
-    // Need to sort out the groupings and labels for multiple filters.
-    // For now restrict the filters to just one at a time.
-    this.handleFilters(e);
+    this.handleFilters(event); // TODO: multiple filters. For now restrict the filters to just one at a time.
 
     // find the currently selected filters.
-    this.filterDemographics(this.selectedFilters())
+    this.fetchDemographics(this.selectedFilters())
   }
 
   resetFilters() {
     this.allTargets.forEach(allFilter => { allFilter.checked = true });
     this.unCheckFilters();
     // no filters, return all demographics.
-    this.filterDemographics([]);
+    this.fetchDemographics([]);
   }
 
-  setYear(event) {
-    this.activeAssessmentYear = event.target.attributes.label.value;
+  // reset all filters to get fetch demographics.
+  resetFilters() {
+    this.activeFilters = [];
+    this.allTargets.forEach((allFilter) => { allFilter.checked = true });
+    this.filterTargets.forEach((filter) => filter.checked = false);
+    this.fetchDemographics(this.activeFilters);
   }
 
   selectedFilters() {
@@ -81,38 +81,23 @@ export default class extends Controller {
     }
   }
 
-  // Keep the all option selected if there are no filters applied.
+  // Keep the all option selected if there are no filters active.
   handleAllOption() {
-    if (this.selectedFilters().length > 0) {
-      this.allTargets.forEach(allFilter => {
-        allFilter.checked = false;
-      })
-    } else {
-      this.allTargets.forEach(allFilter => {
-        allFilter.checked = true;
-      })
-    }
-  }
-
-  unCheckFilters() {
-    this.activeFilters = []; // reset
-    this.filterTargets.forEach((filter) => filter.checked = false);
+    this.allTargets.forEach(allFilter => { allFilter.checked = this.selectedFilters().length === 0; });
   }
 
   updateContainers(data) {
-    const top3Bottom3containers = this.dataContainerTargets; // consider renaming to top3Bottom3ContainerTarget
+    const { top_3_bottom_3_enabled: top3Bottom3Enabled, top_3_bottom_3_html: top3Bottom3Html, all_html: allHtml } = data;
+    const top3Bottom3containers = this.dataContainerTargets;
     const allDemographicsContainers = this.allTabContainerTargets;
-    const top3Bottom3Enabled = data.top_3_bottom_3_enabled;
-    const top3Bottom3Html = data.top_3_bottom_3_html;
-    const allHtml = data.all_html;
 
     if (top3Bottom3Enabled) {
-      top3Bottom3containers && this.renderContent(top3Bottom3containers, top3Bottom3Html)
+      top3Bottom3containers && this.renderContent(top3Bottom3containers, top3Bottom3Html);
     } else {
-      top3Bottom3containers && this.renderContent(top3Bottom3containers, allHtml)
+      top3Bottom3containers && this.renderContent(top3Bottom3containers, allHtml);
     }
 
-    allDemographicsContainers && this.renderContent(allDemographicsContainers, allHtml)
+    allDemographicsContainers && this.renderContent(allDemographicsContainers, allHtml);
   }
 
   renderContent(containers, html) {
