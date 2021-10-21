@@ -101,11 +101,22 @@ module.exports = {
         '3xs': ['10px', '10px'],
         '2xs': ['11px', '14px'],
       },
+      width: {
+        '1-2': '50%',
+        '1-3': '33.333333%',
+        '1-4': '25%',
+        '1-5': '20%'
+      },
       minWidth: {
         '5': '1.25rem',
         '6': '1.5rem',
         '7': '1.75rem',
-        '8': '2rem'
+        '8': '2rem',
+        '14': '14rem',
+        '18': '18rem'
+      },
+      maxWidth: {
+        '18': '18rem'
       },
       boxShadow: {
         bottom: '0px 4px 6px 0px rgba(0, 0, 0, 0.03)',
@@ -166,6 +177,7 @@ module.exports = {
     cursor: ['responsive', 'hover', 'focus', 'disabled']
   },
   plugins: [
-    require('@tailwindcss/line-clamp')
+    require('@tailwindcss/line-clamp'),
+    require('@tailwindcss/aspect-ratio')
   ]
 };

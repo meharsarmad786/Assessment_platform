@@ -15,19 +15,33 @@
               %span.font-semibold Notes:
               = ap_item.notes
     .hidden.bg-grey-main-bg.rounded-b.-mt-1.p-3{ data: { target: 'action-plan.details' } }
-      .grid.grid-cols-6.gap-x-4.mb-2
+      .grid.grid-cols-5.xl:grid-cols-6.gap-x-4.mb-2
         - if ap_item.description.present? && ap_item.notes.present?
           .bg-white.rounded.text-sm.font-brand.font-normal.p-4.h-full.col-span-2{ 'data-controller': 'richtext' }
             = ap_item.description
-          .col-span-3.bg-white.rounded.text-sm.font-normal.p-4.h-full
+          .bg-white.rounded.text-sm.font-normal.p-4.h-full.col-span-2.xl:col-span-3
             %span.font-semibold Notes:
             = ap_item.notes
         - else
-          .bg-white.rounded.text-sm.font-brand.font-normal.p-4.h-full.col-span-5{ 'data-controller': 'richtext' }
+          .bg-white.rounded.text-sm.font-brand.font-normal.p-4.h-full.col-span-4{ 'data-controller': 'richtext' }
             - if ap_item.description.present?
               = ap_item.description
             - else
               %span.font-semibold Notes:
               = ap_item.notes if ap_item.notes.present?
-        .flex.flex-col
-          = link_to 'Delete', action_plan_item_path(ap_item), method: :delete, data: {confirm: "Are you sure?"}, class: 'button red text-center'
+        .flex.items-start.flex-col.xl:flex-row{
+          data: {
+            controller: 'action-plan-modal',
+            'action-plan-modal-update-path-value': action_plan_item_path(ap_item),
+            }
+          }
+          %button.button.white.border.border-2.border-black.text-lg.m-1.h-14.py-1{
+            class: 'w-full xl:w-2/3',
+            data: {
+              action: 'click->action-plan-modal#toggleModal',
+              target: 'action-plan-modal.openModal'
+            }
+          } Edit
+          = render 'edit_action_plan_item_modal', action_plan_item: ap_item
+          = link_to action_plan_item_path(ap_item), method: :delete, data: {confirm: "Are you sure?"}, class: 'button white rounded border-2 border border-black w-full xl:w-1/3 text-center h-14 m-1 p-2', id: "test-delete-#{ap_item.id}" do
+            = inline_svg_tag("icons/bin.svg", class: "object-contain fill-current inline h-8")

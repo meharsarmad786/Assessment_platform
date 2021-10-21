@@ -32,15 +32,35 @@ class DashboardController < ApplicationController
 
     # If they're not an org owner, but they are a rep, show a 'show' dashboard
     # which lets them complete their self assessments
-    if !current_user.owner_of && current_user.representative_for.any?
-      @self_assessment_locations = current_user.incomplete_self_assessments
-      if @self_assessment_locations.none? && !current_user.viewable_organisation
-        Rails.logger.info '[Dashboard] User looks like a rep but has no incomplete self assessments nor can view an organisation, rendering empty page'
-        render 'representatives'
+    if current_user.non_owner_rep?
+      @organisation = current_user.organisation
+      @assessment = @organisation.current_assessment
+
+      if @assessment.in_state? :employee_assessment_processed
+        @self_assessments = @assessment.self_assessments.submitted.where(user: current_user)
+        @self_assessment_overview = SelfAssessmentOverview.new @self_assessments, @assessment
+        @self_assessments_sections = @assessment.representative_survey.sections
+
+        load_employee_assessment_sections!
+        load_employee_assessment_results!
+
+        render 'dashboard/representatives/employee_assessment_processed'
         return
-      elsif @self_assessment_locations.any?
+      end
+
+      if current_user.incomplete_self_assessments.empty?
+        @self_assessments = @assessment.self_assessments.submitted.where(user: current_user)
+        @self_assessment_overview = SelfAssessmentOverview.new @self_assessments, @assessment
+        @self_assessments_sections = @assessment.representative_survey.sections
+
+        render 'dashboard/representatives/self_assessment_complete'
+        return
+      end
+
+      @self_assessment_locations = current_user.incomplete_self_assessments
+      if @self_assessment_locations.any?
         Rails.logger.info '[Dashboard] User looks like a rep and has assessments to complete, rendering show'
-        render 'representatives'
+        render 'dashboard/representatives/self_assessment_launched'
         return
       end # This will fall through to viewer, below.
     end

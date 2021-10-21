@@ -15,12 +15,25 @@ class Assessments::SelfAssessmentResultsController < ApplicationController
 
     @self_assessments = @assessment.self_assessments.submitted
 
-    if params[:locations].present?
-      ids = params[:locations]
+    if current_user.owner_of.present?
+      if params[:location].present?
+        @location = Location.find(params[:location])
+        @self_assessments = @self_assessments
+          .includes(:submission)
+          .where(submissions: { location_id: params[:location] })
+      end
+    elsif current_user.representative_for.present?
+      @locations = @locations.where(representative: current_user)
+      @location = if params[:location].present?
+        Location.find(params[:location])
+      else
+        @locations.first
+      end
+
       @self_assessments = @self_assessments
         .includes(:submission)
-        .where(submissions: { location_id: ids })
-      @locations = @locations.select { |location| ids.include? location.id.to_s }
+        .where(submissions: { location_id: @location })
+        .where(user: current_user)
     end
 
     @self_assessment_overview = SelfAssessmentOverview.new(
@@ -34,11 +47,12 @@ class Assessments::SelfAssessmentResultsController < ApplicationController
   private
 
   def find_organisation!
-    @organisation = current_user.owner_of || current_user.viewable_organisation
+    @organisation = current_user.organisation || current_user.viewable_organisation
 
     unless @organisation
       flash[:alert] = 'You must be signed in as the owner of an organisation '\
-                      'in order to view assessment results'
+                      'or a representative of the organisation in order to '\
+                      'view assessment results'
       redirect_to root_path
     end
   end

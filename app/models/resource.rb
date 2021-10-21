@@ -7,13 +7,13 @@ class Resource
 
   class Set < Array
     def find_with_id(id)
-      find_in_array{|x| x.id == id}
+      find_in_array { |x| x.id == id }
     end
 
     # Whittle resources down to just ones for this question. A little domain
     # specific, but it reads nice in the view.
     def for_question(question)
-      question.resource_ids.map{|id| find_with_id(id)}.compact
+      question.resource_ids.map { |id| find_with_id(id) }.compact
     end
 
     # Override the inbuilt find method with #find_with_id. This allows us to
@@ -72,8 +72,68 @@ class Resource
     data.resource
   end
 
-  private
-  
+  def self.category(id)
+    data = query <<~GRAPHQL
+      {
+        category(filter: {id: {eq: #{id}}}) {
+          name
+          id
+        }
+      }
+    GRAPHQL
+
+    data.category
+  end
+
+  def self.categories
+    data = query <<~GRAPHQL
+      {
+        categories: allCategories {
+          name
+          id
+        }
+      }
+    GRAPHQL
+
+    data.categories
+  end
+
+  def self.category_resources(resource_type, category_id)
+    data = query <<~GRAPHQL
+      {
+        resources: allResources (
+          filter: {
+            resourceType: {eq: "#{resource_type}"},
+            category: {anyIn: [#{category_id}]}
+          },
+          first: "100"
+        ) #{content_query_snippet}
+      }
+    GRAPHQL
+
+    data.resources
+  end
+
+  # DatoCMS doesnt allow you to get all resources within its parent category. This method
+  # creates the data structre needed
+  def self.organised_categories(categories, resources)
+    category_list = []
+
+    categories.each do |ca|
+      obj = { name: ca.name, id: ca.id, data: [] }
+      category_list << obj
+    end
+
+    resources.each do |resource|
+      resource.category.each do |category|
+        cat = category_list.find { |single_category| single_category[:name] == category.name }
+        cat[:data] << resource
+      end
+    end
+
+    category_list.select { |category| category[:data].present? }
+  end
+
   def self.query(query)
     # Generate a suitable cache key; we're not doing key-based expiry so the
     # same query always gives the same cache key. Make sure you're expiring
@@ -81,7 +141,8 @@ class Resource
     cache_key = Digest::MD5.hexdigest(query)
 
     # Cache a raw GraphQL response for this particular query.
-    result = Rails.cache.fetch(cache_key, expires_in: CACHE_EXPIRY) do 
+    # result = Rails.cache.fetch(cache_key, force: true) do # this is here incase you need to force the cache to expire
+    result = Rails.cache.fetch(cache_key, expires_in: CACHE_EXPIRY) do
       # Log something so we can spot cache misses.
       puts "[DATOCMS] Query #{query.gsub("\n", " ").truncate(50)}" unless Rails.env.test?
 
@@ -105,7 +166,7 @@ class Resource
     # Pull out the data, and extensions. Probably don't care about extensions
     # anyway. Note that I've skipped any kind of re-hydrating of errors, on
     # the assumption that it'd be weird if we cached an error response.
-    data, extensions = result.values_at("data", "extensions")
+    data, extensions = result.values_at('data', 'extensions')
 
     # Create a response object just like #query does.
     GraphQL::Client::Response.new(
@@ -123,6 +184,7 @@ class Resource
         title
         backgroundColour
         titleColour
+        thumbnailIntro
         intro
         blocks {
           ... on SectionRecord {
@@ -160,6 +222,20 @@ class Resource
               alt
             }
           }
+        }
+        category {
+          name
+          id
+        }
+        thumbnailImage {
+          url
+          responsiveImage {
+            srcSet
+          }
+        }
+        mediaType {
+          name
+          backgroundColour
         }
       }
     GRAPHQL

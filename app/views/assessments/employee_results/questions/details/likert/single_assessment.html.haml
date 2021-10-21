@@ -68,11 +68,12 @@
                 %li.cursor-pointer.p-2.flex.justify-center.test-all-demographics-tab-link{ class: "w-1/2", "data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
                   %a.text-center All demographics
             .hidden{"data-tabs-target" => "panel"}
-              = render '/assessments/shared/results/demographics/filters',
-                assessment: @assessment,
-                question: @question,
-                comparison_type: 'single',
-                screen_type: 'desktop'
+              .py-5.space-y-2.px-6.lg:px-8.bg-grey-main-bg
+                = render '/assessments/shared/results/demographics/filters',
+                  assessment: @assessment,
+                  question: @question,
+                  comparison_type: 'single',
+                  screen_type: 'desktop'
               .fade-in{ data: { target: 'demographics.dataContainer' } }
                 = render 'assessments/shared/results/demographics/single_assessment',
                   assessment: @assessment,

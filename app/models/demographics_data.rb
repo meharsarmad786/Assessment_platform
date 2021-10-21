@@ -26,7 +26,7 @@ class DemographicsData
   # Support #each etc. on rows
   delegate_missing_to :@rows
 
-  # NOTE: You probably wamt DemographicsData.all().
+  # NOTE: You probably want DemographicsData.all().
   # Builds an instance of DemographicsData by fetching and filtering all the
   # demographic data for an assessment and question.
   def initialize(assessment, question, filters)
