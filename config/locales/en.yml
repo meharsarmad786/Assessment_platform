@@ -69,6 +69,17 @@ en:
           other: There are recommended resources for this question that would be worth looking at
 
   assessments:
+    shared:
+      results:
+        demographics:
+          filters:
+            gender: Gender
+            sexualtiy: Sexuality
+            ethnic_group: Race / Ethnicity
+            age: Age
+            parental_status: Parent / Carer
+            disability: Disability / Additional Needs
+            socio_economic_status: Socio-Econ. Status
     employee_results:
       flag:
         tooltip: This question had a least one demographic with a significant negative response.

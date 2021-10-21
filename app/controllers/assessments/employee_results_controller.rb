@@ -20,6 +20,10 @@ class Assessments::EmployeeResultsController < ApplicationController
     @locations = @assessment.locations
     @departments = @assessment.departments
     @aggregated_answers = AggregatedAnswer.where assessment_id: @assessment.id
+    # Pick a random question
+    question = @aggregated_answers.limit(1).first.question
+    @demographic_data = DemographicsData.all(@assessment, question)
+    @top_3_bottom_3_enabled = @demographic_data.count >= 6
 
     # Fetch the sections for the assessment
     @sections = @assessment.employee_survey.sections.order(number: :asc)
@@ -52,59 +56,7 @@ class Assessments::EmployeeResultsController < ApplicationController
     )
   end
 
-  # Used for filtering the top 3/ bottom 3 demographics results - demographics-controller.js
-  # PATCH /assessments/:assessment_id/employee_results/questions/:question_id/filtered_demographics
-  def filtered_demographics
-    @question = Question.find(filtered_demographics_params[:question_id])
-    @section = @question.section
-    @aggregated_answers = AggregatedAnswer.where(assessment: @assessment, question: @section.questions)
-    @filters = filtered_demographics_params.dig(:employee_result, :filters)
-    @demographics_data = DemographicsData.all(@assessment, @question, @filters)
-    @comparison = filtered_demographics_params[:comparison_type] == 'comparison'
-
-    begin
-      if @comparison && @question.old_question.present?
-        current_year = Date.today.year
-        year_of_assessment = @assessment.created_at.year
-        if year_of_assessment == current_year
-          # last years assessment
-          @comparison_assessment = @organisation.assessments.order(:created_at).second_to_last
-          @labels = [@comparison_assessment.created_at.year, @assessment.created_at.year]
-          @sets = [DemographicsData.all(@comparison_assessment, @question.old_question, @filters), DemographicsData.all(@assessment, @question, @filters)]
-        elsif year_of_assessment == current_year - 1
-          # this years assessment
-          @comparison_assessment = @organisation.assessments.order(:created_at).last
-          @labels = [@assessment.created_at.year, @comparison_assessment.created_at.year]
-          @sets = [DemographicsData.all(@assessment, @question, @filters), DemographicsData.all(@comparison_assessment, @question.old_question, @filters)]
-        else
-          raise
-        end
-
-        anchor_assessment = Assessment.find(filtered_demographics_params[:anchor_assessment])
-        @anchor_set = @sets.find { |set| set.assessment == anchor_assessment }
-
-        render 'demographics_data_comparison', layout: false
-      else
-        render 'demographics_data_single', layout: false
-      end
-    rescue ActionView::Template::Error
-      render json: 'Something went wrong.', status: :internal_server_error
-    end
-  end
-
   private
-
-  def filtered_demographics_params
-    params.permit({ employee_result: { filters: [] } }, :comparison_type, :question_id, :anchor_assessment)
-  end
-
-  def total
-    # Pick a random question
-    question_id = @aggregated_answers.limit(1).first.question_id
-
-    # Sum number of responses
-    @aggregated_answers.where(question_id: question_id).sum('num_of_responses')
-  end
 
   def find_organisation!
     @organisation = current_user.organisation || current_user.viewable_organisation

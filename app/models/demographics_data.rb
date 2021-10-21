@@ -30,11 +30,13 @@ class DemographicsData
   # Builds an instance of DemographicsData by fetching and filtering all the
   # demographic data for an assessment and question.
   def initialize(assessment, question, filters)
+    sanitized_filters = filters & EmployeeAssessment::ALL_DEMOGRAPHICS.map(&:to_s)
+
     @rows = []
     @assessment = assessment
     @question = question
-    demographics = filters.present? ? filters : EmployeeAssessment::ALL_DEMOGRAPHICS
-    grouping_sets = filters.present? ? filtered_groupings(demographics) : default_groupings
+    demographics = sanitized_filters.present? ? sanitized_filters : EmployeeAssessment::ALL_DEMOGRAPHICS
+    grouping_sets = sanitized_filters.present? ? filtered_groupings(demographics) : default_groupings
 
     return self unless aggregated_answers_present?(assessment, question)
     query = <<-SQL.squish

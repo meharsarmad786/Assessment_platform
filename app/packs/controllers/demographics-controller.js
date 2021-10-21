@@ -2,70 +2,52 @@ import { Controller } from 'stimulus';
 
 // Controls behaviour for demographics filters when viewing results.
 export default class extends Controller {
-  static targets = ['filter', 'dataContainer', 'all'];
+  static targets = ['filter', 'dataContainer', 'allTabContainer', 'all'];
   static values = { url: String, comparison: String, assessment: String };
+
+  initialize() {
+    this.activeAssessmentYear = new Date().getFullYear().toString();
+    this.activeFilters = [];
+  }
+
+  filterDemographics(filters) {
+    fetch(`${this.urlValue}?filters=${filters}&assessment_year=${this.activeAssessmentYear}`, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRF-Token': Rails.csrfToken()
+      }
+    }).then(response => response.json())
+      .then(data => {
+        this.updateContainers(data);
+      })
+      .catch(console.error);
+  }
+
+  handleTabChange(event) {
+    this.setYear(event);
+    // get filters from state, they don't change between tab switches.
+    this.filterDemographics(this.activeFilters);
+  }
 
   async applyFilter(e) {
     this.handleAllOption();
 
-    const selectedFilters = this.selectedFilters();
-    const response = await fetch(this.urlValue, {
-      method: 'PATCH',
-      headers: {
-        'Content-Type': 'application/json',
-        'X-CSRF-Token': Rails.csrfToken()
-      },
-      body: JSON.stringify({
-        filters: selectedFilters,
-        comparison_type: this.comparisonValue,
-        anchor_assessment: this.assessmentValue
-      })
-    });
-    // There are multiple containers due to different screen width styling.
-    const containers = this.dataContainerTargets;
-
-    if (response.ok) {
-      const html = await response.text();
-
-      containers && containers.forEach(container => {
-        container.innerHTML = html;
-      });
-    } else {
-      containers && containers.forEach(container => {
-        container.innerHTML = 'Something went wrong';
-      });
-    }
+    // find the currently selected filters.
+    this.filterDemographics(this.selectedFilters())
   }
 
   async resetFilters() {
+    this.allTargets.forEach(allFilter => {
+      allFilter.checked = true;
+    })
     this.unCheckFilters();
+    // no filters, return all demographics.
+    this.filterDemographics([])
+  }
 
-    const response = await fetch(this.urlValue, {
-      method: 'PATCH',
-      headers: {
-        'Content-Type': 'application/json',
-        'X-CSRF-Token': Rails.csrfToken()
-      },
-      body: JSON.stringify({
-        filters: [],
-        comparison_type: this.comparisonValue,
-        anchor_assessment: this.assessmentValue
-      })
-    });
-    // There are multiple containers due to different screen width styling.
-    const containers = this.dataContainerTargets;
-
-    if (response.ok) {
-      const html = await response.text();
-
-      containers && containers.forEach(container => {
-        container.innerHTML = html;
-      });
-    } else {
-      containers && containers.forEach(container => {
-        container.innerHTML = 'Something went wrong';
-      });
-    }
+  setYear(event) {
+    this.activeAssessmentYear = event.target.attributes.label.value;
   }
 
   selectedFilters() {
@@ -75,6 +57,7 @@ export default class extends Controller {
         selected.push(filter.value);
       }
     });
+    this.activeFilters = selected;
     return selected;
   }
 
@@ -92,6 +75,29 @@ export default class extends Controller {
   }
 
   unCheckFilters() {
+    this.activeFilters = []; // reset
     this.filterTargets.forEach((filter) => filter.checked = false);
+  }
+
+  updateContainers(data) {
+    const top3Bottom3containers = this.dataContainerTargets; // consider renaming to top3Bottom3ContainerTarget
+    const allDemographicsContainers = this.allTabContainerTargets;
+    const top3Bottom3Enabled = data.top_3_bottom_3_enabled;
+    const top3Bottom3Html = data.top_3_bottom_3_html;
+    const allHtml = data.all_html;
+
+    if (top3Bottom3Enabled) {
+      top3Bottom3containers && this.renderContent(top3Bottom3containers, top3Bottom3Html)
+    } else {
+      top3Bottom3containers && this.renderContent(top3Bottom3containers, allHtml)
+    }
+
+    allDemographicsContainers && this.renderContent(allDemographicsContainers, allHtml)
+  }
+
+  renderContent(containers, html) {
+    containers.forEach(container => {
+      container.innerHTML = html;
+    });
   }
 }

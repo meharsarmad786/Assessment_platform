@@ -6,24 +6,32 @@
       %h2.hidden.lg:block.text-xl.font-semibold.mt-4.mb-8
         Question results breakdown
       -# And the results are nested _again_, but only on desktop
-      .lg:bg-grey-main-bg.lg:rounded.lg:py-4.lg:mb-4
-        - if @comparison && @question.old_question.present?
-          = render 'assessments/shared/results/demographics/two_assessments',
-            assessment: @assessment,
-            question: @question,
-            labels: [@comparison_assessment.created_at.year, @assessment.created_at.year],
-            sets: [DemographicsData.all(@comparison_assessment, @question.old_question, @filters), DemographicsData.all(@assessment, @question, @filters)]
-        - else
-          %div{ data: { controller: 'demographics', demographics: { assessment: { value: @assessment.id }, comparison: { value: 'single' }, url: { value: filtered_demographics_assessment_employee_results_path(@assessment, @question) } } } }
+      - if @comparison && @question.old_question.present?
+        %div{ data: { controller: 'demographics', demographics: { assessment: { value: @assessment.id }, comparison: { value: 'comparison' }, url: { value: assessment_comparisons_question_filter_demographics_path(@assessment, @question) } } } }
+          .mb-3
+            = render '/assessments/shared/results/demographics/filters',
+              assessment: @assessment,
+              question: @question,
+              comparison_type: 'comparison',
+              screen_type: 'default'
+          .lg:bg-grey-main-bg.lg:rounded.lg:py-4.lg:mb-4
+            = render 'assessments/shared/results/demographics/two_assessments',
+              assessment: @assessment,
+              question: @question,
+              labels: [@comparison_assessment.created_at.year, @assessment.created_at.year],
+              sets: [DemographicsData.all(@comparison_assessment, @question.old_question, @filters), DemographicsData.all(@assessment, @question, @filters)]
+      - else
+        %div{ data: { controller: 'demographics', demographics: { assessment: { value: @assessment.id }, comparison: { value: 'single' }, url: { value: assessment_question_filter_demographics_path(@assessment, @question) } } } }
+          .mb-3
             = render '/assessments/shared/results/demographics/filters',
               assessment: @assessment,
               question: @question,
               comparison_type: 'single',
               screen_type: 'mobile'
-            .fade-in{ data: { target: 'demographics.dataContainer' } }
-              = render 'assessments/shared/results/demographics/single_assessment',
-                assessment: @assessment,
-                question: @question,
-                demographics: DemographicsData.all(@assessment, @question, @filters)
+          .fade-in{ data: { target: 'demographics.dataContainer' } }
+            = render 'assessments/shared/results/demographics/single_assessment',
+              assessment: @assessment,
+              question: @question,
+              demographics: DemographicsData.all(@assessment, @question, @filters)
     - if @recommendations.any?
       = render 'assessments/employee_results/recommendations', recommendations: @recommendations

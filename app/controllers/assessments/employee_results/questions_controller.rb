@@ -2,7 +2,7 @@
 module Assessments
   module EmployeeResults
     class QuestionsController < BaseController
-      before_action :load_question, :load_aggregated_answers
+      before_action :load_question, :load_aggregated_answers, only: [:show]
 
       def show
         @recommendations = @question
@@ -23,6 +23,8 @@ module Assessments
 
         resource_type = @organisation.school? ? 'Education' : 'Business'
         @resources = Resource.all(resource_type).for_question(@question)
+        @demographic_data = DemographicsData.all(@assessment, @question)
+        @top_3_bottom_3_enabled = @demographic_data.count >= 6
 
         if @question.likert? || @question.likert_na?
           render 'assessments/employee_results/questions/details/likert/single_assessment', layout: false
@@ -30,6 +32,26 @@ module Assessments
           # Construct the table data
           @table = TickboxPivotTable.new @aggregated_answers
           render 'assessments/employee_results/questions/details/tick', layout: false
+        end
+      end
+
+      # Used for filtering the demographics results of a single assessment - via demographics-controller.js
+      # PATCH /assessments/:assessment_id/employee_results/questions/:question_id/filter_demographics
+      def filter_demographics
+        @question = Question.find(params[:question_id])
+        @section = @question.section
+        @aggregated_answers = AggregatedAnswer.where(assessment: @assessment, question: @section.questions)
+        @filters = params[:filters].present? ? params[:filters].split(',').uniq : []
+        @demographics_data = DemographicsData.all(@assessment, @question, @filters)
+        @top_3_bottom_3_enabled = @demographics_data.count >= 6
+        begin
+          render json: {
+            'top_3_bottom_3_enabled' => @top_3_bottom_3_enabled,
+            'top_3_bottom_3_html' => render_to_string(partial: 'demographics_data_single'),
+            'all_html' => render_to_string(partial: 'assessments/shared/results/all_demographics', locals: { demographics: @demographics_data })
+          }
+        rescue ActionView::Template::Error
+          render json: 'Something went wrong.', status: :internal_server_error
         end
       end
 
