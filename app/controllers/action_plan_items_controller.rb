@@ -3,7 +3,8 @@ class ActionPlanItemsController < ApplicationController
     :has_completed_assessments!
 
   def index
-    @action_plan_items = @organisation.action_plan_items
+    @upcoming_action_plan_items = @organisation.action_plan_items.upcoming.order_by_due_date
+    @completed_action_plan_items = @organisation.action_plan_items.completed.order_by_due_date
   end
 
   def create

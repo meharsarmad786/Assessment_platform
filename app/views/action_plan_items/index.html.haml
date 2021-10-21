@@ -2,7 +2,7 @@
   .px-3.py-5
     .text-2xl.font-semibold
       Your progress
-      - if @action_plan_items.any?
+      - if (@upcoming_action_plan_items + @completed_action_plan_items).any?
         .sm:hidden
           = render 'mobile_action_list'
         .hidden.sm:block
