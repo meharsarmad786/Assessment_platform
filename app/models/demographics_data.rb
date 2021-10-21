@@ -122,7 +122,7 @@ class DemographicsData
 
     # These demographic groups ignore the option 'none'
     key_demographic_list = ['sex', 'gender', 'sexuality']
-    ignore_this_keys_label = keys.any? { |key| key_demographic_list.include?(key) && row.raw_label(key) == 'none' }
+    ignore_this_keys_label = keys.any? { |key| key_demographic_list.include?(key) && row.get_raw_label(key) == 'none' }
     return true if ignore_this_keys_label
 
     false

@@ -41,54 +41,51 @@ class DemographicsData
           row.label_keys.any? do |label_key|
             # get any row.label_keys that match group_config[:demographic]
             # and there is a matching label
-            label_key == group_config[:demographic] && group_config[:contains].include?(row.raw_label(label_key))
+            label_key == group_config[:demographic] && group_config[:contains].include?(row.get_raw_label(label_key))
           end
         end
 
         next unless rows.any?
         # Construct a new group
         # TODO: just check rows.label_keys are all the same still?
-        arr << Group.new(rows, group_config[:label])
+        arr << Group.new(rows, group_config)
       end
       arr
     end
 
     def as_demographic
-      { label => 'group' }
+      { raw_label => 'group' }
     end
 
-    def all_display_labels
-      @rows.map(&:display_label).compact
+    def id
+      @rows.map(&:id)
+    end
+
+    def display_labels
+      [display_label]
+    end
+
+    def display_label
+      I18n.t("assessments.employee_results.demographics_breakdown.labels.#{@label_key}.#{@raw_label}")
     end
 
     def raw_labels
-      @rows.map(&:raw_labels)
+      @raw_labels
+    end
+
+    def raw_label
+      @raw_label
     end
 
     # not sure what this should be for a group, not even sure it's needed for row or group..
-    def raw_label(_renamethislabel_key)
-      display_label
-    end
-
-    # TODO: rename once original label is gone
-    def display_label
-      all_display_labels.join(', ')
+    # param needed in row but not group
+    def get_raw_label(_label_key)
+      @raw_label
     end
 
     # TODO: are all rows label_keys the same or do I need to map?
     def label_keys
-      @rows.first.label_keys
-    end
-
-    # TODO: remove once not in use
-    def label
-      @label
-    end
-
-    # TODO: remove once not in use
-    def label_key
-      # The label key is the same for all rows, so just pick one of them.
-      @rows.first.label_key
+      [@label_key]
     end
 
     def colour_bar_percentages
@@ -120,9 +117,11 @@ class DemographicsData
     private
 
     # You probably want #from_data
-    def initialize(rows, label)
+    def initialize(rows, group_config)
       @rows = rows
-      @label = label
+      @raw_labels = group_config[:contains]
+      @label_key = group_config[:demographic]
+      @raw_label = group_config[:label]
       @length = rows.length
     end
   end
