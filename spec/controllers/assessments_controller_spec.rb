@@ -58,7 +58,7 @@ RSpec.describe AssessmentsController do
 
         it 'shows an error' do
           post :launch, params: { id: assessment.id }
-          expect(flash.now[:alert]).to include('something went wrong')
+          expect(flash.now[:alert]).to include('Record invalid')
         end
       end
     end
