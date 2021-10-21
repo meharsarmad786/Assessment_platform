@@ -44,12 +44,11 @@ module Assessments
         @filters = params[:filters].present? ? params[:filters].split(',').uniq : []
         @demographics_data = DemographicsData.all(@assessment, @question, @filters)
         @top_3_bottom_3_enabled = @demographics_data.count >= 6
+
         begin
-          render json: {
-            'top_3_bottom_3_enabled' => @top_3_bottom_3_enabled,
-            'top_3_bottom_3_html' => render_to_string(partial: 'demographics_data_single'),
-            'all_html' => render_to_string(partial: 'assessments/shared/results/all_demographics', locals: { demographics: @demographics_data })
-          }
+          render json: { 'html' => render_to_string(
+            partial: 'demographics_data_single', locals: { comparison_type: 'single', screen_type: params[:screen_type], selected_filters: @filters }
+          ) }
         rescue ActionView::Template::Error
           render json: 'Something went wrong.', status: :internal_server_error
         end

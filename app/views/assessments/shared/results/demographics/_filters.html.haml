@@ -2,11 +2,11 @@
   %ul.checkbox-tags.text-xs
     - demographics_for_version = EmployeeAssessment.filterable_demographics_by_version(question.section.survey.demographics_version)
     %li
-      = check_box_tag "all__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", 'all', true, data: { target: 'demographics.all', action: 'change->demographics#resetFilters' }, class: 'test-filter-all'
+      = check_box_tag "all__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", 'all', selected_filters.include?('all') || selected_filters == [], data: { screen_type: screen_type, target: 'demographics.all', action: 'change->demographics#resetFilters' }, class: 'test-filter-all'
       = label_tag "all__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", 'All', class: 'mr-3 my-1'
     - demographics_for_version.each do |demographic|
       %li
-        = check_box_tag "#{demographic}__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", demographic, nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }, class: "test-filter-#{demographic}"
+        = check_box_tag "#{demographic}__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", demographic, selected_filters.include?(demographic), data: { screen_type: screen_type, target: 'demographics.filter', action: 'change->demographics#applyFilter' }, class: "test-filter-#{demographic}"
         = label_tag "#{demographic}__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", t(".#{demographic}"), class: 'mr-3 my-1'
 - else
   - nil

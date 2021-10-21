@@ -9,8 +9,8 @@ export default class extends Controller {
     this.activeAssessmentYear = this.activeAssessmentYearValue;
   }
 
-  fetchDemographics(filters) {
-    fetch(`${this.urlValue}?filters=${filters}&assessment_year=${this.activeAssessmentYear}`, {
+  fetchDemographics(filters, screenType) {
+    fetch(`${this.urlValue}?filters=${filters}&assessment_year=${this.activeAssessmentYear}&screen_type=${screenType}`, {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',
@@ -18,8 +18,9 @@ export default class extends Controller {
       }
     }).then(response => response.json())
       .then(data => {
-        this.handleTabs(data);
-        this.updateContainers(data);
+        this.dataContainerTargets.forEach((container) => {
+          container.innerHTML = data.html;
+        })
       })
       .catch(console.error);
   }
@@ -35,7 +36,14 @@ export default class extends Controller {
     this.handleFilters(event); // TODO: multiple filters. For now restrict the filters to just one at a time.
 
     // find the currently selected filters.
-    this.fetchDemographics(this.selectedFilters());
+    this.fetchDemographics(this.selectedFilters())
+  }
+
+  resetFilters() {
+    this.allTargets.forEach(allFilter => { allFilter.checked = true });
+    this.unCheckFilters();
+    // no filters, return all demographics.
+    this.fetchDemographics([]);
   }
 
   // reset all filters to get fetch demographics.
