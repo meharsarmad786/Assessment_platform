@@ -10,8 +10,8 @@ export default class extends Controller {
     this.activeFilters = [];
   }
 
-  filterDemographics(filters) {
-    fetch(`${this.urlValue}?filters=${filters}&assessment_year=${this.activeAssessmentYear}`, {
+  filterDemographics(filters, screenType) {
+    fetch(`${this.urlValue}?filters=${filters}&assessment_year=${this.activeAssessmentYear}&screen_type=${screenType}`, {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',
@@ -19,8 +19,9 @@ export default class extends Controller {
       }
     }).then(response => response.json())
       .then(data => {
-        this.handleTabs(data);
-        this.updateContainers(data);
+        this.dataContainerTargets.forEach((container) => {
+          container.innerHTML = data.html;
+        })
       })
       .catch(console.error);
   }
@@ -31,7 +32,8 @@ export default class extends Controller {
     this.filterDemographics(this.activeFilters);
   }
 
-  async applyFilter(e) {
+  applyFilter(e) {
+    console.log(e.target.dataset.screenType)
     this.handleAllOption();
     // TODO: multiple filters
     // Need to sort out the groupings and labels for multiple filters.
@@ -42,13 +44,11 @@ export default class extends Controller {
     this.filterDemographics(this.selectedFilters())
   }
 
-  async resetFilters() {
-    this.allTargets.forEach(allFilter => {
-      allFilter.checked = true;
-    })
+  resetFilters() {
+    this.allTargets.forEach(allFilter => { allFilter.checked = true });
     this.unCheckFilters();
     // no filters, return all demographics.
-    this.filterDemographics([])
+    this.filterDemographics([]);
   }
 
   setYear(event) {

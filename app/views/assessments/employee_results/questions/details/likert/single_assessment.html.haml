@@ -20,33 +20,8 @@
                 = render 'assessments/shared/results/comments', comments: @aggregated_answers.comments_for(@question), question: @question
             - else
               .p-6 There are no comments for this question.
-          .hidden{"data-tabs-target" => "panel"}
-            - if @top_3_bottom_3_enabled
-              .mt-3.px-6.lg:px-8
-                = render '/assessments/shared/results/demographics/filters',
-                  assessment: @assessment,
-                  question: @question,
-                  comparison_type: 'single',
-                  screen_type: 'mobile'
-              .flex.flex-col{"data-controller" => "tabs", "data-tabs-active-tab" => "border-b-2 border-grey-cta text-grey-cta font-semibold pb-3"}
-                .border-b.border-grey-5
-                  %ul.flex-none.border-b.border-grey-5.text-grey-1.flex.md:text-sm.text-xs.bg-grey-main-bg.pt-5
-                    %li.cursor-pointer.p-2.flex.justify-center{ class: 'w-1/2', data: { action: 'click->demographics#handleTabChange click->tabs#change', demographics: { id: @assessment.created_at.year, target: 'dataTab' }, tabs: { target: 'tab' } } }
-                      %a.text-center{ label: @assessment.created_at.year } Top 3/ Bottom 3
-                    %li.cursor-pointer.p-2.flex.justify-center.test-all-demographics-tab-link{ class: 'w-1/2', data: { action: 'click->demographics#handleTabChange click->tabs#change', demographics: { id: @assessment.created_at.year, target: 'allTab' }, tabs: { target: 'tab' } } }
-                      %a.text-center{ label: @assessment.created_at.year } All demographics
-                .hidden{ "data-tabs-target" => "panel", "data-demographics-id" => @assessment.created_at.year, "data-demographics-target" => "dataPanel" }
-                  .fade-in{ data: { target: 'demographics.dataContainer' } }
-                    = render 'assessments/shared/results/demographics/single_assessment',
-                      assessment: @assessment,
-                      question: @question,
-                      demographics: DemographicsData.all(@assessment, @question, @filters)
-                .hidden{ "data-tabs-target" => "panel", "data-demographics-id" => @assessment.created_at.year, "data-demographics-target" => "allPanel" }
-                  .fade-in{ data: { target: 'demographics.allTabContainer' } }
-                    = render 'assessments/shared/results/all_demographics', question: @question, demographics: DemographicsData.all(@assessment, @question)
-            - else
-              = render 'assessments/shared/results/all_demographics', question: @question, demographics: DemographicsData.all(@assessment, @question)
-
+          .hidden.fade-in{ data: { demographics: { target: 'dataContainer' }, tabs: { target: 'panel' } } }
+            = render 'assessments/employee_results/questions/demographics_data_single', comparison_type: 'single', screen_type: 'mobile', selected_filters: ['all']
 
     -# Desktop
     .hidden.xl:block.xl:flex.xl:justify-between
@@ -70,32 +45,8 @@
         .p-1.lg:p-5
           %h3.font-semibold.text-2xl.my-5
             Demographic breakdown
-          - if @top_3_bottom_3_enabled
-            .py-5.space-y-2
-              = render '/assessments/shared/results/demographics/filters',
-                assessment: @assessment,
-                question: @question,
-                comparison_type: 'single',
-                screen_type: 'desktop'
-            .flex.flex-col{"data-controller" => "tabs", "data-tabs-active-tab" => "border-b-2 border-grey-cta text-grey-cta font-semibold pb-3"}
-              .border-b.border-grey-5
-                %ul.flex-none.border-b.border-grey-5.text-grey-1.flex.md:text-sm.text-xs.bg-grey-main-bg.pt-5
-                  %li.cursor-pointer.p-2.flex.justify-center{ class: 'w-1/2', data: { action: 'click->demographics#handleTabChange click->tabs#change', demographics: { id: @assessment.created_at.year, target: 'dataTab' }, tabs: { target: 'tab' } } }
-                    %a.text-center{ label: @assessment.created_at.year } Top 3/ Bottom 3
-                  %li.cursor-pointer.p-2.flex.justify-center.test-all-demographics-tab-link{ class: 'w-1/2', data: { action: 'click->demographics#handleTabChange click->tabs#change', demographics: { id: @assessment.created_at.year, target: 'allTab' }, tabs: { target: 'tab' } } }
-                    %a.text-center{ label: @assessment.created_at.year } All demographics
-              .hidden{ "data-tabs-target" => "panel", "data-demographics-id" => @assessment.created_at.year, "data-demographics-target" => "dataPanel" }
-                .fade-in{ data: { target: 'demographics.dataContainer' } }
-                  = render 'assessments/shared/results/demographics/single_assessment',
-                    assessment: @assessment,
-                    question: @question,
-                    demographics: DemographicsData.all(@assessment, @question, @filters)
-              .hidden.fade-in{ "data-tabs-target" => "panel", "data-demographics-id" => @assessment.created_at.year, "data-demographics-target" => "allPanel" }
-                .fade-in{ data: { target: 'demographics.allTabContainer' } }
-                  = render 'assessments/shared/results/all_demographics', question: @question, demographics: DemographicsData.all(@assessment, @question)
-          - else
-            = render 'assessments/shared/results/all_demographics', question: @question, demographics: DemographicsData.all(@assessment, @question)
-
+          .fade-in{ data: { target: 'demographics.dataContainer' } }
+            = render 'assessments/employee_results/questions/demographics_data_single', comparison_type: 'single', screen_type: 'desktop', selected_filters: ['all']
 
     - if (@question.recommendations.none? && @question.has_recommended_resources?)
       .p-2.md:px-4.md:bg-white
