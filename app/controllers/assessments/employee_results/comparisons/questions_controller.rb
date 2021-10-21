@@ -44,7 +44,7 @@ module Assessments
                 # set comparison_assessment to last years assessment
                 @comparison_assessment = @organisation.assessments.where('extract(year from created_at) = ?', year_of_assessment - 1).first
                 @labels = [@comparison_assessment.created_at.year, @assessment.created_at.year]
-                @sets = [DemographicsData.all(@comparison_assessment, @question.old_question, @filters), DemographicsData.all(@assessment, @question, @filters)]
+                @sets = [DemographicsData.all(@comparison_assessment, @question.old_question, @filters), @demographics_data]
               elsif year_of_assessment == current_year - 1
                 # set comparison_assessment to the following years assessment
                 @comparison_assessment = @organisation.assessments.where('extract(year from created_at) = ?', year_of_assessment + 1).first
@@ -56,11 +56,7 @@ module Assessments
 
               @anchor_set = @sets.find { |set| set.assessment == @assessment }
 
-              render json: {
-                'top_3_bottom_3_enabled' => @top_3_bottom_3_enabled,
-                'top_3_bottom_3_html' => render_to_string(partial: 'demographics_data_comparison'),
-                'all_html' => render_to_string(partial: 'assessments/shared/results/demographics/compare_all_demographics', locals: { set: @anchor_set, sets: @sets, labels: @labels })
-              }
+              render json: { 'html' => render_to_string(partial: 'demographics_data_comparison', locals: { comparison_type: 'comparison', screen_type: params[:screen_type], selected_filters: @filters }) }
             else
               render json: 'Something went wrong.', status: :internal_server_error
             end
