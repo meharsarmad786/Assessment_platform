@@ -10,7 +10,7 @@ export default class extends Controller {
     this.activeFilters = [];
   }
 
-  filterDemographics(filters) {
+  fetchDemographics(filters) {
     fetch(`${this.urlValue}?filters=${filters}&assessment_year=${this.activeAssessmentYear}`, {
       method: 'GET',
       headers: {
@@ -26,33 +26,25 @@ export default class extends Controller {
   }
 
   handleTabChange(event) {
-    this.setYear(event);
+    this.activeAssessmentYear = event.target.attributes.label.value;
     // get filters from state, they don't change between tab switches.
-    this.filterDemographics(this.activeFilters);
+    this.fetchDemographics(this.activeFilters);
   }
 
-  applyFilter(e) {
+  applyFilter(event) {
     this.handleAllOption();
-    // TODO: multiple filters
-    // Need to sort out the groupings and labels for multiple filters.
-    // For now restrict the filters to just one at a time.
-    this.handleFilters(e);
+    this.handleFilters(event); // TODO: multiple filters. For now restrict the filters to just one at a time.
 
     // find the currently selected filters.
-    this.filterDemographics(this.selectedFilters());
+    this.fetchDemographics(this.selectedFilters());
   }
 
+  // reset all filters to get fetch demographics.
   resetFilters() {
-    this.allTargets.forEach(allFilter => {
-      allFilter.checked = true;
-    })
-    this.unCheckFilters();
-    // no filters, return all demographics.
-    this.filterDemographics([]);
-  }
-
-  setYear(event) {
-    this.activeAssessmentYear = event.target.attributes.label.value;
+    this.activeFilters = [];
+    this.allTargets.forEach((allFilter) => { allFilter.checked = true });
+    this.filterTargets.forEach((filter) => filter.checked = false);
+    this.fetchDemographics(this.activeFilters);
   }
 
   selectedFilters() {
@@ -81,22 +73,9 @@ export default class extends Controller {
     }
   }
 
-  // Keep the all option selected if there are no filters applied.
+  // Keep the all option selected if there are no filters active.
   handleAllOption() {
-    if (this.selectedFilters().length > 0) {
-      this.allTargets.forEach(allFilter => {
-        allFilter.checked = false;
-      })
-    } else {
-      this.allTargets.forEach(allFilter => {
-        allFilter.checked = true;
-      })
-    }
-  }
-
-  unCheckFilters() {
-    this.activeFilters = []; // reset
-    this.filterTargets.forEach((filter) => filter.checked = false);
+    this.allTargets.forEach(allFilter => { allFilter.checked = this.selectedFilters().length === 0; });
   }
 
   updateContainers(data) {
