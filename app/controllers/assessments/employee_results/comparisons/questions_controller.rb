@@ -5,6 +5,8 @@ module Assessments
         before_action :find_aggregated_answers!, :find_demographics_data!, only: [:filter_demographics]
 
         def show
+          # initially set this to true, after applying filters it is worked out in #filter_demographics
+          @top_3_bottom_3_enabled = true
           @question = @assessment.employee_survey.questions.find params[:id]
 
           unless @question.likert? || @question.likert_na?
