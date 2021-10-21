@@ -7,6 +7,6 @@
     - demographics_for_version.each do |demographic|
       %li
         = check_box_tag "#{demographic}__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", demographic, nil, data: { target: 'demographics.filter', action: 'change->demographics#applyFilter' }, class: "test-filter-#{demographic}"
-        = label_tag "#{demographic}__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", demographic.humanize, class: 'mr-3 my-1'
+        = label_tag "#{demographic}__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", t(".#{demographic}"), class: 'mr-3 my-1'
 - else
   - nil
