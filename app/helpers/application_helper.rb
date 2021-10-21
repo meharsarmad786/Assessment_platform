@@ -80,7 +80,7 @@ module ApplicationHelper
     t "#{key}.#{suffix}", default: key.to_sym
   end
 
-  def filtering_enabled(assessment, question)
+  def meets_minimum_granularity(assessment, question)
     aggregated_answers = AggregatedAnswer.where(assessment: assessment, question: question)
     return false unless aggregated_answers.present?
 
