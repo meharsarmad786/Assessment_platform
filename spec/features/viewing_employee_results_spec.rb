@@ -844,8 +844,8 @@ RSpec.describe 'Viewing employee results', type: :feature do
       # Click All filter
       find('.test-filter-all', obscured: false).click
 
-      # Expect to see men again
-      expect(page).to have_css('.test-all-demographics-label', text: 'Men')
+      # Expect to see men again, page should have transitioned back to top 3 bottom 3
+      expect(page).to have_css('.test-bottom-3-label', text: 'Men')
     end
 
     it 'does not show results below the minimum granularity after filtering by demographics', js: true do
