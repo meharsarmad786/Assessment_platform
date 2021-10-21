@@ -49,11 +49,7 @@ export default class extends Controller {
 
   selectedFilters() {
     const selected = [];
-    this.filterTargets.forEach((filter) => {
-      if (filter.checked) {
-        selected.push(filter.value);
-      }
-    });
+    this.filterTargets.forEach((filter) => { filter.checked && selected.push(filter.value) });
     this.activeFilters = selected;
     return selected;
   }
@@ -85,17 +81,15 @@ export default class extends Controller {
 
     if (top3Bottom3Enabled) {
       top3Bottom3containers && this.renderContent(top3Bottom3containers, top3Bottom3Html);
+      allDemographicsContainers && this.renderContent(allDemographicsContainers, allHtml);
     } else {
       top3Bottom3containers && this.renderContent(top3Bottom3containers, allHtml);
+      allDemographicsContainers && this.renderContent(allDemographicsContainers, allHtml);
     }
-
-    allDemographicsContainers && this.renderContent(allDemographicsContainers, allHtml);
   }
 
   renderContent(containers, html) {
-    containers.forEach(container => {
-      container.innerHTML = html;
-    });
+    containers.forEach((container) => { container.innerHTML = html });
   }
 
   handleTabs(data) {
