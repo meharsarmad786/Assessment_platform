@@ -824,7 +824,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
       expect(all.checked?).to be true
     end
 
-    it 'can filter by demographics in top 3 / bottom 3', js: true do
+    it 'can filter by demographic', js: true do
       find("#expand-section-#{question.section.number}-question-scores").click
       find("#expand-#{question.id}").click
 
@@ -835,14 +835,16 @@ RSpec.describe 'Viewing employee results', type: :feature do
       expect(page).to have_css('.test-bottom-3-label', text: 'Men')
       # There are multiple on the page hidden, find the one that is not obscured
       filter = all('.test-filter-sexuality', obscured: false).first
-      # Filter so men does not display
+
       filter.click
+      # page should have transitioned to all demographics as there are less than 6
+      expect(page).to have_css('.test-all-demographics-label', text: 'Heterosexual')
       expect(page).not_to have_css('.test-bottom-3-label', text: 'Men')
 
-      # Click All
+      # Click All filter
       find('.test-filter-all', obscured: false).click
 
-      # Expect to see men again
+      # Expect to see men again, page should have transitioned back to top 3 bottom 3
       expect(page).to have_css('.test-bottom-3-label', text: 'Men')
     end
 
