@@ -54,7 +54,7 @@ class ResourcesController < ApplicationController
   def authenticate_user_or_employee!
     unless user_signed_in? || current_employee.present?
       message = "If you're a member of staff at an organisation/school that " \
-                'uses the GEC, you need a link to access the library;' \
+                'uses the GEC, you need a link to access the library; ' \
                 "ask your GEC representative or champion. If you're a GEC user, " \
                 'please sign in.'
       flash[:alert] = message
