@@ -14,12 +14,12 @@ export default class extends Controller {
     fetch(`${this.urlValue}?filters=${filters}&assessment_year=${this.activeAssessmentYear}&screen_type=${screenType}&all_tab=${this.isAllTab}`, {
       method: 'GET',
       headers: {
-        'Content-Type': 'application/json',
+        'Content-Type': 'text/html',
         'X-CSRF-Token': Rails.csrfToken()
       }
-    }).then(response => response.json())
+    }).then(response => response.text())
       .then(data => {
-        this.dataContainerTargets.forEach((container) => { container.innerHTML = data.html });
+        this.dataContainerTargets.forEach((container) => { container.innerHTML = data });
       })
       .catch(console.error);
   }

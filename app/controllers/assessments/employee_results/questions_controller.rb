@@ -36,7 +36,7 @@ module Assessments
       end
 
       # Used for filtering the demographics results of a single assessment - via demographics-controller.js
-      # PATCH /assessments/:assessment_id/employee_results/questions/:question_id/filter_demographics
+      # GET /assessments/:assessment_id/employee_results/questions/:question_id/filter_demographics
       def filter_demographics
         @question = Question.find(params[:question_id])
         @section = @question.section
@@ -46,9 +46,7 @@ module Assessments
         @top_3_bottom_3_enabled = @demographics_data.count >= 6
 
         begin
-          render json: { 'html' => render_to_string(
-            partial: 'demographics_data_single', locals: { comparison_type: 'single', screen_type: params[:screen_type], selected_filters: @filters }
-          ) }
+          render partial: 'demographics_data_single', locals: { comparison_type: 'single', screen_type: params[:screen_type], selected_filters: @filters }
         rescue ActionView::Template::Error
           render json: 'Something went wrong.', status: :internal_server_error
         end
