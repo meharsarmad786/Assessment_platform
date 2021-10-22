@@ -3,37 +3,39 @@ require 'rails_helper'
 RSpec.describe EmployeeAssessmentsController do
   let(:employee) { FactoryBot.create :employee }
 
-  context "submitting an employee assessment" do
+  context 'submitting an employee assessment' do
     let!(:section) { FactoryBot.create :section, :business_employee }
     let!(:employee_assessment) { FactoryBot.create :employee_assessment, employee: employee }
-    let(:params) { {
-      id: employee_assessment.id,
-      employee_assessment: {
-        sex: 'prefer_not_to_say',
-        gender: 'prefer_not_to_say',
-        ethnic_group: 'prefer_not_to_say',
-        sexuality: 'prefer_not_to_say',
-        religion: 'prefer_not_to_say',
-        parental_status: 'none',
-        disability: 'no',
-        belief_in_equal_opportunities: 'yes'
+    let(:params) do
+      {
+        id: employee_assessment.id,
+        employee_assessment: {
+          sex: 'prefer_not_to_say',
+          gender: 'prefer_not_to_say',
+          ethnic_group: 'prefer_not_to_say',
+          sexuality: 'prefer_not_to_say',
+          religion: 'prefer_not_to_say',
+          parental_status: 'none',
+          disability: 'no',
+          belief_in_equal_opportunities: 'yes'
+        }
       }
-    } }
+    end
 
-    context "if the record is invalid" do
+    context 'if the record is invalid' do
       before do
         # Join the assessment to the section.
         employee.organisation.current_assessment.employee_survey = section.survey
 
-        sign_in_employee employee
-        allow_any_instance_of(EmployeeAssessment).
-          to receive(:update!).
-          and_raise(ActiveRecord::RecordInvalid)
+        sign_in employee
+        allow_any_instance_of(EmployeeAssessment)
+          .to receive(:update!)
+          .and_raise(ActiveRecord::RecordInvalid)
       end
 
       it 'returns an error' do
         patch :update, params: params
-        expect(flash[:alert]).to include("Oops! Something went wrong submitting your assessment. Please try again.")
+        expect(flash[:alert]).to include('Oops! Something went wrong submitting your assessment. Please try again.')
       end
     end
   end
