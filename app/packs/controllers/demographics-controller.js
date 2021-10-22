@@ -34,6 +34,13 @@ export default class extends Controller {
     const screenType = event.target.dataset.screenType;
     this.handleAllOption();
 
+    // Need to keep mobile and desktop filters in sync to avoid bugs when re-rendering page after the request.
+    this.filterTargets.forEach((filter) => {
+      if (event.target.value === filter.value) {
+        filter.checked = event.target.checked;
+      }
+    });
+
     // find the currently selected filters.
     this.fetchDemographics(this.selectedFilters(), screenType);
   }
