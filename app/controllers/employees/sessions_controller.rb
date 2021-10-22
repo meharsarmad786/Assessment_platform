@@ -8,8 +8,9 @@ class Employees::SessionsController < ApplicationController
   # Employees come to this via a magic link in an email. It signs them in
   # and gets them going on their assessment.
   #
-  # For the time being magic links are re-usable, see discussion in
-  # https://www.pivotaltracker.com/story/show/173643224.
+  # For the time being magic links are re-usable. They should probably be
+  # single use. There is a ticket to do that here:
+  # https://www.pivotaltracker.com/story/show/180045874
   def new
     organisation, email = validate(params[:token])
     return if organisation.nil? || email.nil?

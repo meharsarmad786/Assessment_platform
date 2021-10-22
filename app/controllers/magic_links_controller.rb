@@ -10,7 +10,10 @@ class MagicLinksController < ApplicationController
   def create
     error_message = 'You need an organisational email address in order to complete this assessment'
 
-    send_email(error_message, :magic_link)
+    send_email(
+      mailer_method: :magic_link,
+      not_permitted_error: error_message
+    )
   end
 
   private

@@ -1,6 +1,6 @@
 # Responsible for the e-learning hub resources.
 class ResourcesController < ApplicationController
-  before_action :authenticate_correct_user_type!, :find_organisation!, :ensure_paid!
+  before_action :authenticate_user_or_employee!, :find_organisation!, :ensure_paid!
 
   def index
     resource_type = @organisation.school? ? 'Education' : 'Business'
@@ -51,11 +51,14 @@ class ResourcesController < ApplicationController
     end
   end
 
-  def authenticate_correct_user_type!
-    if current_employee.present?
-      authenticate_employee!
-    else
-      authenticate_user!
+  def authenticate_user_or_employee!
+    unless user_signed_in? || current_employee.present?
+      message = "If you're a member of staff at an organisation/school that " \
+                'uses the GEC, you need a link to access the library;' \
+                "ask your GEC representative or champion. If you're a GEC user, " \
+                'please sign in.'
+      flash[:alert] = message
+      redirect_to root_url
     end
   end
 end
