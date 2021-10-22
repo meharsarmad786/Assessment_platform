@@ -111,9 +111,9 @@ class EmployeeAssessment < Result
     def filterable_demographics_by_version(version)
       case version
       when 'v1'
-        ['gender', 'sexuality', 'parental_status', 'disability', 'ethnic_group', 'sex', 'religion']
+        ['sex', 'gender', 'sexuality', 'ethnic_group', 'disability', 'religion', 'parental_status']
       when 'v2'
-        ['gender', 'sexuality', 'ethnic_group', 'disability', 'age', 'parental_status', 'socio_economic_status', 'sex', 'religion']
+        ['sex', 'gender', 'sexuality', 'ethnic_group', 'disability', 'religion', 'age', 'parental_status', 'socio_economic_status']
       else
         []
       end

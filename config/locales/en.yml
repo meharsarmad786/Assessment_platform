@@ -73,12 +73,14 @@ en:
       results:
         demographics:
           filters:
-            gender: Gender
-            sexuality: Sexuality
+            sex: Sex
+            gender: Gender Identity
+            sexuality: Orientation
             ethnic_group: Race / Ethnicity
+            disability: Disability / Additional Needs
+            religion: Religion
             age: Age
             parental_status: Parent / Carer
-            disability: Disability / Additional Needs
             socio_economic_status: Socio-Econ. Status
     employee_results:
       flag:
