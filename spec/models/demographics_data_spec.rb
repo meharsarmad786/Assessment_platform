@@ -114,34 +114,18 @@ RSpec.describe DemographicsData, type: :model do
     let!(:employee_answer_2) { create(:answer, :likert) }
     let!(:employee_answer_3) { create(:answer, :likert) }
     let!(:employee_answer_4) { create(:answer, :likert) }
+    let!(:employee_answer_5) { create(:answer, :likert) }
     let!(:question) { employee_answer_1.question }
     let!(:assessment) { employee_answer_1.submission.assessment }
     let!(:original_minimum_granularity) { Rails.configuration.minimum_granularity }
     let!(:male_employee_answers) { [employee_answer_1, employee_answer_2, employee_answer_3] }
-    let!(:female_employee_answers) { [employee_answer_4] }
+    let!(:female_employee_answers) { [employee_answer_4, employee_answer_5] }
 
     before do
-      Rails.configuration.minimum_granularity = 2
+      Rails.configuration.minimum_granularity = 3
 
       assessment.employee_survey = question.section.survey
       assessment.employee_survey.update! demographics_version: 'v2'
-
-      female_employee_answers.each do |answer|
-        answer.update(question: question)
-        answer.answer_value.update!(chosen_option: :strongly_agree)
-        answer.submission.update!(assessment: assessment, submitted_at: Time.now)
-        answer.submission.result.update!({
-          sex: :woman,
-          gender: :matches_assignment_at_birth,
-          ethnic_group: :indigenous,
-          sexuality: :lgbq,
-          religion: :christian,
-          parental_status: :parent,
-          disability: :prefer_not_to_say,
-          age: :'30_39',
-          socio_economic_status: :never_lower
-        })
-      end
 
       male_employee_answers.each do |answer|
         answer.update(question: question)
@@ -160,6 +144,23 @@ RSpec.describe DemographicsData, type: :model do
         })
       end
 
+      female_employee_answers.each_with_index do |answer, index|
+        answer.update(question: question)
+        answer.answer_value.update!(chosen_option: :strongly_agree)
+        answer.submission.update!(assessment: assessment, submitted_at: Time.now)
+        answer.submission.result.update!({
+          sex: :woman,
+          gender: :matches_assignment_at_birth,
+          ethnic_group: :indigenous,
+          sexuality: index, # 0 = lgbt, 1 = heterosexual
+          religion: :christian,
+          parental_status: :parent,
+          disability: :prefer_not_to_say,
+          age: :'30_39',
+          socio_economic_status: :never_lower
+        })
+      end
+
       assessment.transition_to! :setting_up
       assessment.transition_to! :self_assessment_launched
       assessment.transition_to! :self_assessment_closed
@@ -173,7 +174,7 @@ RSpec.describe DemographicsData, type: :model do
     end
 
     it 'filters out demographics containing fewer people than the minimum granularity' do
-      # minimum granularity is set to 2, there are 3 men and 1 woman.
+      # minimum granularity is set to 3, there are 3 men and 2 women.
       filter = ['sex']
       demographics_data = DemographicsData.all(assessment, question, filter)
       labels = demographics_data.map(&:display_label)
@@ -183,7 +184,7 @@ RSpec.describe DemographicsData, type: :model do
     end
 
     it 'can create groups correctly' do
-      # minimum granularity is set to 2, there are 3 Asians and 1 Indigenous employee.
+      # minimum granularity is set to 3, there are 3 Asians and 2 Indigenous employees.
       filter = ['ethnic_group']
       demographics_data = DemographicsData.all(assessment, question, filter)
       labels = demographics_data.map(&:display_label)
@@ -192,9 +193,23 @@ RSpec.describe DemographicsData, type: :model do
       expect(labels).to include('Asian')
       expect(labels).to include('All racially marginalised groups')
 
-      # Expect group to contain all 4 employees
+      # Expect group to contain all 5 employees
       group = demographics_data.rows.find { |row| row.display_label == 'All racially marginalised groups' }
-      expect(group.total).to be(4)
+      expect(group.total).to be(5)
+    end
+
+    it 'can filter out combined demographics correctly' do
+      # minimum granularity is set to 3, there are 3 Heterosexual Men, 1 LGBTQ+ Woman & 1 Heterosexual Woman.
+      filter = ['sex', 'sexuality']
+      demographics_data = DemographicsData.all(assessment, question, filter)
+      labels = demographics_data.map(&:display_label)
+
+      expect(labels).not_to include('Women, LGBQ+')
+      expect(labels).not_to include('Women, Heterosexual')
+      expect(labels).to include('Men, Heterosexual')
+
+      heterosexual_men = demographics_data.rows.find { |row| row.display_label == 'Men, Heterosexual' }
+      expect(heterosexual_men.total).to be(3)
     end
   end
 end
