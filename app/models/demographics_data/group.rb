@@ -2,6 +2,7 @@ class DemographicsData
   # A Group behaves like a Row but represents several rows as one.
   class Group
     include ComparableDemographicDatum
+    attr_reader :raw_label, :raw_labels
 
     # Group configuration
     GROUPS = [
@@ -34,20 +35,19 @@ class DemographicsData
     ]
 
     # Take in demographics data and produce some groups
+    # Data is a list of rows.
     def self.from_data(data)
       arr = []
       GROUPS.map do |group_config|
         rows = data.select do |row|
           row.label_keys.any? do |label_key|
-            # get any row.label_keys that match group_config[:demographic]
-            # and there is a matching label
-            label_key == group_config[:demographic] && group_config[:contains].include?(row.get_raw_label(label_key))
+            label_value = row.get_raw_label(label_key)
+            label_key == group_config[:demographic] && group_config[:contains].include?(label_value)
           end
         end
 
         next unless rows.any?
         # Construct a new group
-        # TODO: just check rows.label_keys are all the same still?
         arr << Group.new(rows, group_config)
       end
       arr
@@ -69,21 +69,11 @@ class DemographicsData
       I18n.t("assessments.employee_results.demographics_breakdown.labels.#{@label_key}.#{@raw_label}")
     end
 
-    def raw_labels
-      @raw_labels
-    end
-
-    def raw_label
-      @raw_label
-    end
-
-    # not sure what this should be for a group, not even sure it's needed for row or group..
     # param needed in row but not group
     def get_raw_label(_label_key)
       @raw_label
     end
 
-    # TODO: are all rows label_keys the same or do I need to map?
     def label_keys
       [@label_key]
     end

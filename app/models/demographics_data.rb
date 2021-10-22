@@ -79,7 +79,8 @@ class DemographicsData
       includes_key && !in_ignore_list?(row)
     end
 
-    if assessment.employee_survey.v2_demographics?
+    # We don't want to create groups if there is more than 1 filter selected. Groups can't really handle this yet.
+    if assessment.employee_survey.v2_demographics? && sanitized_filters && sanitized_filters.length <= 1
       # Calculate groupings if using V2 demographics
       groups = Group.from_data @rows
       # And place them in @rows.
@@ -105,7 +106,7 @@ class DemographicsData
     row.total < Rails.configuration.minimum_granularity
   end
 
-  # if any of the row's demographics are one we should ignore then ignore the whole row - TODO: double check this behaviour
+  # If any of the row's demographics meet one of these conditions we should ignore the whole row.
   def in_ignore_list?(row)
     keys = row.label_keys
     labels = row.raw_labels
