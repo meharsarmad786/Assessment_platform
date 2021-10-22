@@ -10,7 +10,11 @@ RSpec.describe 'Viewing the resources' do
 
   it 'doesnt work if you are not signed in' do
     visit '/resources'
-    expect(page).to have_content 'You need to sign in or sign up before continuing'
+    message = "If you're a member of staff at an organisation/school that " \
+              'uses the GEC, you need a link to access the library;' \
+              "ask your GEC representative or champion. If you're a GEC user, " \
+              'please sign in.'
+    expect(page).to have_text(message)
   end
 
   context 'signed in as an organisation owner who has not yet launched their assessment' do
