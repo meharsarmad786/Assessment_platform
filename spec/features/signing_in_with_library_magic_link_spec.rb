@@ -63,7 +63,11 @@ RSpec.describe 'Signing in with a library magic link' do
         it 'over a year requires them to login again' do
           travel(1.year + 1.day) do
             visit resources_path
-            expect(page).to have_text('You need to sign in or sign up before continuing.')
+            message = "If you're a member of staff at an organisation/school that " \
+                      'uses the GEC, you need a link to access the library;' \
+                      "ask your GEC representative or champion. If you're a GEC user, " \
+                      'please sign in.'
+            expect(page).to have_text(message)
             expect(current_path).not_to eq resources_path
           end
         end
