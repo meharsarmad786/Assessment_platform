@@ -20,9 +20,15 @@ class ActionPlanItemsController < ApplicationController
     @action_plan_item = ActionPlanItem.find(params[:id])
 
     if @action_plan_item.update(update_plan_item_params)
-      render json: { message: 'Updated' }, status: :ok
-    else
+      if request.xhr?
+        render json: { message: 'Updated' }, status: :ok
+      else
+        redirect_to action_plan_path, notice: 'Item updated'
+      end
+    elsif request.xhr?
       render json: { error: 'Was not updated' }, status: :bad_request
+    else
+      render action_plan_path, alert: 'Oops, something went wrong. Please try again'
     end
   rescue ActiveRecord::RecordNotFound => e
     render json: { error: e.message }, status: :not_found
@@ -68,6 +74,6 @@ class ActionPlanItemsController < ApplicationController
   end
 
   def update_plan_item_params
-    params.require(:action_plan_item).permit(:due_date, :severity, :notes, :title, :category)
+    params.require(:action_plan_item).permit(:due_date, :severity, :notes, :title, :category, :completed)
   end
 end
