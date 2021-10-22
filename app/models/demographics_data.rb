@@ -80,11 +80,13 @@ class DemographicsData
     end
 
     # We don't want to create groups if there is more than 1 filter selected. Groups can't really handle this yet.
-    if assessment.employee_survey.v2_demographics? && sanitized_filters && sanitized_filters.length <= 1
-      # Calculate groupings if using V2 demographics
-      groups = Group.from_data @rows
-      # And place them in @rows.
-      @rows = (@rows + groups)
+    unless sanitized_filters.present? && sanitized_filters.length > 1
+      if assessment.employee_survey.v2_demographics?
+        # Calculate groupings if using V2 demographics
+        groups = Group.from_data @rows
+        # And place them in @rows.
+        @rows = (@rows + groups)
+      end
     end
 
     # Now sort them

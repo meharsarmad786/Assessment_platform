@@ -1,31 +1,94 @@
 require 'rails_helper'
 
 RSpec.describe DemographicsData::Row, type: :model do
-  let(:data) do
-    {
-      'negative' => 1,
-      'positive' => 1,
-      'total' => 2,
-      'sex' => 1,
-      'percent_negative' => 0.5e0,
-      'percent_positive' => 0.5e0
-    }
+  context 'When there is a single demographic' do
+    let(:data) do
+      {
+        'negative' => 1,
+        'positive' => 1,
+        'total' => 2,
+        'sex' => 1,
+        'percent_negative' => 0.5e0,
+        'percent_positive' => 0.5e0
+      }
+    end
+
+    subject { DemographicsData::Row.new(data) }
+
+    it 'can return colour_bar_percentages' do
+      expected_result = OpenStruct.new({ green: 50.0, red: 50.0, amber: 0.0, grey: 0.0 })
+      expect(subject.colour_bar_percentages).to eq(expected_result)
+    end
+
+    it 'can return an id' do
+      expected_result = 'sex-woman'
+      expect(subject.id).to eq(expected_result)
+    end
+
+    it 'can return a display label' do
+      expected_result = 'Women'
+      expect(subject.display_label).to eq(expected_result)
+    end
+
+    it 'can return a raw label' do
+      expected_result = 'woman'
+      expect(subject.raw_label).to eq(expected_result)
+    end
+
+    it 'can return label_keys' do
+      expected_result = ['sex']
+      expect(subject.label_keys).to eq(expected_result)
+    end
+
+    it 'can return as_demographic' do
+      expected_result = { 'sex' => 1 }
+      expect(subject.as_demographic).to eq(expected_result)
+    end
   end
 
-  subject { DemographicsData::Row.new(data) }
+  context 'When there are combined demographcis' do
+    let(:data) do
+      {
+        'negative' => 1,
+        'positive' => 1,
+        'total' => 2,
+        'sex' => 1,
+        'ethnic_group' => 14,
+        'percent_negative' => 0.5e0,
+        'percent_positive' => 0.5e0
+      }
+    end
 
-  it 'can return colour_bar_percentages' do
-    expected_result = OpenStruct.new({ green: 50.0, red: 50.0, amber: 0.0, grey: 0.0 })
-    expect(subject.colour_bar_percentages).to eq(expected_result)
-  end
+    subject { DemographicsData::Row.new(data) }
 
-  it 'can return label' do
-    expected_result = 'woman'
-    expect(subject.label).to eq(expected_result)
-  end
+    it 'can return colour_bar_percentages' do
+      expected_result = OpenStruct.new({ green: 50.0, red: 50.0, amber: 0.0, grey: 0.0 })
+      expect(subject.colour_bar_percentages).to eq(expected_result)
+    end
 
-  it 'can return label_key' do
-    expected_result = 'sex'
-    expect(subject.label_key).to eq(expected_result)
+    it 'can return an id' do
+      expected_result = 'sex-ethnic_group-woman-black_caribbean'
+      expect(subject.id).to eq(expected_result)
+    end
+
+    it 'can return a display label' do
+      expected_result = 'Women, Black Carribean'
+      expect(subject.display_label).to eq(expected_result)
+    end
+
+    it 'can return a raw label' do
+      expected_result = 'woman, black_caribbean'
+      expect(subject.raw_label).to eq(expected_result)
+    end
+
+    it 'can return label_keys' do
+      expected_result = ['sex', 'ethnic_group']
+      expect(subject.label_keys).to eq(expected_result)
+    end
+
+    it 'can return as_demographic' do
+      expected_result = { 'ethnic_group' => 14, 'sex' => 1 }
+      expect(subject.as_demographic).to eq(expected_result)
+    end
   end
 end
