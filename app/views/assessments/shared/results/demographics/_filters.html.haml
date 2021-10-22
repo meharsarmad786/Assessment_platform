@@ -1,5 +1,5 @@
 - if meets_minimum_granularity(assessment, question)
-  %ul.checkbox-tags.text-sm.lg:text-xs.font-semibold
+  %ul.checkbox-tags.text-xs.font-semibold
     - demographics_for_version = EmployeeAssessment.filterable_demographics_by_version(question.section.survey.demographics_version)
     %li
       = check_box_tag "all__#{assessment.id}_#{question.id}_#{comparison_type}_#{screen_type}", 'all', selected_filters.include?('all') || selected_filters == [], data: { screen_type: screen_type, 'demographics-target' => 'all', action: 'change->demographics#resetFilters' }, class: 'test-filter-all'
