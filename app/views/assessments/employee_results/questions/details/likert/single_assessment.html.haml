@@ -45,7 +45,7 @@
         .p-1.lg:p-5
           %h3.font-semibold.text-2xl.my-5
             Demographic breakdown
-          .fade-in{ data: { target: 'demographics.dataContainer' } }
+          .fade-in{ data: { demographics: { target: 'dataContainer' } } }
             = render 'assessments/employee_results/questions/demographics_data_single', comparison_type: 'single', screen_type: 'desktop', selected_filters: ['all']
 
     - if (@question.recommendations.none? && @question.has_recommended_resources?)
