@@ -101,6 +101,9 @@ Rails.application.routes.draw do
   # E-learning resources
   resources :resources, only: [:index, :show]
   get 'category', to: 'resources#category'
+  get '/library/:organisation_id', to: 'library_magic_links#new', as: :new_library_magic_link
+  post '/library/:organisation_id', to: 'library_magic_links#create', as: :library_magic_links
+  get '/employees/library_sign_in', to: 'employees/library_sessions#new'
 
   resources :action_plan_items, only: [:create, :update, :destroy]
   get 'action_plan', to: 'action_plan_items#index'
