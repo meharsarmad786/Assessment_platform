@@ -242,7 +242,7 @@ GEM
       iniparse (~> 1.4)
       rexml (~> 3.2)
     parallel (1.20.1)
-    parser (3.0.0.0)
+    parser (3.0.2.0)
       ast (~> 2.4.1)
     percy-capybara (5.0.0)
       capybara (>= 3)
@@ -366,7 +366,7 @@ GEM
       tilt
     scan-suppressing-logger (0.1.0.pre.alpha2)
       rails (>= 4.2)
-    scout_apm (4.0.4)
+    scout_apm (4.1.2)
       parser
     selenium-webdriver (3.142.7)
       childprocess (>= 0.5, < 4.0)
