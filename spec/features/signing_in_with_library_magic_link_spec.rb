@@ -64,7 +64,7 @@ RSpec.describe 'Signing in with a library magic link' do
           travel(1.year + 1.day) do
             visit resources_path
             message = "If you're a member of staff at an organisation/school that " \
-                      'uses the GEC, you need a link to access the library;' \
+                      'uses the GEC, you need a link to access the library; ' \
                       "ask your GEC representative or champion. If you're a GEC user, " \
                       'please sign in.'
             expect(page).to have_text(message)
