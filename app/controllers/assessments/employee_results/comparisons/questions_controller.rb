@@ -58,7 +58,7 @@ module Assessments
 
               @anchor_set = @sets.find { |set| set.assessment == @assessment }
 
-              render json: { 'html' => render_to_string(partial: 'demographics_data_comparison', locals: {
+              render partial: 'demographics_data_comparison', locals: {
                 all_tab: params[:all_tab],
                 active_year: year_of_assessment,
                 comparison_type: 'comparison',
@@ -66,7 +66,7 @@ module Assessments
                 selected_filters: @filters,
                 labels: @labels,
                 sets: @sets
-              }) }
+              }
             else
               render json: 'Something went wrong.', status: :internal_server_error
             end
