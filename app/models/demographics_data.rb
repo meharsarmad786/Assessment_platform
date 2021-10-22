@@ -75,7 +75,7 @@ class DemographicsData
     # A side effect of grouping sets is that we end up with some data values where there is no key that
     # matches the demographic data. This code removes those data points.
     @rows = all_rows.select do |row|
-      includes_key = row.label_keys.any?
+      includes_key = row.data.keys.any? { |key| DEMOGRAPHIC_NAMES.include?(key) }
       includes_key && !in_ignore_list?(row)
     end
 
@@ -112,8 +112,8 @@ class DemographicsData
 
     # These demographic groups are ignored in results
     ignored_keys = ['disability_declared', 'identifies_disability_as', 'belief_in_equal_opportunities']
-    ignore_this_keys = keys.any? { |key| ignored_keys.include?(key) }
-    return true if ignore_this_keys
+    ignore_this_key = keys.any? { |key| ignored_keys.include?(key) }
+    return true if ignore_this_key
 
     # These labels are ignored in every demographic group
     label_ignore_list = ['prefer_not_to_say', 'not_listed', 'other_other', 'matches_assignment_at_birth']
