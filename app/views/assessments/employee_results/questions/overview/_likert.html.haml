@@ -1,5 +1,5 @@
 .bg-grey-main-bg.mx-2.md:mx-0
-  .py-3.pl-9.md:pl-6.pr-4.md:pr-8{ data: { target: 'results.question', 'question-number': question.number_as_text }, id: "test-question-#{question.id}" }
+  .py-3.pl-9.md:pl-6.pr-4.md:pr-8{ data: { results: { target: 'question' }, 'question-number': question.number_as_text }, id: "test-question-#{question.id}" }
     -# Header
     .cursor-pointer{ id: "expand-#{question.id}", title: "Expand question #{question.number_as_text} score", data: { action: 'click->results#expandQuestionDetails', 'question-number': question.number_as_text } }
       .flex.justify-between.items-center.flex-wrap.lg:flex-nowrap
@@ -31,7 +31,7 @@
                   src: assessment_question_bar_path(@assessment, question, location_params),
                   loading: 'lazy'
 
-  .hidden{ data: { target: 'results.questionDetails', 'question-number': question.number_as_text }}
+  .hidden{ data: { results: { target: 'questionDetails' }, 'question-number': question.number_as_text }}
     = turbo_frame_tag "question-show-#{question.id}",
       src: local_assigns[:comparison] ? assessment_comparisons_question_path(@assessment, question) : assessment_question_path(@assessment, question),
       loading: 'lazy' do
