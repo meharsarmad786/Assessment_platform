@@ -8,7 +8,7 @@ class Employee < ApplicationRecord
   # we turn our magic links implementation into a Devise strategy a la
   # <https://github.com/abevoelker/devise-passwordless/> (shame @abevoelker
   # wrote that after we built the GEC).
-  devise
+  devise :rememberable, remember_for: 1.year
 
   has_many :employee_assessments, dependent: :destroy
   has_one :current_assessment,

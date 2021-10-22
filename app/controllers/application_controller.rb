@@ -1,4 +1,5 @@
 class ApplicationController < ActionController::Base
+  include Devise::Controllers::Rememberable
   before_action :authenticate_with_balrog! if ENV['BALROG']
   before_action :authenticate_with_otp!
   before_action :decide_available_navbar_items
@@ -61,14 +62,13 @@ class ApplicationController < ActionController::Base
     end
   end
 
-  # TODO: Might want to move all this employee stuff into a file.
-
   # Sign an employee in by storing their ID in the session
-  def sign_in_employee(employee)
+  def sign_in_employee(employee, option = nil)
     # Sign out the current user, otherwise it might start feeling a bit...
     # weird...
     sign_out :user if user_signed_in?
     sign_in employee
+    remember_me(employee) if option == :library
   end
 
   # So that Rollbar can report on either the user or the employee.

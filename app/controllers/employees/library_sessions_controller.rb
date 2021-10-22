@@ -17,7 +17,7 @@ class Employees::LibrarySessionsController < ApplicationController
     # Find or create an employee for the organisation
     employee = organisation.employees.find_or_create_by!(email: email)
     # Sign 'em in
-    sign_in_employee employee
+    sign_in_employee(employee, :library)
 
     redirect_to resources_path
   end

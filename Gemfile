@@ -137,6 +137,8 @@ group :test do
   gem 'percy-capybara'
   # For communicating with our memcache server to cache DatoCMS calls
   gem 'dalli'
+  # For managing session cookies in tests
+  gem 'show_me_the_cookies'
 end
 
 group :production do
