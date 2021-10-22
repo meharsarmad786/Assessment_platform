@@ -95,6 +95,7 @@ en:
             trans_woman: Trans women
           gender:
             non_binary: Non-binary / gender variant
+            matches_assignment_at_birth: Cisgender
           sexuality:
             lgbq: LGBQ+
             heterosexual: Heterosexual

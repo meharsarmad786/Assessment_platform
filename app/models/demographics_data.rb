@@ -114,7 +114,7 @@ class DemographicsData
     return true if ignore_this_keys
 
     # These labels are ignored in every demographic group
-    label_ignore_list = ['prefer_not_to_say', 'not_listed', 'other_other', 'matches_assignment_at_birth']
+    label_ignore_list = ['prefer_not_to_say', 'not_listed', 'other_other']
     ignore_this_label = label_ignore_list.include?(row.label)
     return true if ignore_this_label
 
