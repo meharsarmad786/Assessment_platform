@@ -31,25 +31,20 @@ export default class extends Controller {
   }
 
   applyFilter(event) {
+    const screenType = event.target.dataset.screenType;
     this.handleAllOption();
     this.handleFilters(event); // TODO: multiple filters. For now restrict the filters to just one at a time.
 
     // find the currently selected filters.
-    this.fetchDemographics(this.selectedFilters())
-  }
-
-  resetFilters() {
-    this.allTargets.forEach(allFilter => { allFilter.checked = true });
-    this.unCheckFilters();
-    // no filters, return all demographics.
-    this.fetchDemographics([]);
+    this.fetchDemographics(this.selectedFilters(), screenType);
   }
 
   // reset all filters to get fetch demographics.
-  resetFilters() {
+  resetFilters(event) {
+    const screenType = event.target.dataset.screenType;
     this.allTargets.forEach((allFilter) => { allFilter.checked = true });
     this.filterTargets.forEach((filter) => filter.checked = false);
-    this.fetchDemographics([]);
+    this.fetchDemographics([], screenType);
   }
 
   selectedFilters() {

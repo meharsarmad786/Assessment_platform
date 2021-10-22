@@ -11,7 +11,7 @@
           all_tab: 'false',
           active_year: @assessment.created_at.year,
           comparison_type: 'comparison',
-          screen_type: 'default',
+          screen_type: 'desktop',
           selected_filters: @filters || [],
           labels: [@comparison_assessment.created_at.year, @assessment.created_at.year],
           sets: [DemographicsData.all(@comparison_assessment, @question.old_question, @filters), DemographicsData.all(@assessment, @question, @filters)]

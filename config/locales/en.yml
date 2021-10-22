@@ -74,7 +74,7 @@ en:
         demographics:
           filters:
             gender: Gender
-            sexualtiy: Sexuality
+            sexuality: Sexuality
             ethnic_group: Race / Ethnicity
             age: Age
             parental_status: Parent / Carer
