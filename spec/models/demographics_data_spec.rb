@@ -6,12 +6,9 @@ RSpec.describe DemographicsData, type: :model do
     let!(:employee_answer_2) { create(:answer, :likert) }
     let!(:employee_answer_3) { create(:answer, :likert) }
     let!(:employee_answer_4) { create(:answer, :likert) }
-
     let!(:question) { employee_answer_1.question }
     let!(:assessment) { employee_answer_1.submission.assessment }
     let!(:original_minimum_granularity) { Rails.configuration.minimum_granularity }
-
-    let!(:all_answers) { [employee_answer_1, employee_answer_2, employee_answer_3, employee_answer_4] }
     let!(:happy_employee_answers) { [employee_answer_1, employee_answer_2] }
     let!(:sad_employee_answers) { [employee_answer_3, employee_answer_4] }
 
@@ -21,9 +18,8 @@ RSpec.describe DemographicsData, type: :model do
       assessment.employee_survey = question.section.survey
       assessment.employee_survey.update! demographics_version: 'v2'
 
-      all_answers.each { |answer| answer.update(question: question) }
-
       happy_employee_answers.each do |answer|
+        answer.update(question: question)
         answer.answer_value.update!(chosen_option: :strongly_agree)
         answer.submission.update!(assessment: assessment, submitted_at: Time.now)
         answer.submission.result.update!({
@@ -40,6 +36,7 @@ RSpec.describe DemographicsData, type: :model do
       end
 
       sad_employee_answers.each do |answer|
+        answer.update(question: question)
         answer.answer_value.update!(chosen_option: :strongly_disagree)
         answer.submission.update!(assessment: assessment, submitted_at: Time.now)
         answer.submission.result.update!({
@@ -63,35 +60,141 @@ RSpec.describe DemographicsData, type: :model do
       ProcessAssessmentWorker.new.perform(assessment.id)
     end
 
+    after do
+      Rails.configuration.minimum_granularity = original_minimum_granularity
+    end
+
     it 'can generate rows for every demographic' do
       demographics_data = DemographicsData.all(assessment, question)
-      expect(demographics_data.map(&:raw_label)).to include(
-        'heterosexual', 'man', '30_39', 'asian_or_asian_british',
-        'christian', 'marginalised', 'never_lower', 'no',
-        'parent', 'parents_and_carers', 'lgbq', 'woman'
+      raw_labels = [], display_label = []
+      demographics_data.each { |row| raw_labels.push(row.raw_label) && display_label.push(row.display_label) }
+
+      expect(raw_labels).to include(
+        'heterosexual', 'man', '30_39', 'asian_or_asian_british', 'christian', 'marginalised',
+        'never_lower', 'no', 'parent', 'parents_and_carers', 'lgbq', 'woman'
+      )
+      expect(display_label).to include(
+        'Heterosexual', 'Men', '30 - 39', 'All racially marginalised groups', 'Asian', 'Christian',
+        'Not disabled nor add. needs', 'Not low SES', 'Parents', 'Parents and carers', 'LGBQ+', 'Women'
       )
     end
 
     it 'can generate rows for one filter' do
       filter = ['sex']
       demographics_data = DemographicsData.all(assessment, question, filter)
-      expect(demographics_data.map(&:raw_label)).to include('man', 'woman')
-      expect(demographics_data.map(&:raw_label)).not_to include(
+      labels = demographics_data.map(&:display_label)
+
+      expect(labels).to include('Men', 'Women')
+      expect(labels).not_to include(
         'heterosexual', '30_39', 'asian_or_asian_british', 'christian',
         'marginalised', 'never_lower', 'no', 'parent',
         'parents_and_carers', 'lgbq'
       )
     end
 
+    it 'can generate rows for two filters' do
+      filter = ['sex', 'age']
+      demographics_data = DemographicsData.all(assessment, question, filter)
+      labels = demographics_data.map(&:display_label)
+
+      expect(labels).to include('Men, 30 - 39', 'Women, 30 - 39')
+      expect(labels).not_to include('Men', 'Women', '30 - 39')
+    end
+
     it 'can sanitize filters' do
       filter = [' or 1=1;', 'sex']
       demographics_data = DemographicsData.all(assessment, question, filter)
-      # should not error & ignore dodgy filter
+      # should not error & should ignore dodgy filter
       expect(demographics_data.map(&:raw_label)).to include('man', 'woman')
+    end
+  end
+
+  context 'with employees from demographics with less than the minimum granularity' do
+    let!(:employee_answer_1) { create(:answer, :likert) }
+    let!(:employee_answer_2) { create(:answer, :likert) }
+    let!(:employee_answer_3) { create(:answer, :likert) }
+    let!(:employee_answer_4) { create(:answer, :likert) }
+    let!(:question) { employee_answer_1.question }
+    let!(:assessment) { employee_answer_1.submission.assessment }
+    let!(:original_minimum_granularity) { Rails.configuration.minimum_granularity }
+    let!(:male_employee_answers) { [employee_answer_1, employee_answer_2, employee_answer_3] }
+    let!(:female_employee_answers) { [employee_answer_4] }
+
+    before do
+      Rails.configuration.minimum_granularity = 2
+
+      assessment.employee_survey = question.section.survey
+      assessment.employee_survey.update! demographics_version: 'v2'
+
+      female_employee_answers.each do |answer|
+        answer.update(question: question)
+        answer.answer_value.update!(chosen_option: :strongly_agree)
+        answer.submission.update!(assessment: assessment, submitted_at: Time.now)
+        answer.submission.result.update!({
+          sex: :woman,
+          gender: :matches_assignment_at_birth,
+          ethnic_group: :indigenous,
+          sexuality: :lgbq,
+          religion: :christian,
+          parental_status: :parent,
+          disability: :prefer_not_to_say,
+          age: :'30_39',
+          socio_economic_status: :never_lower
+        })
+      end
+
+      male_employee_answers.each do |answer|
+        answer.update(question: question)
+        answer.answer_value.update!(chosen_option: :strongly_disagree)
+        answer.submission.update!(assessment: assessment, submitted_at: Time.now)
+        answer.submission.result.update!({
+          sex: :man,
+          gender: :matches_assignment_at_birth,
+          ethnic_group: :asian_or_asian_british,
+          sexuality: :heterosexual,
+          religion: :christian,
+          parental_status: :none,
+          disability: :no,
+          age: :'30_39',
+          socio_economic_status: :never_lower
+        })
+      end
+
+      assessment.transition_to! :setting_up
+      assessment.transition_to! :self_assessment_launched
+      assessment.transition_to! :self_assessment_closed
+      assessment.transition_to! :employee_assessment_launched
+      assessment.transition_to! :employee_assessment_closed
+      ProcessAssessmentWorker.new.perform(assessment.id)
     end
 
     after do
       Rails.configuration.minimum_granularity = original_minimum_granularity
+    end
+
+    it 'filters out demographics containing fewer people than the minimum granularity' do
+      # minimum granularity is set to 2, there are 3 men and 1 woman.
+      filter = ['sex']
+      demographics_data = DemographicsData.all(assessment, question, filter)
+      labels = demographics_data.map(&:display_label)
+
+      expect(labels).not_to include('Women')
+      expect(labels).to include('Men')
+    end
+
+    it 'can create groups correctly' do
+      # minimum granularity is set to 2, there are 3 Asians and 1 Indigenous employee.
+      filter = ['ethnic_group']
+      demographics_data = DemographicsData.all(assessment, question, filter)
+      labels = demographics_data.map(&:display_label)
+
+      expect(labels).not_to include('Indigenous')
+      expect(labels).to include('Asian')
+      expect(labels).to include('All racially marginalised groups')
+
+      # Expect group to contain all 4 employees
+      group = demographics_data.rows.find { |row| row.display_label == 'All racially marginalised groups' }
+      expect(group.total).to be(4)
     end
   end
 end
