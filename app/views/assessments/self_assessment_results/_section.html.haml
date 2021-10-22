@@ -1,4 +1,4 @@
-%div{data: { controller: 'results', target: 'results.section' }}
+%div{data: { controller: 'results', results: { target: 'section' } } }
   -# Section header
   .cursor-pointer{ data: { action: 'click->results#expandDetails' }, id: "expand-section-#{section.number}-question-scores", aria: { label: 'Expand question scores' } }
     .bg-grey-main-bg.shadow-sm.my-4.mx-2.md:mx-0
@@ -22,7 +22,7 @@
                 score: @self_assessment_overview.overall_score_for(section, enum_value)
 
   -# Section results
-  .hidden.lg:ml-8.space-y-2.md:space-y-4{ data: { target: 'results.details' }}
+  .hidden.lg:ml-8.space-y-2.md:space-y-4{ data: { results: { target: 'details' } } }
     - section.questions.order(number: :asc).each do |question|
       - if question.progress?
         = render 'progress_question', question: question, section: section
