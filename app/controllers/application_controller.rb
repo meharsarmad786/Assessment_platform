@@ -63,12 +63,12 @@ class ApplicationController < ActionController::Base
   end
 
   # Sign an employee in by storing their ID in the session
-  def sign_in_employee(employee, option = nil)
+  def sign_in_employee(employee, remember: false)
     # Sign out the current user, otherwise it might start feeling a bit...
     # weird...
     sign_out :user if user_signed_in?
     sign_in employee
-    remember_me(employee) if option == :library
+    remember_me(employee) if remember
   end
 
   # So that Rollbar can report on either the user or the employee.
