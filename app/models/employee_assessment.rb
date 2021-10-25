@@ -113,7 +113,7 @@ class EmployeeAssessment < Result
       when 'v1'
         ['sex', 'gender', 'sexuality', 'ethnic_group', 'disability', 'religion', 'parental_status']
       when 'v2'
-        ['sex', 'gender', 'sexuality', 'ethnic_group', 'disability', 'religion', 'age', 'parental_status', 'socio_economic_status']
+        ['sex', 'gender', 'sexuality', 'ethnic_group', 'disability', 'religion', 'age', 'parental_status', 'socio_economic_status', 'single_parent', 'pregnancy']
       else
         []
       end
