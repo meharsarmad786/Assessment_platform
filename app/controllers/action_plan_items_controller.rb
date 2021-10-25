@@ -4,6 +4,8 @@ class ActionPlanItemsController < ApplicationController
 
   def index
     @action_plan_items = @organisation.action_plan_items
+    categories = @action_plan_items.group_by(&:category)
+    @categories = summary_categories(categories)
   end
 
   def create
@@ -68,5 +70,14 @@ class ActionPlanItemsController < ApplicationController
 
   def update_plan_item_params
     params.require(:action_plan_item).permit(:due_date, :severity, :notes, :title, :category)
+  end
+
+  def summary_categories(data)
+    thing = []
+
+    data.keys.each do |d|
+      thing << { name: d, total_count: data[d].count }
+    end
+    thing
   end
 end
