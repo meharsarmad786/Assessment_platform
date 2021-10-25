@@ -79,7 +79,7 @@ class DemographicsData
     # matches the demographic data. This code removes those data points.
     @rows = all_rows.select do |row|
       includes_key = row.data.keys.any? { |key| DEMOGRAPHIC_NAMES.include?(key) }
-      includes_key && !in_ignore_list?(row)
+      includes_key && !ignored?(row)
     end
 
     # We don't want to create groups if there is more than 1 filter selected. Groups can't really handle this yet.
@@ -92,15 +92,15 @@ class DemographicsData
       end
     end
 
-    # Now sort them
-    @rows.sort!
-
-    # Now finally filter out any that are too small, do this after putting
+    # Now, filter out any that are too small, do this after putting
     # them all together for two reasons:
     #
     # 1. Groups can be composed of smaller demographics
     # 2. Groups smaller than 6 still need to be removed
-    @rows = @rows.reject { |row| too_small?(row) }
+    @rows = @rows.reject { |row| row.total < Rails.configuration.minimum_granularity }
+
+    # Finally, sort them.
+    @rows.sort!
   end
 
   def aggregated_answers_present?(assessment, question)
@@ -112,24 +112,18 @@ class DemographicsData
   end
 
   # If any of the row's demographics meet one of these conditions we should ignore the whole row.
-  def in_ignore_list?(row)
-    keys = row.label_keys
-    labels = row.labels
-
-    # These demographic groups are ignored in results
+  def ignored?(row)
+    # These demographic groups are ignored in results.
     ignored_keys = ['disability_declared', 'identifies_disability_as', 'belief_in_equal_opportunities']
-    ignore_this_key = keys.any? { |key| ignored_keys.include?(key) }
-    return true if ignore_this_key
+    return true if (row.label_keys & ignored_keys).any?
 
-    # These labels are ignored in every demographic group
-    label_ignore_list = ['prefer_not_to_say', 'not_listed', 'other_other']
-    ignore_this_label = (labels & label_ignore_list).any?
-    return true if ignore_this_label
+    # These labels are ignored in every demographic group.
+    ignored_labels = ['prefer_not_to_say', 'not_listed', 'other_other']
+    return true if (row.labels & ignored_labels).any?
 
-    # These demographic groups ignore the option 'none'
-    key_demographic_list = ['sex', 'gender', 'sexuality']
-    ignore_this_keys_label = keys.any? { |key| key_demographic_list.include?(key) && row.get_label(key) == 'none' }
-    return true if ignore_this_keys_label
+    # These demographic groups ignore the label - 'none'.
+    ignore_none_label_for_these_keys = ['sex', 'gender', 'sexuality']
+    return true if row.label_keys.any? { |key| ignore_none_label_for_these_keys.include?(key) && row.get_label(key) == 'none' }
 
     false
   end
