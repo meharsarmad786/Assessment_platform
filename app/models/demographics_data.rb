@@ -78,7 +78,8 @@ class DemographicsData
     # matches the demographic data. This code removes those data points.
     @rows = all_rows.select do |row|
       includes_key = row.data.keys.any? { |key| DEMOGRAPHIC_NAMES.include?(key) }
-      includes_key && !ignored?(row)
+
+      includes_key && !ignored?(row) && valid_combination?(row, sanitized_filters)
     end
 
     # Calculate groupings if using V2 demographics unless there's more than 1 filter selected.
@@ -126,6 +127,19 @@ class DemographicsData
   end
 
   private
+
+  # If a demographic column has null values (e.g. single_parents)
+  # we need to remove rows that contain only 1 demographic type when we're filtering for a combination.
+  #
+  # e.g. (age + single_parents) grouping sets will return data for when age is *something* and single_parent is null.
+  # We can spot these rows because the row.label_keys will be ['age'] instead of ['age', 'single_parents'].
+  # We need to remove these results.
+  def valid_combination?(row, filters)
+    # this is not an issue unless we are filtering.
+    return true unless filters.present?
+
+    row.label_keys.length == filters.length
+  end
 
   def default_groupings
     demographics = EmployeeAssessment::ALL_DEMOGRAPHICS
