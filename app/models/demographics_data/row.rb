@@ -9,22 +9,60 @@ class DemographicsData
       @data = data
     end
 
+    # { 'age' => '20_39' }
     def as_demographic
       return @as_demographic if @as_demographic
 
       @as_demographic = @data.slice(*DEMOGRAPHIC_NAMES)
     end
 
-    # Function to return the label of a row.
-    def label
-      key_name = label_key
-      key = key_name.pluralize
-      demographic = EmployeeAssessment.send(key)
-      demographic.key(@data[key_name])
+    # A unique key we can use for each row in the views.
+    def id
+      arr = label_keys + labels
+      arr.join(',').parameterize
     end
 
-    def label_key
-      @data.keys.select { |key| DEMOGRAPHIC_NAMES.include?(key) }.first
+    # An array of all of the translated demographic labels.
+    def i18n_labels
+      all_labels = label_keys.map do |label_key|
+        key = label_key.pluralize # 'genders'
+        demographic_group = EmployeeAssessment.send(key) # {"man"=>0, "woman"=>1, "trans_man"=>2, "trans_woman"=>3, "non_binary"=>4, "prefer_not_to_say"=>5, "matches_assignment_at_birth"=>6, "none"=>8}
+        value = @data[label_key] # 0
+        demographic = demographic_group.key(value) # "man"
+        next unless demographic.present? # some enums were removed so some old data will not have a translation.
+
+        I18n.t("assessments.employee_results.demographics_breakdown.labels.#{label_key}.#{demographic}")
+      end
+      all_labels.compact
+    end
+
+    # A comma-separated string of the translated labels.
+    def i18n_label
+      i18n_labels.join(', ')
+    end
+
+    # An array of all of the labels before translation.
+    def labels
+      label_keys.map { |lk| get_label(lk) }
+    end
+
+    # A comma-separated string of the labels before translation.
+    def label
+      labels.join(', ')
+    end
+
+    # Takes a label_key e.g. 'gender'
+    # If the row contains data for that key it returns the raw label (before translation).
+    def get_label(label_key)
+      key = label_key.pluralize # 'genders'
+      demographic_group = EmployeeAssessment.send(key) # {"man"=>0, "woman"=>1, "trans_man"=>2, "trans_woman"=>3, "non_binary"=>4, "prefer_not_to_say"=>5, "matches_assignment_at_birth"=>6, "none"=>8}
+      value = @data[label_key] # 0
+      demographic_group.key(value) # "man"
+    end
+
+    # An array of all of the label keys e.g. ['gender', 'religion']
+    def label_keys
+      @data.keys.select { |key| DEMOGRAPHIC_NAMES.include?(key) }
     end
 
     def colour_bar_percentages
@@ -36,6 +74,10 @@ class DemographicsData
       })
     end
 
+    def total
+      @data['total']
+    end
+
     # For sorting
     def top_percentage
       @data['top_percentage']
@@ -43,10 +85,6 @@ class DemographicsData
 
     def percent_neutral
       @data['percent_neutral']
-    end
-
-    def total
-      @data['total']
     end
 
     private

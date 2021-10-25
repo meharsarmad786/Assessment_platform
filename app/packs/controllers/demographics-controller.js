@@ -33,7 +33,13 @@ export default class extends Controller {
   applyFilter(event) {
     const screenType = event.target.dataset.screenType;
     this.handleAllOption();
-    this.handleFilters(event); // TODO: multiple filters. For now restrict the filters to just one at a time.
+
+    // Need to keep mobile and desktop filters in sync to avoid bugs when re-rendering page after the request.
+    this.filterTargets.forEach((filter) => {
+      if (event.target.value === filter.value) {
+        filter.checked = event.target.checked;
+      }
+    });
 
     // find the currently selected filters.
     this.fetchDemographics(this.selectedFilters(), screenType);
@@ -53,22 +59,7 @@ export default class extends Controller {
     return selected;
   }
 
-  // Until multiple filters are working, uncheck all others.
-  handleFilters(e) {
-    if (this.filterTargets.length > 0 && this.selectedFilters().length > 0) {
-      this.filterTargets.forEach((filter) => {
-        if (e.target.value !== filter.value) {
-          filter.checked = false;
-        } else {
-          // for single assessment there are 2 sets of filters on the page,
-          // for mobile/desktop this keeps them in sync.
-          filter.checked = true;
-        }
-      });
-    }
-  }
-
-  // Keep the all option selected if there are no filters active.
+  // Keep the all option selected if there are no filters applied.
   handleAllOption() {
     this.allTargets.forEach(allFilter => { allFilter.checked = this.selectedFilters().length === 0; });
   }
