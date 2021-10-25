@@ -32,7 +32,7 @@ RSpec.describe DemographicsData::Row, type: :model do
 
     it 'can return a raw label' do
       expected_result = 'woman'
-      expect(subject.raw_label).to eq(expected_result)
+      expect(subject.label).to eq(expected_result)
     end
 
     it 'can return label_keys' do
@@ -78,7 +78,7 @@ RSpec.describe DemographicsData::Row, type: :model do
 
     it 'can return a raw label' do
       expected_result = 'woman, black_caribbean'
-      expect(subject.raw_label).to eq(expected_result)
+      expect(subject.label).to eq(expected_result)
     end
 
     it 'can return label_keys' do

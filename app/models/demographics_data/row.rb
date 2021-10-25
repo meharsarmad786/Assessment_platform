@@ -18,7 +18,7 @@ class DemographicsData
 
     # A unique key we can use for each row in the views.
     def id
-      arr = label_keys + raw_labels
+      arr = label_keys + labels
       arr.join(',').parameterize
     end
 
@@ -42,18 +42,18 @@ class DemographicsData
     end
 
     # An array of all of the labels before translation.
-    def raw_labels
-      label_keys.map { |lk| get_raw_label(lk) }
+    def labels
+      label_keys.map { |lk| get_label(lk) }
     end
 
     # A comma-separated string of the labels before translation.
-    def raw_label
-      raw_labels.join(', ')
+    def label
+      labels.join(', ')
     end
 
     # Takes a label_key e.g. 'gender'
     # If the row contains data for that key it returns the raw label (before translation).
-    def get_raw_label(label_key)
+    def get_label(label_key)
       key = label_key.pluralize # 'genders'
       demographic_group = EmployeeAssessment.send(key) # {"man"=>0, "woman"=>1, "trans_man"=>2, "trans_woman"=>3, "non_binary"=>4, "prefer_not_to_say"=>5, "matches_assignment_at_birth"=>6, "none"=>8}
       value = @data[label_key] # 0

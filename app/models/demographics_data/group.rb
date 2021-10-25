@@ -2,7 +2,7 @@ class DemographicsData
   # A Group behaves like a Row but represents several rows as one.
   class Group
     include ComparableDemographicDatum
-    attr_reader :raw_label, :raw_labels
+    attr_reader :label, :labels
 
     # Group configuration
     GROUPS = [
@@ -41,7 +41,7 @@ class DemographicsData
       GROUPS.map do |group_config|
         rows = data.select do |row|
           row.label_keys.any? do |label_key|
-            label_value = row.get_raw_label(label_key)
+            label_value = row.get_label(label_key)
             label_key == group_config[:demographic] && group_config[:contains].include?(label_value)
           end
         end
@@ -54,7 +54,7 @@ class DemographicsData
     end
 
     def as_demographic
-      { raw_label => 'group' }
+      { label => 'group' }
     end
 
     # A unique key we can use for each row in the views.
@@ -69,13 +69,13 @@ class DemographicsData
 
     # A comma-separated string of the translated labels.
     def i18n_label
-      I18n.t("assessments.employee_results.demographics_breakdown.labels.#{@label_key}.#{@raw_label}")
+      I18n.t("assessments.employee_results.demographics_breakdown.labels.#{@label_key}.#{@label}")
     end
 
     # Param is needed in a row but is unused here.
     # Returns the raw label (before translation).
-    def get_raw_label(_label_key)
-      @raw_label
+    def get_label(_label_key)
+      @label
     end
 
     # An array of all of the label keys e.g. ['parental_status']
@@ -114,9 +114,9 @@ class DemographicsData
     # You probably want #from_data
     def initialize(rows, group_config)
       @rows = rows
-      @raw_labels = group_config[:contains]
+      @labels = group_config[:contains]
       @label_key = group_config[:demographic]
-      @raw_label = group_config[:label]
+      @label = group_config[:label]
       @length = rows.length
     end
   end

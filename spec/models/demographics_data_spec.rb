@@ -66,10 +66,10 @@ RSpec.describe DemographicsData, type: :model do
 
     it 'can generate rows for every demographic' do
       demographics_data = DemographicsData.all(assessment, question)
-      raw_labels = [], i18n_label = []
-      demographics_data.each { |row| raw_labels.push(row.raw_label) && i18n_label.push(row.i18n_label) }
+      labels = [], i18n_label = []
+      demographics_data.each { |row| labels.push(row.label) && i18n_label.push(row.i18n_label) }
 
-      expect(raw_labels).to include(
+      expect(labels).to include(
         'heterosexual', 'man', '30_39', 'asian_or_asian_british', 'christian', 'marginalised',
         'never_lower', 'no', 'parent', 'parents_and_carers', 'lgbq', 'woman'
       )
@@ -105,7 +105,7 @@ RSpec.describe DemographicsData, type: :model do
       filter = [' or 1=1;', 'sex']
       demographics_data = DemographicsData.all(assessment, question, filter)
       # should not error & should ignore dodgy filter
-      expect(demographics_data.map(&:raw_label)).to include('man', 'woman')
+      expect(demographics_data.map(&:label)).to include('man', 'woman')
     end
   end
 
