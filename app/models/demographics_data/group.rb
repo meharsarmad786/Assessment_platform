@@ -57,23 +57,28 @@ class DemographicsData
       { raw_label => 'group' }
     end
 
+    # A unique key we can use for each row in the views.
     def id
       @rows.map(&:id)
     end
 
+    # An array of all of the translated demographic labels.
     def display_labels
       [display_label]
     end
 
+    # A comma-separated string of the translated labels.
     def display_label
       I18n.t("assessments.employee_results.demographics_breakdown.labels.#{@label_key}.#{@raw_label}")
     end
 
-    # param needed in row but not group
+    # Param is needed in a row but is unused here.
+    # Returns the raw label (before translation).
     def get_raw_label(_label_key)
       @raw_label
     end
 
+    # An array of all of the label keys e.g. ['parental_status']
     def label_keys
       [@label_key]
     end
