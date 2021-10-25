@@ -23,7 +23,8 @@ module Assessments
 
         resource_type = @organisation.school? ? 'Education' : 'Business'
         @resources = Resource.all(resource_type).for_question(@question)
-        @demographic_data = DemographicsData.all(@assessment, @question)
+        @location = Location.find(params[:location]) if params[:location].present?
+        @demographic_data = DemographicsData.all(@assessment, @question, @location)
         @top_3_bottom_3_enabled = @demographic_data.count >= 6
 
         if @question.likert? || @question.likert_na?

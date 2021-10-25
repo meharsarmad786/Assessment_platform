@@ -13,8 +13,9 @@ class AggregatedAnswer < ApplicationRecord
       .flatten
   end
 
-  def self.comments_for(question)
-    where(question: question)
-      .comments
+  def self.comments_for(question, location)
+    agg_answers = where(question: question)
+    agg_answers = where(location: location) if location.present?
+    agg_answers.comments
   end
 end

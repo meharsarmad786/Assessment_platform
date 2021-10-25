@@ -11,8 +11,8 @@ class DemographicsData
   attr_reader :rows, :assessment
 
   # Intializes an instance of DemographicsData and returns the rows.
-  def self.all(assessment, question, filters = [])
-    new(assessment, question, filters)
+  def self.all(assessment, question, location, filters = [])
+    new(assessment, question, location, filters)
   end
 
   # Pass a demographic object, which you can get from another row by calling
@@ -29,7 +29,7 @@ class DemographicsData
   # NOTE: You probably want DemographicsData.all().
   # Builds an instance of DemographicsData by fetching and filtering all the
   # demographic data for an assessment and question.
-  def initialize(assessment, question, filters)
+  def initialize(assessment, question, location, filters)
     sanitized_filters = filters & EmployeeAssessment::ALL_DEMOGRAPHICS.map(&:to_s)
 
     @rows = []
@@ -37,6 +37,7 @@ class DemographicsData
     @question = question
     demographics = sanitized_filters.present? ? sanitized_filters : EmployeeAssessment::ALL_DEMOGRAPHICS
     grouping_sets = sanitized_filters.present? ? filtered_groupings(demographics) : default_groupings
+    location_sql_string = location.present? ? "AND location_id = #{location.id}" : ''
 
     return self unless aggregated_answers_present?(assessment, question)
     query = <<-SQL.squish
@@ -58,6 +59,7 @@ class DemographicsData
         JOIN questions q ON aggregated_answers.question_id = q.id
           WHERE question_id = #{question.id}
           AND assessment_id = #{assessment.id}
+          #{location_sql_string}
         GROUP BY
         GROUPING SETS (#{grouping_sets}))
         SELECT *,

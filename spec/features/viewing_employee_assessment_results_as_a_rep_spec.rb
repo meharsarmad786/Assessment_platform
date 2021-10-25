@@ -27,6 +27,9 @@ RSpec.describe 'Viewing employee results', type: :feature do
   let!(:tick_answer_1) { create :answer, :tick }
   let!(:tick_answer_2) { create :answer, :tick, question: tick_answer_1.question }
 
+  let!(:comment_1) { "Comments for #{location_1.name}" }
+  let!(:comment_2) { "Comments for #{location_2.name}" }
+
   before do
     # The user must be the organisation owner for that assessment.
     assessment.update!(organisation: organisation)
@@ -65,6 +68,9 @@ RSpec.describe 'Viewing employee results', type: :feature do
     )
     tick_answer_2.update!(submission: likert_answer_2.submission)
 
+    likert_answer_1.update!(comment: comment_1)
+    likert_answer_2.update!(comment: comment_2)
+
     sign_in_and_otp user
     visit '/'
     close_assessment!
@@ -74,7 +80,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
   context 'as a rep' do
     before do
-      Capybara.current_session.current_window.resize_to(1440, 900)
+      page.current_window.resize_to 1_920, 1200
       sign_in rep.reload
       visit '/'
       click_link(title: 'View full employee results')
@@ -95,6 +101,24 @@ RSpec.describe 'Viewing employee results', type: :feature do
       within "#test-question-#{likert_answer_2.question.id}" do
         expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-0-0')
       end
+
+      # Check that the results per demographic match too
+      find("#expand-#{likert_answer_2.question.id}").click
+      # Wait for it to load
+      expect(page).to_not have_text 'Loading...'
+
+      # Expect the demographic results to scoped to location
+      within "#test-question-#{likert_answer_2.question.id}-demodata" do
+        expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-0-0')
+      end
+
+      # Comments are scoped to location
+      find('.text-center', text: 'Employee comments (1)').click
+      expect(page).to have_content(comment_1)
+      expect(page).to_not have_content(comment_2)
+
+      # Close the lickert section
+      find("#expand-section-#{likert_answer_2.question.section.number}-question-scores").click
 
       # Check that the question results match as well
       find("#expand-section-#{tick_answer_2.question.section.number}-question-scores").click
@@ -121,6 +145,24 @@ RSpec.describe 'Viewing employee results', type: :feature do
       within "#test-question-#{likert_answer_2.question.id}" do
         expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-100-100')
       end
+
+      # Check that the results per demographic match too
+      find("#expand-#{likert_answer_2.question.id}").click
+      # Wait for it to load
+      expect(page).to_not have_text 'Loading...'
+
+      # Expect the demographic results to scoped to location
+      within "#test-question-#{likert_answer_2.question.id}-demodata" do
+        expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-100-100')
+      end
+
+      # Comments are scoped to location
+      find('.text-center', text: 'Employee comments (1)').click
+      expect(page).to have_content(comment_2)
+      expect(page).to_not have_content(comment_1)
+
+      # Close the lickert section
+      find("#expand-section-#{likert_answer_2.question.section.number}-question-scores").click
 
       # Check that the question results match as well
       find("#expand-section-#{tick_answer_2.question.section.number}-question-scores").click
