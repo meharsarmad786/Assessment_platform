@@ -30,8 +30,7 @@ class DemographicsData
   # Builds an instance of DemographicsData by fetching and filtering all the
   # demographic data for an assessment and question.
   def initialize(assessment, question, filters)
-    sanitized_filters = filters & EmployeeAssessment::ALL_DEMOGRAPHICS.map(&:to_s)
-
+    sanitized_filters = (filters & EmployeeAssessment::ALL_DEMOGRAPHICS.map(&:to_s)) || []
     @rows = []
     @assessment = assessment
     @question = question
@@ -82,14 +81,12 @@ class DemographicsData
       includes_key && !ignored?(row)
     end
 
-    # We don't want to create groups if there is more than 1 filter selected. Groups can't really handle this yet.
-    unless sanitized_filters.present? && sanitized_filters.length > 1
-      if assessment.employee_survey.v2_demographics?
-        # Calculate groupings if using V2 demographics
-        groups = Group.from_data @rows
-        # And place them in @rows.
-        @rows = (@rows + groups)
-      end
+    # Calculate groupings if using V2 demographics unless there's more than 1 filter selected.
+    # Groups can't handle being combined with other demographics yet.
+    if assessment.employee_survey.v2_demographics? && sanitized_filters.length <= 1
+      groups = Group.from_data @rows
+      # And place them in @rows.
+      @rows = (@rows + groups)
     end
 
     # Now, filter out any that are too small, do this after putting
