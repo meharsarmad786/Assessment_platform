@@ -120,10 +120,10 @@ en:
             carer: Carers
             guardian: Guardians
             none: Not parents
-            parent_or_guardian: Parents or guardians
+            parent_or_guardian: Parents / guardians
             other: Other
             # Group
-            parents_and_carers: Parents and carers
+            parents_and_carers: Parents, guardians and carers
           disability:
             'yes': Disabled
             'no': Not disabled nor add. needs
