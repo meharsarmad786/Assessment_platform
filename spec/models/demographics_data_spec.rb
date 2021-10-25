@@ -75,7 +75,7 @@ RSpec.describe DemographicsData, type: :model do
       )
       expect(display_label).to include(
         'Heterosexual', 'Men', '30 - 39', 'All racially marginalised groups', 'Asian', 'Christian',
-        'Not disabled nor add. needs', 'Not low SES', 'Parents', 'Parents and carers', 'LGBQ+', 'Women'
+        'Not disabled nor add. needs', 'Not low SES', 'Parents', 'Parents, guardians and carers', 'LGBQ+', 'Women'
       )
     end
 
