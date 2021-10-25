@@ -1,0 +1,79 @@
+# Used to represent comparing two employee assessments
+class ComparisonQuery
+  class Comparison
+    attr_reader :organisation, :filters, :location, :department, :assessment
+
+    def initialize(organisation, filters = {})
+      @organisation = organisation
+      @filters = filters
+
+      @location = filters[:location]
+      @department = filters[:department]
+      @assessment = filters[:assessment]
+    end
+
+    def aggregated_answers
+      @aggregated_answers ||= AggregatedAnswer.where(@filters)
+    end
+
+    def data_for_section(section)
+      # Is this section part of the assessment?
+      if assessment.employee_survey.sections.find_by(id: section.id)
+        # Get all aggregated answers for questions in that section
+        aggregated_answers
+          .joins(:question)
+          .where(questions: { section_id: section.id })
+      else
+        # Map over old questions; we're being asked for data from
+        # a section in a new survey type than ours
+        aggregated_answers
+          .joins(:question)
+          .where(question_id: section.questions.pluck(:old_question_id))
+      end
+    end
+
+    def data_for_question(question)
+      # As above; is this question part of our assessment?
+      if assessment.employee_survey.questions.find_by(id: question.id)
+        # Get 'em!
+        #
+        # You need the join because ColourBar expects it and we're hackin' it
+        # right now.
+        aggregated_answers.joins(:question).where(question: question)
+      else
+        # Old question
+        aggregated_answers.joins(:question).where(question_id: question.old_question_id)
+      end
+    end
+
+    # Returns the label for this comparison.
+    def label
+      return @label if @label
+
+      elements = []
+      elements << department.name if department
+      elements << location.name if location
+      elements << assessment.created_at.year if assessment
+
+      @label = elements.join(', ')
+    end
+
+    def responded?
+      assessment.employee_assessments.any?
+    end
+
+    def as_demographic_data_for(question)
+      # is the question part of our assessment? If not, assume we want old
+      # question.
+      question = question.old_question unless assessment.employee_survey.questions.where(id: question.id).exists?
+      DemographicsData.all(assessment: assessment, question: question)
+    end
+  end
+
+  # Comparisons should be an array of {location, department, assessment}
+  #
+  # This is a bit overly abstracted but will probably be useful
+  def self.for(organisation, comparisons)
+    comparisons.map { |comparison| Comparison.new organisation, comparison }
+  end
+end
