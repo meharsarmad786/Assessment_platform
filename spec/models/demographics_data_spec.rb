@@ -74,7 +74,7 @@ RSpec.describe DemographicsData, type: :model do
 
     it 'can generate rows for one filter' do
       filter = ['sex']
-      demographics_data = DemographicsData.all(assessment, question, filter)
+      demographics_data = DemographicsData.all(assessment, question, filters: filter)
       expect(demographics_data.map(&:label)).to include('man', 'woman')
       expect(demographics_data.map(&:label)).not_to include(
         'heterosexual', '30_39', 'asian_or_asian_british', 'christian',
@@ -85,7 +85,7 @@ RSpec.describe DemographicsData, type: :model do
 
     it 'can sanitize filters' do
       filter = [' or 1=1;', 'sex']
-      demographics_data = DemographicsData.all(assessment, question, filter)
+      demographics_data = DemographicsData.all(assessment, question, filters: filter)
       # should not error & ignore dodgy filter
       expect(demographics_data.map(&:label)).to include('man', 'woman')
     end

@@ -6,7 +6,7 @@
       %h2.hidden.lg:block.text-xl.font-semibold.mt-4.mb-8
         Question results breakdown
       -# And the results are nested _again_, but only on desktop
-      %div{ data: { controller: 'demographics', demographics: { 'active-assessment-year' => { value: @assessment.created_at.year }, assessment: { value: @assessment.id }, comparison: { value: 'comparison' }, url: { value: assessment_comparisons_question_filter_demographics_path(@assessment, @question) } } } }
+      %div{ data: { controller: 'demographics', demographics: { 'active-assessment-year' => { value: @assessment.created_at.year }, assessment: { value: @assessment.id }, comparison: { value: 'comparison' }, url: { value: assessment_comparisons_question_filter_demographics_url(@assessment, @question) } } } }
         = render 'demographics_data_comparison',
           all_tab: 'false',
           active_year: @assessment.created_at.year,
@@ -14,7 +14,7 @@
           screen_type: 'desktop',
           selected_filters: @filters || [],
           labels: [@comparison_assessment.created_at.year, @assessment.created_at.year],
-          sets: [DemographicsData.all(@comparison_assessment, @question.old_question, @filters), DemographicsData.all(@assessment, @question, @filters)]
+          sets: [DemographicsData.all(@comparison_assessment, @question.old_question, filters: @filters), DemographicsData.all(@assessment, @question, filters: @filters)]
 
     - if @recommendations.any?
       = render 'assessments/employee_results/recommendations', recommendations: @recommendations

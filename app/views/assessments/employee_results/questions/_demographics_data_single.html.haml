@@ -20,9 +20,9 @@
           = render 'assessments/shared/results/demographics/single_assessment',
             assessment: @assessment,
             question: @question,
-            demographics: DemographicsData.all(@assessment, @question, @location, @filters)
+            demographics: DemographicsData.all(@assessment, @question, location: @location, filters: @filters)
         .hidden{ "data-tabs-target" => "panel" }
-          = render 'assessments/shared/results/all_demographics', question: @question, demographics: DemographicsData.all(@assessment, @question, @location, @filters)
+          = render 'assessments/shared/results/all_demographics', question: @question, demographics: DemographicsData.all(@assessment, @question, location: @location, filters: @filters)
     - else
       .flex.flex-col{"data-controller" => "tabs", "data-tabs-active-tab" => "border-b-2 border-grey-cta text-grey-cta font-semibold pb-3"}
         .border-b.border-grey-5
@@ -30,7 +30,7 @@
             %li.cursor-pointer.p-2.flex.justify-center.test-all-demographics-tab-link{ class: 'w-1/2', data: { action: 'click->tabs#change', tabs: { target: 'tab' } } }
               %a.text-center{ label: @assessment.created_at.year } All demographics
         .hidden{ "data-tabs-target" => "panel" }
-          = render 'assessments/shared/results/all_demographics', question: @question, demographics: DemographicsData.all(@assessment, @question, @location, @filters)
+          = render 'assessments/shared/results/all_demographics', question: @question, demographics: DemographicsData.all(@assessment, @question, location: @location, filters: @filters)
 
   - else
     .py-5.space-y-2
@@ -53,10 +53,10 @@
           = render 'assessments/shared/results/demographics/single_assessment',
             assessment: @assessment,
             question: @question,
-            demographics: DemographicsData.all(@assessment, @question, @location, @filters)
+            demographics: DemographicsData.all(@assessment, @question, location: @location, filters: @filters)
 
         .hidden.fade-in{ "data-tabs-target" => "panel" }
-          = render 'assessments/shared/results/all_demographics', question: @question, demographics: DemographicsData.all(@assessment, @question, @location, @filters)
+          = render 'assessments/shared/results/all_demographics', question: @question, demographics: DemographicsData.all(@assessment, @question, location: @location, filters: @filters)
     - else
       .flex.flex-col{"data-controller" => "tabs", "data-tabs-active-tab" => "border-b-2 border-grey-cta text-grey-cta font-semibold pb-3"}
         .border-b.border-grey-5
@@ -64,4 +64,4 @@
             %li.cursor-pointer.p-2.flex.justify-center.test-all-demographics-tab-link{ class: 'w-1/2', data: { action: 'click->tabs#change', tabs: { target: 'tab' } } }
               %a.text-center{ label: @assessment.created_at.year } All demographics
         .hidden.fade-in{ "data-tabs-target" => "panel" }
-          = render 'assessments/shared/results/all_demographics', question: @question, demographics: DemographicsData.all(@assessment, @question, @location, @filters)
+          = render 'assessments/shared/results/all_demographics', question: @question, demographics: DemographicsData.all(@assessment, @question, location: @location, filters: @filters)

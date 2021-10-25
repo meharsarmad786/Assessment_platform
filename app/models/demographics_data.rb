@@ -11,8 +11,9 @@ class DemographicsData
   attr_reader :rows, :assessment
 
   # Intializes an instance of DemographicsData and returns the rows.
-  def self.all(assessment, question, location, filters = [])
-    new(assessment, question, location, filters)
+  def self.all(assessment, question, options = {})
+    filters = options[:filters] || []
+    new(assessment, question, options[:location], filters)
   end
 
   # Pass a demographic object, which you can get from another row by calling

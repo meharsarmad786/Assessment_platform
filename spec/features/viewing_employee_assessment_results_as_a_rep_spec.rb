@@ -224,7 +224,6 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
 
       # Close the lickert section
       find("#expand-section-#{likert_answer_2.question.section.number}-question-scores").click
-      sleep
 
       # Change location
       click_button location_1.name

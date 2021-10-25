@@ -38,7 +38,7 @@ class Assessments::EmployeeResultsController < ApplicationController
     @aggregated_answers = AggregatedAnswer.where assessment_id: @assessment.id
     # Pick a random question
     question = @aggregated_answers.limit(1).first.question
-    @demographic_data = DemographicsData.all(@assessment, question, @location)
+    @demographic_data = DemographicsData.all(@assessment, question, location: @location)
     @top_3_bottom_3_enabled = @demographic_data.count >= 6
 
     # Fetch the sections for the assessment

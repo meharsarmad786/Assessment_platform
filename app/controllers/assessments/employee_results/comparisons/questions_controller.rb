@@ -46,12 +46,12 @@ module Assessments
                 # set comparison_assessment to last years assessment
                 @comparison_assessment = @organisation.assessments.where('extract(year from created_at) = ?', year_of_assessment - 1).first
                 @labels = [@comparison_assessment.created_at.year, @assessment.created_at.year]
-                @sets = [DemographicsData.all(@comparison_assessment, @question.old_question, @filters), @demographics_data]
+                @sets = [DemographicsData.all(@comparison_assessment, @question.old_question, filters: @filters), @demographics_data]
               elsif year_of_assessment == current_year - 1
                 # set comparison_assessment to the following years assessment
                 @comparison_assessment = @organisation.assessments.where('extract(year from created_at) = ?', year_of_assessment + 1).first
                 @labels = [@assessment.created_at.year, @comparison_assessment.created_at.year]
-                @sets = [DemographicsData.all(@assessment, @question.old_question, @filters), DemographicsData.all(@comparison_assessment, @question, @filters)]
+                @sets = [DemographicsData.all(@assessment, @question.old_question, filters: @filters), DemographicsData.all(@comparison_assessment, @question, filters: @filters)]
               else
                 raise
               end
@@ -85,7 +85,7 @@ module Assessments
 
         def find_demographics_data!
           @filters = params[:filters].present? ? params[:filters].split(',').uniq : []
-          @demographics_data = DemographicsData.all(@assessment, @question, @filters)
+          @demographics_data = DemographicsData.all(@assessment, @question, filters: @filters)
         end
       end
     end
