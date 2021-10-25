@@ -70,43 +70,37 @@ class DemographicsData
         FROM absolute_values
     SQL
 
-    begin
-      # This query has potential to take too long with multiple possible demographic combinations.
-      # We want to rollbar if this is happening and we can limit the number of filters that can be applied at once.
-      Timeout.timeout(10) do
-        all_rows = ActiveRecord::Base.connection.exec_query(query)
-          .map { |r| Row.new(r.compact_blank) }
+    # This query has potential to take too long with multiple possible demographic combinations.
+    # We want to rollbar if this is happening and we can limit the number of filters that can be applied at once.
+    all_rows = ActiveRecord::Base.connection.exec_query(query)
+      .map { |r| Row.new(r.compact_blank) }
 
-        # A side effect of grouping sets is that we end up with some data values where there is no key that
-        # matches the demographic data. This code removes those data points.
-        @rows = all_rows.select do |row|
-          includes_key = row.data.keys.any? { |key| DEMOGRAPHIC_NAMES.include?(key) }
-          includes_key && !in_ignore_list?(row)
-        end
-
-        # We don't want to create groups if there is more than 1 filter selected. Groups can't really handle this yet.
-        unless sanitized_filters.present? && sanitized_filters.length > 1
-          if assessment.employee_survey.v2_demographics?
-            # Calculate groupings if using V2 demographics
-            groups = Group.from_data @rows
-            # And place them in @rows.
-            @rows = (@rows + groups)
-          end
-        end
-
-        # Now sort them
-        @rows.sort!
-
-        # Now finally filter out any that are too small, do this after putting
-        # them all together for two reasons:
-        #
-        # 1. Groups can be composed of smaller demographics
-        # 2. Groups smaller than 6 still need to be removed
-        @rows = @rows.reject { |row| too_small?(row) }
-      end
-    rescue Timeout::Error => e
-      Rollbar.error e, message: 'Error: Creating demographic data took too long.'
+    # A side effect of grouping sets is that we end up with some data values where there is no key that
+    # matches the demographic data. This code removes those data points.
+    @rows = all_rows.select do |row|
+      includes_key = row.data.keys.any? { |key| DEMOGRAPHIC_NAMES.include?(key) }
+      includes_key && !in_ignore_list?(row)
     end
+
+    # We don't want to create groups if there is more than 1 filter selected. Groups can't really handle this yet.
+    unless sanitized_filters.present? && sanitized_filters.length > 1
+      if assessment.employee_survey.v2_demographics?
+        # Calculate groupings if using V2 demographics
+        groups = Group.from_data @rows
+        # And place them in @rows.
+        @rows = (@rows + groups)
+      end
+    end
+
+    # Now sort them
+    @rows.sort!
+
+    # Now finally filter out any that are too small, do this after putting
+    # them all together for two reasons:
+    #
+    # 1. Groups can be composed of smaller demographics
+    # 2. Groups smaller than 6 still need to be removed
+    @rows = @rows.reject { |row| too_small?(row) }
   end
 
   def aggregated_answers_present?(assessment, question)
