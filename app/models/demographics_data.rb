@@ -70,7 +70,7 @@ class DemographicsData
     SQL
 
     # This query has potential to take too long with multiple possible demographic combinations.
-    # We want to rollbar if this is happening and we can limit the number of filters that can be applied at once.
+    # If we notice issues we can limit the number of filters that can be applied at once.
     all_rows = ActiveRecord::Base.connection.exec_query(query)
       .map { |r| Row.new(r.compact_blank) }
 
