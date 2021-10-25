@@ -13,8 +13,8 @@
           comparison_type: 'comparison',
           screen_type: 'desktop',
           selected_filters: @filters || [],
-          labels: [@comparison_assessment.created_at.year, @assessment.created_at.year],
-          sets: [DemographicsData.all(@comparison_assessment, @question.old_question, @filters), DemographicsData.all(@assessment, @question, @filters)]
+          labels: @comparisons.map(&:label),
+          sets: @comparisons.map { |comparison| comparison.as_demographic_data_for(@question, @filters) }
 
     - if @recommendations.any?
       = render 'assessments/employee_results/recommendations', recommendations: @recommendations

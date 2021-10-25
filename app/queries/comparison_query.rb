@@ -62,11 +62,11 @@ class ComparisonQuery
       assessment.employee_assessments.any?
     end
 
-    def as_demographic_data_for(question)
+    def as_demographic_data_for(question, demographic_filters = [])
       # is the question part of our assessment? If not, assume we want old
       # question.
       question = question.old_question unless assessment.employee_survey.questions.where(id: question.id).exists?
-      DemographicsData.all(assessment: assessment, question: question)
+      DemographicsData.all(assessment, question, demographic_filters)
     end
   end
 

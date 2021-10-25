@@ -36,42 +36,24 @@ module Assessments
         # PATCH /assessments/:assessment_id/employee_results/comparisons/questions/:question_id/filter_demographics
         def filter_demographics
           @top_3_bottom_3_enabled = @demographics_data.count >= 6
-          current_year = Date.today.year
           year_of_assessment = params[:assessment_year].to_i
-          @assessment = @organisation.assessments.where('extract(year from created_at) = ?', year_of_assessment).first # should only be one per year
 
           begin
-            if @comparison && @question.old_question.present?
-              if year_of_assessment == current_year
-                # set comparison_assessment to last years assessment
-                @comparison_assessment = @organisation.assessments.where('extract(year from created_at) = ?', year_of_assessment - 1).first
-                @labels = [@comparison_assessment.created_at.year, @assessment.created_at.year]
-                @sets = [DemographicsData.all(@comparison_assessment, @question.old_question, @filters), @demographics_data]
-              elsif year_of_assessment == current_year - 1
-                # set comparison_assessment to the following years assessment
-                @comparison_assessment = @organisation.assessments.where('extract(year from created_at) = ?', year_of_assessment + 1).first
-                @labels = [@assessment.created_at.year, @comparison_assessment.created_at.year]
-                @sets = [DemographicsData.all(@assessment, @question.old_question, @filters), DemographicsData.all(@comparison_assessment, @question, @filters)]
-              else
-                raise
-              end
+            @labels = @comparisons.map(&:label)
+            @sets = @comparisons.map { |comparison| comparison.as_demographic_data_for(@question, @filters) }
+            @anchor_set = @sets.find { |set| set.assessment == @assessment }
 
-              @anchor_set = @sets.find { |set| set.assessment == @assessment }
-
-              render partial: 'demographics_data_comparison', locals: {
-                all_tab: params[:all_tab],
-                active_year: year_of_assessment,
-                comparison_type: 'comparison',
-                screen_type: 'desktop',
-                selected_filters: @filters,
-                labels: @labels,
-                sets: @sets
-              }
-            else
-              render json: 'Something went wrong.', status: :internal_server_error
-            end
-          rescue ActionView::Template::Error
-            render json: 'Something went wrong.', status: :internal_server_error
+            render partial: 'demographics_data_comparison', locals: {
+              all_tab: params[:all_tab],
+              active_year: year_of_assessment,
+              comparison_type: 'comparison',
+              screen_type: 'desktop',
+              selected_filters: @filters,
+              labels: @labels,
+              sets: @sets
+            }
+          rescue ActionView::Template::Error => e
+            render json: e, status: :internal_server_error
           end
         end
 
