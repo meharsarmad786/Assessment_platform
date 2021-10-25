@@ -6,7 +6,7 @@
         'active-assessment-year' => { value: @assessment.created_at.year },
         assessment: { value: @assessment.id },
         comparison: { value: 'single' },
-        url: { value: assessment_question_filter_demographics_path(@assessment, @question) }
+        url: { value: assessment_question_filter_demographics_url(@assessment, @question, location: @location) }
       }
     }
   }

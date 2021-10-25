@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe 'Viewing employee results', type: :feature do
+RSpec.describe 'Viewing employee results', type: :feature, js: true do
   # Create an answer to a self-assessment so we can progress the assessment
   # through all the stages.
   let!(:answer) { create :answer, :progress }
@@ -71,6 +71,22 @@ RSpec.describe 'Viewing employee results', type: :feature do
     likert_answer_1.update!(comment: comment_1)
     likert_answer_2.update!(comment: comment_2)
 
+    # add demographic data to reponses
+    demographic_data_1 = {
+      gender: :woman,
+      ethnic_group: :white_british,
+      sexuality: :heterosexual,
+    }
+    likert_answer_1.submission.result.update(demographic_data_1)
+    tick_answer_1.submission.result.update(demographic_data_1)
+    demographic_data_2 = {
+      gender: :man,
+      ethnic_group: :white_irish,
+      sexuality: :lgbq,
+    }
+    likert_answer_2.submission.result.update(demographic_data_2)
+    tick_answer_2.submission.result.update(demographic_data_2)
+
     sign_in_and_otp user
     visit '/'
     close_assessment!
@@ -86,7 +102,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
       click_link(title: 'View full employee results')
     end
 
-    it 'only shows one locations results', js: true do
+    it 'only shows one locations results' do
       expect(page).to have_content location_1.name
 
       within "#bar-section-#{likert_answer_2.question.section.id}" do
@@ -171,6 +187,79 @@ RSpec.describe 'Viewing employee results', type: :feature do
       find("#test-question-#{tick_answer_2.question.id}").click
       within "#test-question-#{tick_answer_2.question.id}-option-0" do
         expect(page).to have_css('span', text: '100')
+      end
+    end
+
+    it 'filtered results are scoped to the correct location' do
+      # Open the section
+      find("#expand-section-#{likert_answer_2.question.section.number}-question-scores").click
+      # Wait for it to load
+      expect(page).to_not have_text 'Fetching results'
+
+      # Open the questions
+      find("#expand-#{likert_answer_2.question.id}").click
+      # Wait for it to load
+      expect(page).to_not have_text 'Loading...'
+
+      # Expect the demographic results to scoped to location
+      within "#test-question-#{likert_answer_2.question.id}-demodata" do
+        # Check the gender filter
+        find('label', text: 'Gender').click
+        expect(page).to have_content('Woman')
+        expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-0-0')
+        expect(page).not_to have_content('Man')
+
+        # Check the sex filter
+        find('label', text: 'Race / Ethnicity').click
+        expect(page).to have_content('White British')
+        expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-0-0')
+        expect(page).not_to have_content('White Irish')
+
+        # Check the sex filter
+        find('label', text: 'Sexuality').click
+        expect(page).to have_content('Heterosexual')
+        expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-0-0')
+        expect(page).not_to have_content('LGBQ+')
+      end
+
+      # Close the lickert section
+      find("#expand-section-#{likert_answer_2.question.section.number}-question-scores").click
+      sleep
+
+      # Change location
+      click_button location_1.name
+      click_link location_2.name
+      expect(page).to_not have_text location_1.name
+
+      # Open the section
+      find("#expand-section-#{likert_answer_2.question.section.number}-question-scores").click
+      # Wait for it to load
+      expect(page).to_not have_text 'Fetching results'
+
+      # Open the questions
+      find("#expand-#{likert_answer_2.question.id}").click
+      # Wait for it to load
+      expect(page).to_not have_text 'Loading...'
+
+      # Expect the demographic results to scoped to location
+      within "#test-question-#{likert_answer_2.question.id}-demodata" do
+        # Check the gender filter
+        find('label', text: 'Gender').click
+        expect(page).to have_content('Man')
+        expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-100-100')
+        expect(page).not_to have_content('Woman')
+
+        # Check the sex filter
+        find('label', text: 'Race / Ethnicity').click
+        expect(page).to have_content('White Irish')
+        expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-100-100')
+        expect(page).not_to have_content('White British')
+
+        # Check the sex filter
+        find('label', text: 'Sexuality').click
+        expect(page).to have_content('LGBQ+')
+        expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-100-100')
+        expect(page).not_to have_content('Heterosexual')
       end
     end
   end

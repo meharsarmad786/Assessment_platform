@@ -11,7 +11,14 @@ export default class extends Controller {
   }
 
   fetchDemographics(filters, screenType) {
-    fetch(`${this.urlValue}?filters=${filters}&assessment_year=${this.activeAssessmentYear}&screen_type=${screenType}&all_tab=${this.isAllTab}`, {
+    const url = new URL(this.urlValue);
+
+    url.searchParams.append("filters", filters);
+    url.searchParams.append("assessment_year", this.activeAssessmentYear);
+    url.searchParams.append("screen_type", screenType);
+    url.searchParams.append("all_tab", this.isAllTab);
+
+    fetch(url, {
       method: 'GET',
       headers: {
         'Content-Type': 'text/html',

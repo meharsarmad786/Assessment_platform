@@ -43,7 +43,8 @@ module Assessments
         @section = @question.section
         @aggregated_answers = AggregatedAnswer.where(assessment: @assessment, question: @section.questions)
         @filters = params[:filters].present? ? params[:filters].split(',').uniq : []
-        @demographics_data = DemographicsData.all(@assessment, @question, @filters)
+        @location = Location.find(params[:location]) if params[:location].present?
+        @demographics_data = DemographicsData.all(@assessment, @question, @location, @filters)
         @top_3_bottom_3_enabled = @demographics_data.count >= 6
 
         begin
