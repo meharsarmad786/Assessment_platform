@@ -207,7 +207,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
         find('label', text: 'Gender').click
         expect(page).to have_content('Woman')
         expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-0-0')
-        expect(page).not_to have_content('Man')
+        expect(page).not_to have_content('Men')
 
         # Check the sex filter
         find('label', text: 'Race / Ethnicity').click
@@ -216,7 +216,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
         expect(page).not_to have_content('White Irish')
 
         # Check the sex filter
-        find('label', text: 'Sexuality').click
+        find('label', text: 'Orientation').click
         expect(page).to have_content('Heterosexual')
         expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-0-0')
         expect(page).not_to have_content('LGBQ+')
@@ -244,7 +244,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
       within "#test-question-#{likert_answer_2.question.id}-demodata" do
         # Check the gender filter
         find('label', text: 'Gender').click
-        expect(page).to have_content('Man')
+        expect(page).to have_content('Men')
         expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-100-100')
         expect(page).not_to have_content('Woman')
 
@@ -255,7 +255,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
         expect(page).not_to have_content('White British')
 
         # Check the sex filter
-        find('label', text: 'Sexuality').click
+        find('label', text: 'Orientation').click
         expect(page).to have_content('LGBQ+')
         expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-100-100')
         expect(page).not_to have_content('Heterosexual')
