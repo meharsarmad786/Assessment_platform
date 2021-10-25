@@ -23,7 +23,7 @@ class DemographicsData
     end
 
     # An array of all of the translated demographic labels.
-    def display_labels
+    def i18n_labels
       all_labels = label_keys.map do |label_key|
         key = label_key.pluralize # 'genders'
         demographic_group = EmployeeAssessment.send(key) # {"man"=>0, "woman"=>1, "trans_man"=>2, "trans_woman"=>3, "non_binary"=>4, "prefer_not_to_say"=>5, "matches_assignment_at_birth"=>6, "none"=>8}
@@ -37,8 +37,8 @@ class DemographicsData
     end
 
     # A comma-separated string of the translated labels.
-    def display_label
-      display_labels.join(', ')
+    def i18n_label
+      i18n_labels.join(', ')
     end
 
     # An array of all of the labels before translation.

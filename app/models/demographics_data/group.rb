@@ -63,12 +63,12 @@ class DemographicsData
     end
 
     # An array of all of the translated demographic labels.
-    def display_labels
-      [display_label]
+    def i18n_labels
+      [i18n_label]
     end
 
     # A comma-separated string of the translated labels.
-    def display_label
+    def i18n_label
       I18n.t("assessments.employee_results.demographics_breakdown.labels.#{@label_key}.#{@raw_label}")
     end
 

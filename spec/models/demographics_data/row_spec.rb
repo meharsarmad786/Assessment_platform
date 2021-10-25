@@ -27,7 +27,7 @@ RSpec.describe DemographicsData::Row, type: :model do
 
     it 'can return a display label' do
       expected_result = 'Women'
-      expect(subject.display_label).to eq(expected_result)
+      expect(subject.i18n_label).to eq(expected_result)
     end
 
     it 'can return a raw label' do
@@ -73,7 +73,7 @@ RSpec.describe DemographicsData::Row, type: :model do
 
     it 'can return a display label' do
       expected_result = 'Women, Black Carribean'
-      expect(subject.display_label).to eq(expected_result)
+      expect(subject.i18n_label).to eq(expected_result)
     end
 
     it 'can return a raw label' do

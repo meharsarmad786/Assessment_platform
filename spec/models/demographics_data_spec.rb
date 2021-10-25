@@ -66,14 +66,14 @@ RSpec.describe DemographicsData, type: :model do
 
     it 'can generate rows for every demographic' do
       demographics_data = DemographicsData.all(assessment, question)
-      raw_labels = [], display_label = []
-      demographics_data.each { |row| raw_labels.push(row.raw_label) && display_label.push(row.display_label) }
+      raw_labels = [], i18n_label = []
+      demographics_data.each { |row| raw_labels.push(row.raw_label) && i18n_label.push(row.i18n_label) }
 
       expect(raw_labels).to include(
         'heterosexual', 'man', '30_39', 'asian_or_asian_british', 'christian', 'marginalised',
         'never_lower', 'no', 'parent', 'parents_and_carers', 'lgbq', 'woman'
       )
-      expect(display_label).to include(
+      expect(i18n_label).to include(
         'Heterosexual', 'Men', '30 - 39', 'All racially marginalised groups', 'Asian', 'Christian',
         'Not disabled nor add. needs', 'Not low SES', 'Parents', 'Parents, guardians and carers', 'LGBQ+', 'Women'
       )
@@ -82,7 +82,7 @@ RSpec.describe DemographicsData, type: :model do
     it 'can generate rows for one filter' do
       filter = ['sex']
       demographics_data = DemographicsData.all(assessment, question, filter)
-      labels = demographics_data.map(&:display_label)
+      labels = demographics_data.map(&:i18n_label)
 
       expect(labels).to include('Men', 'Women')
       expect(labels).not_to include(
@@ -95,7 +95,7 @@ RSpec.describe DemographicsData, type: :model do
     it 'can generate rows for two filters' do
       filter = ['sex', 'age']
       demographics_data = DemographicsData.all(assessment, question, filter)
-      labels = demographics_data.map(&:display_label)
+      labels = demographics_data.map(&:i18n_label)
 
       expect(labels).to include('Men, 30 - 39', 'Women, 30 - 39')
       expect(labels).not_to include('Men', 'Women', '30 - 39')
@@ -177,7 +177,7 @@ RSpec.describe DemographicsData, type: :model do
       # minimum granularity is set to 3, there are 3 men and 2 women.
       filter = ['sex']
       demographics_data = DemographicsData.all(assessment, question, filter)
-      labels = demographics_data.map(&:display_label)
+      labels = demographics_data.map(&:i18n_label)
 
       expect(labels).not_to include('Women')
       expect(labels).to include('Men')
@@ -187,14 +187,14 @@ RSpec.describe DemographicsData, type: :model do
       # minimum granularity is set to 3, there are 3 Asians and 2 Indigenous employees.
       filter = ['ethnic_group']
       demographics_data = DemographicsData.all(assessment, question, filter)
-      labels = demographics_data.map(&:display_label)
+      labels = demographics_data.map(&:i18n_label)
 
       expect(labels).not_to include('Indigenous')
       expect(labels).to include('Asian')
       expect(labels).to include('All racially marginalised groups')
 
       # Expect group to contain all 5 employees
-      group = demographics_data.rows.find { |row| row.display_label == 'All racially marginalised groups' }
+      group = demographics_data.rows.find { |row| row.i18n_label == 'All racially marginalised groups' }
       expect(group.total).to be(5)
     end
 
@@ -202,13 +202,13 @@ RSpec.describe DemographicsData, type: :model do
       # minimum granularity is set to 3, there are 3 Heterosexual Men, 1 LGBTQ+ Woman & 1 Heterosexual Woman.
       filter = ['sex', 'sexuality']
       demographics_data = DemographicsData.all(assessment, question, filter)
-      labels = demographics_data.map(&:display_label)
+      labels = demographics_data.map(&:i18n_label)
 
       expect(labels).not_to include('Women, LGBQ+')
       expect(labels).not_to include('Women, Heterosexual')
       expect(labels).to include('Men, Heterosexual')
 
-      heterosexual_men = demographics_data.rows.find { |row| row.display_label == 'Men, Heterosexual' }
+      heterosexual_men = demographics_data.rows.find { |row| row.i18n_label == 'Men, Heterosexual' }
       expect(heterosexual_men.total).to be(3)
     end
   end
