@@ -46,7 +46,7 @@ RSpec.describe DemographicsData::Row, type: :model do
     end
   end
 
-  context 'When there are combined demographcis' do
+  context 'When there are combined demographics' do
     let(:data) do
       {
         'negative' => 1,
