@@ -19,13 +19,13 @@ class EmployeeAssessmentsController < ApplicationController
     render layout: 'rainbow'
   end
 
-  # Create a submission and kick the employee off into the survey.
+  # Create a submission and kick the employee off into the survey.
   # If the assessment has locations & departments, they'll have picked one
   # of those, too.
   def create
     # If the employee has already submitted an assessment,
     if current_employee.has_submitted_for?(@organisation.current_assessment)
-      redirect_to root_url, alert: "An assessment has already been submitted for that email address."
+      redirect_to root_url, alert: 'An assessment has already been submitted for that email address.'
       return
     end
 
@@ -49,8 +49,7 @@ class EmployeeAssessmentsController < ApplicationController
     redirect_to employee_assessment_section_path(employee_assessment, @section.number)
   end
 
-  def edit
-  end
+  def edit; end
 
   # Updates the employee assessment with the employee's demographic details, as
   # as well as marking the submission as submitted.
@@ -75,7 +74,7 @@ class EmployeeAssessmentsController < ApplicationController
 
   rescue ActiveRecord::RecordInvalid => e
     Rollbar.error e, "Error submitting employee assessment #{@employee_assessment.id}"
-    flash.now[:alert] = "Oops! Something went wrong submitting your assessment. Please try again."
+    flash.now[:alert] = 'Oops! Something went wrong submitting your assessment. Please try again.'
     render :edit
   end
 
@@ -87,14 +86,14 @@ class EmployeeAssessmentsController < ApplicationController
 
   def fields_all_present?
     case @assessment.employee_survey.demographics_version
-    when "v1"
-      fields = EmployeeAssessment.demographics_by_version("v1").keys
-    when "v2"
+    when 'v1'
+      fields = EmployeeAssessment.demographics_by_version('v1').keys
+    when 'v2'
       # All demos minus optional ones
-      fields = EmployeeAssessment.demographics_by_version("v2").keys -
+      fields = EmployeeAssessment.demographics_by_version('v2').keys -
         %w(disability_declared identifies_disability_as pregnancy single_parent)
     else
-      raise "Unknown demographics version"
+      raise 'Unknown demographics version'
     end
     fields.all? { |param| employee_assessment_params[param].present? }
   end
@@ -111,7 +110,7 @@ class EmployeeAssessmentsController < ApplicationController
 
     # The assessment must be in the correct state.
     unless @assessment.in_state? :employee_assessment_launched
-      redirect_to root_path, alert: "Sorry, that assessment is unavailable"
+      redirect_to root_path, alert: 'Sorry, that assessment is unavailable'
     end
   end
 

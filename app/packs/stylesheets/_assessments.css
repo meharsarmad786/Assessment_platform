@@ -143,6 +143,7 @@ ul.checkbox-tags {
 
 ul.checkbox-tags li {
   display: inline;
+  margin: 0;
 }
 
 ul.checkbox-tags li label {
@@ -155,7 +156,6 @@ ul.checkbox-tags li label {
   -ms-user-select: none;
   user-select: none;
   transition: all .2s;
-  padding: 8px 12px;
   cursor: pointer;
 }
 

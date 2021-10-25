@@ -1,0 +1,15 @@
+- content_for :page_title do
+  GEC Library
+
+= content_for :top_content do
+  .mb-4.text-center.font-medium.text-lg
+    Enter your work email and the GEC will send you a link, so you can login
+    to the library.
+  .text-center.font-medium.text-lg
+    The link will work for 24 hours.
+
+= content_for :bottom_content do
+  = form_with url: library_magic_links_path, data: { turbo: false }, method: :post do
+    .mb-4.text-center.mx-auto{class: 'md:w-1/2'}
+      = text_field_tag :email, @email, placeholder: "Your work email", class: 'p-2 shadow-inner rounded-md block mb-6 w-full'
+      = submit_tag "Send me a link", class: 'button black shadow-emboss-dark-bg'

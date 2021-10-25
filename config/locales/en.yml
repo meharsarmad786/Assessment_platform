@@ -73,12 +73,14 @@ en:
       results:
         demographics:
           filters:
-            gender: Gender
-            sexuality: Sexuality
+            sex: Sex
+            gender: Gender Identity
+            sexuality: Orientation
             ethnic_group: Race / Ethnicity
+            disability: Disability / Additional Needs
+            religion: Religion
             age: Age
             parental_status: Parent / Carer
-            disability: Disability / Additional Needs
             socio_economic_status: Socio-Econ. Status
     employee_results:
       flag:
@@ -97,6 +99,7 @@ en:
             non_binary: Non-binary / gender variant
             trans_man: Trans men
             trans_woman: Trans women
+            matches_assignment_at_birth: Cisgender
           sexuality:
             lgbq: LGBQ+
             heterosexual: Heterosexual

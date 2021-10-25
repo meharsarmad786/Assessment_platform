@@ -1,5 +1,5 @@
 - if screen_type == 'mobile'
-  .mt-3.px-6.lg:px-8
+  .py-3.bg-white
     = render '/assessments/shared/results/demographics/filters',
       assessment: @assessment,
       question: @question,
@@ -32,7 +32,7 @@
         = render 'assessments/shared/results/all_demographics', question: @question, demographics: DemographicsData.all(@assessment, @question, @filters)
 
 - else
-  .py-5.space-y-2
+  .py-3.space-y-2
     = render '/assessments/shared/results/demographics/filters',
       assessment: @assessment,
       question: @question,
