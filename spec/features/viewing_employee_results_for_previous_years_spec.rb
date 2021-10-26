@@ -190,7 +190,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
       expect(page).to_not have_text 'Fetching results'
 
       # Shows section results side-by-side
-      within "#test-section-number-#{employee_answer_2021_a.question.section.id}-previous" do
+      within "#test-section-number-#{employee_answer_2021_a.question.section.id}-2020" do
         expect(page).to have_content(assessment_1.created_at.year)
         # one question is 50:50, another is 100% negative, 3 answers in total
         # so 33/67 split.
@@ -199,21 +199,21 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
         # (if this test passes).
         expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-67-67')
       end
-      within "#test-section-number-#{employee_answer_2021_a.question.section.id}-current" do
+      within "#test-section-number-#{employee_answer_2021_a.question.section.id}-2021" do
         expect(page).to have_content(assessment_2.created_at.year)
         # As above but all the questions are in the same section
         expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-67-67')
       end
 
       # Check question results are shown
-      within "#test-question-#{question_2021.id}-previous" do
+      within "#test-question-#{question_2021.id}-2020" do
         expect(page).to have_content(assessment_1.created_at.year)
         # Same as section level; only one question
         # TODO: Maybe we need two questions to test aggregating section results
         # works?
         expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
       end
-      within "#test-question-#{question_2021.id}-current" do
+      within "#test-question-#{question_2021.id}-2021" do
         expect(page).to have_content(assessment_2.created_at.year)
         # As above
         expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
@@ -331,7 +331,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
 
       it 'shows a message section & question level' do
         visit "/assessments/#{assessment_2.id}/employee_results/comparisons"
-        within "#test-section-number-#{question_2021.section.id}-previous" do
+        within "#test-section-number-#{question_2021.section.id}-2020" do
           expect(page).to have_content('No equivalent past question')
           expect(page).to_not have_css('.test-colour-bar', visible: :hidden)
         end
@@ -340,9 +340,9 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
         find("#expand-section-#{question_2021.section.number}-question-scores").click
         # Wait for it to load
         expect(page).to_not have_text 'Fetching results'
-        within "#test-question-#{question_2021.id}-previous" do
+        within "#test-question-#{question_2021.id}-2020" do
           expect(page).to have_content(assessment_1.created_at.year)
-          expect(page).to have_content('No equivalent past question')
+          expect(page).to have_content('No data')
           expect(page).to_not have_css('.test-colour-bar', visible: :hidden)
         end
       end
