@@ -27,7 +27,7 @@ gem 'redis', '~> 4.0'
 gem 'statesman', '~> 8.0.3'
 
 # SideKiq
-gem 'sidekiq', '~> 6.1'
+gem 'sidekiq', '~> 6.2'
 
 gem 'haml-rails', '~> 2.0'
 # For rendering markdown
