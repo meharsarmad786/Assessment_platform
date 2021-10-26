@@ -47,7 +47,8 @@ module Assessments
 
         begin
           render partial: 'demographics_data_single', locals: { comparison_type: 'single', screen_type: params[:screen_type], selected_filters: @filters }
-        rescue ActionView::Template::Error
+        rescue ActionView::Template::Error => e
+          Rails.logger.error(e)
           render json: 'Something went wrong.', status: :internal_server_error
         end
       end
