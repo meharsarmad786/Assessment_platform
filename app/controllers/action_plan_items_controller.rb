@@ -4,11 +4,10 @@ class ActionPlanItemsController < ApplicationController
 
   def index
     @action_plan_items = @organisation.action_plan_items
-
     categories = @action_plan_items.group_by(&:category)
     @categories = summary_categories(categories)
-    @upcoming_action_plan_items = @organisation.action_plan_items.upcoming.order_by_due_date
-    @completed_action_plan_items = @organisation.action_plan_items.completed.order_by_due_date
+    @upcoming_action_plan_items = @action_plan_items.upcoming.order_by_due_date
+    @completed_action_plan_items = @action_plan_items.completed.order_by_due_date
   end
 
   def create
