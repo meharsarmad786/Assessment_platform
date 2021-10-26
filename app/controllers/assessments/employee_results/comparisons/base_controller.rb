@@ -35,13 +35,14 @@ module Assessments
 
         def comparison_filters
           params[:compare].map do |comparison|
-            comparison_parameters =
+            assessment =
               if comparison[:assessment_id]
-                { assessment: @organisation.assessments.completed.find(comparison[:assessment_id]) }
+                @organisation.assessments.completed.find(comparison[:assessment_id])
               else
                 # assume most recent
-                { assessment: @most_recent }
+                @most_recent
               end
+            comparison_parameters = { assessment: assessment }
             comparison_parameters[:location] = assessment.locations.find(comparison[:location_id]) if comparison[:location_id]
             comparison_parameters[:department] = assessment.departments.find(comparison[:department_id]) if comparison[:department_id]
             comparison_parameters
