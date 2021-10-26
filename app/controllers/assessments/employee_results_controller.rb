@@ -19,16 +19,6 @@ class Assessments::EmployeeResultsController < ApplicationController
     end
     @locations = @assessment.locations
     @departments = @assessment.departments
-    @aggregated_answers = AggregatedAnswer.where assessment_id: @assessment.id
-    # Pick a random question
-    question = @aggregated_answers.limit(1).first.question
-    @demographic_data = DemographicsData.all(@assessment, question)
-    @top_3_bottom_3_enabled = @demographic_data.count >= 6
-
-    # Fetch the sections for the assessment
-    @sections = @assessment.employee_survey.sections.order(number: :asc)
-
-    @important_questions = ImportantQuestions.new @assessment
 
     if current_user.owner_of.present?
       @location = Location.find(params[:location]) if params[:location].present?
@@ -44,6 +34,17 @@ class Assessments::EmployeeResultsController < ApplicationController
         @locations.first
       end
     end
+
+    @aggregated_answers = AggregatedAnswer.where assessment_id: @assessment.id
+    # Pick a random question
+    question = @aggregated_answers.limit(1).first.question
+    @demographic_data = DemographicsData.all(@assessment, question, location: @location)
+    @top_3_bottom_3_enabled = @demographic_data.count >= 6
+
+    # Fetch the sections for the assessment
+    @sections = @assessment.employee_survey.sections.order(number: :asc)
+
+    @important_questions = ImportantQuestions.new @assessment
 
     # Fetch SelfAssessmentOverview
     self_assessments = @assessment
