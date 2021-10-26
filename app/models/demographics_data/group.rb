@@ -2,6 +2,7 @@ class DemographicsData
   # A Group behaves like a Row but represents several rows as one.
   class Group
     include ComparableDemographicDatum
+    attr_reader :label, :labels
 
     # Group configuration
     GROUPS = [
@@ -33,19 +34,21 @@ class DemographicsData
       }
     ]
 
-    attr_reader :label
-
     # Take in demographics data and produce some groups
+    # Data is a list of rows.
     def self.from_data(data)
       arr = []
       GROUPS.map do |group_config|
-        # Find the relevant data
         rows = data.select do |row|
-          row.label_key == group_config[:demographic] && group_config[:contains].include?(row.label)
+          row.label_keys.any? do |label_key|
+            label_value = row.get_label(label_key)
+            label_key == group_config[:demographic] && group_config[:contains].include?(label_value)
+          end
         end
+
         next unless rows.any?
         # Construct a new group
-        arr << Group.new(rows, group_config[:label])
+        arr << Group.new(rows, group_config)
       end
       arr
     end
@@ -54,9 +57,30 @@ class DemographicsData
       { label => 'group' }
     end
 
-    def label_key
-      # The label key is the same for all rows, so just pick one of them.
-      @rows.first.label_key
+    # A unique key we can use for each row in the views.
+    def id
+      @rows.map(&:id)
+    end
+
+    # An array of all of the translated demographic labels.
+    def i18n_labels
+      [i18n_label]
+    end
+
+    # A comma-separated string of the translated labels.
+    def i18n_label
+      I18n.t("assessments.employee_results.demographics_breakdown.labels.#{@label_key}.#{@label}")
+    end
+
+    # Param is needed in a row but is unused here.
+    # Returns the raw label (before translation).
+    def get_label(_label_key)
+      @label
+    end
+
+    # An array of all of the label keys e.g. ['parental_status']
+    def label_keys
+      [@label_key]
     end
 
     def colour_bar_percentages
@@ -87,10 +111,12 @@ class DemographicsData
 
     private
 
-    # You probably want #from_demographics_data
-    def initialize(rows, label)
+    # You probably want #from_data
+    def initialize(rows, group_config)
       @rows = rows
-      @label = label
+      @labels = group_config[:contains]
+      @label_key = group_config[:demographic]
+      @label = group_config[:label]
       @length = rows.length
     end
   end

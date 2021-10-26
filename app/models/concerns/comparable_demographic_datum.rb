@@ -13,10 +13,10 @@ module ComparableDemographicDatum
       if percent_neutral == other.percent_neutral
         # NOTE: This almost never happens but if the assessment has some
         # weird data, we don't want to error.
-        return -1 if label.nil?
-        return 1 if other.label.nil?
+        return -1 if i18n_label.nil?
+        return 1 if other.i18n_label.nil?
 
-        label <=> other.label
+        i18n_label <=> other.i18n_label
       else
         percent_neutral <=> other.percent_neutral
       end

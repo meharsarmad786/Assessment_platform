@@ -1,38 +1,12 @@
-- @action_plan_items.each do |ap_item|
-  .m-3{ data: { controller: 'action-plan', target: 'action-plan.summary' } }
-    .grid.grid-cols-5.gap-x-2.bg-grey-main-bg.rounded.pt-4.py-4{ data: { action: 'click->action-plan#toggleDetails' } }
-      .col-span-2
-        .flex.items-center
-          .pl-3
-            = render 'assessments/shared/results/expand_button'
-          .flex.flex-col.justify-between
-            = render 'category_tag', category: ap_item.category
-            = render 'severity_tag', severity: ap_item.severity
-            .text-grey-2.text-2xs= ap_item.due_date.strftime('%d %b %y') if ap_item.due_date.present?
-      .col-span-3.flex.flex-col
-        .text-sm.font-semibold.font-brand.pl-4= ap_item.title
-        .text-sm.font-normal.font-sans.pl-4= ap_item.creator if ap_item.creator.present?
-    .hidden.bg-grey-main-bg.rounded-b.-mt-1.p-3{ data: { target: 'action-plan.details' } }
-      - if ap_item.description.present?
-        .bg-white.rounded.text-xs.font-brand.font-normal.p-2.mb-2{ 'data-controller': 'richtext' }
-          = ap_item.description
-      - else ap_item.notes.present? || ap_item.description.nil?
-        .bg-white.rounded.text-2xs.font-normal.p-2
-          %span.font-semibold Notes:
-          = ap_item.notes
-      .flex.items-start.justify-between{
-        data: {
-          controller: 'action-plan-modal',
-          'action-plan-modal-update-path-value': action_plan_item_path(ap_item),
-          }
-        }
-        %button.button.white.border.border-2.border-black.leading-3.m-1.h-10.mr-3{
-          class: 'w-2/3',
-          data: {
-            action: 'click->action-plan-modal#toggleModal',
-            target: 'action-plan-modal.openModal'
-          }
-        } Edit
-        = render 'edit_action_plan_item_modal', action_plan_item: ap_item
-        = link_to action_plan_item_path(ap_item), method: :delete, data: {confirm: "Are you sure?"}, class: 'button white rounded border-2 border border-black w-1/3 text-center h-10 m-1 p-1', id: "test-delete-#{ap_item.id}" do
-          = inline_svg_tag("icons/bin.svg", class: "object-scale-down fill-current h-6 inline")
+.rounded.bg-white.mt-4
+  .flex.flex-col.h-full{"data-controller" => "tabs", "data-tabs-active-tab" => "border-b-2 border-grey-cta text-grey-cta font-semibold pb-3" }
+    .border-b.border-grey-5
+      %ul.flex-none.border-b.border-grey-5.text-grey-1.flex.md:text-sm.text-xs
+        %li.cursor-pointer.p-2.flex.justify-center{ class: "w-1/3", "data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
+          %a.text-center Upcoming
+        %li.cursor-pointer.p-2.flex.justify-center{ class: "w-1/3", "data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
+          %a.text-center Completed
+    .hidden{ "data-tabs-target" => "panel"}
+      = render 'mobile_action_plan_item', action_plan_items: @upcoming_action_plan_items, completed: false
+    .hidden{ "data-tabs-target" => "panel"}
+      = render 'mobile_action_plan_item', action_plan_items: @completed_action_plan_items, completed: true

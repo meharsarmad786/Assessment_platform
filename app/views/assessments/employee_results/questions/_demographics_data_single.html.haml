@@ -1,43 +1,9 @@
-- if screen_type == 'mobile'
-  .mt-3.px-6.lg:px-8
-    = render '/assessments/shared/results/demographics/filters',
-      assessment: @assessment,
-      question: @question,
-      comparison_type: comparison_type,
-      screen_type: screen_type,
-      selected_filters: selected_filters
-
-  - if @top_3_bottom_3_enabled
-    .flex.flex-col{"data-controller" => "tabs", "data-tabs-active-tab" => "border-b-2 border-grey-cta text-grey-cta font-semibold pb-3"}
-      .border-b.border-grey-5
-        %ul.flex-none.border-b.border-grey-5.text-grey-1.flex.md:text-sm.text-xs.bg-grey-main-bg.pt-5
-          %li.cursor-pointer.p-2.flex.justify-center{ class: 'w-1/2', data: { action: 'click->tabs#change', tabs: { target: 'tab' } } }
-            %a.text-center{ label: @assessment.created_at.year } Top 3/ Bottom 3
-          %li.cursor-pointer.p-2.flex.justify-center.test-all-demographics-tab-link{ class: 'w-1/2', data: { action: 'click->tabs#change', tabs: { target: 'tab' } } }
-            %a.text-center{ label: @assessment.created_at.year } All demographics
-      .hidden{ "data-tabs-target" => "panel" }
-        = render 'assessments/shared/results/demographics/single_assessment',
-          assessment: @assessment,
-          question: @question,
-          demographics: DemographicsData.all(@assessment, @question, @filters)
-      .hidden{ "data-tabs-target" => "panel" }
-        = render 'assessments/shared/results/all_demographics', question: @question, demographics: DemographicsData.all(@assessment, @question, @filters)
-  - else
-    .flex.flex-col{"data-controller" => "tabs", "data-tabs-active-tab" => "border-b-2 border-grey-cta text-grey-cta font-semibold pb-3"}
-      .border-b.border-grey-5
-        %ul.flex-none.border-b.border-grey-5.text-grey-1.flex.md:text-sm.text-xs.bg-grey-main-bg.pt-5
-          %li.cursor-pointer.p-2.flex.justify-center.test-all-demographics-tab-link{ class: 'w-1/2', data: { action: 'click->tabs#change', tabs: { target: 'tab' } } }
-            %a.text-center{ label: @assessment.created_at.year } All demographics
-      .hidden{ "data-tabs-target" => "panel" }
-        = render 'assessments/shared/results/all_demographics', question: @question, demographics: DemographicsData.all(@assessment, @question, @filters)
-
-- else
-  .py-5.space-y-2
+%div{ id: "test-question-#{@question.id}-demodata" }
+  .py-3.space-y-2.mx-2.xl:mx-0
     = render '/assessments/shared/results/demographics/filters',
       assessment: @assessment,
       question: @question,
       comparison_type: 'single',
-      screen_type: screen_type,
       selected_filters: selected_filters
 
   - if @top_3_bottom_3_enabled
@@ -52,10 +18,10 @@
         = render 'assessments/shared/results/demographics/single_assessment',
           assessment: @assessment,
           question: @question,
-          demographics: DemographicsData.all(@assessment, @question, @filters)
+          demographics: DemographicsData.all(@assessment, @question, location: @location, filters: @filters)
 
       .hidden.fade-in{ "data-tabs-target" => "panel" }
-        = render 'assessments/shared/results/all_demographics', question: @question, demographics: DemographicsData.all(@assessment, @question, @filters)
+        = render 'assessments/shared/results/all_demographics', question: @question, demographics: DemographicsData.all(@assessment, @question, location: @location, filters: @filters)
   - else
     .flex.flex-col{"data-controller" => "tabs", "data-tabs-active-tab" => "border-b-2 border-grey-cta text-grey-cta font-semibold pb-3"}
       .border-b.border-grey-5
@@ -63,4 +29,4 @@
           %li.cursor-pointer.p-2.flex.justify-center.test-all-demographics-tab-link{ class: 'w-1/2', data: { action: 'click->tabs#change', tabs: { target: 'tab' } } }
             %a.text-center{ label: @assessment.created_at.year } All demographics
       .hidden.fade-in{ "data-tabs-target" => "panel" }
-        = render 'assessments/shared/results/all_demographics', question: @question, demographics: DemographicsData.all(@assessment, @question, @filters)
+        = render 'assessments/shared/results/all_demographics', question: @question, demographics: DemographicsData.all(@assessment, @question, location: @location, filters: @filters)

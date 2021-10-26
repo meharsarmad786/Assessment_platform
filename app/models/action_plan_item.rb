@@ -10,6 +10,10 @@ class ActionPlanItem < ApplicationRecord
   enum category: Recommendation.categories
   enum severity: { low: 0, medium: 1, high: 2 }
 
+  scope :upcoming, -> { where(completed: false) }
+  scope :completed, -> { where(completed: true) }
+  scope :order_by_due_date, -> { order(due_date: :asc) }
+
   def self.create_from_recommendation!(rec, org, plan_item_params, created_by)
     ap_item_attributes = {
       title: rec.title,
@@ -40,6 +44,7 @@ class ActionPlanItem < ApplicationRecord
     create!(ap_item_attributes)
   end
 
+  # Returns the `name` of the user that created the action plan.
   def creator
     created_by.name
   end

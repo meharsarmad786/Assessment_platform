@@ -221,6 +221,23 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
       end
     end
 
+    context 'they are grouped into completed and upcoming items' do
+      let!(:completed_action_plan_item) do
+        create :action_plan_item,
+          completed: true,
+          organisation: organisation
+      end
+
+      it 'completed action plan items can only be found in a completed tab' do
+        expect(page).to have_content action_plan_item.title
+        expect(page).not_to have_content completed_action_plan_item.title
+        expect(page).to have_text 'Completed'
+        find('.text-center', text: 'Completed').click
+        expect(page).to have_content completed_action_plan_item.title
+        expect(page).not_to have_content action_plan_item.title
+      end
+    end
+
     it 'can be successfully deleted from the action plan page' do
       expect(page).to have_content action_plan_item.title
       find('.summary-arrow').click

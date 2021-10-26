@@ -73,12 +73,14 @@ en:
       results:
         demographics:
           filters:
-            gender: Gender
-            sexuality: Sexuality
+            sex: Sex
+            gender: Gender Identity
+            sexuality: Orientation
             ethnic_group: Race / Ethnicity
+            disability: Disability / Additional Needs
+            religion: Religion
             age: Age
             parental_status: Parent / Carer
-            disability: Disability / Additional Needs
             socio_economic_status: Socio-Econ. Status
     employee_results:
       flag:
@@ -92,7 +94,12 @@ en:
             trans_man: Trans men
             trans_woman: Trans women
           gender:
+            man: Men
+            woman: Woman
             non_binary: Non-binary / gender variant
+            trans_man: Trans men
+            trans_woman: Trans women
+            matches_assignment_at_birth: Cisgender
           sexuality:
             lgbq: LGBQ+
             heterosexual: Heterosexual
@@ -113,10 +120,10 @@ en:
             carer: Carers
             guardian: Guardians
             none: Not parents
-            parent_or_guardian: Parents or guardians
+            parent_or_guardian: Parents / guardians
             other: Other
             # Group
-            parents_and_carers: Parents and carers
+            parents_and_carers: Parents, guardians and carers
           disability:
             'yes': Disabled
             'no': Not disabled nor add. needs
@@ -149,7 +156,6 @@ en:
             asian_or_asian_british: Asian
             black_african_caribbean_or_black_british: Black
             indigenous: Indigenous
-
             # Group
             marginalised: All racially marginalised groups
           age:

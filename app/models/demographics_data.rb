@@ -11,8 +11,9 @@ class DemographicsData
   attr_reader :rows, :assessment
 
   # Intializes an instance of DemographicsData and returns the rows.
-  def self.all(assessment, question, filters = [])
-    new(assessment, question, filters)
+  def self.all(assessment, question, options = {})
+    filters = options[:filters] || []
+    new(assessment, question, options[:location], filters)
   end
 
   # Pass a demographic object, which you can get from another row by calling
@@ -29,9 +30,8 @@ class DemographicsData
   # NOTE: You probably want DemographicsData.all().
   # Builds an instance of DemographicsData by fetching and filtering all the
   # demographic data for an assessment and question.
-  def initialize(assessment, question, filters)
-    sanitized_filters = filters & EmployeeAssessment::ALL_DEMOGRAPHICS.map(&:to_s)
-
+  def initialize(assessment, question, location, filters)
+    sanitized_filters = (filters & EmployeeAssessment::ALL_DEMOGRAPHICS.map(&:to_s)) || []
     @rows = []
     @assessment = assessment
     @question = question
@@ -58,6 +58,7 @@ class DemographicsData
         JOIN questions q ON aggregated_answers.question_id = q.id
           WHERE question_id = #{question.id}
           AND assessment_id = #{assessment.id}
+          #{"AND location_id = #{location.id}" if location.present?}
         GROUP BY
         GROUPING SETS (#{grouping_sets}))
         SELECT *,
@@ -69,34 +70,37 @@ class DemographicsData
 
         FROM absolute_values
     SQL
+
+    # This query has potential to take too long with multiple possible demographic combinations.
+    # If we notice issues we can limit the number of filters that can be applied at once.
     all_rows = ActiveRecord::Base.connection.exec_query(query)
       .map { |r| Row.new(r.compact_blank) }
 
     # A side effect of grouping sets is that we end up with some data values where there is no key that
     # matches the demographic data. This code removes those data points.
     @rows = all_rows.select do |row|
-      row_data = row.data
-      includes_key = row_data.keys.any? { |key| DEMOGRAPHIC_NAMES.include?(key) }
-      includes_key && !in_ignore_list?(row)
+      includes_key = row.data.keys.any? { |key| DEMOGRAPHIC_NAMES.include?(key) }
+
+      includes_key && !ignored?(row) && valid_combination?(row, sanitized_filters)
     end
 
-    if assessment.employee_survey.v2_demographics?
-      # Calculate groupings if using V2 demographics
+    # Calculate groupings if using V2 demographics unless there's more than 1 filter selected.
+    # Groups can't handle being combined with other demographics yet.
+    if assessment.employee_survey.v2_demographics? && sanitized_filters.length <= 1
       groups = Group.from_data @rows
-
       # And place them in @rows.
       @rows = (@rows + groups)
     end
 
-    # Now sort them
-    @rows.sort!
-
-    # Now finally filter out any that are too small, do this after putting
+    # Now, filter out any that are too small, do this after putting
     # them all together for two reasons:
     #
     # 1. Groups can be composed of smaller demographics
     # 2. Groups smaller than 6 still need to be removed
-    @rows = @rows.reject { |row| too_small?(row) }
+    @rows = @rows.reject { |row| row.total < Rails.configuration.minimum_granularity }
+
+    # Finally, sort them.
+    @rows.sort!
   end
 
   def aggregated_answers_present?(assessment, question)
@@ -107,26 +111,37 @@ class DemographicsData
     row.total < Rails.configuration.minimum_granularity
   end
 
-  def in_ignore_list?(row)
-    # These demographic groups are ignored in results
+  # If any of the row's demographics meet one of these conditions we should ignore the whole row.
+  def ignored?(row)
+    # These demographic groups are ignored in results.
     ignored_keys = ['disability_declared', 'identifies_disability_as', 'belief_in_equal_opportunities']
-    ignore_this_keys = row.data.keys.any? { |key| ignored_keys.include?(key) }
-    return true if ignore_this_keys
+    return true if (row.label_keys & ignored_keys).any?
 
-    # These labels are ignored in every demographic group
-    label_ignore_list = ['prefer_not_to_say', 'not_listed', 'other_other', 'matches_assignment_at_birth']
-    ignore_this_label = label_ignore_list.include?(row.label)
-    return true if ignore_this_label
+    # These labels are ignored in every demographic group.
+    ignored_labels = ['prefer_not_to_say', 'not_listed', 'other_other']
+    return true if (row.labels & ignored_labels).any?
 
-    # These demographic groups ignore the option 'none'
-    key_demographic_list = ['sex', 'gender', 'sexuality']
-    ignore_this_keys_label = (row.data.keys.any? { |key| key_demographic_list.include?(key) } && row.label == 'none')
-    return true if ignore_this_keys_label
+    # These demographic groups ignore the label - 'none'.
+    ignore_none_label_for_these_keys = ['sex', 'gender', 'sexuality']
+    return true if row.label_keys.any? { |key| ignore_none_label_for_these_keys.include?(key) && row.get_label(key) == 'none' }
 
     false
   end
 
   private
+
+  # If a demographic column has null values (e.g. single_parents)
+  # we need to remove rows that contain only 1 demographic type when we're filtering for a combination.
+  #
+  # e.g. (age + single_parents) grouping sets will return data for when age is *something* and single_parent is null.
+  # We can spot these rows because the row.label_keys will be ['age'] instead of ['age', 'single_parents'].
+  # We need to remove these results.
+  def valid_combination?(row, filters)
+    # this is not an issue unless we are filtering.
+    return true unless filters.present?
+
+    row.label_keys.length == filters.length
+  end
 
   def default_groupings
     demographics = EmployeeAssessment::ALL_DEMOGRAPHICS
