@@ -70,10 +70,11 @@ class ComparisonQuery
     end
   end
 
-  # Comparisons should be an array of {location, department, assessment}
+  # comparison_options should be an array of { location, department, assessment }
   #
   # This is a bit overly abstracted but will probably be useful
-  def self.for(organisation, comparisons)
-    comparisons.map { |comparison| Comparison.new organisation, comparison }
+  def self.for(organisation, comparison_options)
+    comparisons = comparison_options.map { |comparison_option| Comparison.new organisation, comparison_option }
+    comparisons.sort_by { |comparison| comparison.assessment.created_at }
   end
 end
