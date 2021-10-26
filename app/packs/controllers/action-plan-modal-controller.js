@@ -97,7 +97,8 @@ export default class extends Controller {
     const response = await fetch(this.updatePathValue, {
       method: "PATCH",
       headers: {
-        "X-CSRF-Token": Rails.csrfToken()
+        "X-CSRF-Token": Rails.csrfToken(),
+        "X-Requested-With": 'XMLHttpRequest'
       },
       body: formData
     });

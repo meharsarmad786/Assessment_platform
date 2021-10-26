@@ -25,6 +25,7 @@ ActiveRecord::Schema.define(version: 2021_10_21_140046) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.datetime "due_date"
+    t.boolean "completed", default: false
     t.index ["organisation_id"], name: "index_action_plan_items_on_organisation_id"
     t.index ["recommendation_id"], name: "index_action_plan_items_on_recommendation_id"
   end

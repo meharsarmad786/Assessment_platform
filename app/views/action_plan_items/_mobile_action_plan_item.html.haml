@@ -1,0 +1,42 @@
+- unless action_plan_items.any?
+  .p-6.text-base.font-sans.font-normal
+    You currently have no #{ completed ? "completed" : "upcoming" } action plan items.
+- action_plan_items.each do |ap_item|
+  .m-3{ data: { controller: 'action-plan', target: 'action-plan.summary' } }
+    .grid.grid-cols-5.gap-x-2.bg-grey-main-bg.rounded.pt-4.py-4{ data: { action: 'click->action-plan#toggleDetails' } }
+      .col-span-2
+        .flex.items-center
+          .pl-3
+            = render 'assessments/shared/results/expand_button'
+          .flex.flex-col
+            = render 'category_tag', category: ap_item.category
+            = render 'severity_tag', severity: ap_item.severity
+            .text-grey-2.text-2xs= ap_item.due_date.strftime('%d %b %y') if ap_item.due_date.present?
+      .col-span-3.text-sm.font-semibold.font-brand.pl-4= ap_item.title
+    .hidden.bg-grey-main-bg.rounded-b.-mt-1.p-3{ data: { target: 'action-plan.details' } }
+      - if ap_item.description.present?
+        .bg-white.rounded.text-xs.font-brand.font-normal.p-2.mb-2{ 'data-controller': 'richtext' }
+          = ap_item.description
+      - else ap_item.notes.present? || ap_item.description.nil?
+        .bg-white.rounded.text-2xs.font-normal.p-2
+          %span.font-semibold Notes:
+          = ap_item.notes
+      .flex.items-start.justify-between{
+        data: {
+          controller: 'action-plan-modal',
+          'action-plan-modal-update-path-value': action_plan_item_path(ap_item),
+          }
+        }
+        %button.button.white.border.border-2.border-black.leading-3.m-1.h-10.mr-3{
+          class: 'w-2/3',
+          data: {
+            action: 'click->action-plan-modal#toggleModal',
+            target: 'action-plan-modal.openModal'
+          }
+        } Edit
+        = render 'edit_action_plan_item_modal', action_plan_item: ap_item
+        = link_to action_plan_item_path(ap_item), method: :delete, data: {confirm: "Are you sure?"}, class: 'button white rounded border-2 border border-black w-1/3 text-center h-10 m-1 p-1', id: "test-delete-#{ap_item.id}" do
+          = inline_svg_tag("icons/bin.svg", class: "object-scale-down fill-current h-6 inline")
+      = form_with model: ap_item, url: action_plan_item_path(ap_item), method: :patch do |f|
+        = f.hidden_field :completed, value: true
+        = f.submit 'Mark as completed', class: 'w-full button black text-base mt-3'
