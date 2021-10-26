@@ -48,7 +48,7 @@ module Assessments
         @top_3_bottom_3_enabled = @demographics_data.count >= 6
 
         begin
-          render partial: 'demographics_data_single', locals: { comparison_type: 'single', screen_type: params[:screen_type], selected_filters: @filters }
+          render partial: 'demographics_data_single', locals: { comparison_type: 'single', selected_filters: @filters }
         rescue ActionView::Template::Error
           render json: 'Something went wrong.', status: :internal_server_error
         end

@@ -62,7 +62,6 @@ module Assessments
                 all_tab: params[:all_tab],
                 active_year: year_of_assessment,
                 comparison_type: 'comparison',
-                screen_type: 'desktop',
                 selected_filters: @filters,
                 labels: @labels,
                 sets: @sets

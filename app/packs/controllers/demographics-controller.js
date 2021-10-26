@@ -10,12 +10,11 @@ export default class extends Controller {
     this.isAllTab = false; // initially we want to display the top 3 / bottom 3 tab for comparisons.
   }
 
-  fetchDemographics(filters, screenType) {
+  fetchDemographics(filters) {
     const url = new URL(this.urlValue);
 
     url.searchParams.append("filters", filters);
     url.searchParams.append("assessment_year", this.activeAssessmentYear);
-    url.searchParams.append("screen_type", screenType);
     url.searchParams.append("all_tab", this.isAllTab);
 
     fetch(url, {
@@ -38,7 +37,6 @@ export default class extends Controller {
   }
 
   applyFilter(event) {
-    const screenType = event.target.dataset.screenType;
     this.handleAllOption();
 
     // Need to keep mobile and desktop filters in sync to avoid bugs when re-rendering page after the request.
@@ -49,15 +47,14 @@ export default class extends Controller {
     });
 
     // find the currently selected filters.
-    this.fetchDemographics(this.selectedFilters(), screenType);
+    this.fetchDemographics(this.selectedFilters());
   }
 
   // reset all filters to get fetch demographics.
   resetFilters(event) {
-    const screenType = event.target.dataset.screenType;
     this.allTargets.forEach((allFilter) => { allFilter.checked = true });
     this.filterTargets.forEach((filter) => filter.checked = false);
-    this.fetchDemographics([], screenType);
+    this.fetchDemographics([]);
   }
 
   selectedFilters() {
