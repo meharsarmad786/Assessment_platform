@@ -14,9 +14,12 @@
         .flex.items-center.justify-center= render 'severity_tag', severity: ap_item.severity
         .hidden.lg:flex.col-span-3.font-normal.text-sm.items-center.mr-8{ data: { target: 'action-plan.notesSummary' } }
           -if ap_item.notes.present?
-            .line-clamp-2
+            .line-clamp-2.col-span-3
               %span.font-semibold Notes:
               = ap_item.notes
+            .flex.col-span-1.button.black
+              = inline_svg_tag("icons/action-gec.svg", class: "object-contain fill-current inline h-4 md:h-6")
+              = inline_svg_tag("icons/action-tick.svg", class: "object-contain fill-current inline h-4 md:h-6")
     .hidden.bg-grey-main-bg.rounded-b.-mt-1.p-3{ data: { target: 'action-plan.details' } }
       .grid.grid-cols-5.xl:grid-cols-6.gap-x-4.mb-2
         - if ap_item.description.present? && ap_item.notes.present?
