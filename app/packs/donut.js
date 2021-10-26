@@ -7,19 +7,23 @@ const width = 450,
 // The radius of the pieplot is half the width or half the height (smallest one). I subtract a bit of margin.
 const radius = Math.min(width, height) / 2
 window.onload = function(){
+  // these are used for the size of each category arc
   const collaboration = document.querySelector('[data-collaboration-total]')?.getAttribute('data-collaboration-total');
   const communication = document.querySelector('[data-communication-total]')?.getAttribute('data-communication-total');
   const education = document.querySelector('[data-education-total]')?.getAttribute('data-education-total');
   const practice_and_policy = document.querySelector('[data-practice_and_policy-total]')?.getAttribute('data-practice_and_policy-total');
 
+  // these are used for the completed mark in the center of the donut
   const collaboration_total = document.querySelector('[data-collaboration-completed]')?.getAttribute('data-collaboration-completed');
   const communication_total = document.querySelector('[data-communication-completed]')?.getAttribute('data-communication-completed');
   const education_total = document.querySelector('[data-education-completed]')?.getAttribute('data-education-completed');
   const practice_and_policy_total = document.querySelector('[data-practice_and_policy-completed]')?.getAttribute('data-practice_and_policy-completed');
 
+  // these are used for the completed mark total
   const total = document.querySelector('[data-action-plan-item-total]')?.getAttribute('data-action-plan-item-total');
   const total_complete = parseInt(collaboration_total) + parseInt(communication_total) + parseInt(education_total) + parseInt(practice_and_policy_total)
 
+  // these are the colours used for the arc segments
   const collaboration_blue = "#AFDAE6"
   const communication_pink = "#F1C9DC"
   const education_green = "#C8DCD0"
