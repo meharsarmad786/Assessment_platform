@@ -40,7 +40,7 @@ class ApplicationController < ActionController::Base
     if organisation.assessments.in_state('employee_assessment_processed').any?
       @show_employee_results_link = true
       @show_self_assessment_results_link = true
-      @show_action_plan_link = current_user.owner_of.present?
+      @show_action_plan_link = current_user.organisation.present?
       return
     end
 

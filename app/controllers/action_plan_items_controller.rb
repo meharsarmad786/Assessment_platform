@@ -3,15 +3,28 @@ class ActionPlanItemsController < ApplicationController
     :has_completed_assessments!
 
   def index
-    @action_plan_items = @organisation.action_plan_items
+    @action_plan_items = if current_user.owner_of || current_user.viewable_organisation
+      @organisation.action_plan_items
+    else
+      @organisation.action_plan_items.where(created_by: current_user)
+    end
   end
 
   def create
     if params[:recommendation_id]
       rec = Recommendation.find(params[:recommendation_id])
-      ActionPlanItem.create_from_recommendation!(rec, @organisation, plan_item_params)
+      ActionPlanItem.create_from_recommendation!(
+        rec,
+        @organisation,
+        plan_item_params,
+        current_user
+      )
     else
-      ActionPlanItem.create_custom!(@organisation, plan_item_params)
+      ActionPlanItem.create_custom!(
+        @organisation,
+        plan_item_params,
+        current_user
+      )
     end
   end
 
@@ -41,11 +54,12 @@ class ActionPlanItemsController < ApplicationController
   private
 
   def find_organisation!
-    @organisation = current_user.owner_of || current_user.viewable_organisation
+    @organisation = current_user.organisation
 
     unless @organisation
       flash[:alert] = 'You must be signed in as the owner of an organisation '\
-                      'in order to view the action plan.'
+                      'or a representative of the organisation in order to '\
+                      'view the action plan.'
       redirect_to root_path
     end
   end

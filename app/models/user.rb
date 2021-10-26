@@ -26,6 +26,10 @@ class User < ApplicationRecord
     class_name: 'Organisation',
     foreign_key: :viewable_organisation_id
 
+  has_many :action_plan_items,
+    inverse_of: :created_by,
+    foreign_key: :created_by_id
+
   def assoc_with_another_org?(other_org)
     organisation != other_org
   end

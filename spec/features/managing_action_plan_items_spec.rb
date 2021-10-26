@@ -132,7 +132,8 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
         category: :communication,
         due_date: old_due_date,
         severity: :low,
-        organisation: organisation
+        organisation: organisation,
+        created_by: organisation.owner
     end
 
     before do

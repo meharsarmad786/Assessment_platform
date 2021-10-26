@@ -26,6 +26,23 @@ RSpec.describe 'Viewing action plan items', type: :feature, js: true do
       expect(page).to have_text action_plan_item.description.to_plain_text
       expect(page).to have_text action_plan_item.notes
     end
+
+    context 'with action plan items created by reps' do
+      let!(:location) { create :location, :with_representative, assessment: assessment }
+      let(:rep) { location.representative }
+      let!(:reps_action_plan_item) do
+        create :action_plan_item,
+          organisation: action_plan_item.organisation,
+          create_by: rep
+      end
+
+      it 'owners can view all action plan items for their org' do
+        expect(page).to have_text 'Your progress'
+        expect(page).to have_text action_plan_item.title
+        expect(page).to have_text reps_action_plan_item.title
+        expect(page).not_to have_text action_plan_item_2.title
+      end
+    end
   end
 
   context 'without a processed employee assessment' do

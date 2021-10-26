@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_10_21_140046) do
+ActiveRecord::Schema.define(version: 2021_10_22_134748) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -25,6 +25,8 @@ ActiveRecord::Schema.define(version: 2021_10_21_140046) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.datetime "due_date"
+    t.bigint "created_by_id", null: false
+    t.index ["created_by_id"], name: "index_action_plan_items_on_created_by_id"
     t.index ["organisation_id"], name: "index_action_plan_items_on_organisation_id"
     t.index ["recommendation_id"], name: "index_action_plan_items_on_recommendation_id"
   end
@@ -401,6 +403,7 @@ ActiveRecord::Schema.define(version: 2021_10_21_140046) do
 
   add_foreign_key "action_plan_items", "organisations"
   add_foreign_key "action_plan_items", "recommendations"
+  add_foreign_key "action_plan_items", "users", column: "created_by_id"
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_surveys", "surveys"
