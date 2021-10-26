@@ -33,7 +33,7 @@
 
   .hidden{ data: { results: { target: 'questionDetails' }, 'question-number': question.number_as_text }}
     = turbo_frame_tag "question-show-#{question.id}",
-      src: local_assigns[:comparison] ? assessment_comparisons_question_path(@assessment, question) : assessment_question_path(@assessment, question),
+      src: local_assigns[:comparison] ? assessment_comparisons_question_path(@assessment, question) : assessment_question_path(@assessment, question, location_params),
       loading: 'lazy' do
       .p-8.text-grey-2 Loading...
 

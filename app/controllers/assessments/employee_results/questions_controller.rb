@@ -23,7 +23,8 @@ module Assessments
 
         resource_type = @organisation.school? ? 'Education' : 'Business'
         @resources = Resource.all(resource_type).for_question(@question)
-        @demographic_data = DemographicsData.all(@assessment, @question)
+        @location = Location.find(params[:location]) if params[:location].present?
+        @demographic_data = DemographicsData.all(@assessment, @question, location: @location)
         @top_3_bottom_3_enabled = @demographic_data.count >= 6
 
         if @question.likert? || @question.likert_na?
@@ -42,11 +43,12 @@ module Assessments
         @section = @question.section
         @aggregated_answers = AggregatedAnswer.where(assessment: @assessment, question: @section.questions)
         @filters = params[:filters].present? ? params[:filters].split(',').uniq : []
-        @demographics_data = DemographicsData.all(@assessment, @question, @filters)
+        @location = Location.find(params[:location]) if params[:location].present?
+        @demographics_data = DemographicsData.all(@assessment, @question, location: @location, filters: @filters)
         @top_3_bottom_3_enabled = @demographics_data.count >= 6
 
         begin
-          render partial: 'demographics_data_single', locals: { comparison_type: 'single', screen_type: params[:screen_type], selected_filters: @filters }
+          render partial: 'demographics_data_single', locals: { comparison_type: 'single', selected_filters: @filters }
         rescue ActionView::Template::Error => e
           Rails.logger.error(e)
           render json: 'Something went wrong.', status: :internal_server_error

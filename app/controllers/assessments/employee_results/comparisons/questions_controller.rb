@@ -37,6 +37,7 @@ module Assessments
         def filter_demographics
           @top_3_bottom_3_enabled = @demographics_data.count >= 6
           year_of_assessment = params[:assessment_year]
+
           begin
             @labels = @comparisons.map(&:label)
             @sets = @comparisons.map { |comparison| comparison.as_demographic_data_for(@question, @filters) }
@@ -46,14 +47,13 @@ module Assessments
               all_tab: params[:all_tab],
               active_year: year_of_assessment,
               comparison_type: 'comparison',
-              screen_type: 'desktop',
               selected_filters: @filters,
               labels: @labels,
               sets: @sets
             }
           rescue ActionView::Template::Error => e
             Rails.logger.error(e)
-            render json: 'Something went wrong', status: :internal_server_error
+            render json: 'Something went wrong.', status: :internal_server_error
           end
         end
 
@@ -67,7 +67,7 @@ module Assessments
 
         def find_demographics_data!
           @filters = params[:filters].present? ? params[:filters].split(',').uniq : []
-          @demographics_data = DemographicsData.all(@assessment, @question, @filters)
+          @demographics_data = DemographicsData.all(@assessment, @question, filters: @filters)
         end
       end
     end
