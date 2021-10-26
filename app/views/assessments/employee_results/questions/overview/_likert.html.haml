@@ -54,8 +54,8 @@
           comparison: local_assigns[:comparison]
 
   - else
-    - question.child_questions.order(number: :asc).with_minimum_response_counts_for(@aggregated_answers).each do |question|
+    - question.child_questions.order(number: :asc).with_minimum_response_counts_for(@aggregated_answers).each do |child_question|
       = render 'assessments/employee_results/child_question',
-        question: question.child_questions,
+        question: child_question,
         section: section, 
         comparision: local_assigns[:comparison]
