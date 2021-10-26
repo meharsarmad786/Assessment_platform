@@ -57,9 +57,11 @@ class ActionPlanItemsController < ApplicationController
     @organisation = current_user.organisation
 
     unless @organisation
-      flash[:alert] = 'You must be signed in as the owner of an organisation '\
-                      'or a representative of the organisation in order to '\
-                      'view the action plan.'
+      flash[:alert] = <<~MESSAGE.squish
+        You must be signed in as the owner of an organisation
+        or a representative of the organisation in order to
+        view the action plan.
+      MESSAGE
       redirect_to root_path
     end
   end
