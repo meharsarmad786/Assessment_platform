@@ -33,10 +33,11 @@ RSpec.describe 'Viewing action plan items', type: :feature, js: true do
       let!(:reps_action_plan_item) do
         create :action_plan_item,
           organisation: action_plan_item.organisation,
-          create_by: rep
+          created_by: rep
       end
 
       it 'owners can view all action plan items for their org' do
+        visit '/action_plan'
         expect(page).to have_text 'Your progress'
         expect(page).to have_text action_plan_item.title
         expect(page).to have_text reps_action_plan_item.title
