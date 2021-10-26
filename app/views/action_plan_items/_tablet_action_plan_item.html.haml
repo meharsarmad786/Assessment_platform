@@ -53,7 +53,7 @@
             = form_with model: ap_item, url: action_plan_item_path(ap_item), method: :patch do |f|
               - if ap_item.completed?
                 = f.hidden_field :completed, value: false
-                = f.submit 'Send back to action plan', class: 'w-full button black text-base'
+                = f.button 'Send back to action plan', class: 'button black text-base'
               - else
                 = f.hidden_field :completed, value: true
                 = f.button class: 'w-full button black' do
