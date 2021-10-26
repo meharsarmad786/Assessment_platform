@@ -84,4 +84,7 @@ RSpec.configure do |config|
     # are always the same
     FactoryBot.reload
   end
+
+  # We use this to simulate closing and opening the browser
+  config.include ShowMeTheCookies, type: :feature
 end

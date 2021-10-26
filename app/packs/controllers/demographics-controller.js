@@ -3,110 +3,64 @@ import { Controller } from 'stimulus';
 // Controls behaviour for demographics filters when viewing results.
 export default class extends Controller {
   static targets = ['filter', 'dataContainer', 'all'];
-  static values = { url: String, comparison: String, assessment: String };
+  static values = { url: String, comparison: String, activeAssessmentYear: String };
 
-  async applyFilter(e) {
-    this.handleAllOption();
-    // TODO:
-    // Need to sort out the groupings and labels for multiple filters.
-    // before this can work with multiple.
-    // For now restrict the filters to just one at a time.
-    this.handleFilters(e);
-    const selectedFilters = this.selectedFilters();
-    const response = await fetch(this.urlValue, {
-      method: 'PATCH',
-      headers: {
-        'Content-Type': 'application/json',
-        'X-CSRF-Token': Rails.csrfToken()
-      },
-      body: JSON.stringify({
-        filters: selectedFilters,
-        comparison_type: this.comparisonValue,
-        anchor_assessment: this.assessmentValue
-      })
-    });
-    // There are multiple containers due to different screen width styling.
-    const containers = this.dataContainerTargets;
-
-    if (response.ok) {
-      const html = await response.text();
-
-      containers && containers.forEach(container => {
-        container.innerHTML = html;
-      });
-    } else {
-      containers && containers.forEach(container => {
-        container.innerHTML = 'Something went wrong';
-      });
-    }
+  initialize() {
+    this.activeAssessmentYear = this.activeAssessmentYearValue;
+    this.isAllTab = false; // initially we want to display the top 3 / bottom 3 tab for comparisons.
   }
 
-  async resetFilters() {
-    this.unCheckFilters();
-
-    const response = await fetch(this.urlValue, {
-      method: 'PATCH',
+  fetchDemographics(filters, screenType) {
+    fetch(`${this.urlValue}?filters=${filters}&assessment_year=${this.activeAssessmentYear}&screen_type=${screenType}&all_tab=${this.isAllTab}`, {
+      method: 'GET',
       headers: {
-        'Content-Type': 'application/json',
+        'Content-Type': 'text/html',
         'X-CSRF-Token': Rails.csrfToken()
-      },
-      body: JSON.stringify({
-        filters: [],
-        comparison_type: this.comparisonValue,
-        anchor_assessment: this.assessmentValue
+      }
+    }).then(response => response.text())
+      .then(data => {
+        this.dataContainerTargets.forEach((container) => { container.innerHTML = data });
       })
+      .catch(console.error);
+  }
+
+  // Called when switching tabs in the year-on-year view to remember the active tab when reloading the partial.
+  setAttributes(event) {
+    this.activeAssessmentYear = event.target.attributes.year.value;
+    this.isAllTab = event.target.attributes.all.value;
+  }
+
+  applyFilter(event) {
+    const screenType = event.target.dataset.screenType;
+    this.handleAllOption();
+
+    // Need to keep mobile and desktop filters in sync to avoid bugs when re-rendering page after the request.
+    this.filterTargets.forEach((filter) => {
+      if (event.target.value === filter.value) {
+        filter.checked = event.target.checked;
+      }
     });
-    // There are multiple containers due to different screen width styling.
-    const containers = this.dataContainerTargets;
 
-    if (response.ok) {
-      const html = await response.text();
+    // find the currently selected filters.
+    this.fetchDemographics(this.selectedFilters(), screenType);
+  }
 
-      containers && containers.forEach(container => {
-        container.innerHTML = html;
-      });
-    } else {
-      containers && containers.forEach(container => {
-        container.innerHTML = 'Something went wrong';
-      });
-    }
+  // reset all filters to get fetch demographics.
+  resetFilters(event) {
+    const screenType = event.target.dataset.screenType;
+    this.allTargets.forEach((allFilter) => { allFilter.checked = true });
+    this.filterTargets.forEach((filter) => filter.checked = false);
+    this.fetchDemographics([], screenType);
   }
 
   selectedFilters() {
     const selected = [];
-    this.filterTargets.forEach((filter) => {
-      if (filter.checked) {
-        selected.push(filter.value);
-      }
-    });
+    this.filterTargets.forEach((filter) => { filter.checked && selected.push(filter.value) });
     return selected;
-  }
-
-  // Until multiple filters are working, uncheck all others
-  handleFilters(e) {
-    if (this.filterTargets.length > 0) {
-      this.filterTargets.forEach((filter) => {
-        if (e.target !== filter) {
-          filter.checked = false;
-        }
-      });
-    }
   }
 
   // Keep the all option selected if there are no filters applied.
   handleAllOption() {
-    if (this.selectedFilters().length > 0) {
-      this.allTargets.forEach(allFilter => {
-        allFilter.checked = false;
-      })
-    } else {
-      this.allTargets.forEach(allFilter => {
-        allFilter.checked = true;
-      })
-    }
-  }
-
-  unCheckFilters() {
-    this.filterTargets.forEach((filter) => filter.checked = false);
+    this.allTargets.forEach(allFilter => { allFilter.checked = this.selectedFilters().length === 0; });
   }
 }

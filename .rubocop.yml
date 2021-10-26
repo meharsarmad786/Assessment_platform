@@ -56,3 +56,13 @@ Style/GlobalVars:
 # Silence for cases such as 'and return'
 Style/AndOr:
   Enabled: false
+
+# We use {} for multi line blocks
+Style/BlockDelimiters:
+  Enabled: false
+
+Lint/NonLocalExitFromIterator:
+  Enabled: false
+
+Style/RedundantReturn:
+  Enabled: false

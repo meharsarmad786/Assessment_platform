@@ -796,7 +796,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
       expect(page).to have_text('Groups who responded most negatively:')
       expect(page).to have_text('Groups who responded most positively:')
       # I've also picked a group, here, to try and cover that too.
-      expect(page).to have_css('.test-top-3-label', text: 'Parents and carers')
+      expect(page).to have_css('.test-top-3-label', text: 'Parents, guardians and carers')
       expect(page).to have_css('.test-top-3-label', text: 'Women')
 
       expect(page).to have_css('.test-bottom-3-label', text: 'Men')
@@ -809,7 +809,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
       expect(page).to have_text('All demographics')
       find('.test-all-demographics-tab-link').click
 
-      expect(page).to have_css('.test-all-demographics-label', text: 'Parents and carers')
+      expect(page).to have_css('.test-all-demographics-label', text: 'Parents, guardians and carers')
     end
 
     it 'renders all demographics in top 3 / bottom 3 by default', js: true do
@@ -824,7 +824,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
       expect(all.checked?).to be true
     end
 
-    it 'can filter by demographics in top 3 / bottom 3', js: true do
+    it 'can filter by demographic', js: true do
       find("#expand-section-#{question.section.number}-question-scores").click
       find("#expand-#{question.id}").click
 
@@ -835,14 +835,16 @@ RSpec.describe 'Viewing employee results', type: :feature do
       expect(page).to have_css('.test-bottom-3-label', text: 'Men')
       # There are multiple on the page hidden, find the one that is not obscured
       filter = all('.test-filter-sexuality', obscured: false).first
-      # Filter so men does not display
+
       filter.click
+      # page should have transitioned to all demographics as there are less than 6
+      expect(page).to have_css('.test-all-demographics-label', text: 'Heterosexual')
       expect(page).not_to have_css('.test-bottom-3-label', text: 'Men')
 
-      # Click All
+      # Click All filter
       find('.test-filter-all', obscured: false).click
 
-      # Expect to see men again
+      # Expect to see men again, page should have transitioned back to top 3 bottom 3
       expect(page).to have_css('.test-bottom-3-label', text: 'Men')
     end
 
@@ -858,9 +860,9 @@ RSpec.describe 'Viewing employee results', type: :feature do
       # There are multiple on the page hidden, find the one that is not obscured
       filter = all('.test-filter-sexuality', obscured: false).first
       filter.click
-      # should be 3 happy LGBQ+s and 4 unhappy Heterosexuals! expect LGBQ+ to not be hidden
+      # should be 3 happy LGBQ+s and 4 unhappy Heterosexuals! expect LGBQ+ to be hidden
       expect(page).not_to have_css('.test-top-3-label', text: 'LGBQ+')
-      expect(page).to have_css('.test-bottom-3-label', text: 'Heterosexual')
+      expect(page).to have_css('.test-all-demographics-label', text: 'Heterosexual')
     end
 
     it 'shows a message if there is no data above the minimum granularity', js: true do

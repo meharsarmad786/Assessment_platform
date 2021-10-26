@@ -1,6 +1,0 @@
--# Rendered via demographics-controller.js after applying filters.
--# Also see action: Assessments::EmployeeResultsController#filtered_demographics
-= render 'assessments/shared/results/demographics/single_assessment',
-  assessment: @assessment,
-  question: @question,
-  demographics: DemographicsData.all(@assessment, @question, @filters)

@@ -4,6 +4,7 @@
 
   %body.bg-grey-library-bg
     .relative.min-h-screen.text-1xl
+      = render 'application/flash'
       .md:flex
         - if @only_show_top_nav
           .grid.grid-row-1
