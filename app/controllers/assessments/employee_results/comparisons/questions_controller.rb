@@ -36,8 +36,7 @@ module Assessments
         # PATCH /assessments/:assessment_id/employee_results/comparisons/questions/:question_id/filter_demographics
         def filter_demographics
           @top_3_bottom_3_enabled = @demographics_data.count >= 6
-          year_of_assessment = params[:assessment_year].to_i
-
+          year_of_assessment = params[:assessment_year]
           begin
             @labels = @comparisons.map(&:label)
             @sets = @comparisons.map { |comparison| comparison.as_demographic_data_for(@question, @filters) }
@@ -53,7 +52,8 @@ module Assessments
               sets: @sets
             }
           rescue ActionView::Template::Error => e
-            render json: e, status: :internal_server_error
+            Rails.logger.error(e)
+            render json: 'Something went wrong', status: :internal_server_error
           end
         end
 

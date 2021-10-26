@@ -9,7 +9,7 @@
       %div{ data: { controller: 'demographics', demographics: { 'active-assessment-year' => { value: @assessment.created_at.year }, assessment: { value: @assessment.id }, comparison: { value: 'comparison' }, url: { value: assessment_comparisons_question_filter_demographics_path(@assessment, @question) } } } }
         = render 'demographics_data_comparison',
           all_tab: 'false',
-          active_year: @assessment.created_at.year,
+          active_year: @assessment.created_at.year.to_s,
           comparison_type: 'comparison',
           screen_type: 'desktop',
           selected_filters: @filters || [],
