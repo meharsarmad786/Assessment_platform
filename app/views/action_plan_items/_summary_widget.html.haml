@@ -5,10 +5,10 @@
 
     .flex.flex-wrap-reverse.-mx-2.mb-8.items-center
       - if @categories.present?
-        .w-full.md:w-2-5.px-2.mb-4
-          .w-full.flex.justify-center
+        .w-full.lg:w-2-5.px-2.mb-4.flex.justify-center.flex-wrap.md:flex-no-wrap.items-center
+          .w-full.md:w-1-2.lg:w-full.flex.justify-center
             .svg-container{ id: 'thing'}
-          .flex.flex-wrap.pt-3
+          .w-full.md:w-1-2.lg:w-full.flex.flex-wrap.pt-3
             - @categories.each do |category|
               .w-full.md:w-1-2.px-2.mb-4{ "data-#{category[:name]}" => category[:total_count] }
                 .recommendation-category.w-full.text-2xs.sm:text-3xs.mt-1.opacity-50.flex.justify-between.px-1{ class: category_tag_colour(category[:name]) }
@@ -19,5 +19,5 @@
           .bg-gray-100.p-3.text-center.inline-block.text-xs.w-full.mx-auto
             %p You dont have any items on your action plan yet.
             %p Explore your full report to see our top recomendations.
-      .w-full.md:w-3-5.px-2.mb-4.hidden.md:block
+      .w-full.md:w-3-5.px-2.mb-4.hidden.lg:block
         = image_tag 'humans-2-characters.svg', alt: 'GEC', class: 'h-auto my-5'
