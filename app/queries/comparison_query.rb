@@ -72,7 +72,7 @@ class ComparisonQuery
       # It's possible the old question doesn't exist either e.g. if the question
       # isn't mapped. DemographicsData will handle that for us by returning an
       # empty set of data when we inspect it.
-      DemographicsData.all(assessment, question, demographic_filters)
+      DemographicsData.all(assessment, question, filters: demographic_filters)
     end
   end
 
