@@ -28,8 +28,9 @@ class ActionPlanItemsController < ApplicationController
     elsif request.xhr?
       render json: { error: 'Was not updated' }, status: :bad_request
     else
-      render action_plan_path, alert: 'Oops, something went wrong. Please try again'
+      redirect_to action_plan_path, alert: 'Oops, something went wrong. Please try again'
     end
+
   rescue ActiveRecord::RecordNotFound => e
     render json: { error: e.message }, status: :not_found
   end
