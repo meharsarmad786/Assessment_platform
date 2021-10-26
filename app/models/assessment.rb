@@ -66,31 +66,31 @@ class Assessment < ApplicationRecord
 
     return false if submitted_assessments.none?
 
-    if self.representatives.none?
+    if representatives.none?
       submitted_assessments.any?
     else
-      self.locations.size == submitted_assessments.size
+      locations.size == submitted_assessments.size
     end
   end
 
   # Nice accessor methods for determining whether a mark falls into a pass,
   # merit, or distinction category.
   def grade
-    return 'pass' if is_pass?
-    return 'merit' if is_merit?
-    return 'distinction' if is_distinction?
+    return 'pass' if pass?
+    return 'merit' if merit?
+    return 'distinction' if distinction?
   end
 
-  def is_pass?
+  def pass?
     mark_within_bounds(60, 70)
   end
 
-  def is_merit?
+  def merit?
     mark_within_bounds(70, 80)
   end
 
   # Using 101 due to the strict less than condition in #mark_within_bounds.
-  def is_distinction?
+  def distinction?
     mark_within_bounds(80, 101)
   end
 
