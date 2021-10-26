@@ -4,7 +4,7 @@
       Your Progress
 
     .flex.flex-wrap-reverse.-mx-2.mb-8.items-center.mt-6
-      - if @categories.present?
+      - if @action_plan_items.present?
         .w-full.lg:w-1-2.px-2.mb-4.flex.justify-center.flex-wrap.md:flex-no-wrap.items-center{ "data-action-plan-item-total" => @action_plan_items.count}
           .w-full.md:w-2-5.lg:w-full.flex.justify-center
             .svg-container{ id: 'category-donut-container'}
@@ -12,7 +12,7 @@
             - @categories.each do |category|
               = render 'category_donut_tag', category: category
       -else
-        .w-full.md:w-1-2.px-2.mb-4
+        .w-full.lg:w-1-2.px-2.mb-4
           .bg-gray-100.p-3.text-center.inline-block.text-xs.w-full.mx-auto
             %p You dont have any items on your action plan yet.
             %p Explore your full report to see our top recomendations.
