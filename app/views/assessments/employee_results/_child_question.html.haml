@@ -1,10 +1,9 @@
-- child_questions.order(number: :asc).with_minimum_response_counts_for(@aggregated_answers).each do |question|
-  - if question.likert? || question.likert_na?
-    = render 'assessments/employee_results/questions/overview/likert',
-      question: question,
-      section: @section,
-      comparison: local_assigns[:comparison]
-  - if question.tick?
-    = render 'assessments/employee_results/questions/overview/tick',
-      question: question,
-      section: @section
+- if question.likert? || question.likert_na?
+  = render 'assessments/employee_results/questions/overview/likert',
+    question: question,
+    section: section,
+    comparison: local_assigns[:comparison]
+- if question.tick?
+  = render 'assessments/employee_results/questions/overview/tick',
+    question: question,
+    section: section

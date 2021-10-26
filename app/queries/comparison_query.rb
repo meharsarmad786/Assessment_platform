@@ -18,7 +18,7 @@ class ComparisonQuery
 
     def data_for_section(section)
       # Is this section part of the assessment?
-      if assessment.employee_survey.sections.find_by(id: section.id)
+      if assessment.employee_survey.sections.where(id: section.id).exists?
         # Get all aggregated answers for questions in that section
         aggregated_answers
           .joins(:question)
@@ -34,7 +34,7 @@ class ComparisonQuery
 
     def data_for_question(question)
       # As above; is this question part of our assessment?
-      if assessment.employee_survey.questions.find_by(id: question.id)
+      if assessment.employee_survey.questions.where(id: question.id).exists?
         # Get 'em!
         #
         # You need the join because ColourBar expects it and we're hackin' it
@@ -65,8 +65,14 @@ class ComparisonQuery
     def as_demographic_data_for(question, demographic_filters = [])
       # is the question part of our assessment? If not, assume we want old
       # question.
-      question = question.old_question unless assessment.employee_survey.questions.where(id: question.id).exists?
-      DemographicsData.all(assessment, question, demographic_filters)
+      unless assessment.employee_survey.questions.where(id: question.id).exists?
+        question = question.old_question
+      end
+
+      # It's possible the old question doesn't exist either e.g. if the question
+      # isn't mapped. DemographicsData will handle that for us by returning an
+      # empty set of data when we inspect it.
+      DemographicsData.all(assessment, question, filters: demographic_filters)
     end
   end
 

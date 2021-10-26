@@ -81,7 +81,7 @@ RSpec.describe DemographicsData, type: :model do
 
     it 'can generate rows for one filter' do
       filter = ['sex']
-      demographics_data = DemographicsData.all(assessment, question, filter)
+      demographics_data = DemographicsData.all(assessment, question, filters: filter)
       labels = demographics_data.map(&:i18n_label)
 
       expect(labels).to include('Men', 'Women')
@@ -94,7 +94,7 @@ RSpec.describe DemographicsData, type: :model do
 
     it 'can generate rows for two filters' do
       filter = ['sex', 'age']
-      demographics_data = DemographicsData.all(assessment, question, filter)
+      demographics_data = DemographicsData.all(assessment, question, filters: filter)
       labels = demographics_data.map(&:i18n_label)
 
       expect(labels).to include('Men, 30 - 39', 'Women, 30 - 39')
@@ -103,7 +103,7 @@ RSpec.describe DemographicsData, type: :model do
 
     it 'can sanitize filters' do
       filter = [' or 1=1;', 'sex']
-      demographics_data = DemographicsData.all(assessment, question, filter)
+      demographics_data = DemographicsData.all(assessment, question, filters: filter)
       # should not error & should ignore dodgy filter
       expect(demographics_data.map(&:label)).to include('man', 'woman')
     end
@@ -176,7 +176,7 @@ RSpec.describe DemographicsData, type: :model do
     it 'filters out demographics containing fewer people than the minimum granularity' do
       # minimum granularity is set to 3, there are 3 men and 2 women.
       filter = ['sex']
-      demographics_data = DemographicsData.all(assessment, question, filter)
+      demographics_data = DemographicsData.all(assessment, question, filters: filter)
       labels = demographics_data.map(&:i18n_label)
 
       expect(labels).not_to include('Women')
@@ -186,7 +186,7 @@ RSpec.describe DemographicsData, type: :model do
     it 'can create groups correctly' do
       # minimum granularity is set to 3, there are 3 Asians and 2 Indigenous employees.
       filter = ['ethnic_group']
-      demographics_data = DemographicsData.all(assessment, question, filter)
+      demographics_data = DemographicsData.all(assessment, question, filters: filter)
       labels = demographics_data.map(&:i18n_label)
 
       expect(labels).not_to include('Indigenous')
@@ -201,7 +201,7 @@ RSpec.describe DemographicsData, type: :model do
     it 'can filter out combined demographics correctly' do
       # minimum granularity is set to 3, there are 3 Heterosexual Men, 1 LGBTQ+ Woman & 1 Heterosexual Woman.
       filter = ['sex', 'sexuality']
-      demographics_data = DemographicsData.all(assessment, question, filter)
+      demographics_data = DemographicsData.all(assessment, question, filters: filter)
       labels = demographics_data.map(&:i18n_label)
 
       expect(labels).not_to include('Women, LGBQ+')
