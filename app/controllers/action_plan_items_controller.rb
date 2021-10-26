@@ -4,6 +4,7 @@ class ActionPlanItemsController < ApplicationController
 
   def index
     @action_plan_items = @organisation.action_plan_items
+
     categories = @action_plan_items.group_by(&:category)
     @categories = summary_categories(categories)
     @upcoming_action_plan_items = @organisation.action_plan_items.upcoming.order_by_due_date
@@ -82,11 +83,15 @@ class ActionPlanItemsController < ApplicationController
   end
 
   def summary_categories(data)
-    thing = []
+    categories = ['collaboration', 'communication', 'education', 'practice_and_policy']
+    summary_categories = []
 
-    data.keys.each do |d|
-      thing << { name: d, total_count: data[d].count }
+    categories.map do |category|
+      completed_count = data[category].present? ? data[category].select(&:completed?).count : 0
+      total_count = data[category].present? ? data[category].count : 0
+      summary_categories << { name: category, total_count: total_count, completed_count: completed_count }
     end
-    thing
+
+    summary_categories
   end
 end

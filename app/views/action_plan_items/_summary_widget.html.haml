@@ -5,16 +5,12 @@
 
     .flex.flex-wrap-reverse.-mx-2.mb-8.items-center.mt-6
       - if @categories.present?
-        .w-full.lg:w-2-5.px-2.mb-4.flex.justify-center.flex-wrap.md:flex-no-wrap.items-center
+        .w-full.lg:w-2-5.px-2.mb-4.flex.justify-center.flex-wrap.md:flex-no-wrap.items-center{ "data-action-plan-item-total" => @action_plan_items.count}
           .w-full.md:w-1-2.lg:w-full.flex.justify-center
             .svg-container{ id: 'thing'}
           .w-full.md:w-1-2.lg:w-full.flex.flex-wrap.pt-3
             - @categories.each do |category|
-              .w-full.md:w-1-2.px-2.mb-4.flex{ "data-#{category[:name]}" => category[:total_count] }
-                .recommendation-category.w-4-5.md:w-3-5.text-2xs.sm:text-3xs.mt-1.px-3{ class: category_tag_colour(category[:name]) }
-                  %div= category[:name].humanize
-                .recommendation-category.w-1-5.md:w-2-5.text-2xs.sm:text-3xs.mt-1.opacity-50.px-3{ class: category_tag_colour(category[:name]) }
-                  %div= "#{category[:total_count]} / #{@action_plan_items.count}"
+              = render 'category_donut_tag', category: category
       -else
         .w-full.md:w-2-5.px-2.mb-4
           .bg-gray-100.p-3.text-center.inline-block.text-xs.w-full.mx-auto

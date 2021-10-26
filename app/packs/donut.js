@@ -7,10 +7,31 @@ const width = 450,
 // The radius of the pieplot is half the width or half the height (smallest one). I subtract a bit of margin.
 const radius = Math.min(width, height) / 2
 window.onload = function(){
-  const collaboration = document.querySelector('[data-collaboration]') && document.querySelector('[data-collaboration]').getAttribute('data-collaboration');
-  const communication = document.querySelector('[data-communication]') && document.querySelector('[data-communication]').getAttribute('data-communication');
-  const education = document.querySelector('[data-education]') && document.querySelector('[data-education]').getAttribute('data-education');
-  const practice_and_policy = document.querySelector('[data-practice_and_policy]') && document.querySelector('[data-practice_and_policy]').getAttribute('data-practice_and_policy');
+  const collaboration = document.querySelector('[data-collaboration-total]') && document.querySelector('[data-collaboration-total]').getAttribute('data-collaboration-total');
+  const communication = document.querySelector('[data-communication-total]') && document.querySelector('[data-communication-total]').getAttribute('data-communication-total');
+  const education = document.querySelector('[data-education-total]') && document.querySelector('[data-education-total]').getAttribute('data-education-total');
+  const practice_and_policy = document.querySelector('[data-practice_and_policy-total]') && document.querySelector('[data-practice_and_policy-total]').getAttribute('data-practice_and_policy-total');
+
+  const collaboration_completed = document.querySelector('[data-collaboration-completed]') && document.querySelector('[data-collaboration-completed]').getAttribute('data-collaboration-completed');
+  const communication_completed = document.querySelector('[data-communication-completed]') && document.querySelector('[data-communication-completed]').getAttribute('data-communication-completed');
+  const education_completed = document.querySelector('[data-education-completed]') && document.querySelector('[data-education-completed]').getAttribute('data-education-completed');
+  const practice_and_policy_completed = document.querySelector('[data-practice_and_policy-completed]') && document.querySelector('[data-practice_and_policy-completed]').getAttribute('data-practice_and_policy-completed');
+
+  const collaboration_total = (Number.isNaN(parseInt(collaboration_completed)) ? 0 : parseInt(collaboration_completed))
+  const communication_total = (Number.isNaN(parseInt(communication_completed)) ? 0 : parseInt(communication_completed))
+  const education_total = (Number.isNaN(parseInt(education_completed)) ? 0 : parseInt(education_completed))
+  const practice_and_policy_total = (Number.isNaN(parseInt(practice_and_policy_completed)) ? 0 : parseInt(practice_and_policy_completed))
+
+  const total = document.querySelector('[data-action-plan-item-total]') && document.querySelector('[data-action-plan-item-total]').getAttribute('data-action-plan-item-total');
+  const total_complete = collaboration_total + communication_total + education_total + practice_and_policy_total
+
+  console.log(parseInt(collaboration_total))
+  console.log(parseInt(communication_total))
+  console.log(Number.isNaN(parseInt(education_total)))
+  console.log(parseInt(practice_and_policy_total))
+
+
+  console.log(typeof 'total_complete')
 
   const collaboration_blue = "#AFDAE6"
   const communication_pink = "#F1C9DC"
@@ -42,7 +63,7 @@ window.onload = function(){
 
   svg
     .append("text")
-    // .text("Completed")
+    .text("Completed")
     .style("text-anchor", "middle")
     .style("dominant-baseline", "auto")
     .attr("y", -35)
@@ -50,15 +71,15 @@ window.onload = function(){
     .attr("font-family", "Raleway")
     .attr("font-weight", "400")
 
-  ///svg
-    // .append("text")
-    // .text("12/27")
-    // .style("text-anchor", "middle")
-    // .style("dominant-baseline", "hanging")
-    // .attr("y", -10)
-    // .attr("font-size", "80px")
-    // .attr("font-family", "Inter")
-    // .attr("font-weight", "600")
+  svg
+    .append("text")
+    .text(`${total_complete}/${total}`)
+    .style("text-anchor", "middle")
+    .style("dominant-baseline", "hanging")
+    .attr("y", -10)
+    .attr("font-size", "80px")
+    .attr("font-family", "Inter")
+    .attr("font-weight", "600")
 
   // Build the pie chart: Basically, each part of the pie is a path that we build using the arc function.
   svg
