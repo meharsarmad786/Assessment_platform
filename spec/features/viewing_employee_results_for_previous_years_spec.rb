@@ -332,7 +332,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
       it 'shows a message section & question level' do
         visit "/assessments/#{assessment_2.id}/employee_results/comparisons"
         within "#test-section-number-#{question_2021.section.id}-2020" do
-          expect(page).to have_content('No equivalent past question')
+          expect(page).to have_content('Comparison not available.')
           expect(page).to_not have_css('.test-colour-bar', visible: :hidden)
         end
 
