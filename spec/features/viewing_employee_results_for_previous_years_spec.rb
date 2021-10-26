@@ -342,7 +342,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
         expect(page).to_not have_text 'Fetching results'
         within "#test-question-#{question_2021.id}-2020" do
           expect(page).to have_content(assessment_1.created_at.year)
-          expect(page).to have_content('No data')
+          expect(page).to have_content('Comparison not available.')
           expect(page).to_not have_css('.test-colour-bar', visible: :hidden)
         end
       end
