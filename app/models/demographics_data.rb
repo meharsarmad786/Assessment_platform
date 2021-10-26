@@ -37,7 +37,6 @@ class DemographicsData
     @question = question
     demographics = sanitized_filters.present? ? sanitized_filters : EmployeeAssessment::ALL_DEMOGRAPHICS
     grouping_sets = sanitized_filters.present? ? filtered_groupings(demographics) : default_groupings
-    location_sql_string = location.present? ? "AND location_id = #{location.id}" : ''
 
     return self unless aggregated_answers_present?(assessment, question)
     query = <<-SQL.squish
@@ -59,7 +58,7 @@ class DemographicsData
         JOIN questions q ON aggregated_answers.question_id = q.id
           WHERE question_id = #{question.id}
           AND assessment_id = #{assessment.id}
-          #{location_sql_string}
+          #{"AND location_id = #{location.id}" if location.present?}
         GROUP BY
         GROUPING SETS (#{grouping_sets}))
         SELECT *,

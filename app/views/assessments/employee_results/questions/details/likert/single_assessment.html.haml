@@ -3,10 +3,10 @@
     data: {
       controller: 'demographics',
       demographics: {
-        'active-assessment-year' => { value: @assessment.created_at.year },
-        assessment: { value: @assessment.id },
-        comparison: { value: 'single' },
-        url: { value: assessment_question_filter_demographics_url(@assessment, @question, location: @location) }
+        active_assessment_year_value: @assessment.created_at.year,
+        assessment_value: @assessment.id,
+        comparison_value: 'single',
+        url_value: assessment_question_filter_demographics_url(@assessment, @question, location: @location)
       }
     }
   }

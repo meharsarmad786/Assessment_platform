@@ -6,7 +6,17 @@
       %h2.hidden.lg:block.text-xl.font-semibold.mt-4.mb-8
         Question results breakdown
       -# And the results are nested _again_, but only on desktop
-      %div{ data: { controller: 'demographics', demographics: { 'active-assessment-year' => { value: @assessment.created_at.year }, assessment: { value: @assessment.id }, comparison: { value: 'comparison' }, url: { value: assessment_comparisons_question_filter_demographics_url(@assessment, @question) } } } }
+      %div{
+        data: {
+          controller: 'demographics',
+          demographics: {
+            active_assessment_year_value: @assessment.created_at.year,
+            assessment_value: @assessment.id,
+            comparison_value: 'comparison',
+            url_value: assessment_comparisons_question_filter_demographics_url(@assessment, @question)
+          }
+        }
+      }
         = render 'demographics_data_comparison',
           all_tab: 'false',
           active_year: @assessment.created_at.year,
