@@ -6,13 +6,14 @@
     .flex.flex-wrap-reverse.-mx-2.mb-8.items-center
       - if @categories.present?
         .w-full.md:w-2-5.px-2.mb-4
-          .svg-container{ id: 'thing'}
-          .grid.grid-cols-2
+          .w-full.flex.justify-center
+            .svg-container{ id: 'thing'}
+          .flex.flex-wrap
             - @categories.each do |category|
-              %div{ "data-#{category[:name]}" => category[:total_count] }
-                = render 'category_tag', category: category[:name]
-                .recommendation-category.sm:text-3xs.sm:w-24.mt-1{ class: category_tag_colour(category[:name]) }
-                  = "#{category[:total_count]} / #{@action_plan_items.count}"
+              .w-full.md:w-1-2.px-2.mb-4{ "data-#{category[:name]}" => category[:total_count] }
+                .recommendation-category.w-full.text-2xs.sm:text-3xs.mt-1.opacity-50.flex.justify-between.px-1{ class: category_tag_colour(category[:name]) }
+                  %div= category[:name].humanize
+                  %div= "#{category[:total_count]} / #{@action_plan_items.count}"
       -else
         .w-full.md:w-2-5.px-2.mb-4
           .bg-gray-100.p-3.text-center.inline-block.text-xs.w-full.mx-auto

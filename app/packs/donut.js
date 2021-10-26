@@ -42,7 +42,7 @@ window.onload = function(){
 
   svg
     .append("text")
-    .text("Completed")
+    // .text("Completed")
     .style("text-anchor", "middle")
     .style("dominant-baseline", "auto")
     .attr("y", -35)
@@ -50,15 +50,15 @@ window.onload = function(){
     .attr("font-family", "Raleway")
     .attr("font-weight", "400")
 
-  svg
-    .append("text")
-    .text("12/27")
-    .style("text-anchor", "middle")
-    .style("dominant-baseline", "hanging")
-    .attr("y", -10)
-    .attr("font-size", "80px")
-    .attr("font-family", "Inter")
-    .attr("font-weight", "600")
+  ///svg
+    // .append("text")
+    // .text("12/27")
+    // .style("text-anchor", "middle")
+    // .style("dominant-baseline", "hanging")
+    // .attr("y", -10)
+    // .attr("font-size", "80px")
+    // .attr("font-family", "Inter")
+    // .attr("font-weight", "600")
 
   // Build the pie chart: Basically, each part of the pie is a path that we build using the arc function.
   svg
