@@ -13,7 +13,7 @@
             active_assessment_year_value: @assessment.created_at.year,
             assessment_value: @assessment.id,
             comparison_value: 'comparison',
-            url_value: assessment_comparisons_question_filter_demographics_url(@assessment, @question)
+            url_value: assessment_comparisons_question_filter_demographics_url(@assessment, @question, comparison_params)
           }
         }
       }
