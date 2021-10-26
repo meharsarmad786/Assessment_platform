@@ -11,6 +11,10 @@
   &.yellow {
     background-image: linear-gradient(theme('colors.yellow.light'), theme('colors.yellow.dark'));
   }
+
+  &.blue {
+    background-image: linear-gradient(theme('colors.blue.dark-sky'), theme('colors.blue.light-sky'));
+  }
 }
 
 .wizard {

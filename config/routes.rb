@@ -101,6 +101,9 @@ Rails.application.routes.draw do
   # E-learning resources
   resources :resources, only: [:index, :show]
   get 'category', to: 'resources#category'
+  get '/library/:organisation_id', to: 'library_magic_links#new', as: :new_library_magic_link
+  post '/library/:organisation_id', to: 'library_magic_links#create', as: :library_magic_links
+  get '/employees/library_sign_in', to: 'employees/library_sessions#new'
 
   resources :action_plan_items, only: [:create, :update, :destroy]
   get 'action_plan', to: 'action_plan_items#index'
@@ -126,6 +129,12 @@ Rails.application.routes.draw do
     sessions: 'sessions',
     passwords: 'passwords'
   }
+
+  # We're using devise for employees, but we don't use _any_ of their
+  # controllers. So this doesn't actually create any routes right now, it just
+  # tells Devise that Employee exists, which adds :employee as a Warden scope
+  # so you can pass an instance of an employee to Devise methods like sign_in.
+  devise_for :employees
 
   devise_scope :user do
     # Interstitial page for after a user signs up, but before they've confirmed

@@ -26,6 +26,10 @@ class User < ApplicationRecord
     class_name: 'Organisation',
     foreign_key: :viewable_organisation_id
 
+  def assoc_with_another_org?(other_org)
+    organisation != other_org
+  end
+
   def organisation
     owner_of || representative_for.last&.assessment&.organisation || viewable_organisation
   end
