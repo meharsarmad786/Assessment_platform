@@ -39,4 +39,8 @@ class ActionPlanItem < ApplicationRecord
 
     create!(ap_item_attributes)
   end
+
+  def creator
+    created_by.name
+  end
 end

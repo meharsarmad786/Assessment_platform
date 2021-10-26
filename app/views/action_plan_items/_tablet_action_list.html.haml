@@ -5,10 +5,11 @@
         .pl-3
           = render 'assessments/shared/results/expand_button'
         = render 'category_tag', category: ap_item.category
-      .col-span-5.lg:col-span-4.text-sm.md:text-lg.font-semibold.font-brand.flex.items-center= ap_item.title
-      .col-span-4.lg:col-span-6.grid.grid-cols-2.lg:grid-cols-5.gap-4
+      .col-span-4.lg:col-span-3.text-sm.md:text-lg.font-semibold.font-brand.flex.items-center= ap_item.title
+      .col-span-4.lg:col-span-6.grid.grid-cols-4.lg:grid-cols-7.gap-4
         .flex.items-center.justify-center.text-grey-2.text-xs= ap_item.due_date.strftime('%d %b %y') if ap_item.due_date.present?
         .flex.items-center.justify-center= render 'severity_tag', severity: ap_item.severity
+        .flex.items-center.justify-center.font-sans.text-sm.font-normal.col-span-2.lg:col-span-1= ap_item.creator if ap_item.creator.present?
         .hidden.lg:flex.col-span-3.font-normal.text-sm.items-center.mr-8{ data: { target: 'action-plan.notesSummary' } }
           -if ap_item.notes.present?
             .line-clamp-2
