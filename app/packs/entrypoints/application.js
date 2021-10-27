@@ -53,4 +53,4 @@ require("d3")
 // const imagePath = (name) => images(name, true)
 
 import 'controllers'
-import 'donut.js'
+import 'donut'
