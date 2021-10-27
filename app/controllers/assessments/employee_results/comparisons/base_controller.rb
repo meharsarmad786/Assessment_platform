@@ -1,6 +1,10 @@
 module Assessments
   module EmployeeResults
     module Comparisons
+      # Base controller for other comparison controllers. Loads the
+      # @comparisons query object, makes sure the user has access to the
+      # assessments they're looking at, handles any custom comparison filtering
+      # etc.
       class BaseController < ApplicationController
         before_action :authenticate_user!, :find_organisation!, :find_completed_assessments!,
           :load_comparison_sets, :ensure_assessment_is_paid!, :set_comparison!

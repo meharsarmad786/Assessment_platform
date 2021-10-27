@@ -2,7 +2,7 @@ module Assessments
   module EmployeeResults
     module Comparisons
       class QuestionsController < BaseController
-        before_action :find_aggregated_answers!, :find_demographics_data!, only: [:filter_demographics]
+        before_action :find_question!, :find_demographics_data!, only: [:filter_demographics]
 
         def show
           # initially set this to true, after applying filters it is worked out in #filter_demographics
@@ -32,7 +32,8 @@ module Assessments
           render 'assessments/employee_results/questions/details/likert/two_assessments', layout: false
         end
 
-        # Used for filtering the top 3/ bottom 3 demographics results - via demographics-controller.js
+        # Used for filtering the top 3/ bottom 3 demographics results - via
+        # demographics-controller.js
         # PATCH /assessments/:assessment_id/employee_results/comparisons/questions/:question_id/filter_demographics
         def filter_demographics
           @top_3_bottom_3_enabled = @demographics_data.count >= 6
@@ -59,10 +60,9 @@ module Assessments
 
         private
 
-        def find_aggregated_answers!
+        def find_question!
           @question = Question.find(params[:question_id])
           @section = @question.section
-          @aggregated_answers = AggregatedAnswer.where(assessment: @assessment, question: @section.questions)
         end
 
         def find_demographics_data!

@@ -3,10 +3,6 @@ module Assessments
     module Comparisons
       class AssessmentsController < BaseController
         # Show the user an assessment comparison (year on year)
-        # This might not be the right controller action but I'm doing my
-        # best to refactor assessments#show, sections#show, and questions#show
-        # in the context of comparisons for the sake of hotwire. It might not
-        # be the best approach, let's see...
         def show
           # Redirect the user if their employees have not responded.
           unless @comparisons.all?(&:responded?)
