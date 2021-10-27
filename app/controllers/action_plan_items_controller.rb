@@ -87,7 +87,7 @@ class ActionPlanItemsController < ApplicationController
 
     categories.map do |category|
       if data[category].present?
-        completed_count = data[category].select(&:completed?).count
+        completed_count = data[category].count(&:completed?)
         total_count = data[category].count
         summary_categories << { name: category, total_count: total_count, completed_count: completed_count }
       else
