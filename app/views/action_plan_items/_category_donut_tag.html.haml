@@ -2,4 +2,4 @@
   .recommendation-category.w-4-5.md:w-3-5.text-3xs.sm:text-3xs.flex.justify-center.items-center.px-3{ class: category_tag_colour(category[:name]) }
     = category[:name].humanize
   .recommendation-category.w-1-5.md:w-2-5.text-3xs.sm:text-3xs.opacity-50.flex.justify-center.items-center.px-3{ class: category_tag_colour(category[:name]) }
-    = "#{category[:completed_count]} / #{category[:total_count]}"
+    #{category[:completed_count]} / #{category[:total_count]}
