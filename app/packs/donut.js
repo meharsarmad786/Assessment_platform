@@ -1,27 +1,20 @@
 import * as d3 from "d3";
 
-// set the dimensions and margins of the graph
-const width = 450,
-      height = 450;
+window.makeDonut = function(categories, total_count){
+  // set the dimensions and margins of the graph
+  const width = 450,
+        height = 450;
 
-// The radius of the pieplot is half the width or half the height (smallest one). I subtract a bit of margin.
-const radius = Math.min(width, height) / 2;
-window.onload = function(){
-  // these are used for the size of each category arc
-  const collaboration = document.querySelector('[data-collaboration-total]')?.getAttribute('data-collaboration-total');
-  const communication = document.querySelector('[data-communication-total]')?.getAttribute('data-communication-total');
-  const education = document.querySelector('[data-education-total]')?.getAttribute('data-education-total');
-  const practice_and_policy = document.querySelector('[data-practice_and_policy-total]')?.getAttribute('data-practice_and_policy-total');
+  // The radius of the pieplot is half the width or half the height (smallest one). I subtract a bit of margin.
+  const radius = Math.min(width, height) / 2;
 
-  // these are used for the completed mark in the center of the donut
-  const collaboration_total = document.querySelector('[data-collaboration-completed]')?.getAttribute('data-collaboration-completed');
-  const communication_total = document.querySelector('[data-communication-completed]')?.getAttribute('data-communication-completed');
-  const education_total = document.querySelector('[data-education-completed]')?.getAttribute('data-education-completed');
-  const practice_and_policy_total = document.querySelector('[data-practice_and_policy-completed]')?.getAttribute('data-practice_and_policy-completed');
+  const collaboration = categories.find(category => category.name === "collaboration");
+  const communication = categories.find(category => category.name === "communication");
+  const education = categories.find(category => category.name === "education");
+  const practice_and_policy = categories.find(category => category.name === "practice_and_policy");
 
-  // these are used for the completed mark total
-  const total = document.querySelector('[data-action-plan-item-total]')?.getAttribute('data-action-plan-item-total');
-  const total_complete = parseInt(collaboration_total) + parseInt(communication_total) + parseInt(education_total) + parseInt(practice_and_policy_total);
+  // this is used for the completed mark total
+  const total_complete = parseInt(collaboration.completed_count) + parseInt(communication.completed_count) + parseInt(education.completed_count) + parseInt(practice_and_policy.completed_count);
 
   // these are the colours used for the arc segments
   const collaboration_blue = "#AFDAE6";
@@ -38,7 +31,7 @@ window.onload = function(){
       .attr("transform", `translate(${width / 2},${height / 2})`);
 
   // Create data
-  const data = { a: collaboration, b: communication, c: education, d:practice_and_policy }
+  const data = { a: collaboration.total_count, b: communication.total_count, c: education.total_count, d:practice_and_policy.total_count }
 
   // set the color scale
   const color = d3.scaleOrdinal()
@@ -64,7 +57,7 @@ window.onload = function(){
 
   svg
     .append("text")
-    .text(`${total_complete}/${total}`)
+    .text(`${total_complete}/${total_count}`)
     .style("text-anchor", "middle")
     .style("dominant-baseline", "hanging")
     .attr("y", -10)
