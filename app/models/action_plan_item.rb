@@ -14,7 +14,8 @@ class ActionPlanItem < ApplicationRecord
   scope :completed, -> { where(completed: true) }
   scope :order_by_due_date, -> { order(due_date: :asc) }
 
-  def self.create_from_recommendation!(rec, org, plan_item_params, created_by)
+  def self.create_from_recommendation!(org, plan_item_params, created_by)
+    rec = Recommendation.find(plan_item_params[:recommendation_id])
     ap_item_attributes = {
       title: rec.title,
       description: rec.body,

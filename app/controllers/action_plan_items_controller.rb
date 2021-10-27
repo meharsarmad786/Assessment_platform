@@ -13,10 +13,8 @@ class ActionPlanItemsController < ApplicationController
   end
 
   def create
-    if params[:recommendation_id]
-      rec = Recommendation.find(params[:recommendation_id])
+    if params[:action_plan_item][:recommendation_id]
       ActionPlanItem.create_from_recommendation!(
-        rec,
         @organisation,
         plan_item_params,
         current_user
@@ -37,7 +35,7 @@ class ActionPlanItemsController < ApplicationController
       @organisation.action_plan_items.find(params[:id])
     end
 
-    if @action_plan_item.update(update_plan_item_params)
+    if @action_plan_item.update(plan_item_params)
       if request.xhr?
         render json: { message: 'Updated' }, status: :ok
       else
@@ -92,10 +90,9 @@ class ActionPlanItemsController < ApplicationController
   end
 
   def plan_item_params
-    params.permit(:due_date, :severity, :notes, :title, :category)
-  end
-
-  def update_plan_item_params
-    params.require(:action_plan_item).permit(:due_date, :severity, :notes, :title, :category, :completed)
+    params.require(:action_plan_item).permit(
+      :recommendation_id, :due_date, :severity,
+      :notes, :title, :category, :completed
+    )
   end
 end

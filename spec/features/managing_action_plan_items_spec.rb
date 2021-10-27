@@ -26,9 +26,9 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
 
       # Fill in additional details
       within '.modal' do
-        fill_in 'due_date', with: Date.tomorrow
-        select 'Low', from: 'severity'
-        fill_in 'notes', with: notes
+        fill_in 'action_plan_item[due_date]', with: Date.tomorrow
+        select 'Low', from: 'action_plan_item[severity]'
+        fill_in 'action_plan_item[notes]', with: notes
         click_button 'Add to plan'
         expect(page).not_to have_button 'Add to plan'
         expect(page).to have_button('Added to plan', disabled: true)
@@ -84,11 +84,11 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
 
       # Fill in additional details
       within '.modal' do
-        fill_in 'title', with: title
-        fill_in 'due_date', with: Date.tomorrow
-        select 'High', from: 'severity'
-        select 'Communication', from: 'category'
-        fill_in 'notes', with: notes
+        fill_in 'action_plan_item[title]', with: title
+        fill_in 'action_plan_item[due_date]', with: Date.tomorrow
+        select 'High', from: 'action_plan_item[severity]'
+        select 'Communication', from: 'action_plan_item[category]'
+        fill_in 'action_plan_item[notes]', with: notes
         click_button 'Add to plan'
         expect(page).not_to have_button 'Add to plan'
       end
@@ -107,16 +107,16 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
 
       # Fill in additional details
       within '.modal' do
-        fill_in 'due_date', with: Date.tomorrow
-        select 'High', from: 'severity'
-        select 'Education', from: 'category'
-        fill_in 'notes', with: notes
+        fill_in 'action_plan_item[due_date]', with: Date.tomorrow
+        select 'High', from: 'action_plan_item[severity]'
+        select 'Education', from: 'action_plan_item[category]'
+        fill_in 'action_plan_item[notes]', with: notes
         click_button 'Add to plan'
 
-        message = page.find('input[name="title"]').native.attribute('validationMessage')
+        message = page.find('input[name="action_plan_item[title]"]').native.attribute('validationMessage')
         expect(message).to eq 'Please fill out this field.'
 
-        fill_in 'title', with: title
+        fill_in 'action_plan_item[title]', with: title
         click_button 'Add to plan'
         expect(page).not_to have_button 'Add to plan'
       end
