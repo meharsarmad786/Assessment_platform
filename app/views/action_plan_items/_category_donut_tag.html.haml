@@ -1,5 +1,5 @@
-.w-full.md:w-1-2.px-2.mb-4.flex{ "data-#{category[:name]}-total" => category[:total_count], "data-#{category[:name]}-completed" => category[:completed_count] }
-  .recommendation-category.w-4-5.md:w-3-5.text-3xs.sm:text-3xs.flex.justify-center.items-center.px-3{ class: category_tag_colour(category[:name]) }
+.w-full.sm:w-1-2.px-2.mb-4.flex{ "data-#{category[:name]}-total" => category[:total_count], "data-#{category[:name]}-completed" => category[:completed_count] }
+  .recommendation-category.w-4-5.text-xs.flex.justify-center.items-center.px-3{ class: category_tag_colour(category[:name]) }
     = category[:name].humanize
-  .recommendation-category.w-1-5.md:w-2-5.text-3xs.sm:text-3xs.opacity-50.flex.justify-center.items-center.px-3{ class: category_tag_colour(category[:name]) }
-    #{category[:completed_count]} / #{category[:total_count]}
+  .recommendation-category.w-1-5.text-xs.opacity-50.flex.justify-center.items-center.px-3{ class: category_tag_colour(category[:name]) }
+    #{category[:completed_count]}/#{category[:total_count]}

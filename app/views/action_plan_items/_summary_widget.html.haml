@@ -3,12 +3,12 @@
     .text-2xl.font-semibold
       Your Progress
 
-    .flex.flex-wrap-reverse.-mx-2.mb-8.items-center.mt-6
+    .flex.flex-wrap-reverse.-mx-2.mb-8.items-center.mt-10
       - if @action_plan_items.present?
         .w-full.lg:w-1-2.px-2.mb-4.flex.justify-center.flex-wrap.md:flex-no-wrap.items-center{ "data-action-plan-item-total" => @action_plan_items.count}
-          .w-full.md:w-2-5.lg:w-full.flex.justify-center
+          .w-full.md:w-2-5.lg:w-full.flex.justify-center.lg:mx-12.max-w-sm
             .svg-container{ id: 'category-donut-container'}
-          .w-full.md:w-3-5.lg:w-full.flex.flex-wrap.pt-3
+          .w-full.md:w-3-5.lg:w-full.flex.flex-wrap.pt-10
             - @categories.each do |category|
               = render 'category_donut_tag', category: category
       -else

@@ -1,8 +1,8 @@
 .svg-container {
   display: inline-block;
   position: relative;
-  width: 70%;
-  padding-bottom: 70%; /* aspect ratio */
+  width: 90%;
+  padding-bottom: 90%; /* aspect ratio */
   vertical-align: top;
   overflow: hidden;
 }
