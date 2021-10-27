@@ -34,6 +34,10 @@ class ColourBar::Summary
     self
   end
 
+  def has_data?
+    @agg_answers_and_questions.any?
+  end
+
   # Returns which colours are present
   def colours
     %w(grey green amber red).reject { |colour| send("#{colour}_score").zero? }

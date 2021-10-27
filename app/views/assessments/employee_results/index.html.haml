@@ -7,14 +7,11 @@
     - if current_user.owner_of
       = link_to 'Manage viewers', viewers_path, class: 'button black capitalize text-xs lg:text-sm', aria: { label: 'Manage viewers' }
 
-- if @aggregated_answers.none?
-  .text-base.md:text-3xl.mb-0.md:my-16 No results matching those filters.
-- else
-  .my-4.md:my-6.results.bg-white.-mx-3.md:mx-0.md:px-8.md:py-4
-    .flex.justify-between.p-4.md:p-0
-      .text-2xl.font-semibold
-        Full Report
-      = render 'assessments/shared/dropdowns', locations: @locations, completed_assessments: @completed_assessments, path_helper: :assessment_employee_results_path
+.my-4.md:my-6.results.bg-white.-mx-3.md:mx-0.md:px-8.md:py-4
+  .flex.justify-between.p-4.md:p-0
+    .text-2xl.font-semibold
+      Full Report
+    = render 'assessments/shared/dropdowns', locations: @locations, completed_assessments: @completed_assessments, path_helper: :assessment_employee_results_path
 
-    - @sections.each do |section|
-      = render 'assessments/employee_results/section', section: section, comparison: @comparison
+  - @sections.each do |section|
+    = render 'assessments/employee_results/section', section: section, comparison: @comparison

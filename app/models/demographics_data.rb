@@ -104,7 +104,11 @@ class DemographicsData
   end
 
   def aggregated_answers_present?(assessment, question)
-    AggregatedAnswer.where(assessment_id: assessment.id, question_id: question.id).present?
+    # We can't find demographics data for a question / assessment that doesn't
+    # exist
+    return false unless assessment && question
+
+    AggregatedAnswer.where(assessment_id: assessment.id, question_id: question.id).exists?
   end
 
   def too_small?(row)

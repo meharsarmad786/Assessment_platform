@@ -25,6 +25,8 @@
 
   .hidden{ data: { results: { target: 'details' } } }
     - if local_assigns[:comparison]
+      -# TODO. Don't blindly pass params around.
+      -# %turbo-frame{ id: "section_responses", src: assessment_comparisons_section_path(@assessment, section, { compare: params[:compare].map(&:permit!) }), loading: 'lazy' }
       %turbo-frame{ id: "section_responses", src: assessment_comparisons_section_path(@assessment, section), loading: 'lazy' }
         = render 'assessments/employee_results/fetching_results'
     - else
