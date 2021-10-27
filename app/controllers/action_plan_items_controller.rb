@@ -82,7 +82,7 @@ class ActionPlanItemsController < ApplicationController
   end
 
   def summary_categories(data)
-    categories = ['collaboration', 'communication', 'education', 'practice_and_policy']
+    categories = Recommendation.categories.keys
     summary_categories = []
 
     categories.map do |category|
