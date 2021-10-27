@@ -5,6 +5,7 @@ module Assessments
         def show
           @section = Section.find params[:id]
           @important_questions = ImportantQuestions.new @assessment
+
           render 'assessments/employee_results/sections/show'
         end
       end
