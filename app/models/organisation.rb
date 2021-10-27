@@ -68,4 +68,23 @@ class Organisation < ApplicationRecord
   def membership_about_to_expire_or_expired?
     membership_active_until < 8.weeks.from_now
   end
+
+  def action_plan_summary_categories
+    data = action_plan_items.group_by(&:category)
+
+    categories = Recommendation.categories.keys
+    summary_categories = []
+
+    categories.map do |category|
+      if data[category].present?
+        completed_count = data[category].count(&:completed?)
+        total_count = data[category].count
+        summary_categories << { name: category, total_count: total_count, completed_count: completed_count }
+      else
+        summary_categories << { name: category, total_count: 0, completed_count: 0 }
+      end
+    end
+
+    summary_categories
+  end
 end
