@@ -37,7 +37,7 @@ window.onload = function(){
     .append("g")
       .attr("transform", `translate(${width / 2},${height / 2})`);
 
-  // Create dummy data
+  // Create data
   const data = {a: collaboration, b: communication, c: education, d:practice_and_policy}
 
   // set the color scale
