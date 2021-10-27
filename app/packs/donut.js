@@ -5,7 +5,7 @@ const width = 450,
       height = 450;
 
 // The radius of the pieplot is half the width or half the height (smallest one). I subtract a bit of margin.
-const radius = Math.min(width, height) / 2
+const radius = Math.min(width, height) / 2;
 window.onload = function(){
   // these are used for the size of each category arc
   const collaboration = document.querySelector('[data-collaboration-total]')?.getAttribute('data-collaboration-total');
@@ -21,13 +21,13 @@ window.onload = function(){
 
   // these are used for the completed mark total
   const total = document.querySelector('[data-action-plan-item-total]')?.getAttribute('data-action-plan-item-total');
-  const total_complete = parseInt(collaboration_total) + parseInt(communication_total) + parseInt(education_total) + parseInt(practice_and_policy_total)
+  const total_complete = parseInt(collaboration_total) + parseInt(communication_total) + parseInt(education_total) + parseInt(practice_and_policy_total);
 
   // these are the colours used for the arc segments
-  const collaboration_blue = "#AFDAE6"
-  const communication_pink = "#F1C9DC"
-  const education_green = "#C8DCD0"
-  const practice_and_policy_yellow = "#F9DD4B"
+  const collaboration_blue = "#AFDAE6";
+  const communication_pink = "#F1C9DC";
+  const education_green = "#C8DCD0";
+  const practice_and_policy_yellow = "#F9DD4B";
 
   // append the svg object to the div called 'my_dataviz'
   const svg = d3.select("#category-donut-container")
@@ -38,7 +38,7 @@ window.onload = function(){
       .attr("transform", `translate(${width / 2},${height / 2})`);
 
   // Create data
-  const data = {a: collaboration, b: communication, c: education, d:practice_and_policy}
+  const data = { a: collaboration, b: communication, c: education, d:practice_and_policy }
 
   // set the color scale
   const color = d3.scaleOrdinal()
