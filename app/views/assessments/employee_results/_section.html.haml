@@ -24,23 +24,8 @@
 
   .hidden{ data: { results: { target: 'details' } } }
     - if local_assigns[:comparison]
-      -# TODO. Don't blindly pass params around.
-
       %turbo-frame{ id: "section_responses", src: assessment_comparisons_section_path(@assessment, section, comparison_params), loading: 'lazy' }
         = render 'assessments/employee_results/fetching_results'
     - else
       %turbo-frame{ id: "section_responses", src: assessment_section_path(@assessment, section, location_params), loading: 'lazy' }
         = render 'assessments/employee_results/fetching_results'
-
--# TODO: remove after testing.
--# Notes for myself
--#
--# V2 assessment
--# ?compare[][assessment_id]=152&compare[][assessment_id]=151
--# ?compare[][location_id]=86&compare[][location_id]=87
--# ?compare[][department_id]=28&compare[][department_id]=29
--# ?compare[][department_id]=28&compare[][location_id]=87&compare[][department_id]=29&compare[][location_id]=86
--# ?compare[][assessment_id]=152&compare[][department_id]=28&compare[][location_id]=87&compare[][assessment_id]=151&compare[][location_id]=84
--#
--# V1 assessment
--# ?compare[][location_id]=76&compare[][assessment_id]=146&compare[][assessment_id]=146&compare[][location_id]=76
