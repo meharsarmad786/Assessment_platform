@@ -60,9 +60,3 @@ Style/AndOr:
 # We use {} for multi line blocks
 Style/BlockDelimiters:
   Enabled: false
-
-Lint/NonLocalExitFromIterator:
-  Enabled: false
-
-Style/RedundantReturn:
-  Enabled: false
