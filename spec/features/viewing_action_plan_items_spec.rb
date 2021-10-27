@@ -16,7 +16,7 @@ RSpec.describe 'Viewing action plan items', type: :feature, js: true do
     end
 
     it 'user can see action plan items' do
-      expect(page).to have_text 'Your progress'
+      expect(page).to have_text 'Your recommendations'
       expect(page).to have_text action_plan_item.title
       expect(page).not_to have_text action_plan_item_2.title
     end
