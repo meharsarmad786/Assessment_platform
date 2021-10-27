@@ -40,7 +40,6 @@ require("@rails/activestorage").start();
 require("channels");
 require("trix")
 require("@rails/actiontext")
-require("d3")
 // If you're adding more admin-only JS, consider refactoring this out
 // into a separate entry point; we just didn't have time when adding trix.
 
