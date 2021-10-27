@@ -8,7 +8,9 @@ RSpec.describe DemographicsData, type: :model do
     let!(:location1) { create(:location, assessment: assessment) }
     let!(:location2) { create(:location, assessment: assessment) }
     let!(:department1) { create(:department, assessment: assessment) }
-    let!(:department2) { create(:department, assessment: assessment) }
+    # FFaker generated me the same name on both departments and it caused test failures
+    # as department2 failed validation!
+    let!(:department2) { create(:department, assessment: assessment, name: 'department2') }
 
     let!(:employee_answer_1) { create(:answer, :likert) }
     let!(:employee_answer_2) { create(:answer, :likert) }
