@@ -167,16 +167,16 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
 
     context 'if something goes wrong while updating' do
       context 'and the record is not found' do
-        before do
-          allow(ActionPlanItem).to receive(:find).and_raise(ActiveRecord::RecordNotFound)
-        end
-
         it 'RecordNotFound error is handled smoothly' do
           expect(page).to have_content action_plan_item.title
           find('.summary-arrow').click
 
           expect(page).to have_button 'Edit'
           click_on 'Edit'
+
+          # Another user deletes the action plan item while this user is about
+          # to edit it.
+          action_plan_item.destroy!
 
           within '.modal' do
             fill_in 'action_plan_item_title', with: 'New title'

@@ -31,7 +31,11 @@ class ActionPlanItemsController < ApplicationController
   end
 
   def update
-    @action_plan_item = ActionPlanItem.find(params[:id])
+    @action_plan_item = if current_user.non_owner_rep?
+      current_user.action_plan_items.find(params[:id])
+    else
+      @organisation.action_plan_items.find(params[:id])
+    end
 
     if @action_plan_item.update(update_plan_item_params)
       if request.xhr?
