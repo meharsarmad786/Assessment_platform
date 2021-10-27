@@ -59,4 +59,5 @@ Style/AndOr:
 
 # We use {} for multi line blocks
 Style/BlockDelimiters:
-  Enabled: false
+  Exclude:
+    - "spec/*"
