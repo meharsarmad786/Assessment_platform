@@ -19,6 +19,9 @@ module Assessments
           # filters and it probably should at some point.
           @important_questions = ImportantQuestions.new @assessment
 
+          @action_plan_items = @organisation.action_plan_items
+          @categories = @organisation.action_plan_summary_categories
+
           render 'assessments/employee_results/index'
         end
       end
