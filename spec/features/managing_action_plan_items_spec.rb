@@ -46,8 +46,8 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
       expect(page).not_to have_selector '.modal'
       expect(page).to have_button('Added to plan', disabled: true)
 
-      # Visit the Action plan page
-      click_link 'Action plan'
+      # Visit the Action Plan page
+      click_link 'Action Plan'
       find('.summary-arrow').click
 
       # Check for the new
@@ -83,7 +83,7 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
   context 'on the action plan page', js: true do
     let(:title) { 'Custom Title' }
     before do
-      click_link 'Action plan'
+      click_link 'Action Plan'
     end
 
     it 'can create a custom action plan item' do
@@ -145,7 +145,7 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
     end
 
     before do
-      click_link 'Action plan'
+      click_link 'Action Plan'
     end
 
     it 'can be edited from the action plan page' do
