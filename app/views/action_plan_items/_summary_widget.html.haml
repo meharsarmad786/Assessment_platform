@@ -5,7 +5,7 @@
 
     .flex.flex-wrap-reverse.-mx-2.mb-8.items-center.mt-10
       - if @action_plan_items.present?
-        .w-full.px-2.mb-4.flex.justify-center.flex-wrap.md:flex-no-wrap.items-center{class: 'lg:1/2', "data-action-plan-item-total" => @action_plan_items.count}
+        .w-full.px-2.mb-4.flex.justify-center.flex-wrap.md:flex-no-wrap.items-center{class: 'lg:w-1/2', "data-action-plan-item-total" => @action_plan_items.count}
           .w-full.lg:w-full.flex.justify-center.lg:mx-12.max-w-sm{class: 'md:w-2/5'}
             .svg-container{ id: 'category-donut-container'}
             :javascript
