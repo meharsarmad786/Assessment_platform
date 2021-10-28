@@ -5,21 +5,37 @@ class ActionPlanItemsController < ApplicationController
   def index
     @upcoming_action_plan_items = @organisation.action_plan_items.upcoming.order_by_due_date
     @completed_action_plan_items = @organisation.action_plan_items.completed.order_by_due_date
+
+    if !current_user.owner_of && !current_user.viewable_organisation
+      @upcoming_action_plan_items = @upcoming_action_plan_items.where(created_by: current_user)
+      @completed_action_plan_items = @completed_action_plan_items.where(created_by: current_user)
+    end
   end
 
   def create
-    if params[:recommendation_id]
-      rec = Recommendation.find(params[:recommendation_id])
-      ActionPlanItem.create_from_recommendation!(rec, @organisation, plan_item_params)
+    if params[:action_plan_item][:recommendation_id]
+      ActionPlanItem.create_from_recommendation!(
+        @organisation,
+        plan_item_params,
+        current_user
+      )
     else
-      ActionPlanItem.create_custom!(@organisation, plan_item_params)
+      ActionPlanItem.create_custom!(
+        @organisation,
+        plan_item_params,
+        current_user
+      )
     end
   end
 
   def update
-    @action_plan_item = ActionPlanItem.find(params[:id])
+    @action_plan_item = if current_user.non_owner_rep?
+      current_user.action_plan_items.find(params[:id])
+    else
+      @organisation.action_plan_items.find(params[:id])
+    end
 
-    if @action_plan_item.update(update_plan_item_params)
+    if @action_plan_item.update(plan_item_params)
       if request.xhr?
         render json: { message: 'Updated' }, status: :ok
       else
@@ -49,11 +65,14 @@ class ActionPlanItemsController < ApplicationController
   private
 
   def find_organisation!
-    @organisation = current_user.owner_of || current_user.viewable_organisation
+    @organisation = current_user.organisation
 
     unless @organisation
-      flash[:alert] = 'You must be signed in as the owner of an organisation '\
-                      'in order to view the action plan.'
+      flash[:alert] = <<~MESSAGE.squish
+        You must be signed in as the owner of an organisation
+        or a representative of the organisation in order to
+        view the action plan.
+      MESSAGE
       redirect_to root_path
     end
   end
@@ -71,10 +90,9 @@ class ActionPlanItemsController < ApplicationController
   end
 
   def plan_item_params
-    params.permit(:due_date, :severity, :notes, :title, :category)
-  end
-
-  def update_plan_item_params
-    params.require(:action_plan_item).permit(:due_date, :severity, :notes, :title, :category, :completed)
+    params.require(:action_plan_item).permit(
+      :recommendation_id, :due_date, :severity,
+      :notes, :title, :category, :completed
+    )
   end
 end
