@@ -37,8 +37,8 @@
               }
             } Edit
             = render 'edit_action_plan_item_modal', action_plan_item: ap_item
-            = link_to action_plan_item_path(ap_item), method: :delete, data: {confirm: "Are you sure?"}, class: 'button white rounded border-2 border border-black w-1/3 text-center h-10 p-1', id: "test-delete-#{ap_item.id}" do
-              = inline_svg_tag("icons/bin.svg", class: "object-scale-down fill-current h-6 inline-block mb-1 align-middle")
+            = link_to action_plan_item_path(ap_item), method: :delete, data: {confirm: 'Are you sure?'}, class: 'button white rounded border-2 border border-black w-1/3 text-center h-10 p-1', id: "test-delete-#{ap_item.id}" do
+              = inline_svg_tag('icons/bin.svg', class: 'object-scale-down fill-current h-6 inline-block mb-1 align-middle')
           = form_with model: ap_item, url: action_plan_item_path(ap_item), method: :patch do |f|
             - if ap_item.completed?
               = f.hidden_field :completed, value: false
@@ -47,7 +47,7 @@
               = f.hidden_field :completed, value: true
               = f.button class: 'w-full button black' do
                 .flex.justify-center.items-center
-                  = inline_svg_tag("icons/action-gec.svg", class: "object-contain fill-current inline h-6 xl:h-8 md:m-1")
+                  = inline_svg_tag('icons/action-gec.svg', class: 'object-contain fill-current inline h-6 xl:h-8 md:m-1')
                   .text-base.text-center.mx-2 Mark as completed
-                  = inline_svg_tag("icons/action-tick.svg", class: "object-contain fill-current inline h-6 xl:h-8 md:m-1")
+                  = inline_svg_tag('icons/action-tick.svg', class: 'object-contain fill-current inline h-6 xl:h-8 md:m-1')
 
