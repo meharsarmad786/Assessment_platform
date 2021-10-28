@@ -229,7 +229,6 @@ class DashboardController < ApplicationController
 
   def check_otp_secrets_setup!
     if current_user.viewable_organisation_id &&
-       current_user.otp_enabled &&
        current_user.last_otp_at.nil?
 
       redirect_to new_otp_secret_path

@@ -1,4 +1,5 @@
 class InvitationsController < Devise::InvitationsController
+  skip_before_action :authenticate_with_otp!, only: [:edit, :update]
   layout 'rainbow'
 
   protected
@@ -10,14 +11,12 @@ class InvitationsController < Devise::InvitationsController
   def resource_from_invitation_token
     unless params[:invitation_token] && self.resource = resource_class.find_by_invitation_token(params[:invitation_token], true)
       set_flash_message(:alert, :invitation_token_invalid) if is_flashing_format?
-      redirect_to new_user_session_path 
+      redirect_to new_user_session_path
     end
   end
 
   def after_accept_path_for(resource)
-    if resource.viewable_organisation_id && resource.otp_enabled
-      return new_otp_secret_path
-    end
+    return new_otp_secret_path if resource.viewable_organisation_id
 
     super
   end

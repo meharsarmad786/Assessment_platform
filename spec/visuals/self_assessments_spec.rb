@@ -9,7 +9,7 @@ RSpec.describe 'Self assessments', :js, :visual, type: :feature do
     let!(:assessment) { FactoryBot.create :assessment, :self_assessment_launched, organisation: organisation }
 
     it 'renders' do
-      sign_in user
+      sign_in_and_otp user
       visit '/'
       click_link 'Complete Self Assessment'
       expect(page).to have_content section.questions.first.title
@@ -24,7 +24,7 @@ RSpec.describe 'Self assessments', :js, :visual, type: :feature do
     let!(:assessment) { FactoryBot.create :assessment, :self_assessment_launched, organisation: organisation }
 
     it 'renders' do
-      sign_in user
+      sign_in_and_otp user
       visit '/'
       click_link 'Complete Self Assessment'
       expect(page).to have_content section.questions.first.title

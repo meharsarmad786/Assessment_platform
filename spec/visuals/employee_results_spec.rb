@@ -40,7 +40,7 @@ RSpec.describe 'Employee results', :js, :visual, type: :feature do
     # looks like
     employee_answer.question.update!(why_important: 'This is important because Percy needs to check how it looks')
 
-    sign_in user
+    sign_in_and_otp user
     visit '/'
 
     Sidekiq::Testing.inline! do

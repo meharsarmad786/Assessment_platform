@@ -10,19 +10,19 @@ RSpec.describe 'Filtering self assessment results', type: :feature do
 
   before do
     # Give the user a name so we can spot them in the results
-    user.update(name: FFaker::Name.name)
+    user.update!(name: FFaker::Name.name)
 
-    assessment.update(organisation: organisation)
+    assessment.update!(organisation: organisation)
     # Make sure assessment is for the survey that has been answered
     assessment.representative_survey = answer.question.section.survey
     # The user must be the organisation owner.
     organisation.update!(owner: user)
     assessment.transition_to! :setting_up
     assessment.transition_to! :self_assessment_launched
-    answer.submission.update(submitted_at: Time.now)
+    answer.submission.update!(submitted_at: Time.now)
     assessment.transition_to! :self_assessment_closed
     answer.answer_value.update!(chosen_option: :yes)
-    sign_in user
+    sign_in_and_otp user
     visit '/'
   end
 

@@ -21,7 +21,7 @@ RSpec.feature 'ViewingDashboard', type: :feature do
     let!(:assessment) { FactoryBot.create :assessment, :setting_up, organisation: organisation }
 
     before do
-      sign_in user
+      sign_in_and_otp user
       visit '/'
     end
 

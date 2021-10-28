@@ -1,7 +1,6 @@
 require 'rails_helper'
 
 RSpec.describe 'Launching the employee assessment', type: :feature do
-
   context 'as an organisation owner' do
     let!(:section) { FactoryBot.create :section, :business_representative, :with_questions }
 
@@ -14,7 +13,7 @@ RSpec.describe 'Launching the employee assessment', type: :feature do
       submission.update(assessment: assessment)
       submission.result.update(user: user)
       assessment.organisation.update(owner: user)
-      sign_in user
+      sign_in_and_otp user
     end
 
     context 'before completing my organisation profile' do
@@ -48,10 +47,9 @@ RSpec.describe 'Launching the employee assessment', type: :feature do
         it 'I can launch an assessment' do
           visit root_path
           click_link 'Launch Assessment'
-          expect(page).to have_content "You have launched your employee assessments"
+          expect(page).to have_content 'You have launched your employee assessments'
         end
       end
     end
   end
-
 end

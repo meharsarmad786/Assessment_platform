@@ -6,7 +6,6 @@ RSpec.describe 'Viewing dashboard as a viewer', type: :feature do
     create(
       :user,
       :confirmed,
-      :with_otp_enabled,
       viewable_organisation_id: organisation.id
     )
   end
@@ -18,7 +17,7 @@ RSpec.describe 'Viewing dashboard as a viewer', type: :feature do
   end
 
   context 'with otp' do
-    it "shows a message if no assessment has been started" do
+    it 'shows a message if no assessment has been started' do
       sign_in_and_otp viewer
       visit '/'
       expect(page).to have_text 'no assessment'
@@ -47,10 +46,10 @@ RSpec.describe 'Viewing dashboard as a viewer', type: :feature do
         let!(:self_assessment) { create :self_assessment }
         let!(:submission) do
           create :submission,
-                 :submitted,
-                 result: self_assessment,
-                 assessment: assessment,
-                 result_type: 'SelfAssessment'
+            :submitted,
+            result: self_assessment,
+            assessment: assessment,
+            result_type: 'SelfAssessment'
         end
         let!(:answer) { create :answer, :progress, submission: submission }
 

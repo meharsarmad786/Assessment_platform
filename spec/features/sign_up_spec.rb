@@ -96,52 +96,51 @@ RSpec.describe 'Signup', type: :feature do
           visit_in_email 'Confirm my account'
         end
 
-        it 'I can make payment through stripe Checkout portal' do
-          expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{expected_price}", wait: 15)
-          expect(page).to have_content(email)
-          mock_stripe_checkout
-          expect(page).to have_content('Thank you for your payment', wait: 10)
-          expect(page).to have_content 'Upgrade your security'
-        end
-
-        context 'after not paying and visiting the dashboard' do
+        context 'setting up 2FA' do
           before do
-            expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{expected_price}", wait: 15)
-            expect(page).to have_content(email)
-            # Click the cancel link. (I cannot add a helpful id to the page
-            # because it is the Stripe Checkout page.)
-            click_on(class: 'Header-BusinessLink')
+            # Get the secret from the hidden input field. It's a bit sneaky but easier
+            # than scanning the QR code...
+            otp_secret = page.find('#otp_secret', visible: false).value
+            totp = ROTP::TOTP.new(otp_secret)
+            otp = totp.now
+            fill_in :otp_attempt, with: otp
+            click_button 'Submit'
           end
 
-          xit 'accepts payment through stripe Checkout portal' do
-            expect(page).to have_content('To begin your assessment, we need to take payment.')
-            click_button 'Make Payment'
-            expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{expected_price}", wait: 15)
-            mock_stripe_checkout
-            expect(page).to have_content('Thank you for your payment', wait: 10)
+          it 'works' do
+            expect(page).to have_content 'Successfully configured two-factor authentication'
+          end
+        end
+
+        context 'if I fail to configure two-factor authentication' do
+          before do
+            fill_in :otp_attempt, with: 'wrong otp'
+            click_button 'Submit'
+          end
+
+          it 'lets me try again' do
+            expect(page).to have_content 'The code you provided was invalid, please try again.'
+            expect(page).to have_content 'Upgrade your security'
+          end
+
+          it 'does not let me start the assessment' do
+            visit '/'
             expect(page).to have_content 'Upgrade your security'
           end
         end
 
-        context 'having paid' do
-          before do
+        context 'having setup OTP' do
+          before { setup_otp }
+
+          it 'I can make payment through stripe Checkout portal' do
+            expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{expected_price}", wait: 15)
+            expect(page).to have_content(email)
             mock_stripe_checkout
+            expect(page).to have_content('Thank you for your payment', wait: 10)
           end
 
-          context 'setting up 2FA' do
-            before do
-              # Get the secret from the hidden input field. It's a bit sneaky but easier
-              # than scanning the QR code...
-              otp_secret = page.find('#otp_secret', visible: false).value
-              totp = ROTP::TOTP.new(otp_secret)
-              otp = totp.now
-              fill_in :otp_attempt, with: otp
-              click_button 'Submit'
-            end
-
-            it 'works' do
-              expect(page).to have_content 'Successfully configured two-factor authentication'
-            end
+          context 'after payment' do
+            before { mock_stripe_checkout }
 
             it 'I can see the correct number of respondents' do
               expect(page).to have_content 'We want to display your results in a way that makes sense for your organisation.'
@@ -151,22 +150,22 @@ RSpec.describe 'Signup', type: :feature do
             end
           end
 
-          context 'if I fail to configure two-factor authentication' do
+          context 'after not paying and visiting the dashboard' do
             before do
-              fill_in :otp_attempt, with: 'wrong otp'
-              click_button 'Submit'
+              expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{expected_price}", wait: 15)
+              expect(page).to have_content(email)
+              # Click the cancel link. (I cannot add a helpful id to the page
+              # because it is the Stripe Checkout page.)
+              click_on(class: 'Header-BusinessLink')
             end
 
-            it 'lets me try again' do
-              expect(page).to have_content 'The code you provided was invalid, please try again.'
+            xit 'accepts payment through stripe Checkout portal' do
+              expect(page).to have_content('To begin your assessment, we need to take payment.')
+              click_button 'Make Payment'
+              expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{expected_price}", wait: 15)
+              mock_stripe_checkout
+              expect(page).to have_content('Thank you for your payment', wait: 10)
               expect(page).to have_content 'Upgrade your security'
-            end
-
-            it 'does not let me start the assessment' do
-              visit '/'
-              click_link 'Start assessment'
-              expect(page).to have_content 'Upgrade your security'
-              expect(page).to have_content 'You must finish setting up two-factor authentication before continuing.'
             end
           end
         end
@@ -235,26 +234,25 @@ RSpec.describe 'Signup', type: :feature do
         visit_in_email 'Confirm my account'
       end
 
-      it 'accepts payment through stripe Checkout portal' do
-        visit new_payment_path
-        expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{Rails.configuration.fixed_school_price / 100}", wait: 15)
-        expect(page).to have_content(email)
-        mock_stripe_checkout
-        expect(page).to have_content('Thank you for your payment', wait: 15)
+      it 'takes you to the OTP setup page' do
         expect(page).to have_content('Upgrade your security')
       end
 
-      context 'with payment made and 2FA set up' do
+      context 'with 2FA set up' do
         before do
+          expect(page).to have_content('Upgrade your security')
+          setup_otp
+        end
+
+        it 'accepts payment through stripe Checkout portal' do
+          expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{Rails.configuration.fixed_school_price / 100}", wait: 15)
+          expect(page).to have_content(email)
           mock_stripe_checkout
-          otp_secret = page.find('#otp_secret', visible: false).value
-          totp = ROTP::TOTP.new(otp_secret)
-          otp = totp.now
-          fill_in :otp_attempt, with: otp
-          click_button 'Submit'
+          expect(page).to have_content('Thank you for your payment', wait: 15)
         end
 
         it 'takes me straight to the final check page' do
+          mock_stripe_checkout
           expect(page).to have_content "Let's just check everything is correct"
           expect(page).to have_content 25
         end
@@ -302,28 +300,35 @@ RSpec.describe 'Signup', type: :feature do
         visit_in_email 'Confirm my account'
       end
 
-      it 'accepts payment through stripe Checkout portal' do
-        visit new_payment_path
-        expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{expected_school_price}", wait: 15)
-        expect(page).to have_content(email)
-        mock_stripe_checkout
-        expect(page).to have_content('Thank you for your payment', wait: 15)
+      it 'takes you to the OTP setup page' do
         expect(page).to have_content('Upgrade your security')
       end
 
-      context 'with payment made and 2FA set up' do
+      context 'with 2FA set up' do
         before do
-          mock_stripe_checkout
-          otp_secret = page.find('#otp_secret', visible: false).value
-          totp = ROTP::TOTP.new(otp_secret)
-          otp = totp.now
-          fill_in :otp_attempt, with: otp
-          click_button 'Submit'
+          expect(page).to have_content('Upgrade your security')
+          setup_otp
         end
 
-        it 'takes me straight to locations page' do
-          expect(page).to have_content "Let's add the different settings that you'd like to be able to view separately in your results."
-          expect(page).to have_content 2
+        it 'accepts payment through stripe Checkout portal' do
+          expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{expected_school_price}", wait: 15)
+          expect(page).to have_content(email)
+          mock_stripe_checkout
+          expect(page).to have_content('Thank you for your payment', wait: 15)
+        end
+
+        context 'after payment' do
+          before do
+            visit new_payment_path
+            expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{expected_school_price}", wait: 15)
+            expect(page).to have_content(email)
+            mock_stripe_checkout
+          end
+
+          it 'takes me straight to locations page' do
+            expect(page).to have_content "Let's add the different settings that you'd like to be able to view separately in your results."
+            expect(page).to have_content 2
+          end
         end
       end
     end
@@ -370,28 +375,34 @@ RSpec.describe 'Signup', type: :feature do
         visit_in_email 'Confirm my account'
       end
 
-      it 'accepts payment through stripe Checkout portal' do
-        visit new_payment_path
-        expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{expected_school_price}", wait: 15)
-        expect(page).to have_content(email)
-        mock_stripe_checkout
-        expect(page).to have_content('Thank you for your payment', wait: 15)
+      it 'takes you to the OTP setup page' do
         expect(page).to have_content('Upgrade your security')
       end
 
-      context 'with payment made and 2FA set up' do
+      context 'with 2FA set up' do
         before do
-          mock_stripe_checkout
-          otp_secret = page.find('#otp_secret', visible: false).value
-          totp = ROTP::TOTP.new(otp_secret)
-          otp = totp.now
-          fill_in :otp_attempt, with: otp
-          click_button 'Submit'
+          expect(page).to have_content('Upgrade your security')
+          setup_otp
         end
 
-        it 'takes me straight to locations page' do
-          expect(page).to have_content "Let's just check everything is correct"
-          expect(page).to have_content 25
+        it 'accepts payment through stripe Checkout portal' do
+          expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{expected_school_price}", wait: 15)
+          expect(page).to have_content(email)
+          mock_stripe_checkout
+          expect(page).to have_content('Thank you for your payment', wait: 15)
+        end
+
+        context 'after payment' do
+          before do
+            expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{expected_school_price}", wait: 15)
+            expect(page).to have_content(email)
+            mock_stripe_checkout
+          end
+
+          it 'takes me straight to final check page' do
+            expect(page).to have_content "Let's just check everything is correct"
+            expect(page).to have_content 25
+          end
         end
       end
     end

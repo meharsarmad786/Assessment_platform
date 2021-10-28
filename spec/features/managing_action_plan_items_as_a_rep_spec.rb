@@ -19,7 +19,7 @@ RSpec.feature 'When managing action plan items as a rep', type: :feature, js: tr
     visit root_path
 
     rep.update(confirmed_at: Time.now)
-    sign_in rep
+    sign_in_and_otp rep
 
     visit "/assessments/#{assessment.id}/employee_results"
     find("#expand-section-#{employee_answer.question.section.number}-question-scores").click
@@ -46,7 +46,7 @@ RSpec.feature 'When managing action plan items as a rep', type: :feature, js: tr
       expect(page).to have_button('Added to plan', disabled: true)
 
       # Visit the Action plan page
-      click_link 'Action plan'
+      click_link 'Action Plan'
       find('.summary-arrow').click
 
       # Check for the new
@@ -82,7 +82,7 @@ RSpec.feature 'When managing action plan items as a rep', type: :feature, js: tr
   context 'on the action plan page', js: true do
     let(:title) { 'Custom Title' }
     before do
-      click_link 'Action plan'
+      click_link 'Action Plan'
     end
 
     it 'can create a custom action plan item' do
@@ -144,7 +144,7 @@ RSpec.feature 'When managing action plan items as a rep', type: :feature, js: tr
     end
 
     before do
-      click_link 'Action plan'
+      click_link 'Action Plan'
     end
 
     it 'can be edited from the action plan page' do

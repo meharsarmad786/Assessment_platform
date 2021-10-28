@@ -1,7 +1,7 @@
 # Responsible creating viewers for an organisation.
 class ViewersController < ApplicationController
   before_action :authenticate_user!, :find_organisation!,
-                :check_user_authorised!, :find_current_viewers!
+    :check_user_authorised!, :find_current_viewers!
 
   class DupeViewerError < StandardError; end
 
@@ -26,6 +26,7 @@ class ViewersController < ApplicationController
   rescue DupeViewerError => e
     message = "Error adding viewer for organisation #{@organisation.id}: "\
               "#{e.message}"
+    Rollbar.error e, message: message
     flash.now[:alert] = "#{e.message} Please remove them from the list."
     render :index
   rescue ActiveRecord::RecordInvalid => e
@@ -75,7 +76,6 @@ class ViewersController < ApplicationController
       end
 
       viewer.viewable_organisation_id = @organisation.id
-      viewer.otp_enabled = true
 
       if viewer.persisted?
         viewer.save!
@@ -93,9 +93,9 @@ class ViewersController < ApplicationController
 
   def addresses
     @addresses ||= organisation_params['viewers']
-                   .split(',')
-                   .uniq
-                   .map!(&:strip)
+      .split(',')
+      .uniq
+      .map!(&:strip)
   end
 
   def emails_to_send

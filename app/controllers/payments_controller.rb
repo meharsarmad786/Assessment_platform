@@ -3,8 +3,7 @@ class PaymentsController < ApplicationController
   before_action :authenticate_user!, except: :success_webhook
   before_action :find_assessment, except: :success_webhook
   skip_before_action :verify_authenticity_token, only: :success_webhook
-  skip_before_action :authenticate_with_balrog!, only: :success_webhook if ENV["BALROG"]
-  skip_before_action :authenticate_with_otp!
+  skip_before_action :authenticate_with_balrog!, only: :success_webhook if ENV['BALROG']
 
   def new; end
 
@@ -12,10 +11,10 @@ class PaymentsController < ApplicationController
   # immediately redirects users to a Stripe checkout page.
   def create_checkout_session
     organisation_type = current_user.owner_of.organisation_type
-    if organisation_type == 'business'
-      cost = PriceCalculator.business_cost(@assessment.num_of_respondents)
+    cost = if organisation_type == 'business'
+      PriceCalculator.business_cost(@assessment.num_of_respondents)
     else
-      cost = PriceCalculator.school_cost(@assessment.num_of_schools, @assessment.organisation.school_type)
+      PriceCalculator.school_cost(@assessment.num_of_schools, @assessment.organisation.school_type)
     end
 
     line_item = {
@@ -31,12 +30,12 @@ class PaymentsController < ApplicationController
 
     # Add tax, if defined.
     if Rails.configuration.stripe_tax_rate_id
-      line_item[:dynamic_tax_rates] = [ Rails.configuration.stripe_tax_rate_id ]
+      line_item[:dynamic_tax_rates] = [Rails.configuration.stripe_tax_rate_id]
     end
 
     session = Stripe::Checkout::Session.create(
       payment_method_types: ['card'],
-      line_items: [ line_item ],
+      line_items: [line_item],
       mode: 'payment',
       customer_email: current_user.email,
       allow_promotion_codes: true,
@@ -87,7 +86,24 @@ class PaymentsController < ApplicationController
   # After sucessful payment, the user is redirected to the dashboard.
   def success
     flash[:notice] = 'Thank you for your payment'
-    redirect_to new_otp_secret_path
+
+    if current_user.viewable_organisation || current_user.non_owner_rep?
+      redirect_to root_path and return
+    end
+
+    organisation = current_user.owner_of
+    assessment = organisation.current_assessment
+
+    if organisation.business?
+      redirect_to edit_assessment_path(assessment) and return
+    end
+
+    if organisation.school_type == 'multi_academy_trust'
+      organisation.update!(has_locations: true, has_departments: false)
+      redirect_to new_location_path and return
+    end
+
+    redirect_to assessment_path(assessment)
   end
 
   private
