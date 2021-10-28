@@ -46,7 +46,7 @@ RSpec.describe 'Viewing action plan items', type: :feature, js: true do
 
       it 'owners can view all action plan items for their org' do
         visit '/action_plan'
-        expect(page).to have_text 'Your progress'
+        expect(page).to have_text 'Your recommendations'
         expect(page).to have_text action_plan_item.title
         expect(page).to have_text reps_action_plan_item.title
         expect(page).not_to have_text action_plan_item_2.title
@@ -62,7 +62,7 @@ RSpec.describe 'Viewing action plan items', type: :feature, js: true do
 
     it 'cannot view an action plan' do
       expect(page).to have_content 'You must complete the assessment in order to view the action plan.'
-      expect(page).to_not have_text 'Your progress'
+      expect(page).to_not have_text 'Your recommendations'
       expect(page).to_not have_text action_plan_item.title
     end
   end
