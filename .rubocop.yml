@@ -56,3 +56,8 @@ Style/GlobalVars:
 # Silence for cases such as 'and return'
 Style/AndOr:
   Enabled: false
+
+# We use {} for multi line blocks
+Style/BlockDelimiters:
+  Exclude:
+    - "spec/*"
