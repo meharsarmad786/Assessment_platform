@@ -18,6 +18,7 @@ module Assessments
           # TODO: This isn't taking into account any location or department
           # filters and it probably should at some point.
           @important_questions = ImportantQuestions.new @assessment
+          @achievement_questions = AchievementQuestions.new @assessment
 
           render 'assessments/employee_results/index'
         end

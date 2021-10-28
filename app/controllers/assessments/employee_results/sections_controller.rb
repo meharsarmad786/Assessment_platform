@@ -6,6 +6,7 @@ module Assessments
 
       def show
         @important_questions = ImportantQuestions.new @assessment
+        @achievement_questions = AchievementQuestions.new @assessment
 
         render layout: false
       end

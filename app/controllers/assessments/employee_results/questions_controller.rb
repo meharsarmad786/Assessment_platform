@@ -20,6 +20,7 @@ module Assessments
           .limit(3)
 
         @important_questions = ImportantQuestions.new @assessment
+        @achievement_questions = AchievementQuestions.new @assessment
 
         resource_type = @organisation.school? ? 'Education' : 'Business'
         @resources = Resource.all(resource_type).for_question(@question)

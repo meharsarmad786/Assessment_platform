@@ -18,12 +18,11 @@ class AchievementQuestions
     end
   end
 
-  attr_reader :demographic_results, :overall_results
+  attr_reader :demographic_results
 
   def initialize(assessment)
     @assessment = assessment
     @demographic_results = demographic_results!
-    @overall_results = overall_results!
   end
 
   # Get the count of questions flagged in a section. Returns a number.
@@ -40,81 +39,10 @@ class AchievementQuestions
 
   # Boolean check if a question is flagged.
   def includes?(question)
-    demographic_results.any? { |result| result.question_id == question.id } ||
-      overall_results.any? { |result| result.question_id == question.id }
+    demographic_results.any? { |result| result.question_id == question.id }
   end
 
   private
-
-  # Find all instances of a question where > x% of people responded negatively.
-  # This is needed on top of demographic results because small demographic sets
-  # under our threshold are excluded from demographic_results.
-  def overall_results!
-    sql = <<~SQL.squish
-      WITH
-        positive_answers AS (
-          SELECT
-            question_id,
-            SUM(num_of_responses) AS positive
-          FROM aggregated_answers
-            INNER JOIN questions q ON aggregated_answers.question_id = q.id
-          WHERE assessment_id = #{@assessment.id}
-            /* Only likert/l+na questions */
-            AND q.response_type IN (0, 3)
-            /* Handle reverse scores */
-            AND CASE
-                  WHEN q.reverse_score IS FALSE THEN
-                    answer_value_chosen_option IN ('3'::jsonb, '4'::jsonb)
-                  ELSE
-                    answer_value_chosen_option IN ('0'::jsonb, '1'::jsonb)
-            END
-          GROUP BY question_id
-        ),
-        not_positive_answers AS (
-          SELECT
-            question_id,
-            SUM(num_of_responses) AS not_positive
-          FROM aggregated_answers
-            INNER JOIN questions q ON aggregated_answers.question_id = q.id
-          WHERE assessment_id = #{@assessment.id}
-            AND q.response_type IN (0, 3)
-            AND CASE
-                  WHEN q.reverse_score IS FALSE THEN
-                    answer_value_chosen_option NOT IN ('3'::jsonb, '4'::jsonb)
-                  ELSE
-                    answer_value_chosen_option NOT IN ('0'::jsonb, '1'::jsonb)
-            END
-          GROUP BY question_id
-        ),
-        question_answers AS (
-          SELECT
-            /* It's possible there are NO negative or NO positive answers so
-               coalesce _everything_ */
-            COALESCE(n.question_id, p.question_id) AS question_id,
-            COALESCE(n.positive, 0) AS positive,
-            COALESCE(p.not_positive, 0) AS not_positive,
-            COALESCE(n.positive, 0) + COALESCE(p.not_positive, 0) AS total,
-            /* There should at least be _one_ answer somewhere so this can't
-               be divide by zero... */
-            100 * (COALESCE(n.positive::float, 0) / (COALESCE(n.positive, 0) + COALESCE(p.not_positive, 0))) AS percent_positive
-          FROM positive_answers n
-            /* Full outer join because a question might have no positive OR no
-            positive answers for the matching demographic. */
-            FULL OUTER JOIN not_positive_answers p ON
-              n.question_id = p.question_id
-        )
-      SELECT *
-      FROM question_answers
-        JOIN questions ON questions.id = question_answers.question_id
-      WHERE
-        /* Only questions where overall percent positive is > a threshold */
-        percent_positive > #{THRESHOLD}
-      ORDER BY percent_positive ASC
-
-    SQL
-
-    ActiveRecord::Base.connection.exec_query(sql).map { |r| Result.new(r) }
-  end
 
   # Collect together all instances of a question where > x% of single
   # demographics (e.g. 'male', not 'male, muslim') with more than x respondents
