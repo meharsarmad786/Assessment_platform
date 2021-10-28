@@ -50,7 +50,8 @@ module.exports = {
           '3': '#C5CFD6',
           '4': '#DAE1E8',
           '5': '#E5E7EB',
-          '6': '#5A5856',
+          '6': '#EBF0F4',
+
           'library-bg': '#151515',
           'side-nav-bg': '#0D0D0D'
         },

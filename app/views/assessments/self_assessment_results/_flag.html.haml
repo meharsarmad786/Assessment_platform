@@ -7,7 +7,7 @@
         .tooltip-content.hidden{data: {target: 'tooltip.content'}}
           .tooltip-arrow{"data-popper-arrow" => 'true'}
           = flagged_locations.map(&:name).to_sentence
-        
+
   - else
     -# This is just so the distance from the edge stays the same for non-flagged questions.
     .w-5.h-5.md:w-6.md:h-6
