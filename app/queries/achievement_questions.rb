@@ -1,6 +1,5 @@
-# Calculates and returns questions that have been flagged because they are
-# important and because at least one demographic scored > x% negative for
-# that question (or the question overall was > x% negative).
+# Calculates and returns questions where no single demographic group
+# has < 80% positive responses (incl < 6 groups)
 class AchievementQuestions
   # TODO: Maybe pull this elsewhere when we add new demographics, especially
   # as it's needed elsewhere
@@ -44,15 +43,9 @@ class AchievementQuestions
 
   private
 
-  # Collect together all instances of a question where > x% of single
-  # demographics (e.g. 'male', not 'male, muslim') with more than x respondents
-  # responded negatively. Obviously this only applies to likert questions.
-  #
-  # Do this by counting up all the negative answers, and non-negative answers
-  # and use PSQL `GROUPING SETS` to make all the permutations.
-  #
-  # (if you want to do combo demographics, make it one big GROUPING SET
-  # instead)
+  # Collect together all instances of a question where no single demographic
+  # group has < 80% positive responses (incl < 6 groups)
+
   def demographic_results!
     sql = <<~SQL.squish
       WITH all_demos as (
