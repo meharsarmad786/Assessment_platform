@@ -12,25 +12,25 @@
       .col-span-4.lg:col-span-7.grid.grid-cols-2.lg:grid-cols-5.gap-4
         .flex.items-center.justify-center.text-grey-2.text-xs.col-span-1= ap_item.due_date.strftime('%d %b %y') if ap_item.due_date.present?
         .flex.items-center.justify-center.col-span-1= render 'severity_tag', severity: ap_item.severity
-        .hidden.lg:col-span-3.lg:grid.lg:grid-cols-5.font-normal.text-sm.mr-8{ data: { target: 'action-plan.notesSummary' } }
+        .hidden.lg:col-span-3.lg:grid.lg:grid-cols-5.font-normal.text-sm{ data: { target: 'action-plan.notesSummary' } }
           - if ap_item.completed == false
-            .col-span-4
+            .col-span-4.flex.items-center
               %span.font-semibold Notes:
               - if ap_item.notes.present?
                 = ap_item.notes
-            .col-span-1
+            .col-span-1.p-1
               = form_with model: ap_item, url: action_plan_item_path(ap_item), method: :patch do |f|
                 .flex
                   = f.hidden_field :completed, value: true
-                  = f.button class: 'w-full button black flex justify-center h-1/2 my-auto' do
-                    = inline_svg_tag("icons/action-gec.svg", class: "object-contain fill-current inline h-4 md:h-6")
-                    = inline_svg_tag("icons/action-tick.svg", class: "object-contain fill-current inline h-4 md:h-6")
+                  = f.button class: 'w-full button black flex justify-center py-1 px-2' do
+                    = inline_svg_tag("icons/action-gec.svg", class: "object-contain fill-current inline h-8 mr-1")
+                    = inline_svg_tag("icons/action-tick.svg", class: "object-contain fill-current inline h-8")
           .lg:col-span-2
           .lg:col-span-3
             = form_with model: ap_item, url: action_plan_item_path(ap_item), method: :patch do |f|
               - if ap_item.completed?
                 = f.hidden_field :completed, value: false
-                = f.button 'Send back to action plan', class: 'button w-full black text-base'
+                = f.button 'Send back to action plan', class: 'button w-full black p-1 text-sm font-semibold lg:px-1'
     .hidden.bg-grey-main-bg.rounded-b.-mt-1.p-3{ data: { target: 'action-plan.details' } }
       .grid.grid-cols-5.xl:grid-cols-6.gap-x-4.mb-2
         - if ap_item.description.present? && ap_item.notes.present?
