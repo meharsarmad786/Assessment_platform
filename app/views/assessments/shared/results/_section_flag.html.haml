@@ -9,4 +9,6 @@
     - if flag_type == 'achievement'
       = render 'assessments/shared/results/achievement_flag', count: count
       = render 'assessments/shared/results/flag_tooltip' do
-        was good
+        In section #{number}, all demographic groups
+        had over 80% positive responses for
+        %span.text-orange-dark= pluralize(count, 'question')

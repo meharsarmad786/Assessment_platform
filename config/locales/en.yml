@@ -85,7 +85,7 @@ en:
     employee_results:
       flag:
         important_tooltip: This question had a least one demographic with a significant negative response.
-        achievement_tooltip: was good
+        achievement_tooltip: For this question, all demographic groups had over 80% positive responses.
       demographics_breakdown:
         labels:
           sex:
