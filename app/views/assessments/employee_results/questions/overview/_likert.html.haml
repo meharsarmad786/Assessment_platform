@@ -33,7 +33,7 @@
 
   .hidden{ data: { results: { target: 'questionDetails' }, 'question-number': question.number_as_text }}
     = turbo_frame_tag "question-show-#{question.id}",
-      src: local_assigns[:comparison] ? assessment_comparisons_question_path(@assessment, question) : assessment_question_path(@assessment, question, location_params),
+      src: local_assigns[:comparison] ? assessment_comparisons_question_path(@assessment, question, comparison_params) : assessment_question_path(@assessment, question, location_params),
       loading: 'lazy' do
       .p-8.text-grey-2 Loading...
 
@@ -50,12 +50,12 @@
       - if @comparisons.any?{ |c| c.data_for_question(child_question).any? }
         = render 'assessments/employee_results/child_question',
           question: child_question,
-          section: section, 
+          section: section,
           comparison: local_assigns[:comparison]
 
   - else
     - question.child_questions.order(number: :asc).with_minimum_response_counts_for(@aggregated_answers).each do |child_question|
       = render 'assessments/employee_results/child_question',
         question: child_question,
-        section: section, 
+        section: section,
         comparision: local_assigns[:comparison]

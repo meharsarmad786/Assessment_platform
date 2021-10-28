@@ -2,13 +2,22 @@ require 'rails_helper'
 
 RSpec.describe DemographicsData, type: :model do
   context 'with a complete assessment' do
+    let!(:original_minimum_granularity) { Rails.configuration.minimum_granularity }
+
+    let!(:assessment) { FactoryBot.create :assessment, :employee_assessment_launched }
+    let!(:location1) { create(:location, assessment: assessment) }
+    let!(:location2) { create(:location, assessment: assessment) }
+    let!(:department1) { create(:department, assessment: assessment) }
+    # FFaker generated me the same name on both departments and it caused test failures
+    # as department2 failed validation!
+    let!(:department2) { create(:department, assessment: assessment, name: 'department2') }
+
     let!(:employee_answer_1) { create(:answer, :likert) }
     let!(:employee_answer_2) { create(:answer, :likert) }
     let!(:employee_answer_3) { create(:answer, :likert) }
     let!(:employee_answer_4) { create(:answer, :likert) }
     let!(:question) { employee_answer_1.question }
-    let!(:assessment) { employee_answer_1.submission.assessment }
-    let!(:original_minimum_granularity) { Rails.configuration.minimum_granularity }
+
     let!(:happy_employee_answers) { [employee_answer_1, employee_answer_2] }
     let!(:sad_employee_answers) { [employee_answer_3, employee_answer_4] }
 
@@ -21,7 +30,7 @@ RSpec.describe DemographicsData, type: :model do
       happy_employee_answers.each do |answer|
         answer.update(question: question)
         answer.answer_value.update!(chosen_option: :strongly_agree)
-        answer.submission.update!(assessment: assessment, submitted_at: Time.now)
+        answer.submission.update!(assessment: assessment, location: location1, department: department1, submitted_at: Time.now)
         answer.submission.result.update!({
           sex: :woman,
           gender: :matches_assignment_at_birth,
@@ -38,7 +47,7 @@ RSpec.describe DemographicsData, type: :model do
       sad_employee_answers.each do |answer|
         answer.update(question: question)
         answer.answer_value.update!(chosen_option: :strongly_disagree)
-        answer.submission.update!(assessment: assessment, submitted_at: Time.now)
+        answer.submission.update!(assessment: assessment, location: location2, department: department2, submitted_at: Time.now)
         answer.submission.result.update!({
           sex: :man,
           gender: :matches_assignment_at_birth,
@@ -52,10 +61,6 @@ RSpec.describe DemographicsData, type: :model do
         })
       end
 
-      assessment.transition_to! :setting_up
-      assessment.transition_to! :self_assessment_launched
-      assessment.transition_to! :self_assessment_closed
-      assessment.transition_to! :employee_assessment_launched
       assessment.transition_to! :employee_assessment_closed
       ProcessAssessmentWorker.new.perform(assessment.id)
     end
@@ -79,20 +84,19 @@ RSpec.describe DemographicsData, type: :model do
       )
     end
 
-    it 'can generate rows for one filter' do
+    it 'can generate rows for one demographic filter' do
       filter = ['sex']
       demographics_data = DemographicsData.all(assessment, question, filters: filter)
       labels = demographics_data.map(&:i18n_label)
 
       expect(labels).to include('Men', 'Women')
       expect(labels).not_to include(
-        'heterosexual', '30_39', 'asian_or_asian_british', 'christian',
-        'marginalised', 'never_lower', 'no', 'parent',
-        'parents_and_carers', 'lgbq'
+        'Heterosexual', '30 - 39', 'All racially marginalised groups', 'Asian', 'Christian',
+        'Not disabled nor add. needs', 'Not low SES', 'Parents', 'Parents, guardians and carers', 'LGBQ+'
       )
     end
 
-    it 'can generate rows for two filters' do
+    it 'can generate rows for two demographic filters' do
       filter = ['sex', 'age']
       demographics_data = DemographicsData.all(assessment, question, filters: filter)
       labels = demographics_data.map(&:i18n_label)
@@ -101,11 +105,37 @@ RSpec.describe DemographicsData, type: :model do
       expect(labels).not_to include('Men', 'Women', '30 - 39')
     end
 
-    it 'can sanitize filters' do
+    it 'can sanitize demographic filters' do
       filter = [' or 1=1;', 'sex']
       demographics_data = DemographicsData.all(assessment, question, filters: filter)
       # should not error & should ignore dodgy filter
       expect(demographics_data.map(&:label)).to include('man', 'woman')
+    end
+
+    it 'can generate rows for one department' do
+      demographics_data = DemographicsData.all(assessment, question, department: department1)
+      labels = demographics_data.map(&:i18n_label)
+
+      # Department 1 demographic demographic profile
+      expect(labels).to include(
+        '30 - 39', 'All racially marginalised groups', 'Asian', 'Christian', 'Cisgender', 'LGBQ+',
+        'Not disabled nor add. needs', 'Not low SES', 'Parents', 'Parents, guardians and carers', 'Women'
+      )
+      # Department 2 has heterosexual men
+      expect(labels).not_to include('Heterosexual', 'Men')
+    end
+
+    it 'can generate rows for one location' do
+      demographics_data = DemographicsData.all(assessment, question, location: location2)
+      labels = demographics_data.map(&:i18n_label)
+
+      # Location 2 demographic demographic profile
+      expect(labels).to include(
+        '30 - 39', 'All racially marginalised groups', 'Asian', 'Christian', 'Cisgender',
+        'Not disabled nor add. needs', 'Not low SES', 'Parents', 'Parents, guardians and carers', 'Heterosexual', 'Men'
+      )
+      # Location 1 has LGBQ+ women
+      expect(labels).not_to include('LGBQ+', 'Women')
     end
   end
 
