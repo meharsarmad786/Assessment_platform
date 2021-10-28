@@ -1,5 +1,13 @@
 require 'rails_helper'
 
+############################################################################
+## Note: If you are adding to theses tests, you should consider making a  ##
+##       similar change in managing_action_plan_items_as_a_rep_spec.rb to ##
+##       ensure the behaviour is consisent for reps _as well_ as owners.  ##
+##       There is a ticket to combine these tests into some shared        ##
+##       examples: https://www.pivotaltracker.com/story/show/180111266    ##
+############################################################################
+
 RSpec.feature 'When managing action plan items', type: :feature, js: true do
   let!(:notes) { 'Notes for the Action Plan Item' }
   let!(:organisation) { create(:organisation, :complete_with_info) }

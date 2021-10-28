@@ -1,5 +1,13 @@
 require 'rails_helper'
 
+############################################################################
+## Note: If you are adding to theses tests, you should consider making a  ##
+##       similar change in viewing_action_plan_items_as_a_rep_spec.rb to  ##
+##       ensure the behaviour is consisent for reps _as well_ as owners.  ##
+##       There is a ticket to combine these tests into some shared        ##
+##       examples: https://www.pivotaltracker.com/story/show/180111266    ##
+############################################################################
+
 RSpec.describe 'Viewing action plan items', type: :feature, js: true do
   let!(:action_plan_item) { create :action_plan_item }
   let!(:action_plan_item_2) { create :action_plan_item }
