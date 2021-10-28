@@ -2,9 +2,11 @@
   %div{ data: { controller: 'tooltip' } }
     - if flag_type == 'important'
       = render 'assessments/shared/results/important_flag', count: count
+      = render 'assessments/shared/results/flag_tooltip' do
+        In section #{number}, you have
+        %span.text-orange-dark= pluralize(count, 'important area')
+        where you’ve had a significant negative response
     - if flag_type == 'achievement'
       = render 'assessments/shared/results/achievement_flag', count: count
-    = render 'assessments/shared/results/flag_tooltip' do
-      In section #{number}, you have
-      %span.text-orange-dark= pluralize(count, 'important area')
-      where you’ve had a significant negative response
+      = render 'assessments/shared/results/flag_tooltip' do
+        was good
