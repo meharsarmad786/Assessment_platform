@@ -17,7 +17,7 @@
       - if ap_item.description.present?
         .bg-white.rounded.text-xs.font-brand.font-normal.p-2.mb-2{ 'data-controller': 'richtext' }
           = ap_item.description
-      - else ap_item.notes.present? || ap_item.description.nil?
+      - if ap_item.notes.present?
         .bg-white.rounded.text-2xs.font-normal.p-2
           %span.font-semibold Notes:
           = ap_item.notes
