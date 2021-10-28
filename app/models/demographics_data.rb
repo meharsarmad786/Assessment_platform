@@ -11,8 +11,9 @@ class DemographicsData
   attr_reader :rows, :assessment
 
   # Intializes an instance of DemographicsData and returns the rows.
-  def self.all(assessment, question, filters = [])
-    new(assessment, question, filters)
+  def self.all(assessment, question, options = {})
+    filters = options[:filters] || []
+    new(assessment, question, options[:location], options[:department], filters)
   end
 
   # Pass a demographic object, which you can get from another row by calling
@@ -29,7 +30,7 @@ class DemographicsData
   # NOTE: You probably want DemographicsData.all().
   # Builds an instance of DemographicsData by fetching and filtering all the
   # demographic data for an assessment and question.
-  def initialize(assessment, question, filters)
+  def initialize(assessment, question, location, department, filters)
     sanitized_filters = (filters & EmployeeAssessment::ALL_DEMOGRAPHICS.map(&:to_s)) || []
     @rows = []
     @assessment = assessment
@@ -57,6 +58,8 @@ class DemographicsData
         JOIN questions q ON aggregated_answers.question_id = q.id
           WHERE question_id = #{question.id}
           AND assessment_id = #{assessment.id}
+          #{"AND location_id = #{location.id}" if location.present?}
+          #{"AND department_id = #{department.id}" if department.present?}
         GROUP BY
         GROUPING SETS (#{grouping_sets}))
         SELECT *,
@@ -102,7 +105,11 @@ class DemographicsData
   end
 
   def aggregated_answers_present?(assessment, question)
-    AggregatedAnswer.where(assessment_id: assessment.id, question_id: question.id).present?
+    # We can't find demographics data for a question / assessment that doesn't
+    # exist
+    return false unless assessment && question
+
+    AggregatedAnswer.where(assessment_id: assessment.id, question_id: question.id).exists?
   end
 
   def too_small?(row)

@@ -5,18 +5,18 @@
 
     .flex.flex-wrap-reverse.-mx-2.mb-8.items-center.mt-10
       - if @action_plan_items.present?
-        .w-full.lg:w-1-2.px-2.mb-4.flex.justify-center.flex-wrap.md:flex-no-wrap.items-center{ "data-action-plan-item-total" => @action_plan_items.count}
-          .w-full.md:w-2-5.lg:w-full.flex.justify-center.lg:mx-12.max-w-sm
+        .w-full.px-2.mb-4.flex.justify-center.flex-wrap.md:flex-no-wrap.items-center{class: 'lg:1/2', "data-action-plan-item-total" => @action_plan_items.count}
+          .w-full.lg:w-full.flex.justify-center.lg:mx-12.max-w-sm{class: 'md:w-2/5'}
             .svg-container{ id: 'category-donut-container'}
             :javascript
               makeDonut(#{@categories.to_json.html_safe}, #{@action_plan_items.count});
-          .w-full.md:w-3-5.lg:w-full.flex.flex-wrap.pt-10
+          .w-full.lg:w-full.flex.flex-wrap.pt-10{class: 'md:w-3/5'}
             - @categories.each do |category|
               = render 'category_donut_tag', category: category
       -else
-        .w-full.lg:w-1-2.px-2.mb-4
+        .w-full.px-2.mb-4{class: 'lg:w-1/2'}
           .bg-gray-100.p-3.text-center.inline-block.text-xs.w-full.mx-auto
             %p You dont have any items on your action plan yet.
             %p Explore your full report to see our top recomendations.
-      .w-full.md:w-1-2.px-2.mb-4.hidden.lg:block
+      .w-full.px-2.mb-4.hidden.lg:block{class: 'md:w-1/2'}
         = image_tag 'humans-2-characters.svg', alt: 'GEC', class: 'h-auto my-5'
