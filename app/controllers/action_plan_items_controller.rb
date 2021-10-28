@@ -5,7 +5,7 @@ class ActionPlanItemsController < ApplicationController
   def index
     @upcoming_action_plan_items = @organisation.action_plan_items.upcoming.order_by_due_date
     @completed_action_plan_items = @organisation.action_plan_items.completed.order_by_due_date
-    @active_tab = params[:active_tab] if params.key?(:active_tab)
+    @active_tab = params[:active_tab]
   end
 
   def create
@@ -24,12 +24,12 @@ class ActionPlanItemsController < ApplicationController
       if request.xhr?
         render json: { message: 'Updated' }, status: :ok
       else
-        redirect_to action_plan_path(params: { active_tab: set_active_tab }), notice: 'Item updated'
+        redirect_to action_plan_path(active_tab: active_tab_number), notice: 'Item updated'
       end
     elsif request.xhr?
       render json: { error: 'Was not updated' }, status: :bad_request
     else
-      redirect_to action_plan_path(params: { active_tab: set_active_tab }), alert: 'Oops, something went wrong. Please try again'
+      redirect_to action_plan_path(active_tab: active_tab_number), alert: 'Oops, something went wrong. Please try again'
     end
 
   rescue ActiveRecord::RecordNotFound => e
@@ -79,7 +79,7 @@ class ActionPlanItemsController < ApplicationController
     params.require(:action_plan_item).permit(:due_date, :severity, :notes, :title, :category, :completed)
   end
 
-  def set_active_tab
+  def active_tab_number
     return if params.dig(:action_plan_item, :completed).nil?
 
     params[:action_plan_item][:completed] == 'false' ? 1 : 0

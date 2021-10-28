@@ -13,7 +13,7 @@
         .flex.items-center.justify-center.text-grey-2.text-xs.col-span-1= ap_item.due_date.strftime('%d %b %y') if ap_item.due_date.present?
         .flex.items-center.justify-center.col-span-1= render 'severity_tag', severity: ap_item.severity
         .hidden.lg:col-span-3.lg:grid.lg:grid-cols-5.font-normal.text-sm{ data: { target: 'action-plan.notesSummary' } }
-          - if ap_item.completed == false
+          - unless ap_item.completed?
             .col-span-4.flex.items-center
               %span.font-semibold Notes:
               - if ap_item.notes.present?
