@@ -1,4 +1,4 @@
 .test-flag.flex.items-center{data: { target: 'tooltip.trigger', action: 'mouseenter->tooltip#show click->tooltip#show mouseleave->tooltip#hide' } }
-  = inline_svg_tag('icons/important.svg')
+  = inline_svg_tag('icons/achievement.svg')
   - if local_assigns[:count]
-    .text-center.w-5.h-5.rounded-full.bg-white.font-medium.text-xs.md:text-sm.text-orange-dark= count
+    .text-center.w-5.h-5.rounded-full.bg-white.font-medium.text-xs.md:text-sm.text-green= count
