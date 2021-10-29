@@ -94,16 +94,16 @@ class AchievementQuestions
             SELECT
               /* It's possible there are NO positive or NO positive answers so
                 coalesce _everything_ */
-              COALESCE(n.question_id, p.question_id) AS question_id,
-              COALESCE(n.positive, 0) AS positive,
-              COALESCE(p.not_positive, 0) AS not_positive,
-              COALESCE(n.positive, 0) + COALESCE(p.not_positive, 0) AS total,
+              COALESCE(p.question_id, n.question_id) AS question_id,
+              COALESCE(p.positive, 0) AS positive,
+              COALESCE(n.not_positive, 0) AS not_positive,
+              COALESCE(p.positive, 0) + COALESCE(n.not_positive, 0) AS total,
               /* There should at least be _one_ answer somewhere so this can't
                 be divide by zero... */
-              100 * (COALESCE(n.positive::float, 0) / (COALESCE(n.positive, 0) + COALESCE(p.not_positive, 0))) AS percent_positive
+              100 * (COALESCE(p.positive::float, 0) / (COALESCE(p.positive, 0) + COALESCE(n.not_positive, 0))) AS percent_positive
             FROM positive_answers p
               /* Full outer join because a question might have no positive OR no
-              negative answers for the matching demographic. */
+              positive answers for the matching demographic. */
               FULL OUTER JOIN not_positive_answers n ON
                 p.question_id = n.question_id AND
                 #{demographics_join_clause}
@@ -122,8 +122,8 @@ class AchievementQuestions
         SELECT 1
         FROM all_demos ad
         WHERE all_demos.question_id = ad.question_id
-        /* Only questions where overall percent positive is > a threshold */
-        AND percent_positive = 100
+        /* Only questions where overall percent positive is 100 */
+        AND percent_positive != 100
       )
     SQL
 
@@ -143,19 +143,5 @@ class AchievementQuestions
   # Generate the GROUPING SETS clause
   def grouping_sets_clause
     "GROUPING SETS (#{ALL_DEMOGRAPHICS.map { |d| "(#{d})" }.join(",")})".freeze
-  end
-
-  # Snippet of SQL that refers to the demographics we don't want to group
-  # up e.g. 'prefer not to say'.
-  def excluded_demographics(table)
-    <<~SQL.squish.freeze
-      ((#{table}.gender IS NULL OR #{table}.gender != 5)
-      AND (#{table}.sex IS NULL OR #{table}.sex != 2)
-      AND (#{table}.sexuality IS NULL OR #{table}.sexuality != 2)
-      AND (#{table}.religion IS NULL OR #{table}.religion != 6)
-      AND (#{table}.parental_status IS NULL OR #{table}.parental_status != 4)
-      AND (#{table}.disability IS NULL OR #{table}.disability != 2)
-      AND (#{table}.ethnic_group IS NULL OR #{table}.ethnic_group != 18))
-    SQL
   end
 end
