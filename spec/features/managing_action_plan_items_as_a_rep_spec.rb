@@ -74,6 +74,7 @@ RSpec.feature 'When managing action plan items as a rep', type: :feature, js: tr
     end
 
     it 'can be done only once' do
+      scoll_page
       expect(page).not_to have_text 'Add to plan'
       expect(page).to have_text 'Added to plan'
     end

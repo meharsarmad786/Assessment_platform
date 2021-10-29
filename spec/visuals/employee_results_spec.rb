@@ -56,6 +56,7 @@ RSpec.describe 'Employee results', :js, :visual, type: :feature do
   end
 
   scenario 'is visually consistent' do
+    page.current_window.resize_to 1_920, 4000
     expect(page).to have_content 'Here are your employee results'
     # Wait for the section bar to load
     expect(page).to have_css '.test-colour-bar', visible: false
@@ -64,7 +65,6 @@ RSpec.describe 'Employee results', :js, :visual, type: :feature do
     # This is the link title, not the copy. The copy is identical to the
     # self assessment widget.
     click_link 'View full employee results'
-
     find("#expand-section-#{employee_answer.question.section.number}-question-scores").click
     expect(page).to_not have_text 'Fetching results...'
     find("#expand-#{employee_answer.question.id}").click
