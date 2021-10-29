@@ -14,7 +14,7 @@ RSpec.describe 'Viewing action plan items as a rep', type: :feature, js: true do
       assessment.transition_to! :employee_assessment_processed
 
       rep.update(confirmed_at: Time.now)
-      sign_in rep
+      sign_in_and_otp rep
       visit '/action_plan'
     end
 
@@ -43,7 +43,7 @@ RSpec.describe 'Viewing action plan items as a rep', type: :feature, js: true do
   context 'without a processed employee assessment' do
     before do
       rep.update(confirmed_at: Time.now)
-      sign_in rep
+      sign_in_and_otp rep
       visit '/action_plan'
     end
 

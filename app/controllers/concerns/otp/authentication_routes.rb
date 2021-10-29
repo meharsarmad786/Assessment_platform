@@ -11,16 +11,13 @@ module Otp::AuthenticationRoutes
       flash.delete(:notice)
     end
 
-    render layout: "rainbow"
+    render layout: 'rainbow'
   end
 
   # This doesn't really sign someone in with Devise, it attempts to verify their
   # OTP, and if it's good, we stop asking them for one and let them view the
   # app.
   def sign_in_with_one_time_password
-    # Not sure why someone that didn't have 2FA would be trying to enter an OTP...
-    redirect_to root_path and return unless current_resource.otp_enabled?
-
     totp = ROTP::TOTP.new(
       current_resource.otp_secret, issuer: 'The GEC'
     )

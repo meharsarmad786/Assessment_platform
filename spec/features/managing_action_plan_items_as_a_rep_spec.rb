@@ -19,7 +19,7 @@ RSpec.feature 'When managing action plan items as a rep', type: :feature, js: tr
     visit root_path
 
     rep.update(confirmed_at: Time.now)
-    sign_in rep
+    sign_in_and_otp rep
 
     visit "/assessments/#{assessment.id}/employee_results"
     find("#expand-section-#{employee_answer.question.section.number}-question-scores").click
@@ -74,6 +74,7 @@ RSpec.feature 'When managing action plan items as a rep', type: :feature, js: tr
     end
 
     it 'can be done only once' do
+      scroll_page
       expect(page).not_to have_text 'Add to plan'
       expect(page).to have_text 'Added to plan'
     end

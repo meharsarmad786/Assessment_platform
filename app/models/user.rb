@@ -58,7 +58,7 @@ class User < ApplicationRecord
   end
 
   def should_sign_in_with_2fa?
-    otp_enabled? && last_otp_at && !last_otp_was_at_sign_in?
+    last_otp_at && !last_otp_was_at_sign_in?
   end
 
   # Only send password reset if invitation_token is empty.
