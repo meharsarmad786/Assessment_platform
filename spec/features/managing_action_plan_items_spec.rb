@@ -272,7 +272,7 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
     end
 
     before do
-      click_link 'Action plan'
+      click_link 'Action Plan'
     end
 
     it 'can be edited from the action plan page by the org owner' do
