@@ -1,7 +1,9 @@
+= render 'summary_widget'
+
 .my-4.md:my-6.results.bg-white.-mx-3.md:mx-0
   .px-3.py-5
     .text-2xl.font-semibold
-      Your progress
+      Your recommendations
       - if (@upcoming_action_plan_items + @completed_action_plan_items).any?
         .rounded.bg-white.mt-4
           .flex.flex-col.h-full{"data-controller" => "tabs", "data-tabs-active-tab" => "border-b-2 border-grey-cta text-grey-cta font-semibold pb-3", "data-tabs-active-index" => @active_tab }

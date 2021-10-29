@@ -16,7 +16,7 @@ RSpec.describe "Editing an organisation's permitted domains", type: :feature do
     click_link 'Edit permitted domains'
     fill_in 'organisation_permitted_domains', with: new_domain
     click_button 'Update'
-    expect(page).to have_content "Permitted domains saved"
+    expect(page).to have_content 'Permitted domains saved'
     expect(page).to have_content "Let's just check everything is correct"
     expect(page).to have_content "@#{new_domain}"
   end
@@ -24,9 +24,9 @@ RSpec.describe "Editing an organisation's permitted domains", type: :feature do
   context 'not entering any domains' do
     it 'shows an error' do
       click_link 'Edit permitted domains'
-      fill_in 'organisation_permitted_domains', with: ""
+      fill_in 'organisation_permitted_domains', with: ''
       click_button 'Update'
-      expect(page).to_not have_content "Permitted domains saved"
+      expect(page).to_not have_content 'Permitted domains saved'
       expect(page).to have_content "Permitted domains can't be blank"
     end
   end
@@ -37,13 +37,13 @@ RSpec.describe "Editing an organisation's permitted domains", type: :feature do
     end
 
     it 'works' do
-      click_link 'My account'
+      click_link 'My Account'
       expect(page).to have_content(assessment.organisation.permitted_domains)
       click_link 'Edit permitted domains'
       fill_in 'organisation_permitted_domains', with: new_domain
       click_button 'Update'
-      expect(page).to have_content "Permitted domains saved"
-      expect(page).to have_content "Account settings"
+      expect(page).to have_content 'Permitted domains saved'
+      expect(page).to have_content 'Account settings'
       expect(page).to have_content "@#{new_domain}"
     end
   end

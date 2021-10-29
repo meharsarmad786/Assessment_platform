@@ -1,5 +1,5 @@
-.bg-grey-main-bg.mx-2.md:mx-0
-  .py-3.pl-9.md:pl-6.pr-4.md:pr-8{ data: { results: { target: 'question' }, 'question-number': question.number_as_text }, id: "test-question-#{question.id}" }
+.bg-grey-main-bg.mx-2.md:mx-0.rounded
+  .rounded.bg-grey-6.py-3.pl-9.md:pl-6.pr-4.md:pr-8{ data: { results: { target: 'question' }, 'question-number': question.number_as_text }, id: "test-question-#{question.id}" }
     -# Header
     .cursor-pointer{ id: "expand-#{question.id}", title: "Expand question #{question.number_as_text} score", data: { action: 'click->results#expandQuestionDetails', 'question-number': question.number_as_text } }
       .flex.justify-between.items-center.flex-wrap.lg:flex-nowrap
@@ -33,9 +33,29 @@
 
   .hidden{ data: { results: { target: 'questionDetails' }, 'question-number': question.number_as_text }}
     = turbo_frame_tag "question-show-#{question.id}",
-      src: local_assigns[:comparison] ? assessment_comparisons_question_path(@assessment, question) : assessment_question_path(@assessment, question),
+      src: local_assigns[:comparison] ? assessment_comparisons_question_path(@assessment, question, comparison_params) : assessment_question_path(@assessment, question, location_params),
       loading: 'lazy' do
       .p-8.text-grey-2 Loading...
 
 - if question.child_questions.any?
-  = render 'assessments/employee_results/child_question', child_questions: question.child_questions, section: section, comparision: local_assigns[:comparison]
+  -# This is a bit clunky. Would be nicer to have some kind of object we could
+     query that, given the current context (comparing or not) will return us
+     the child questions.
+
+     Also maybe this should be two separate views anyway.
+  - if local_assigns[:comparison]
+    -# Decide which child questions to show based on if they have enough data
+       in any of the comparisons.
+    - question.child_questions.order(number: :asc).each do |child_question|
+      - if @comparisons.any?{ |c| c.data_for_question(child_question).any? }
+        = render 'assessments/employee_results/child_question',
+          question: child_question,
+          section: section,
+          comparison: local_assigns[:comparison]
+
+  - else
+    - question.child_questions.order(number: :asc).with_minimum_response_counts_for(@aggregated_answers).each do |child_question|
+      = render 'assessments/employee_results/child_question',
+        question: child_question,
+        section: section,
+        comparision: local_assigns[:comparison]

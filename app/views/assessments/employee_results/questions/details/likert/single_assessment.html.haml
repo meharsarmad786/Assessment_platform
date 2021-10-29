@@ -1,5 +1,15 @@
 = turbo_frame_tag "question-show-#{@question.id}" do
-  .xl:px-8.xl:py-4{ data: { controller: 'demographics', demographics: { 'active-assessment-year' => { value: @assessment.created_at.year }, assessment: { value: @assessment.id }, comparison: { value: 'single' }, url: { value: assessment_question_filter_demographics_path(@assessment, @question) } } } }
+  .xl:px-8.xl:py-4{
+    data: {
+      controller: 'demographics',
+      demographics: {
+        active_assessment_year_value: @assessment.created_at.year,
+        assessment_value: @assessment.id,
+        comparison_value: 'single',
+        url_value: assessment_question_filter_demographics_url(@assessment, @question, location: @location)
+      }
+    }
+  }
     -# Mobile and tablet
     .block.xl:hidden
       .rounded.mt-4.h-full
@@ -9,19 +19,19 @@
               %li.cursor-pointer.p-2.flex.justify-center{ class: "w-1/3", "data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
                 %a.text-center Why this is important
               %li.cursor-pointer.p-2.flex.justify-center{ class: "w-1/3", "data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
-                %a.text-center Employee comments (#{@aggregated_answers.comments_for(@question).count})
+                %a.text-center Employee comments (#{@aggregated_answers.comments_for(@question, @location).count})
               %li.cursor-pointer.p-2.flex.justify-center{ class: "w-1/3", "data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
                 %a.text-center Demographic breakdown
           .hidden{ class: 'max-h-[490px]', "data-tabs-target" => "panel"}
             = render 'assessments/shared/results/why_this_is_important', question: @question
           .hidden{ class: 'max-h-[490px]', "data-tabs-target" => "panel"}
-            - if @aggregated_answers && @aggregated_answers.comments_for(@question).any?
+            - if @aggregated_answers && @aggregated_answers.comments_for(@question, @location).any?
               .my-3.md:my-4.pb-6.mr-2
-                = render 'assessments/shared/results/comments', comments: @aggregated_answers.comments_for(@question), question: @question
+                = render 'assessments/shared/results/comments', comments: @aggregated_answers.comments_for(@question, @location), question: @question
             - else
               .p-6 There are no comments for this question.
           .hidden.fade-in{ data: { demographics: { target: 'dataContainer' }, tabs: { target: 'panel' } } }
-            = render 'assessments/employee_results/questions/demographics_data_single', comparison_type: 'single', screen_type: 'mobile', selected_filters: ['all']
+            = render 'assessments/employee_results/questions/demographics_data_single', comparison_type: 'single', selected_filters: ['all']
 
     -# Desktop
     .hidden.xl:block.xl:flex.xl:justify-between
@@ -32,13 +42,13 @@
               %li.cursor-pointer.p-2.flex.justify-center{ class: "w-1/2", "data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
                 %a.text-center Why this is important
               %li.cursor-pointer.p-2.flex.justify-center{ class: "w-1/2", "data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
-                %a.text-center Employee comments (#{@aggregated_answers.comments_for(@question).count})
+                %a.text-center Employee comments (#{@aggregated_answers.comments_for(@question, @location).count})
           .hidden{"data-tabs-target" => "panel"}
             = render 'assessments/shared/results/why_this_is_important', question: @question
           .hidden{"data-tabs-target" => "panel"}
-            - if @aggregated_answers && @aggregated_answers.comments_for(@question).any?
+            - if @aggregated_answers && @aggregated_answers.comments_for(@question, @location).any?
               .lg:my-6.pb-6
-                = render 'assessments/shared/results/comments', comments: @aggregated_answers.comments_for(@question), question: @question
+                = render 'assessments/shared/results/comments', comments: @aggregated_answers.comments_for(@question, @location), question: @question
             - else
               .p-6 There are no comments for this question.
       .bg-white.mt-4.p-2.xl:p-5{class: 'xl:w-7/12'}
@@ -46,7 +56,7 @@
           %h3.font-semibold.text-2xl.my-5
             Demographic breakdown
           .fade-in{ data: { demographics: { target: 'dataContainer' } } }
-            = render 'assessments/employee_results/questions/demographics_data_single', comparison_type: 'single', screen_type: 'desktop', selected_filters: ['all']
+            = render 'assessments/employee_results/questions/demographics_data_single', comparison_type: 'single', selected_filters: ['all']
 
     - if (@question.recommendations.none? && @question.has_recommended_resources?)
       .p-2.md:px-4.md:bg-white

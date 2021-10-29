@@ -6,6 +6,7 @@ FactoryBot.define do
     notes { FFaker::Lorem.paragraph }
     severity { ActionPlanItem.severities.keys.sample }
 
+    association :created_by, factory: :user
     organisation
   end
 end

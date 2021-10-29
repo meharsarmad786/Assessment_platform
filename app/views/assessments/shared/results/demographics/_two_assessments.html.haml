@@ -1,4 +1,4 @@
-- if sets.all?(&:any?)
+- if sets.any?(&:any?)
   - if @top_3_bottom_3_enabled
     - active_index = all_tab == 'true' ? labels.find_index(active_year) + 2 : labels.find_index(active_year)
     %div{ data: { controller: 'tabs', tabs: { active_tab: 'border-b-2 border-grey-cta text-grey-cta font-semibold pb-3', active_index: active_index } } }

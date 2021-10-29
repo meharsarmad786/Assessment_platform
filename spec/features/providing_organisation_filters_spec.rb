@@ -1,19 +1,18 @@
 require 'rails_helper'
 
 RSpec.describe 'Providing organisation filters', type: :feature, js: true do
-
   let(:user) { FactoryBot.create :user, :confirmed }
-  let!(:section) { FactoryBot.create(:section, :business_representative, :with_questions, number: 1)}
-  let!(:section_2) { FactoryBot.create(:section, :business_representative, :with_questions, number: 2)}
-  let!(:organisation) { FactoryBot.create :organisation, owner: user}
-  let!(:assessment) { FactoryBot.create :assessment, :setting_up, organisation: organisation}
+  let!(:section) { FactoryBot.create(:section, :business_representative, :with_questions, number: 1) }
+  let!(:section_2) { FactoryBot.create(:section, :business_representative, :with_questions, number: 2) }
+  let!(:organisation) { FactoryBot.create :organisation, owner: user }
+  let!(:assessment) { FactoryBot.create :assessment, :setting_up, organisation: organisation }
 
   let(:organisation_name) { FFaker::Company.name }
   let(:industry) { Industry.names.sample }
   let(:gender_pay_gap) { 0 }
   let(:reason_for_signup) { FFaker::Company.catch_phrase }
   before do
-    sign_in user
+    sign_in_and_otp user
     visit edit_assessment_path(assessment)
   end
 
@@ -25,9 +24,9 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
 
     it 'I can provide multiple locations' do
       expect(page).to have_content "First let's add the different branches or office locations that you'd like to be able to view separately in your results."
-      fill_in placeholder: "e.g. London", with: 'The Big Smoke'
+      fill_in placeholder: 'e.g. London', with: 'The Big Smoke'
       click_link 'Add'
-      fill_in placeholder: "e.g. London", currently_with: "", with: 'The Big Apple'
+      fill_in placeholder: 'e.g. London', currently_with: '', with: 'The Big Apple'
       click_button 'Continue'
       page.find('#test-representatives-no').click
       click_button 'Final check'
@@ -38,9 +37,9 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
 
     it 'I cannot provide multiple locations with the same name' do
       expect(page).to have_content "First let's add the different branches or office locations that you'd like to be able to view separately in your results."
-      fill_in placeholder: "e.g. London", with: 'The Big Smoke'
+      fill_in placeholder: 'e.g. London', with: 'The Big Smoke'
       click_link 'Add'
-      fill_in placeholder: "e.g. London", currently_with: "", with: 'The Big Smoke'
+      fill_in placeholder: 'e.g. London', currently_with: '', with: 'The Big Smoke'
       click_button 'Continue'
       expect(page).to have_text("You've provided multiple locations with the same name.")
       first("input[placeholder='e.g. London']").fill_in with: 'The Big Apple'
@@ -52,14 +51,14 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
     end
 
     it 'I can edit a location' do
-      fill_in placeholder: "e.g. London", with: 'The Big Smoke'
+      fill_in placeholder: 'e.g. London', with: 'The Big Smoke'
       click_button 'Continue'
       page.find('#test-representatives-no').click
       click_button 'Final check'
       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
       expect(page).to have_content 'The Big Smoke'
       click_link 'Edit'
-      fill_in placeholder: "e.g. London", with: 'The Big Apple'
+      fill_in placeholder: 'e.g. London', with: 'The Big Apple'
       click_button 'Continue'
       page.find('#test-representatives-no').click
       click_button 'Final check'
@@ -75,9 +74,9 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
     end
 
     it 'I can delete a location' do
-      fill_in placeholder: "e.g. London", with: 'The Big Smoke'
+      fill_in placeholder: 'e.g. London', with: 'The Big Smoke'
       click_link 'Add'
-      fill_in placeholder: "e.g. London", currently_with: "", with: 'The Big Apple'
+      fill_in placeholder: 'e.g. London', currently_with: '', with: 'The Big Apple'
       click_button 'Continue'
       page.find('#test-representatives-no').click
       click_button 'Final check'
@@ -102,9 +101,9 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
 
     it 'I can provide multiple departments' do
       expect(page).to have_content "First let's add the different departments that you'd like to be able to view separately in your results."
-      fill_in placeholder: "e.g. Marketing", with: 'Finance'
+      fill_in placeholder: 'e.g. Marketing', with: 'Finance'
       click_link 'Add'
-      fill_in placeholder: "e.g. Marketing", currently_with: "", with: 'Sales'
+      fill_in placeholder: 'e.g. Marketing', currently_with: '', with: 'Sales'
       click_button 'Continue'
       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
       expect(page).to have_content 'Finance'
@@ -113,9 +112,9 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
 
     it 'I cannot provide multiple departments with the same name' do
       expect(page).to have_content "First let's add the different departments that you'd like to be able to view separately in your results."
-      fill_in placeholder: "e.g. Marketing", with: 'Finance'
+      fill_in placeholder: 'e.g. Marketing', with: 'Finance'
       click_link 'Add'
-      fill_in placeholder: "e.g. Marketing", currently_with: "", with: 'Finance'
+      fill_in placeholder: 'e.g. Marketing', currently_with: '', with: 'Finance'
       click_button 'Continue'
       expect(page).to have_text("You've provided multiple departments with the same name.")
       first("input[placeholder='e.g. Marketing']").fill_in with: 'Sales'
@@ -126,12 +125,12 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
     end
 
     it 'I can edit a department name' do
-      fill_in placeholder: "e.g. Marketing", with: 'Finance'
+      fill_in placeholder: 'e.g. Marketing', with: 'Finance'
       click_button 'Continue'
       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
       expect(page).to have_content 'Finance'
       click_link 'Edit'
-      fill_in placeholder: "e.g. Marketing", with: 'Sales'
+      fill_in placeholder: 'e.g. Marketing', with: 'Sales'
       click_button 'Continue'
       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
       expect(page).to have_content 'Sales'
@@ -145,9 +144,9 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
     end
 
     it 'I can delete a department' do
-      fill_in placeholder: "e.g. Marketing", with: 'Finance'
+      fill_in placeholder: 'e.g. Marketing', with: 'Finance'
       click_link 'Add'
-      fill_in placeholder: "e.g. Marketing", currently_with: "", with: 'Sales'
+      fill_in placeholder: 'e.g. Marketing', currently_with: '', with: 'Sales'
       click_button 'Continue'
       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
       expect(page).to have_content 'Finance'
@@ -170,14 +169,14 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
 
     it 'I can provide multiple locations and then multiple departments' do
       expect(page).to have_content "First let's add the different branches or office locations that you'd like to be able to view separately in your results."
-      fill_in placeholder: "e.g. London", with: 'The Big Smoke'
+      fill_in placeholder: 'e.g. London', with: 'The Big Smoke'
       click_link 'Add'
-      fill_in placeholder: "e.g. London", currently_with: "", with: 'The Big Apple'
+      fill_in placeholder: 'e.g. London', currently_with: '', with: 'The Big Apple'
       click_button 'Continue'
       expect(page).to have_content "First let's add the different departments that you'd like to be able to view separately in your results."
-      fill_in placeholder: "e.g. Marketing", with: 'Finance'
+      fill_in placeholder: 'e.g. Marketing', with: 'Finance'
       click_link 'Add'
-      fill_in placeholder: "e.g. Marketing", currently_with: "", with: 'Sales'
+      fill_in placeholder: 'e.g. Marketing', currently_with: '', with: 'Sales'
       click_button 'Continue'
       page.find('#test-representatives-no').click
       click_button 'Final check'

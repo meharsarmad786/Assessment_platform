@@ -12,7 +12,9 @@
             = render 'category_tag', category: ap_item.category
             = render 'severity_tag', severity: ap_item.severity
             .text-grey-2.text-2xs= ap_item.due_date.strftime('%d %b %y') if ap_item.due_date.present?
-      .col-span-3.text-sm.font-semibold.font-brand.pl-4= ap_item.title
+      .col-span-3.flex.flex-col.justify-between
+        .text-sm.font-semibold.font-brand.pl-4= ap_item.title
+        .text-sm.font-normal.font-sans.pl-4= ap_item.creator if ap_item.creator.present? && !current_user.non_owner_rep?
     .hidden.bg-grey-main-bg.rounded-b.-mt-1.p-3{ data: { target: 'action-plan.details' } }
       - if ap_item.description.present?
         .bg-white.rounded.text-xs.font-brand.font-normal.p-2.mb-2{ 'data-controller': 'richtext' }

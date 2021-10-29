@@ -68,6 +68,10 @@ module ApplicationHelper
     organisation.organisation_type == 'business' ? 'organisation' : 'setting'
   end
 
+  def comparison_params
+    params.permit(:assessment_id, compare: [:assessment_id, :location_id, :department_id])
+  end
+
   # Use this to preserve location params between requests. Made originally for
   # ensuring when we load section results via AJAX we pass all the filter
   # params through

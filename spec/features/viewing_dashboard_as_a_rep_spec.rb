@@ -12,7 +12,7 @@ RSpec.feature 'Viewing the dashboard as a rep', type: :feature, js: true do
 
     before do
       rep.update(confirmed_at: Time.now)
-      sign_in rep
+      sign_in_and_otp rep
       visit '/'
     end
 

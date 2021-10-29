@@ -8,6 +8,7 @@
 
 /* Customisations go here */
 @import '../stylesheets/_base.css';
+@import '../stylesheets/_donut_style.css';
 @import '../stylesheets/_dashboard.css';
 @import '../stylesheets/_results.css';
 @import '../stylesheets/_assessments.css';
