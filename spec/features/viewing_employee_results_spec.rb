@@ -789,6 +789,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
     end
 
     it 'should display top 3 and bottom 3 demographics for a question', js: true do
+      page.current_window.resize_to 1_920, 4000
       find("#expand-section-#{question.section.number}-question-scores").click
       find("#expand-#{question.id}").click
 
