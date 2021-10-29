@@ -18,6 +18,7 @@ module Assessments
           # TODO: This isn't taking into account any location or department
           # filters and it probably should at some point.
           @important_questions = ImportantQuestions.new @assessment
+          @achievement_questions = AchievementQuestions.new @assessment
 
           if !current_user.owner_of && !current_user.viewable_organisation
             @action_plan_items = @organisation.action_plan_items.where(created_by: current_user)

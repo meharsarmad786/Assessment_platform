@@ -19,7 +19,9 @@
         .flex.items-center.justify-end.w-full.lg:w-auto.flex-grow
           .md:mr-4.w-24.flex.justify-start.lg:w-auto
             - if @important_questions.includes?(question)
-              = render 'assessments/employee_results/flag'
+              = render 'assessments/employee_results/flag', flag_type: 'important'
+            - if @achievement_questions.includes?(question)
+              = render 'assessments/employee_results/flag', flag_type: 'achievement'
 
           .test-scores.flex.flex-grow.justify-end.lg:flex-grow-0
             - if local_assigns[:comparison]

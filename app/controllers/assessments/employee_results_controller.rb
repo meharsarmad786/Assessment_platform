@@ -54,6 +54,7 @@ class Assessments::EmployeeResultsController < ApplicationController
     @sections = @assessment.employee_survey.sections.order(number: :asc)
 
     @important_questions = ImportantQuestions.new @assessment
+    @achievement_questions = AchievementQuestions.new @assessment
 
     # Fetch SelfAssessmentOverview
     self_assessments = @assessment

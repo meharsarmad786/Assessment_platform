@@ -84,7 +84,8 @@ en:
             socio_economic_status: Socio-Econ. Status
     employee_results:
       flag:
-        tooltip: This question had a least one demographic with a significant negative response.
+        important_tooltip: This question had a least one demographic with a significant negative response.
+        achievement_tooltip: For this question, all demographic groups had over 80% positive responses.
       demographics_breakdown:
         labels:
           sex:
