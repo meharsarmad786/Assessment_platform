@@ -112,7 +112,7 @@ RSpec.describe 'Viewing the resources' do
 
           it 'links to the recommended resources' do
             visit '/'
-            expect(page).to have_content 'Here are some recommended resources'
+            expect(page).to have_content 'GEC Library'
             expect(page).to have_link dashboard_business_resource_title
             expect(page).to have_link 'View all resources'
           end
