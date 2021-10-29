@@ -3,8 +3,11 @@ class ActionPlanItemsController < ApplicationController
     :has_completed_assessments!
 
   def index
-    @upcoming_action_plan_items = @organisation.action_plan_items.upcoming.order_by_due_date
-    @completed_action_plan_items = @organisation.action_plan_items.completed.order_by_due_date
+    @action_plan_items = @organisation.action_plan_items
+    categories = @action_plan_items.group_by(&:category)
+    @categories = summary_categories(categories)
+    @upcoming_action_plan_items = @action_plan_items.upcoming.order_by_due_date
+    @completed_action_plan_items = @action_plan_items.completed.order_by_due_date
 
     if !current_user.owner_of && !current_user.viewable_organisation
       @upcoming_action_plan_items = @upcoming_action_plan_items.where(created_by: current_user)
@@ -94,5 +97,22 @@ class ActionPlanItemsController < ApplicationController
       :recommendation_id, :due_date, :severity,
       :notes, :title, :category, :completed
     )
+  end
+
+  def summary_categories(data)
+    categories = Recommendation.categories.keys
+    summary_categories = []
+
+    categories.map do |category|
+      if data[category].present?
+        completed_count = data[category].count(&:completed?)
+        total_count = data[category].count
+        summary_categories << { name: category, total_count: total_count, completed_count: completed_count }
+      else
+        summary_categories << { name: category, total_count: 0, completed_count: 0 }
+      end
+    end
+
+    summary_categories
   end
 end
