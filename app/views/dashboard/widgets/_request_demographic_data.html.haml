@@ -1,0 +1,6 @@
+= render 'dashboard/utility/card_container', classes: 'yellow' do
+  %p.text-xl.lg:text-2xl.font-bold.leading-tight.text-black
+    Request your organisation's demographic data.
+
+  .font-bold.text-black
+    = button_to "Request demographic data", organisation_data_request_path(@organisation), class: 'button black mt-4 text-md', data: { confirm: "Please confirm that you would like to be sent your organisation's demographic data?" }

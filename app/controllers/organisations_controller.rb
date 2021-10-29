@@ -36,6 +36,24 @@ class OrganisationsController < ApplicationController
     end
   end
 
+  def data_request
+    unless @assessment.current_state? :employee_assessment_processed
+      flash.error = <<~WARN.squish
+        You can only request your demographic data if your assessment
+        has been completed.
+      WARN
+      redirect_to root_path and return
+    end
+
+    SupportMailer.request_demographic_data(@organisation.id).deliver_later
+
+    flash.notice = <<~MESSAGE.squish
+      Your request for the demographic data has been received. You should
+      receive a email from the GEC shortly.
+    MESSAGE
+    redirect_to root_path and return
+  end
+
   private
 
   def find_organisation_and_assessment

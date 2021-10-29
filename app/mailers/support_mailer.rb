@@ -1,0 +1,14 @@
+class SupportMailer < ApplicationMailer
+  # Send a request to the GEC office for a organisations demographic data.
+  def request_demographic_data(organisation_id)
+    @organisation = Organisation.find organisation_id
+    # In production we want to send the email to Gem at the GEC.
+    # In all other cases we want to send the email to dev@pixielabs.io
+    email = Rails.env.production? ? 'office@thegec.org' : 'dev@pixielabs.io'
+
+    mail(
+      to: email,
+      subject: "#{@organisation.name} (#{organisation_id}) has requested their demographic data"
+    )
+  end
+end
