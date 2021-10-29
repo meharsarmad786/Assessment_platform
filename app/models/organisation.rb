@@ -69,8 +69,12 @@ class Organisation < ApplicationRecord
     membership_active_until < 8.weeks.from_now
   end
 
-  def action_plan_summary_categories
-    data = action_plan_items.group_by(&:category)
+  def action_plan_summary_categories(user = nil)
+    data = if user.nil?
+      action_plan_items.group_by(&:category)
+    else
+      action_plan_items.where(created_by: user).group_by(&:category)
+    end
 
     categories = Recommendation.categories.keys
     summary_categories = []
