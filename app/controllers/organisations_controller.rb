@@ -37,7 +37,7 @@ class OrganisationsController < ApplicationController
   end
 
   def data_request
-    unless @assessment.current_state? :employee_assessment_processed
+    unless @assessment.in_state? :employee_assessment_processed
       flash.error = <<~WARN.squish
         You can only request your demographic data if your assessment
         has been completed.
