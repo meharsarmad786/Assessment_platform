@@ -804,6 +804,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
     end
 
     it 'should display all demographics for a question', js: true do
+      page.current_window.resize_to 1_920, 4000
       find("#expand-section-#{question.section.number}-question-scores").click
       find("#expand-#{question.id}").click
 
@@ -814,6 +815,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
     end
 
     it 'renders all demographics in top 3 / bottom 3 by default', js: true do
+      page.current_window.resize_to 1_920, 4000
       find("#expand-section-#{question.section.number}-question-scores").click
       find("#expand-#{question.id}").click
 
@@ -826,6 +828,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
     end
 
     it 'can filter by demographic', js: true do
+      page.current_window.resize_to 1_920, 4000
       find("#expand-section-#{question.section.number}-question-scores").click
       find("#expand-#{question.id}").click
 
@@ -851,6 +854,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
     it 'does not show results below the minimum granularity after filtering by demographics', js: true do
       Rails.configuration.minimum_granularity = 4
+      page.current_window.resize_to 1_920, 4000
 
       find("#expand-section-#{question.section.number}-question-scores").click
       find("#expand-#{question.id}").click
@@ -868,6 +872,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
     it 'shows a message if there is no data above the minimum granularity', js: true do
       Rails.configuration.minimum_granularity = 6
+      page.current_window.resize_to 1_920, 4000
 
       find("#expand-section-#{question.section.number}-question-scores").click
       find("#expand-#{question.id}").click
