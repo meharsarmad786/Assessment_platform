@@ -413,9 +413,9 @@ RSpec.describe 'Viewing employee results', type: :feature do
           find("#expand-section-#{employee_answer.question.section.number}-question-scores").click
           # Check for the flag & tooltip
           within "#test-question-#{employee_answer.question.id}" do
-            expect(page).to_not have_text(I18n.t('assessments.employee_results.flag.tooltip'))
+            expect(page).to_not have_text(I18n.t('assessments.employee_results.flag.important_tooltip'))
             find("[data-target='tooltip.trigger']").click
-            expect(page).to have_text(I18n.t('assessments.employee_results.flag.tooltip'))
+            expect(page).to have_text(I18n.t('assessments.employee_results.flag.important_tooltip'))
           end
         end
       end
@@ -440,9 +440,9 @@ RSpec.describe 'Viewing employee results', type: :feature do
             find("#expand-section-#{employee_answer.question.section.number}-question-scores").click
             # Check for the flag & tooltip
             within "#test-question-#{employee_answer.question.id}" do
-              expect(page).to_not have_text(I18n.t('assessments.employee_results.flag.tooltip'))
+              expect(page).to_not have_text(I18n.t('assessments.employee_results.flag.important_tooltip'))
               find("[data-target='tooltip.trigger']").click
-              expect(page).to have_text(I18n.t('assessments.employee_results.flag.tooltip'))
+              expect(page).to have_text(I18n.t('assessments.employee_results.flag.important_tooltip'))
             end
           end
         end
@@ -467,9 +467,9 @@ RSpec.describe 'Viewing employee results', type: :feature do
             find("#expand-section-#{employee_answer.question.section.number}-question-scores").click
             # Check for the flag & tooltip
             within "#test-question-#{employee_answer.question.id}" do
-              expect(page).to_not have_text(I18n.t('assessments.employee_results.flag.tooltip'))
+              expect(page).to_not have_text(I18n.t('assessments.employee_results.flag.important_tooltip'))
               find("[data-target='tooltip.trigger']").click
-              expect(page).to have_text(I18n.t('assessments.employee_results.flag.tooltip'))
+              expect(page).to have_text(I18n.t('assessments.employee_results.flag.important_tooltip'))
             end
           end
         end
