@@ -19,7 +19,7 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
   context 'as an organisation owner' do
     before do
       assessment.update(organisation: organisation)
-      sign_in user
+      sign_in_and_otp user
       visit '/'
     end
 

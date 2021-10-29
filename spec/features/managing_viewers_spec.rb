@@ -98,7 +98,7 @@ RSpec.describe 'Managing organisation viewers', type: :feature do
     let(:viewer) { create :user, :confirmed, viewable_organisation_id: org.id }
 
     before do
-      sign_in viewer
+      sign_in_and_otp viewer
       visit viewers_path
     end
 

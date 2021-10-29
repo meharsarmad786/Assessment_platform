@@ -13,7 +13,7 @@ RSpec.describe 'Filtering self assessment results as a rep', type: :feature, js:
     before do
       locations.second.update(representative: rep)
       rep.update(confirmed_at: Time.now)
-      sign_in rep
+      sign_in_and_otp rep
       visit '/'
     end
 

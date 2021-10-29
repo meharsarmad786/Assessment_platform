@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_10_22_134748) do
+ActiveRecord::Schema.define(version: 2021_10_27_125615) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -25,8 +25,8 @@ ActiveRecord::Schema.define(version: 2021_10_22_134748) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.datetime "due_date"
-    t.bigint "created_by_id", null: false
     t.boolean "completed", default: false
+    t.bigint "created_by_id", null: false
     t.index ["created_by_id"], name: "index_action_plan_items_on_created_by_id"
     t.index ["organisation_id"], name: "index_action_plan_items_on_organisation_id"
     t.index ["recommendation_id"], name: "index_action_plan_items_on_recommendation_id"
@@ -383,7 +383,6 @@ ActiveRecord::Schema.define(version: 2021_10_22_134748) do
     t.string "invited_by_type"
     t.bigint "invited_by_id"
     t.integer "invitations_count", default: 0
-    t.boolean "otp_enabled", default: false, null: false
     t.string "otp_secret"
     t.integer "last_otp_at"
     t.integer "sign_in_count"

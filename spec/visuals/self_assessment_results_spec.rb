@@ -41,7 +41,7 @@ RSpec.describe 'Self assessment results', :js, :visual, type: :feature do
     assessment.transition_to! :self_assessment_launched
     answer.submission.update(submitted_at: Time.now)
     assessment.transition_to! :self_assessment_closed
-    sign_in user
+    sign_in_and_otp user
     visit '/'
 
     # Fill in company profile so we can get to results

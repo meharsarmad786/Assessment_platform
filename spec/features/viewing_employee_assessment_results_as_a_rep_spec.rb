@@ -97,7 +97,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
   context 'as a rep' do
     before do
       page.current_window.resize_to 1_920, 1200
-      sign_in rep.reload
+      sign_in_and_otp rep.reload
       visit '/'
       click_link(title: 'View full employee results')
     end

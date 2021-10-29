@@ -1,8 +1,8 @@
 require 'rails_helper'
 
 RSpec.describe 'Viewing GEC mark', type: :feature do
-  let!(:section) { FactoryBot.create(:section, :business_representative, :with_questions, number: 1, survey: assessment.representative_survey)}
-  let!(:section_2) { FactoryBot.create(:section, :business_representative, :with_questions, number: 2, survey: assessment.representative_survey)}
+  let!(:section) { FactoryBot.create(:section, :business_representative, :with_questions, number: 1, survey: assessment.representative_survey) }
+  let!(:section_2) { FactoryBot.create(:section, :business_representative, :with_questions, number: 2, survey: assessment.representative_survey) }
   let(:user) { FactoryBot.create :user, :confirmed }
   let(:organisation) { FactoryBot.create :organisation, :complete_with_info, owner: user }
   let!(:assessment) { FactoryBot.create :assessment, :setting_up }
@@ -11,7 +11,7 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
   context 'as an organisation owner' do
     before do
       assessment.update(organisation: organisation)
-      sign_in user
+      sign_in_and_otp user
     end
 
     context 'before completing the self-assessment' do
@@ -88,10 +88,10 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
         it 'the user can visit the Mark information page and download assets' do
           click_link 'Your Mark explained'
           expect(page).to have_content mark_license_copy
-          within("#default-mark-test") do
-           expect(page).to have_link 'Download Assets'
+          within('#default-mark-test') do
+            expect(page).to have_link 'Download Assets'
           end
-          within("#distinction-mark-test") { click_link 'Download Assets' }
+          within('#distinction-mark-test') { click_link 'Download Assets' }
         end
       end
 
@@ -123,10 +123,10 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
         it 'the user can visit the Mark information page and download assets' do
           click_link 'Your Mark explained'
           expect(page).to have_content mark_license_copy
-          within("#default-mark-test") do
+          within('#default-mark-test') do
             expect(page).to have_link 'Download Assets'
           end
-          within("#merit-mark-test") { click_link 'Download Assets' }
+          within('#merit-mark-test') { click_link 'Download Assets' }
         end
       end
 
@@ -156,10 +156,10 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
         it 'the user can visit the Mark information page and download assets' do
           click_link 'Your Mark explained'
           expect(page).to have_content mark_license_copy
-          within("#default-mark-test") do
+          within('#default-mark-test') do
             expect(page).to have_link 'Download Assets'
           end
-          within("#pass-mark-test") { click_link 'Download Assets' }
+          within('#pass-mark-test') { click_link 'Download Assets' }
         end
       end
 

@@ -166,7 +166,7 @@ RSpec.describe 'Viewing the resources' do
 
     before do
       location.representative.update!(confirmed_at: Time.now)
-      sign_in location.representative
+      sign_in_and_otp location.representative
     end
 
     it 'works' do

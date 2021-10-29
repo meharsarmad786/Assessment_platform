@@ -152,6 +152,8 @@ RSpec.feature 'Adding representatives to an assessment', type: :feature, js: tru
         fill_in 'user_password', with: password
         fill_in 'user_password_confirmation', with: password
         click_button 'Set my password'
+        expect(page).to have_content('Upgrade your security')
+        setup_otp
         expect(page).to have_content 'Your Dashboard'
         expect(page).to have_content "#{location.name} Self Assessment"
       end
@@ -191,6 +193,8 @@ RSpec.feature 'Adding representatives to an assessment', type: :feature, js: tru
         fill_in 'user_password', with: password
         fill_in 'user_password_confirmation', with: password
         click_button 'Set my password'
+        expect(page).to have_content('Upgrade your security')
+        setup_otp
         expect(page).to have_content 'Your Dashboard'
         expect(page).to have_content "#{location.name} Self Assessment"
 
