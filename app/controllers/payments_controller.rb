@@ -87,10 +87,6 @@ class PaymentsController < ApplicationController
   def success
     flash[:notice] = 'Thank you for your payment'
 
-    if current_user.viewable_organisation || current_user.non_owner_rep?
-      redirect_to root_path and return
-    end
-
     organisation = current_user.owner_of
     assessment = organisation.current_assessment
 

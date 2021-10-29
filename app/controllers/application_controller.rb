@@ -62,7 +62,10 @@ class ApplicationController < ActionController::Base
 
     # If we have a user, but they've never entered an OTP, redirect them to
     # set up.
-    redirect_to new_otp_secret_path if current_user.present? && current_user.last_otp_at.nil?
+    if current_user.present? && current_user.last_otp_at.nil?
+      flash[:alert] = 'You must finish setting up two-factor authentication before continuing.'
+      redirect_to new_otp_secret_path
+    end
   end
 
   # Sign an employee in by storing their ID in the session

@@ -69,7 +69,6 @@ class DashboardController < ApplicationController
     # ...and if they're not an org owner, but they are a viewer, show a
     # dashboard which lets them view results.
     if !current_user.owner_of && current_user.viewable_organisation
-      check_otp_secrets_setup! and return
       Rails.logger.info '[Dashboard] User looks like a viewer, rendering show'
       @organisation = current_user.viewable_organisation
       @assessment = @organisation.current_assessment
@@ -225,13 +224,5 @@ class DashboardController < ApplicationController
     # Safety check; especially in tests we don't always have a survey
     # ready to go.
     @self_assessments_sections = most_recent_survey ? most_recent_survey.sections.order(number: :asc) : Section.none
-  end
-
-  def check_otp_secrets_setup!
-    if current_user.viewable_organisation_id &&
-       current_user.last_otp_at.nil?
-
-      redirect_to new_otp_secret_path
-    end
   end
 end

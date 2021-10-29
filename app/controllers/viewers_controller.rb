@@ -25,9 +25,8 @@ class ViewersController < ApplicationController
     redirect_to edit_user_registration_path, notice: 'Viewers successfully updated!'
   rescue DupeViewerError => e
     message = "Error adding viewer for organisation #{@organisation.id}: "\
-              "#{e.message}"
-    Rollbar.error e, message: message
-    flash.now[:alert] = "#{e.message} Please remove them from the list."
+              "#{e.message} Please remove them from the list."
+    flash.now[:alert] = message
     render :index
   rescue ActiveRecord::RecordInvalid => e
     message = "Error creating viewers for organisation #{@organisation.id}"
