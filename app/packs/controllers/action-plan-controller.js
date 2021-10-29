@@ -7,8 +7,8 @@ export default class extends Controller {
   toggleDetails(event) {
     // If the user clicks on the actual button,
     // we don't want to expand the action plan details.
-    const buttonWasClicked = event.target.closest("button");
-    if (buttonWasClicked) { return; }
+    const doNotExpand = event.target.closest(".js-do-not-expand");
+    if (doNotExpand) { return; }
 
     this.detailsTarget.classList.toggle("hidden");
     this.summaryTarget.classList.toggle("summary-expanded");

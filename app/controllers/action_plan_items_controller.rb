@@ -3,18 +3,18 @@ class ActionPlanItemsController < ApplicationController
     :has_completed_assessments!
 
   def index
-    @active_tab = params[:active_tab]
-    @action_plan_items = @organisation.action_plan_items
-    categories = @action_plan_items.group_by(&:category)
-    @categories = summary_categories(categories)
-    @upcoming_action_plan_items = @action_plan_items.upcoming.order_by_due_date
-    @completed_action_plan_items = @action_plan_items.completed.order_by_due_date
-
     # Reps and owners can only see the action plans they created
     if !current_user.owner_of && !current_user.viewable_organisation
-      @upcoming_action_plan_items = @upcoming_action_plan_items.where(created_by: current_user)
-      @completed_action_plan_items = @completed_action_plan_items.where(created_by: current_user)
+      @action_plan_items = @organisation.action_plan_items.where(created_by: current_user)
+      @categories = @organisation.action_plan_summary_categories(current_user)
+    else
+      @action_plan_items = @organisation.action_plan_items
+      @categories = @organisation.action_plan_summary_categories
     end
+
+    @upcoming_action_plan_items = @action_plan_items.upcoming.order_by_due_date
+    @completed_action_plan_items = @action_plan_items.completed.order_by_due_date
+    @active_tab = params[:active_tab]
   end
 
   def create

@@ -178,6 +178,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
     # Lots of expectations within one test to keep this file from being super
     # slow.
     it 'works', js: true do
+      page.current_window.resize_to 1_920, 4000
       click_button assessment_2.created_at.year.to_s
       click_link 'Year-on-year'
 
@@ -330,6 +331,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
       end
 
       it 'shows a message section & question level' do
+        page.current_window.resize_to 1_920, 1200
         visit "/assessments/#{assessment_2.id}/employee_results/comparisons"
         within "#test-section-number-#{question_2021.section.id}-0" do
           expect(page).to have_content('Comparison not available.')
