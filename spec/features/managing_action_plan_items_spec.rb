@@ -255,6 +255,8 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
         click_on 'Send back to action plan'
         expect(page).to have_text 'Item updated'
         expect(page).to_not have_content completed_action_plan_item.title
+        find('.text-center', text: 'Upcoming').click
+        expect(page).to have_content completed_action_plan_item.title
       end
 
       it 'user stays on the upcoming tab after completing the action plan' do
@@ -264,6 +266,8 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
         click_on 'Mark as completed'
         expect(page).to have_text 'Item updated'
         expect(page).to_not have_content action_plan_item.title
+        find('.text-center', text: 'Completed').click
+        expect(page).to have_content action_plan_item.title
       end
     end
 
