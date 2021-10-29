@@ -2,9 +2,7 @@
 class OtpSecretsController < ApplicationController
   include ::Otp::SetUpRoutes
   skip_before_action :authenticate_with_otp!
-  before_action :authenticate_user!
-  before_action :two_factor_auth_enabled?
-  before_action :set_organisation!
+  before_action :authenticate_user!, :set_organisation!, :two_factor_auth_enabled?
 
   def new
     # Call the #new method in the Otp::SetUpRoutes module

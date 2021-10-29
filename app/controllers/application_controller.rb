@@ -57,8 +57,11 @@ class ApplicationController < ActionController::Base
     # If there is a current_admin, we assume the Admin is impersonating the user.
     return if admin_signed_in?
 
+    # If we have a user, and they should sign in with 2FA, redirect them.
     return redirect_to one_time_password_path if current_user&.should_sign_in_with_2fa?
 
+    # If we have a user, but they've never entered an OTP, redirect them to
+    # set up.
     redirect_to new_otp_secret_path if current_user.present? && current_user.last_otp_at.nil?
   end
 
