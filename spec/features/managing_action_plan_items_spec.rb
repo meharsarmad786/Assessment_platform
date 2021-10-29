@@ -75,6 +75,7 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
     end
 
     it 'can be done only once' do
+      scroll_page
       expect(page).not_to have_text 'Add to plan'
       expect(page).to have_text 'Added to plan'
     end
