@@ -101,15 +101,12 @@ class AchievementQuestions
               /* There should at least be _one_ answer somewhere so this can't
                 be divide by zero... */
               100 * (COALESCE(n.positive::float, 0) / (COALESCE(n.positive, 0) + COALESCE(p.not_positive, 0))) AS percent_positive
-            FROM positive_answers n
+            FROM positive_answers p
               /* Full outer join because a question might have no positive OR no
-              positive answers for the matching demographic. */
-              FULL OUTER JOIN not_positive_answers p ON
-                n.question_id = p.question_id AND
+              negative answers for the matching demographic. */
+              FULL OUTER JOIN not_positive_answers n ON
+                p.question_id = n.question_id AND
                 #{demographics_join_clause}
-              WHERE
-                #{excluded_demographics("n")}
-                AND #{excluded_demographics("p")}
           )
         SELECT *
         FROM question_answers
@@ -117,7 +114,6 @@ class AchievementQuestions
         WHERE
           /* Only demographics that meet our reporting threshold */
           total >= #{Rails.configuration.minimum_granularity}
-          /* Only questions where overall percent positive is > a threshold */
         ORDER BY percent_positive ASC
       )
       SELECT DISTINCT question_id
@@ -126,7 +122,8 @@ class AchievementQuestions
         SELECT 1
         FROM all_demos ad
         WHERE all_demos.question_id = ad.question_id
-        AND percent_positive < 80
+        /* Only questions where overall percent positive is > a threshold */
+        AND percent_positive = 100
       )
     SQL
 
