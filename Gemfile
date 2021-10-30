@@ -24,7 +24,7 @@ gem 'redis', '~> 4.5'
 # gem 'image_processing', '~> 1.2'
 
 # State machine for assessments
-gem 'statesman', '~> 8.0.3'
+gem 'statesman', '~> 9.0.0'
 
 # SideKiq
 gem 'sidekiq', '~> 6.2'

@@ -400,7 +400,7 @@ GEM
       activesupport (>= 4.0)
       sprockets (>= 3.0.0)
     stackprof (0.2.17)
-    statesman (8.0.3)
+    statesman (9.0.0)
     stimulus-rails (0.2.3)
       rails (>= 6.0.0)
     stripe (5.38.0)
@@ -494,7 +494,7 @@ DEPENDENCIES
   spring-commands-rspec
   spring-watcher-listen (~> 2.0.0)
   stackprof
-  statesman (~> 8.0.3)
+  statesman (~> 9.0.0)
   stripe
   tzinfo-data
   web-console (>= 3.3.0)
