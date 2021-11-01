@@ -26,6 +26,10 @@ class User < ApplicationRecord
     class_name: 'Organisation',
     foreign_key: :viewable_organisation_id
 
+  has_many :action_plan_items,
+    inverse_of: :created_by,
+    foreign_key: :created_by_id
+
   def assoc_with_another_org?(other_org)
     organisation != other_org
   end
@@ -54,7 +58,7 @@ class User < ApplicationRecord
   end
 
   def should_sign_in_with_2fa?
-    otp_enabled? && last_otp_at && !last_otp_was_at_sign_in?
+    last_otp_at && !last_otp_was_at_sign_in?
   end
 
   # Only send password reset if invitation_token is empty.

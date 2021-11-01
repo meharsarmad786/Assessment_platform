@@ -1,5 +1,4 @@
 class RegistrationsController < Devise::RegistrationsController
-
   def new
     @num_of_respondents = params[:num_of_respondents].to_i
     @num_of_schools = params[:num_of_schools].to_i
@@ -13,7 +12,7 @@ class RegistrationsController < Devise::RegistrationsController
 
     if @num_of_respondents < 1
       # This check is to ensure that someone isn't messing with the query params
-      flash[:alert] = "Please enter a number greater than 0 for the number of Employees"
+      flash[:alert] = 'Please enter a number greater than 0 for the number of Employees'
       redirect_to new_membership_path
       return
     end
@@ -36,9 +35,6 @@ class RegistrationsController < Devise::RegistrationsController
       # A lot of the code below has been lifted out of Devise.
       # `resource` in this method is a new User.
       build_resource(sign_up_params)
-
-      # Admins must have 2FA enabled.
-      resource.otp_enabled = true
 
       resource.save
       yield resource if block_given?
@@ -67,7 +63,7 @@ class RegistrationsController < Devise::RegistrationsController
         permitted_domains: parsed_email.domain,
         membership_active_until: 1.year.from_now,
         school_type: @school_type
-        )
+      )
 
       @organisation.save!
 
@@ -87,7 +83,6 @@ class RegistrationsController < Devise::RegistrationsController
     # above will raise exceptions... but I'm not here to fix this.
     if @assessment.errors.any? || @organisation.errors.any?
       redirect_to new_user_registration_path(num_of_respondents: @num_of_respondents, school_type: @school_type)
-      return
     end
   end
 
@@ -97,7 +92,7 @@ class RegistrationsController < Devise::RegistrationsController
 
   private
 
-  def after_inactive_sign_up_path_for(resource)
+  def after_inactive_sign_up_path_for(_resource)
     # Once the user has signed up, we send them a confirmation email they need
     # to click before they can get to the next step in the signup journey.
     # We redirect them to an interstitial page in the meantime.

@@ -1,0 +1,5 @@
+.w-full.px-2.mb-4.flex{class: 'sm:w-1/2'}
+  .recommendation-category.text-xs.flex.justify-center.items-center.px-3{ class: "w-4/5 #{category_tag_colour(category[:name])}" }
+    = category[:name].humanize
+  .recommendation-category.text-xs.opacity-50.flex.justify-center.items-center.px-3{ class: "w-1/5 #{category_tag_colour(category[:name])}" }
+    #{category[:completed_count]}/#{category[:total_count]}

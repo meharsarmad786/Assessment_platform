@@ -16,7 +16,7 @@ gem 'webpacker', '~> 6.0.0.beta.7'
 # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
 gem 'jbuilder', '~> 2.10'
 # Use Redis adapter to run Action Cable in production
-gem 'redis', '~> 4.0'
+gem 'redis', '~> 4.5'
 # Use Active Model has_secure_password
 # gem 'bcrypt', '~> 3.1.7'
 
@@ -24,10 +24,10 @@ gem 'redis', '~> 4.0'
 # gem 'image_processing', '~> 1.2'
 
 # State machine for assessments
-gem 'statesman', '~> 8.0.3'
+gem 'statesman', '~> 9.0.0'
 
 # SideKiq
-gem 'sidekiq', '~> 6.1'
+gem 'sidekiq', '~> 6.2'
 
 gem 'haml-rails', '~> 2.0'
 # For rendering markdown

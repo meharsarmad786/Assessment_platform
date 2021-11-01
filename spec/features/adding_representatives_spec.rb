@@ -152,6 +152,8 @@ RSpec.feature 'Adding representatives to an assessment', type: :feature, js: tru
         fill_in 'user_password', with: password
         fill_in 'user_password_confirmation', with: password
         click_button 'Set my password'
+        expect(page).to have_content('Upgrade your security')
+        setup_otp
         expect(page).to have_content 'Your Dashboard'
         expect(page).to have_content "#{location.name} Self Assessment"
       end
@@ -191,17 +193,19 @@ RSpec.feature 'Adding representatives to an assessment', type: :feature, js: tru
         fill_in 'user_password', with: password
         fill_in 'user_password_confirmation', with: password
         click_button 'Set my password'
+        expect(page).to have_content('Upgrade your security')
+        setup_otp
         expect(page).to have_content 'Your Dashboard'
         expect(page).to have_content "#{location.name} Self Assessment"
 
         # Get desktop nav in view
         Capybara.current_session.current_window.resize_to(1440, 900)
 
-        click_link 'Sign out'
+        click_link 'Sign Out'
 
         # Wait for the sign out to actually take (trying to avoid issues
         # with this test, which seems brittle at times)
-        expect(page).to have_text('Sign in')
+        expect(page).to have_text('Sign In')
 
         open_email(email, with_subject: "GEC Self Assessment for #{second_location.name}")
         visit_in_email 'Follow this link'

@@ -14,7 +14,8 @@
       - else
         .flex.items-center.justify-between.w-full.lg:w-auto.flex-grow
           .w-32.flex-none.md:flex.lg:w-auto
-            = render 'assessments/shared/results/section_flag', count: @important_questions.count_for_section(section), number: section.number
+            = render 'assessments/shared/results/section_flag', count: @important_questions.count_for_section(section), number: section.number, flag_type: 'important'
+            = render 'assessments/shared/results/section_flag', count: @achievement_questions.count_for_section(section), number: section.number, flag_type: 'achievement'
 
           .flex-grow.md:flex-grow-0
             .w-full.md:w-64.2xl:w-80

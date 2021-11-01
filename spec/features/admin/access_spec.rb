@@ -1,12 +1,12 @@
 require 'rails_helper'
 
-RSpec.feature "Admin access", type: :feature do
+RSpec.feature 'Admin access', type: :feature do
   let!(:user) { FactoryBot.create :user, email: 'jonathan@example.com' }
   let!(:user2) { FactoryBot.create :user, email: 'lizzie@example.com' }
 
   context 'signing in as an admin' do
     let!(:admin) { FactoryBot.create :admin, :previously_signed_in }
-    
+
     before do
       admin_sign_in_and_otp admin
       visit admins_users_path
@@ -30,7 +30,7 @@ RSpec.feature "Admin access", type: :feature do
     end
 
     context 'with an assessment in the :self_assessment_closed state' do
-      let!(:user3) { FactoryBot.create :user, :confirmed, :with_otp_enabled }
+      let!(:user3) { FactoryBot.create :user, :confirmed }
 
       before do
         create_self_assessment_closed_assessment!(user3)
@@ -43,7 +43,7 @@ RSpec.feature "Admin access", type: :feature do
         expect(page).to have_content 'You are in Admin mode.'
         expect(page).to have_content "You (#{admin.email}) are signed in as #{user3.email}"
         href = launch_employee_assessments_assessment_path(user3.owner_of.current_assessment)
-        expect(page).to have_link("Launch Assessment", href: href )
+        expect(page).to have_link('Launch Assessment', href: href)
       end
 
       it 'the banner changes based on context' do
@@ -53,7 +53,7 @@ RSpec.feature "Admin access", type: :feature do
         click_link(href: impersonate_user_path(user3))
         expect(page).to have_content "You (#{admin.email}) are signed in as #{user3.email}"
         href = launch_employee_assessments_assessment_path(user3.owner_of.current_assessment)
-        expect(page).to have_link("Launch Assessment", href: href )
+        expect(page).to have_link('Launch Assessment', href: href)
         click_link 'Stop impersonating this user'
         expect(page).to_not have_content "You (#{admin.email}) are signed in as #{user3.email}"
         expect(current_path).to eq admins_users_path
@@ -80,11 +80,11 @@ RSpec.feature "Admin access", type: :feature do
 
   context 'signing in as an admin for the first time' do
     let!(:admin) { FactoryBot.create :admin }
-    
+
     before do
       visit new_admin_session_path
     end
-    
+
     it 'sets up OTP and then shows you a list of users' do
       # First login
       fill_in 'admin_email', with: admin.email

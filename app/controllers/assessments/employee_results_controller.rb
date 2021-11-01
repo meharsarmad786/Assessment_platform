@@ -17,6 +17,15 @@ class Assessments::EmployeeResultsController < ApplicationController
       redirect_to root_path
       return
     end
+
+    if !current_user.owner_of && !current_user.viewable_organisation
+      @action_plan_items = @organisation.action_plan_items.where(created_by: current_user)
+      @categories = @organisation.action_plan_summary_categories(current_user)
+    else
+      @action_plan_items = @organisation.action_plan_items
+      @categories = @organisation.action_plan_summary_categories
+    end
+
     @locations = @assessment.locations
     @departments = @assessment.departments
 
@@ -45,6 +54,7 @@ class Assessments::EmployeeResultsController < ApplicationController
     @sections = @assessment.employee_survey.sections.order(number: :asc)
 
     @important_questions = ImportantQuestions.new @assessment
+    @achievement_questions = AchievementQuestions.new @assessment
 
     # Fetch SelfAssessmentOverview
     self_assessments = @assessment

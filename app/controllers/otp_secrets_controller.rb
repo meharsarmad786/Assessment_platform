@@ -2,19 +2,16 @@
 class OtpSecretsController < ApplicationController
   include ::Otp::SetUpRoutes
   skip_before_action :authenticate_with_otp!
-  before_action :authenticate_user!
-  before_action :two_factor_auth_enabled?
+  before_action :authenticate_user!, :set_organisation!, :two_factor_auth_enabled?
 
   def new
-    @organisation = organisation
     # Call the #new method in the Otp::SetUpRoutes module
     super
   end
 
   def create
     # We need this to render :new, if there is an error
-    @organisation = organisation
-    @organisation_type = organisation.organisation_type
+    @organisation_type = @organisation.organisation_type
     # Call the #create method in the Otp::SetUpRoutes module
     super
   end
@@ -29,22 +26,15 @@ class OtpSecretsController < ApplicationController
   # go to the custom filters part of the signup journey (Assessments#edit), or if
   # it's a school go straight to the final check (Assessments#show).
   def after_create_path
-    return root_path if current_user.viewable_organisation
-
-    assessment = organisation.current_assessment
-
-    return edit_assessment_path(assessment) if organisation.business?
-
-    if organisation.school_type ==  "multi_academy_trust"
-      organisation.update!(has_locations: true, has_departments: false)
-      return new_location_path
+    if @organisation.owner == current_user && @organisation.current_assessment.in_state?(:unpaid)
+      return new_payment_path
     end
 
-    assessment_path(assessment)
+    root_path
   end
 
-  def organisation
-    current_user.owner_of || current_user.viewable_organisation
+  def set_organisation!
+    @organisation = current_user.organisation
   end
 
   def current_resource

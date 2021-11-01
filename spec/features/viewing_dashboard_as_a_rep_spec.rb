@@ -12,7 +12,7 @@ RSpec.feature 'Viewing the dashboard as a rep', type: :feature, js: true do
 
     before do
       rep.update(confirmed_at: Time.now)
-      sign_in rep
+      sign_in_and_otp rep
       visit '/'
     end
 
@@ -43,7 +43,7 @@ RSpec.feature 'Viewing the dashboard as a rep', type: :feature, js: true do
 
       context 'viewing resources' do
         it 'can see the resources widget on the dashboard' do
-          expect(page).to have_content 'Here are some recommended resources'
+          expect(page).to have_content 'GEC Library'
           expect(page).to have_link 'View all resources'
         end
 

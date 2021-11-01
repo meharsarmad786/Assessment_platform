@@ -40,7 +40,7 @@ class ApplicationController < ActionController::Base
     if organisation.assessments.in_state('employee_assessment_processed').any?
       @show_employee_results_link = true
       @show_self_assessment_results_link = true
-      @show_action_plan_link = current_user.owner_of.present?
+      @show_action_plan_link = true
       return
     end
 
@@ -57,8 +57,14 @@ class ApplicationController < ActionController::Base
     # If there is a current_admin, we assume the Admin is impersonating the user.
     return if admin_signed_in?
 
-    if current_user&.should_sign_in_with_2fa?
-      redirect_to one_time_password_path
+    # If we have a user, and they should sign in with 2FA, redirect them.
+    return redirect_to one_time_password_path if current_user&.should_sign_in_with_2fa?
+
+    # If we have a user, but they've never entered an OTP, redirect them to
+    # set up.
+    if current_user.present? && current_user.last_otp_at.nil?
+      flash[:alert] = 'You must finish setting up two-factor authentication before continuing.'
+      redirect_to new_otp_secret_path
     end
   end
 

@@ -3,8 +3,8 @@ require 'rails_helper'
 RSpec.describe 'Resuming a self assessment' do
   let!(:assessment) { FactoryBot.create :assessment, :self_assessment_launched }
   let(:survey) { assessment.representative_survey }
-  let!(:section) { FactoryBot.create(:section, :business_representative, :with_questions, number: 1, survey: survey)}
-  let!(:section_2) { FactoryBot.create(:section, :business_representative, :with_questions, number: 2, survey: survey)}
+  let!(:section) { FactoryBot.create(:section, :business_representative, :with_questions, number: 1, survey: survey) }
+  let!(:section_2) { FactoryBot.create(:section, :business_representative, :with_questions, number: 2, survey: survey) }
   let(:user) { FactoryBot.create :user, :confirmed }
 
   context 'as a rep with a location and a completed section' do
@@ -15,7 +15,7 @@ RSpec.describe 'Resuming a self assessment' do
     end
 
     it 'takes me to the next section' do
-      sign_in user
+      sign_in_and_otp user
       visit '/'
       click_link 'Complete Self Assessment'
       complete_self_assessment_section(section)
@@ -29,7 +29,7 @@ RSpec.describe 'Resuming a self assessment' do
   context 'as an owner (e.g. no location)' do
     before do
       assessment.organisation.update(owner: user)
-      sign_in user
+      sign_in_and_otp user
       visit '/'
       click_link 'Complete Self Assessment'
     end
@@ -75,5 +75,4 @@ RSpec.describe 'Resuming a self assessment' do
       end
     end
   end
-
 end

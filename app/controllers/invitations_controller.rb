@@ -1,4 +1,7 @@
 class InvitationsController < Devise::InvitationsController
+  # Don't try and authenticate someone with OTP whilst they're accepting an
+  # invitation.
+  skip_before_action :authenticate_with_otp!, only: [:edit, :update]
   layout 'rainbow'
 
   protected
@@ -8,16 +11,14 @@ class InvitationsController < Devise::InvitationsController
   # if they click a link that's got an invalid token (e.g. if they are the rep
   # for two locations, and they've already accepted the invitation in one email)
   def resource_from_invitation_token
-    unless params[:invitation_token] && self.resource = resource_class.find_by_invitation_token(params[:invitation_token], true)
+    unless params[:invitation_token] && (self.resource = resource_class.find_by_invitation_token(params[:invitation_token], true))
       set_flash_message(:alert, :invitation_token_invalid) if is_flashing_format?
-      redirect_to new_user_session_path 
+      redirect_to new_user_session_path
     end
   end
 
   def after_accept_path_for(resource)
-    if resource.viewable_organisation_id && resource.otp_enabled
-      return new_otp_secret_path
-    end
+    return new_otp_secret_path if resource.viewable_organisation_id
 
     super
   end

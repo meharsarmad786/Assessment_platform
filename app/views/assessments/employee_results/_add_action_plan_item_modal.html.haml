@@ -1,5 +1,5 @@
 = render 'assessments/employee_results/action_plan_item_modal/wrapper' do
-  = form_with data: { target: 'action-plan-modal.form' } do |f|
+  = form_with model: ActionPlanItem.new, data: { target: 'action-plan-modal.form' } do |f|
     .modal.relative.max-w-5xl.p-4
       - if local_assigns[:custom]
         = render "assessments/employee_results/action_plan_item_modal/custom_title", f: f

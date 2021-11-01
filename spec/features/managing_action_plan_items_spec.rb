@@ -1,5 +1,13 @@
 require 'rails_helper'
 
+############################################################################
+## Note: If you are adding to theses tests, you should consider making a  ##
+##       similar change in managing_action_plan_items_as_a_rep_spec.rb to ##
+##       ensure the behaviour is consisent for reps _as well_ as owners.  ##
+##       There is a ticket to combine these tests into some shared        ##
+##       examples: https://www.pivotaltracker.com/story/show/180111266    ##
+############################################################################
+
 RSpec.feature 'When managing action plan items', type: :feature, js: true do
   let!(:notes) { 'Notes for the Action Plan Item' }
   let!(:organisation) { create(:organisation, :complete_with_info) }
@@ -26,9 +34,9 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
 
       # Fill in additional details
       within '.modal' do
-        fill_in 'due_date', with: Date.tomorrow
-        select 'Low', from: 'severity'
-        fill_in 'notes', with: notes
+        fill_in 'action_plan_item[due_date]', with: Date.tomorrow
+        select 'Low', from: 'action_plan_item[severity]'
+        fill_in 'action_plan_item[notes]', with: notes
         click_button 'Add to plan'
         expect(page).not_to have_button 'Add to plan'
         expect(page).to have_button('Added to plan', disabled: true)
@@ -38,8 +46,8 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
       expect(page).not_to have_selector '.modal'
       expect(page).to have_button('Added to plan', disabled: true)
 
-      # Visit the Action plan page
-      click_link 'Action plan'
+      # Visit the Action Plan page
+      click_link 'Action Plan'
       find('.summary-arrow').click
 
       # Check for the new
@@ -67,6 +75,7 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
     end
 
     it 'can be done only once' do
+      scroll_page
       expect(page).not_to have_text 'Add to plan'
       expect(page).to have_text 'Added to plan'
     end
@@ -75,7 +84,7 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
   context 'on the action plan page', js: true do
     let(:title) { 'Custom Title' }
     before do
-      click_link 'Action plan'
+      click_link 'Action Plan'
     end
 
     it 'can create a custom action plan item' do
@@ -84,11 +93,11 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
 
       # Fill in additional details
       within '.modal' do
-        fill_in 'title', with: title
-        fill_in 'due_date', with: Date.tomorrow
-        select 'High', from: 'severity'
-        select 'Communication', from: 'category'
-        fill_in 'notes', with: notes
+        fill_in 'action_plan_item[title]', with: title
+        fill_in 'action_plan_item[due_date]', with: Date.tomorrow
+        select 'High', from: 'action_plan_item[severity]'
+        select 'Communication', from: 'action_plan_item[category]'
+        fill_in 'action_plan_item[notes]', with: notes
         click_button 'Add to plan'
         expect(page).not_to have_button 'Add to plan'
       end
@@ -107,16 +116,16 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
 
       # Fill in additional details
       within '.modal' do
-        fill_in 'due_date', with: Date.tomorrow
-        select 'High', from: 'severity'
-        select 'Education', from: 'category'
-        fill_in 'notes', with: notes
+        fill_in 'action_plan_item[due_date]', with: Date.tomorrow
+        select 'High', from: 'action_plan_item[severity]'
+        select 'Education', from: 'action_plan_item[category]'
+        fill_in 'action_plan_item[notes]', with: notes
         click_button 'Add to plan'
 
-        message = page.find('input[name="title"]').native.attribute('validationMessage')
+        message = page.find('input[name="action_plan_item[title]"]').native.attribute('validationMessage')
         expect(message).to eq 'Please fill out this field.'
 
-        fill_in 'title', with: title
+        fill_in 'action_plan_item[title]', with: title
         click_button 'Add to plan'
         expect(page).not_to have_button 'Add to plan'
       end
@@ -132,11 +141,12 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
         category: :communication,
         due_date: old_due_date,
         severity: :low,
-        organisation: organisation
+        organisation: organisation,
+        created_by: organisation.owner
     end
 
     before do
-      click_link 'Action plan'
+      click_link 'Action Plan'
     end
 
     it 'can be edited from the action plan page' do
@@ -166,16 +176,16 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
 
     context 'if something goes wrong while updating' do
       context 'and the record is not found' do
-        before do
-          allow(ActionPlanItem).to receive(:find).and_raise(ActiveRecord::RecordNotFound)
-        end
-
         it 'RecordNotFound error is handled smoothly' do
           expect(page).to have_content action_plan_item.title
           find('.summary-arrow').click
 
           expect(page).to have_button 'Edit'
           click_on 'Edit'
+
+          # Another user deletes the action plan item while this user is about
+          # to edit it.
+          action_plan_item.destroy!
 
           within '.modal' do
             fill_in 'action_plan_item_title', with: 'New title'
@@ -238,6 +248,60 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
     end
 
     it 'can be successfully deleted from the action plan page' do
+      expect(page).to have_content action_plan_item.title
+      find('.summary-arrow').click
+
+      find("#test-delete-#{action_plan_item.id}").click
+      page.accept_alert
+
+      expect(page).not_to have_content action_plan_item.title
+      expect(page).to have_text 'Currently there are no items in your action plan.'
+    end
+  end
+
+  context 'with an existing action plan item created by a rep', js: true do
+    let!(:location) { create :location, :with_representative, assessment: assessment }
+    let(:rep) { location.representative }
+    let(:old_due_date) { 2.days.from_now.to_date }
+    let!(:action_plan_item) do
+      create :action_plan_item,
+        category: :communication,
+        due_date: old_due_date,
+        severity: :low,
+        organisation: organisation,
+        created_by: rep
+    end
+
+    before do
+      click_link 'Action Plan'
+    end
+
+    it 'can be edited from the action plan page by the org owner' do
+      expect(page).to have_content action_plan_item.title
+      find('.summary-arrow').click
+
+      expect(page).to have_button 'Edit'
+      click_on 'Edit'
+
+      within '.modal' do
+        fill_in 'action_plan_item_title', with: 'New title'
+        fill_in 'action_plan_item_notes', with: 'Notes!'
+        select 'High', from: 'action_plan_item_severity'
+        fill_in 'action_plan_item_due_date', with: Date.tomorrow
+
+        click_button 'Save'
+        expect(page).not_to have_button 'Save'
+        expect(page).to have_button('Item updated', disabled: true)
+      end
+      expect(page).to have_content 'New title'
+      expect(page).to have_content 'Notes!'
+      expect(page).to_not have_content 'Low'
+      expect(page).to have_content 'High'
+      expect(page).to_not have_content old_due_date.strftime('%d %b %y')
+      expect(page).to have_content Date.tomorrow.strftime('%d %b %y')
+    end
+
+    it 'can be successfully deleted from the action plan page by the org owner' do
       expect(page).to have_content action_plan_item.title
       find('.summary-arrow').click
 
