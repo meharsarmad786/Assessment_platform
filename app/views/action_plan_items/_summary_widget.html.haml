@@ -7,9 +7,7 @@
       - if @action_plan_items.present?
         .w-full.px-2.mb-4.flex.justify-center.flex-wrap.md:flex-no-wrap.items-center{class: 'lg:w-1/2', "data-action-plan-item-total" => @action_plan_items.count}
           .w-full.lg:w-full.flex.justify-center.lg:mx-12.max-w-sm{class: 'md:w-2/5'}
-            .svg-container{ id: 'category-donut-container'}
-            :javascript
-              makeDonut(#{@categories.to_json.html_safe}, #{@action_plan_items.count});
+            = render 'action_plan_items/donut', categories: @categories, action_plan_items: @action_plan_items
           .w-full.lg:w-full.flex.flex-wrap.pt-10{class: 'md:w-3/5'}
             - @categories.each do |category|
               = render 'category_donut_tag', category: category

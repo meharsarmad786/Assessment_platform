@@ -15,9 +15,7 @@
       - if @action_plan_items.present?
         .px-2.flex.justify-center.flex-wrap.md:flex-no-wrap.items-center
           .w-full.flex.justify-center.lg:mx-12.max-w-sm
-            .svg-container{ id: 'category-donut-container'}
-            :javascript
-              makeDonut(#{@categories.to_json.html_safe}, #{@action_plan_items.count});
+            = render 'action_plan_items/donut', categories: @categories, action_plan_items: @action_plan_items
           .w-full.flex.flex-wrap.pt-10
             - @categories.each do |category|
               = render '/action_plan_items/category_donut_tag', category: category
