@@ -1,0 +1,5 @@
+.svg-container{ id: 'category-donut-container'}
+%script{type: 'text/javascript', 'data-turbolinks-eval': 'false'}
+  :plain
+    makeDonut(#{categories.to_json.html_safe}, #{action_plan_items.count});
+
