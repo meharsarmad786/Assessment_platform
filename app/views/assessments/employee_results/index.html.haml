@@ -7,13 +7,13 @@
     - if current_user.owner_of
       = link_to 'Manage viewers', viewers_path, class: 'button black capitalize text-xs lg:text-sm', aria: { label: 'Manage viewers' }
 
-.mb-8.w-full.flex.flex-wrap
-  .w-full.pr-3{class: 'md:w-1/2'}
-    .bg-white.p-4
-      .text-2xl.font-semibold.mb-8
+.mb-8.lg:flex.lg:items-stretch.lg:gap-x-4
+  .lg:flex.lg:place-items-stretch{class: 'lg:w-1/2'}
+    .bg-white.p-4.flex-1.space-y-8
+      .text-2xl.font-semibold
         Your Action Plan
       - if @action_plan_items.present?
-        .w-full.px-2.mb-4.flex.justify-center.flex-wrap.md:flex-no-wrap.items-center
+        .px-2.flex.justify-center.flex-wrap.md:flex-no-wrap.items-center
           .w-full.flex.justify-center.lg:mx-12.max-w-sm
             .svg-container{ id: 'category-donut-container'}
             :javascript
@@ -22,17 +22,16 @@
             - @categories.each do |category|
               = render '/action_plan_items/category_donut_tag', category: category
       - else
-        .w-full.px-2.mb-4
+        .px-2.mb-4
           .bg-gray-100.p-3.text-center.inline-block.text-xs.w-full.mx-auto
             %p You dont have any items on your action plan yet.
             %p Explore your full report to see our top recomendations.
 
-  .w-full.pl-3{class: 'md:w-1/2'}
+  .hidden.lg:block.flex.place-items-stretch{class: 'lg:w-1/2'}
     .bg-white.p-4
-      .text-2xl.font-semibold
-        Demographic Breakdown
+      = image_tag 'humans-2-characters.svg', alt: 'GEC', class: 'h-auto my-5'
 
-.my-4.md:my-6.results.bg-white.-mx-3.md:mx-0.md:px-8.md:py-4
+.my-4.md:my-6.results.bg-white.md:px-8.md:py-4
   .flex.justify-between.p-4.md:p-0
     .text-2xl.font-semibold
       Full Report
