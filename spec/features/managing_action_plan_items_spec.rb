@@ -237,13 +237,37 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
           organisation: organisation
       end
 
-      it 'completed action plan items can only be found in a completed tab' do
+      before do
         expect(page).to have_content action_plan_item.title
         expect(page).not_to have_content completed_action_plan_item.title
         expect(page).to have_text 'Completed'
         find('.text-center', text: 'Completed').click
+      end
+
+      it 'completed action plan items can only be found in a completed tab' do
         expect(page).to have_content completed_action_plan_item.title
         expect(page).not_to have_content action_plan_item.title
+      end
+
+      it 'user stays on the completed tab after bringing the item back to the action plan' do
+        expect(page).to have_content completed_action_plan_item.title
+        find('.summary-arrow').click
+        click_on 'Send back to action plan'
+        expect(page).to have_text 'Item updated'
+        expect(page).to_not have_content completed_action_plan_item.title
+        find('.text-center', text: 'Upcoming').click
+        expect(page).to have_content completed_action_plan_item.title
+      end
+
+      it 'user stays on the upcoming tab after completing the action plan' do
+        find('.text-center', text: 'Upcoming').click
+        expect(page).to have_content action_plan_item.title
+        find('.summary-arrow').click
+        click_on 'Mark as completed'
+        expect(page).to have_text 'Item updated'
+        expect(page).to_not have_content action_plan_item.title
+        find('.text-center', text: 'Completed').click
+        expect(page).to have_content action_plan_item.title
       end
     end
 
@@ -279,7 +303,6 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
     it 'can be edited from the action plan page by the org owner' do
       expect(page).to have_content action_plan_item.title
       find('.summary-arrow').click
-
       expect(page).to have_button 'Edit'
       click_on 'Edit'
 

@@ -3,6 +3,7 @@ class ActionPlanItemsController < ApplicationController
     :has_completed_assessments!
 
   def index
+    # Reps and owners can only see the action plans they created
     if !current_user.owner_of && !current_user.viewable_organisation
       @action_plan_items = @organisation.action_plan_items.where(created_by: current_user)
       @categories = @organisation.action_plan_summary_categories(current_user)
@@ -13,6 +14,7 @@ class ActionPlanItemsController < ApplicationController
 
     @upcoming_action_plan_items = @action_plan_items.upcoming.order_by_due_date
     @completed_action_plan_items = @action_plan_items.completed.order_by_due_date
+    @active_tab = params[:active_tab]
   end
 
   def create
@@ -42,12 +44,12 @@ class ActionPlanItemsController < ApplicationController
       if request.xhr?
         render json: { message: 'Updated' }, status: :ok
       else
-        redirect_to action_plan_path, notice: 'Item updated'
+        redirect_to action_plan_path(active_tab: active_tab_number), notice: 'Item updated'
       end
     elsif request.xhr?
       render json: { error: 'Was not updated' }, status: :bad_request
     else
-      redirect_to action_plan_path, alert: 'Oops, something went wrong. Please try again'
+      redirect_to action_plan_path(active_tab: active_tab_number), alert: 'Oops, something went wrong. Please try again'
     end
 
   rescue ActiveRecord::RecordNotFound => e
@@ -114,5 +116,11 @@ class ActionPlanItemsController < ApplicationController
     end
 
     summary_categories
+  end
+
+  def active_tab_number
+    return if params.dig(:action_plan_item, :completed).nil?
+
+    params[:action_plan_item][:completed] == 'false' ? 1 : 0
   end
 end

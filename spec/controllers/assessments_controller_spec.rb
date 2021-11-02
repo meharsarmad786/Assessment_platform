@@ -59,7 +59,7 @@ RSpec.describe AssessmentsController do
   end
 
   context '#close_employee_assessments' do
-    let!(:employee_assessment) {
+    let!(:employee_assessment) do
       create(:employee_assessment, {
         gender: :man,
         sex: :man,
@@ -70,7 +70,7 @@ RSpec.describe AssessmentsController do
         disability: :no,
         belief_in_equal_opportunities: :yes
       })
-    }
+    end
     let!(:assessment) { create :assessment, :employee_assessment_launched }
     let!(:user) { assessment.organisation.owner }
 
@@ -80,12 +80,12 @@ RSpec.describe AssessmentsController do
     end
 
     it 'nils all the demographic data for the employee_assessments' do
-      expect {
-        Sidekiq::Testing.inline! {
+      expect do
+        Sidekiq::Testing.inline! do
           post :close_employee_assessments, params: { id: assessment.id }
-        }
+        end
         employee_assessment.reload
-      }.to change { employee_assessment.gender }.from('man').to(nil)
+      end.to change { employee_assessment.gender }.from('man').to(nil)
         .and change { employee_assessment.sex }.from('man').to(nil)
         .and change { employee_assessment.ethnic_group }.from('white_british').to(nil)
         .and change { employee_assessment.sexuality }.from('heterosexual').to(nil)

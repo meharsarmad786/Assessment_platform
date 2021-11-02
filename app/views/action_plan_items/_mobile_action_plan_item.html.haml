@@ -19,7 +19,7 @@
       - if ap_item.description.present?
         .bg-white.rounded.text-xs.font-brand.font-normal.p-2.mb-2{ 'data-controller': 'richtext' }
           = ap_item.description
-      - else ap_item.notes.present? || ap_item.description.nil?
+      - if ap_item.notes.present?
         .bg-white.rounded.text-2xs.font-normal.p-2
           %span.font-semibold Notes:
           = ap_item.notes
@@ -29,16 +29,27 @@
           'action-plan-modal-update-path-value': action_plan_item_path(ap_item),
           }
         }
-        %button.button.white.border.border-2.border-black.leading-3.m-1.h-10.mr-3{
-          class: 'w-2/3',
-          data: {
-            action: 'click->action-plan-modal#toggleModal',
-            target: 'action-plan-modal.openModal'
-          }
-        } Edit
-        = render 'edit_action_plan_item_modal', action_plan_item: ap_item
-        = link_to action_plan_item_path(ap_item), method: :delete, data: {confirm: "Are you sure?"}, class: 'button white rounded border-2 border border-black w-1/3 text-center h-10 m-1 p-1', id: "test-delete-#{ap_item.id}" do
-          = inline_svg_tag("icons/bin.svg", class: "object-scale-down fill-current h-6 inline")
-      = form_with model: ap_item, url: action_plan_item_path(ap_item), method: :patch do |f|
-        = f.hidden_field :completed, value: true
-        = f.submit 'Mark as completed', class: 'w-full button black text-base mt-3'
+        .flex.flex-col.w-full.p-1
+          .flex.w-full
+            %button.button.white.border.border-2.border-black.leading-3.h-10.mr-3{
+              class: 'w-2/3',
+              data: {
+                action: 'click->action-plan-modal#toggleModal',
+                target: 'action-plan-modal.openModal'
+              }
+            } Edit
+            = render 'edit_action_plan_item_modal', action_plan_item: ap_item
+            = link_to action_plan_item_path(ap_item), method: :delete, data: {confirm: 'Are you sure?'}, class: 'button white rounded border-2 border border-black w-1/3 text-center h-10 p-1', id: "test-delete-#{ap_item.id}" do
+              = inline_svg_tag('icons/bin.svg', class: 'object-scale-down fill-current h-6 inline-block mb-1 align-middle')
+          = form_with model: ap_item, url: action_plan_item_path(ap_item), method: :patch do |f|
+            - if ap_item.completed?
+              = f.hidden_field :completed, value: false
+              = f.submit 'Send back to action plan', class: 'w-full button black text-base mt-3'
+            - else
+              = f.hidden_field :completed, value: true
+              = f.button class: 'w-full button black' do
+                .flex.justify-center.items-center
+                  = inline_svg_tag('icons/action-gec.svg', class: 'object-contain fill-current inline h-6 xl:h-8 md:m-1')
+                  .text-base.text-center.mx-2 Mark as completed
+                  = inline_svg_tag('icons/action-tick.svg', class: 'object-contain fill-current inline h-6 xl:h-8 md:m-1')
+
