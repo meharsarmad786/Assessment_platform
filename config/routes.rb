@@ -53,11 +53,12 @@ Rails.application.routes.draw do
       collection do
         namespace 'comparisons', module: 'employee_results/comparisons' do
           resources :sections, only: [:show]
-          resources :questions, only: [:show]
+          resources :questions, only: [:show] do
+            get 'filter_demographics', to: 'questions#filter_demographics', as: :filter_demographics
+          end
         end
 
         get 'comparisons', to: 'employee_results/comparisons/assessments#show', as: :comparison
-
         # We're pretty nastily nested here (Rails recommends no more than 3
         # deep). We could unpeel it into individual routes, if this gets
         # confusing.
@@ -70,6 +71,8 @@ Rails.application.routes.draw do
         end
 
         resources :questions, module: 'employee_results', only: [:show] do
+          get 'filter_demographics', to: 'questions#filter_demographics', as: :filter_demographics
+
           member do
             resource :bar, only: :show, module: 'questions', as: 'question_bar'
           end
@@ -97,8 +100,12 @@ Rails.application.routes.draw do
 
   # E-learning resources
   resources :resources, only: [:index, :show]
+  get 'category', to: 'resources#category'
+  get '/library/:organisation_id', to: 'library_magic_links#new', as: :new_library_magic_link
+  post '/library/:organisation_id', to: 'library_magic_links#create', as: :library_magic_links
+  get '/employees/library_sign_in', to: 'employees/library_sessions#new'
 
-  resources :action_plan_items, only: [:create, :destroy]
+  resources :action_plan_items, only: [:create, :update, :destroy]
   get 'action_plan', to: 'action_plan_items#index'
 
   resources :departments, only: [:new, :edit] do
@@ -122,6 +129,12 @@ Rails.application.routes.draw do
     sessions: 'sessions',
     passwords: 'passwords'
   }
+
+  # We're using devise for employees, but we don't use _any_ of their
+  # controllers. So this doesn't actually create any routes right now, it just
+  # tells Devise that Employee exists, which adds :employee as a Warden scope
+  # so you can pass an instance of an employee to Devise methods like sign_in.
+  devise_for :employees
 
   devise_scope :user do
     # Interstitial page for after a user signs up, but before they've confirmed

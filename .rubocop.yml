@@ -48,3 +48,16 @@ Layout/LineLength:
 # Sometimes the multiline brace layout looks weird so we ignore it
 Layout/MultilineMethodCallBraceLayout:
   Enabled: false
+
+# We use one for the DatoCMS URL
+Style/GlobalVars:
+  Enabled: false
+
+# Silence for cases such as 'and return'
+Style/AndOr:
+  Enabled: false
+
+# We use {} for multi line blocks
+Style/BlockDelimiters:
+  Exclude:
+    - "spec/*"

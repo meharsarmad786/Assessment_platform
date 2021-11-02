@@ -1,9 +1,13 @@
 module Assessments
   module EmployeeResults
     module Comparisons
+      # Base controller for other comparison controllers. Loads the
+      # @comparisons query object, makes sure the user has access to the
+      # assessments they're looking at, handles any custom comparison filtering
+      # etc.
       class BaseController < ApplicationController
-        before_action :authenticate_user!, :find_organisation!, :find_assessments!,
-          :ensure_assessment_is_paid!, :set_comparison!
+        before_action :authenticate_user!, :find_organisation!, :find_completed_assessments!,
+          :load_comparison_sets, :ensure_assessment_is_paid!, :set_comparison!
 
         private
 
@@ -16,9 +20,42 @@ module Assessments
           end
         end
 
-        def find_assessments!
-          @assessment = @organisation.assessments.order(:created_at).last
-          @previous_assessment = @organisation.assessments.order(:created_at).second_to_last
+        def load_comparison_sets
+          if params[:compare]
+            @comparisons = ComparisonQuery.for(@organisation, comparison_filters)
+          else
+            # Default to current year & previous year
+            assessments = @completed_assessments.last(2)
+            @comparisons = ComparisonQuery.for(@organisation, [
+              { assessment: assessments[0] },
+              { assessment: assessments[1] }
+            ])
+          end
+
+          # For the sake of simplicity (e.g. ensure_assessment_is_paid!) we treat
+          # the latter of the two assessments as the 'main' one
+          @assessment = @comparisons.last.assessment
+        end
+
+        def comparison_filters
+          params[:compare].map do |comparison|
+            assessment =
+              if comparison[:assessment_id]
+                @organisation.assessments.completed.find(comparison[:assessment_id])
+              else
+                # assume most recent
+                @most_recent
+              end
+            comparison_parameters = { assessment: assessment }
+            comparison_parameters[:location] = assessment.locations.find(comparison[:location_id]) if comparison[:location_id]
+            comparison_parameters[:department] = assessment.departments.find(comparison[:department_id]) if comparison[:department_id]
+            comparison_parameters
+          end
+        end
+
+        def find_completed_assessments!
+          @completed_assessments = @organisation.assessments.completed.order(:created_at)
+          @most_recent = @completed_assessments.last
         end
 
         def set_comparison!

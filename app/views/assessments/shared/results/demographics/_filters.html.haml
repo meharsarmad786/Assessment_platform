@@ -1,0 +1,12 @@
+- if meets_minimum_granularity(assessment, question)
+  %ul.checkbox-tags.text-xs.font-semibold
+    - demographics_for_version = EmployeeAssessment.filterable_demographics_by_version(question.section.survey.demographics_version)
+    %li
+      = check_box_tag "all__#{assessment.id}_#{question.id}_#{comparison_type}", 'all', selected_filters.include?('all') || selected_filters == [], data: { 'demographics-target' => 'all', action: 'change->demographics#resetFilters' }, class: 'test-filter-all'
+      = label_tag "all__#{assessment.id}_#{question.id}_#{comparison_type}", 'All', class: 'mb-1 ml-1 py-2 px-3'
+    - demographics_for_version.each do |demographic|
+      %li
+        = check_box_tag "#{demographic}__#{assessment.id}_#{question.id}_#{comparison_type}", demographic, selected_filters.include?(demographic), data: { 'demographics-target' => 'filter', action: 'change->demographics#applyFilter' }, class: "test-filter-#{demographic}"
+        = label_tag "#{demographic}__#{assessment.id}_#{question.id}_#{comparison_type}", t(".#{demographic}"), class: 'mb-1 ml-1 py-2 px-3'
+- else
+  - nil

@@ -8,7 +8,7 @@ RSpec.describe 'Signin', type: :feature do
 
   it 'works' do
     visit '/'
-    click_link 'Sign in', match: :first
+    click_link 'Sign In', match: :first
     expect(page).to have_content 'Welcome'
     expect(page).to have_content 'Please sign in'
     fill_in 'user_email', with: user.email
@@ -21,7 +21,7 @@ RSpec.describe 'Signin', type: :feature do
     before do
       user.update(last_otp_at: 7.days.ago.to_i)
       visit '/'
-      click_link 'Sign in', match: :first
+      click_link 'Sign In', match: :first
       expect(page).to have_content 'Welcome'
       expect(page).to have_content 'Please sign in'
       fill_in 'user_email', with: user.email
@@ -40,7 +40,7 @@ RSpec.describe 'Signin', type: :feature do
       fill_in 'otp_attempt', with: otp
       click_button 'Verify'
       expect(page).to have_content 'Signed in successfully'
-      expect(page).to have_content "Your Dashboard"
+      expect(page).to have_content 'Your Dashboard'
     end
 
     context 'providing an incorrect one-time password' do
@@ -57,7 +57,7 @@ RSpec.describe 'Signin', type: :feature do
     it 'you are asked to OTP both times' do
       # Devise login
       visit '/'
-      click_link 'Sign in', match: :first
+      click_link 'Sign In', match: :first
       expect(page).to have_content 'Welcome'
       expect(page).to have_content 'Please sign in'
       fill_in 'user_email', with: user.email
@@ -71,11 +71,11 @@ RSpec.describe 'Signin', type: :feature do
       click_button 'Verify'
 
       # Sign out
-      click_link 'Sign out', match: :first
+      click_link 'Sign Out', match: :first
 
       travel 60.seconds do
         # Devise login
-        click_link 'Sign in', match: :first
+        click_link 'Sign In', match: :first
         expect(page).to have_content 'Welcome'
         expect(page).to have_content 'Please sign in'
         fill_in 'user_email', with: user.email
@@ -89,7 +89,7 @@ RSpec.describe 'Signin', type: :feature do
         click_button 'Verify'
 
         expect(page).to have_content 'Signed in successfully'
-        expect(page).to have_content "Your Dashboard"
+        expect(page).to have_content 'Your Dashboard'
       end
     end
   end

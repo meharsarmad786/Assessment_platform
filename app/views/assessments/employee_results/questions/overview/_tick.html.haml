@@ -1,5 +1,5 @@
-.bg-grey-main-bg.mx-2.md:mx-0.space-y-5
-  .py-3{ data: { target: 'results.question', 'question-number': question.number_as_text }, id: "test-question-#{question.id}" }
+.bg-grey-main-bg.mx-2.md:mx-0.space-y-5.rounded
+  .rounded.bg-grey-6.py-3{ data: { results: { target: 'question' }, 'question-number': question.number_as_text }, id: "test-question-#{question.id}" }
     -# Header
     .cursor-pointer{ id: "expand-#{question.id}", title: "Expand question #{question.number_as_text} score", data: {action: 'click->results#expandQuestionDetails', 'question-number': question.number_as_text } }
       .flex.justify-between.items-center.pl-9.md:pl-6.pr-4.md:pr-8
@@ -16,8 +16,8 @@
           .text-xs.md:text-base.md:mr-8.text-grey-cta
             = question.title
 
-    .hidden.xl:mx-8.pb-4.mt-4{ data: { target: 'results.questionDetails', question_number: question.number_as_text } }
+    .hidden.xl:mx-8.pb-4.mt-4{ data: { results: { target: 'questionDetails' }, question_number: question.number_as_text } }
       = turbo_frame_tag "question-show-#{question.id}",
-        src: assessment_question_path(@assessment, question),
+        src: assessment_question_path(@assessment, question, location_params),
         loading: 'lazy' do
         .p-8.text-grey-2 Loading...

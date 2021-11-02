@@ -6,14 +6,12 @@ class AssessmentsController < ApplicationController
   before_action :authenticate_user!
   before_action :find_organisation_and_assessment
   before_action :ensure_assessment_is_paid!
-  before_action :check_otp_secrets_setup!, only: [:edit, :show]
 
   def edit
     # TODO: at some point, we might mark assessments as complete so that users
     # can set up another assessment.
     unless @assessment.in_state?(:setting_up)
       redirect_to root_path, alert: 'You already have an assessment in progress'
-      return
     end
   end
 
@@ -38,7 +36,7 @@ class AssessmentsController < ApplicationController
   def show
     @locations = @assessment.locations
     @departments = @assessment.departments
-    @show_representatives = @locations.any? &:has_temp_representative?
+    @show_representatives = @locations.any?(&:has_temp_representative?)
 
     if @organisation.school_type == 'multi_academy_trust'
       render 'multi_academy_trust_show'
@@ -71,7 +69,7 @@ class AssessmentsController < ApplicationController
           # Skip re-inviting, but still send an email.
           # If we have just invited them, re-use the token. Otherwise they
           # get an email with no token and have to just log in.
-          existing_token = newly_invited_users.find{|u| u.id == rep.id}&.raw_invitation_token
+          existing_token = newly_invited_users.find { |u| u.id == rep.id }&.raw_invitation_token
 
           # Send an email, unless it's the current user
           unless rep == current_user
@@ -105,15 +103,12 @@ class AssessmentsController < ApplicationController
     # Now we're out of that transaction, send the emails
     emails.each(&:deliver_now)
 
-    redirect_to root_path, notice: "Successfully created account"
+    redirect_to root_path, notice: 'Successfully created account'
   rescue ActiveRecord::RecordInvalid => e
     Rollbar.error e, message: "Error creating reps for assessment #{@assessment.id}"
-    flash.now[:alert] = "Oops, something went wrong. Please try again"
+    flash.alert = e.message
 
-    # set up the extra variable we need for the show action
-    @departments = @assessment.departments
-    @show_representatives = @locations.any? &:has_temp_representative?
-    render :show and return
+    redirect_to assessment_path(@assessment)
   end
 
   def launch_employee_assessments
@@ -125,7 +120,7 @@ class AssessmentsController < ApplicationController
   def close_employee_assessments
     # Redirect the user if their employees have not responded.
     if @assessment.employee_assessments.none?
-      flash[:alert] = "You cannot close the assessment. No employees have responded yet."
+      flash[:alert] = 'You cannot close the assessment. No employees have responded yet.'
       redirect_to root_path
       return
     end
@@ -138,7 +133,7 @@ class AssessmentsController < ApplicationController
     redirect_to root_path
   rescue => e
     Rollbar.error e, "Error closing assessment #{@assessment.id}"
-    flash[:alert] = "Oops, something went wrong. Please try again."
+    flash[:alert] = 'Oops, something went wrong. Please try again.'
 
     redirect_to root_path
   end
@@ -155,14 +150,6 @@ class AssessmentsController < ApplicationController
   def find_organisation_and_assessment
     @organisation = current_user.owner_of
     @assessment = @organisation.assessments.find params[:id]
-  end
-
-  # Redirect users back to 2FA setup if they haven't yet completed that step.
-  def check_otp_secrets_setup!
-    if current_user.otp_enabled && current_user.last_otp_at.nil?
-      flash[:alert] = "You must finish setting up two-factor authentication before continuing."
-      redirect_to new_otp_secret_path and return
-    end
   end
 
   def after_update_path

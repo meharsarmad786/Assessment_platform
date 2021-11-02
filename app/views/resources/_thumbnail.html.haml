@@ -1,0 +1,11 @@
+.aspect-w-16.aspect-h-9.rounded-xl
+  - if resource.thumbnail_image.present?
+    = image_tag resource.thumbnail_image.url, class: 'rounded-xl object-cover'
+    .absolute.inset-0.bg-gradient-to-b.from-grey-library-bg.via-transparent.to-transparent.opacity-80
+    - if resource.media_type.present?
+      = render 'media_type_tag', resource: resource
+  - else
+    .rounded-xl{class: theme_colour_from_dato(resource.background_colour, :background)}
+      .absolute.inset-0.bg-gradient-to-b.from-grey-library-bg.via-transparent.to-transparent.opacity-50
+      - if resource.media_type.present?
+        = render 'media_type_tag', resource: resource

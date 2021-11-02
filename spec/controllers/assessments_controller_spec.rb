@@ -15,7 +15,7 @@ RSpec.describe AssessmentsController do
       end
 
       it 'shows an error when something goes wrong' do
-        patch :update, params: { id: assessment.id, organisation: {has_locations: false, has_departments: false} }
+        patch :update, params: { id: assessment.id, organisation: { has_locations: false, has_departments: false } }
         expect(flash.now[:alert]).to include('Something went wrong')
       end
     end
@@ -24,16 +24,12 @@ RSpec.describe AssessmentsController do
       let!(:location) { FactoryBot.create :location, :with_temp_rep, assessment: assessment }
 
       context 'launching an assessment' do
-        it "creates the reps" do
-          expect {
-            post :launch, params: { id: assessment.id }
-          }.to change{ User.count }.by(1)
+        it 'creates the reps' do
+          expect { post :launch, params: { id: assessment.id } }.to change { User.count }.by(1)
         end
 
         it 'sends the rep an email' do
-          expect {
-            post :launch, params: { id: assessment.id }
-          }.to change{ ActionMailer::Base.deliveries.size }.by(1)
+          expect { post :launch, params: { id: assessment.id } }.to change { ActionMailer::Base.deliveries.size }.by(1)
         end
 
         context 'if the rep is the organisation owner' do
@@ -42,30 +38,28 @@ RSpec.describe AssessmentsController do
           end
 
           it 'does not send an email' do
-            expect {
-              post :launch, params: { id: assessment.id }
-            }.to change{ ActionMailer::Base.deliveries.size }.by(0)
+            expect { post :launch, params: { id: assessment.id } }.to change { ActionMailer::Base.deliveries.size }.by(0)
           end
         end
       end
 
       context 'if something goes wrong saving locations' do
         before do
-          allow_any_instance_of(Location).
-            to receive(:update!).
-            and_raise(ActiveRecord::RecordInvalid)
+          allow_any_instance_of(Location)
+            .to receive(:update!)
+            .and_raise(ActiveRecord::RecordInvalid)
         end
 
         it 'shows an error' do
           post :launch, params: { id: assessment.id }
-          expect(flash.now[:alert]).to include('something went wrong')
+          expect(flash.now[:alert]).to include('Record invalid')
         end
       end
     end
   end
 
   context '#close_employee_assessments' do
-    let!(:employee_assessment) {
+    let!(:employee_assessment) do
       create(:employee_assessment, {
         gender: :man,
         sex: :man,
@@ -76,7 +70,7 @@ RSpec.describe AssessmentsController do
         disability: :no,
         belief_in_equal_opportunities: :yes
       })
-    }
+    end
     let!(:assessment) { create :assessment, :employee_assessment_launched }
     let!(:user) { assessment.organisation.owner }
 
@@ -86,12 +80,12 @@ RSpec.describe AssessmentsController do
     end
 
     it 'nils all the demographic data for the employee_assessments' do
-      expect {
-        Sidekiq::Testing.inline! {
+      expect do
+        Sidekiq::Testing.inline! do
           post :close_employee_assessments, params: { id: assessment.id }
-        }
+        end
         employee_assessment.reload
-      }.to change { employee_assessment.gender }.from('man').to(nil)
+      end.to change { employee_assessment.gender }.from('man').to(nil)
         .and change { employee_assessment.sex }.from('man').to(nil)
         .and change { employee_assessment.ethnic_group }.from('white_british').to(nil)
         .and change { employee_assessment.sexuality }.from('heterosexual').to(nil)

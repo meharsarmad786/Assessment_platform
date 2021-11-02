@@ -10,17 +10,17 @@ class DownloadsController < ApplicationController
   end
 
   def pass
-    check_assessment assessment.is_pass? and return
+    check_assessment assessment.pass? and return
     download 'pass.zip'
   end
 
   def merit
-    check_assessment assessment.is_merit? and return
+    check_assessment assessment.merit? and return
     download 'merit.zip'
   end
 
   def distinction
-    check_assessment assessment.is_distinction? and return
+    check_assessment assessment.distinction? and return
     download 'distinction.zip'
   end
 

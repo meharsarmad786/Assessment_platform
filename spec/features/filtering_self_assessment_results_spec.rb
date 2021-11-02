@@ -10,19 +10,19 @@ RSpec.describe 'Filtering self assessment results', type: :feature do
 
   before do
     # Give the user a name so we can spot them in the results
-    user.update(name: FFaker::Name.name)
+    user.update!(name: FFaker::Name.name)
 
-    assessment.update(organisation: organisation)
+    assessment.update!(organisation: organisation)
     # Make sure assessment is for the survey that has been answered
     assessment.representative_survey = answer.question.section.survey
     # The user must be the organisation owner.
     organisation.update!(owner: user)
     assessment.transition_to! :setting_up
     assessment.transition_to! :self_assessment_launched
-    answer.submission.update(submitted_at: Time.now)
+    answer.submission.update!(submitted_at: Time.now)
     assessment.transition_to! :self_assessment_closed
     answer.answer_value.update!(chosen_option: :yes)
-    sign_in user
+    sign_in_and_otp user
     visit '/'
   end
 
@@ -48,30 +48,24 @@ RSpec.describe 'Filtering self assessment results', type: :feature do
     end
 
     it 'can filter results', js: true do
-      expect(page).to have_content 'Filter Results'
-      expect(page).to_not have_link 'Clear filters'
-
       section_score = find(:css, '.text-green-score')
 
       # Check we have both answers visible first
       expect(section_score).to have_text('2')
 
-      # Apply a filter.
-      click_button 'Filter results'
-      click_button 'Location'
-      check locations.first.name
-      within('.modal') do
-        click_button 'Filter results'
-      end
+      # View a single locations results.
+      click_button 'Overall'
+      click_link locations.first.name
+      expect(page).to have_current_path(assessment_self_assessment_results_path(assessment, location: locations.first.id))
       expect(section_score).to have_text('1')
 
-      # And clear the filters.
-      click_link 'Clear filters'
+      # View the overall results.
+      click_button locations.first.name
+      click_link 'Overall'
       expect(section_score).to have_text('2')
     end
 
     it 'shows the responses of the reps', js: true do
-      expect(page).to have_content 'Filter Results'
       find("#expand-section-#{question.section.number}-question-scores").click
       find("#expand-#{question.id}").click
       location_row = find('.js-answer-yes')
@@ -80,9 +74,6 @@ RSpec.describe 'Filtering self assessment results', type: :feature do
     end
 
     it 'can filter away representatives responses', js: true do
-      expect(page).to have_content 'Filter Results'
-      expect(page).to_not have_link 'Clear filters'
-
       find("#expand-section-#{question.section.number}-question-scores").click
       find("#expand-#{question.id}").click
 
@@ -91,28 +82,23 @@ RSpec.describe 'Filtering self assessment results', type: :feature do
       expect(page).to have_text locations.second.representative.name
 
       # Apply a filter.
-      click_button 'Filter results'
-      click_button 'Location'
-      check locations.second.name
-      within('.modal') do
-        click_button 'Filter results'
-      end
-
+      click_button 'Overall'
+      click_link locations.second.name
+      # This sleep is needed because the page already has this stuff on it
+      # so Capybara tries to interact before the page reloads
+      sleep 0.2
       find("#expand-section-#{question.section.number}-question-scores").click
       find("#expand-#{question.id}").click
-
-      # Need the page to reload
-      expect(page).to_not have_css('.modal')
 
       expect(page).to_not have_text locations.first.representative.name
       expect(page).to have_text locations.second.representative.name
 
-      # And clear the filters.
-      click_link 'Clear filters'
-
+      # View the overall results.
+      click_button locations.second.name
+      click_link 'Overall'
       # This sleep is needed because the page already has this stuff on it
       # so Capybara tries to interact before the page reloads
-      sleep 2
+      sleep 0.2
       find("#expand-section-#{question.section.number}-question-scores").click
       find("#expand-#{question.id}").click
 

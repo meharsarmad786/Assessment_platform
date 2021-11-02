@@ -143,10 +143,11 @@ ul.checkbox-tags {
 
 ul.checkbox-tags li {
   display: inline;
+  margin: 0;
 }
 
 ul.checkbox-tags li label {
-  @apply bg-grey-main-bg text-grey-2;
+  @apply bg-grey-5 text-grey-1;
   display: inline-block;
   border-radius: 5px;
   white-space: nowrap;
@@ -155,7 +156,6 @@ ul.checkbox-tags li label {
   -ms-user-select: none;
   user-select: none;
   transition: all .2s;
-  padding: 8px 12px;
   cursor: pointer;
 }
 

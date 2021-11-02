@@ -35,13 +35,13 @@ module.exports = {
           DEFAULT: '#bababa',
           'light': '#d4d4d4',
           'light-bg': '#f7f8fa',
+          'main': '#cecece',
           'main-bg': '#F9FAFB',
           'medium-bg': '#e1e5e6',
           'nav': '#efefef',
-          'main': '#cecece',
-          'text': '#727070',
           'signup-steps-bg': '#c8d0d5',
           'signup-steps-text': '#9caab2',
+          'text': '#727070',
 
           // New V2 colours from style guide in Figma.
           'cta': '#18181B',
@@ -49,13 +49,18 @@ module.exports = {
           '2': '#9C9EA5',
           '3': '#C5CFD6',
           '4': '#DAE1E8',
-          '5': '#E5E7EB'
+          '5': '#E5E7EB',
+          '6': '#EBF0F4',
+
+          'library-bg': '#151515',
+          'side-nav-bg': '#0D0D0D'
         },
         red: {
           DEFAULT: '#FF3B30',
           'score': '#f9423a'
         },
         orange: {
+          'light-pastel': '#fff8f3',
           'light': '#fba54b',
           'dark': '#ff9500',
           'score': '#ff8200',
@@ -101,7 +106,12 @@ module.exports = {
         '5': '1.25rem',
         '6': '1.5rem',
         '7': '1.75rem',
-        '8': '2rem'
+        '8': '2rem',
+        '14': '14rem',
+        '18': '18rem'
+      },
+      maxWidth: {
+        '18': '18rem'
       },
       boxShadow: {
         bottom: '0px 4px 6px 0px rgba(0, 0, 0, 0.03)',
@@ -162,6 +172,7 @@ module.exports = {
     cursor: ['responsive', 'hover', 'focus', 'disabled']
   },
   plugins: [
-    require('@tailwindcss/line-clamp')
+    require('@tailwindcss/line-clamp'),
+    require('@tailwindcss/aspect-ratio')
   ]
 };

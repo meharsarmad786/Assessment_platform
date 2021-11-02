@@ -1,15 +1,25 @@
 import { Controller } from "stimulus";
 
 // This class is used to expands action plan items on the action plan page.
-// NOTE: If you are looking for the stimulus controller that creates action plan
-//       items from recommendations on the employee results page, it's
-//       the action-plan-item-controller.js
 export default class extends Controller {
-  static targets = ["details", "summary", "notesSummary"];
+  static targets = ["details", "summary", "notesSummary", "markCompleted", "backToActionPlan"];
 
-  toggleDetails() {
+  toggleDetails(event) {
+    // If the user clicks on the actual button,
+    // we don't want to expand the action plan details.
+    const doNotExpand = event.target.closest(".js-do-not-expand");
+    if (doNotExpand) { return; }
+
     this.detailsTarget.classList.toggle("hidden");
     this.summaryTarget.classList.toggle("summary-expanded");
-    this.notesSummaryTarget.classList.toggle("invisible");
+    if (this.hasNotesSummaryTarget) {
+      this.notesSummaryTarget.classList.toggle("invisible");
+    }
+    if (this.hasMarkCompletedTarget) {
+      this.markCompletedTarget.classList.toggle("invisible");
+    }
+    if (this.hasBackToActionPlanTarget) {
+      this.backToActionPlanTarget.classList.toggle("invisible");
+    }
   }
 }

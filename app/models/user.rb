@@ -26,8 +26,16 @@ class User < ApplicationRecord
     class_name: 'Organisation',
     foreign_key: :viewable_organisation_id
 
+  has_many :action_plan_items,
+    inverse_of: :created_by,
+    foreign_key: :created_by_id
+
+  def assoc_with_another_org?(other_org)
+    organisation != other_org
+  end
+
   def organisation
-    owner_of || representative_for.first&.assessment&.organisation || viewable_organisation
+    owner_of || representative_for.last&.assessment&.organisation || viewable_organisation
   end
 
   # Use this to enable certain features for devs (like rack-mini-profiler)
@@ -50,7 +58,7 @@ class User < ApplicationRecord
   end
 
   def should_sign_in_with_2fa?
-    otp_enabled? && last_otp_at && !last_otp_was_at_sign_in?
+    last_otp_at && !last_otp_was_at_sign_in?
   end
 
   # Only send password reset if invitation_token is empty.
@@ -60,5 +68,9 @@ class User < ApplicationRecord
 
   def resend_confirmation_instructions
     super if invitation_token.nil?
+  end
+
+  def non_owner_rep?
+    owner_of.nil? && representative_for.any?
   end
 end

@@ -64,6 +64,20 @@ RSpec.feature 'Adding representatives to an assessment', type: :feature, js: tru
       end
     end
 
+    context "new rep's email is associated with another org" do
+      let!(:other_organisation) { FactoryBot.create :organisation }
+      let(:email) { other_organisation.owner.email }
+
+      it 'shows helpful error message' do
+        fill_in "locations[#{location.id}][name]", with: name
+        fill_in "locations[#{location.id}][email]", with: email
+
+        click_button 'Final check'
+        expect(page).to have_content "#{email} is associated with another organisation."
+        expect(page).to have_content "Now let's think about completing the Self Assessment"
+      end
+    end
+
     context 'if I miss off a name & email' do
       it 'shows an error' do
         # Force HTML5 validation off; kinda a weird test but we have a nice
@@ -138,6 +152,8 @@ RSpec.feature 'Adding representatives to an assessment', type: :feature, js: tru
         fill_in 'user_password', with: password
         fill_in 'user_password_confirmation', with: password
         click_button 'Set my password'
+        expect(page).to have_content('Upgrade your security')
+        setup_otp
         expect(page).to have_content 'Your Dashboard'
         expect(page).to have_content "#{location.name} Self Assessment"
       end
@@ -177,17 +193,19 @@ RSpec.feature 'Adding representatives to an assessment', type: :feature, js: tru
         fill_in 'user_password', with: password
         fill_in 'user_password_confirmation', with: password
         click_button 'Set my password'
+        expect(page).to have_content('Upgrade your security')
+        setup_otp
         expect(page).to have_content 'Your Dashboard'
         expect(page).to have_content "#{location.name} Self Assessment"
 
         # Get desktop nav in view
         Capybara.current_session.current_window.resize_to(1440, 900)
 
-        click_link 'Sign out'
+        click_link 'Sign Out'
 
         # Wait for the sign out to actually take (trying to avoid issues
         # with this test, which seems brittle at times)
-        expect(page).to have_text('Sign in')
+        expect(page).to have_text('Sign In')
 
         open_email(email, with_subject: "GEC Self Assessment for #{second_location.name}")
         visit_in_email 'Follow this link'
@@ -197,6 +215,21 @@ RSpec.feature 'Adding representatives to an assessment', type: :feature, js: tru
         expect(page).to have_content 'Your Dashboard'
         expect(page).to have_content "#{location.name} Self Assessment"
         expect(page).to have_content "#{second_location.name} Self Assessment"
+      end
+    end
+
+    context "new rep's email is associated with another org" do
+      before do
+        fill_in "locations[#{location.id}][name]", with: name
+        fill_in "locations[#{location.id}][email]", with: email
+        click_button 'Final check'
+        org = FactoryBot.create :organisation
+        org.owner.update!(email: email)
+      end
+
+      it 'shows a helpful error message' do
+        click_link 'Confirm'
+        expect(page).to have_content "#{email} is associated with another organisation."
       end
     end
   end

@@ -2,10 +2,11 @@
 module Assessments
   module EmployeeResults
     class SectionsController < BaseController
-      before_action :load_section, :load_aggregated_answers, :filter_answers
+      before_action :load_section, :load_aggregated_answers
 
       def show
         @important_questions = ImportantQuestions.new @assessment
+        @achievement_questions = AchievementQuestions.new @assessment
 
         render layout: false
       end
@@ -19,6 +20,13 @@ module Assessments
         @aggregated_answers = @assessment.aggregated_answers
           .joins(:question)
           .where(questions: { section_id: @section })
+
+        if params[:location].present?
+          @aggregated_answers = @aggregated_answers
+            .where(
+              location_id: params[:location]
+            )
+        end
       end
 
       def load_section

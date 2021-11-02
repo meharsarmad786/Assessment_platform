@@ -5,23 +5,23 @@
 
   .m-8
     .text-3xl.mb-10
-      the GEC app
+      The GEC App
 
     - if @show_dashboard_link
       = render 'application/mobile_link', text: 'Dashboard', path: "/"
     - if @show_employee_results_link
-      - assessment_name = current_user.organisation.organisation_type == 'business' ? 'Employee results' : 'Staff results'
+      - assessment_name = current_user.organisation.organisation_type == 'business' ? 'Employee Results' : 'Staff Results'
       = render 'application/mobile_link', text: assessment_name, path: assessment_employee_results_path(current_user.organisation.most_recent_employee_assessment)
     - if @show_self_assessment_results_link
-      = render 'application/mobile_link', text: 'Self assessment', path: assessment_self_assessment_results_path(current_user.organisation.most_recent_self_assessment)
+      = render 'application/mobile_link', text: 'Self Assessment', path: assessment_self_assessment_results_path(current_user.organisation.most_recent_self_assessment)
     - if @show_action_plan_link
-      = render 'application/mobile_link', text: 'Action plan', path: action_plan_path
+      = render 'application/mobile_link', text: 'Action Plan', path: action_plan_path
     - if @show_training_hub_link
       = render 'application/mobile_link', text: 'GEC Library', path: resources_path, link_to_args: {target: '_blank'}
 
     - if user_signed_in?
-      = render 'application/mobile_link', text: 'Your account', path: edit_user_registration_path
-      = render 'application/mobile_link', text: 'Sign out', path: destroy_user_session_path, link_to_args: {method: :delete}
+      = render 'application/mobile_link', text: 'Your Account', path: edit_user_registration_path
+      = render 'application/mobile_link', text: 'Sign Out', path: destroy_user_session_path, link_to_args: {method: :delete}
     - else
-      = render 'application/mobile_link', text: 'Sign in', path: new_user_session_path
+      = render 'application/mobile_link', text: 'Sign In', path: new_user_session_path
 

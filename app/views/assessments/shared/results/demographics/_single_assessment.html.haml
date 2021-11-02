@@ -1,5 +1,5 @@
 - if demographics.present?
-  .bg-grey-main-bg.rounded.py-5.md:shadow-sm.space-y-2.px-6.lg:px-8
+  .fade-in.bg-grey-main-bg.rounded.py-5.space-y-2.px-6.lg:px-8
     .font-semibold.text-grey-cta.md:text-sm.text-xs
       Groups who responded most negatively:
     .grid.grid-cols-3.lg:gap-x-8
@@ -9,7 +9,7 @@
         .col-span-2.py-3
           = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar::Bar.new(row.colour_bar_percentages)
 
-    .font-semibold.text-grey-cta.md:text-sm.text-xs
+    .font-semibold.text-grey-cta.md:text-sm.text-xs.mt-3
       Groups who responded most positively:
     .grid.grid-cols-3.lg:gap-x-8
       -# Top three demographics.
@@ -18,4 +18,5 @@
         .col-span-2.py-3
           = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar::Bar.new(row.colour_bar_percentages)
 - else
-  No demographic data to show
+  .mx-6.xl:mx-0
+    = render 'assessments/shared/results/demographics/not_enough_data'

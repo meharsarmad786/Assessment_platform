@@ -3,10 +3,10 @@ require 'spec_helper'
 ENV['RAILS_ENV'] ||= 'test'
 require File.expand_path('../config/environment', __dir__)
 # Prevent database truncation if the environment is production
-abort("The Rails environment is running in production mode!") if Rails.env.production?
+abort('The Rails environment is running in production mode!') if Rails.env.production?
 require 'rspec/rails'
 # Add additional requires below this line. Rails is not loaded until this point!
-require 'percy'
+require 'percy/capybara'
 
 # Setup sidekiq testing
 require 'sidekiq/testing'
@@ -19,7 +19,7 @@ Capybara.javascript_driver = :selenium_chrome_headless
 Capybara.automatic_label_click = true
 
 # If you need to visually inspect what's happening:
-if ENV["LOAD_CHROME_BROWSER"]
+if ENV['LOAD_CHROME_BROWSER']
   Capybara.javascript_driver = :selenium_chrome
 end
 
@@ -67,7 +67,7 @@ RSpec.configure do |config|
   # arbitrary gems may also be filtered via:
   # config.filter_gems_from_backtrace("gem name")
 
-  # Help us, Devise!
+  #  Help us, Devise!
   config.include Devise::Test::IntegrationHelpers, type: :feature
   config.include Devise::Test::IntegrationHelpers, type: :request
   config.include Devise::Test::ControllerHelpers, type: :controller
@@ -84,4 +84,7 @@ RSpec.configure do |config|
     # are always the same
     FactoryBot.reload
   end
+
+  # We use this to simulate closing and opening the browser
+  config.include ShowMeTheCookies, type: :feature
 end

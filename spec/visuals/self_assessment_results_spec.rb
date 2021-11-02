@@ -41,7 +41,7 @@ RSpec.describe 'Self assessment results', :js, :visual, type: :feature do
     assessment.transition_to! :self_assessment_launched
     answer.submission.update(submitted_at: Time.now)
     assessment.transition_to! :self_assessment_closed
-    sign_in user
+    sign_in_and_otp user
     visit '/'
 
     # Fill in company profile so we can get to results
@@ -57,7 +57,9 @@ RSpec.describe 'Self assessment results', :js, :visual, type: :feature do
     # Expand stuff
     find("#expand-section-#{tick_answer.question.section.number}-question-scores").click
     find("#expand-#{tick_answer.question.id}").click
+    find("#expand-section-#{answer.question.section.number}-question-scores").click
+    find("#expand-#{answer.question.id}").click
 
-    Percy.snapshot page, name: 'Viewing self assessment results'
+    page.percy_snapshot page, name: 'Viewing self assessment results'
   end
 end

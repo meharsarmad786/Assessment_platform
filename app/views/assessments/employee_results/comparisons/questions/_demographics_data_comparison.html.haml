@@ -1,0 +1,16 @@
+.fade-in{ data: { demographics: { target: 'dataContainer' } } }
+  .mb-3
+    = render '/assessments/shared/results/demographics/filters',
+      assessment: @assessment,
+      question: @question,
+      comparison_type: 'comparison',
+      selected_filters: @filters || []
+
+  .lg:bg-grey-main-bg.lg:rounded.lg:py-4.lg:mb-4
+    = render 'assessments/shared/results/demographics/two_assessments',
+      all_tab: all_tab,
+      assessment: @assessment,
+      question: @question,
+      active_year: active_year.to_s,
+      labels: labels,
+      sets: sets

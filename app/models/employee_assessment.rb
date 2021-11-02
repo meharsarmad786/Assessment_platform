@@ -108,6 +108,17 @@ class EmployeeAssessment < Result
       filtered_enums.with_indifferent_access
     end
 
+    def filterable_demographics_by_version(version)
+      case version
+      when 'v1'
+        ['sex', 'gender', 'sexuality', 'ethnic_group', 'disability', 'religion', 'parental_status']
+      when 'v2'
+        ['sex', 'gender', 'sexuality', 'ethnic_group', 'disability', 'religion', 'age', 'parental_status', 'socio_economic_status', 'single_parent', 'pregnancy']
+      else
+        []
+      end
+    end
+
     def v1
       @v1 ||= {
         sex: [:man, :woman, :prefer_not_to_say],

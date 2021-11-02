@@ -1,4 +1,5 @@
 class ApplicationController < ActionController::Base
+  include Devise::Controllers::Rememberable
   before_action :authenticate_with_balrog! if ENV['BALROG']
   before_action :authenticate_with_otp!
   before_action :decide_available_navbar_items
@@ -39,7 +40,7 @@ class ApplicationController < ActionController::Base
     if organisation.assessments.in_state('employee_assessment_processed').any?
       @show_employee_results_link = true
       @show_self_assessment_results_link = true
-      @show_action_plan_link = current_user.owner_of.present?
+      @show_action_plan_link = true
       return
     end
 
@@ -56,34 +57,24 @@ class ApplicationController < ActionController::Base
     # If there is a current_admin, we assume the Admin is impersonating the user.
     return if admin_signed_in?
 
-    if current_user&.should_sign_in_with_2fa?
-      redirect_to one_time_password_path
+    # If we have a user, and they should sign in with 2FA, redirect them.
+    return redirect_to one_time_password_path if current_user&.should_sign_in_with_2fa?
+
+    # If we have a user, but they've never entered an OTP, redirect them to
+    # set up.
+    if current_user.present? && current_user.last_otp_at.nil?
+      flash[:alert] = 'You must finish setting up two-factor authentication before continuing.'
+      redirect_to new_otp_secret_path
     end
   end
 
-  # TODO: Might want to move all this employee stuff into a file.
-
   # Sign an employee in by storing their ID in the session
-  def sign_in_employee(employee)
+  def sign_in_employee(employee, remember: false)
     # Sign out the current user, otherwise it might start feeling a bit...
     # weird...
     sign_out :user if user_signed_in?
-    session[:current_employee_id] = employee.id
-  end
-
-  # Get the current employee, if they're signed in.
-  # Weird things may happen if the user is signed in as a representative.
-  # Beware!
-  def current_employee
-    return @current_employee if @current_employee
-
-    return nil unless session[:current_employee_id]
-
-    @current_employee = Employee.find_by id: session[:current_employee_id]
-  end
-
-  def authenticate_employee!
-    redirect_to root_url, alert: 'You must be signed in as an employee of an organisation do that' unless current_employee
+    sign_in employee
+    remember_me(employee) if remember
   end
 
   # So that Rollbar can report on either the user or the employee.

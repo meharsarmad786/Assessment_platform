@@ -34,8 +34,13 @@ RSpec.describe 'Employee results', :js, :visual, type: :feature do
     employee_answer.question.section.update!(number: answer.question.section.number)
     # The employees have submitted their responses
     employee_answer.submission.update!(assessment: assessment, submitted_at: Time.now)
+    # Add a comment so we can check what they look like
+    employee_answer.update!(comment: 'This is a comment for Percy to check how it looks')
+    # Add 'why this is important' to the question so we can check what that
+    # looks like
+    employee_answer.question.update!(why_important: 'This is important because Percy needs to check how it looks')
 
-    sign_in user
+    sign_in_and_otp user
     visit '/'
 
     Sidekiq::Testing.inline! do
@@ -47,19 +52,30 @@ RSpec.describe 'Employee results', :js, :visual, type: :feature do
   scenario 'downloading a mark' do
     click_link 'Your Mark explained'
     expect(page).to have_content mark_license_copy
-    Percy.snapshot page, name: RSpec.current_example.description
+    page.percy_snapshot page, name: RSpec.current_example.description
   end
 
   scenario 'is visually consistent' do
+    page.current_window.resize_to 1_920, 4000
     expect(page).to have_content 'Here are your employee results'
-    Percy.snapshot page, name: 'A closed assessment dashboard'
+    # Wait for the section bar to load
+    expect(page).to have_css '.test-colour-bar', visible: false
+    page.percy_snapshot page, name: 'A closed assessment dashboard'
 
     # This is the link title, not the copy. The copy is identical to the
     # self assessment widget.
     click_link 'View full employee results'
-
     find("#expand-section-#{employee_answer.question.section.number}-question-scores").click
+    expect(page).to_not have_text 'Fetching results...'
+    find("#expand-#{employee_answer.question.id}").click
+    expect(page).to have_text 'Employee comments'
 
-    Percy.snapshot page, name: 'Viewing employee results with expanded sections'
+    page.percy_snapshot page, name: 'Viewing employee results with expanded sections'
+
+    find('.text-center', text: 'Employee comments (1)').click
+    page.percy_snapshot page, name: 'Viewing comments on question results'
+
+    find('.text-center', text: 'Why this is important').click
+    page.percy_snapshot page, name: 'Viewing why this question is important'
   end
 end

@@ -2,10 +2,10 @@ class DashboardController < ApplicationController
   def show
     # sections for sample
     most_recent_survey = Survey.representative.business.order(created_at: :desc).first
-    unless most_recent_survey
-      @self_assessments_sections = Section.none
+    @self_assessments_sections = if most_recent_survey
+      most_recent_survey.sections.order(number: :asc)
     else
-      @self_assessments_sections = most_recent_survey.sections.order(number: :asc)
+      Section.none
     end
 
     begin
@@ -16,7 +16,7 @@ class DashboardController < ApplicationController
     rescue Graphlient::Errors::FaradayServerError => e
       Rollbar.warn e
       @resources = []
-      @resources_error = "Failed to load resources"
+      @resources_error = 'Failed to load resources'
     end
 
     # Show a sample dashboard if the user isn't signed in
@@ -25,22 +25,43 @@ class DashboardController < ApplicationController
     # If the user isn't a rep, has no org & org assessment, then also show
     # a sample
     if current_user.representative_for.none? && current_user.owner_of&.assessments&.none?
-      Rails.logger.info "[Dashboard] User signed up but no org or assessment yet, rendering show"
+      Rails.logger.info '[Dashboard] User signed up but no org or assessment yet, rendering show'
       render 'show'
       return
     end
 
     # If they're not an org owner, but they are a rep, show a 'show' dashboard
     # which lets them complete their self assessments
-    if !current_user.owner_of && current_user.representative_for.any?
-      @self_assessment_locations = current_user.incomplete_self_assessments
-      if @self_assessment_locations.none? && !current_user.viewable_organisation
-        Rails.logger.info "[Dashboard] User looks like a rep but has no incomplete self assessments nor can view an organisation, rendering empty page"
-        render 'representatives'
+    if current_user.non_owner_rep?
+      @organisation = current_user.organisation
+      @assessment = @organisation.current_assessment
+      @new_library_magic_link = new_library_magic_link_url(@organisation)
+
+      if @assessment.in_state? :employee_assessment_processed
+        @self_assessments = @assessment.self_assessments.submitted.where(user: current_user)
+        @self_assessment_overview = SelfAssessmentOverview.new @self_assessments, @assessment
+        @self_assessments_sections = @assessment.representative_survey.sections
+
+        load_employee_assessment_sections!
+        load_employee_assessment_results!
+
+        render 'dashboard/representatives/employee_assessment_processed'
         return
-      elsif @self_assessment_locations.any?
-        Rails.logger.info "[Dashboard] User looks like a rep and has assessments to complete, rendering show"
-        render 'representatives'
+      end
+
+      if current_user.incomplete_self_assessments.empty?
+        @self_assessments = @assessment.self_assessments.submitted.where(user: current_user)
+        @self_assessment_overview = SelfAssessmentOverview.new @self_assessments, @assessment
+        @self_assessments_sections = @assessment.representative_survey.sections
+
+        render 'dashboard/representatives/self_assessment_complete'
+        return
+      end
+
+      @self_assessment_locations = current_user.incomplete_self_assessments
+      if @self_assessment_locations.any?
+        Rails.logger.info '[Dashboard] User looks like a rep and has assessments to complete, rendering show'
+        render 'dashboard/representatives/self_assessment_launched'
         return
       end # This will fall through to viewer, below.
     end
@@ -48,7 +69,6 @@ class DashboardController < ApplicationController
     # ...and if they're not an org owner, but they are a viewer, show a
     # dashboard which lets them view results.
     if !current_user.owner_of && current_user.viewable_organisation
-      check_otp_secrets_setup! and return
       Rails.logger.info '[Dashboard] User looks like a viewer, rendering show'
       @organisation = current_user.viewable_organisation
       @assessment = @organisation.current_assessment
@@ -56,7 +76,7 @@ class DashboardController < ApplicationController
       load_employee_assessment_sections!
       load_education_data! if @organisation.school?
 
-      if !@assessment
+      unless @assessment
         flash.now[:alert] = "Sorry, there's no assessment to view yet"
         render 'viewers'
         return
@@ -70,9 +90,10 @@ class DashboardController < ApplicationController
 
     # At this point, let's assume the user has an organisation...I think
     # that's safe!
-    Rails.logger.info "[Dashboard] User is an organisation owner"
+    Rails.logger.info '[Dashboard] User is an organisation owner'
     @organisation = current_user.owner_of
     @assessment = @organisation&.current_assessment
+    @new_library_magic_link = new_library_magic_link_url(@organisation)
 
     if !@organisation || !@assessment
       # User is in an invalid state; you can't be a user without an
@@ -107,11 +128,11 @@ class DashboardController < ApplicationController
 
     if @representatives.any?
       # For displaying where the reps are at with filling in the assessment
-      submissions = @locations.joins(:submissions).where(submissions: {result_type: 'SelfAssessment'})
+      submissions = @locations.joins(:submissions).where(submissions: { result_type: 'SelfAssessment' })
       # This will double-count representatives for multiple locations.
       # That's OK!
       @unstarted_count = @locations.size - submissions.size
-      @in_progress_count = submissions.where(submissions: {submitted_at: nil}).size
+      @in_progress_count = submissions.where(submissions: { submitted_at: nil }).size
       @submitted_count = submissions.size - @in_progress_count
     end
 
@@ -133,8 +154,14 @@ class DashboardController < ApplicationController
     load_employee_assessment_sections!
 
     @percentage_employees_submitted = @assessment.employee_assessments.submitted.count / @assessment.num_of_respondents.to_f
+
     @launch_date = @assessment.last_transition.created_at
     @new_magic_link_url = new_magic_link_url(current_user.owner_of)
+
+    @departments = @assessment.departments
+
+    @locations = @assessment.locations
+
     render 'dashboard/owners/employee_assessment_launched'
   end
 
@@ -174,6 +201,8 @@ class DashboardController < ApplicationController
   def load_self_assessment_results!
     @self_assessments = @assessment.self_assessments.submitted
     @self_assessment_overview = SelfAssessmentOverview.new @self_assessments, @assessment
+    # Overload the sample sections with the real ones for this assessment
+    @self_assessments_sections = @assessment.representative_survey.sections
   end
 
   def load_employee_assessment_results!
@@ -195,16 +224,5 @@ class DashboardController < ApplicationController
     # Safety check; especially in tests we don't always have a survey
     # ready to go.
     @self_assessments_sections = most_recent_survey ? most_recent_survey.sections.order(number: :asc) : Section.none
-  end
-
-  private
-
-  def check_otp_secrets_setup!
-    if current_user.viewable_organisation_id &&
-       current_user.otp_enabled &&
-       current_user.last_otp_at.nil?
-
-      redirect_to new_otp_secret_path
-    end
   end
 end

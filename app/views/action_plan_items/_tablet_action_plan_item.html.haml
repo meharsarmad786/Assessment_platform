@@ -1,0 +1,80 @@
+- unless action_plan_items.any?
+  .p-6.text-base.font-sans.font-normal
+    You currently have no #{ completed ? 'completed' : 'upcoming' } action plan items.
+- action_plan_items.each do |ap_item|
+  .m-3{ data: { controller: "action-plan", target: "action-plan.summary"}}
+    .grid.grid-cols-11.gap-x-6.bg-grey-main-bg.rounded.px-2.py-4{ data: { action: 'click->action-plan#toggleDetails' } }
+      .col-span-3.lg:col-span-2.flex.items-center
+        .pl-3
+          = render 'assessments/shared/results/expand_button'
+        = render 'category_tag', category: ap_item.category
+      .col-span-4.lg:col-span-3.text-sm.md:text-lg.font-semibold.font-brand.flex.items-center= ap_item.title
+      .col-span-4.lg:col-span-6.grid.grid-cols-4.lg:grid-cols-7.gap-4
+        .flex.items-center.justify-center.text-grey-2.text-xs= ap_item.due_date.strftime('%d %b %y') if ap_item.due_date.present?
+        .flex.items-center.justify-center= render 'severity_tag', severity: ap_item.severity
+        .flex.items-center.justify-center.font-sans.text-sm.font-normal.col-span-2.lg:col-span-1= ap_item.creator if ap_item.creator.present? && !current_user.non_owner_rep?
+        - unless ap_item.completed?
+          .hidden.lg:flex.col-span-3.font-normal.text-sm.items-center.mr-8{ data: { target: 'action-plan.notesSummary' } }
+            -if ap_item.notes.present?
+              .line-clamp-2
+                %span.font-semibold Notes:
+                - if ap_item.notes.present?
+                  = ap_item.notes
+          .hidden.lg:block.p-1{ data: { target: 'action-plan.markCompleted' } }
+            = form_with model: ap_item, url: action_plan_item_path(ap_item), method: :patch do |f|
+              .flex
+                = f.hidden_field :completed, value: true
+                = f.button class: 'w-full button black flex justify-center py-1 px-2 js-do-not-expand' do
+                  = inline_svg_tag('icons/action-gec.svg', class: 'object-contain fill-current inline h-8 mr-1')
+                  = inline_svg_tag('icons/action-tick.svg', class: 'object-contain fill-current inline h-8')
+        - else
+          .lg:col-span-1
+          .hidden.lg:block.col-span-3{ data: { target: 'action-plan.backToActionPlan' } }
+            = form_with model: ap_item, url: action_plan_item_path(ap_item), method: :patch do |f|
+              - if ap_item.completed?
+                = f.hidden_field :completed, value: false
+                = f.button 'Send back to action plan', class: 'button w-full black p-1 text-sm font-semibold lg:px-1 js-do-not-expand'
+    .hidden.bg-grey-main-bg.rounded-b.-mt-1.p-3{ data: { target: 'action-plan.details' } }
+      .grid.grid-cols-5.xl:grid-cols-6.gap-x-4.mb-2
+        - if ap_item.description.present? && ap_item.notes.present?
+          .bg-white.rounded.text-sm.font-brand.font-normal.p-4.h-full.col-span-2{ 'data-controller': 'richtext' }
+            = ap_item.description
+          .bg-white.rounded.text-sm.font-normal.p-4.h-full.col-span-2.xl:col-span-3
+            %span.font-semibold Notes:
+            = ap_item.notes
+        - else
+          .bg-white.rounded.text-sm.font-brand.font-normal.p-4.h-full.col-span-4.lg:col-span-4.xl:col-span-5{ 'data-controller': 'richtext' }
+            - if ap_item.description.present?
+              = ap_item.description
+            - else
+              %span.font-semibold Notes:
+              = ap_item.notes if ap_item.notes.present?
+        .flex.items-start{
+          data: {
+            controller: 'action-plan-modal',
+            'action-plan-modal-update-path-value': action_plan_item_path(ap_item),
+            }
+          }
+          .flex.flex-col.w-full.p-1
+            .flex.w-full
+              %button.button.white.border.border-2.border-black.xl:text-lg.mr-1.h-10.xl:h-14.py-1{
+                class: 'w-full w-2/3',
+                data: {
+                  action: 'click->action-plan-modal#toggleModal',
+                  target: 'action-plan-modal.openModal'
+                }
+              } Edit
+              = render 'edit_action_plan_item_modal', action_plan_item: ap_item
+              = link_to action_plan_item_path(ap_item), method: :delete, data: {confirm: 'Are you sure?'}, class: 'button white rounded border-2 border border-black w-full w-1/3 text-center h-10 xl:h-14 p-1 xl:p-2', id: "test-delete-#{ap_item.id}" do
+                = inline_svg_tag('icons/bin.svg', class: 'object-contain fill-current inline-block align-middle h-4 md:h-6 xl:h-8')
+            = form_with model: ap_item, url: action_plan_item_path(ap_item), method: :patch do |f|
+              - if ap_item.completed?
+                = f.hidden_field :completed, value: false
+                = f.button 'Send back to action plan', class: 'button black text-base'
+              - else
+                = f.hidden_field :completed, value: true
+                = f.button class: 'w-full button black' do
+                  .flex.justify-center.mb-1
+                    = inline_svg_tag('icons/action-gec.svg', class: 'object-contain fill-current inline h-4 md:h-6 xl:h-8 md:m-1')
+                    = inline_svg_tag('icons/action-tick.svg', class: 'object-contain fill-current inline h-4 md:h-6 xl:h-8 md:m-1')
+                  .text-xs.md:text-base.text-center Mark as completed

@@ -1,12 +1,18 @@
-.rounded-sm.bg-purple-dark.text-center
-  .p-6
-    %h1.font-medium.text-white.text-xl.lg:text-2xl.leading-tight What are you looking for today?
+.flex-1.font-bold.text-2xl
+  .rounded-sm.px-4.md:px-8.py-6
+    .grid.grid-cols-1
+      - @organised_categories.each do |category|
+        %h1.text-left.font-semibold.leading-none.text-white
+          = link_to "#{category[:name]} >", category_path(category_id: category[:id])
 
-  .rounded-sm.bg-white.px-4.md:px-8.py-6
-    #resources-grid-test.grid.gap-3.grid-flow-row-dense
-      - @resources.each do |resource|
-        = link_to resource_path(resource.id), class: "resource rounded-sm #{theme_colour_from_dato(resource.background_colour, :background)} #{theme_colour_from_dato(resource.title_colour, :text)}" do
-          .p-2.md:py-3.w-full.h-full.flex.flex-col.justify-between
-            = inline_svg_tag 'icons/gec-mark.svg', class: 'w-3 md:w-4'
-            %h3.text-left.font-semibold.leading-none.mt-3
-              = resource.title
+        .rounded-sm.py-3.overflow-x-auto
+          .flex.flex-no-wrap.align-top.overflow-x-auto.mr-3
+            - category[:data].each do |resource|
+              = link_to resource_path(resource.id), id: resource.title.parameterize, class: "resource rounded-sm text-white min-w-18 max-w-18" do
+                .p-2.md:py-3.w-full.h-full.flex.flex-col.px-2
+                  = render 'thumbnail', resource: resource
+                  .max-w-lg.p-3.text-base
+                    %h3.text-left.font-semibold.leading-none
+                      = resource.title
+                    .font-normal.text-gray-400.mt-2.text-xs
+                      = resource.thumbnail_intro

@@ -106,58 +106,6 @@ RSpec.describe 'Viewing tickbox answers', js: true do
         close_assessment!
         visit "/assessments/#{assessment.id}/employee_results"
       end
-
-      it 'can filter the results by location' do
-        expect(page).to have_content 'Filter Results'
-        expect(page).to_not have_link 'Clear filters'
-        expect(page).to_not have_content 'No results matching those filters.'
-        find("#expand-section-#{question.section.number}-question-scores").click
-        find("#expand-#{question.id}").click
-
-        within("#test-question-#{question.id}-option-0") do
-          expect(page).to have_text("50\n%")
-        end
-
-        # Apply a filter.
-        click_button 'Filter results'
-        click_button 'Location'
-        check location1.name
-        within('.modal') do
-          click_button 'Filter results'
-        end
-        find("#expand-section-#{question.section.number}-question-scores").click
-        find("#expand-#{question.id}").click
-
-        within("#test-question-#{question.id}-option-0") do
-          expect(page).to have_text("0\n%")
-        end
-      end
-
-      it 'can filter the results by department' do
-        expect(page).to have_content 'Filter Results'
-        expect(page).to_not have_link 'Clear filters'
-        expect(page).to_not have_content 'No results matching those filters.'
-        find("#expand-section-#{question.section.number}-question-scores").click
-        find("#expand-#{question.id}").click
-
-        within("#test-question-#{question.id}-option-0") do
-          expect(page).to have_text("50\n%")
-        end
-
-        # Apply a filter.
-        click_button 'Filter results'
-        click_button 'Department'
-        check department1.name
-        within('.modal') do
-          click_button 'Filter results'
-        end
-        find("#expand-section-#{question.section.number}-question-scores").click
-        find("#expand-#{question.id}").click
-
-        within("#test-question-#{question.id}-option-0") do
-          expect(page).to have_text("0\n%")
-        end
-      end
     end
   end
 end
