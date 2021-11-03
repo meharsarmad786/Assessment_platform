@@ -15,8 +15,12 @@ class Employees::SessionsController < ApplicationController
     organisation, email = validate(params[:token])
     return if organisation.nil? || email.nil?
 
-    # Find or create an employee for the organisation
-    employee = organisation.employees.find_or_create_by!(email: email)
+    # Find or create an employee for the organisation.
+    #
+    # Strip the email of whitespace when looking up, the same as Devise
+    # does:
+    # <https://github.com/heartcombo/devise/blob/8593801130f2df94a50863b5db535c272b00efe1/lib/devise/models/authenticatable.rb#L72>
+    employee = organisation.employees.find_or_create_by!(email: email.strip)
     # Sign 'em in
     sign_in_employee employee
 
