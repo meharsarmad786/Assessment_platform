@@ -85,7 +85,10 @@ RSpec.describe OrganisationsController do
 
         it 'sends an email' do
           expect do
-            post :data_request, params: { id: organisation.id }
+            perform_enqueued_jobs do
+              post :data_request, params: { id: organisation.id }
+              expect(flash.notice).to include("We'll be in touch")
+            end
           end.to change { ActionMailer::Base.deliveries.size }.by(1)
         end
       end

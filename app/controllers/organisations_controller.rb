@@ -48,8 +48,8 @@ class OrganisationsController < ApplicationController
     SupportMailer.request_demographic_data(@organisation.id).deliver_later
 
     flash.notice = <<~MESSAGE.squish
-      Your request for the demographic data has been received. You should
-      receive a email from the GEC shortly.
+      Your request for the demographic data has been received. We'll be in
+      touch once we've got all your data ready.
     MESSAGE
     redirect_to root_path and return
   end
