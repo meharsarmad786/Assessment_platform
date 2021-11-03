@@ -26,7 +26,9 @@ Rails.application.routes.draw do
     resources :answers, only: [:create], module: 'employee_assessments'
   end
 
-  resources :organisations, only: [:edit, :update]
+  resources :organisations, only: [:edit, :update] do
+    post :data_request, on: :member
+  end
 
   resources :viewers, only: [:index] do
     post :bulk_update, on: :collection

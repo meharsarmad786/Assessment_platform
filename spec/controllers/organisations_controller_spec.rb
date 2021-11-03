@@ -7,19 +7,20 @@ RSpec.describe OrganisationsController do
   let!(:self_assessment) { FactoryBot.create :self_assessment, user: user }
   let(:reason_for_signup) { FFaker::Company.catch_phrase }
 
-  let(:params) { {
-    id: organisation.id,
-    self_assessment_id: self_assessment.id,
-    organisation: {
-      reason_for_signup: reason_for_signup
-    },
-    assessment: {
-      gender_pay_gap: 10
+  let(:params) do
+    {
+      id: organisation.id,
+      self_assessment_id: self_assessment.id,
+      organisation: {
+        reason_for_signup: reason_for_signup
+      },
+      assessment: {
+        gender_pay_gap: 10
+      }
     }
-  } }
+  end
 
   context 'editing an organisation' do
-
     context 'as a non-organisation owner' do
       before do
         sign_in user
@@ -45,4 +46,52 @@ RSpec.describe OrganisationsController do
     end
   end
 
+  context 'requesting demographic data for an organisation' do
+    context 'as a non-organisation owner' do
+      before do
+        sign_in user
+      end
+
+      it 'does not allow editing' do
+        post :data_request, params: { id: organisation.id }
+        expect(flash.alert).to include('You do not have permission to do that')
+      end
+    end
+
+    context 'as the organisation owner' do
+      before do
+        organisation.update(owner: user)
+        sign_in user
+      end
+
+      context 'with an assessment that has not been processed' do
+        it 'shows an error ' do
+          message = <<~WARN.squish
+            You can only request your demographic data if your assessment
+            has been completed.
+          WARN
+          post :data_request, params: { id: organisation.id }
+          expect(flash.alert).to eq(message)
+        end
+      end
+
+      context 'with an assessment that has been processed' do
+        before do
+          assessment.transition_to! :self_assessment_closed
+          assessment.transition_to! :employee_assessment_launched
+          assessment.transition_to! :employee_assessment_closed
+          assessment.transition_to! :employee_assessment_processed
+        end
+
+        it 'sends an email' do
+          expect do
+            perform_enqueued_jobs do
+              post :data_request, params: { id: organisation.id }
+              expect(flash.notice).to include("We'll be in touch")
+            end
+          end.to change { ActionMailer::Base.deliveries.size }.by(1)
+        end
+      end
+    end
+  end
 end

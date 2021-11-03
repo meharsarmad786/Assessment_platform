@@ -4,7 +4,7 @@ FactoryBot.define do
 
     num_of_respondents { 1000 }
 
-    gender_pay_gap  { 10 }
+    gender_pay_gap { 10 }
     female_led { true }
     equal_leadership { true }
     equal_management { true }
@@ -36,6 +36,17 @@ FactoryBot.define do
         assessment.transition_to! :self_assessment_launched
         assessment.transition_to! :self_assessment_closed
         assessment.transition_to! :employee_assessment_launched
+      end
+    end
+
+    trait :employee_assessment_processed do
+      after(:create) do |assessment, _|
+        assessment.transition_to! :setting_up
+        assessment.transition_to! :self_assessment_launched
+        assessment.transition_to! :self_assessment_closed
+        assessment.transition_to! :employee_assessment_launched
+        assessment.transition_to! :employee_assessment_closed
+        assessment.transition_to! :employee_assessment_processed
       end
     end
   end
