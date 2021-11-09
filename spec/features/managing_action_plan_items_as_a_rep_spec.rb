@@ -11,7 +11,6 @@ RSpec.feature 'When managing action plan items as a rep', type: :feature, js: tr
   let!(:recommendation) { create :recommendation, question: employee_answer.question }
 
   before do
-    Capybara.current_session.current_window.resize_to(1440, 900)
     assessment.update!(organisation: organisation)
     sign_in_and_otp organisation.owner
     complete_assessment(organisation, assessment, rep_answer, employee_answer)
@@ -22,8 +21,10 @@ RSpec.feature 'When managing action plan items as a rep', type: :feature, js: tr
     sign_in_and_otp rep
 
     visit "/assessments/#{assessment.id}/employee_results"
-    find("#expand-section-#{employee_answer.question.section.number}-question-scores").click
-    find("#expand-#{employee_answer.question.id}").click
+    find("#expand-section-#{employee_answer.question.section.number}-question-scores")
+      .scroll_to(:center)
+      .click
+    find("#expand-#{employee_answer.question.id}").scroll_to(:center).click
   end
 
   context 'creating and adding an action plan item to the list' do
@@ -69,12 +70,13 @@ RSpec.feature 'When managing action plan items as a rep', type: :feature, js: tr
       expect(page).to have_button('Added to plan', disabled: true)
 
       visit "/assessments/#{assessment.id}/employee_results"
-      find("#expand-section-#{employee_answer.question.section.number}-question-scores").click
-      find("#expand-#{employee_answer.question.id}").click
+      find("#expand-section-#{employee_answer.question.section.number}-question-scores")
+        .scroll_to(:center)
+        .click
+      find("#expand-#{employee_answer.question.id}").scroll_to(:center).click
     end
 
     it 'can be done only once' do
-      scroll_page
       expect(page).not_to have_text 'Add to plan'
       expect(page).to have_text 'Added to plan'
     end
@@ -122,7 +124,7 @@ RSpec.feature 'When managing action plan items as a rep', type: :feature, js: tr
         click_button 'Add to plan'
 
         message = page.find('input[name="action_plan_item[title]"]').native.attribute('validationMessage')
-        expect(message).to eq 'Please fill in this field.'
+        expect(message).to be
 
         fill_in 'action_plan_item[title]', with: title
         click_button 'Add to plan'
