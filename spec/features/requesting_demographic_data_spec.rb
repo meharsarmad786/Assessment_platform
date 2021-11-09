@@ -9,12 +9,11 @@ RSpec.describe 'Requesting demographic data', type: :feature, js: true do
 
   it 'can be done from the dashboard and sends the correct email' do
     visit '/'
-    Sidekiq::Testing.inline! do
+    perform_enqueued_jobs do
       click_button 'Request demographic data'
       page.accept_alert
       message = <<~MESSAGE.squish
-        Your request for the demographic data has been received. You should
-        receive a email from the GEC shortly.
+        Your request for the demographic data has been received.
       MESSAGE
       expect(page).to have_content(message)
     end

@@ -122,7 +122,7 @@ RSpec.feature 'When managing action plan items as a rep', type: :feature, js: tr
         click_button 'Add to plan'
 
         message = page.find('input[name="action_plan_item[title]"]').native.attribute('validationMessage')
-        expect(message).to eq 'Please fill out this field.'
+        expect(message).to eq 'Please fill in this field.'
 
         fill_in 'action_plan_item[title]', with: title
         click_button 'Add to plan'
