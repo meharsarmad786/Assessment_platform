@@ -139,6 +139,8 @@ group :test do
   gem 'dalli'
   # For managing session cookies in tests
   gem 'show_me_the_cookies'
+  # Get screenshots of failures
+  gem 'capybara-screenshot'
 end
 
 group :production do
