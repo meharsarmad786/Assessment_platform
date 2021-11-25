@@ -1,6 +1,12 @@
 # For all feature tests.
 # Signs in the user and then updates the `last_otp_at`.
 def sign_in_and_otp(user)
+  # Adding an extra visit to try and fix intermittent failures where
+  # the test visits /one_time_password and seems to get redirected to sign
+  # in. That suggests the sign_in helper isn't working, which might be
+  # because it's acting on the wrong Capybara session?
+  visit '/'
+
   sign_in user
   visit '/one_time_password'
   totp = ROTP::TOTP.new(user.otp_secret)

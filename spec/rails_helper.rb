@@ -12,6 +12,8 @@ require 'percy/capybara'
 require 'sidekiq/testing'
 Sidekiq::Testing.fake!
 
+require 'capybara-screenshot/rspec'
+
 Capybara.javascript_driver = :selenium_chrome_headless
 
 # Click on labels if the input is hidden; easy way of dealing with our swanky
@@ -71,6 +73,8 @@ RSpec.configure do |config|
   config.include Devise::Test::IntegrationHelpers, type: :feature
   config.include Devise::Test::IntegrationHelpers, type: :request
   config.include Devise::Test::ControllerHelpers, type: :controller
+  config.include ActiveJob::TestHelper
+  config.include WindowHelpers, type: :feature
 
   # So we can just do create() and build()
   config.include FactoryBot::Syntax::Methods

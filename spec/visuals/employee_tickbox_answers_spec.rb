@@ -39,15 +39,17 @@ RSpec.describe 'Employee tickbox answers', :js, :visual, type: :feature do
   end
 
   scenario 'Employee results with tickbox answers' do
-    # This is the link title, not the copy. The copy is identical to the
-    # self assessment widget.
-    click_link 'View full employee results'
+    resize_to 1920, 1200 do
+      # This is the link title, not the copy. The copy is identical to the
+      # self assessment widget.
+      click_link 'View full employee results'
 
-    find("#expand-section-#{question.section.number}-question-scores").click
-    expect(page).to have_text(question.title)
-    find("#expand-#{question.id}").click
-    expect(page).to have_text(question.options.first)
+      find("#expand-section-#{question.section.number}-question-scores").click
+      expect(page).to have_text(question.title)
+      find("#expand-#{question.id}").click
+      expect(page).to have_text(question.options.first)
 
-    page.percy_snapshot page, name: RSpec.current_example.description
+      page.percy_snapshot page, name: RSpec.current_example.description
+    end
   end
 end
