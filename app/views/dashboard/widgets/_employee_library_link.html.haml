@@ -1,6 +1,6 @@
 = render 'dashboard/utility/card_container', classes: 'blue' do
   %p.text-xl.lg:text-2xl.mb-5.font-bold.leading-tight.text-yellow-dark
-    Grant your employees access to the GEC Library!
+    Grant your #{pluralized_employee_name_for @organisation} access to the GEC Library!
 
   .mt-3
     .font-bold.text-black

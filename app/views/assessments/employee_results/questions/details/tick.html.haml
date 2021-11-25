@@ -6,7 +6,7 @@
           %li.cursor-pointer.p-4.flex.justify-center{ class: "w-1/3", "data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
             %a.text-center Why this is important
           %li.cursor-pointer.p-4.flex.justify-center{ class: "w-1/3", "data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
-            %a.text-center Employee comments (#{@aggregated_answers.comments.count})
+            %a.text-center #{employee_name_for(@organisation).capitalize} comments (#{@aggregated_answers.comments.count})
           %li.cursor-pointer.p-4.flex.justify-center{ class: "w-1/3", "data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
             %a.text-center Results
       .hidden{"data-tabs-target" => "panel"}

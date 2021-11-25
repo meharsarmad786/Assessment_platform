@@ -19,7 +19,7 @@
               %li.cursor-pointer.p-2.flex.justify-center{ class: "w-1/3", "data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
                 %a.text-center Why this is important
               %li.cursor-pointer.p-2.flex.justify-center{ class: "w-1/3", "data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
-                %a.text-center Employee comments (#{@aggregated_answers.comments_for(@question, @location).count})
+                %a.text-center #{employee_name_for(@organisation).capitalize} comments (#{@aggregated_answers.comments_for(@question, @location).count})
               %li.cursor-pointer.p-2.flex.justify-center{ class: "w-1/3", "data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
                 %a.text-center Demographic breakdown
           .hidden{ class: 'max-h-[490px]', "data-tabs-target" => "panel"}
@@ -42,7 +42,7 @@
               %li.cursor-pointer.p-2.flex.justify-center{ class: "w-1/2", "data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
                 %a.text-center Why this is important
               %li.cursor-pointer.p-2.flex.justify-center{ class: "w-1/2", "data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
-                %a.text-center Employee comments (#{@aggregated_answers.comments_for(@question, @location).count})
+                %a.text-center #{employee_name_for(@organisation).capitalize} comments (#{@aggregated_answers.comments_for(@question, @location).count})
           .hidden{"data-tabs-target" => "panel"}
             = render 'assessments/shared/results/why_this_is_important', question: @question
           .hidden{"data-tabs-target" => "panel"}
