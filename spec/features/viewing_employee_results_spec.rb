@@ -164,15 +164,21 @@ RSpec.describe 'Viewing employee results', type: :feature do
         it 'can view recommended resources for a question', js: true do
           expect(page).to have_content 'Your employees are finished'
           find("#expand-section-#{section_number}-question-scores").click
-          find("#expand-#{employee_answer.question.id}").click
+          el = find("#expand-#{employee_answer.question.id}")
+          page.scroll_to(el, :center)
+          el.click
           expect(page).to have_content resource_title
         end
 
         it 'can view Why this is important text block', js: true do
-          expect(page).to have_content 'Your employees are finished'
-          find("#expand-section-#{section_number}-question-scores").click
-          find("#expand-#{employee_answer.question.id}").click
-          expect(page).to have_content why_important
+          resize_to 1920, 1200 do
+            expect(page).to have_content 'Your employees are finished'
+            find("#expand-section-#{section_number}-question-scores").click
+            el = find("#expand-#{employee_answer.question.id}")
+            page.scroll_to(el, :center)
+            el.click
+            expect(page).to have_content why_important
+          end
         end
       end
 
@@ -199,15 +205,23 @@ RSpec.describe 'Viewing employee results', type: :feature do
         end
 
         it 'can view recommended resources for a question' do
-          find("#expand-section-#{section_number}-question-scores").click
-          find("#expand-#{employee_answer.question.id}").click
-          expect(page).to have_content resource_title
+          resize_to 1920, 1200 do
+            find("#expand-section-#{section_number}-question-scores").click
+            el = find("#expand-#{employee_answer.question.id}")
+            page.scroll_to(el, :center)
+            el.click
+            expect(page).to have_content resource_title
+          end
         end
 
         it 'can view Why this is important text block' do
-          find("#expand-section-#{section_number}-question-scores").click
-          find("#expand-#{employee_answer.question.id}").click
-          expect(page).to have_content why_important
+          resize_to 1920, 1200 do
+            find("#expand-section-#{section_number}-question-scores").click
+            el = find("#expand-#{employee_answer.question.id}")
+            page.scroll_to(el, :center)
+            el.click
+            expect(page).to have_content why_important
+          end
         end
       end
     end
@@ -229,7 +243,9 @@ RSpec.describe 'Viewing employee results', type: :feature do
             visit "/assessments/#{assessment.id}/employee_results"
             expect(page).to have_content 'Your employees are finished'
             find("#expand-section-#{section_number}-question-scores").click
-            find("#expand-#{employee_answer.question.id}").click
+            el = find("#expand-#{employee_answer.question.id}")
+            page.scroll_to(el, :center)
+            el.click
           end
 
           it 'can view the recommended for a question', js: true do
@@ -262,7 +278,11 @@ RSpec.describe 'Viewing employee results', type: :feature do
           it 'can only view the recommendations not the resources', js: true do
             expect(page).to have_content 'Your employees are finished'
             find("#expand-section-#{section_number}-question-scores").click
-            find("#expand-#{employee_answer.question.id}").click
+
+            el = find("#expand-#{employee_answer.question.id}")
+            page.scroll_to(el, :center)
+            el.click
+
             expect(page).to have_content recommendation_1.title
             expect(page).not_to have_content resource_title
           end
@@ -290,7 +310,9 @@ RSpec.describe 'Viewing employee results', type: :feature do
           it 'can view the recommended for a question', js: true do
             expect(page).to have_content 'Your staff are finished'
             find("#expand-section-#{section_number}-question-scores").click
-            find("#expand-#{employee_answer.question.id}").click
+            el = find("#expand-#{employee_answer.question.id}")
+            page.scroll_to(el, :center)
+            el.click
             expect(page).to have_content recommendation_1.title
             expect(page).to have_content recommendation_1.body.to_plain_text
           end
@@ -309,7 +331,9 @@ RSpec.describe 'Viewing employee results', type: :feature do
           it 'can only view the recommendations not the resources', js: true do
             expect(page).to have_content 'Your staff are finished'
             find("#expand-section-#{section_number}-question-scores").click
-            find("#expand-#{employee_answer.question.id}").click
+            el = find("#expand-#{employee_answer.question.id}")
+            page.scroll_to(el, :center)
+            el.click
             expect(page).to have_content recommendation_1.title
             expect(page).not_to have_content resource_title
           end
