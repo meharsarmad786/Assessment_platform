@@ -88,7 +88,7 @@ class Resource
   def self.categories
     data = query <<~GRAPHQL
       {
-        categories: allCategories {
+        categories: allCategories(first: "100") {
           name
           id
         }
