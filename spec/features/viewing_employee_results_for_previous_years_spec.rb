@@ -178,150 +178,151 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
     # Lots of expectations within one test to keep this file from being super
     # slow.
     it 'works', js: true do
-      page.current_window.resize_to 1_920, 4000
-      click_button assessment_2.created_at.year.to_s
-      click_link 'Year-on-year'
+      resize_to 1_920, 4000 do
+        click_button assessment_2.created_at.year.to_s
+        click_link 'Year-on-year'
 
-      expect(current_path).to eq "/assessments/#{assessment_2.id}/employee_results/comparisons"
-      expect(page).to have_css('.comparison-score-bar-area')
+        expect(current_path).to eq "/assessments/#{assessment_2.id}/employee_results/comparisons"
+        expect(page).to have_css('.comparison-score-bar-area')
 
-      # Expand section
-      find("#expand-section-#{employee_answer_2021_a.question.section.number}-question-scores").click
-      # Wait for it to load
-      expect(page).to_not have_text 'Fetching results'
+        # Expand section
+        find("#expand-section-#{employee_answer_2021_a.question.section.number}-question-scores").click
+        # Wait for it to load
+        expect(page).to_not have_text 'Fetching results'
 
-      # Shows section results side-by-side
-      within "#test-section-number-#{employee_answer_2021_a.question.section.id}-0" do
-        expect(page).to have_content(assessment_1.created_at.year)
-        # one question is 50:50, another is 100% negative, 3 answers in total
-        # so 33/67 split.
-        #
-        # Questions are from different sections, but aggregation still works
-        # (if this test passes).
-        expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-67-67')
+        # Shows section results side-by-side
+        within "#test-section-number-#{employee_answer_2021_a.question.section.id}-0" do
+          expect(page).to have_content(assessment_1.created_at.year)
+          # one question is 50:50, another is 100% negative, 3 answers in total
+          # so 33/67 split.
+          #
+          # Questions are from different sections, but aggregation still works
+          # (if this test passes).
+          expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-67-67')
+        end
+        within "#test-section-number-#{employee_answer_2021_a.question.section.id}-1" do
+          expect(page).to have_content(assessment_2.created_at.year)
+          # As above but all the questions are in the same section
+          expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-67-67')
+        end
+
+        # Check question results are shown
+        within "#test-question-#{question_2021.id}-0" do
+          expect(page).to have_content(assessment_1.created_at.year)
+          # Same as section level; only one question
+          # TODO: Maybe we need two questions to test aggregating section results
+          # works?
+          expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
+        end
+        within "#test-question-#{question_2021.id}-1" do
+          expect(page).to have_content(assessment_2.created_at.year)
+          # As above
+          expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
+        end
+
+        # Expand question.
+        find("#expand-#{question_2021.id}").click
+        # Wait for it to load (helps to avoid random failures)
+        expect(page).not_to have_text 'Loading...'
+
+        # Check Top 3 / Bottom 3 (current year)
+        # Intersex answered 50% negative in 2021, with no comparable data in 2020
+        within '.test-comparison-bar-index-0-sex-intersex' do
+          expect(page).to have_text 'No comparable data'
+        end
+        within '.test-comparison-bar-index-1-sex-intersex' do
+          expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-100-100')
+        end
+
+        # LGBQ+ answered 50:50 both years
+        within '.test-comparison-bar-index-0-sexuality-lgbq' do
+          expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
+        end
+        within '.test-comparison-bar-index-1-sexuality-lgbq' do
+          expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
+        end
+
+        # Women answered 100% negatively in 2020 and 100% positively in 2021.
+        within '.test-comparison-bar-index-0-sex-woman' do
+          expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-100-100')
+        end
+        within '.test-comparison-bar-index-1-sex-woman' do
+          expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-0-0')
+        end
+
+        ## Test Top 3 / Bottom 3 (2020)
+        click_on "Top 3 / Bottom 3 (#{assessment_1.created_at.year})"
+        # As above, but now it's in the bottom 3.
+        # Not a perfect test I guess.
+        within '.test-comparison-bar-index-0-sex-woman' do
+          expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-100-100')
+        end
+        within '.test-comparison-bar-index-1-sex-woman' do
+          expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-0-0')
+        end
+
+        # Man (as a gender) isn't in 2021.
+        within '.test-comparison-bar-index-0-gender-man' do
+          expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
+        end
+        within '.test-comparison-bar-index-1-gender-man' do
+          expect(page).to have_text 'No comparable data'
+        end
+
+        ## Test Top 3 / Bottom 3 (2021) filters
+        # This is the assessment where filtering is enabled for this question
+        click_on "Top 3 / Bottom 3 (#{assessment_2.created_at.year})"
+
+        all_filter = all('.test-filter-all', obscured: false).first
+        # Test 'All' filter is checked by default
+        expect(all_filter.checked?).to be true
+
+        # Test clicking 1 filter works
+        # Women should be displayed initially
+        expect(page).to have_css('.test-comparison-bar-index-0-sex-woman')
+        expect(page).to have_css('.test-comparison-bar-index-1-sex-woman')
+
+        # Filter by sexuality
+        sexuality_filter = all('.test-filter-sexuality', obscured: false).first
+        sexuality_filter.click
+
+        # Women should now not display
+        expect(page).not_to have_css('.test-comparison-bar-index-0-sex-woman')
+        expect(page).not_to have_css('.test-comparison-bar-index-1-sex-woman')
+
+        # LGBQ+ should be there
+        expect(page).to have_css('.test-comparison-bar-index-0-sexuality-lgbq')
+        expect(page).to have_css('.test-comparison-bar-index-1-sexuality-lgbq')
+
+        # Click All
+        find('.test-filter-all', obscured: false).click
+
+        # Expect to see Women again
+        expect(page).to have_css('.test-comparison-bar-index-0-sex-woman')
+        expect(page).to have_css('.test-comparison-bar-index-1-sex-woman')
+
+        ## Test All
+        click_on "All (#{assessment_2.created_at.year})"
+        # LGBQ+ should now surface where it was neither top nor bottom 3 for
+        # either year.
+        within '.test-comparison-bar-index-0-sexuality-lgbq' do
+          expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
+        end
+        within '.test-comparison-bar-index-1-sexuality-lgbq' do
+          expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
+        end
+
+        click_on "All (#{assessment_1.created_at.year})"
+        # Should now see stuff that's just for 2020
+        within '.test-comparison-bar-index-0-gender-man' do
+          expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
+        end
+        within '.test-comparison-bar-index-1-gender-man' do
+          expect(page).to have_text 'No comparable data'
+        end
+
+        ## Phew, we made it!
       end
-      within "#test-section-number-#{employee_answer_2021_a.question.section.id}-1" do
-        expect(page).to have_content(assessment_2.created_at.year)
-        # As above but all the questions are in the same section
-        expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-67-67')
-      end
-
-      # Check question results are shown
-      within "#test-question-#{question_2021.id}-0" do
-        expect(page).to have_content(assessment_1.created_at.year)
-        # Same as section level; only one question
-        # TODO: Maybe we need two questions to test aggregating section results
-        # works?
-        expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
-      end
-      within "#test-question-#{question_2021.id}-1" do
-        expect(page).to have_content(assessment_2.created_at.year)
-        # As above
-        expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
-      end
-
-      # Expand question.
-      find("#expand-#{question_2021.id}").click
-      # Wait for it to load (helps to avoid random failures)
-      expect(page).not_to have_text 'Loading...'
-
-      # Check Top 3 / Bottom 3 (current year)
-      # Intersex answered 50% negative in 2021, with no comparable data in 2020
-      within '.test-comparison-bar-index-0-sex-intersex' do
-        expect(page).to have_text 'No comparable data'
-      end
-      within '.test-comparison-bar-index-1-sex-intersex' do
-        expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-100-100')
-      end
-
-      # LGBQ+ answered 50:50 both years
-      within '.test-comparison-bar-index-0-sexuality-lgbq' do
-        expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
-      end
-      within '.test-comparison-bar-index-1-sexuality-lgbq' do
-        expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
-      end
-
-      # Women answered 100% negatively in 2020 and 100% positively in 2021.
-      within '.test-comparison-bar-index-0-sex-woman' do
-        expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-100-100')
-      end
-      within '.test-comparison-bar-index-1-sex-woman' do
-        expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-0-0')
-      end
-
-      ## Test Top 3 / Bottom 3 (2020)
-      click_on "Top 3 / Bottom 3 (#{assessment_1.created_at.year})"
-      # As above, but now it's in the bottom 3.
-      # Not a perfect test I guess.
-      within '.test-comparison-bar-index-0-sex-woman' do
-        expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-100-100')
-      end
-      within '.test-comparison-bar-index-1-sex-woman' do
-        expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-0-0')
-      end
-
-      # Man (as a gender) isn't in 2021.
-      within '.test-comparison-bar-index-0-gender-man' do
-        expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
-      end
-      within '.test-comparison-bar-index-1-gender-man' do
-        expect(page).to have_text 'No comparable data'
-      end
-
-      ## Test Top 3 / Bottom 3 (2021) filters
-      # This is the assessment where filtering is enabled for this question
-      click_on "Top 3 / Bottom 3 (#{assessment_2.created_at.year})"
-
-      all_filter = all('.test-filter-all', obscured: false).first
-      # Test 'All' filter is checked by default
-      expect(all_filter.checked?).to be true
-
-      # Test clicking 1 filter works
-      # Women should be displayed initially
-      expect(page).to have_css('.test-comparison-bar-index-0-sex-woman')
-      expect(page).to have_css('.test-comparison-bar-index-1-sex-woman')
-
-      # Filter by sexuality
-      sexuality_filter = all('.test-filter-sexuality', obscured: false).first
-      sexuality_filter.click
-
-      # Women should now not display
-      expect(page).not_to have_css('.test-comparison-bar-index-0-sex-woman')
-      expect(page).not_to have_css('.test-comparison-bar-index-1-sex-woman')
-
-      # LGBQ+ should be there
-      expect(page).to have_css('.test-comparison-bar-index-0-sexuality-lgbq')
-      expect(page).to have_css('.test-comparison-bar-index-1-sexuality-lgbq')
-
-      # Click All
-      find('.test-filter-all', obscured: false).click
-
-      # Expect to see Women again
-      expect(page).to have_css('.test-comparison-bar-index-0-sex-woman')
-      expect(page).to have_css('.test-comparison-bar-index-1-sex-woman')
-
-      ## Test All
-      click_on "All (#{assessment_2.created_at.year})"
-      # LGBQ+ should now surface where it was neither top nor bottom 3 for
-      # either year.
-      within '.test-comparison-bar-index-0-sexuality-lgbq' do
-        expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
-      end
-      within '.test-comparison-bar-index-1-sexuality-lgbq' do
-        expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
-      end
-
-      click_on "All (#{assessment_1.created_at.year})"
-      # Should now see stuff that's just for 2020
-      within '.test-comparison-bar-index-0-gender-man' do
-        expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
-      end
-      within '.test-comparison-bar-index-1-gender-man' do
-        expect(page).to have_text 'No comparable data'
-      end
-
-      ## Phew, we made it!
     end
 
     context 'if there is no old question' do
@@ -331,21 +332,22 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
       end
 
       it 'shows a message section & question level' do
-        page.current_window.resize_to 1_920, 1200
-        visit "/assessments/#{assessment_2.id}/employee_results/comparisons"
-        within "#test-section-number-#{question_2021.section.id}-0" do
-          expect(page).to have_content('Comparison not available.')
-          expect(page).to_not have_css('.test-colour-bar', visible: :hidden)
-        end
+        resize_to 1_920, 1200 do
+          visit "/assessments/#{assessment_2.id}/employee_results/comparisons"
+          within "#test-section-number-#{question_2021.section.id}-0" do
+            expect(page).to have_content('Comparison not available.')
+            expect(page).to_not have_css('.test-colour-bar', visible: :hidden)
+          end
 
-        # Check that the expanded results match
-        find("#expand-section-#{question_2021.section.number}-question-scores").click
-        # Wait for it to load
-        expect(page).to_not have_text 'Fetching results'
-        within "#test-question-#{question_2021.id}-0" do
-          expect(page).to have_content(assessment_1.created_at.year)
-          expect(page).to have_content('Comparison not available.')
-          expect(page).to_not have_css('.test-colour-bar', visible: :hidden)
+          # Check that the expanded results match
+          find("#expand-section-#{question_2021.section.number}-question-scores").click
+          # Wait for it to load
+          expect(page).to_not have_text 'Fetching results'
+          within "#test-question-#{question_2021.id}-0" do
+            expect(page).to have_content(assessment_1.created_at.year)
+            expect(page).to have_content('Comparison not available.')
+            expect(page).to_not have_css('.test-colour-bar', visible: :hidden)
+          end
         end
       end
     end

@@ -56,26 +56,27 @@ RSpec.describe 'Employee results', :js, :visual, type: :feature do
   end
 
   scenario 'is visually consistent' do
-    page.current_window.resize_to 1_920, 4000
-    expect(page).to have_content 'Here are your employee results'
-    # Wait for the section bar to load
-    expect(page).to have_css '.test-colour-bar', visible: false
-    page.percy_snapshot page, name: 'A closed assessment dashboard'
+    resize_to 1_920, 4000 do
+      expect(page).to have_content 'Here are your employee results'
+      # Wait for the section bar to load
+      expect(page).to have_css '.test-colour-bar', visible: false
+      page.percy_snapshot page, name: 'A closed assessment dashboard'
 
-    # This is the link title, not the copy. The copy is identical to the
-    # self assessment widget.
-    click_link 'View full employee results'
-    find("#expand-section-#{employee_answer.question.section.number}-question-scores").click
-    expect(page).to_not have_text 'Fetching results...'
-    find("#expand-#{employee_answer.question.id}").click
-    expect(page).to have_text 'Employee comments'
+      # This is the link title, not the copy. The copy is identical to the
+      # self assessment widget.
+      click_link 'View full employee results'
+      find("#expand-section-#{employee_answer.question.section.number}-question-scores").click
+      expect(page).to_not have_text 'Fetching results...'
+      find("#expand-#{employee_answer.question.id}").click
+      expect(page).to have_text 'Employee comments'
 
-    page.percy_snapshot page, name: 'Viewing employee results with expanded sections'
+      page.percy_snapshot page, name: 'Viewing employee results with expanded sections'
 
-    find('.text-center', text: 'Employee comments (1)').click
-    page.percy_snapshot page, name: 'Viewing comments on question results'
+      find('.text-center', text: 'Employee comments (1)').click
+      page.percy_snapshot page, name: 'Viewing comments on question results'
 
-    find('.text-center', text: 'Why this is important').click
-    page.percy_snapshot page, name: 'Viewing why this question is important'
+      find('.text-center', text: 'Why this is important').click
+      page.percy_snapshot page, name: 'Viewing why this question is important'
+    end
   end
 end

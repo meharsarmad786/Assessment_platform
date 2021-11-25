@@ -202,30 +202,31 @@ RSpec.describe 'Signing in with a library magic link' do
       # See `User#last_otp_was_at_sign_in?`
       context 'but signed out more than 30 seconds ago', js: true do
         before do
-          Capybara.current_session.current_window.resize_to(1440, 900)
           user.update!(last_otp_at: 31.second.ago)
         end
 
         it 'redirect to login, then OTP, then Dashboard, then Library' do
-          visit new_library_magic_link_path(organisation)
-          fill_in 'email', with: email
-          click_button 'Send me a link'
-          # Redirects them to the main login page
-          expect(page).to have_text('Please sign in with your email and password.')
-          fill_in 'user_email', with: user.email
-          fill_in 'user_password', with: user.password
-          click_button 'Sign in'
-          # Redirects them to the OTP signin page
-          totp = ROTP::TOTP.new(user.otp_secret)
-          otp = totp.now
-          fill_in 'otp_attempt', with: otp
-          click_button 'Verify'
-          click_link 'GEC Library'
-          # Link opens new window
-          page.switch_to_window(page.windows[1])
-          # Library page
-          expect(current_path).to eq resources_path
-          expect(page).to have_text('TEST Category-1 Dashboard - Business resource')
+          resize_to 1440, 900 do
+            visit new_library_magic_link_path(organisation)
+            fill_in 'email', with: email
+            click_button 'Send me a link'
+            # Redirects them to the main login page
+            expect(page).to have_text('Please sign in with your email and password.')
+            fill_in 'user_email', with: user.email
+            fill_in 'user_password', with: user.password
+            click_button 'Sign in'
+            # Redirects them to the OTP signin page
+            totp = ROTP::TOTP.new(user.otp_secret)
+            otp = totp.now
+            fill_in 'otp_attempt', with: otp
+            click_button 'Verify'
+            click_link 'GEC Library'
+            # Link opens new window
+            page.switch_to_window(page.windows[1])
+            # Library page
+            expect(current_path).to eq resources_path
+            expect(page).to have_text('TEST Category-1 Dashboard - Business resource')
+          end
         end
       end
     end
