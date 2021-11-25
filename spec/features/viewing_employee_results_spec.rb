@@ -120,7 +120,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
       it 'the dashboard shows the employee results summary widget' do
         expect(page).to have_content 'Here are your Employee results'
-        expect(page).to have_content 'Your employee assessment results are ready to view.'
+        expect(page).to have_content 'Your Employee Assessment results are ready to view.'
       end
 
       it 'the dashboard colour bars match the results page', js: true do
