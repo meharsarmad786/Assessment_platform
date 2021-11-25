@@ -17,14 +17,17 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
   let!(:recommendation) { create :recommendation, question: employee_answer.question }
 
   before do
-    Capybara.current_session.current_window.resize_to(1440, 900)
     assessment.update!(organisation: organisation)
     sign_in_and_otp organisation.owner
     complete_assessment(organisation, assessment, rep_answer, employee_answer)
 
     visit "/assessments/#{assessment.id}/employee_results"
-    find("#expand-section-#{employee_answer.question.section.number}-question-scores").click
-    find("#expand-#{employee_answer.question.id}").click
+    el = find("#expand-section-#{employee_answer.question.section.number}-question-scores")
+    page.scroll_to(el, :center)
+    el.click
+    el = find("#expand-#{employee_answer.question.id}")
+    page.scroll_to(el, :center)
+    el.click
   end
 
   context 'creating and adding an action plan item to the list' do
@@ -47,6 +50,7 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
       expect(page).to have_button('Added to plan', disabled: true)
 
       # Visit the Action Plan page
+      click_link 'Open menu'
       click_link 'Action Plan'
       find('.summary-arrow').click
 
@@ -70,12 +74,15 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
       expect(page).to have_button('Added to plan', disabled: true)
 
       visit "/assessments/#{assessment.id}/employee_results"
-      find("#expand-section-#{employee_answer.question.section.number}-question-scores").click
-      find("#expand-#{employee_answer.question.id}").click
+      find("#expand-section-#{employee_answer.question.section.number}-question-scores")
+        .scroll_to(:center)
+        .click
+      el = find("#expand-#{employee_answer.question.id}")
+      page.scroll_to(el, :center)
+      el.click
     end
 
     it 'can be done only once' do
-      scroll_page
       expect(page).not_to have_text 'Add to plan'
       expect(page).to have_text 'Added to plan'
     end
@@ -84,6 +91,7 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
   context 'on the action plan page', js: true do
     let(:title) { 'Custom Title' }
     before do
+      click_link 'Open menu'
       click_link 'Action Plan'
     end
 
@@ -123,7 +131,7 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
         click_button 'Add to plan'
 
         message = page.find('input[name="action_plan_item[title]"]').native.attribute('validationMessage')
-        expect(message).to eq 'Please fill out this field.'
+        expect(message).to be
 
         fill_in 'action_plan_item[title]', with: title
         click_button 'Add to plan'
@@ -146,6 +154,7 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
     end
 
     before do
+      click_link 'Open menu'
       click_link 'Action Plan'
     end
 
@@ -167,7 +176,8 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
         expect(page).to have_button('Item updated', disabled: true)
       end
       expect(page).to have_content 'New title'
-      expect(page).to have_content 'Notes!'
+      first("[title='Expand action plan item']").click
+      expect(page).to have_content('Notes!')
       expect(page).to_not have_content 'Low'
       expect(page).to have_content 'High'
       expect(page).to_not have_content old_due_date.strftime('%d %b %y')
@@ -297,6 +307,7 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
     end
 
     before do
+      click_link 'Open menu'
       click_link 'Action Plan'
     end
 
@@ -317,6 +328,7 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
         expect(page).to have_button('Item updated', disabled: true)
       end
       expect(page).to have_content 'New title'
+      first("[title='Expand action plan item']").click
       expect(page).to have_content 'Notes!'
       expect(page).to_not have_content 'Low'
       expect(page).to have_content 'High'

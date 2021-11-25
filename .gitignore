@@ -56,3 +56,6 @@ dump.rdb
 
 # Lauras mac is weird
 /.tool-versions
+
+# Don't track rspec failure file
+spec/examples.txt

@@ -12,6 +12,8 @@ require 'percy/capybara'
 require 'sidekiq/testing'
 Sidekiq::Testing.fake!
 
+require 'capybara-screenshot/rspec'
+
 Capybara.javascript_driver = :selenium_chrome_headless
 
 # Click on labels if the input is hidden; easy way of dealing with our swanky
