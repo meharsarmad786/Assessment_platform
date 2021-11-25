@@ -57,7 +57,7 @@ RSpec.describe 'Employee results', :js, :visual, type: :feature do
 
   scenario 'is visually consistent' do
     resize_to 1_920, 4000 do
-      expect(page).to have_content 'Here are your employee results'
+      expect(page).to have_content 'Here are your Employee results'
       # Wait for the section bar to load
       expect(page).to have_css '.test-colour-bar', visible: false
       page.percy_snapshot page, name: 'A closed assessment dashboard'
