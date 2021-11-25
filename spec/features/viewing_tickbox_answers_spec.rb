@@ -34,7 +34,9 @@ RSpec.describe 'Viewing tickbox answers', js: true do
     close_assessment!
     visit "/assessments/#{assessment.id}/employee_results"
     find("#expand-section-#{question.section.number}-question-scores").click
-    find("#expand-#{question.id}").click
+    el = find("#expand-#{question.id}")
+    page.scroll_to(el, :center)
+    el.click
 
     question.options.each do |option|
       expect(page).to have_text(option)
@@ -52,7 +54,9 @@ RSpec.describe 'Viewing tickbox answers', js: true do
       close_assessment!
       visit "/assessments/#{assessment.id}/employee_results"
       find("#expand-section-#{question.section.number}-question-scores").click
-      find("#expand-#{question.id}").click
+      el = find("#expand-#{question.id}")
+      page.scroll_to(el, :center)
+      el.click
     end
 
     it 'result section displays that comment' do
@@ -82,7 +86,9 @@ RSpec.describe 'Viewing tickbox answers', js: true do
       click_link 'View full employee results'
 
       find("#expand-section-#{question.section.number}-question-scores").click
-      find("#expand-#{question.id}").click
+      el = find("#expand-#{question.id}")
+      page.scroll_to(el, :center)
+      el.click
 
       within("#test-question-#{question.id}-option-0") do
         expect(page).to have_text("50\n%")
