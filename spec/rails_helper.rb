@@ -74,6 +74,7 @@ RSpec.configure do |config|
   config.include Devise::Test::IntegrationHelpers, type: :request
   config.include Devise::Test::ControllerHelpers, type: :controller
   config.include ActiveJob::TestHelper
+  config.include WindowHelpers, type: :feature
 
   # So we can just do create() and build()
   config.include FactoryBot::Syntax::Methods

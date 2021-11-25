@@ -84,12 +84,12 @@ RSpec.describe 'Viewing employee results', type: :feature do
       find("#expand-section-#{employee_answer2.question.section.number}-question-scores").click
 
       # Give the page more height; the second section might be off screen
-      page.current_window.resize_to 1_920, 1200
-
-      expect(page).to have_content employee_answer.question.title
-      expect(page).to have_content employee_answer.question.section.title
-      expect(page).to have_content employee_answer2.question.title
-      expect(page).to have_content employee_answer2.question.section.title
+      resize_to 1_920, 1_200 do
+        expect(page).to have_content employee_answer.question.title
+        expect(page).to have_content employee_answer.question.section.title
+        expect(page).to have_content employee_answer2.question.title
+        expect(page).to have_content employee_answer2.question.section.title
+      end
     end
 
     context 'if something goes wrong when closing the assessment' do
@@ -789,104 +789,108 @@ RSpec.describe 'Viewing employee results', type: :feature do
     end
 
     it 'should display top 3 and bottom 3 demographics for a question', js: true do
-      page.current_window.resize_to 1_920, 4000
-      find("#expand-section-#{question.section.number}-question-scores").click
-      find("#expand-#{question.id}").click
+      resize_to 1920, 4000 do
+        find("#expand-section-#{question.section.number}-question-scores").click
+        find("#expand-#{question.id}").click
 
-      expect(page).to have_text('Demographic breakdown')
-      expect(page).to have_text('Groups who responded most negatively:')
-      expect(page).to have_text('Groups who responded most positively:')
-      # I've also picked a group, here, to try and cover that too.
-      expect(page).to have_css('.test-top-3-label', text: 'Parents, guardians and carers')
-      expect(page).to have_css('.test-top-3-label', text: 'Women')
+        expect(page).to have_text('Demographic breakdown')
+        expect(page).to have_text('Groups who responded most negatively:')
+        expect(page).to have_text('Groups who responded most positively:')
+        # I've also picked a group, here, to try and cover that too.
+        expect(page).to have_css('.test-top-3-label', text: 'Parents, guardians and carers')
+        expect(page).to have_css('.test-top-3-label', text: 'Women')
 
-      expect(page).to have_css('.test-bottom-3-label', text: 'Men')
+        expect(page).to have_css('.test-bottom-3-label', text: 'Men')
+      end
     end
 
     it 'should display all demographics for a question', js: true do
-      page.current_window.resize_to 1_920, 4000
-      find("#expand-section-#{question.section.number}-question-scores").click
-      find("#expand-#{question.id}").click
+      resize_to 1920, 4000 do
+        find("#expand-section-#{question.section.number}-question-scores").click
+        find("#expand-#{question.id}").click
 
-      expect(page).to have_text('All demographics')
-      find('.test-all-demographics-tab-link').click
+        expect(page).to have_text('All demographics')
+        find('.test-all-demographics-tab-link').click
 
-      expect(page).to have_css('.test-all-demographics-label', text: 'Parents, guardians and carers')
+        expect(page).to have_css('.test-all-demographics-label', text: 'Parents, guardians and carers')
+      end
     end
 
     it 'renders all demographics in top 3 / bottom 3 by default', js: true do
-      page.current_window.resize_to 1_920, 4000
-      find("#expand-section-#{question.section.number}-question-scores").click
-      find("#expand-#{question.id}").click
+      resize_to 1920, 4000 do
+        find("#expand-section-#{question.section.number}-question-scores").click
+        find("#expand-#{question.id}").click
 
-      # Wait for it to load
-      expect(page).not_to have_text 'Loading...'
-      # There are multiple on the page hidden, find the one that is not obscured
-      all = all('.test-filter-all', obscured: false).first
+        # Wait for it to load
+        expect(page).not_to have_text 'Loading...'
+        # There are multiple on the page hidden, find the one that is not obscured
+        all = all('.test-filter-all', obscured: false).first
 
-      expect(all.checked?).to be true
+        expect(all.checked?).to be true
+      end
     end
 
     it 'can filter by demographic', js: true do
-      page.current_window.resize_to 1_920, 4000
-      find("#expand-section-#{question.section.number}-question-scores").click
-      find("#expand-#{question.id}").click
+      resize_to 1920, 4000 do
+        find("#expand-section-#{question.section.number}-question-scores").click
+        find("#expand-#{question.id}").click
 
-      # Wait for it to load
-      expect(page).not_to have_text 'Loading...'
+        # Wait for it to load
+        expect(page).not_to have_text 'Loading...'
 
-      # Expect to see men strongly disagree
-      expect(page).to have_css('.test-bottom-3-label', text: 'Men')
-      # There are multiple on the page hidden, find the one that is not obscured
-      filter = all('.test-filter-sexuality', obscured: false).first
+        # Expect to see men strongly disagree
+        expect(page).to have_css('.test-bottom-3-label', text: 'Men')
+        # There are multiple on the page hidden, find the one that is not obscured
+        filter = all('.test-filter-sexuality', obscured: false).first
 
-      filter.click
-      # page should have transitioned to all demographics as there are less than 6
-      expect(page).to have_css('.test-all-demographics-label', text: 'Heterosexual')
-      expect(page).not_to have_css('.test-bottom-3-label', text: 'Men')
+        filter.click
+        # page should have transitioned to all demographics as there are less than 6
+        expect(page).to have_css('.test-all-demographics-label', text: 'Heterosexual')
+        expect(page).not_to have_css('.test-bottom-3-label', text: 'Men')
 
-      # Click All filter
-      find('.test-filter-all', obscured: false).click
+        # Click All filter
+        find('.test-filter-all', obscured: false).click
 
-      # Expect to see men again, page should have transitioned back to top 3 bottom 3
-      expect(page).to have_css('.test-bottom-3-label', text: 'Men')
+        # Expect to see men again, page should have transitioned back to top 3 bottom 3
+        expect(page).to have_css('.test-bottom-3-label', text: 'Men')
+      end
     end
 
     it 'does not show results below the minimum granularity after filtering by demographics', js: true do
       Rails.configuration.minimum_granularity = 4
-      page.current_window.resize_to 1_920, 4000
+      resize_to 1920, 4000 do
+        find("#expand-section-#{question.section.number}-question-scores").click
+        find("#expand-#{question.id}").click
 
-      find("#expand-section-#{question.section.number}-question-scores").click
-      find("#expand-#{question.id}").click
+        # Wait for it to load
+        expect(page).not_to have_text 'Loading...'
 
-      # Wait for it to load
-      expect(page).not_to have_text 'Loading...'
-
-      # There are multiple on the page hidden, find the one that is not obscured
-      filter = all('.test-filter-sexuality', obscured: false).first
-      filter.click
-      # should be 3 happy LGBQ+s and 4 unhappy Heterosexuals! expect LGBQ+ to be hidden
-      expect(page).not_to have_css('.test-top-3-label', text: 'LGBQ+')
-      expect(page).to have_css('.test-all-demographics-label', text: 'Heterosexual')
+        # There are multiple on the page hidden, find the one that is not obscured
+        filter = all('.test-filter-sexuality', obscured: false).first
+        filter.click
+        # should be 3 happy LGBQ+s and 4 unhappy Heterosexuals! expect LGBQ+ to be hidden
+        expect(page).not_to have_css('.test-top-3-label', text: 'LGBQ+')
+        expect(page).to have_css('.test-all-demographics-label', text: 'Heterosexual')
+      end
     end
 
     it 'shows a message if there is no data above the minimum granularity', js: true do
       Rails.configuration.minimum_granularity = 6
-      page.current_window.resize_to 1_920, 4000
+      resize_to 1920, 4000 do
+        find("#expand-section-#{question.section.number}-question-scores").click
+        find("#expand-#{question.id}").click
 
-      find("#expand-section-#{question.section.number}-question-scores").click
-      find("#expand-#{question.id}").click
+        # Wait for it to load
+        expect(page).not_to have_text 'Loading...'
 
-      # Wait for it to load
-      expect(page).not_to have_text 'Loading...'
-
-      # There are multiple on the page hidden, find the one that is not obscured
-      filter = all('.test-filter-sexuality', obscured: false).first
-      filter.click
-      # should be 3 happy LGBQ+s and 4 unhappy Heterosexuals! expect LGBQ+ to not be hidden
-      expect(page).not_to have_css('.test-top-3-label', text: 'LGBQ+')
-      expect(page).not_to have_css('.test-bottom-3-label', text: 'Heterosexual')
-      expect(page).to have_text('Demographic groups representing fewer than 6 employees/staff cannot be displayed, as to protect their anonymity.')
+        # There are multiple on the page hidden, find the one that is not obscured
+        filter = all('.test-filter-sexuality', obscured: false).first
+        filter.click
+        # should be 3 happy LGBQ+s and 4 unhappy Heterosexuals! expect LGBQ+ to not be hidden
+        expect(page).not_to have_css('.test-top-3-label', text: 'LGBQ+')
+        expect(page).not_to have_css('.test-bottom-3-label', text: 'Heterosexual')
+        expect(page).to have_text('Demographic groups representing fewer than 6 employees/staff cannot be displayed, as to protect their anonymity.')
+      end
     end
   end
 end
