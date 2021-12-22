@@ -245,7 +245,7 @@ RSpec.describe 'Signup', type: :feature do
         end
 
         it 'accepts payment through stripe Checkout portal' do
-          expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{Rails.configuration.fixed_school_price / 100}", wait: 15)
+          expect(page).to have_css('#ProductSummary-totalAmount', text: '£250', wait: 15)
           expect(page).to have_content(email)
           mock_stripe_checkout
           expect(page).to have_content('Thank you for your payment', wait: 15)

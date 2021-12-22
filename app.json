@@ -18,10 +18,6 @@
       "description": "This is the minimum number of respondents allowed after filtering the results.",
       "required": false
     },
-    "FIXED_SCHOOL_PRICE": {
-      "description": "This is the fixed cost of an assessment for a school.",
-      "required": true
-    },
     "ROLLBAR_ENV": {
       "description": "Environment for this app reported to Rollbar. HEROKU_APP_NAME takes precedence, and if blank defaults to Rails.env",
       "required": false
@@ -70,7 +66,6 @@
       "env": {
         "BALROG": "true",
         "MINIMUM_GRANULARITY": 0,
-        "FIXED_SCHOOL_PRICE": 15000,
         "STRIPE_TAX_RATE_ID": "txr_1HPmQvCTMoBp3yHRYg0sMPqo"
       },
       "scripts": {

@@ -1,4 +1,4 @@
-require "active_support/core_ext/integer/time"
+require 'active_support/core_ext/integer/time'
 
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
@@ -53,13 +53,13 @@ Rails.application.configure do
   config.log_level = :debug
 
   # Prepend all log lines with the following tags.
-  config.log_tags = [ :request_id ]
+  config.log_tags = [:request_id]
 
   # Use a different cache store in production.
-  if ENV["DISABLE_CACHING"]
-    config.cache_store = :null_store
+  config.cache_store = if ENV['DISABLE_CACHING']
+    :null_store
   else
-    config.cache_store = :memory_store
+    :memory_store
   end
 
   # Use a real queuing backend for Active Job (and separate queues per environment).
@@ -73,12 +73,12 @@ Rails.application.configure do
   # config.action_mailer.raise_delivery_errors = false
 
   config.action_mailer.delivery_method = :postmark
-  config.action_mailer.postmark_settings = { api_token: ENV["POSTMARK_API_KEY"] }
+  config.action_mailer.postmark_settings = { api_token: ENV['POSTMARK_API_KEY'] }
 
-  default_url_host = if ENV["HEROKU_APP_NAME"]
-    "#{ENV['HEROKU_APP_NAME']}.herokuapp.com"
+  default_url_host = if ENV['HEROKU_APP_NAME']
+    "#{ENV["HEROKU_APP_NAME"]}.herokuapp.com"
   else
-    ENV["DEFAULT_URL_HOST"]
+    ENV['DEFAULT_URL_HOST']
   end
 
   config.action_mailer.default_url_options = { host: default_url_host }
@@ -103,7 +103,7 @@ Rails.application.configure do
   # require "syslog/logger"
   # config.logger = ActiveSupport::TaggedLogging.new(Syslog::Logger.new 'app-name')
 
-  if ENV["RAILS_LOG_TO_STDOUT"].present?
+  if ENV['RAILS_LOG_TO_STDOUT'].present?
     logger           = ActiveSupport::Logger.new(STDOUT)
     logger.formatter = config.log_formatter
     config.logger    = ActiveSupport::TaggedLogging.new(logger)
@@ -134,11 +134,7 @@ Rails.application.configure do
   # config.active_record.database_resolver_context = ActiveRecord::Middleware::DatabaseSelector::Resolver::Session
 
   # Set the minimum number of respondents allowed after filtering the results.
-  config.minimum_granularity = (ENV["MINIMUM_GRANULARITY"].presence || 6).to_i
-
-  # Set the fixed cost of an assessment for a school.
-  # Defaults to £150 in pence.
-  config.fixed_school_price = (ENV["FIXED_SCHOOL_PRICE"].presence || 15000).to_i
+  config.minimum_granularity = (ENV['MINIMUM_GRANULARITY'].presence || 6).to_i
 
   # In production environments, you can use production Stripe keys by
   # setting an environment variable (to 'live')
