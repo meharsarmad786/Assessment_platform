@@ -1,4 +1,4 @@
-require "active_support/core_ext/integer/time"
+require 'active_support/core_ext/integer/time'
 
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
@@ -77,12 +77,8 @@ Rails.application.configure do
   # config.action_cable.disable_request_forgery_protection = true
 
   # Set the minimum number of respondents allowed after filtering the results.
-  config.minimum_granularity = (ENV["MINIMUM_GRANULARITY"].presence || 0).to_i
-
-  # Set the fixed cost of an assessment for a school.
-  # Defaults to £150 in pence.
-  config.fixed_school_price = (ENV["FIXED_SCHOOL_PRICE"].presence || 15000).to_i
+  config.minimum_granularity = (ENV['MINIMUM_GRANULARITY'].presence || 0).to_i
 
   # Usually an environment variable
-  config.stripe_tax_rate_id = "txr_1HPmQvCTMoBp3yHRYg0sMPqo"
+  config.stripe_tax_rate_id = 'txr_1HPmQvCTMoBp3yHRYg0sMPqo'
 end

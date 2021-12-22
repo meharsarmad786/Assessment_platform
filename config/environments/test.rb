@@ -1,4 +1,4 @@
-require "active_support/core_ext/integer/time"
+require 'active_support/core_ext/integer/time'
 
 # The test environment is used exclusively to run your application's
 # test suite. You never need to work with it otherwise. Remember that
@@ -26,15 +26,15 @@ Rails.application.configure do
   config.consider_all_requests_local       = true
   config.action_controller.perform_caching = false
   config.cache_store = :mem_cache_store,
-    ["#{Rails.application.credentials[:test_cache][:host]}:#{Rails.application.credentials[:test_cache][:port]}"],
-    {
-      username: Rails.application.credentials[:test_cache][:username],
-      password: Rails.application.credentials[:test_cache][:password],
-      failover: true,
-      socket_timeout: 1.5,
-      socket_failure_delay: 0.2,
-      down_retry_delay: 60
-    }
+                       ["#{Rails.application.credentials[:test_cache][:host]}:#{Rails.application.credentials[:test_cache][:port]}"],
+                       {
+                         username: Rails.application.credentials[:test_cache][:username],
+                         password: Rails.application.credentials[:test_cache][:password],
+                         failover: true,
+                         socket_timeout: 1.5,
+                         socket_failure_delay: 0.2,
+                         down_retry_delay: 60
+                       }
 
   # Raise exceptions instead of rendering exception templates.
   config.action_dispatch.show_exceptions = false
@@ -70,11 +70,7 @@ Rails.application.configure do
   # config.action_view.annotate_rendered_view_with_filenames = true
 
   # Set the minimum number of respondents allowed after filtering the results.
-  config.minimum_granularity = (ENV["MINIMUM_GRANULARITY"].presence || 0).to_i
-
-  # Set the fixed cost of an assessment for a school.
-  # Defaults to £150 in pence.
-  config.fixed_school_price = (ENV["FIXED_SCHOOL_PRICE"].presence || 15000).to_i
+  config.minimum_granularity = (ENV['MINIMUM_GRANULARITY'].presence || 0).to_i
 
   config.stripe_environment = :test
 end
