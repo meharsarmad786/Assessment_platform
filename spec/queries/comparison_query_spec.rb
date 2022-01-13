@@ -74,8 +74,8 @@ RSpec.describe ComparisonQuery, type: :model do
     comparisons = ComparisonQuery.for(organisation, filters)
 
     expect(comparisons.length).to eq(2)
-    expect(comparisons.first.assessment.created_at.year).to eq(2020)
-    expect(comparisons.last.assessment.created_at.year).to eq(2021)
+    expect(comparisons.first.assessment.created_at.year).to eq(2021)
+    expect(comparisons.last.assessment.created_at.year).to eq(2022)
   end
 
   it 'should create comparisons ordered by assessment year' do
