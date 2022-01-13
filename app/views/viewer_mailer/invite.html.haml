@@ -2,14 +2,14 @@
   Hi #{@email}
 
 %p
-  You've been invited to view the Gender Equality Assessment results for
+  You've been invited to view the GEC Assessment results for
   #{@organisation.name}.
-  
+
 %p
   - if @token
     = link_to 'Follow this link to accept your invitation.', accept_user_invitation_url(invitation_token: @token)
   - else
     = link_to 'Sign in to the GEC to view results.', new_user_session_url
-    
+
 %p
   From Team GEC
