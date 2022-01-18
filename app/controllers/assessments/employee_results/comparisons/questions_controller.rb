@@ -25,6 +25,7 @@ module Assessments
                 FROM action_plan_items
                 WHERE organisation_id = #{@organisation.id}
                 AND recommendation_id = recommendations.id
+                LIMIT 1
               ) AS on_action_plan
             SQL
             .limit(3)

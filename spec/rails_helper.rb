@@ -79,6 +79,9 @@ RSpec.configure do |config|
   # So we can just do create() and build()
   config.include FactoryBot::Syntax::Methods
 
+  # Include these TimeHelpers
+  config.include ActiveSupport::Testing::TimeHelpers
+
   config.before(:each, :visual) do
     # Visual tests should use an identical FFaker seed so that they are always
     # visually identical.
