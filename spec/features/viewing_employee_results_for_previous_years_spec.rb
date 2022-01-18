@@ -1,6 +1,15 @@
 require 'rails_helper'
 
 RSpec.describe 'Viewing employee results', type: :feature, js: true do
+  # These tests require the year to be 2020.
+  before do
+    travel_to Time.local(2020)
+  end
+
+  after do
+    travel_back
+  end
+
   let!(:year_old_section_title) { 'Section from a year ago' }
   let!(:current_section_title) { 'Section from this year' }
 
