@@ -20,9 +20,9 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
   end
 
   it 'creates an AggregatedAnswer' do
-    expect{
+    expect {
       subject.perform(assessment.id)
-    }.to change{
+    }.to change {
       AggregatedAnswer.count
     }.from(0).to(1)
   end
@@ -36,9 +36,9 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
   end
 
   it "transitions the assessment's state to employee_assessment_processed" do
-    expect{
+    expect {
       subject.perform(assessment.id)
-    }.to change{
+    }.to change {
       Assessment.find(assessment.id).current_state.to_sym
     }.from(:employee_assessment_closed).to(:employee_assessment_processed)
   end
@@ -52,9 +52,9 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
     end
 
     it 'creates multiple AggregatedAnswers' do
-      expect{
+      expect {
         subject.perform(assessment.id)
-      }.to change{
+      }.to change {
         AggregatedAnswer.count
       }.from(0).to(2)
     end
@@ -68,9 +68,9 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
       end
 
       it 'should only make one AggregatedAnswer' do
-        expect{
+        expect {
           subject.perform(assessment.id)
-        }.to change{
+        }.to change {
           AggregatedAnswer.count
         }.from(0).to(1)
       end
@@ -91,15 +91,15 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
       end
 
       it 'does not create any AggregatedAnswers' do
-        expect{ subject.perform(assessment.id) }
+        expect { subject.perform(assessment.id) }
           .to raise_exception(Statesman::TransitionFailedError)
-          .and avoid_changing{ AggregatedAnswer.count }
+          .and avoid_changing { AggregatedAnswer.count }
       end
 
       it "does not transition the assessment's state" do
-        expect{ subject.perform(assessment.id)}
+        expect { subject.perform(assessment.id) }
           .to raise_exception(Statesman::TransitionFailedError)
-          .and avoid_changing{
+          .and avoid_changing {
             Assessment.find(assessment.id).current_state.to_sym
           }
       end
@@ -107,7 +107,7 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
   end
 
   context "calculates an assessment's mark" do
-    context "if all answers are positive for one question" do
+    context 'if all answers are positive for one question' do
       let!(:answer2) { create(:answer, :likert, question: answer.question) }
       let!(:answer3) { create(:answer, :reverse_likert) }
 
@@ -118,16 +118,16 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
         answer2.submission.update!(assessment: assessment, submitted_at: Time.now)
       end
 
-      it "the assessment has a mark of 100" do
-        expect{
+      it 'the assessment has a mark of 100' do
+        expect {
           subject.perform(assessment.id)
-        }.to change{
+        }.to change {
           assessment.reload.mark
         }.from(nil).to(100)
       end
     end
 
-    context "if only 50% of the answers are positive for one question" do
+    context 'if only 50% of the answers are positive for one question' do
       # The threshold for a positive question is 60%
       let!(:answer2) { create(:answer, :likert, question: answer.question) }
       before do
@@ -136,16 +136,16 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
         answer2.submission.update!(assessment: assessment, submitted_at: Time.now)
       end
 
-      it "the assessment has a mark of 0" do
-        expect{
+      it 'the assessment has a mark of 0' do
+        expect {
           subject.perform(assessment.id)
-        }.to change{
+        }.to change {
           assessment.reload.mark
         }.from(nil).to(0)
       end
     end
 
-    context "if answers for one question are entirely positive but entirely negative for another question" do
+    context 'if answers for one question are entirely positive but entirely negative for another question' do
       let!(:answer2) { create(:answer, :likert) }
       before do
         answer.answer_value.update!(chosen_option: :strongly_agree)
@@ -154,16 +154,16 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
         answer2.submission.update!(assessment: assessment, submitted_at: Time.now)
       end
 
-      it "the assessment has a mark of 50" do
-        expect{
+      it 'the assessment has a mark of 50' do
+        expect {
           subject.perform(assessment.id)
-        }.to change{
+        }.to change {
           assessment.reload.mark
         }.from(nil).to(50)
       end
     end
 
-    context "if answers for two questions are >60% positive but entirely negative for another question" do
+    context 'if answers for two questions are >60% positive but entirely negative for another question' do
       # The threshold for a positive question is 60%
       let!(:answer2) { create(:answer, :likert, question: answer.question) }
       let!(:answer3) { create(:answer, :likert, question: answer.question) }
@@ -191,16 +191,16 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
         answer7.submission.update!(assessment: assessment, submitted_at: Time.now)
       end
 
-      it "the assessment has a mark of 67" do
-        expect{
+      it 'the assessment has a mark of 67' do
+        expect {
           subject.perform(assessment.id)
-        }.to change{
+        }.to change {
           assessment.reload.mark
         }.from(nil).to(67)
       end
     end
 
-    context "if answers for two questions are <60% positive but entirely postive for another question" do
+    context 'if answers for two questions are <60% positive but entirely postive for another question' do
       # The threshold for a positive question is 60%
       let!(:answer2) { create(:answer, :likert, question: answer.question) }
       let!(:answer3) { create(:answer, :likert, question: answer.question) }
@@ -220,32 +220,53 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
         answer7.submission.update!(assessment: assessment, submitted_at: Time.now)
       end
 
-      it "the assessment has a mark of 33" do
-        expect{
+      it 'the assessment has a mark of 33' do
+        expect {
           subject.perform(assessment.id)
-        }.to change{
+        }.to change {
           assessment.reload.mark
         }.from(nil).to(33)
       end
     end
 
+    # Handling a regression where we weren't counting likert + na answers
+    # properly at all; it was just luck if some likert_values joined up to the
+    # question. This test failed before the fix; there would be no mark because
+    # the question would seem unanswered because there was no likert_value,
+    # only a likert_na_value.
+    context 'for a likert + na question' do
+      let!(:answer) { create(:answer, :likert_na) }
+      let!(:answer2) { create(:answer, :likert_na, question: answer.question) }
+
+      it 'ignores na answers' do
+        answer.answer_value.update!(chosen_option: :disagree)
+        answer.answer_value.update!(chosen_option: :na)
+
+        expect {
+          subject.perform(assessment.id)
+        }.to change {
+          assessment.reload.mark
+        }.from(nil).to(0)
+      end
+    end
+
     context 'for a reverse score likert question' do
-      context "if the answers are disagree" do
+      context 'if the answers are disagree' do
         before do
           answer.answer_value.update!(chosen_option: :disagree)
           answer.question.update!(reverse_score: true)
         end
 
-        it "the assessment has a mark of 100" do
-          expect{
+        it 'the assessment has a mark of 100' do
+          expect {
             subject.perform(assessment.id)
-          }.to change{
+          }.to change {
             assessment.reload.mark
           }.from(nil).to(100)
         end
       end
 
-      context "if answers for two questions are >60% positive but entirely negative for another question" do
+      context 'if answers for two questions are >60% positive but entirely negative for another question' do
         # The threshold for a positive question is 60%
         let!(:answer2) { create(:answer, :likert, question: answer.question) }
         let!(:answer3) { create(:answer, :likert, question: answer.question) }
@@ -274,16 +295,16 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
           answer7.submission.update!(assessment: assessment, submitted_at: Time.now)
         end
 
-        it "the assessment has a mark of 67" do
-          expect{
+        it 'the assessment has a mark of 67' do
+          expect {
             subject.perform(assessment.id)
-          }.to change{
+          }.to change {
             assessment.reload.mark
           }.from(nil).to(67)
         end
       end
 
-      context "if answers for two questions are <60% positive but entirely postive for another question" do
+      context 'if answers for two questions are <60% positive but entirely postive for another question' do
         # The threshold for a positive question is 60%
         let!(:answer2) { create(:answer, :likert, question: answer.question) }
         let!(:answer3) { create(:answer, :likert, question: answer.question) }
@@ -304,10 +325,10 @@ RSpec.describe ProcessAssessmentWorker, type: :worker do
           answer7.submission.update!(assessment: assessment, submitted_at: Time.now)
         end
 
-        it "the assessment has a mark of 33" do
-          expect{
+        it 'the assessment has a mark of 33' do
+          expect {
             subject.perform(assessment.id)
-          }.to change{
+          }.to change {
             assessment.reload.mark
           }.from(nil).to(33)
         end

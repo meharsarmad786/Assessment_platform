@@ -10,7 +10,7 @@ class ProcessAssessmentWorker
       aggregate_likert_answers!
       aggregate_likert_na_answers!
       aggregate_tick_answers!
-      calculate_mark!
+      AssessmentMarker.new(@assessment.id).mark!
       # nil all the demographic data
       nullifying_hash = {
         employee_id: nil
@@ -229,74 +229,13 @@ class ProcessAssessmentWorker
     ActiveRecord::Base.connection.execute(query)
   end
 
-  # This method adds an integer mark to an assessment. If 60% of answers to a
-  # question are positive, the question is marked as Positive. The
-  # assessment's mark is the percentage of questions in the assessment that are
-  # Positive.
-  #
-  # Caution! Strange things will happen to the mark score if you have no
-  # likert answers in the submissions, e.g. in a v. limited test case.
-  def calculate_mark!
-    # Update the assessment with a mark
-    query = <<~SQL.squish
-      WITH question_totals AS (
-        SELECT
-          questions.id AS question_id,
-          COUNT(*) FILTER (
-            WHERE (
-              (likert_values.chosen_option > #{LikertValue.chosen_options["neutral"]} AND questions.reverse_score = False)
-              OR (likert_values.chosen_option < #{LikertValue.chosen_options["neutral"]} AND questions.reverse_score = True)
-            )
-          ) AS good_total,
-          COUNT(*) AS total
-        FROM submissions
-        JOIN answers ON submissions.id = answers.submission_id
-        JOIN questions ON answers.question_id = questions.id
-        JOIN likert_values ON answers.answer_value_id = likert_values.id
-        JOIN sections ON questions.section_id = sections.id
-        JOIN surveys ON sections.survey_id = surveys.id
-        JOIN assessment_surveys ON surveys.id = assessment_surveys.survey_id
-        WHERE assessment_surveys.assessment_id = #{@assessment.id}
-        AND surveys.respondent_type = 0
-        AND submissions.assessment_id = #{@assessment.id}
-        GROUP BY questions.id
-      ),
-      question_marks AS (
-        SELECT
-          question_totals.question_id,
-          (CASE
-            WHEN CAST(question_totals.good_total AS FLOAT) / NULLIF(CAST(question_totals.total AS FLOAT), 0) >= 0.6
-            THEN True
-            ELSE False
-          END) AS good
-        FROM question_totals
-      ),
-      overall_mark AS (
-        SELECT
-          CAST(
-            ROUND(
-              (CAST((COUNT(*) FILTER (WHERE question_marks.good)) AS FLOAT) / NULLIF(CAST(COUNT(*) AS FLOAT), 0)) * 100
-            ) AS INT
-          ) AS mark
-        FROM question_marks
-      )
-
-      UPDATE assessments
-      SET mark = overall_mark.mark
-      FROM overall_mark
-      WHERE id = #{@assessment.id}
-    SQL
-
-    ActiveRecord::Base.connection.execute(query)
-  end
-
   private
 
   # A string comparing demographics between table 1 and table 2
   def demographics_equal_between(table_1, table_2)
     EmployeeAssessment::ALL_DEMOGRAPHICS.map do |demographic|
       "#{table_1}.#{demographic} IS NOT DISTINCT FROM #{table_2}.#{demographic}"
-    end.join(" AND ")
+    end.join(' AND ')
   end
 
   # Use to refer to all the demographics in the context of the
@@ -305,11 +244,11 @@ class ProcessAssessmentWorker
     @demographics_table_str =
       EmployeeAssessment::ALL_DEMOGRAPHICS.map do |demographic|
         "employee_assessments.#{demographic}"
-      end.join(", ")
+      end.join(', ')
   end
 
   # All demographic columns with commas in between.
   def demographics_str
-    @demographics_str ||= EmployeeAssessment::ALL_DEMOGRAPHICS.join(", ")
+    @demographics_str ||= EmployeeAssessment::ALL_DEMOGRAPHICS.join(', ')
   end
 end
