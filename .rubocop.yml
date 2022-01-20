@@ -53,11 +53,12 @@ Layout/MultilineMethodCallBraceLayout:
 Style/GlobalVars:
   Enabled: false
 
-# Silence for cases such as 'and return'
+# Support 'redirect and return if y'
+# See <https://github.com/rubocop/rubocop/issues/1288>
 Style/AndOr:
-  Enabled: false
+  EnforcedStyle: conditionals
 
-# We use {} for multi line blocks
+# We use {} for multi line blocks in tests
 Style/BlockDelimiters:
   Exclude:
-    - "spec/*"
+    - "spec/**/*_spec.rb"
