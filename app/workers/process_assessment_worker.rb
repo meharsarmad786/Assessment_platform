@@ -239,7 +239,8 @@ class ProcessAssessmentWorker
   def calculate_mark!
     # Update the assessment with a mark
     query = <<~SQL.squish
-      WITH question_totals AS (
+      /* Calculate question totals for likert questions */
+      WITH likert_question_totals AS (
         SELECT
           questions.id AS question_id,
           COUNT(*) FILTER (
@@ -259,7 +260,41 @@ class ProcessAssessmentWorker
         WHERE assessment_surveys.assessment_id = #{@assessment.id}
         AND surveys.respondent_type = 0
         AND submissions.assessment_id = #{@assessment.id}
+        /* Only likert questions */
+        AND questions.response_type = #{Question.response_types["likert"]}
         GROUP BY questions.id
+      ),
+      /* Do the same for likert + NA questions (the only difference is the
+         polymorphic join to answer values) */
+      likert_na_question_totals AS (
+        SELECT
+          questions.id AS question_id,
+          COUNT(*) FILTER (
+            WHERE (
+              (likert_na_values.chosen_option > #{LikertNaValue.chosen_options["neutral"]} AND questions.reverse_score = False AND likert_na_values.chosen_option <> #{LikertNaValue.chosen_options["na"]})
+              OR (likert_na_values.chosen_option < #{LikertNaValue.chosen_options["neutral"]} AND questions.reverse_score = True)
+            )
+          ) AS good_total,
+          COUNT(*) AS total
+        FROM submissions
+        JOIN answers ON submissions.id = answers.submission_id
+        JOIN questions ON answers.question_id = questions.id
+        JOIN likert_na_values ON answers.answer_value_id = likert_na_values.id
+        JOIN sections ON questions.section_id = sections.id
+        JOIN surveys ON sections.survey_id = surveys.id
+        JOIN assessment_surveys ON surveys.id = assessment_surveys.survey_id
+        WHERE assessment_surveys.assessment_id = #{@assessment.id}
+        AND surveys.respondent_type = 0
+        AND submissions.assessment_id = #{@assessment.id}
+        /* Only Likert NA questions */
+        AND questions.response_type = #{Question.response_types["likert_na"]}
+        GROUP BY questions.id
+      ),
+      /* Union them together for simple queries further down */
+      question_totals AS (
+        SELECT * FROM likert_question_totals
+        UNION ALL
+        SELECT * FROM likert_na_question_totals
       ),
       question_marks AS (
         SELECT
@@ -296,7 +331,7 @@ class ProcessAssessmentWorker
   def demographics_equal_between(table_1, table_2)
     EmployeeAssessment::ALL_DEMOGRAPHICS.map do |demographic|
       "#{table_1}.#{demographic} IS NOT DISTINCT FROM #{table_2}.#{demographic}"
-    end.join(" AND ")
+    end.join(' AND ')
   end
 
   # Use to refer to all the demographics in the context of the
@@ -305,11 +340,11 @@ class ProcessAssessmentWorker
     @demographics_table_str =
       EmployeeAssessment::ALL_DEMOGRAPHICS.map do |demographic|
         "employee_assessments.#{demographic}"
-      end.join(", ")
+      end.join(', ')
   end
 
   # All demographic columns with commas in between.
   def demographics_str
-    @demographics_str ||= EmployeeAssessment::ALL_DEMOGRAPHICS.join(", ")
+    @demographics_str ||= EmployeeAssessment::ALL_DEMOGRAPHICS.join(', ')
   end
 end

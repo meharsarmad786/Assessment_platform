@@ -6,6 +6,12 @@ FactoryBot.define do
       association :answer_value, factory: :likert_value
     end
 
+    trait :likert_na do
+      association :question, :likert_na
+      association :submission, :employee
+      association :answer_value, factory: :likert_na_value
+    end
+
     trait :reverse_likert do
       association :question, :likert, :reverse
       association :submission, :employee
