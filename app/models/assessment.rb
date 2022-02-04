@@ -73,24 +73,24 @@ class Assessment < ApplicationRecord
     end
   end
 
-  # Nice accessor methods for determining whether a mark falls into a pass,
-  # merit, or distinction category.
+  # Nice accessor methods for determining whether a mark falls into a bronze_mover,
+  # silver_shaker, or gold_groundbreaker category.
   def grade
-    return 'pass' if pass?
-    return 'merit' if merit?
-    return 'distinction' if distinction?
+    return 'bronze_mover' if bronze_mover?
+    return 'silver_shaker' if silver_shaker?
+    return 'gold_groundbreaker' if gold_groundbreaker?
   end
 
-  def pass?
+  def bronze_mover?
     mark_within_bounds(60, 70)
   end
 
-  def merit?
+  def silver_shaker?
     mark_within_bounds(70, 80)
   end
 
   # Using 101 due to the strict less than condition in #mark_within_bounds.
-  def distinction?
+  def gold_groundbreaker?
     mark_within_bounds(80, 101)
   end
 

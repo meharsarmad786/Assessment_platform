@@ -46,7 +46,7 @@ Rails.application.routes.draw do
       post 'launch_employee_assessments'
       post 'close_employee_assessments'
       get  'mark_information'
-      %w[distinction merit official_member pass].each do |asset|
+      %w[gold_groundbreaker silver_shaker official_member bronze_mover].each do |asset|
         get asset, to: "downloads##{asset}"
       end
     end

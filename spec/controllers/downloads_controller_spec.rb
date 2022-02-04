@@ -13,7 +13,7 @@ RSpec.describe DownloadsController, type: :controller do
   shared_examples 'success' do
     it 'downloads' do
       expect(subject).to_not be_redirect
-      expect(response.headers['Content-Type']).to eq 'application/zip'
+      expect(response.headers['Content-Type']).to eq 'application/png'
     end
   end
 
@@ -30,7 +30,7 @@ RSpec.describe DownloadsController, type: :controller do
     end
   end
 
-  { pass: 60, merit: 70, distinction: 80 }.each do |grade, mark|
+  { bronze_mover: 60, silver_shaker: 70, gold_groundbreaker: 80 }.each do |grade, mark|
     describe "##{grade}" do
       subject { get grade, params: { id: assessment.id } }
 

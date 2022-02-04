@@ -91,7 +91,7 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
           within('#default-mark-test') do
             expect(page).to have_link 'Download Assets'
           end
-          within('#distinction-mark-test') { click_link 'Download Assets' }
+          within('#gold-groundbreaker-mark-test') { click_link 'Download Assets' }
         end
       end
 
@@ -126,7 +126,7 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
           within('#default-mark-test') do
             expect(page).to have_link 'Download Assets'
           end
-          within('#merit-mark-test') { click_link 'Download Assets' }
+          within('#silver-shaker-mark-test') { click_link 'Download Assets' }
         end
       end
 
@@ -159,7 +159,7 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
           within('#default-mark-test') do
             expect(page).to have_link 'Download Assets'
           end
-          within('#pass-mark-test') { click_link 'Download Assets' }
+          within('#bronze-mover-mark-test') { click_link 'Download Assets' }
         end
       end
 

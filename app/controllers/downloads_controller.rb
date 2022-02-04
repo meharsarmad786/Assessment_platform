@@ -9,19 +9,19 @@ class DownloadsController < ApplicationController
     download 'official_member.zip'
   end
 
-  def pass
-    check_assessment assessment.pass? and return
-    download 'pass.zip'
+  def bronze_mover
+    check_assessment assessment.bronze_mover? and return
+    download 'bronze_mover.png'
   end
 
-  def merit
-    check_assessment assessment.merit? and return
-    download 'merit.zip'
+  def silver_shaker
+    check_assessment assessment.silver_shaker? and return
+    download 'silver_shaker.png'
   end
 
-  def distinction
-    check_assessment assessment.distinction? and return
-    download 'distinction.zip'
+  def gold_groundbreaker
+    check_assessment assessment.gold_groundbreaker? and return
+    download 'gold_groundbreaker.png'
   end
 
   private
@@ -33,7 +33,7 @@ class DownloadsController < ApplicationController
   def download(file_name)
     send_file(
       Rails.root.join('app', 'assets', 'downloads', file_name),
-      type: 'application/zip'
+      type: 'application/png'
     )
   end
 
