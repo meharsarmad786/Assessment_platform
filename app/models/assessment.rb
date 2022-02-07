@@ -76,21 +76,21 @@ class Assessment < ApplicationRecord
   # Nice accessor methods for determining whether a mark falls into a bronze_mover,
   # silver_shaker, or gold_groundbreaker category.
   def grade
-    return 'bronze_mover' if bronze_mover?
-    return 'silver_shaker' if silver_shaker?
-    return 'gold_groundbreaker' if gold_groundbreaker?
+    return 'bronze' if bronze?
+    return 'silver' if silver?
+    return 'gold' if gold?
   end
 
-  def bronze_mover?
+  def bronze?
     mark_within_bounds(60, 70)
   end
 
-  def silver_shaker?
+  def silver?
     mark_within_bounds(70, 80)
   end
 
   # Using 101 due to the strict less than condition in #mark_within_bounds.
-  def gold_groundbreaker?
+  def gold?
     mark_within_bounds(80, 101)
   end
 

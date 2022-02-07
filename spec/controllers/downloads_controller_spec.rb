@@ -30,7 +30,7 @@ RSpec.describe DownloadsController, type: :controller do
     end
   end
 
-  { bronze_mover: 60, silver_shaker: 70, gold_groundbreaker: 80 }.each do |grade, mark|
+  { bronze: 60, silver: 70, gold: 80 }.each do |grade, mark|
     describe "##{grade}" do
       subject { get grade, params: { id: assessment.id } }
 

@@ -9,19 +9,19 @@ class DownloadsController < ApplicationController
     download 'official_member.zip'
   end
 
-  def bronze_mover
-    check_assessment assessment.bronze_mover? and return
-    download 'bronze_mover.png'
+  def bronze
+    check_assessment assessment.bronze? and return
+    download 'bronze-mover.png'
   end
 
-  def silver_shaker
-    check_assessment assessment.silver_shaker? and return
-    download 'silver_shaker.png'
+  def silver
+    check_assessment assessment.silver? and return
+    download 'silver-shaker.png'
   end
 
-  def gold_groundbreaker
-    check_assessment assessment.gold_groundbreaker? and return
-    download 'gold_groundbreaker.png'
+  def gold
+    check_assessment assessment.gold? and return
+    download 'gold-groundbreaker.png'
   end
 
   private

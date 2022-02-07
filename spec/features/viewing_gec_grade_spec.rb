@@ -80,9 +80,9 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
           close_assessment!
         end
 
-        it 'the dashboard shows the GEC DISTINCTION widget' do
+        it 'the dashboard shows the GEC GOLD widget' do
           expect(page).to_not have_content("You can now display your GEC Membership Mark for #{Date.today.year}")
-          expect(page).to have_content("You have been awarded a DISTINCTION for #{Date.today.year}")
+          expect(page).to have_content("You have been awarded GOLD for #{Date.today.year}")
         end
 
         it 'the user can visit the Mark information page and download assets' do
@@ -91,7 +91,7 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
           within('#default-mark-test') do
             expect(page).to have_link 'Download Assets'
           end
-          within('#gold-groundbreaker-mark-test') { click_link 'Download Assets' }
+          within('#gold-mark-test') { click_link 'Download Assets' }
         end
       end
 
@@ -115,9 +115,9 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
           close_assessment!
         end
 
-        it 'the dashboard shows the GEC MERIT widget' do
+        it 'the dashboard shows the GEC SILVER widget' do
           expect(page).to_not have_content("You can now display your GEC Membership Mark for #{Date.today.year}")
-          expect(page).to have_content("You have been awarded a MERIT for #{Date.today.year}")
+          expect(page).to have_content("You have been awarded SILVER for #{Date.today.year}")
         end
 
         it 'the user can visit the Mark information page and download assets' do
@@ -126,7 +126,7 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
           within('#default-mark-test') do
             expect(page).to have_link 'Download Assets'
           end
-          within('#silver-shaker-mark-test') { click_link 'Download Assets' }
+          within('#silver-mark-test') { click_link 'Download Assets' }
         end
       end
 
@@ -148,9 +148,9 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
           close_assessment!
         end
 
-        it 'the dashboard shows the GEC PASS widget' do
+        it 'the dashboard shows the GEC BRONZE widget' do
           expect(page).to_not have_content("You can now display your GEC Membership Mark for #{Date.today.year}")
-          expect(page).to have_content("You have been awarded a PASS for #{Date.today.year}")
+          expect(page).to have_content("You have been awarded BRONZE for #{Date.today.year}")
         end
 
         it 'the user can visit the Mark information page and download assets' do
@@ -159,7 +159,7 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
           within('#default-mark-test') do
             expect(page).to have_link 'Download Assets'
           end
-          within('#bronze-mover-mark-test') { click_link 'Download Assets' }
+          within('#bronze-mark-test') { click_link 'Download Assets' }
         end
       end
 
