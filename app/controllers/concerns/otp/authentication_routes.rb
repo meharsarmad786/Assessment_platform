@@ -2,9 +2,16 @@
 # and SessionsController.
 module Otp::AuthenticationRoutes
   extend ActiveSupport::Concern
+
+  included do
+    skip_before_action :authenticate_with_otp!
+
+    before_action -> { send("authenticate_#{resource_name}!", force: true) }, only: [:one_time_password, :sign_in_with_one_time_password]
+  end
+
   # Show the one time password page to users who have 2FA.
   def one_time_password
-    redirect_to new_user_session_path and return unless current_resource
+    redirect_to new_user_session_path and return unless signed_in_resource
 
     # Don't show the 'signed in successfully' flash, it's confusing!
     if flash[:notice] == I18n.t('devise.sessions.signed_in')
@@ -19,15 +26,15 @@ module Otp::AuthenticationRoutes
   # app.
   def sign_in_with_one_time_password
     totp = ROTP::TOTP.new(
-      current_resource.otp_secret, issuer: 'The GEC'
+      signed_in_resource.otp_secret, issuer: 'The GEC'
     )
 
     last_otp_at = totp.verify(
-      params[:otp_attempt], after: current_resource.last_otp_at, drift_behind: 15
+      params[:otp_attempt], after: signed_in_resource.last_otp_at, drift_behind: 15
     )
 
     if last_otp_at
-      current_resource.update(last_otp_at: last_otp_at)
+      signed_in_resource.update(last_otp_at: last_otp_at)
 
       # If the current sign in is for an admin,
       if admin_signed_in?
