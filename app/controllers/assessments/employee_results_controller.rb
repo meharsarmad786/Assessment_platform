@@ -8,6 +8,8 @@ class Assessments::EmployeeResultsController < ApplicationController
   # This logs a _lot_. Until we reduce the SQL, silence the SQL.
   around_action :silence_logs
 
+  helper_method :filterable_params
+
   # Display the employee results
   def index
     # Redirect the user if their employees have not responded.
@@ -26,23 +28,8 @@ class Assessments::EmployeeResultsController < ApplicationController
       @categories = @organisation.action_plan_summary_categories
     end
 
-    @locations = @assessment.locations
-    @departments = @assessment.departments
-
-    if current_user.owner_of.present?
-      @location = Location.find(params[:location]) if params[:location].present?
-    elsif current_user.representative_for.present?
-      @locations = @locations.where(representative: current_user)
-      @location = if params[:location].present?
-        Location.find(params[:location])
-      else
-        # NOTE: We lazy load the colour bars. By adding the location to the
-        # params here, all the lazy loaded colour bars are scoped to the
-        # first location. Is there a better way to do this? 🤔
-        params[:location] = @locations.first.id
-        @locations.first
-      end
-    end
+    set_locations_and_location!
+    set_departments_and_department!
 
     @aggregated_answers = AggregatedAnswer.where assessment_id: @assessment.id
     # Pick a random question
@@ -94,5 +81,35 @@ class Assessments::EmployeeResultsController < ApplicationController
   def silence_logs
     logger.debug 'Supressing noisy SQL logs...'
     ActiveRecord::Base.logger.silence { yield }
+  end
+
+  # Internal: Helper method to return filterable params so that dropdowns
+  # can retain params e.g. filtering by department keeps any existing
+  # location filter
+  def filterable_params
+    params.permit(:location, :department)
+  end
+
+  def set_locations_and_location!
+    @locations = @assessment.locations
+    if current_user.owner_of.present?
+      @location = @locations.find(params[:location]) if params[:location].present?
+    elsif current_user.representative_for.present?
+      @locations = @locations.where(representative: current_user)
+      @location = if params[:location].present?
+        @locations.find(params[:location])
+      else
+        # NOTE: We lazy load the colour bars. By adding the location to the
+        # params here, all the lazy loaded colour bars are scoped to the
+        # first location. Is there a better way to do this? 🤔
+        params[:location] = @locations.first.id
+        @locations.first
+      end
+    end
+  end
+
+  def set_departments_and_department!
+    @departments = @assessment.departments
+    @department = @departments.find(params[:department]) if params[:department].present?
   end
 end

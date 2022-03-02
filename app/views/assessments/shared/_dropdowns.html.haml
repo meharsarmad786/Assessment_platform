@@ -1,8 +1,10 @@
-- if !locations.nil? && locations.any? && completed_assessments.count > 1
-  .grid.gap-3.grid-cols-2
-    = render 'assessments/shared/change_location_dropdown', path_helper: path_helper
-    = render 'assessments/shared/previous_assessments_dropdown', path_helper: path_helper
-- elsif !locations.nil? && locations.any?
-  = render 'assessments/shared/change_location_dropdown', path_helper: path_helper
-- elsif completed_assessments.count > 1
-  = render 'assessments/shared/previous_assessments_dropdown', path_helper: path_helper
+.flex.gap-3
+  - if completed_assessments.count > 1
+    = render 'assessments/shared/previous_assessments_dropdown',
+             local_assigns.slice(:path_helper, :completed_assessments)
+  - if local_assigns[:locations]&.any?
+    = render 'assessments/shared/change_location_dropdown',
+             local_assigns.slice(:locations, :assessment, :path_helper)
+  - if local_assigns[:departments]&.any?
+    = render 'assessments/shared/change_department_dropdown',
+             local_assigns.slice(:departments, :assessment, :path_helper)
