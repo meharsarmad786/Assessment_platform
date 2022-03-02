@@ -2,7 +2,6 @@
 module Assessments
   module EmployeeResults
     class QuestionsController < BaseController
-      include FilterAnswersByLocationAndDepartment
       include HasFilterableParams
 
       before_action :load_question, :load_aggregated_answers, only: [:show]

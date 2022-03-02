@@ -2,8 +2,8 @@
 module Assessments
   module EmployeeResults
     class SectionsController < BaseController
+      include HasFilterableParams
       before_action :load_section, :load_aggregated_answers
-      include FilterAnswersByLocationAndDepartment
 
       def show
         @important_questions = ImportantQuestions.new @assessment

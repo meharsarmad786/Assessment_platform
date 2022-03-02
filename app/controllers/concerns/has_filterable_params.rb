@@ -9,6 +9,22 @@ module HasFilterableParams
 
   private
 
+  def filter_by_location!
+    set_locations_and_location! unless @locations
+    return unless @location
+
+    @aggregated_answers = @aggregated_answers
+      .where(location_id: @location.id)
+  end
+
+  def filter_by_department!
+    set_departments_and_department! unless @departments
+    return unless @department
+
+    @aggregated_answers = @aggregated_answers
+      .where(department_id: @department.id)
+  end
+
   # Internal: Helper method to return filterable params so that dropdowns
   # can retain params e.g. filtering by department keeps any existing
   # location filter
