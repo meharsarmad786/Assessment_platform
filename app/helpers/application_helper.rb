@@ -72,13 +72,6 @@ module ApplicationHelper
     params.permit(:assessment_id, compare: [:assessment_id, :location_id, :department_id])
   end
 
-  # Use this to preserve location params between requests. Made originally for
-  # ensuring when we load section results via AJAX we pass all the filter
-  # params through
-  def location_params
-    params.slice(:location).permit!
-  end
-
   # A fallback-based t() that we use for demographics.
   def fallback_t(key, suffix)
     t "#{key}.#{suffix}", default: key.to_sym

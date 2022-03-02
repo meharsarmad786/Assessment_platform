@@ -11,17 +11,17 @@
       .border-b.border-grey-5
         %ul.flex-none.border-b.border-grey-5.text-grey-1.flex.md:text-sm.text-xs.bg-grey-main-bg.pt-5
           %li.cursor-pointer.p-2.flex.justify-center{ class: 'w-1/2', data: { action: 'click->tabs#change', tabs: { target: 'tab' } } }
-            %a.text-center{ label: @assessment.created_at.year } Top 3/ Bottom 3
+            %a.text-center{ label: @assessment.created_at.year } Top 3 / Bottom 3
           %li.cursor-pointer.p-2.flex.justify-center.test-all-demographics-tab-link{ class: 'w-1/2', data: { action: 'click->tabs#change', tabs: { target: 'tab' } } }
             %a.text-center{ label: @assessment.created_at.year } All demographics
       .hidden{ "data-tabs-target" => "panel"}
         = render 'assessments/shared/results/demographics/single_assessment',
           assessment: @assessment,
           question: @question,
-          demographics: DemographicsData.all(@assessment, @question, location: @location, filters: @filters)
+          demographics: @demographics_data
 
       .hidden.fade-in{ "data-tabs-target" => "panel" }
-        = render 'assessments/shared/results/all_demographics', question: @question, demographics: DemographicsData.all(@assessment, @question, location: @location, filters: @filters)
+        = render 'assessments/shared/results/all_demographics', question: @question, demographics: @demographics_data
   - else
     .flex.flex-col{"data-controller" => "tabs", "data-tabs-active-tab" => "border-b-2 border-grey-cta text-grey-cta font-semibold pb-3"}
       .border-b.border-grey-5
@@ -29,4 +29,4 @@
           %li.cursor-pointer.p-2.flex.justify-center.test-all-demographics-tab-link{ class: 'w-1/2', data: { action: 'click->tabs#change', tabs: { target: 'tab' } } }
             %a.text-center{ label: @assessment.created_at.year } All demographics
       .hidden.fade-in{ "data-tabs-target" => "panel" }
-        = render 'assessments/shared/results/all_demographics', question: @question, demographics: DemographicsData.all(@assessment, @question, location: @location, filters: @filters)
+        = render 'assessments/shared/results/all_demographics', question: @question, demographics: @demographics_data
