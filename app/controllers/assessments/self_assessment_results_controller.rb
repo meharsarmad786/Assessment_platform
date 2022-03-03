@@ -1,4 +1,6 @@
 class Assessments::SelfAssessmentResultsController < ApplicationController
+  include HasFilterableParams
+
   before_action :authenticate_user!, :find_organisation!, :find_assessment!
   before_action :ensure_assessment_is_paid!
   before_action :find_completed_assessments!, only: [:index]
