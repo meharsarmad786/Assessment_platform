@@ -16,7 +16,7 @@ class Employees::LibrarySessionsController < ApplicationController
     return if organisation.nil? || email.nil?
 
     # Find or create an employee for the organisation
-    employee = organisation.employees.find_or_create_by!(email: email)
+    employee = organisation.employees.find_or_create_by!(email: email.strip.downcase)
     # Sign 'em in
     sign_in_employee(employee, remember: true)
 
