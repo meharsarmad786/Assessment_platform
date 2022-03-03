@@ -54,14 +54,14 @@ RSpec.describe 'Filtering self assessment results', type: :feature do
       expect(section_score).to have_text('2')
 
       # View a single locations results.
-      click_button 'Overall'
+      click_button 'All Locations'
       click_link locations.first.name
       expect(page).to have_current_path(assessment_self_assessment_results_path(assessment, location: locations.first.id))
       expect(section_score).to have_text('1')
 
       # View the overall results.
       click_button locations.first.name
-      click_link 'Overall'
+      click_link 'All Locations'
       expect(section_score).to have_text('2')
     end
 
@@ -82,7 +82,7 @@ RSpec.describe 'Filtering self assessment results', type: :feature do
       expect(page).to have_text locations.second.representative.name
 
       # Apply a filter.
-      click_button 'Overall'
+      click_button 'All Locations'
       click_link locations.second.name
       # This sleep is needed because the page already has this stuff on it
       # so Capybara tries to interact before the page reloads
@@ -95,7 +95,7 @@ RSpec.describe 'Filtering self assessment results', type: :feature do
 
       # View the overall results.
       click_button locations.second.name
-      click_link 'Overall'
+      click_link 'All Locations'
       # This sleep is needed because the page already has this stuff on it
       # so Capybara tries to interact before the page reloads
       sleep 0.2
