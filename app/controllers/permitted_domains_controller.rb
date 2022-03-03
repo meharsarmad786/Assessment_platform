@@ -20,6 +20,8 @@ class PermittedDomainsController < ApplicationController
 
   def find_organisation_and_assessment
     @organisation = current_user.owner_of
+    redirect_to root_path, alert: 'You need to be the owner of an organisation to do that' and return unless @organisation
+
     @assessment = @organisation.current_assessment
   end
 
