@@ -855,6 +855,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
     end
 
     it 'can filter by demographic', js: true do
+      Rails.configuration.minimum_granularity = 6
       resize_to 1920, 4000 do
         find("#expand-section-#{question.section.number}-question-scores").click
         find("#expand-#{question.id}").click
