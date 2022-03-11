@@ -863,21 +863,19 @@ RSpec.describe 'Viewing employee results', type: :feature do
         # Wait for it to load
         expect(page).not_to have_text 'Loading...'
 
-        # Expect to see men strongly disagree
-        expect(page).to have_css('.test-bottom-3-label', text: 'Men')
+        expect(page).to have_css('.test-bottom-3-label', text: '30 - 39')
         # There are multiple on the page hidden, find the one that is not obscured
-        filter = all('.test-filter-sexuality', obscured: false).first
+        filter = all('.test-filter-gender', obscured: false).first
 
         filter.click
         # page should have transitioned to all demographics as there are less than 6
-        expect(page).to have_css('.test-all-demographics-label', text: 'Heterosexual')
-        expect(page).not_to have_css('.test-bottom-3-label', text: 'Men')
+        expect(page).to have_css('.test-all-demographics-label', text: 'Cisgender')
 
         # Click All filter
         find('.test-filter-all', obscured: false).click
 
         # Expect to see men again, page should have transitioned back to top 3 bottom 3
-        expect(page).to have_css('.test-bottom-3-label', text: 'Men')
+        expect(page).to have_css('.test-bottom-3-label', text: '30 - 39')
       end
     end
 
