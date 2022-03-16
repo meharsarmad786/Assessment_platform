@@ -93,6 +93,10 @@ module ApplicationHelper
     total >= Rails.configuration.minimum_granularity
   end
 
+  def disabler(classname, is_disabled)
+    is_disabled ? "#{classname} disabled" : classname
+  end
+
   private
 
   # Rails doesn't sanitise HTTP_REFERER header used in `link_to :back` (it only

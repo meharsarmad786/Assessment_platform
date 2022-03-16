@@ -43,6 +43,10 @@ class User < ApplicationRecord
     email.ends_with?('@pixielabs.io')
   end
 
+  def current_assessment
+    organisation&.current_assessment
+  end
+
   def incomplete_self_assessments
     representative_for.includes(:self_assessment_submission).where(submissions: { submitted_at: nil })
   end

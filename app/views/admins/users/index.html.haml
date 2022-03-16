@@ -12,6 +12,7 @@
         %td Location:
         %td Latest assessment state
         %td
+        %td
     %tbody.divide-y-4.divide-solid
       - @users.each do |user|
         %tr
@@ -20,8 +21,10 @@
           %td.p-1= user.owner_of&.name
           %td.p-1= user.representative_for&.map(&:name)&.join(", ")
           %td.p-1
-            - if user.owner_of&.current_assessment
-              = user.owner_of.current_assessment.current_state.humanize
+            - if user.current_assessment
+              = user.current_assessment.current_state.humanize
+          %td.p-1.flex.justify-end
+            = button_to 'Skip payment', '#', class: disabler("button green", user.current_assessment.paid?), disabled: user.current_assessment.paid?, data: { confirm: 'Are you sure?' }
           %td.p-1.flex.justify-end
             = link_to 'Impersonate', impersonate_user_path(user), method: :post, class: 'button green'
   = paginate @users
