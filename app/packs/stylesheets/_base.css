@@ -19,6 +19,9 @@
   &.grey {
     @apply bg-grey text-white;
   }
+  &.purple {
+    @apply bg-purple-dark text-white;
+  }
   &.disabled {
     @apply text-opacity-50 cursor-default;
   }

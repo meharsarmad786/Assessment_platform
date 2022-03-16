@@ -162,6 +162,7 @@ Rails.application.routes.draw do
     post '/users/:id/stop_impersonating', to: 'admins/users#stop_impersonating', as: :stop_impersonating_user
     patch '/active_surveys/update_all', to: 'admins/active_surveys#update_all', as: :update_active_surveys
     post '/assessments/:id/skip_payment', to: 'admins/assessments#skip_payment', as: :assessment_skip_payment
+    delete '/users/:id/reset_2fa', to: 'admins/users#reset_2fa', as: :reset_2fa_for_user
   end
 
   namespace :admins do
