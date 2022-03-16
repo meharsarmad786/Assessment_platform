@@ -36,7 +36,7 @@ class Admins::UsersController < Admins::BaseController
     if user.update(last_otp_at: nil)
       flash[:notice] = "You've reset #{user.email}'s 2FA."
     else
-      flash[:alert] = 'Woops! Something went wrong. Please try again.'
+      flash[:alert] = "Something went wrong. Please contact Pixie Labs. These are the errors: #{user.errors.full_messages.to_sentence}"
     end
     redirect_to admins_users_path(q: params[:q])
   end

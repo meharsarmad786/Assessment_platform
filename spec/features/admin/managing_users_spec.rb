@@ -49,7 +49,7 @@ RSpec.describe 'When managing users', type: :feature, js: true do
         accept_confirm do
           click_link 'Reset 2FA'
         end
-        expect(page).to have_content 'Woops! Something went wrong. Please try again.'
+        expect(page).to have_content 'Something went wrong. Please contact Pixie Labs. These are the errors:'
         expect(user_1.reload.last_otp_at).not_to be nil
       end
 
