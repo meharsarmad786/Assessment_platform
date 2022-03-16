@@ -1,7 +1,7 @@
 import { Controller } from 'stimulus'
 
 // This openDropdown event fires when the user clicks the
-// #previous_assessements_dropdown button dropdown on the employee results page.
+// admin-actions dropdown button the admin users index page.
 export default class extends Controller {
   static targets = [ 'dropdownToggle', 'dropdown', 'chevron' ]
 
@@ -33,8 +33,8 @@ export default class extends Controller {
     this.chevronDown();
   }
 
-  // Annoyingly, I can't toggle the chevron rotations with .toggle().
-  // So I've made this set of functions.
+  // NOTE: Annoyingly, I can't toggle the chevron rotations with .toggle().
+  //       So I've made this set of functions.
   toggleChevron() {
     if (this.isChevronDown()) {
       this.chevronUp();
@@ -48,13 +48,13 @@ export default class extends Controller {
     return !this.chevronTarget.classList.contains('rotate-180');
   }
 
-  // Rotates the chevron so it points up
+  // Rotates the chevron so it points up.
   chevronUp() {
     this.chevronTarget.classList.add('rotate-180');
     this.chevronTarget.classList.remove('rotate-0');
   }
 
-  // Rotates the chevron so it points down
+  // Rotates the chevron so it points down.
   chevronDown() {
     this.chevronTarget.classList.remove('rotate-180');
     this.chevronTarget.classList.add('rotate-0');
