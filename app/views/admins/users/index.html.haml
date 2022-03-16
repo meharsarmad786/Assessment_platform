@@ -24,7 +24,7 @@
             - if user.current_assessment
               = user.current_assessment.current_state.humanize
           %td.p-1.flex.justify-end
-            = button_to 'Skip payment', '#', class: disabler("button green", user.current_assessment.paid?), disabled: user.current_assessment.paid?, data: { confirm: 'Are you sure?' }
+            = button_to 'Skip payment', assessment_skip_payment_path(user.current_assessment), class: disabler("button green", user.current_assessment.paid?), disabled: user.current_assessment.paid?, data: { confirm: 'Are you sure?' }
           %td.p-1.flex.justify-end
             = link_to 'Impersonate', impersonate_user_path(user), method: :post, class: 'button green'
   = paginate @users

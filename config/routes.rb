@@ -160,6 +160,7 @@ Rails.application.routes.draw do
     post '/users/:id/impersonate', to: 'admins/users#impersonate', as: :impersonate_user
     post '/users/:id/stop_impersonating', to: 'admins/users#stop_impersonating', as: :stop_impersonating_user
     patch '/active_surveys/update_all', to: 'admins/active_surveys#update_all', as: :update_active_surveys
+    post '/assessments/:id/skip_payment', to: 'admins/assessments#skip_payment', as: :assessment_skip_payment
   end
 
   namespace :admins do
