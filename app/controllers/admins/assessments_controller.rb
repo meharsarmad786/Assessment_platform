@@ -1,4 +1,4 @@
-class Admins::AssessmentsController < ApplicationController
+class Admins::AssessmentsController < Admins::BaseController
   before_action :set_assessment
   # Allows an admin to push an assessment through the payment step
   def skip_payment
