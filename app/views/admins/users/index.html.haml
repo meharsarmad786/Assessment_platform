@@ -16,7 +16,7 @@
       - @users.each do |user|
         %tr
           %td.p-1= user.email
-          %td.p-1= user.owner_of ? 'Owner' : 'Representative'
+          %td.p-1= t(".#{user.type.to_s}")
           %td.p-1= user.owner_of&.name
           %td.p-1= user.representative_for&.map(&:name)&.join(', ')
           %td.p-1
@@ -33,5 +33,7 @@
                   .py-1
                     = link_to 'Impersonate', impersonate_user_path(user), method: :post, class: 'text-purple-700 block px-4 py-2 text-sm hover:bg-purple-100 hover:text-purple-900'
                     = link_to 'Reset 2FA', reset_2fa_for_user_path(user, q: @query_params), method: :delete, class: 'text-purple-700 block px-4 py-2 text-sm hover:bg-purple-100 hover:text-purple-900', data: { confirm: "Are you sure you want to reset this user's 2FA?\nThis cannot be undone." }
+                    - if user.unaccepted_rep?
+                      = link_to 'Resend Invite', resend_self_assessment_invite_path(user, q: @query_params), method: :post, class: 'text-purple-700 block px-4 py-2 text-sm hover:bg-purple-100 hover:text-purple-900', data: { confirm: 'This will invalidate the existing invitation and send a new invite email for each location the representative is associated with. Are you sure?' }
 
   = paginate @users
