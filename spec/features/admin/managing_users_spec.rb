@@ -15,7 +15,7 @@ RSpec.describe 'When managing users', type: :feature, js: true do
           click_button 'Actions'
         end
         accept_confirm do
-          click_link 'Reset 2FA'
+          click_button 'Reset 2FA'
         end
         expect(page).to have_content "You've reset #{user_1.email}'s 2FA."
         expect(user_1.reload.last_otp_at).to be nil
@@ -26,7 +26,7 @@ RSpec.describe 'When managing users', type: :feature, js: true do
         expect(page).not_to have_content user_2.email
         click_button 'Actions'
         accept_confirm do
-          click_link 'Reset 2FA'
+          click_button 'Reset 2FA'
         end
         first_table_row = page.all('tbody tr').first
         expect(first_table_row).to have_content user_1.email
@@ -47,7 +47,7 @@ RSpec.describe 'When managing users', type: :feature, js: true do
           click_button 'Actions'
         end
         accept_confirm do
-          click_link 'Reset 2FA'
+          click_button 'Reset 2FA'
         end
         expect(page).to have_content 'Something went wrong. Please contact Pixie Labs. These are the errors:'
         expect(user_1.reload.last_otp_at).not_to be nil
@@ -58,7 +58,7 @@ RSpec.describe 'When managing users', type: :feature, js: true do
         expect(page).not_to have_content user_2.email
         click_button 'Actions'
         accept_confirm do
-          click_link 'Reset 2FA'
+          click_button 'Reset 2FA'
         end
         first_table_row = page.all('tbody tr').first
         expect(first_table_row).to have_content user_1.email

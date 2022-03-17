@@ -39,7 +39,7 @@ RSpec.feature 'Admin access', type: :feature do
       end
 
       it 'the admin can impersonate users' do
-        click_link(href: impersonate_user_path(user3))
+        click_button(id: "test-#{impersonate_user_path(user3)}")
         expect(page).to have_content 'You are in Admin mode.'
         expect(page).to have_content "You (#{admin.email}) are signed in as #{user3.email}"
         href = launch_employee_assessments_assessment_path(user3.owner_of.current_assessment)
@@ -50,7 +50,7 @@ RSpec.feature 'Admin access', type: :feature do
         visit root_path
         expect(page).to have_content 'You are in Admin mode.'
         click_link 'Visit dashboard'
-        click_link(href: impersonate_user_path(user3))
+        click_button(id: "test-#{impersonate_user_path(user3)}")
         expect(page).to have_content "You (#{admin.email}) are signed in as #{user3.email}"
         href = launch_employee_assessments_assessment_path(user3.owner_of.current_assessment)
         expect(page).to have_link('Launch Assessment', href: href)
@@ -60,7 +60,7 @@ RSpec.feature 'Admin access', type: :feature do
       end
 
       it 'the admin can stop impersonating a user' do
-        click_link(href: impersonate_user_path(user3))
+        click_button(id: "test-#{impersonate_user_path(user3)}")
         expect(page).to have_content 'You are in Admin mode.'
         expect(page).to have_content "You (#{admin.email}) are signed in as #{user3.email}"
         click_link(href: stop_impersonating_user_path(user3))
@@ -71,7 +71,7 @@ RSpec.feature 'Admin access', type: :feature do
       end
 
       it 'the admins cannot view the admin page while impersonating a user' do
-        click_link(href: impersonate_user_path(user3))
+        click_button(id: "test-#{impersonate_user_path(user3)}")
         visit admins_users_path
         expect(page).to have_content 'You cannot visit the Admin page while impersonating a User.'
       end
