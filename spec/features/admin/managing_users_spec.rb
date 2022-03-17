@@ -10,10 +10,7 @@ RSpec.describe 'When managing users', type: :feature, js: true do
     context 'assuming the update succeeds' do
       it 'an admin can reset the 2FA' do
         visit admins_users_path(q: user_1.email)
-        first_table_row = page.all('tbody tr').first
-        within first_table_row do
-          click_button 'Actions'
-        end
+        click_button 'Actions'
         accept_confirm do
           click_button 'Reset 2FA'
         end
@@ -67,14 +64,10 @@ RSpec.describe 'When managing users', type: :feature, js: true do
     end
   end
 
-  context 'if an admin wants to resend a self-assessment email' do
+  context 'if an admin wants to resend a self-assessment invitation' do
     it 'the admin can do that from the user panel' do
       visit admins_users_path(q: user_1.email)
-
-      first_table_row = page.all('tbody tr').first
-      within first_table_row do
-        click_button 'Actions'
-      end
+      click_button 'Actions'
       accept_confirm do
         click_button 'Resend Invite'
       end
