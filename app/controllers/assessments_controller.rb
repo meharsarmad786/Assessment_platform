@@ -141,6 +141,9 @@ class AssessmentsController < ApplicationController
   # Page for users to download Assessment Mark assets
   def mark_information; end
 
+  # After the payment step an owner will start the assessment. Depending on the type of organisation
+  # this action will re-direct the owner to the correct form for them to complete before
+  # launching the self-assessment.
   def start
     if @assessment.organisation.organisation_type == 'business'
       redirect_to edit_assessment_path(@assessment)
