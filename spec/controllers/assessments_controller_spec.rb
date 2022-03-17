@@ -10,12 +10,21 @@ RSpec.describe AssessmentsController do
     end
 
     context '#start' do
-      it 'works for multi academy trust' do
+      it 'works for multi academy trust with no locations' do
         organisation = assessment.organisation
         organisation.update(permitted_domains: 'original.com', organisation_type: 'school', school_type: 'multi_academy_trust')
 
         get :start, params: { id: assessment.id }
         expect(response).to redirect_to(edit_location_path(assessment))
+      end
+
+      it 'works for multi academy trust with locations' do
+        organisation = assessment.organisation
+        organisation.update(permitted_domains: 'original.com', organisation_type: 'school', school_type: 'multi_academy_trust')
+        FactoryBot.create :location, :with_temp_rep, assessment: assessment
+
+        get :start, params: { id: assessment.id }
+        expect(response).to redirect_to(assessment_path(assessment))
       end
 
       it 'works for a school' do
