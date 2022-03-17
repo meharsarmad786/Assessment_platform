@@ -34,6 +34,6 @@
                     = button_to 'Impersonate', impersonate_user_path(user), class: dropdown_button_class(is_disabled: false), id: "test-impersonate-user-#{user.id}"
                     = button_to 'Reset 2FA', reset_2fa_for_user_path(user, q: @query_params), method: :delete, class: dropdown_button_class(is_disabled: false), data: { confirm: "Are you sure you want to reset this user's 2FA?\nThis cannot be undone." }
                     - if user.current_assessment
-                      = button_to 'Skip payment step', assessment_skip_payment_path(id: user.current_assessment, q: params[:q]), class: dropdown_button_class(is_disabled: user.current_assessment.paid?), disabled: user.current_assessment.paid?, data: { confirm: 'Are you sure?' }
+                      = button_to 'Skip payment step', assessment_skip_payment_path(id: user.current_assessment, q: @query_params), class: dropdown_button_class(is_disabled: user.current_assessment.paid?), disabled: user.current_assessment.paid?, data: { confirm: 'Are you sure?' }
 
   = paginate @users
