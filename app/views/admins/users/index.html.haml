@@ -12,7 +12,6 @@
         %td Location:
         %td Latest assessment state
         %td
-        %td
     %tbody.divide-y-4.divide-solid
       - @users.each do |user|
         %tr
@@ -32,7 +31,7 @@
               .hidden{ 'data-admin-actions-target': 'dropdown' }
                 .origin-top-right.absolute.z-10.right-0.w-56.rounded-md.shadow-lg.bg-white.ring-1.ring-black.ring-opacity-5.focus:outline-none
                   .py-1
-                    = button_to 'Impersonate', impersonate_user_path(user), class: dropdown_button_class(is_disabled: false), id: "test-#{impersonate_user_path(user)}"
+                    = button_to 'Impersonate', impersonate_user_path(user), class: dropdown_button_class(is_disabled: false), id: "test-impersonate-user-#{user.id}"
                     = button_to 'Reset 2FA', reset_2fa_for_user_path(user, q: @query_params), method: :delete, class: dropdown_button_class(is_disabled: false), data: { confirm: "Are you sure you want to reset this user's 2FA?\nThis cannot be undone." }
                     - if user.current_assessment
                       = button_to 'Skip payment step', assessment_skip_payment_path(id: user.current_assessment, q: params[:q]), class: dropdown_button_class(is_disabled: user.current_assessment.paid?), disabled: user.current_assessment.paid?, data: { confirm: 'Are you sure?' }
