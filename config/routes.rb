@@ -46,6 +46,7 @@ Rails.application.routes.draw do
       post 'launch_employee_assessments'
       post 'close_employee_assessments'
       get  'mark_information'
+      get  'start'
       %w[gold silver official_member bronze].each do |asset|
         get asset, to: "downloads##{asset}"
       end
@@ -160,6 +161,7 @@ Rails.application.routes.draw do
     post '/users/:id/impersonate', to: 'admins/users#impersonate', as: :impersonate_user
     post '/users/:id/stop_impersonating', to: 'admins/users#stop_impersonating', as: :stop_impersonating_user
     patch '/active_surveys/update_all', to: 'admins/active_surveys#update_all', as: :update_active_surveys
+    post '/assessments/:id/skip_payment', to: 'admins/assessments#skip_payment', as: :assessment_skip_payment
     delete '/users/:id/reset_2fa', to: 'admins/users#reset_2fa', as: :reset_2fa_for_user
     post '/user/:id/resend_self_assessment_invite', to: 'admins/users#resend_self_assessment_invite', as: :resend_self_assessment_invite
   end

@@ -12,6 +12,7 @@
         %td Location:
         %td Latest assessment state
         %td
+        %td
     %tbody.divide-y-4.divide-solid
       - @users.each do |user|
         %tr
@@ -31,9 +32,10 @@
               .hidden{ 'data-admin-actions-target': 'dropdown' }
                 .origin-top-right.absolute.z-10.right-0.w-56.rounded-md.shadow-lg.bg-white.ring-1.ring-black.ring-opacity-5.focus:outline-none
                   .py-1
-                    = link_to 'Impersonate', impersonate_user_path(user), method: :post, class: 'text-purple-700 block px-4 py-2 text-sm hover:bg-purple-100 hover:text-purple-900'
-                    = link_to 'Reset 2FA', reset_2fa_for_user_path(user, q: @query_params), method: :delete, class: 'text-purple-700 block px-4 py-2 text-sm hover:bg-purple-100 hover:text-purple-900', data: { confirm: "Are you sure you want to reset this user's 2FA?\nThis cannot be undone." }
-                    - if user.unaccepted_rep?
-                      = link_to 'Resend Invite', resend_self_assessment_invite_path(user, q: @query_params), method: :post, class: 'text-purple-700 block px-4 py-2 text-sm hover:bg-purple-100 hover:text-purple-900', data: { confirm: 'This will invalidate the existing invitation and send a new invite email for each location the representative is associated with. Are you sure?' }
+                    = button_to 'Impersonate', impersonate_user_path(user), class: dropdown_button_class(is_disabled: false)
+                    = button_to 'Reset 2FA', reset_2fa_for_user_path(user, q: @query_params), method: :delete, class: dropdown_button_class(is_disabled: false), data: { confirm: "Are you sure you want to reset this user's 2FA?\nThis cannot be undone." }
+                    - if user.current_assessment
+                      = button_to 'Skip payment step', assessment_skip_payment_path(user.current_assessment), class: dropdown_button_class(is_disabled: user.current_assessment.paid?), disabled: user.current_assessment.paid?, data: { confirm: 'Are you sure?' }
+                    = button_to 'Resend Invite', resend_self_assessment_invite_path(user, q: @query_params), class: dropdown_button_class(is_disabled: !user.unaccepted_rep?), disabled: !user.unaccepted_rep?, data: { confirm: 'This will invalidate the existing invitation and send a new invite email for each location the representative is associated with. Are you sure?' }
 
   = paginate @users
