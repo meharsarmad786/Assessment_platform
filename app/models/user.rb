@@ -86,8 +86,8 @@ class User < ApplicationRecord
     elsif viewable_organisation.present?
       :permitted_viewer
     else
-      # NOTE: Ideally this shouldn't be returned but as our current support
-      #       processes have us meddling directly in the data base sometimes a
+      # NOTE: Ideally this shouldn't be returned but, as our current support
+      #       processes have us meddling directly in the database, sometimes a
       #       user might end up without a type.
       :unknown
     end
