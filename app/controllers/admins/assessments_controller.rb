@@ -1,5 +1,5 @@
 class Admins::AssessmentsController < Admins::BaseController
-  before_action :set_assessment
+  before_action :set_assessment, only: [:skip_payment]
   # Allows an admin to push an assessment through the payment step
   # Redirects back to the user index with any search query maintained (params[:q])
   def skip_payment
