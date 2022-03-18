@@ -17,7 +17,11 @@ class Admins::UsersController < Admins::BaseController
 
   # PATCH/PUT admins/users/:id
   def update
-    if @user.update(user_params)
+    # Currently this action only updates email addresses.
+    # When an email address is updated, we also want to trigger a password reset
+    # and a 2FA reset so the old user can no longer log in.
+    if @user.update(user_params.merge(password: SecureRandom.hex, last_otp_at: nil))
+      @user.send_reset_password_instructions
       redirect_to admins_users_path, notice: 'User was successfully updated.'
     else
       render :edit, status: :unprocessable_entity
