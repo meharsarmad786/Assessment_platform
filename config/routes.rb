@@ -163,6 +163,7 @@ Rails.application.routes.draw do
     patch '/active_surveys/update_all', to: 'admins/active_surveys#update_all', as: :update_active_surveys
     post '/assessments/:id/skip_payment', to: 'admins/assessments#skip_payment', as: :assessment_skip_payment
     delete '/users/:id/reset_2fa', to: 'admins/users#reset_2fa', as: :reset_2fa_for_user
+    post '/user/:id/resend_self_assessment_invite', to: 'admins/users#resend_self_assessment_invite', as: :resend_self_assessment_invite
   end
 
   namespace :admins do

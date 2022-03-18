@@ -45,6 +45,9 @@ en:
           created: "Question created"
         update:
           updated: "Question updated"
+    users:
+      index:
+        representative: 'Representative/Champion'
 
   activerecord:
     attributes:

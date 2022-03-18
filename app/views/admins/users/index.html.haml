@@ -16,7 +16,7 @@
       - @users.each do |user|
         %tr
           %td.p-1= user.email
-          %td.p-1= user.owner_of ? 'Owner' : 'Representative'
+          %td.p-1= t(".#{user.type.to_s}")
           %td.p-1= user.owner_of&.name
           %td.p-1= user.representative_for&.map(&:name)&.join(', ')
           %td.p-1
@@ -35,5 +35,6 @@
                     = button_to 'Reset 2FA', reset_2fa_for_user_path(user, q: @query_params), method: :delete, class: dropdown_button_class(is_disabled: false), data: { confirm: "Are you sure you want to reset this user's 2FA?\nThis cannot be undone." }
                     - if user.current_assessment
                       = button_to 'Skip payment step', assessment_skip_payment_path(id: user.current_assessment, q: @query_params), class: dropdown_button_class(is_disabled: user.current_assessment.paid?), disabled: user.current_assessment.paid?, data: { confirm: 'Are you sure?' }
+                    = button_to 'Resend Invite', resend_self_assessment_invite_path(user, q: @query_params), class: dropdown_button_class(is_disabled: !user.unaccepted_rep?), disabled: !user.unaccepted_rep?, data: { confirm: 'This will invalidate the existing invitation and send a new invite email for each location the representative is associated with. Are you sure?' }
 
   = paginate @users
