@@ -31,7 +31,9 @@
               .hidden{ 'data-admin-actions-target': 'dropdown' }
                 .origin-top-right.absolute.z-10.right-0.w-56.rounded-md.shadow-lg.bg-white.ring-1.ring-black.ring-opacity-5.focus:outline-none
                   .py-1
-                    = link_to 'Impersonate', impersonate_user_path(user), method: :post, class: 'text-purple-700 block px-4 py-2 text-sm hover:bg-purple-100 hover:text-purple-900'
-                    = link_to 'Reset 2FA', reset_2fa_for_user_path(user, q: @query_params), method: :delete, class: 'text-purple-700 block px-4 py-2 text-sm hover:bg-purple-100 hover:text-purple-900', data: { confirm: "Are you sure you want to reset this user's 2FA?\nThis cannot be undone." }
+                    = button_to 'Impersonate', impersonate_user_path(user), class: dropdown_button_class(is_disabled: false), id: "test-impersonate-user-#{user.id}"
+                    = button_to 'Reset 2FA', reset_2fa_for_user_path(user, q: @query_params), method: :delete, class: dropdown_button_class(is_disabled: false), data: { confirm: "Are you sure you want to reset this user's 2FA?\nThis cannot be undone." }
+                    - if user.current_assessment
+                      = button_to 'Skip payment step', assessment_skip_payment_path(id: user.current_assessment, q: @query_params), class: dropdown_button_class(is_disabled: user.current_assessment.paid?), disabled: user.current_assessment.paid?, data: { confirm: 'Are you sure?' }
 
   = paginate @users
