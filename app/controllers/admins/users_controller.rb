@@ -20,7 +20,8 @@ class Admins::UsersController < Admins::BaseController
     # Currently this action only updates email addresses.
     # When an email address is updated, we also want to trigger a password reset
     # and a 2FA reset so the old user can no longer log in.
-    if @user.update(user_params.merge(password: SecureRandom.hex, last_otp_at: nil))
+    temp_password = SecureRandom.hex
+    if @user.update!(user_params.merge(password: temp_password, password_confirmation: temp_password, last_otp_at: nil))
       @user.send_reset_password_instructions
       redirect_to admins_users_path, notice: 'User was successfully updated.'
     else
