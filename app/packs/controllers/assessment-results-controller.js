@@ -12,7 +12,7 @@ export default class extends Controller {
   }
 
   // This function is called when a user clicks within the window.
-  // Unless the user clicks on the dropdown or dropdown button, this funciton
+  // Unless the user clicks on the dropdown or dropdown button, this function
   // will hide the dropdown.
   handleClick(event) {
     if (event) {

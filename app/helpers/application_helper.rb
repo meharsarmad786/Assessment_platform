@@ -86,6 +86,10 @@ module ApplicationHelper
     total >= Rails.configuration.minimum_granularity
   end
 
+  def dropdown_button_class(is_disabled:)
+    is_disabled ? 'text-grey block px-4 py-2 text-sm bg-white w-full' : 'text-purple-700 block px-4 py-2 text-sm hover:bg-purple-100 hover:text-purple-900 bg-white w-full'
+  end
+
   private
 
   # Rails doesn't sanitise HTTP_REFERER header used in `link_to :back` (it only

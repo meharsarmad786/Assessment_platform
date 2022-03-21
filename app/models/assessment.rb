@@ -94,6 +94,10 @@ class Assessment < ApplicationRecord
     mark_within_bounds(80, 101)
   end
 
+  def paid?
+    !in_state? :unpaid
+  end
+
   private
 
   def mark_within_bounds(lower_bound, upper_bound)

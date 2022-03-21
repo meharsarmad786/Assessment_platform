@@ -43,6 +43,10 @@ class User < ApplicationRecord
     email.ends_with?('@pixielabs.io')
   end
 
+  def current_assessment
+    organisation&.current_assessment
+  end
+
   def incomplete_self_assessments
     representative_for.includes(:self_assessment_submission).where(submissions: { submitted_at: nil })
   end
@@ -72,5 +76,26 @@ class User < ApplicationRecord
 
   def non_owner_rep?
     owner_of.nil? && representative_for.any?
+  end
+
+  def type
+    if owner_of.present?
+      :owner
+    elsif representative_for.any?
+      :representative
+    elsif viewable_organisation.present?
+      :permitted_viewer
+    else
+      # NOTE: Ideally this shouldn't be returned but, as our current support
+      #       processes have us meddling directly in the database, sometimes a
+      #       user might end up without a type.
+      :unknown
+    end
+  end
+
+  # Returns a bool for whether a user is a representative/champion who has
+  # not accepted their invite email.
+  def unaccepted_rep?
+    type == :representative && !invitation_accepted?
   end
 end
