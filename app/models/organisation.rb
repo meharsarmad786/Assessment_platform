@@ -20,6 +20,16 @@ class Organisation < ApplicationRecord
 
   validates :permitted_domains, presence: true
 
+  def users
+    owner = User.where(owner_of: self)
+    all_users = owner + viewers + current_reps
+    all_users.uniq
+  end
+
+  def current_reps
+    current_assessment.representatives.uniq
+  end
+
   def most_recent_employee_assessment
     assessments
       .in_state('employee_assessment_processed')
