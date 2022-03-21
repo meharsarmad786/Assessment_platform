@@ -17,7 +17,7 @@
         %tr
           %td.p-1= user.email
           %td.p-1= t(".#{user.type.to_s}")
-          %td.p-1= user.owner_of&.name
+          %td.p-1= user.organisation&.name
           %td.p-1= user.representative_for&.map(&:name)&.join(', ')
           %td.p-1
             - if user.owner_of&.current_assessment
