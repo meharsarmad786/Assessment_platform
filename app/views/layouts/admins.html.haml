@@ -2,6 +2,7 @@
   .bg-white.shadow.mb-10.-mt-7
     .container.flex.justify-center.items-center.items-stretch
       = render 'application/admin_link', text: 'View Users', path: admins_users_path
+      = render 'application/admin_link', text: 'View Organisations', path: admins_organisations_path
       = render 'application/admin_link', text: 'View Surveys', path: admins_surveys_path
       = render 'application/admin_link', text: t('admin_access.sign_out'), path: destroy_admin_session_path, link_to_args: {method: :delete}
 

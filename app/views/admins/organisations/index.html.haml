@@ -1,0 +1,23 @@
+%form{method: 'GET', action: admins_organisations_path}
+  .w-full.mb-5
+    %input.bg-white.rounded.text-purple-dark.p-2.ml-2{class: 'w-1/2', name: 'q', type: 'search', placeholder: 'Search for a organisation by name', value: params[:q]}
+    %button.button.bg-black.text-white.ml-5 Search
+.bg-white.border.rounded.p-5
+  %table.table-auto.w-full.divide-y-4.divide-solid
+    %thead
+      %tr.font-bold.text-xl
+        %td Name:
+        %td Type:
+        %td Owner:
+        %td Departments:
+        %td Locations:
+    %tbody.divide-y-4.divide-solid
+      - @organisations.each do |organisation|
+        %tr
+          %td.p-1= organisation.name
+          %td.p-1= organisation.school_type.present? ? organisation.school_type.titleize : organisation.organisation_type.titleize
+          %td.p-1= organisation.owner&.email
+          %td.p-1= organisation.current_assessment&.departments.count
+          %td.p-1= organisation.current_assessment&.locations.count
+
+  = paginate @organisations
