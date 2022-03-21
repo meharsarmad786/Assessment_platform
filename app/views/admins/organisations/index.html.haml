@@ -11,6 +11,7 @@
         %td Owner:
         %td Departments:
         %td Locations:
+        %td
     %tbody.divide-y-4.divide-solid
       - @organisations.each do |organisation|
         %tr
@@ -19,5 +20,16 @@
           %td.p-1= organisation.owner&.email
           %td.p-1= organisation.current_assessment&.departments.count
           %td.p-1= organisation.current_assessment&.locations.count
+          %td.p-1
+          %td.p-1.flex.justify-end{ 'data-controller': 'admin-actions', 'data-admin-actions-target': 'dropdownToggle' }
+            .relative.inline-block.text-left
+              %button.button.purple.flex.gap-x-2{ 'data-action': 'click->admin-actions#openDropdown click@window->admin-actions#handleClick' }
+                Actions
+                .transition.duration-500{ 'data-admin-actions-target': 'chevron' }
+                  = render 'icons/chevron_down'
+              .hidden{ 'data-admin-actions-target': 'dropdown' }
+                .origin-top-right.absolute.z-10.right-0.w-56.rounded-md.shadow-lg.bg-white.ring-1.ring-black.ring-opacity-5.focus:outline-none
+                  .py-1
+                    = button_to 'Edit', edit_admins_organisation_path(organisation), method: :get, class: dropdown_button_class(is_disabled: false)
 
   = paginate @organisations
