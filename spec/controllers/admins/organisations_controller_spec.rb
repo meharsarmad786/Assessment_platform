@@ -7,6 +7,7 @@ RSpec.describe Admins::OrganisationsController do
   let!(:location) { create :location, :with_representative, assessment: assessment }
   let!(:representative) { location.representative }
   let!(:owner) { organisation.owner }
+  let!(:unauthorised_user) { create :user }
 
   context 'when an admin is signed in' do
     before do
@@ -41,10 +42,28 @@ RSpec.describe Admins::OrganisationsController do
           expect(owner.reload.viewable_organisation).to eq(organisation)
         end
 
-        it 'can return an error' do
-          expect { patch :update, params: { id: organisation.id, organisation: { owner: nil } } }
-            .to raise_error
+        it 'can return a validation error' do
+          patch :update, params: { id: organisation.id, organisation: { owner: nil } }
+
+          expect(response).to have_http_status(422)
           expect(organisation.reload.owner).to_not eq(nil)
+        end
+
+        it 'cannot add a user from outside the organisation' do
+          patch :update, params: { id: organisation.id, organisation: { owner: unauthorised_user } }
+
+          expect(response).to have_http_status(422)
+          expect(organisation.reload.owner).to_not eq(unauthorised_user)
+        end
+
+        it 'cannot add a user that already is a permitted viewer of a different organisation' do
+          organisation_2 = create :organisation
+          representative.update!(viewable_organisation: organisation_2)
+
+          patch :update, params: { id: organisation.id, organisation: { owner: representative.reload } }
+
+          expect(response).to have_http_status(422)
+          expect(organisation.reload.owner).to_not eq(representative)
         end
       end
     end

@@ -21,10 +21,16 @@ class Admins::OrganisationsController < Admins::BaseController
   # Currently used for updating the organisation owner. Possible to extend.
   def update
     original_owner = @organisation.owner
-    new_owner = @organisation.users.find(organisation_params[:owner_id])
+    new_owner = @organisation.users.find_by(id: organisation_params[:owner_id])
 
     unless new_owner.present?
       @organisation.errors.add(:base, 'New owner not found')
+      return render :edit, status: :unprocessable_entity
+    end
+
+    # check that the new owner is not a permitted viewer of another organisation
+    if new_owner.viewable_organisation.present? && new_owner.viewable_organisation != @organisation
+      @organisation.errors.add(:base, 'This user cannot become an owner of this organisation. Please contact Pixie Labs support.')
       return render :edit, status: :unprocessable_entity
     end
 
