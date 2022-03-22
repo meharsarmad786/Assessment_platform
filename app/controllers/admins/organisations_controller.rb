@@ -3,7 +3,7 @@ class Admins::OrganisationsController < Admins::BaseController
 
   # GET admins/organisations
   def index
-    @organisations = Organisation.all.order(created_at: :desc)
+    @organisations = Organisation.includes(:owner).all.order(created_at: :desc)
 
     if params[:q].present?
       @query_params = params[:q].downcase.strip
@@ -18,8 +18,18 @@ class Admins::OrganisationsController < Admins::BaseController
   end
 
   # PATCH/PUT admins/organisations/:id
+  # Currently used for updating the organisation owner. Possible to extend.
   def update
-    if @organisation.update(organisation_params)
+    original_owner = @organisation.owner
+    new_owner = @organisation.users.find(organisation_params[:owner_id])
+
+    unless new_owner.present?
+      @organisation.errors.add(:base, 'New owner not found')
+      return render :edit, status: :unprocessable_entity
+    end
+
+    # if the owner is being updated then make the original owner a permitted viewer before updating the owner.
+    if original_owner.update!(viewable_organisation_id: @organisation.id) && @organisation.update!(owner_id: new_owner.id)
       redirect_to admins_organisations_path, notice: 'Organisation was successfully updated.'
     else
       render :edit, status: :unprocessable_entity
@@ -33,6 +43,6 @@ class Admins::OrganisationsController < Admins::BaseController
   end
 
   def organisation_params
-    params.require(:organisation).permit(:owner)
+    params.require(:organisation).permit(:owner_id)
   end
 end

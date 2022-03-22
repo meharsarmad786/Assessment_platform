@@ -9,6 +9,8 @@ class Organisation < ApplicationRecord
   has_one :current_assessment,
     ->(organisation) { organisation.assessments.order(created_at: :desc) },
     class_name: 'Assessment'
+  has_many :locations, through: :current_assessment
+  has_many :departments, through: :current_assessment
 
   has_many :viewers, class_name: 'User', foreign_key: :viewable_organisation_id, dependent: :nullify
   has_many :action_plan_items, dependent: :destroy
@@ -23,7 +25,8 @@ class Organisation < ApplicationRecord
   def users
     owner = User.where(owner_of: self)
     all_users = owner + viewers + current_reps
-    all_users.uniq
+    # return as active record relation to allow querying
+    User.where(id: all_users.uniq.pluck(:id))
   end
 
   def current_reps

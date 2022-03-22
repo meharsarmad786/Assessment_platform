@@ -12,7 +12,7 @@
 
       .field
         = form.label :owner_id, class: 'form-label'
-        = form.select :owner_id, options_for_select(@organisation.users.collect { | user | [user.email, user.id] }, @organisation.owner_id), {}, class: 'bg-grey-main-bg border rounded-md h-full w-full py-2 px-1 md:px-4 text-left'
+        = form.select :owner_id, options_for_select(user_options(@organisation)), {selected: @organisation.owner_id}, class: 'bg-grey-main-bg border rounded-md h-full w-full py-2 px-1 md:px-4 text-left'
 
       .text-right
         = form.submit 'Update', class: 'button green mt-6'
