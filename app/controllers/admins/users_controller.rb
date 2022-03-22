@@ -76,6 +76,21 @@ class Admins::UsersController < Admins::BaseController
     render 'index', status: :bad_request
   end
 
+  def destroy
+    user = User.find(params[:id])
+    # validations:
+    # we cannot delete a user that is an owner of an
+    # organisation or a representative for a location
+    unless user.owner_of.any? || user.representative_for.any?
+      if user.destroy
+        flash[:notice] = 'User deleted.'
+      else
+        flash[:alert] = "Couldn't delete user. #{action_plan_item.errors.full_messages.to_sentence}"
+      end
+    end
+    redirect_to admins_users_path
+  end
+
   private
 
   # Method to fetch and filter all the users from the DB.

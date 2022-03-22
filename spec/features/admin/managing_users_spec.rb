@@ -82,4 +82,14 @@ RSpec.describe 'When managing users', type: :feature, js: true do
       end
     end
   end
+
+  context 'when deleting a user' do
+    context 'if a user is a representative for a location' do
+      it 'button is disabled' do
+        visit admins_users_path(q: user_1.email)
+        click_button 'Actions'
+        expect(page).to have_button('Delete', disabled: true)
+      end
+    end
+  end
 end
