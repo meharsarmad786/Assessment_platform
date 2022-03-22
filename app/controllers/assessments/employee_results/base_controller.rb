@@ -1,6 +1,8 @@
 module Assessments
   module EmployeeResults
     class BaseController < ApplicationController
+      include HasFilterableParams
+
       before_action :authenticate_user!, :find_organisation!, :load_assessment!,
         :ensure_assessment_is_paid!
 

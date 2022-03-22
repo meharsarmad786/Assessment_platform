@@ -1,5 +1,5 @@
 .relative{ 'data-controller': 'assessment-results', 'data-assessment-results-target': 'dropdownToggle' }
-  = button_tag class: "text-left w-36 sm:w-40 rounded-md border border-grey-5 px-4 py-2 bg-transparent hover:bg-gray-50",  'data-action': "click->assessment-results#openDropdown click@window->assessment-results#handleClick" do
+  = button_tag class: "text-left w-36 sm:w-48 rounded-md border border-grey-5 px-4 py-2 bg-transparent hover:bg-gray-50",  'data-action': "click->assessment-results#openDropdown click@window->assessment-results#handleClick" do
     .flex.justify-between.items-center
       = dropdown_button_copy
       %div{ 'data-assessment-results-target': "downChevron" }

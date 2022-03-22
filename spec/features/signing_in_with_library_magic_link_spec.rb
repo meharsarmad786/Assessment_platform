@@ -206,8 +206,10 @@ RSpec.describe 'Signing in with a library magic link' do
         end
 
         it 'redirect to login, then OTP, then Dashboard, then Library' do
+          # Visit first so we definitely have a browser window open to resize;
+          # have a feeling that otherwise it doesn't get resized back properly
+          visit new_library_magic_link_path(organisation)
           resize_to 1440, 900 do
-            visit new_library_magic_link_path(organisation)
             fill_in 'email', with: email
             click_button 'Send me a link'
             # Redirects them to the main login page

@@ -18,7 +18,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
     rep = location_1.representative
     rep.update!(confirmed_at: Time.now)
     location_2.update!(representative: rep)
-    return rep
+    rep
   end
 
   let!(:likert_answer_1) { create :answer, :likert }

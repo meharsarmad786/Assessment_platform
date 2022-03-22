@@ -74,9 +74,21 @@ blocks:
           commands:
             - export PERCY_PARALLEL_NONCE=$SEMAPHORE_WORKFLOW_ID
             - export PERCY_PARALLEL_TOTAL=5
-            - yarn run percy exec -- bundle exec rake knapsack_pro:queue:rspec
+            - yarn run percy exec -- bundle exec rake "knapsack_pro:queue:rspec[--format documentation --format RspecJunitFormatter --out tmp/rspec.xml]"
+
+      epilogue:
+        always:
+          commands:
+            - test-results publish tmp/rspec_final_results.xml
 
       secrets:
         - name: Codecov
         - name: Percy
         - name: Rails
+
+after_pipeline:
+  task:
+    jobs:
+      - name: Publish Results
+        commands:
+          - test-results gen-pipeline-report

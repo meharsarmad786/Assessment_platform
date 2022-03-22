@@ -9,6 +9,17 @@ end
 require 'knapsack_pro'
 KnapsackPro::Adapters::RSpecAdapter.bind
 
+# See <https://knapsackpro.com/faq/question/how-to-use-junit-formatter> for
+# info on why this is necessary.
+TMP_RSPEC_XML_REPORT = 'tmp/rspec.xml'
+FINAL_RSPEC_XML_REPORT = 'tmp/rspec_final_results.xml'
+
+KnapsackPro::Hooks::Queue.after_subset_queue do |_queue_id, _subset_queue_id|
+  if File.exist?(TMP_RSPEC_XML_REPORT)
+    FileUtils.mv(TMP_RSPEC_XML_REPORT, FINAL_RSPEC_XML_REPORT)
+  end
+end
+
 require 'email_spec'
 require 'email_spec/rspec'
 
