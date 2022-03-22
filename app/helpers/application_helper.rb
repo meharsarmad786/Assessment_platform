@@ -72,13 +72,6 @@ module ApplicationHelper
     params.permit(:assessment_id, compare: [:assessment_id, :location_id, :department_id])
   end
 
-  # Use this to preserve location params between requests. Made originally for
-  # ensuring when we load section results via AJAX we pass all the filter
-  # params through
-  def location_params
-    params.slice(:location).permit!
-  end
-
   # A fallback-based t() that we use for demographics.
   def fallback_t(key, suffix)
     t "#{key}.#{suffix}", default: key.to_sym
@@ -91,6 +84,10 @@ module ApplicationHelper
     # Sum number of responses
     total = aggregated_answers.where(question: question).sum('num_of_responses')
     total >= Rails.configuration.minimum_granularity
+  end
+
+  def dropdown_button_class(is_disabled:)
+    is_disabled ? 'text-grey block px-4 py-2 text-sm bg-white w-full' : 'text-purple-700 block px-4 py-2 text-sm hover:bg-purple-100 hover:text-purple-900 bg-white w-full'
   end
 
   private

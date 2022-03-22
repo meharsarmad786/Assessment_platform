@@ -28,4 +28,6 @@ def create_self_assessment_closed_assessment!(user)
   assessment.transition_to! :self_assessment_launched
   answer.submission.update!(submitted_at: Time.now)
   assessment.transition_to! :self_assessment_closed
+
+  assessment
 end

@@ -1,5 +1,5 @@
-= render 'assessments/shared/custom_dropdown', dropdown_button_copy: location_dropdown_copy do
-  - if current_user.owner_of == @assessment.organisation
-    = link_to "Overall", send(path_helper, @assessment.id), class: combined_location_styles
-  - @locations.each do |location|
-    = link_to location.name, send(path_helper, @assessment.id, location: location.id), class: location_styles(location)
+= render 'assessments/shared/custom_dropdown', dropdown_button_copy: selected_dropdown_copy(@location, default: 'All Locations') do
+  - if current_user.owner_of == assessment.organisation
+    = link_to "All Locations", send(path_helper, assessment.id), class: combined_location_styles
+  - locations.each do |location|
+    = link_to location.name, send(path_helper, assessment.id, filterable_params.merge(location: location.id)), class: highlighted_option_styles(location, currently_selected: @location)

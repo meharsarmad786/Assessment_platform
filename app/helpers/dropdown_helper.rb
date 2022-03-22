@@ -17,8 +17,8 @@ module DropdownHelper
   end
 
   # Returns the appropriate styles for the location option in the dropdown.
-  def location_styles(location)
-    highlight_location = @location.present? && @location.id == location.id
+  def highlighted_option_styles(option, currently_selected: nil)
+    highlight_location = currently_selected == option
 
     dropdown_option_styles(highlight_location)
   end
@@ -41,8 +41,8 @@ module DropdownHelper
   end
 
   # Returns the correct copy for button that opens the dropdown.
-  def location_dropdown_copy
-    @location.nil? ? 'Overall' : @location.name
+  def selected_dropdown_copy(selected = nil, attr: :name, default: 'Overall')
+    selected.nil? ? default : selected.send(attr)
   end
 
   # Method to determine if the year-on-year option should be rendered.

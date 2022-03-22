@@ -10,5 +10,12 @@ FactoryBot.define do
     trait :confirmed do
       confirmed_at { Time.now }
     end
+
+    trait :representative do
+      after(:create) do |user, _|
+        assessment = create :assessment, :setting_up
+        create :location, assessment: assessment, representative: user
+      end
+    end
   end
 end

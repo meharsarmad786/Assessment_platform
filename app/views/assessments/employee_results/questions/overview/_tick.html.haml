@@ -18,6 +18,6 @@
 
     .hidden.xl:mx-8.pb-4.mt-4{ data: { results: { target: 'questionDetails' }, question_number: question.number_as_text } }
       = turbo_frame_tag "question-show-#{question.id}",
-        src: assessment_question_path(@assessment, question, location_params),
+        src: assessment_question_path(@assessment, question, filterable_params),
         loading: 'lazy' do
         .p-8.text-grey-2 Loading...

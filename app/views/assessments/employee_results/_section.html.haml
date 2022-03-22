@@ -20,7 +20,7 @@
           .flex-grow.md:flex-grow-0
             .w-full.md:w-64.2xl:w-80
               = turbo_frame_tag "bar-section-#{section.id}",
-                src: assessment_section_bar_path(@assessment, section, location_params),
+                src: assessment_section_bar_path(@assessment, section, filterable_params),
                 loading: 'lazy'
 
   .hidden{ data: { results: { target: 'details' } } }
@@ -28,5 +28,5 @@
       %turbo-frame{ id: "section_responses", src: assessment_comparisons_section_path(@assessment, section, comparison_params), loading: 'lazy' }
         = render 'assessments/employee_results/fetching_results'
     - else
-      %turbo-frame{ id: "section_responses", src: assessment_section_path(@assessment, section, location_params), loading: 'lazy' }
+      %turbo-frame{ id: "section_responses", src: assessment_section_path(@assessment, section, filterable_params), loading: 'lazy' }
         = render 'assessments/employee_results/fetching_results'
