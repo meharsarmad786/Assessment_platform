@@ -99,6 +99,7 @@ RSpec.describe 'When managing users', type: :feature, js: true do
       end
 
       expect(page).to have_text 'User was successfully updated.'
+      expect(page).to have_text 'new_email@example.com'
     end
   end
 end

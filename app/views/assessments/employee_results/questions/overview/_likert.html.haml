@@ -30,12 +30,12 @@
             - else
               .w-full.md:w-64.2xl:w-80
                 = turbo_frame_tag "question-bar-#{question.id}",
-                  src: assessment_question_bar_path(@assessment, question, location_params),
+                  src: assessment_question_bar_path(@assessment, question, filterable_params),
                   loading: 'lazy'
 
   .hidden{ data: { results: { target: 'questionDetails' }, 'question-number': question.number_as_text }}
     = turbo_frame_tag "question-show-#{question.id}",
-      src: local_assigns[:comparison] ? assessment_comparisons_question_path(@assessment, question, comparison_params) : assessment_question_path(@assessment, question, location_params),
+      src: local_assigns[:comparison] ? assessment_comparisons_question_path(@assessment, question, comparison_params) : assessment_question_path(@assessment, question, filterable_params),
       loading: 'lazy' do
       .p-8.text-grey-2 Loading...
 

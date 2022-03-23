@@ -1,5 +1,7 @@
 # Handles showing the results to the employee assessment to the owner.
 class Assessments::EmployeeResultsController < ApplicationController
+  include HasFilterableParams
+
   # TODO: This is v. similar to Assessments::SelfAssessmentResultsController
   before_action :authenticate_user!, :find_organisation!, :find_assessment!
   before_action :ensure_assessment_is_paid!
@@ -26,29 +28,14 @@ class Assessments::EmployeeResultsController < ApplicationController
       @categories = @organisation.action_plan_summary_categories
     end
 
-    @locations = @assessment.locations
-    @departments = @assessment.departments
-
-    if current_user.owner_of.present?
-      @location = Location.find(params[:location]) if params[:location].present?
-    elsif current_user.representative_for.present?
-      @locations = @locations.where(representative: current_user)
-      @location = if params[:location].present?
-        Location.find(params[:location])
-      else
-        # NOTE: We lazy load the colour bars. By adding the location to the
-        # params here, all the lazy loaded colour bars are scoped to the
-        # first location. Is there a better way to do this? 🤔
-        params[:location] = @locations.first.id
-        @locations.first
-      end
-    end
+    set_locations_and_location!
+    set_departments_and_department!
 
     @aggregated_answers = AggregatedAnswer.where assessment_id: @assessment.id
     # Pick a random question
     question = @aggregated_answers.limit(1).first.question
-    @demographic_data = DemographicsData.all(@assessment, question, location: @location)
-    @top_3_bottom_3_enabled = @demographic_data.count >= 6
+    @demographics_data = DemographicsData.all(@assessment, question, department: @department, location: @location)
+    @top_3_bottom_3_enabled = @demographics_data.count >= Rails.configuration.minimum_granularity
 
     # Fetch the sections for the assessment
     @sections = @assessment.employee_survey.sections.order(number: :asc)

@@ -37,7 +37,7 @@ module Assessments
         # demographics-controller.js
         # PATCH /assessments/:assessment_id/employee_results/comparisons/questions/:question_id/filter_demographics
         def filter_demographics
-          @top_3_bottom_3_enabled = @demographics_data.count >= 6
+          @top_3_bottom_3_enabled = @demographics_data.count >= Rails.configuration.minimum_granularity
           year_of_assessment = params[:assessment_year]
 
           begin
