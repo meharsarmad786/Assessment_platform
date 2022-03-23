@@ -28,7 +28,7 @@ class Organisation < ApplicationRecord
   end
 
   def current_reps
-    current_assessment.representatives.uniq
+    current_assessment&.representatives || User.none
   end
 
   def locations

@@ -22,7 +22,7 @@ RSpec.describe 'When managing users', type: :feature, js: true do
       expect(first_table_row).to have_text('0')
     end
 
-    it 'displays the organisation details' do
+    it 'can update the organisation owner' do
       visit(admins_organisations_path)
 
       first_table_row = page.all('tbody tr').first
@@ -38,6 +38,27 @@ RSpec.describe 'When managing users', type: :feature, js: true do
       end
 
       expect(page).to have_text('Organisation was successfully updated.')
+    end
+
+    it 'cannot add a user that already is a permitted viewer of a different organisation' do
+      organisation_2 = create :organisation
+      representative.update!(viewable_organisation: organisation_2)
+
+      visit(admins_organisations_path(q: organisation.name))
+
+      first_table_row = page.all('tbody tr').first
+      within first_table_row do
+        click_button 'Actions'
+        click_button 'Edit organisation'
+      end
+
+      select(representative.email, from: 'organisation_owner_id')
+
+      accept_confirm do
+        click_button 'Update'
+      end
+
+      expect(page).to have_text('This user cannot become an owner of this organisation. Please contact Pixie Labs support.')
     end
   end
 end
