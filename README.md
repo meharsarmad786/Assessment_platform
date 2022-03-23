@@ -1,13 +1,59 @@
-# README
+# The GEC assessment platform
+
+ ## Runbook
+[The GEC runbook](https://docs.google.com/document/d/1vU3Zo5PB9k-H_0hVBXquc84-5FbTGpT3z-i-ySf15t4/edit#heading=h.jpbdkgaei5vi)
+
+---
+
+## Pivitol Tracker
+[The GEC pivitol tracker](https://www.pivotaltracker.com/n/projects/2452871)
+
+---
+
+## URLs
+| Environment | URL |
+| --- | --- |
+| Local | localhost:3000 |
+| Staging | https://staging.app.thegec.org |
+| Production | https://app.thegec.org |
+
+---
+
+## Deployments
+[The GEC is deployed using Heroku](https://dashboard.heroku.com/teams/the-gec/apps)
+
+## Deploy to staging/production
+
+Make a PR from `master` to `staging` or `production` depending on which
+environment you want to deploy to. When you merge it in, after CI passes,
+Heroku will start the deployment.
+
+### Deploying to a phresh environment
+
+1. Create a new Heroku app in the assessment-platform pipeline
+2. Add the required addons (see `app.json` for a list)
+3. Set up your environment variables as per `app.json`.
+4. Deploy the code!
+5. Run `rails bootstrap` on the new environment to set it up.
+6. Configure the Heroku Scheduler tasks. Copy from another environment; it's
+   the session trimmer. Configure this after first deploy so it correctly
+   uses hobby dynos (if necessary), otherwise it defaults to expensive
+   Standard-1X.
+
+You'll also need to set up a Stripe account, webhook etc.
+
+---
 
 ## Requirements
 
 * Rails 6
 * Ruby 2.7.2
 * [Stripe CLI](https://stripe.com/docs/stripe-cli)
-* A copy of `config/credentials/development.key`, `config/master.key` and 
+* A copy of `config/credentials/development.key`, `config/master.key` and
   `config/credentials/test.key` from a developer.
 * Chromedriver.
+
+---
 
 ## Getting started
 
@@ -41,6 +87,8 @@ To create a user and set up a organisation.
 rake user:register
 ```
 
+---
+
 ## Creating an admin user
 
 Admins can impersonate representatives and organisation owners allowing them
@@ -51,27 +99,7 @@ To create an admin, locally or in production, run
 rake setup:create_admin
 ```
 
-## Deployment
-
-## Deploy to staging/production
-
-Make a PR from `master` to `staging` or `production` depending on which
-environment you want to deploy to. When you merge it in, after CI passes,
-Heroku will start the deployment.
-
-### Deploying to a phresh environment
-
-1. Create a new Heroku app in the assessment-platform pipeline
-2. Add the required addons (see `app.json` for a list)
-3. Set up your environment variables as per `app.json`.
-4. Deploy the code!
-5. Run `rails bootstrap` on the new environment to set it up.
-6. Configure the Heroku Scheduler tasks. Copy from another environment; it's
-   the session trimmer. Configure this after first deploy so it correctly
-   uses hobby dynos (if necessary), otherwise it defaults to expensive
-   Standard-1X.
-
-You'll also need to set up a Stripe account, webhook etc.
+---
 
 ### Stripe
 
@@ -93,6 +121,8 @@ the Rails credentials for the production/staging environment.
 EDITOR=vim rails credentials:edit
 ```
 
+---
+
 ## Running the development server
 
 Login to the Stripe CLI using the test account in 1Password, then run:
@@ -110,11 +140,15 @@ Then in a separate terminal run:
 heroku local
 ```
 
+---
+
 ## Running tests
 
 ```
 bin/rspec
 ```
+
+---
 
 ## Committing
 
@@ -125,7 +159,7 @@ rubocop to save us time in the review & testing process.
 You can set up overcommit by running the following commands:
 
 ```sh
-$ bundle install  # (if you haven't already) 
+$ bundle install  # (if you haven't already)
 $ bundle exec overcommit --install
 $ bundle exec overcommit --sign
 ```
