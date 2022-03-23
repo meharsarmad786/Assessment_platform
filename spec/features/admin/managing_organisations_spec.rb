@@ -12,18 +12,18 @@ RSpec.describe 'When managing users', type: :feature, js: true do
 
   context 'when visiting the organisation index' do
     it 'displays the organisation details' do
-      visit(admins_organisations_path)
+      visit(admins_organisations_path(q: organisation.name))
 
       first_table_row = page.all('tbody tr').first
 
       expect(first_table_row).to have_text(organisation.name)
       expect(first_table_row).to have_text(organisation.owner.email)
       expect(first_table_row).to have_text('Business')
-      expect(first_table_row).to have_text('0')
+      expect(first_table_row).to have_text('1')
     end
 
     it 'can update the organisation owner' do
-      visit(admins_organisations_path)
+      visit(admins_organisations_path(q: organisation.name))
 
       first_table_row = page.all('tbody tr').first
       within first_table_row do
