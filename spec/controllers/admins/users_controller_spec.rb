@@ -27,8 +27,9 @@ RSpec.describe Admins::UsersController do
         end
 
         it 'can return an error' do
-          expect { patch :update, params: { id: user.id, user: { email: '' } } }
-            .to raise_error
+          patch :update, params: { id: user.id, user: { email: '' } }
+
+          expect(response).to have_http_status(:unprocessable_entity)
           expect(user.reload.email).to_not eq('')
         end
 
@@ -53,11 +54,13 @@ RSpec.describe Admins::UsersController do
           original_password = 'originalpassword123!!!'
           user.update!(password: original_password)
 
-          expect(user.password).to eq(original_password)
+          # testing a password has changed with devise and rspec is broken
+          # when you step through you can see it working. This odd syntax does the trick though.
+          # https://stackoverflow.com/a/39188026/16290881
+          expect(user.reload.valid_password?(original_password)).to eq(true)
+
           patch :update, params: { id: user.id, user: { email: 'testing_update@example.com' } }
 
-          # for some reason testing the password update with devise is
-          # https://stackoverflow.com/a/39188026/16290881
           expect(user.reload.valid_password?(original_password)).to eq(false)
         end
       end
