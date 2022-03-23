@@ -32,11 +32,11 @@ class Organisation < ApplicationRecord
   end
 
   def locations
-    current_assessment&.locations
+    current_assessment&.locations || Location.none
   end
 
   def departments
-    current_assessment&.departments
+    current_assessment&.departments || Department.none
   end
 
   def most_recent_employee_assessment

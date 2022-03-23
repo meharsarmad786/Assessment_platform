@@ -1,6 +1,6 @@
 %tr
   %td.p-1= organisation.name
-  %td.p-1= organisation.school_type.present? ? organisation.school_type.titleize : organisation.organisation_type.titleize
+  %td.p-1= display_organisation_type(organisation)
   %td.p-1= organisation.owner&.email
   %td.p-1= organisation.locations.count
   %td.p-1
@@ -13,4 +13,4 @@
       .hidden{ 'data-admin-actions-target': 'dropdown' }
         .origin-top-right.absolute.z-10.right-0.w-56.rounded-md.shadow-lg.bg-white.ring-1.ring-black.ring-opacity-5.focus:outline-none
           .py-1
-            = button_to 'Edit', edit_admins_organisation_path(organisation), method: :get, class: dropdown_button_class(is_disabled: false)
+            = button_to 'Edit organisation', edit_admins_organisation_path(organisation), method: :get, class: dropdown_button_class(is_disabled: false)
