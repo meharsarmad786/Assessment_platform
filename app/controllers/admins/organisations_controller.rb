@@ -35,7 +35,7 @@ class Admins::OrganisationsController < Admins::BaseController
     end
 
     # if the owner is being updated then make the original owner a permitted viewer before updating the owner.
-    if original_owner.update!(viewable_organisation_id: @organisation.id) && @organisation.update!(owner_id: new_owner.id)
+    if original_owner.update(viewable_organisation_id: @organisation.id) && @organisation.update(owner_id: new_owner.id)
       redirect_to admins_organisations_path, notice: 'Organisation was successfully updated.'
     else
       render :edit, status: :unprocessable_entity
