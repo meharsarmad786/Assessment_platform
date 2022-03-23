@@ -81,7 +81,7 @@ class Admins::UsersController < Admins::BaseController
     # validations:
     # we cannot delete a user that is an owner of an
     # organisation or a representative for a location
-    unless user.owner_of.any? || user.representative_for.any?
+    unless user.owner_of.present? || user.representative_for.any?
       if user.destroy
         flash[:notice] = 'User deleted.'
       else

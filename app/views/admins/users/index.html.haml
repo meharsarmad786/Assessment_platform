@@ -36,6 +36,6 @@
                     - if user.current_assessment
                       = button_to 'Skip payment step', assessment_skip_payment_path(id: user.current_assessment, q: @query_params), class: dropdown_button_class(is_disabled: user.current_assessment.paid?), disabled: user.current_assessment.paid?, data: { confirm: 'Are you sure?' }
                     = button_to 'Resend Invite', resend_self_assessment_invite_path(user, q: @query_params), class: dropdown_button_class(is_disabled: !user.unaccepted_rep?), disabled: !user.unaccepted_rep?, data: { confirm: 'This will invalidate the existing invitation and send a new invite email for each location the representative is associated with. Are you sure?' }
-                    = button_to 'Delete', admins_user_path(user), class: dropdown_button_class(is_disabled: user.owner_of.any? || user.representative_for.any?), disabled: user.owner_of.any? || user.representative_for.any?, data: { confirm: 'Are you sure?' }
+                    = button_to 'Delete', admins_user_path(user), method: :delete, class: dropdown_button_class(is_disabled: user.owner_of.present? || user.representative_for.any?), disabled: user.owner_of.present? || user.representative_for.any?, data: { confirm: 'Are you sure?' }
 
   = paginate @users
