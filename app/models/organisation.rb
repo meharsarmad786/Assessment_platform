@@ -20,6 +20,25 @@ class Organisation < ApplicationRecord
 
   validates :permitted_domains, presence: true
 
+  def users
+    owner = User.where(owner_of: self)
+    all_users = owner + viewers + current_reps
+    # return as active record relation to allow querying
+    User.where(id: all_users.uniq.pluck(:id))
+  end
+
+  def current_reps
+    current_assessment&.representatives || User.none
+  end
+
+  def locations
+    current_assessment&.locations || Location.none
+  end
+
+  def departments
+    current_assessment&.departments || Department.none
+  end
+
   def most_recent_employee_assessment
     assessments
       .in_state('employee_assessment_processed')
