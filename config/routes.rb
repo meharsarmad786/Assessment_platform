@@ -167,7 +167,7 @@ Rails.application.routes.draw do
   end
 
   namespace :admins do
-    resources :users, only: [:index]
+    resources :users, only: [:index, :edit, :update]
     resources :otp_secrets, only: [:new, :create]
     resources :surveys, only: [:index, :new, :edit, :create, :update, :show] do
       resources :sections, except: [:show], module: 'surveys'
