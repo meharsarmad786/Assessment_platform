@@ -4,6 +4,7 @@
 # specific questions of the assessment.
 class Resource
   CACHE_EXPIRY = Rails.env.test? ? 48.hours : 1.hour
+  MAX_PER_REQUEST = 100
 
   class Set < Array
     def find_with_id(id)
@@ -23,22 +24,44 @@ class Resource
     alias_method :find, :find_with_id
   end
 
-  # Fetch the resources data from Dato CMS. Get the first 100 records - this
-  # is to override Dato's default of 20 items, and should be ample in case GEC
-  # want to add more resources. At some point, we might want to add pagination.
+  # Fetch the resources data from Dato CMS.
   def self.all(resource_type)
-    data = query <<~GRAPHQL
+    filter = <<~GRAPHQL
+      resourceType: {eq: "#{resource_type}"}
+    GRAPHQL
+
+    resources(filter)
+  end
+
+  # Unfurl pagination
+  def self.resources(filter)
+    offset = 0
+    results = Resource::Set.new
+
+    loop do
+      data = resources_page(filter, offset)
+      offset += data.resources.length
+      results.concat(data.resources)
+      # If we didn't get a full page of results, stop.
+      break if data.resources.length < MAX_PER_REQUEST
+    end
+
+    results
+  end
+
+  def self.resources_page(filters, offset = 0)
+    puts filters, offset
+    query <<~GRAPHQL
       {
         resources: allResources(
           filter: {
-            resourceType: {eq: "#{resource_type}"}
+            #{filters}
           },
-          first: "100"
+          first: "100",
+          skip: #{offset}
         ) #{content_query_snippet}
       }
     GRAPHQL
-
-    Set.new data.resources
   end
 
   # Fetches the resources to show on the dashboard. Resources to show there are
@@ -99,19 +122,12 @@ class Resource
   end
 
   def self.category_resources(resource_type, category_id)
-    data = query <<~GRAPHQL
-      {
-        resources: allResources (
-          filter: {
-            resourceType: {eq: "#{resource_type}"},
-            category: {anyIn: [#{category_id}]}
-          },
-          first: "100"
-        ) #{content_query_snippet}
-      }
+    filter = <<~GRAPHQL
+      resourceType: {eq: "#{resource_type}"},
+      category: {anyIn: [#{category_id}]}
     GRAPHQL
 
-    data.resources
+    resources(filter)
   end
 
   # DatoCMS doesnt allow you to get all resources within its parent category. This method
@@ -144,7 +160,7 @@ class Resource
     # result = Rails.cache.fetch(cache_key, force: true) do # this is here incase you need to force the cache to expire
     result = Rails.cache.fetch(cache_key, expires_in: CACHE_EXPIRY) do
       # Log something so we can spot cache misses.
-      puts "[DATOCMS] Query #{query.gsub("\n", " ").truncate(50)}" unless Rails.env.test?
+      puts "[DATOCMS] Query #{query.gsub("\n", " ")}" unless Rails.env.test?
 
       response = $datocms.query(query)
 
