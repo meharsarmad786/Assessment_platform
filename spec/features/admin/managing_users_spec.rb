@@ -84,6 +84,7 @@ RSpec.describe 'When managing users', type: :feature, js: true do
   end
 
   context 'when deleting a user' do
+    let(:neither_rep_nor_owner) { create :user }
     context 'if a user is a representative for a location' do
       it 'button is disabled' do
         visit admins_users_path(q: user_1.email)
@@ -105,14 +106,14 @@ RSpec.describe 'When managing users', type: :feature, js: true do
     end
 
     it 'can do so from the dashboard' do
-      visit admins_users_path(q: user_2.email)
+      visit admins_users_path(q: neither_rep_nor_owner.email)
       click_button 'Actions'
       expect(page).to have_button('Delete', disabled: false)
       accept_confirm do
         click_button 'Delete'
       end
       expect(page).to have_text 'User deleted.'
-      expect { user_2.reload }.to raise_error(ActiveRecord::RecordNotFound)
+      expect { neither_rep_nor_owner.reload }.to raise_error(ActiveRecord::RecordNotFound)
     end
   end
 end

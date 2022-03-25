@@ -78,13 +78,14 @@ class Admins::UsersController < Admins::BaseController
 
   def destroy
     user = User.find(params[:id])
-    # We cannot delete a user that is an owner of an organisation or a representative for a location.
-    if user.owner_of.present? || user.representative_for.any?
-      flash[:alert] = 'User that is an owner of an organisation or a representative for a location cannot be deleted.'
-    elsif user.destroy
-      flash[:notice] = 'User deleted.'
+    if user.deletable?
+      if user.destroy
+        flash[:notice] = 'User deleted.'
+      else
+        flash[:alert] = "Couldn't delete user. #{user.errors.full_messages.to_sentence}"
+      end
     else
-      flash[:alert] = "Couldn't delete user. #{user.errors.full_messages.to_sentence}"
+      flash[:alert] = 'User that is an owner of an organisation or a representative for a location cannot be deleted.'
     end
     redirect_to admins_users_path
   end

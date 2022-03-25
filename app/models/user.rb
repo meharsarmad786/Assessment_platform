@@ -78,6 +78,11 @@ class User < ApplicationRecord
     owner_of.nil? && representative_for.any?
   end
 
+  # We cannot delete a user that is an owner of an organisation or a representative for a location.
+  def deletable?
+    !(owner_of.present? || representative_for.any?)
+  end
+
   def type
     if owner_of.present?
       :owner
