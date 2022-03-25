@@ -17,7 +17,7 @@
         %tr
           %td.p-1= user.email
           %td.p-1= t(".#{user.type.to_s}")
-          %td.p-1= user.owner_of&.name
+          %td.p-1= user.organisation&.name
           %td.p-1= user.representative_for&.map(&:name)&.join(', ')
           %td.p-1
             - if user.owner_of&.current_assessment
@@ -32,6 +32,7 @@
                 .origin-top-right.absolute.z-10.right-0.w-56.rounded-md.shadow-lg.bg-white.ring-1.ring-black.ring-opacity-5.focus:outline-none
                   .py-1
                     = button_to 'Impersonate', impersonate_user_path(user), class: dropdown_button_class(is_disabled: false), id: "test-impersonate-user-#{user.id}"
+                    = button_to 'Edit user', edit_admins_user_path(user), method: :get, class: dropdown_button_class(is_disabled: false)
                     = button_to 'Reset 2FA', reset_2fa_for_user_path(user, q: @query_params), method: :delete, class: dropdown_button_class(is_disabled: false), data: { confirm: "Are you sure you want to reset this user's 2FA?\nThis cannot be undone." }
                     - if user.current_assessment
                       = button_to 'Skip payment step', assessment_skip_payment_path(id: user.current_assessment, q: @query_params), class: dropdown_button_class(is_disabled: user.current_assessment.paid?), disabled: user.current_assessment.paid?, data: { confirm: 'Are you sure?' }

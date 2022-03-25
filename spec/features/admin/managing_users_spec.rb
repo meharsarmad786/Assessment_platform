@@ -116,4 +116,24 @@ RSpec.describe 'When managing users', type: :feature, js: true do
       expect { neither_rep_nor_owner.reload }.to raise_error(ActiveRecord::RecordNotFound)
     end
   end
+
+  context "when an admin updates a user's email address" do
+    it 'works' do
+      visit admins_users_path
+
+      first_table_row = page.all('tbody tr').first
+      within first_table_row do
+        click_button 'Actions'
+        click_button 'Edit user'
+      end
+
+      fill_in 'user_email', with: 'new_email@example.com'
+      accept_confirm do
+        click_button 'Update'
+      end
+
+      expect(page).to have_text 'User was successfully updated.'
+      expect(page).to have_text 'new_email@example.com'
+    end
+  end
 end
