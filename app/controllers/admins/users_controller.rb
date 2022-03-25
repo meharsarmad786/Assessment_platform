@@ -93,6 +93,20 @@ class Admins::UsersController < Admins::BaseController
     render 'index', status: :bad_request
   end
 
+  def destroy
+    user = User.find(params[:id])
+    if user.deletable?
+      if user.destroy
+        flash[:notice] = 'User deleted.'
+      else
+        flash[:alert] = "Couldn't delete user. #{user.errors.full_messages.to_sentence}"
+      end
+    else
+      flash[:alert] = 'User that is an owner of an organisation or a representative for a location cannot be deleted.'
+    end
+    redirect_to admins_users_path
+  end
+
   private
 
   def set_user

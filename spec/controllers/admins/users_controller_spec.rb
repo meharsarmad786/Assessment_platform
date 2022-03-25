@@ -116,5 +116,31 @@ RSpec.describe Admins::UsersController do
         end
       end
     end
+
+    describe '#destroy' do
+      context 'if the request is successful' do
+        it 'deletes a user if all the validations are met' do
+          expect { delete :destroy, params: { id: user.id } }.to change { User.all.count }.by(-1)
+          expect(flash[:notice]).to eq 'User deleted.'
+        end
+      end
+
+      context 'if a request is unsuccessful' do
+        let(:representative) { create :user, :representative }
+
+        it 'does not delete a representative and shows a flash message' do
+          delete :destroy, params: { id: representative.id }
+          expect(representative.reload).not_to eq(nil)
+          expect(flash[:alert]).to eq 'User that is an owner of an organisation or a representative for a location cannot be deleted.'
+        end
+
+        it 'does not delete a user when there are errors and shows a flash message' do
+          allow_any_instance_of(User).to receive(:destroy).and_return(false)
+          delete :destroy, params: { id: user.id }
+          expect(response).not_to be_successful
+          expect(flash[:alert]).to eq "Couldn't delete user. "
+        end
+      end
+    end
   end
 end

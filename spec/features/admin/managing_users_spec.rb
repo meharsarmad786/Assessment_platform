@@ -83,6 +83,40 @@ RSpec.describe 'When managing users', type: :feature, js: true do
     end
   end
 
+  context 'when deleting a user' do
+    let(:neither_rep_nor_owner) { create :user }
+    context 'if a user is a representative for a location' do
+      it 'button is disabled' do
+        visit admins_users_path(q: user_1.email)
+        click_button 'Actions'
+        expect(page).to have_button('Delete', disabled: true)
+      end
+    end
+
+    context 'if a user is an owner of an organisation' do
+      let(:assessment) { create :assessment, :self_assessment_launched }
+      let(:organisation) { assessment.organisation }
+      let!(:org_owner) { organisation.owner }
+
+      it 'button is disabled' do
+        visit admins_users_path(q: org_owner.email)
+        click_button 'Actions'
+        expect(page).to have_button('Delete', disabled: true)
+      end
+    end
+
+    it 'can do so from the dashboard' do
+      visit admins_users_path(q: neither_rep_nor_owner.email)
+      click_button 'Actions'
+      expect(page).to have_button('Delete', disabled: false)
+      accept_confirm do
+        click_button 'Delete'
+      end
+      expect(page).to have_text 'User deleted.'
+      expect { neither_rep_nor_owner.reload }.to raise_error(ActiveRecord::RecordNotFound)
+    end
+  end
+
   context "when an admin updates a user's email address" do
     it 'works' do
       visit admins_users_path
