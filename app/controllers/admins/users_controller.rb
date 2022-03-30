@@ -22,7 +22,13 @@ class Admins::UsersController < Admins::BaseController
     # and a 2FA reset so the old user can no longer log in.
     temp_password = SecureRandom.hex
     if @user.update(user_params.merge(password: temp_password, password_confirmation: temp_password, last_otp_at: nil))
-      @user.send_reset_password_instructions
+      # check whether a user has accepted their invitation to be a representative
+      if @user.confirmed_at
+        @user.send_reset_password_instructions
+      else
+        @user.invite!
+      end
+
       redirect_to admins_users_path, notice: 'User was successfully updated.'
     else
       render :edit, status: :unprocessable_entity
