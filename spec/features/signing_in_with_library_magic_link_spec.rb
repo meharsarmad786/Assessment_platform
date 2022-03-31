@@ -158,6 +158,17 @@ RSpec.describe 'Signing in with a library magic link' do
     end
   end
 
+  context 'with an invalid email' do
+    let(:email) { 'some@invalid email' }
+
+    it 'shows an error' do
+      visit new_library_magic_link_path(organisation)
+      fill_in 'email', with: email
+      click_button 'Send me a link'
+      expect(page).to have_text('Please enter a valid email address')
+    end
+  end
+
   context 'with an existing owner' do
     let!(:assessment) { create :assessment, :employee_assessment_launched }
     let!(:organisation) { assessment.organisation }
