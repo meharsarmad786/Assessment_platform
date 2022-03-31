@@ -20,5 +20,8 @@ module MagicLinks::Sending
     EmployeeMailer.send(mailer_method, @email, @organisation.id).deliver_now
 
     render :check_your_email
+  rescue Mail::Field::IncompleteParseError
+    flash.now[:alert] = 'Please enter a valid email address'
+    render :new, status: 422
   end
 end
