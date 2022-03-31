@@ -19,10 +19,13 @@ RSpec.describe Admins::UsersController do
 
     describe '#update' do
       context "when updating a user's email" do
-        let(:unconfirmed_representative) { create :user }
+        let(:location) { create :location, :with_representative }
+        let(:unconfirmed_representative) { location.representative }
+
         before do
           unconfirmed_representative.invite!
         end
+
         it 'works' do
           patch :update, params: { id: user.id, user: { email: 'testing_update@example.com' } }
           expect(response).to redirect_to(admins_users_path)

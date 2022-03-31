@@ -23,10 +23,10 @@ class Admins::UsersController < Admins::BaseController
     temp_password = SecureRandom.hex
     if @user.update(user_params.merge(password: temp_password, password_confirmation: temp_password, last_otp_at: nil))
       # check whether a user has accepted their invitation to be a representative
-      if @user.confirmed_at
-        @user.send_reset_password_instructions
-      else
+      if @user.unaccepted_rep?
         @user.invite!
+      else
+        @user.send_reset_password_instructions
       end
 
       redirect_to admins_users_path, notice: 'User was successfully updated.'
