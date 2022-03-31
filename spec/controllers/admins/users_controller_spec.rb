@@ -20,11 +20,7 @@ RSpec.describe Admins::UsersController do
     describe '#update' do
       context "when updating a user's email" do
         let(:location) { create :location, :with_representative }
-        let(:unconfirmed_representative) { location.representative }
-
-        before do
-          unconfirmed_representative.invite!
-        end
+        let!(:unconfirmed_representative) { location.representative }
 
         it 'works' do
           patch :update, params: { id: user.id, user: { email: 'testing_update@example.com' } }
@@ -59,7 +55,7 @@ RSpec.describe Admins::UsersController do
           last_email = ActionMailer::Base.deliveries.last
 
           expect(last_email.to).to include('testing_update@example.com')
-          expect(last_email.subject).to eq('Invitation instructions')
+          expect(last_email.subject).to include('GEC Self Assessment for')
         end
 
         it "resets the user's 2FA" do
