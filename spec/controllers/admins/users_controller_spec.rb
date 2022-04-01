@@ -19,6 +19,9 @@ RSpec.describe Admins::UsersController do
 
     describe '#update' do
       context "when updating a user's email" do
+        let(:location) { create :location, :with_representative }
+        let!(:unconfirmed_representative) { location.representative }
+
         it 'works' do
           patch :update, params: { id: user.id, user: { email: 'testing_update@example.com' } }
           expect(response).to redirect_to(admins_users_path)
@@ -33,7 +36,7 @@ RSpec.describe Admins::UsersController do
           expect(user.reload.email).to_not eq('')
         end
 
-        it 'triggers the send reset password instructions email' do
+        it 'triggers the send reset password instructions email if the rep has accepted the invitation' do
           expect { patch :update, params: { id: user.id, user: { email: 'testing_update@example.com' } } }
             .to change { ActionMailer::Base.deliveries.size }
             .by(1)
@@ -42,6 +45,17 @@ RSpec.describe Admins::UsersController do
 
           expect(last_email.subject).to eq('Reset password instructions')
           expect(last_email.to).to include('testing_update@example.com')
+        end
+
+        it 'triggers the send invitation email for users that have not accepted an invitation to be a representative' do
+          expect { patch :update, params: { id: unconfirmed_representative.reload.id, user: { email: 'testing_update@example.com' } } }
+            .to change { ActionMailer::Base.deliveries.size }
+            .by(1)
+
+          last_email = ActionMailer::Base.deliveries.last
+
+          expect(last_email.to).to include('testing_update@example.com')
+          expect(last_email.subject).to include('GEC Self Assessment for')
         end
 
         it "resets the user's 2FA" do
