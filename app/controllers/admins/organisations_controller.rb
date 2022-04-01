@@ -34,8 +34,19 @@ class Admins::OrganisationsController < Admins::BaseController
       return render :edit, status: :unprocessable_entity
     end
 
+    # once organisation is updated the new_owner's type changes from
+    # :representative to :owner, so we have to check this before update
+    new_owner_is_unaccepted_rep = new_owner.unaccepted_rep?
+
     # if the owner is being updated then make the original owner a permitted viewer before updating the owner.
-    if original_owner.update(viewable_organisation_id: @organisation.id) && @organisation.update(owner_id: new_owner.id)
+    if original_owner.update(viewable_organisation_id: @organisation.id) && @organisation.update(owner: new_owner)
+      # if the new owner hasn't accepted to be the representative,
+      # we want to confirm their email and resend a password reset intructions email.
+      if new_owner_is_unaccepted_rep
+        new_owner.confirm
+        new_owner.send_reset_password_instructions
+      end
+
       redirect_to admins_organisations_path, notice: 'Organisation was successfully updated.'
     else
       render :edit, status: :unprocessable_entity
