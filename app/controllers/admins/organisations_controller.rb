@@ -40,8 +40,9 @@ class Admins::OrganisationsController < Admins::BaseController
 
     # if the owner is being updated then make the original owner a permitted viewer before updating the owner.
     ActiveRecord::Base.transaction do
-      original_owner.update(viewable_organisation_id: @organisation.id)
-      @organisation.update(owner: new_owner)
+      original_owner.update!(viewable_organisation_id: @organisation.id)
+      @organisation.update!(owner: new_owner)
+
       # if the new owner hasn't accepted to be the representative,
       # we want to confirm their email and resend a password reset intructions email.
       if new_owner_is_unaccepted_rep
