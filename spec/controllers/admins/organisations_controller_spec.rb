@@ -65,6 +65,24 @@ RSpec.describe Admins::OrganisationsController do
           expect(response).to have_http_status(422)
           expect(organisation.reload.owner).to_not eq(representative)
         end
+
+        it 'if a new owner is a representative that has not accepted their position yet then their email is confirmed, and instructions to reset their password are sent' do
+          ActionMailer::Base.deliveries.clear
+          patch :update, params: { id: organisation.id, organisation: { owner_id: representative.id } }
+
+          expect(response).to redirect_to(admins_organisations_path)
+          expect(organisation.reload.owner.confirmed?).to_not eq(nil)
+
+          expect(ActionMailer::Base.deliveries.size).to eq(1)
+
+          expect(organisation.reload.owner).to eq representative
+          expect(representative.reload.type).to eq :owner
+          expect(representative.confirmed?).to be_truthy
+
+          last_email = ActionMailer::Base.deliveries.last
+          expect(last_email.subject).to eq('Reset password instructions')
+          expect(last_email.to).to include(representative.email)
+        end
       end
     end
   end
