@@ -1,19 +1,20 @@
 # The GEC assessment platform
 
- ## Runbook
+## Runbook
+
 [The GEC runbook](https://docs.google.com/document/d/1vU3Zo5PB9k-H_0hVBXquc84-5FbTGpT3z-i-ySf15t4/edit#heading=h.jpbdkgaei5vi)
 
 ---
 
-## Pivitol Tracker
-[The GEC pivitol tracker](https://www.pivotaltracker.com/n/projects/2452871)
+## Pivotal Tracker
+[The GEC Pivotal Tracker](https://www.pivotaltracker.com/n/projects/2452871)
 
 ---
 
 ## URLs
 | Environment | URL |
 | --- | --- |
-| Local | localhost:3000 |
+| Local | localhost:5000 |
 | Staging | https://staging.app.thegec.org |
 | Production | https://app.thegec.org |
 
@@ -52,6 +53,11 @@ You'll also need to set up a Stripe account, webhook etc.
 * A copy of `config/credentials/development.key`, `config/master.key` and
   `config/credentials/test.key` from a developer.
 * Chromedriver.
+
+New to the GEC? You may want to watch [the user types lunch & learn][user-types]
+(link requires a Pixie Labs Zoom account) which goes through the signup 
+journey for businesses and education, and how the different user types work
+under the hood.
 
 ---
 
@@ -168,3 +174,5 @@ You can configure overcommit using `.overcommit.yml`. If you or another
 developer changes it, you'll need to run `overcommit --sign` again
 after validating the changes (it's a security thing).
 
+
+[user-types]: https://us02web.zoom.us/rec/share/3g8ZPepdkZyoXMIPvh0l3R4_lELSGMd_RO_QmdBTMwlgAq9dypEVEGKvoY9iZW0.txm6NEWdQM60Bef6?startTime=1649073844000
