@@ -37,6 +37,9 @@ RSpec.describe Admins::UsersController do
         end
 
         it 'triggers the send reset password instructions email if the rep has accepted the invitation' do
+          # setup - mimic an accepted rep
+          user.update!(invitation_token: 'token', invitation_accepted_at: Time.now)
+
           expect { patch :update, params: { id: user.id, user: { email: 'testing_update@example.com' } } }
             .to change { ActionMailer::Base.deliveries.size }
             .by(1)

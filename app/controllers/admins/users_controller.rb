@@ -31,6 +31,8 @@ class Admins::UsersController < Admins::BaseController
           mail.deliver_now
         end
       else
+        # send_reset_password_instructions email is only sent if the user has no invite token.
+        @user.update(invitation_token: nil) if @user.invitation_token.present?
         @user.send_reset_password_instructions
       end
 
