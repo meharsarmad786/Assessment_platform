@@ -98,6 +98,11 @@ class Assessment < ApplicationRecord
     !in_state? :unpaid
   end
 
+  def completed_this_year?
+    organisation.assessments.last.state_machine.last_transition.to_state == 'employee_assessment_processed' &&
+    organisation.assessments.last.state_machine.last_transition.created_at.year == Time.current.year
+  end
+
   private
 
   def mark_within_bounds(lower_bound, upper_bound)

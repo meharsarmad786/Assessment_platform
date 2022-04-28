@@ -41,6 +41,13 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
         expect(page).to have_content mark_license_copy
         click_link 'Download Assets'
       end
+
+      it 'even with the assessment closed and processed last year, the user can visit the Mark information page and download an official member badge' do
+        assessment.state_machine.last_transition.update(created_at: 1.year.ago)
+        click_link 'Your Mark explained'
+        expect(page).to have_content mark_license_copy
+        click_link 'Download Assets'
+      end
     end
 
     context 'after launching the employee assessment' do
@@ -93,6 +100,15 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
           end
           within('#gold-mark-test') { click_link 'Download Assets' }
         end
+
+        it 'gold mark badge cannot be downloaded if the assessment was closed and processed earlier than this year' do
+          assessment.state_machine.last_transition.update(created_at: 1.year.ago)
+          click_link 'Your Mark explained'
+          expect(page).to have_content mark_license_copy
+          within('#default-mark-test') do
+            expect(page).to_not have_link(nil, { href: gold_assessment_path(assessment) })
+          end
+        end
       end
 
       context 'with only a mark of 75%' do
@@ -128,6 +144,15 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
           end
           within('#silver-mark-test') { click_link 'Download Assets' }
         end
+
+        it 'silver mark badge cannot be downloaded if the assessment was closed and processed earlier than this year' do
+          assessment.state_machine.last_transition.update(created_at: 1.year.ago)
+          click_link 'Your Mark explained'
+          expect(page).to have_content mark_license_copy
+          within('#default-mark-test') do
+            expect(page).to_not have_link(nil, { href: silver_assessment_path(assessment) })
+          end
+        end
       end
 
       context 'with only a mark of 67%' do
@@ -160,6 +185,15 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
             expect(page).to have_link 'Download Assets'
           end
           within('#bronze-mark-test') { click_link 'Download Assets' }
+        end
+
+        it 'bronze mark badge cannot be downloaded if the assessment was closed and processed earlier than this year' do
+          assessment.state_machine.last_transition.update(created_at: 1.year.ago)
+          click_link 'Your Mark explained'
+          expect(page).to have_content mark_license_copy
+          within('#default-mark-test') do
+            expect(page).to_not have_link(nil, { href: bronze_assessment_path(assessment) })
+          end
         end
       end
 
