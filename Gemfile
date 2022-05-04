@@ -101,6 +101,8 @@ group :development, :test do
   gem 'guard-rspec'
   gem 'spring-commands-rspec'
 
+  gem 'mixpanel-ruby'
+
   # Check code for syntax
   gem 'rubocop', require: false
   # Adopt the Shopify style guide <https://shopify.github.io/ruby-style-guide/>
