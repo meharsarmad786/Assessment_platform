@@ -106,6 +106,8 @@ class Assessment < ApplicationRecord
     organisation.assessments.last.state_machine.last_transition.created_at.year == Time.current.year
   end
 
+  # Determines whether the gold, silver or bronze badges are downloadable.
+  # The latest employee/staff assessment must me closed and processed in the current year.
   def completed_this_year?
     organisation.assessments.last.state_machine.last_transition.to_state == 'employee_assessment_processed' &&
     organisation.assessments.last.state_machine.last_transition.created_at.year == Time.current.year
