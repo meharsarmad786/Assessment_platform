@@ -42,11 +42,11 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
         click_link 'Download Assets'
       end
 
-      it 'even with the assessment closed and processed last year, the user can visit the Mark information page and download an official member badge' do
+      it 'with the last year assessment, the user can visit the Mark information page but cannot download their official member badge' do
         assessment.state_machine.last_transition.update(created_at: 1.year.ago)
         click_link 'Your Mark explained'
         expect(page).to have_content mark_license_copy
-        click_link 'Download Assets'
+        expect(page).to_not have_link 'Download Assets', href: official_member_assessment_path(assessment)
       end
     end
 

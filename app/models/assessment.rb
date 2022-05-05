@@ -98,6 +98,14 @@ class Assessment < ApplicationRecord
     !in_state? :unpaid
   end
 
+  # Determines whether the official member badge is downloadable.
+  # The state of the latest assessment must be 'self_assessment_closed' or later,
+  # and the time of the transition must be in current year.
+  def can_download_official_member_badge?
+    ['self_assessment_closed', 'employee_assessment_launched', 'employee_assessment_closed', 'employee_assessment_processed'].include?(organisation.assessments.last.state_machine.last_transition.to_state) &&
+    organisation.assessments.last.state_machine.last_transition.created_at.year == Time.current.year
+  end
+
   def completed_this_year?
     organisation.assessments.last.state_machine.last_transition.to_state == 'employee_assessment_processed' &&
     organisation.assessments.last.state_machine.last_transition.created_at.year == Time.current.year
