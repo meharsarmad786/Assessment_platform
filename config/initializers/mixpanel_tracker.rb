@@ -8,6 +8,6 @@ if Rails.env.test?
   end
 else
   $tracker = Mixpanel::Tracker.new(Rails.application.credentials[:mixpanel_token]) do |type, message|
-    # SendMixpanelEventWorker.perform_async(type, message)
+    SendMixpanelEventWorker.perform_async(type, message)
   end
 end
