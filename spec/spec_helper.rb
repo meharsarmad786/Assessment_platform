@@ -89,6 +89,11 @@ RSpec.configure do |config|
   #     --seed 1234
   config.order = :random
 
+  # Reset the Mixpanel tracker log after each test case.
+  config.after(:each) do
+    $tracker_log = []
+  end
+
   # Seed global randomization in this process using the `--seed` CLI option.
   # Setting this allows you to use `--seed` to deterministically reproduce
   # test failures related to randomization by passing the same `--seed` value

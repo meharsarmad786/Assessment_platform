@@ -1,5 +1,5 @@
 class RegistrationsController < Devise::RegistrationsController
-  before_action :track_sign_up, only: :create
+  # before_action :track_sign_up, only: :create
 
   def new
     @num_of_respondents = params[:num_of_respondents].to_i
@@ -68,6 +68,7 @@ class RegistrationsController < Devise::RegistrationsController
       )
 
       @organisation.save!
+      track_sign_up
 
       # Get the current two active surveys.
       active_employee_survey = ActiveSurvey.find_by(respondent_type: :employee, organisation_type: @organisation.organisation_type)
