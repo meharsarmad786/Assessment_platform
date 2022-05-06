@@ -293,6 +293,16 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
               expect(page).to_not have_content("You have been awarded GOLD for #{Date.today.year}")
               expect(page).to_not have_content("You have been awarded SILVER for #{Date.today.year}")
             end
+
+            it 'lets download the new assessments assets' do
+              click_link 'Your Mark explained'
+              expect(page).to have_link 'Download Assets', href: official_member_assessment_path(new_assessment)
+            end
+
+            it 'does not let downloading the old assessments assets' do
+              visit mark_information_assessment_url(old_assessment)
+              expect(page).not_to have_link 'Download Assets', href: official_member_assessment_path(old_assessment)
+            end
           end
         end
       end
