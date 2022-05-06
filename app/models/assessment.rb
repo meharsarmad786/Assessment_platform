@@ -98,9 +98,18 @@ class Assessment < ApplicationRecord
     !in_state? :unpaid
   end
 
-  def completed_this_year?
-    organisation.assessments.last.state_machine.last_transition.to_state == 'employee_assessment_processed' &&
-    organisation.assessments.last.state_machine.last_transition.created_at.year == Time.current.year
+  # Determines whether the official member badge is downloadable.
+  # Self assessment must be completed in the current year.
+  def self_assessment_completed_this_year?
+    ['self_assessment_closed', 'employee_assessment_launched', 'employee_assessment_closed', 'employee_assessment_processed'].include?(current_state) &&
+    state_machine.last_transition.created_at.year == Time.current.year
+  end
+
+  # Determines whether the gold, silver or bronze badges are downloadable.
+  # The latest employee/staff assessment must me closed and processed in the current year.
+  def employee_assessment_completed_this_year?
+    current_state == 'employee_assessment_processed' &&
+    state_machine.last_transition.created_at.year == Time.current.year
   end
 
   private
