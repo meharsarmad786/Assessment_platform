@@ -83,11 +83,41 @@ RSpec.describe 'Signup', type: :feature do
       end
 
       it 'tracks a sign up event with Mixpanel' do
-        # it sends one event in the share action and then redirects to the
+        # it sends one event and then redirects to the
         # profile page which sends another one.
         expect { click_button 'Send confirmation' }.to change {
           $tracker_log.length
         }.by 2
+      end
+
+      it 'sends an event to Mixpanel with the correct data' do
+        click_button 'Send confirmation'
+        expect(page).to have_text 'A message with a confirmation link has been sent to your email address. Please follow the link to activate your account'
+
+        # check whether event properties are right
+        tracked_event = $tracker_log.find do |event|
+          event[:type] == :event
+        end
+        parsed_event_message = JSON.parse(tracked_event[:message])
+        parsed_event_message_details = parsed_event_message['data']['properties']
+
+        expect(parsed_event_message_details.dig('$email')).to eq(email)
+        expect(parsed_event_message_details.dig('User Role')).to eq('Owner')
+
+        # check whether profile properties are right
+        tracked_profile = $tracker_log.find do |event|
+          event[:type] == :profile_update
+        end
+        parsed_profile_message = JSON.parse(tracked_profile[:message])
+        parsed_profile_message_details = parsed_profile_message['data']['$set']
+
+        expect(parsed_profile_message_details.dig('$email')).to eq(email)
+        # the time zones are different between us and mixpanel, also the seconds
+        # can be different, so I am just checking the dates here.
+        expect(parsed_profile_message_details.dig('$created').to_date).to eq(User.last.created_at.to_date)
+        expect(parsed_profile_message_details.dig('Organisation Type')).to eq(User.last.organisation.organisation_type)
+        expect(parsed_profile_message_details.dig('Organisation Name')).to eq(organisation_name)
+        expect(parsed_profile_message_details.dig('User Role')).to eq('Owner')
       end
 
       context 'and submitting it' do
