@@ -93,13 +93,15 @@ class DashboardController < ApplicationController
     Rails.logger.info '[Dashboard] User is an organisation owner'
     @organisation = current_user.owner_of
     @assessment = @organisation&.current_assessment
-    @new_library_magic_link = new_library_magic_link_url(@organisation)
 
     if !@organisation || !@assessment
       # User is in an invalid state; you can't be a user without an
       # organisation and assessment; they get created on sign-up
       handle_invalid_state!
+      return
     end
+
+    @new_library_magic_link = new_library_magic_link_url(@organisation)
 
     if @assessment.in_state? :unpaid
       render 'dashboard/owners/assessment_unpaid' and return
