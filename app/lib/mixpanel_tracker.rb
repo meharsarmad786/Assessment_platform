@@ -1,6 +1,6 @@
 # Wrapper around Mixpanel events
 class MixpanelTracker
-  def self.track_sign_up(user, _remote_ip)
+  def self.track_sign_up(user, remote_ip)
     # people properties
     $tracker.people.set(user.id, {
       '$email': user.email,
@@ -9,11 +9,11 @@ class MixpanelTracker
       'Organisation Name': user.organisation.name,
       'User Role': 'Owner'
     })
-    # how to track super properties?
-    # there is .register in JavaScript, haven't seen it in Ruby docs :/
 
-    # track the event
-    # remote_ip????????
-    $tracker.track(user.id, 'Sign Up', {}, _remote_ip = nil)
+    # track the event + super properties... (we will register them manually with every event)
+    $tracker.track(user.id, 'Sign Up', {
+      '$email': user.email,
+      'User Role': 'Owner'
+    }, remote_ip)
   end
 end
