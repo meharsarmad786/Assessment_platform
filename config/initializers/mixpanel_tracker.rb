@@ -1,5 +1,5 @@
 # We might need this...
-require 'mixpanel-ruby'
+# require 'mixpanel-ruby'
 
 if Rails.env.test?
   $tracker_log = []
