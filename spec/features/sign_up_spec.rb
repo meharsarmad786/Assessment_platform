@@ -74,17 +74,15 @@ RSpec.describe 'Signup', type: :feature do
         fill_in 'user_password', with: password
         fill_in 'user_password_confirmation', with: password
         check('terms_and_privacy', allow_label_click: true)
-        # expect { click_button 'Send confirmation' }.to change { AssessmentSurvey.count }.from(0).to(ActiveSurvey.business.count)
-        expect { click_button 'Send confirmation' }.to change {
-          $tracker_log.length
-        }.by 2
       end
 
-      it 'works' do
-        expect(page).to have_content 'A message with a confirmation link has been sent to your email address. Please follow the link to activate your account'
+      it "creates surveys for an organisation's assessments" do
+        expect {
+          click_button 'Send confirmation'
+        }.to change { AssessmentSurvey.count }.from(0).to(ActiveSurvey.business.count)
       end
 
-      it 'sends an event to Mixpanel' do
+      it 'tracks a sign up event with Mixpanel' do
         # it sends one event in the share action and then redirects to the
         # profile page which sends another one.
         expect { click_button 'Send confirmation' }.to change {
@@ -92,91 +90,101 @@ RSpec.describe 'Signup', type: :feature do
         }.by 2
       end
 
-      context 'having confirmed my email' do
-        let!(:expected_price) do
-          format(
-            '%.2f',
-            PriceCalculator
-              .business_cost(number_of_respondents)
-              .fdiv(100)
-          )
-        end
-
+      context 'and submitting it' do
         before do
-          open_email(email)
-          visit_in_email 'Confirm my account'
+          click_button 'Send confirmation'
         end
 
-        context 'setting up 2FA' do
+        it 'works' do
+          expect(page).to have_content 'A message with a confirmation link has been sent to your email address. Please follow the link to activate your account'
+        end
+
+        context 'having confirmed my email' do
+          let!(:expected_price) do
+            format(
+              '%.2f',
+              PriceCalculator
+                .business_cost(number_of_respondents)
+                .fdiv(100)
+            )
+          end
+
           before do
-            # Get the secret from the hidden input field. It's a bit sneaky but easier
-            # than scanning the QR code...
-            otp_secret = page.find('#otp_secret', visible: false).value
-            totp = ROTP::TOTP.new(otp_secret)
-            otp = totp.now
-            fill_in :otp_attempt, with: otp
-            click_button 'Submit'
+            open_email(email)
+            visit_in_email 'Confirm my account'
           end
 
-          it 'works' do
-            expect(page).to have_content 'Successfully configured two-factor authentication'
-          end
-        end
+          context 'setting up 2FA' do
+            before do
+              # Get the secret from the hidden input field. It's a bit sneaky but easier
+              # than scanning the QR code...
+              otp_secret = page.find('#otp_secret', visible: false).value
+              totp = ROTP::TOTP.new(otp_secret)
+              otp = totp.now
+              fill_in :otp_attempt, with: otp
+              click_button 'Submit'
+            end
 
-        context 'if I fail to configure two-factor authentication' do
-          before do
-            fill_in :otp_attempt, with: 'wrong otp'
-            click_button 'Submit'
-          end
-
-          it 'lets me try again' do
-            expect(page).to have_content 'The code you provided was invalid, please try again.'
-            expect(page).to have_content 'Upgrade your security'
-          end
-
-          it 'does not let me start the assessment' do
-            visit '/'
-            expect(page).to have_content 'Upgrade your security'
-          end
-        end
-
-        context 'having setup OTP' do
-          before { setup_otp }
-
-          it 'I can make payment through stripe Checkout portal' do
-            expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{expected_price}", wait: 15)
-            expect(page).to have_content(email)
-            mock_stripe_checkout
-            expect(page).to have_content('Thank you for your payment', wait: 10)
-          end
-
-          context 'after payment' do
-            before { mock_stripe_checkout }
-
-            it 'I can see the correct number of respondents' do
-              expect(page).to have_content 'We want to display your results in a way that makes sense for your organisation.'
-              click_button 'Continue'
-              element = page.find('#test-num-of-respondents')
-              expect(element).to have_content number_of_respondents
+            it 'works' do
+              expect(page).to have_content 'Successfully configured two-factor authentication'
             end
           end
 
-          context 'after not paying and visiting the dashboard' do
+          context 'if I fail to configure two-factor authentication' do
             before do
+              fill_in :otp_attempt, with: 'wrong otp'
+              click_button 'Submit'
+            end
+
+            it 'lets me try again' do
+              expect(page).to have_content 'The code you provided was invalid, please try again.'
+              expect(page).to have_content 'Upgrade your security'
+            end
+
+            it 'does not let me start the assessment' do
+              visit '/'
+              expect(page).to have_content 'Upgrade your security'
+            end
+          end
+
+          context 'having setup OTP' do
+            before { setup_otp }
+
+            it 'I can make payment through stripe Checkout portal' do
               expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{expected_price}", wait: 15)
               expect(page).to have_content(email)
-              # Click the cancel link. (I cannot add a helpful id to the page
-              # because it is the Stripe Checkout page.)
-              click_on(class: 'Header-BusinessLink')
-            end
-
-            xit 'accepts payment through stripe Checkout portal' do
-              expect(page).to have_content('To begin your assessment, we need to take payment.')
-              click_button 'Make Payment'
-              expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{expected_price}", wait: 15)
               mock_stripe_checkout
               expect(page).to have_content('Thank you for your payment', wait: 10)
-              expect(page).to have_content 'Upgrade your security'
+            end
+
+            context 'after payment' do
+              before { mock_stripe_checkout }
+
+              it 'I can see the correct number of respondents' do
+                expect(page).to have_content 'We want to display your results in a way that makes sense for your organisation.'
+                click_button 'Continue'
+                element = page.find('#test-num-of-respondents')
+                expect(element).to have_content number_of_respondents
+              end
+            end
+
+            context 'after not paying and visiting the dashboard' do
+              before do
+                expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{expected_price}", wait: 15)
+                expect(page).to have_content(email)
+                # Click the cancel link. (I cannot add a helpful id to the page
+                # because it is the Stripe Checkout page.)
+                click_on(class: 'Header-BusinessLink')
+              end
+
+              xit 'accepts payment through stripe Checkout portal' do
+                expect(page).to have_content('To begin your assessment, we need to take payment.')
+                click_button 'Make Payment'
+                expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{expected_price}", wait: 15)
+                mock_stripe_checkout
+                expect(page).to have_content('Thank you for your payment', wait: 10)
+                expect(page).to have_content 'Upgrade your security'
+              end
             end
           end
         end
