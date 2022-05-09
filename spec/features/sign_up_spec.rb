@@ -74,11 +74,22 @@ RSpec.describe 'Signup', type: :feature do
         fill_in 'user_password', with: password
         fill_in 'user_password_confirmation', with: password
         check('terms_and_privacy', allow_label_click: true)
-        expect { click_button 'Send confirmation' }.to change { AssessmentSurvey.count }.from(0).to(ActiveSurvey.business.count)
+        # expect { click_button 'Send confirmation' }.to change { AssessmentSurvey.count }.from(0).to(ActiveSurvey.business.count)
+        expect { click_button 'Send confirmation' }.to change {
+          $tracker_log.length
+        }.by 2
       end
 
       it 'works' do
         expect(page).to have_content 'A message with a confirmation link has been sent to your email address. Please follow the link to activate your account'
+      end
+
+      it 'sends an event to Mixpanel' do
+        # it sends one event in the share action and then redirects to the
+        # profile page which sends another one.
+        expect { click_button 'Send confirmation' }.to change {
+          $tracker_log.length
+        }.by 2
       end
 
       context 'having confirmed my email' do

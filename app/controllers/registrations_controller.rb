@@ -1,5 +1,5 @@
 class RegistrationsController < Devise::RegistrationsController
-  # before_action :track_sign_up, only: :create
+  after_action :track_sign_up, only: :create
 
   def new
     @num_of_respondents = params[:num_of_respondents].to_i
@@ -68,7 +68,6 @@ class RegistrationsController < Devise::RegistrationsController
       )
 
       @organisation.save!
-      track_sign_up
 
       # Get the current two active surveys.
       active_employee_survey = ActiveSurvey.find_by(respondent_type: :employee, organisation_type: @organisation.organisation_type)
@@ -103,8 +102,10 @@ class RegistrationsController < Devise::RegistrationsController
   end
 
   # Set up mixpanel tracker for user sign up
-  # Questions: true_user.id ?
+  # Questions: remote_ip?
   def track_sign_up
-    MixpanelTracker.track_sign_up(true_user.id, resource.email, resource.created_at, resource.organisation.type, resource.organisation.name, 'Owner', {}, request.remote_ip)
+    if resource.persisted?
+      MixpanelTracker.track_sign_up(resource, request.remote_ip)
+    end
   end
 end
