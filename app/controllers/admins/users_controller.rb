@@ -22,7 +22,20 @@ class Admins::UsersController < Admins::BaseController
     # and a 2FA reset so the old user can no longer log in.
     temp_password = SecureRandom.hex
     if @user.update(user_params.merge(password: temp_password, password_confirmation: temp_password, last_otp_at: nil))
-      @user.send_reset_password_instructions
+      # check whether a user has accepted their invitation to be a representative
+      if @user.unaccepted_rep?
+        @user.skip_invitation = true
+        @user.invite!
+        @user.representative_for.find_each do |location|
+          mail = RepresentativeMailer.launch_self_assessment(@user.id, location.id, token: @user.raw_invitation_token)
+          mail.deliver_now
+        end
+      else
+        # send_reset_password_instructions email is only sent if the user has no invite token.
+        @user.update(invitation_token: nil) if @user.invitation_token.present?
+        @user.send_reset_password_instructions
+      end
+
       redirect_to admins_users_path, notice: 'User was successfully updated.'
     else
       render :edit, status: :unprocessable_entity
@@ -91,6 +104,20 @@ class Admins::UsersController < Admins::BaseController
     flash[:alert] = message
     fetch_users!
     render 'index', status: :bad_request
+  end
+
+  def destroy
+    user = User.find(params[:id])
+    if user.deletable?
+      if user.destroy
+        flash[:notice] = 'User deleted.'
+      else
+        flash[:alert] = "Couldn't delete user. #{user.errors.full_messages.to_sentence}"
+      end
+    else
+      flash[:alert] = 'User that is an owner of an organisation or a representative for a location cannot be deleted.'
+    end
+    redirect_to admins_users_path
   end
 
   private

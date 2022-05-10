@@ -19,6 +19,9 @@ RSpec.describe Admins::UsersController do
 
     describe '#update' do
       context "when updating a user's email" do
+        let(:location) { create :location, :with_representative }
+        let!(:unconfirmed_representative) { location.representative }
+
         it 'works' do
           patch :update, params: { id: user.id, user: { email: 'testing_update@example.com' } }
           expect(response).to redirect_to(admins_users_path)
@@ -33,7 +36,10 @@ RSpec.describe Admins::UsersController do
           expect(user.reload.email).to_not eq('')
         end
 
-        it 'triggers the send reset password instructions email' do
+        it 'triggers the send reset password instructions email if the rep has accepted the invitation' do
+          # setup - mimic an accepted rep
+          user.update!(invitation_token: 'token', invitation_accepted_at: Time.now)
+
           expect { patch :update, params: { id: user.id, user: { email: 'testing_update@example.com' } } }
             .to change { ActionMailer::Base.deliveries.size }
             .by(1)
@@ -42,6 +48,17 @@ RSpec.describe Admins::UsersController do
 
           expect(last_email.subject).to eq('Reset password instructions')
           expect(last_email.to).to include('testing_update@example.com')
+        end
+
+        it 'triggers the send invitation email for users that have not accepted an invitation to be a representative' do
+          expect { patch :update, params: { id: unconfirmed_representative.reload.id, user: { email: 'testing_update@example.com' } } }
+            .to change { ActionMailer::Base.deliveries.size }
+            .by(1)
+
+          last_email = ActionMailer::Base.deliveries.last
+
+          expect(last_email.to).to include('testing_update@example.com')
+          expect(last_email.subject).to include('GEC Self Assessment for')
         end
 
         it "resets the user's 2FA" do
@@ -113,6 +130,32 @@ RSpec.describe Admins::UsersController do
         it 'does not send a new invite email' do
           expect { post :resend_self_assessment_invite, params: { id: 'invalid_id' } }
             .not_to change { ActionMailer::Base.deliveries.size }
+        end
+      end
+    end
+
+    describe '#destroy' do
+      context 'if the request is successful' do
+        it 'deletes a user if all the validations are met' do
+          expect { delete :destroy, params: { id: user.id } }.to change { User.all.count }.by(-1)
+          expect(flash[:notice]).to eq 'User deleted.'
+        end
+      end
+
+      context 'if a request is unsuccessful' do
+        let(:representative) { create :user, :representative }
+
+        it 'does not delete a representative and shows a flash message' do
+          delete :destroy, params: { id: representative.id }
+          expect(representative.reload).not_to eq(nil)
+          expect(flash[:alert]).to eq 'User that is an owner of an organisation or a representative for a location cannot be deleted.'
+        end
+
+        it 'does not delete a user when there are errors and shows a flash message' do
+          allow_any_instance_of(User).to receive(:destroy).and_return(false)
+          delete :destroy, params: { id: user.id }
+          expect(response).not_to be_successful
+          expect(flash[:alert]).to eq "Couldn't delete user. "
         end
       end
     end
