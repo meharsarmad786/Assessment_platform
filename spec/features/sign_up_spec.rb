@@ -116,7 +116,7 @@ RSpec.describe 'Signup', type: :feature do
         # the time zones are different between us and mixpanel, also the seconds
         # can be different, so I am just checking the dates here.
         expect(parsed_profile_message_details.dig('$created').to_date).to eq(User.last.created_at.to_date)
-        expect(parsed_profile_message_details.dig('Organisation Type')).to eq(User.last.organisation.organisation_type)
+        expect(parsed_profile_message_details.dig('Organisation Type')).to eq(User.last.organisation.organisation_type.capitalize)
         expect(parsed_profile_message_details.dig('Organisation Name')).to eq(organisation_name)
         expect(parsed_profile_message_details.dig('User Role')).to eq('Owner')
       end

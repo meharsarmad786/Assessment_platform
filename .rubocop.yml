@@ -62,6 +62,3 @@ Style/AndOr:
 Style/BlockDelimiters:
   Exclude:
     - "spec/**/*_spec.rb"
-
-Metrics/ParameterLists:
-  Enabled: false

@@ -2,13 +2,14 @@
 class MixpanelTracker
   class << self
     def track_sign_up(user, remote_ip)
-      user_role = mixpanel_user_role(user)
       user_id = mixpanel_user_id(user)
+      user_role = mixpanel_user_role(user)
+
       # people properties
       $tracker.people.set(user_id, {
         '$email': user.email,
         '$created': user.created_at,
-        'Organisation Type': user.organisation.organisation_type,
+        'Organisation Type': user.organisation.organisation_type.capitalize,
         'Organisation Name': user.organisation.name,
         'User Role': user_role
       })
@@ -21,8 +22,8 @@ class MixpanelTracker
     end
 
     def track_sign_in(user, remote_ip)
-      # set the user id for Users and Employees
       user_id = mixpanel_user_id(user)
+      user_role = mixpanel_user_role(user)
 
       # people properties
       $tracker.people.set_once(user_id, {
@@ -32,7 +33,8 @@ class MixpanelTracker
         '$email': user.email,
         'Last Login': Date.current,
         'Organisation Name': user.organisation.name,
-        'Organisation Type': user.organisation.organisation_type
+        'Organisation Type': user.organisation.organisation_type.capitalize,
+        'User Role': user_role
       })
 
       # increment number of logins
@@ -43,7 +45,7 @@ class MixpanelTracker
       # track the event + super properties... (we will register them manually with every event)
       $tracker.track(user_id, 'Log In', {
         '$email': user.email,
-        'User Role': mixpanel_user_role(user)
+        'User Role': user_role
       }, remote_ip)
     end
 

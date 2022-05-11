@@ -73,7 +73,8 @@ RSpec.describe 'Signin', type: :feature do
       expect(parsed_profile_message_details.dig('$email')).to eq(user.email)
       expect(parsed_profile_message_details.dig('Last Login').to_date).to eq(Date.current)
       expect(parsed_profile_message_details.dig('Organisation Name')).to eq(user.organisation.name)
-      expect(parsed_profile_message_details.dig('Organisation Type')).to eq(user.organisation.organisation_type)
+      expect(parsed_profile_message_details.dig('Organisation Type')).to eq(user.organisation.organisation_type.capitalize)
+      expect(parsed_profile_message_details.dig('User Role')).to eq('Owner')
     end
   end
 
