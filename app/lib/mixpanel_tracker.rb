@@ -14,7 +14,7 @@ class MixpanelTracker
       })
 
       # track the event + super properties... (we will register them manually with every event)
-      $tracker.track(user.id, 'Sign Up', {
+      $tracker.track(user_id, 'Sign Up', {
         '$email': user.email,
         'User Role': user_role
       }, remote_ip)
