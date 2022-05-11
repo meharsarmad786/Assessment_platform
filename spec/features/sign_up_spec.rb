@@ -101,6 +101,7 @@ RSpec.describe 'Signup', type: :feature do
         parsed_event_message = JSON.parse(tracked_event[:message])
         parsed_event_message_details = parsed_event_message['data']['properties']
 
+        expect(parsed_event_message_details.dig('distinct_id')).to eq("user-#{User.last.id}")
         expect(parsed_event_message_details.dig('$email')).to eq(email)
         expect(parsed_event_message_details.dig('User Role')).to eq('Owner')
 
