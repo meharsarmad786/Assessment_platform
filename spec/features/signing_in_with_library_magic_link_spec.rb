@@ -75,8 +75,9 @@ RSpec.describe 'Signing in with a library magic link' do
       # 3. Check the rest of people properties - (set)
       tracked_profile = $tracker_log.find do |event|
         event[:type] == :profile_update &&
-        event[:message].include?('\"$set\":')
+        event[:message].include?('"$set":')
       end
+      pp tracked_profile
       parsed_profile_message = JSON.parse(tracked_profile[:message])
       parsed_profile_message_details = parsed_profile_message['data']['$set']
 
@@ -110,7 +111,7 @@ RSpec.describe 'Signing in with a library magic link' do
 
         tracked_profile = $tracker_log.find do |event|
           event[:type] == :profile_update &&
-          event[:message].include?('\"$set\":')
+          event[:message].include?('"$set":')
         end
         parsed_profile_message = JSON.parse(tracked_profile[:message])
         parsed_profile_message_details = parsed_profile_message['data']['$set']
