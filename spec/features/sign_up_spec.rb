@@ -74,98 +74,148 @@ RSpec.describe 'Signup', type: :feature do
         fill_in 'user_password', with: password
         fill_in 'user_password_confirmation', with: password
         check('terms_and_privacy', allow_label_click: true)
-        expect { click_button 'Send confirmation' }.to change { AssessmentSurvey.count }.from(0).to(ActiveSurvey.business.count)
       end
 
-      it 'works' do
-        expect(page).to have_content 'A message with a confirmation link has been sent to your email address. Please follow the link to activate your account'
+      it "creates surveys for an organisation's assessments" do
+        expect {
+          click_button 'Send confirmation'
+        }.to change { AssessmentSurvey.count }.from(0).to(ActiveSurvey.business.count)
       end
 
-      context 'having confirmed my email' do
-        let!(:expected_price) do
-          format(
-            '%.2f',
-            PriceCalculator
-              .business_cost(number_of_respondents)
-              .fdiv(100)
-          )
+      it 'tracks a sign up event with Mixpanel' do
+        # it sends one event and then redirects to the
+        # profile page which sends another one.
+        expect { click_button 'Send confirmation' }.to change {
+          $tracker_log.length
+        }.by 2
+      end
+
+      it 'sends an event to Mixpanel with the correct data' do
+        click_button 'Send confirmation'
+        expect(page).to have_text 'A message with a confirmation link has been sent to your email address. Please follow the link to activate your account'
+
+        # check whether event properties are right
+        tracked_event = $tracker_log.find do |event|
+          event[:type] == :event
         end
+        parsed_event_message = JSON.parse(tracked_event[:message])
+        parsed_event_message_details = parsed_event_message['data']['properties']
 
+        expect(parsed_event_message_details.dig('distinct_id')).to eq("user-#{User.last.id}")
+        expect(parsed_event_message_details.dig('$email')).to eq(email)
+        expect(parsed_event_message_details.dig('User Role')).to eq('Owner')
+
+        # check whether profile properties are right
+        tracked_profile = $tracker_log.find do |event|
+          event[:type] == :profile_update
+        end
+        parsed_profile_message = JSON.parse(tracked_profile[:message])
+        parsed_profile_message_details = parsed_profile_message['data']['$set']
+
+        expect(parsed_profile_message_details.dig('$email')).to eq(email)
+        # the time zones are different between us and mixpanel, also the seconds
+        # can be different, so I am just checking the dates here.
+        expect(parsed_profile_message_details.dig('$created').to_date).to eq(User.last.created_at.to_date)
+        expect(parsed_profile_message_details.dig('Organisation Type')).to eq(User.last.organisation.organisation_type.capitalize)
+        expect(parsed_profile_message_details.dig('Organisation Name')).to eq(organisation_name)
+        expect(parsed_profile_message_details.dig('User Role')).to eq('Owner')
+      end
+
+      context 'and submitting it' do
         before do
-          open_email(email)
-          visit_in_email 'Confirm my account'
+          click_button 'Send confirmation'
         end
 
-        context 'setting up 2FA' do
+        it 'works' do
+          expect(page).to have_content 'A message with a confirmation link has been sent to your email address. Please follow the link to activate your account'
+        end
+
+        context 'having confirmed my email' do
+          let!(:expected_price) do
+            format(
+              '%.2f',
+              PriceCalculator
+                .business_cost(number_of_respondents)
+                .fdiv(100)
+            )
+          end
+
           before do
-            # Get the secret from the hidden input field. It's a bit sneaky but easier
-            # than scanning the QR code...
-            otp_secret = page.find('#otp_secret', visible: false).value
-            totp = ROTP::TOTP.new(otp_secret)
-            otp = totp.now
-            fill_in :otp_attempt, with: otp
-            click_button 'Submit'
+            open_email(email)
+            visit_in_email 'Confirm my account'
           end
 
-          it 'works' do
-            expect(page).to have_content 'Successfully configured two-factor authentication'
-          end
-        end
+          context 'setting up 2FA' do
+            before do
+              # Get the secret from the hidden input field. It's a bit sneaky but easier
+              # than scanning the QR code...
+              otp_secret = page.find('#otp_secret', visible: false).value
+              totp = ROTP::TOTP.new(otp_secret)
+              otp = totp.now
+              fill_in :otp_attempt, with: otp
+              click_button 'Submit'
+            end
 
-        context 'if I fail to configure two-factor authentication' do
-          before do
-            fill_in :otp_attempt, with: 'wrong otp'
-            click_button 'Submit'
-          end
-
-          it 'lets me try again' do
-            expect(page).to have_content 'The code you provided was invalid, please try again.'
-            expect(page).to have_content 'Upgrade your security'
-          end
-
-          it 'does not let me start the assessment' do
-            visit '/'
-            expect(page).to have_content 'Upgrade your security'
-          end
-        end
-
-        context 'having setup OTP' do
-          before { setup_otp }
-
-          it 'I can make payment through stripe Checkout portal' do
-            expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{expected_price}", wait: 15)
-            expect(page).to have_content(email)
-            mock_stripe_checkout
-            expect(page).to have_content('Thank you for your payment', wait: 10)
-          end
-
-          context 'after payment' do
-            before { mock_stripe_checkout }
-
-            it 'I can see the correct number of respondents' do
-              expect(page).to have_content 'We want to display your results in a way that makes sense for your organisation.'
-              click_button 'Continue'
-              element = page.find('#test-num-of-respondents')
-              expect(element).to have_content number_of_respondents
+            it 'works' do
+              expect(page).to have_content 'Successfully configured two-factor authentication'
             end
           end
 
-          context 'after not paying and visiting the dashboard' do
+          context 'if I fail to configure two-factor authentication' do
             before do
+              fill_in :otp_attempt, with: 'wrong otp'
+              click_button 'Submit'
+            end
+
+            it 'lets me try again' do
+              expect(page).to have_content 'The code you provided was invalid, please try again.'
+              expect(page).to have_content 'Upgrade your security'
+            end
+
+            it 'does not let me start the assessment' do
+              visit '/'
+              expect(page).to have_content 'Upgrade your security'
+            end
+          end
+
+          context 'having setup OTP' do
+            before { setup_otp }
+
+            it 'I can make payment through stripe Checkout portal' do
               expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{expected_price}", wait: 15)
               expect(page).to have_content(email)
-              # Click the cancel link. (I cannot add a helpful id to the page
-              # because it is the Stripe Checkout page.)
-              click_on(class: 'Header-BusinessLink')
-            end
-
-            xit 'accepts payment through stripe Checkout portal' do
-              expect(page).to have_content('To begin your assessment, we need to take payment.')
-              click_button 'Make Payment'
-              expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{expected_price}", wait: 15)
               mock_stripe_checkout
               expect(page).to have_content('Thank you for your payment', wait: 10)
-              expect(page).to have_content 'Upgrade your security'
+            end
+
+            context 'after payment' do
+              before { mock_stripe_checkout }
+
+              it 'I can see the correct number of respondents' do
+                expect(page).to have_content 'We want to display your results in a way that makes sense for your organisation.'
+                click_button 'Continue'
+                element = page.find('#test-num-of-respondents')
+                expect(element).to have_content number_of_respondents
+              end
+            end
+
+            context 'after not paying and visiting the dashboard' do
+              before do
+                expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{expected_price}", wait: 15)
+                expect(page).to have_content(email)
+                # Click the cancel link. (I cannot add a helpful id to the page
+                # because it is the Stripe Checkout page.)
+                click_on(class: 'Header-BusinessLink')
+              end
+
+              xit 'accepts payment through stripe Checkout portal' do
+                expect(page).to have_content('To begin your assessment, we need to take payment.')
+                click_button 'Make Payment'
+                expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{expected_price}", wait: 15)
+                mock_stripe_checkout
+                expect(page).to have_content('Thank you for your payment', wait: 10)
+                expect(page).to have_content 'Upgrade your security'
+              end
             end
           end
         end
