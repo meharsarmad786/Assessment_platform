@@ -4,11 +4,12 @@ class MixpanelTracker
     def track_sign_up(user, remote_ip)
       user_role = mixpanel_user_role(user)
       user_id = mixpanel_user_id(user)
+
       # people properties
       $tracker.people.set(user_id, {
         '$email': user.email,
         '$created': user.created_at,
-        'Organisation Type': user.organisation.organisation_type,
+        'Organisation Type': user.organisation.organisation_type.capitalize,
         'Organisation Name': user.organisation.name,
         'User Role': user_role
       })
