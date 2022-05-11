@@ -55,7 +55,11 @@ class MixpanelTracker
       if user.is_a?(Employee)
         'Employee'
       elsif user.is_a?(User)
-        user.type.to_s.capitalize
+        if user.type == :permitted_viewer
+          'Viewer'
+        else
+          user.type.to_s.capitalize
+        end
       end
     end
 
