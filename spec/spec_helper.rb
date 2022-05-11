@@ -25,10 +25,9 @@ require 'email_spec/rspec'
 
 # Disable web requests
 require 'webmock/rspec'
-# Tell Webmock to allow local connections so that Capybara still works
-WebMock.disable_net_connect! allow_localhost: true
-# Tell Webmock to allow local connections so that Capybara still works
-WebMock.disable_net_connect! allow_localhost: true, allow: ['api.knapsackpro.com']
+
+# Tell Webmock to allow local connections so that Capybara and requests to DatoCMS still work
+WebMock.disable_net_connect! allow_localhost: true, allow: ['api.knapsackpro.com', 'graphql.datocms.com']
 
 RSpec.configure do |config|
   # rspec-expectations config goes here. You can use an alternate
