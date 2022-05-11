@@ -17,6 +17,18 @@ RSpec.describe 'Signin', type: :feature do
     expect(page).to have_content 'Please enter a one-time password'
   end
 
+  it 'tracks a sign in event with Mixpanel' do
+    visit '/'
+    click_link 'Sign In', match: :first
+    expect(page).to have_content 'Welcome'
+    expect(page).to have_content 'Please sign in'
+    fill_in 'user_email', with: user.email
+    fill_in 'user_password', with: user.password
+    expect { click_button 'Sign in' }.to change {
+      $tracker_log.length
+    }.by 4
+  end
+
   context 'with no recent one-time password' do
     before do
       user.update(last_otp_at: 7.days.ago.to_i)
