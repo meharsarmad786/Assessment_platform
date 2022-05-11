@@ -210,7 +210,11 @@ RSpec.feature 'Adding representatives to an assessment', type: :feature, js: tru
           visit_in_email 'Follow this link'
           fill_in 'user_email', with: email
           fill_in 'user_password', with: password
-          click_button 'Sign in'
+
+          expect {
+            click_button 'Sign in'
+          }.to change { $tracker_log.length }.by 4
+
           expect(page).to have_content 'Your Dashboard'
           expect(page).to have_content "#{location.name} Self Assessment"
           expect(page).to have_content "#{second_location.name} Self Assessment"

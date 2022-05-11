@@ -142,7 +142,9 @@ RSpec.describe 'Signup', type: :feature do
 
           before do
             open_email(email)
-            visit_in_email 'Confirm my account'
+            expect {
+              visit_in_email 'Confirm my account'
+            }.to change { $tracker_log.length }.by 4
           end
 
           context 'setting up 2FA' do
