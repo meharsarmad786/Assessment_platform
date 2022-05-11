@@ -84,7 +84,7 @@ RSpec.describe 'Signing in with a library magic link' do
       expect(parsed_profile_message_details.dig('$email')).to eq(email)
       expect(parsed_profile_message_details.dig('Last Login').to_date).to eq(Date.current)
       expect(parsed_profile_message_details.dig('Organisation Name')).to eq(organisation.name)
-      expect(parsed_profile_message_details.dig('Organisation Type')).to eq(organisation.organisation_type)
+      expect(parsed_profile_message_details.dig('Organisation Type')).to eq(organisation.organisation_type.capitalize)
     end
 
     context 'with an education organisation' do
@@ -116,7 +116,7 @@ RSpec.describe 'Signing in with a library magic link' do
         parsed_profile_message = JSON.parse(tracked_profile[:message])
         parsed_profile_message_details = parsed_profile_message['data']['$set']
 
-        expect(parsed_profile_message_details.dig('Organisation Type')).to eq(organisation.organisation_type)
+        expect(parsed_profile_message_details.dig('Organisation Type')).to eq(organisation.organisation_type.capitalize)
       end
 
       context 'if signed in employee user re-visits the library' do
