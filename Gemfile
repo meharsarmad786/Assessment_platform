@@ -145,6 +145,8 @@ group :test do
   gem 'show_me_the_cookies'
   # Get screenshots of failures
   gem 'capybara-screenshot'
+  # For stubbing and setting expectations on HTTP requests
+  gem 'webmock'
 end
 
 group :production do
