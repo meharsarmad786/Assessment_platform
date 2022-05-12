@@ -110,6 +110,9 @@ group :development, :test do
   gem 'rubocop-shopify', require: false
   # Use overcommit to run rubocop as a git-hook
   gem 'overcommit', require: false
+
+  gem 'pry-byebug'
+  gem 'pry-rails'
 end
 
 group :development do
