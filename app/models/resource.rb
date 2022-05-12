@@ -50,7 +50,6 @@ class Resource
   end
 
   def self.resources_page(filters, offset = 0)
-    puts filters, offset
     query <<~GRAPHQL
       {
         resources: allResources(
