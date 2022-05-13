@@ -20,15 +20,8 @@ class Employees::LibrarySessionsController < ApplicationController
     # Sign 'em in
     sign_in_employee(employee, remember: true)
 
-    # Track the login with Mixpanel
-    track_log_in(employee)
+    MixpanelTracker.track_sign_in(employee, request.remote_ip)
 
     redirect_to resources_path
-  end
-
-  private
-
-  def track_log_in(employee)
-    MixpanelTracker.track_sign_in(employee, request.remote_ip)
   end
 end

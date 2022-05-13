@@ -77,7 +77,6 @@ RSpec.describe 'Signing in with a library magic link' do
         event[:type] == :profile_update &&
         event[:message].include?('"$set":')
       end
-      pp tracked_profile
       parsed_profile_message = JSON.parse(tracked_profile[:message])
       parsed_profile_message_details = parsed_profile_message['data']['$set']
 
