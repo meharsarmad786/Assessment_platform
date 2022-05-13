@@ -95,17 +95,19 @@ RSpec.describe 'Signup', type: :feature do
         # Check the event and its properties are correct
         parsed_event_message = parse_mixpanel_message(:event)
         expect(parsed_event_message['data']['event']).to eq('Sign up')
-        expect(parsed_event_message['data']['properties'].dig('distinct_id')).to eq("user-#{User.last.id}")
-        expect(parsed_event_message['data']['properties'].dig('$email')).to eq(email)
-        expect(parsed_event_message['data']['properties'].dig('User role')).to eq('Owner')
+        parsed_event_message_properties = parsed_event_message['data']['properties']
+        expect(parsed_event_message_properties.dig('distinct_id')).to eq("user-#{User.last.id}")
+        expect(parsed_event_message_properties.dig('$email')).to eq(email)
+        expect(parsed_event_message_properties.dig('User role')).to eq('Owner')
 
         # Check whether profile properties are right
         parsed_profile_message = parse_mixpanel_message(:profile_update, '"$set"')
-        expect(parsed_profile_message['data']['$set'].dig('$email')).to eq(email)
-        expect(parsed_profile_message['data']['$set'].dig('$created').to_date).to eq(User.last.created_at.to_date)
-        expect(parsed_profile_message['data']['$set'].dig('Organisation type')).to eq(User.last.organisation.organisation_type.capitalize)
-        expect(parsed_profile_message['data']['$set'].dig('Organisation name')).to eq(organisation_name)
-        expect(parsed_profile_message['data']['$set'].dig('User role')).to eq('Owner')
+        parsed_profile_message_details = parsed_profile_message['data']['$set']
+        expect(parsed_profile_message_details.dig('$email')).to eq(email)
+        expect(parsed_profile_message_details.dig('$created').to_date).to eq(User.last.created_at.to_date)
+        expect(parsed_profile_message_details.dig('Organisation type')).to eq(User.last.organisation.organisation_type.capitalize)
+        expect(parsed_profile_message_details.dig('Organisation name')).to eq(organisation_name)
+        expect(parsed_profile_message_details.dig('User role')).to eq('Owner')
       end
 
       context 'and submitting it' do

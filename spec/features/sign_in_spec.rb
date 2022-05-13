@@ -47,11 +47,12 @@ RSpec.describe 'Signin', type: :feature do
 
       # 3. Check the rest of people properties - (set)
       parsed_profile_message = parse_mixpanel_message(:profile_update, '"$set"')
-      expect(parsed_profile_message['data']['$set'].dig('$email')).to eq(user.email)
-      expect(parsed_profile_message['data']['$set'].dig('Last login').to_date).to eq(Date.current)
-      expect(parsed_profile_message['data']['$set'].dig('Organisation name')).to eq(user.organisation.name)
-      expect(parsed_profile_message['data']['$set'].dig('Organisation type')).to eq(user.organisation.organisation_type.capitalize)
-      expect(parsed_profile_message['data']['$set'].dig('User role')).to eq('Owner')
+      parsed_profile_message_details = parsed_profile_message['data']['$set']
+      expect(parsed_profile_message_details.dig('$email')).to eq(user.email)
+      expect(parsed_profile_message_details.dig('Last login').to_date).to eq(Date.current)
+      expect(parsed_profile_message_details.dig('Organisation name')).to eq(user.organisation.name)
+      expect(parsed_profile_message_details.dig('Organisation type')).to eq(user.organisation.organisation_type.capitalize)
+      expect(parsed_profile_message_details.dig('User role')).to eq('Owner')
     end
   end
 

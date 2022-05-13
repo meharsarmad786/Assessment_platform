@@ -58,10 +58,11 @@ RSpec.describe 'Signing in with a library magic link' do
 
       # 3. Check the rest of people properties - (set)
       parsed_profile_message = parse_mixpanel_message(:profile_update, '"$set"')
-      expect(parsed_profile_message['data']['$set'].dig('$email')).to eq(email)
-      expect(parsed_profile_message['data']['$set'].dig('Last login').to_date).to eq(Date.current)
-      expect(parsed_profile_message['data']['$set'].dig('Organisation name')).to eq(organisation.name)
-      expect(parsed_profile_message['data']['$set'].dig('Organisation type')).to eq(organisation.organisation_type.capitalize)
+      parsed_profile_message_details = parsed_profile_message['data']['$set']
+      expect(parsed_profile_message_details.dig('$email')).to eq(email)
+      expect(parsed_profile_message_details.dig('Last login').to_date).to eq(Date.current)
+      expect(parsed_profile_message_details.dig('Organisation name')).to eq(organisation.name)
+      expect(parsed_profile_message_details.dig('Organisation type')).to eq(organisation.organisation_type.capitalize)
     end
 
     context 'with an education organisation' do
