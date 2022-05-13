@@ -57,20 +57,12 @@ RSpec.describe 'Managing organisation viewers', type: :feature do
 
           it 'sends an event to Mixpanel with the correct user role' do
             click_button 'Set my password'
-            # Check whether event properties are right
-            tracked_event = $tracker_log.find do |event|
-              event[:type] == :event
-            end
-            parsed_event_message = JSON.parse(tracked_event[:message])
 
-            # Look at message data, specifically the event name
-            expect(parsed_event_message['data']['event']).to eq('Log In')
-
-            # Look at event properties, specifically the distinct_id and user role
-            parsed_event_message_details = parsed_event_message['data']['properties']
-
-            expect(parsed_event_message_details.dig('distinct_id')).to eq("user-#{User.last.id}")
-            expect(parsed_event_message_details.dig('User Role')).to eq('Viewer')
+            # Check the event and its properties are correct
+            parsed_event_message = parse_mixpanel_message(:event)
+            expect(parsed_event_message['data']['event']).to eq('Log in')
+            expect(parsed_event_message['data']['properties'].dig('distinct_id')).to eq("user-#{User.last.id}")
+            expect(parsed_event_message['data']['properties'].dig('User role')).to eq('Viewer')
           end
         end
       end

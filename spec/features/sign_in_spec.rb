@@ -30,51 +30,29 @@ RSpec.describe 'Signin', type: :feature do
     it 'sends an event to Mixpanel with the correct data' do
       click_button 'Sign in'
 
-      # Check whether event properties are right
-      tracked_event = $tracker_log.find do |event|
-        event[:type] == :event
-      end
-      parsed_event_message = JSON.parse(tracked_event[:message])
-
-      # Look at message data, specifically the event name
-      expect(parsed_event_message['data']['event']).to eq('Log In')
-
-      # Look at event properties
-      parsed_event_message_details = parsed_event_message['data']['properties']
-
-      expect(parsed_event_message_details.dig('distinct_id')).to eq("user-#{user.id}")
-      expect(parsed_event_message_details.dig('User Role')).to eq('Owner')
+      # Check the event and its properties are correct
+      parsed_event_message = parse_mixpanel_message(:event)
+      expect(parsed_event_message['data']['event']).to eq('Log in')
+      expect(parsed_event_message['data']['properties'].dig('distinct_id')).to eq("user-#{user.id}")
+      expect(parsed_event_message['data']['properties'].dig('User role')).to eq('Owner')
 
       # Check whether profile properties are right
       # 1. Check first login - (set_once)
-      tracked_profile = $tracker_log.find do |event|
-        event[:type] == :profile_update &&
-        event[:message].include?('$set_once')
-      end
-      parsed_profile_message = JSON.parse(tracked_profile[:message])
-      expect(parsed_profile_message['data']['$set_once'].dig('First Login').to_date).to eq(Date.current)
+      parsed_profile_message = parse_mixpanel_message(:profile_update, '$set_once')
+      expect(parsed_profile_message['data']['$set_once'].dig('First login').to_date).to eq(Date.current)
 
       # 2. Check number of logins - (increment)
-      tracked_profile = $tracker_log.find do |event|
-        event[:type] == :profile_update &&
-        event[:message].include?('$add')
-      end
-      parsed_profile_message = JSON.parse(tracked_profile[:message])
-      expect(parsed_profile_message['data']['$add'].dig('Number of Logins')).to eq(1)
+      parsed_profile_message = parse_mixpanel_message(:profile_update, '$add')
+      expect(parsed_profile_message['data']['$add'].dig('Number of logins')).to eq(1)
 
       # 3. Check the rest of people properties - (set)
-      tracked_profile = $tracker_log.find do |event|
-        event[:type] == :profile_update &&
-        event[:message].include?('"$set":')
-      end
-      parsed_profile_message = JSON.parse(tracked_profile[:message])
+      parsed_profile_message = parse_mixpanel_message(:profile_update, '"$set"')
       parsed_profile_message_details = parsed_profile_message['data']['$set']
-
       expect(parsed_profile_message_details.dig('$email')).to eq(user.email)
-      expect(parsed_profile_message_details.dig('Last Login').to_date).to eq(Date.current)
-      expect(parsed_profile_message_details.dig('Organisation Name')).to eq(user.organisation.name)
-      expect(parsed_profile_message_details.dig('Organisation Type')).to eq(user.organisation.organisation_type.capitalize)
-      expect(parsed_profile_message_details.dig('User Role')).to eq('Owner')
+      expect(parsed_profile_message_details.dig('Last login').to_date).to eq(Date.current)
+      expect(parsed_profile_message_details.dig('Organisation name')).to eq(user.organisation.name)
+      expect(parsed_profile_message_details.dig('Organisation type')).to eq(user.organisation.organisation_type.capitalize)
+      expect(parsed_profile_message_details.dig('User role')).to eq('Owner')
     end
   end
 
