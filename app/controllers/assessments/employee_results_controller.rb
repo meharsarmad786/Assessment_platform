@@ -5,7 +5,8 @@ class Assessments::EmployeeResultsController < ApplicationController
   # TODO: This is v. similar to Assessments::SelfAssessmentResultsController
   before_action :authenticate_user!, :find_organisation!, :find_assessment!
   before_action :ensure_assessment_is_paid!
-  before_action :find_completed_assessments!, only: [:index]
+  before_action :find_completed_assessments!, only: :index
+  after_action :track_view_results, only: :index
 
   # This logs a _lot_. Until we reduce the SQL, silence the SQL.
   around_action :silence_logs
@@ -81,5 +82,9 @@ class Assessments::EmployeeResultsController < ApplicationController
   def silence_logs
     logger.debug 'Supressing noisy SQL logs...'
     ActiveRecord::Base.logger.silence { yield }
+  end
+
+  def track_view_results
+    MixpanelTracker.track_view_results(current_user, 'Employee assessment', remote_ip)
   end
 end
