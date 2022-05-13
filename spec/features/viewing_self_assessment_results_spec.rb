@@ -198,6 +198,12 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
             expect(page).to have_css('.test-flag')
           end
         end
+
+        it 'tracks a view results event with Mixpanel' do
+          expect { click_link 'View full results' }.to change {
+            $tracker_log.length
+          }.by 4
+        end
       end
     end
   end

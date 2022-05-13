@@ -85,6 +85,6 @@ class Assessments::EmployeeResultsController < ApplicationController
   end
 
   def track_view_results
-    MixpanelTracker.track_view_results(current_user, 'Employee assessment', remote_ip)
+    MixpanelTracker.track_view_results(current_user, 'Employee assessment', request.remote_ip)
   end
 end
