@@ -83,8 +83,6 @@ RSpec.describe 'Signup', type: :feature do
       end
 
       it 'tracks a sign up event with Mixpanel' do
-        # it sends one event and then redirects to the
-        # profile page which sends another one.
         expect { click_button 'Send confirmation' }.to change {
           $tracker_log.length
         }.by 2
@@ -94,31 +92,22 @@ RSpec.describe 'Signup', type: :feature do
         click_button 'Send confirmation'
         expect(page).to have_text 'A message with a confirmation link has been sent to your email address. Please follow the link to activate your account'
 
-        # check whether event properties are right
-        tracked_event = $tracker_log.find do |event|
-          event[:type] == :event
-        end
-        parsed_event_message = JSON.parse(tracked_event[:message])
-        parsed_event_message_details = parsed_event_message['data']['properties']
+        # Check the event and its properties are correct
+        parsed_event_message = parse_mixpanel_message(:event)
+        expect(parsed_event_message['data']['event']).to eq('Sign up')
+        parsed_event_message_properties = parsed_event_message['data']['properties']
+        expect(parsed_event_message_properties.dig('distinct_id')).to eq("user-#{User.last.id}")
+        expect(parsed_event_message_properties.dig('$email')).to eq(email)
+        expect(parsed_event_message_properties.dig('User role')).to eq('Owner')
 
-        expect(parsed_event_message_details.dig('distinct_id')).to eq("user-#{User.last.id}")
-        expect(parsed_event_message_details.dig('$email')).to eq(email)
-        expect(parsed_event_message_details.dig('User Role')).to eq('Owner')
-
-        # check whether profile properties are right
-        tracked_profile = $tracker_log.find do |event|
-          event[:type] == :profile_update
-        end
-        parsed_profile_message = JSON.parse(tracked_profile[:message])
+        # Check whether profile properties are right
+        parsed_profile_message = parse_mixpanel_message(:profile_update, '"$set"')
         parsed_profile_message_details = parsed_profile_message['data']['$set']
-
         expect(parsed_profile_message_details.dig('$email')).to eq(email)
-        # the time zones are different between us and mixpanel, also the seconds
-        # can be different, so I am just checking the dates here.
         expect(parsed_profile_message_details.dig('$created').to_date).to eq(User.last.created_at.to_date)
-        expect(parsed_profile_message_details.dig('Organisation Type')).to eq(User.last.organisation.organisation_type.capitalize)
-        expect(parsed_profile_message_details.dig('Organisation Name')).to eq(organisation_name)
-        expect(parsed_profile_message_details.dig('User Role')).to eq('Owner')
+        expect(parsed_profile_message_details.dig('Organisation type')).to eq(User.last.organisation.organisation_type.capitalize)
+        expect(parsed_profile_message_details.dig('Organisation name')).to eq(organisation_name)
+        expect(parsed_profile_message_details.dig('User role')).to eq('Owner')
       end
 
       context 'and submitting it' do
@@ -142,23 +131,16 @@ RSpec.describe 'Signup', type: :feature do
           end
 
           it 'and sends correct data to Mixpanel' do
-            # Need to empty the $tracker_log since the Sign Up event is still logged from the tests above
+            # Need to empty the $tracker_log since the Sign up and Log in events share the same context
             $tracker_log = []
+
             visit_in_email 'Confirm my account'
-            # Check whether event properties are right
-            tracked_event = $tracker_log.find do |event|
-              event[:type] == :event
-            end
-            parsed_event_message = JSON.parse(tracked_event[:message])
 
-            # Look at message data, specifically the event name
-            expect(parsed_event_message['data']['event']).to eq('Log In')
-
-            # Look at event properties, specifically the distinct_id and user role
-            parsed_event_message_details = parsed_event_message['data']['properties']
-
-            expect(parsed_event_message_details.dig('distinct_id')).to eq("user-#{User.last.id}")
-            expect(parsed_event_message_details.dig('User Role')).to eq('Owner')
+            # Check the event and its properties are correct
+            parsed_event_message = parse_mixpanel_message(:event)
+            expect(parsed_event_message['data']['event']).to eq('Log in')
+            expect(parsed_event_message['data']['properties'].dig('distinct_id')).to eq("user-#{User.last.id}")
+            expect(parsed_event_message['data']['properties'].dig('User role')).to eq('Owner')
           end
 
           context 'next step is 2FA setup' do

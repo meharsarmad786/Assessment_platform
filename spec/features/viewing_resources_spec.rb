@@ -82,58 +82,35 @@ RSpec.describe 'Viewing the resources' do
           resource_link = all("##{dashboard_education_resource_title.parameterize}").first
           resource_link.click
 
-          # Check whether event properties are right
-          tracked_event = $tracker_log.find do |event|
-            event[:type] == :event
-          end
-          parsed_event_message = JSON.parse(tracked_event[:message])
-
-          # Look at message data, specifically the event name
-          expect(parsed_event_message['data']['event']).to eq('View Resource')
-
-          # Look at event properties
-          parsed_event_message_details = parsed_event_message['data']['properties']
           user = assessment.organisation.owner
-
+          # Check the event and its properties are correct
+          parsed_event_message = parse_mixpanel_message(:event)
+          expect(parsed_event_message['data']['event']).to eq('View resource')
+          parsed_event_message_details = parsed_event_message['data']['properties']
           expect(parsed_event_message_details.dig('distinct_id')).to eq("user-#{user.id}")
           expect(parsed_event_message_details.dig('Resource category')).to eq('Category 2')
           expect(parsed_event_message_details.dig('Resource media type')).to eq('Playbook')
           expect(parsed_event_message_details.dig('Resource type')).to eq('Education')
           expect(parsed_event_message_details.dig('$email')).to eq(user.email)
-          expect(parsed_event_message_details.dig('User Role')).to eq(user.type.to_s.capitalize)
-          expect(parsed_event_message_details.dig('Organisation Type')).to eq(organisation.organisation_type.capitalize)
+          expect(parsed_event_message_details.dig('User role')).to eq(user.type.to_s.capitalize)
+          expect(parsed_event_message_details.dig('Organisation type')).to eq(organisation.organisation_type.capitalize)
 
           # Look at profile properties
           # 1. Check first reseource viewed date - (set_once)
-          tracked_profile = $tracker_log.find do |event|
-            event[:type] == :profile_update &&
-            event[:message].include?('$set_once')
-          end
-          parsed_profile_message = JSON.parse(tracked_profile[:message])
-
-          expect(parsed_profile_message['data']['$set_once'].dig('First Resource Viewed').to_date).to eq(Date.current)
+          parsed_profile_message = parse_mixpanel_message(:profile_update, '$set_once')
+          expect(parsed_profile_message['data']['$set_once'].dig('First resource viewed').to_date).to eq(Date.current)
 
           # 2. Check number of resources viewed - (increment)
-          tracked_profile = $tracker_log.find do |event|
-            event[:type] == :profile_update &&
-            event[:message].include?('$add')
-          end
-          parsed_profile_message = JSON.parse(tracked_profile[:message])
-
-          expect(parsed_profile_message['data']['$add'].dig('# of Resources Viewed')).to eq(1)
+          parsed_profile_message = parse_mixpanel_message(:profile_update, '$add')
+          expect(parsed_profile_message['data']['$add'].dig('Number of resources viewed')).to eq(1)
 
           # 3. Check the rest of people properties - (set)
-          tracked_profile = $tracker_log.find do |event|
-            event[:type] == :profile_update &&
-            event[:message].include?('"$set":')
-          end
-          parsed_profile_message = JSON.parse(tracked_profile[:message])
+          parsed_profile_message = parse_mixpanel_message(:profile_update, '"$set":')
           parsed_profile_message_details = parsed_profile_message['data']['$set']
-
           expect(parsed_profile_message_details.dig('$email')).to eq(user.email)
-          expect(parsed_profile_message_details.dig('Organisation Type')).to eq(user.organisation.organisation_type.capitalize)
-          expect(parsed_profile_message_details.dig('User Role')).to eq(user.type.to_s.capitalize)
-          expect(parsed_profile_message_details.dig('Last Resource Viewed').to_date).to eq(Date.current)
+          expect(parsed_profile_message_details.dig('Organisation type')).to eq(user.organisation.organisation_type.capitalize)
+          expect(parsed_profile_message_details.dig('User role')).to eq(user.type.to_s.capitalize)
+          expect(parsed_profile_message_details.dig('Last resource viewed').to_date).to eq(Date.current)
         end
       end
 

@@ -5,12 +5,7 @@ class SessionsController < Devise::SessionsController
 
   def create
     super
-    track_log_in(resource)
-  end
 
-  private
-
-  def track_log_in(user)
-    MixpanelTracker.track_sign_in(user, request.remote_ip)
+    MixpanelTracker.track_sign_in(resource, request.remote_ip)
   end
 end
