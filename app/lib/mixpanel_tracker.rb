@@ -2,22 +2,50 @@
 class MixpanelTracker
   class << self
     def track_sign_up(user, remote_ip)
-      user_role = mixpanel_user_role(user)
       user_id = mixpanel_user_id(user)
+      user_role = mixpanel_user_role(user)
 
       # people properties
       $tracker.people.set(user_id, {
         '$email': user.email,
         '$created': user.created_at,
-        'Organisation Type': user.organisation.organisation_type.capitalize,
-        'Organisation Name': user.organisation.name,
-        'User Role': user_role
+        'Organisation type': user.organisation.organisation_type.capitalize,
+        'Organisation name': user.organisation.name,
+        'User role': user_role
       })
 
       # track the event + super properties... (we will register them manually with every event)
-      $tracker.track(user_id, 'Sign Up', {
+      $tracker.track(user_id, 'Sign up', {
         '$email': user.email,
-        'User Role': user_role
+        'User role': user_role
+      }, remote_ip)
+    end
+
+    def track_sign_in(user, remote_ip)
+      user_id = mixpanel_user_id(user)
+      user_role = mixpanel_user_role(user)
+
+      # people properties
+      $tracker.people.set_once(user_id, {
+        'First login': Date.current
+      })
+      $tracker.people.set(user_id, {
+        '$email': user.email,
+        'Last login': Date.current,
+        'Organisation name': user.organisation.name,
+        'Organisation type': user.organisation.organisation_type.capitalize,
+        'User role': user_role
+      })
+
+      # increment number of logins
+      $tracker.people.increment(user_id, {
+        'Number of logins': 1
+      })
+
+      # track the event + super properties... (we will register them manually with every event)
+      $tracker.track(user_id, 'Log in', {
+        '$email': user.email,
+        'User role': user_role
       }, remote_ip)
     end
 
@@ -27,7 +55,11 @@ class MixpanelTracker
       if user.is_a?(Employee)
         'Employee'
       elsif user.is_a?(User)
-        user.type.to_s.capitalize
+        if user.type == :permitted_viewer
+          'Viewer'
+        else
+          user.type.to_s.capitalize
+        end
       end
     end
 

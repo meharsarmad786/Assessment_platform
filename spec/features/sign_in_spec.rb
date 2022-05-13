@@ -6,15 +6,54 @@ RSpec.describe 'Signin', type: :feature do
   let!(:assessment) { create :assessment }
   let(:user) { assessment.organisation.owner }
 
-  it 'works' do
-    visit '/'
-    click_link 'Sign In', match: :first
-    expect(page).to have_content 'Welcome'
-    expect(page).to have_content 'Please sign in'
-    fill_in 'user_email', with: user.email
-    fill_in 'user_password', with: user.password
-    click_button 'Sign in'
-    expect(page).to have_content 'Please enter a one-time password'
+  context 'going all the way to the "Sign in" button' do
+    before do
+      visit '/'
+      click_link 'Sign In', match: :first
+      expect(page).to have_content 'Welcome'
+      expect(page).to have_content 'Please sign in'
+      fill_in 'user_email', with: user.email
+      fill_in 'user_password', with: user.password
+    end
+
+    it 'works and asks for an OTP' do
+      click_button 'Sign in'
+      expect(page).to have_content 'Please enter a one-time password'
+    end
+
+    it 'tracks a sign in event with Mixpanel' do
+      expect { click_button 'Sign in' }.to change {
+        $tracker_log.length
+      }.by 4
+    end
+
+    it 'sends an event to Mixpanel with the correct data' do
+      click_button 'Sign in'
+
+      # Check the event and its properties are correct
+      parsed_event_message = parse_mixpanel_message(:event)
+      expect(parsed_event_message['data']['event']).to eq('Log in')
+      expect(parsed_event_message['data']['properties'].dig('distinct_id')).to eq("user-#{user.id}")
+      expect(parsed_event_message['data']['properties'].dig('User role')).to eq('Owner')
+
+      # Check whether profile properties are right
+      # 1. Check first login - (set_once)
+      parsed_profile_message = parse_mixpanel_message(:profile_update, '$set_once')
+      expect(parsed_profile_message['data']['$set_once'].dig('First login').to_date).to eq(Date.current)
+
+      # 2. Check number of logins - (increment)
+      parsed_profile_message = parse_mixpanel_message(:profile_update, '$add')
+      expect(parsed_profile_message['data']['$add'].dig('Number of logins')).to eq(1)
+
+      # 3. Check the rest of people properties - (set)
+      parsed_profile_message = parse_mixpanel_message(:profile_update, '"$set"')
+      parsed_profile_message_details = parsed_profile_message['data']['$set']
+      expect(parsed_profile_message_details.dig('$email')).to eq(user.email)
+      expect(parsed_profile_message_details.dig('Last login').to_date).to eq(Date.current)
+      expect(parsed_profile_message_details.dig('Organisation name')).to eq(user.organisation.name)
+      expect(parsed_profile_message_details.dig('Organisation type')).to eq(user.organisation.organisation_type.capitalize)
+      expect(parsed_profile_message_details.dig('User role')).to eq('Owner')
+    end
   end
 
   context 'with no recent one-time password' do

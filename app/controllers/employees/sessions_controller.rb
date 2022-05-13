@@ -1,4 +1,4 @@
-# Handle employees signing in (via magic link)
+# Handle employees signing in (via magic link) to finish their assessment
 class Employees::SessionsController < ApplicationController
   include ::MagicLinks::Validation
   # Make sure we don't try and verify some kind of rep/admin with OTP;
