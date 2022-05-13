@@ -103,7 +103,7 @@ RSpec.describe 'Signup', type: :feature do
 
         expect(parsed_event_message_details.dig('distinct_id')).to eq("user-#{User.last.id}")
         expect(parsed_event_message_details.dig('$email')).to eq(email)
-        expect(parsed_event_message_details.dig('User Role')).to eq('Owner')
+        expect(parsed_event_message_details.dig('User role')).to eq('Owner')
 
         # check whether profile properties are right
         tracked_profile = $tracker_log.find do |event|
@@ -116,9 +116,9 @@ RSpec.describe 'Signup', type: :feature do
         # the time zones are different between us and mixpanel, also the seconds
         # can be different, so I am just checking the dates here.
         expect(parsed_profile_message_details.dig('$created').to_date).to eq(User.last.created_at.to_date)
-        expect(parsed_profile_message_details.dig('Organisation Type')).to eq(User.last.organisation.organisation_type.capitalize)
-        expect(parsed_profile_message_details.dig('Organisation Name')).to eq(organisation_name)
-        expect(parsed_profile_message_details.dig('User Role')).to eq('Owner')
+        expect(parsed_profile_message_details.dig('Organisation type')).to eq(User.last.organisation.organisation_type.capitalize)
+        expect(parsed_profile_message_details.dig('Organisation name')).to eq(organisation_name)
+        expect(parsed_profile_message_details.dig('User role')).to eq('Owner')
       end
 
       context 'and submitting it' do
@@ -152,13 +152,13 @@ RSpec.describe 'Signup', type: :feature do
             parsed_event_message = JSON.parse(tracked_event[:message])
 
             # Look at message data, specifically the event name
-            expect(parsed_event_message['data']['event']).to eq('Log In')
+            expect(parsed_event_message['data']['event']).to eq('Log in')
 
             # Look at event properties, specifically the distinct_id and user role
             parsed_event_message_details = parsed_event_message['data']['properties']
 
             expect(parsed_event_message_details.dig('distinct_id')).to eq("user-#{User.last.id}")
-            expect(parsed_event_message_details.dig('User Role')).to eq('Owner')
+            expect(parsed_event_message_details.dig('User role')).to eq('Owner')
           end
 
           context 'next step is 2FA setup' do

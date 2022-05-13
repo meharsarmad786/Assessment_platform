@@ -188,13 +188,13 @@ RSpec.feature 'Adding representatives to an assessment', type: :feature, js: tru
           parsed_event_message = JSON.parse(tracked_event[:message])
 
           # Look at message data, specifically the event name
-          expect(parsed_event_message['data']['event']).to eq('Log In')
+          expect(parsed_event_message['data']['event']).to eq('Log in')
 
           # Look at event properties, specifically the distinct_id and user role
           parsed_event_message_details = parsed_event_message['data']['properties']
 
           expect(parsed_event_message_details.dig('distinct_id')).to eq("user-#{User.last.id}")
-          expect(parsed_event_message_details.dig('User Role')).to eq('Representative')
+          expect(parsed_event_message_details.dig('User role')).to eq('Representative')
         end
       end
     end
