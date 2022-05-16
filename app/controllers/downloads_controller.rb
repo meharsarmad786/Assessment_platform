@@ -6,21 +6,25 @@ class DownloadsController < ApplicationController
 
   def official_member
     check_assessment and return
+    MixpanelTracker.track_download_mark(current_user, 'Member', request.remote_ip)
     download 'official_member.zip'
   end
 
   def bronze
     check_assessment assessment.bronze? and return
+    MixpanelTracker.track_download_mark(current_user, 'Bronze', request.remote_ip)
     download 'bronze-mover.png'
   end
 
   def silver
     check_assessment assessment.silver? and return
+    MixpanelTracker.track_download_mark(current_user, 'Silver', request.remote_ip)
     download 'silver-shaker.png'
   end
 
   def gold
     check_assessment assessment.gold? and return
+    MixpanelTracker.track_download_mark(current_user, 'Gold', request.remote_ip)
     download 'gold-groundbreaker.png'
   end
 
