@@ -131,7 +131,7 @@ RSpec.describe 'Signup', type: :feature do
           end
 
           it 'and sends correct data to Mixpanel' do
-            # Need to empty the $tracker_log since the Sign up and Log in events share the same context
+            # Remove previous tracking from the logs
             $tracker_log = []
 
             visit_in_email 'Confirm my account'

@@ -96,7 +96,7 @@ RSpec.describe 'Viewing the resources' do
           expect(parsed_event_message_details.dig('Organisation type')).to eq(organisation.organisation_type.capitalize)
 
           # Look at profile properties
-          # 1. Check first reseource viewed date - (set_once)
+          # 1. Check first resource viewed date - (set_once)
           parsed_profile_message = parse_mixpanel_message(:profile_update, '$set_once')
           expect(parsed_profile_message['data']['$set_once'].dig('First resource viewed').to_date).to eq(Date.current)
 

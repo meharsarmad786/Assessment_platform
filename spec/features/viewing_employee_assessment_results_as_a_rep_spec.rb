@@ -121,11 +121,11 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
       expect(parsed_event_message['data']['properties'].dig('$email')).to eq(rep.email)
 
       # Check whether profile properties are right
-      # 1. Check first login - (set_once)
+      # 1. Check first time results were viewed - (set_once)
       parsed_profile_message = parse_mixpanel_message(:profile_update, '$set_once')
       expect(parsed_profile_message['data']['$set_once'].dig('First results viewed').to_date).to eq(Date.current)
 
-      # 2. Check number of logins - (increment)
+      # 2. Check number of times the results were viewed - (increment)
       parsed_profile_message = parse_mixpanel_message(:profile_update, '$add')
       expect(parsed_profile_message['data']['$add'].dig('Number of results viewed')).to eq(1)
 

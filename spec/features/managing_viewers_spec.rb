@@ -50,12 +50,16 @@ RSpec.describe 'Managing organisation viewers', type: :feature do
           end
 
           it 'sends an event to Mixpanel' do
+            # Remove previous tracking from the logs
+            $tracker_log = []
             expect {
               click_button 'Set my password'
             }.to change { $tracker_log.length }.by 4
           end
 
           it 'sends an event to Mixpanel with the correct user role' do
+            # Remove previous tracking from the logs
+            $tracker_log = []
             click_button 'Set my password'
 
             # Check the event and its properties are correct
