@@ -88,7 +88,7 @@ class MixpanelTracker
 
       $tracker.people.set(user_id, {
         '$email': user.email,
-        'User Role': user_role,
+        'User role': user_role,
         'Last results viewed': Date.current
       })
 
@@ -96,7 +96,7 @@ class MixpanelTracker
         'Number of results viewed': 1
       })
 
-      $tracker.track(user_id, 'View Results', {
+      $tracker.track(user_id, 'View results', {
         'Results type': assessment_type,
         '$email': user.email,
         'User role': user_role
