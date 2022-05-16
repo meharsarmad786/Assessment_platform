@@ -87,6 +87,33 @@ class MixpanelTracker
       }, remote_ip)
     end
 
+    def track_action_plan_item_state(user, action_plan_item, action_plan_item_state, remote_ip)
+      user_id = mixpanel_user_id(user)
+      user_role = mixpanel_user_role(user)
+
+      $tracker.people.set_once(user_id, {
+        'First item completed': Date.current
+      })
+
+      $tracker.people.set(user_id, {
+        'User role': user_role,
+        'Last item completed': Date.current
+      })
+
+      $tracker.people.increment(user_id, {
+        'Number of items completed': 1
+      })
+
+      $tracker.track(user_id, 'Change action plan item state', {
+        'Deadline': action_plan_item.due_date&.to_date,
+        'Priority level': action_plan_item.severity&.humanize,
+        'Category': action_plan_item.category.humanize,
+        'Notes': action_plan_item.notes.present?,
+        'Item type': action_plan_item.recommendation_id.present? ? 'Suggested' : 'Custom',
+        'Item state': action_plan_item_state,
+      }, remote_ip)
+    end
+
     private
 
     def mixpanel_user_role(user)
