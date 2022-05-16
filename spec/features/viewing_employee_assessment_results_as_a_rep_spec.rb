@@ -116,9 +116,11 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
       # Check the event and its properties are correct
       parsed_event_message = parse_mixpanel_message(:event)
       expect(parsed_event_message['data']['event']).to eq('View results')
-      expect(parsed_event_message['data']['properties'].dig('distinct_id')).to eq("user-#{rep.id}")
-      expect(parsed_event_message['data']['properties'].dig('User role')).to eq('Representative')
-      expect(parsed_event_message['data']['properties'].dig('$email')).to eq(rep.email)
+      parsed_event_message_details = parsed_event_message['data']['properties']
+      expect(parsed_event_message_details.dig('distinct_id')).to eq("user-#{rep.id}")
+      expect(parsed_event_message_details.dig('User role')).to eq('Representative')
+      expect(parsed_event_message_details.dig('$email')).to eq(rep.email)
+      expect(parsed_event_message_details.dig('Results type')).to eq('Employee assessment')
 
       # Check whether profile properties are right
       # 1. Check first time results were viewed - (set_once)
