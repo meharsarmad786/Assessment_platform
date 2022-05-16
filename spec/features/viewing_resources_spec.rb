@@ -65,11 +65,53 @@ RSpec.describe 'Viewing the resources' do
         expect(page).to have_link not_dashboard_education_resource_title
       end
 
-      it 'can view a single resource' do
-        resource_link = all("##{dashboard_education_resource_title.parameterize}").first
-        resource_link.click
-        expect(page).to have_content dashboard_education_resource_title
-        expect(page).to have_content 'This is the intro copy for the education resource'
+      context 'when viewing a single record' do
+        it 'can view a single resource' do
+          resource_link = all("##{dashboard_education_resource_title.parameterize}").first
+          resource_link.click
+          expect(page).to have_content dashboard_education_resource_title
+          expect(page).to have_content 'This is the intro copy for the education resource'
+        end
+
+        it 'track View Resource in Mixpanel' do
+          resource_link = all("##{dashboard_education_resource_title.parameterize}").first
+          expect { resource_link.click }.to change { $tracker_log.length }.by 4
+        end
+
+        it 'sends correct data to Mixpanel' do
+          resource_link = all("##{dashboard_education_resource_title.parameterize}").first
+          resource_link.click
+
+          user = assessment.organisation.owner
+          # Check the event and its properties are correct
+          parsed_event_message = parse_mixpanel_message(:event)
+          expect(parsed_event_message['data']['event']).to eq('View resource')
+          parsed_event_message_details = parsed_event_message['data']['properties']
+          expect(parsed_event_message_details.dig('distinct_id')).to eq("user-#{user.id}")
+          expect(parsed_event_message_details.dig('Resource category')).to eq('Category 2')
+          expect(parsed_event_message_details.dig('Resource media type')).to eq('Playbook')
+          expect(parsed_event_message_details.dig('Resource type')).to eq('Education')
+          expect(parsed_event_message_details.dig('$email')).to eq(user.email)
+          expect(parsed_event_message_details.dig('User role')).to eq(user.type.to_s.capitalize)
+          expect(parsed_event_message_details.dig('Organisation type')).to eq(organisation.organisation_type.capitalize)
+
+          # Look at profile properties
+          # 1. Check first reseource viewed date - (set_once)
+          parsed_profile_message = parse_mixpanel_message(:profile_update, '$set_once')
+          expect(parsed_profile_message['data']['$set_once'].dig('First resource viewed').to_date).to eq(Date.current)
+
+          # 2. Check number of resources viewed - (increment)
+          parsed_profile_message = parse_mixpanel_message(:profile_update, '$add')
+          expect(parsed_profile_message['data']['$add'].dig('Number of resources viewed')).to eq(1)
+
+          # 3. Check the rest of people properties - (set)
+          parsed_profile_message = parse_mixpanel_message(:profile_update, '"$set":')
+          parsed_profile_message_details = parsed_profile_message['data']['$set']
+          expect(parsed_profile_message_details.dig('$email')).to eq(user.email)
+          expect(parsed_profile_message_details.dig('Organisation type')).to eq(user.organisation.organisation_type.capitalize)
+          expect(parsed_profile_message_details.dig('User role')).to eq(user.type.to_s.capitalize)
+          expect(parsed_profile_message_details.dig('Last resource viewed').to_date).to eq(Date.current)
+        end
       end
 
       it 'can view a category' do

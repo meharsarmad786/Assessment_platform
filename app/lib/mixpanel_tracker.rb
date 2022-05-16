@@ -49,6 +49,35 @@ class MixpanelTracker
       }, remote_ip)
     end
 
+    def track_view_resource(user, resource, resource_type, remote_ip)
+      user_id = mixpanel_user_id(user)
+      user_role = mixpanel_user_role(user)
+
+      $tracker.people.set_once(user_id, {
+        'First resource viewed': Date.current
+      })
+
+      $tracker.people.set(user_id, {
+        '$email': user.email,
+        'User role': user_role,
+        'Organisation type': user.organisation.organisation_type.capitalize,
+        'Last resource viewed': Date.current
+      })
+
+      $tracker.people.increment(user_id, {
+        'Number of resources viewed': 1
+      })
+
+      $tracker.track(user_id, 'View resource', {
+        'Resource category': resource.category.map(&:name).join(', '),
+        'Resource media type': resource.media_type.name,
+        'Resource type': resource_type,
+        '$email': user.email,
+        'User role': user_role,
+        'Organisation type': user.organisation.organisation_type.capitalize
+      }, remote_ip)
+    end
+
     private
 
     def mixpanel_user_role(user)
