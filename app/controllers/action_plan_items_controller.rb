@@ -41,6 +41,8 @@ class ActionPlanItemsController < ApplicationController
     end
 
     if @action_plan_item.update(plan_item_params)
+      track_action_plan_state_change if plan_item_params.keys.include?('completed')
+
       if request.xhr?
         render json: { message: 'Updated' }, status: :ok
       else
@@ -68,6 +70,12 @@ class ActionPlanItemsController < ApplicationController
   end
 
   private
+
+  def track_action_plan_state_change
+    completed = ActiveModel::Type::Boolean.new.cast(plan_item_params.dig(:completed))
+    action_plan_item_state = completed ? 'Complete' : 'Incomplete'
+    MixpanelTracker.track_action_plan_item_state(current_user, @action_plan_item, action_plan_item_state, request.remote_ip)
+  end
 
   def find_organisation!
     @organisation = current_user.organisation
