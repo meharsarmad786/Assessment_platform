@@ -103,6 +103,40 @@ class MixpanelTracker
       }, remote_ip)
     end
 
+    def track_add_action_plan_item(user, plan_item_params, item_type, remote_ip)
+      user_id = mixpanel_user_id(user)
+      user_role = mixpanel_user_role(user)
+      category = if plan_item_params.key?(:recommendation_id)
+        Recommendation.find(plan_item_params[:recommendation_id]).category.capitalize
+      else
+        plan_item_params[:category].capitalize
+      end
+
+      $tracker.people.set_once(user_id, {
+        'First custom item added': Date.current
+      })
+
+      $tracker.people.set(user_id, {
+        '$email': user.email,
+        'User role': user_role,
+        'Last custom item added': Date.current
+      })
+
+      $tracker.people.increment(user_id, {
+        'Number of custom items added': 1
+      })
+
+      $tracker.track(user_id, 'Add action plan item', {
+        'Item type': item_type,
+        '$email': user.email,
+        'User role': user_role,
+        'Deadline': plan_item_params[:due_date],
+        'Priority level': plan_item_params[:severity].capitalize,
+        'Category': category,
+        'Notes': plan_item_params[:notes].empty? ? false : true
+      }, remote_ip)
+    end
+
     private
 
     def mixpanel_user_role(user)

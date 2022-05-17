@@ -24,12 +24,14 @@ class ActionPlanItemsController < ApplicationController
         plan_item_params,
         current_user
       )
+      MixpanelTracker.track_add_action_plan_item(current_user, params[:action_plan_item], 'Suggested', request.remote_ip)
     else
       ActionPlanItem.create_custom!(
         @organisation,
         plan_item_params,
         current_user
       )
+      MixpanelTracker.track_add_action_plan_item(current_user, params[:action_plan_item], 'Custom', request.remote_ip)
     end
   end
 

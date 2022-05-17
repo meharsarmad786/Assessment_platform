@@ -59,6 +59,61 @@ RSpec.feature 'When managing action plan items as a rep', type: :feature, js: tr
       expect(page).to have_content notes
       expect(page).to have_content Date.tomorrow.strftime('%d %b %y')
     end
+
+    context 'sends an event to Mixpanel' do
+      before do
+        # Open the modal
+        click_button 'Add to plan'
+
+        # Fill in additional details
+        within '.modal' do
+          fill_in 'action_plan_item[due_date]', with: Date.tomorrow
+          select 'Low', from: 'action_plan_item[severity]'
+          fill_in 'action_plan_item[notes]', with: notes
+        end
+      end
+
+      it 'Mixpanel receives an event tracking' do
+        expect do
+          within '.modal' do
+            click_button 'Add to plan'
+            expect(page).not_to have_button 'Add to plan'
+            expect(page).to have_button('Added to plan', disabled: true)
+          end
+          expect(page).not_to have_selector '.modal'
+          expect(page).to have_button('Added to plan', disabled: true)
+        end.to change { $tracker_log.length }.by 4
+      end
+
+      it 'and sends correct data' do
+        # Clear log from previous events
+        $tracker_log = []
+
+        within '.modal' do
+          click_button 'Add to plan'
+          expect(page).not_to have_button 'Add to plan'
+          expect(page).to have_button('Added to plan', disabled: true)
+        end
+        expect(page).not_to have_selector '.modal'
+        expect(page).to have_button('Added to plan', disabled: true)
+
+        # The full test of data is in spec/features/managing_action_plan_items_spec.rb
+        # Check the event and its properties are correct
+        parsed_event_message = parse_mixpanel_message(:event)
+        expect(parsed_event_message['data']['event']).to eq('Add action plan item')
+        parsed_event_message_details = parsed_event_message['data']['properties']
+        expect(parsed_event_message_details.dig('distinct_id')).to eq("user-#{rep.id}")
+        expect(parsed_event_message_details.dig('Item type')).to eq('Suggested')
+        expect(parsed_event_message_details.dig('$email')).to eq(rep.email)
+        expect(parsed_event_message_details.dig('User role')).to eq(rep.type.to_s.capitalize)
+
+        # Check the rest of people properties - (set)
+        parsed_profile_message = parse_mixpanel_message(:profile_update, '"$set":')
+        parsed_profile_message_details = parsed_profile_message['data']['$set']
+        expect(parsed_profile_message_details.dig('$email')).to eq(rep.email)
+        expect(parsed_profile_message_details.dig('User role')).to eq(rep.type.to_s.capitalize)
+      end
+    end
   end
 
   context 'for a particular recommendation' do
@@ -138,6 +193,63 @@ RSpec.feature 'When managing action plan items as a rep', type: :feature, js: tr
       end
 
       expect(page).to have_content title
+    end
+  end
+
+  context 'creating custom action plan item is tracked by Mixpanel' do
+    let(:title) { 'Custom Title' }
+    before do
+      click_link 'Open menu'
+      click_link 'Action Plan'
+      # Open the modal
+      click_button 'Add custom item'
+
+      # Fill in additional details
+      within '.modal' do
+        fill_in 'action_plan_item[title]', with: title
+        fill_in 'action_plan_item[due_date]', with: Date.tomorrow
+        select 'High', from: 'action_plan_item[severity]'
+        select 'Communication', from: 'action_plan_item[category]'
+        fill_in 'action_plan_item[title]', with: title
+        fill_in 'action_plan_item[notes]', with: notes
+      end
+    end
+
+    it 'event is sent to Mixpanel' do
+      expect do
+        within '.modal' do
+          click_button 'Add to plan'
+          expect(page).not_to have_button 'Add to plan'
+        end
+        expect(page).to have_content title
+      end.to change { $tracker_log.length }.by 4
+    end
+
+    it 'and correct data is sent' do
+      # Clear log from previous events
+      $tracker_log = []
+
+      within '.modal' do
+        click_button 'Add to plan'
+        expect(page).not_to have_button 'Add to plan'
+      end
+      expect(page).to have_content title
+
+      # The full test of data is in spec/features/managing_action_plan_items_spec.rb
+      # Check the event and its properties are correct
+      parsed_event_message = parse_mixpanel_message(:event)
+      expect(parsed_event_message['data']['event']).to eq('Add action plan item')
+      parsed_event_message_details = parsed_event_message['data']['properties']
+      expect(parsed_event_message_details.dig('distinct_id')).to eq("user-#{rep.id}")
+      expect(parsed_event_message_details.dig('Item type')).to eq('Custom')
+      expect(parsed_event_message_details.dig('$email')).to eq(rep.email)
+      expect(parsed_event_message_details.dig('User role')).to eq(rep.type.to_s.capitalize)
+
+      # Check the rest of people properties - (set)
+      parsed_profile_message = parse_mixpanel_message(:profile_update, '"$set":')
+      parsed_profile_message_details = parsed_profile_message['data']['$set']
+      expect(parsed_profile_message_details.dig('$email')).to eq(rep.email)
+      expect(parsed_profile_message_details.dig('User role')).to eq(rep.type.to_s.capitalize)
     end
   end
 
