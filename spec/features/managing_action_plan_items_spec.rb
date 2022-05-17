@@ -102,10 +102,10 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
         expect(parsed_event_message_details.dig('Item type')).to eq('Suggested')
         expect(parsed_event_message_details.dig('Deadline').to_date).to eq(Date.tomorrow)
         expect(parsed_event_message_details.dig('Priority level')).to eq('Low')
-        expect(parsed_event_message_details.dig('Category')).to eq(ActionPlanItem.last.recommendation.category.capitalize)
+        expect(parsed_event_message_details.dig('Category')).to eq(ActionPlanItem.last.recommendation.category.humanize)
         expect(parsed_event_message_details.dig('Notes')).to be_truthy
         expect(parsed_event_message_details.dig('$email')).to eq(user.email)
-        expect(parsed_event_message_details.dig('User role')).to eq(user.type.to_s.capitalize)
+        expect(parsed_event_message_details.dig('User role')).to eq(user.type.to_s.humanize)
 
         # Look at profile properties
         # 1. Check first action plan added date - (set_once)
@@ -120,7 +120,7 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
         parsed_profile_message = parse_mixpanel_message(:profile_update, '"$set":')
         parsed_profile_message_details = parsed_profile_message['data']['$set']
         expect(parsed_profile_message_details.dig('$email')).to eq(user.email)
-        expect(parsed_profile_message_details.dig('User role')).to eq(user.type.to_s.capitalize)
+        expect(parsed_profile_message_details.dig('User role')).to eq(user.type.to_s.humanize)
         expect(parsed_profile_message_details.dig('Last custom item added').to_date).to eq(Date.current)
       end
     end
@@ -256,7 +256,7 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
         expect(parsed_event_message_details.dig('Category')).to eq('Education')
         expect(parsed_event_message_details.dig('Notes')).to be_truthy
         expect(parsed_event_message_details.dig('$email')).to eq(user.email)
-        expect(parsed_event_message_details.dig('User role')).to eq(user.type.to_s.capitalize)
+        expect(parsed_event_message_details.dig('User role')).to eq(user.type.to_s.humanize)
 
         # Look at profile properties
         # 1. Check first action plan added date - (set_once)
@@ -271,7 +271,7 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
         parsed_profile_message = parse_mixpanel_message(:profile_update, '"$set":')
         parsed_profile_message_details = parsed_profile_message['data']['$set']
         expect(parsed_profile_message_details.dig('$email')).to eq(user.email)
-        expect(parsed_profile_message_details.dig('User role')).to eq(user.type.to_s.capitalize)
+        expect(parsed_profile_message_details.dig('User role')).to eq(user.type.to_s.humanize)
         expect(parsed_profile_message_details.dig('Last custom item added').to_date).to eq(Date.current)
       end
     end

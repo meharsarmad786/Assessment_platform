@@ -105,13 +105,13 @@ RSpec.feature 'When managing action plan items as a rep', type: :feature, js: tr
         expect(parsed_event_message_details.dig('distinct_id')).to eq("user-#{rep.id}")
         expect(parsed_event_message_details.dig('Item type')).to eq('Suggested')
         expect(parsed_event_message_details.dig('$email')).to eq(rep.email)
-        expect(parsed_event_message_details.dig('User role')).to eq(rep.type.to_s.capitalize)
+        expect(parsed_event_message_details.dig('User role')).to eq(rep.type.to_s.humanize)
 
         # Check the rest of people properties - (set)
         parsed_profile_message = parse_mixpanel_message(:profile_update, '"$set":')
         parsed_profile_message_details = parsed_profile_message['data']['$set']
         expect(parsed_profile_message_details.dig('$email')).to eq(rep.email)
-        expect(parsed_profile_message_details.dig('User role')).to eq(rep.type.to_s.capitalize)
+        expect(parsed_profile_message_details.dig('User role')).to eq(rep.type.to_s.humanize)
       end
     end
   end
@@ -128,6 +128,7 @@ RSpec.feature 'When managing action plan items as a rep', type: :feature, js: tr
       expect(page).to have_button('Added to plan', disabled: true)
 
       visit "/assessments/#{assessment.id}/employee_results"
+      expect(page).to have_content 'Your employees are finished.'
       find("#expand-section-#{employee_answer.question.section.number}-question-scores")
         .scroll_to(:center)
         .click
@@ -243,13 +244,13 @@ RSpec.feature 'When managing action plan items as a rep', type: :feature, js: tr
       expect(parsed_event_message_details.dig('distinct_id')).to eq("user-#{rep.id}")
       expect(parsed_event_message_details.dig('Item type')).to eq('Custom')
       expect(parsed_event_message_details.dig('$email')).to eq(rep.email)
-      expect(parsed_event_message_details.dig('User role')).to eq(rep.type.to_s.capitalize)
+      expect(parsed_event_message_details.dig('User role')).to eq(rep.type.to_s.humanize)
 
       # Check the rest of people properties - (set)
       parsed_profile_message = parse_mixpanel_message(:profile_update, '"$set":')
       parsed_profile_message_details = parsed_profile_message['data']['$set']
       expect(parsed_profile_message_details.dig('$email')).to eq(rep.email)
-      expect(parsed_profile_message_details.dig('User role')).to eq(rep.type.to_s.capitalize)
+      expect(parsed_profile_message_details.dig('User role')).to eq(rep.type.to_s.humanize)
     end
   end
 

@@ -107,9 +107,9 @@ class MixpanelTracker
       user_id = mixpanel_user_id(user)
       user_role = mixpanel_user_role(user)
       category = if plan_item_params.key?(:recommendation_id)
-        Recommendation.find(plan_item_params[:recommendation_id]).category.capitalize
+        Recommendation.find(plan_item_params[:recommendation_id]).category.humanize
       else
-        plan_item_params[:category].capitalize
+        plan_item_params[:category].humanize
       end
 
       $tracker.people.set_once(user_id, {
@@ -130,13 +130,13 @@ class MixpanelTracker
         'Item type': item_type,
         '$email': user.email,
         'User role': user_role,
-        'Deadline': plan_item_params[:due_date],
-        'Priority level': plan_item_params[:severity].capitalize,
+        'Deadline': plan_item_params[:due_date].to_date,
+        'Priority level': plan_item_params[:severity].humanize,
         'Category': category,
-        'Notes': plan_item_params[:notes].empty? ? false : true
+        'Notes': plan_item_params[:notes].present?
       }, remote_ip)
     end
-  
+
     # Track the mark type that's downloaded: Member | Bronze | Silver | Gold
     def track_download_mark(user, mark_type, remote_ip)
       user_id = mixpanel_user_id(user)
