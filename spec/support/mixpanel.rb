@@ -13,5 +13,7 @@ def parse_mixpanel_message(type, method = nil)
       event[:type] == type
     end
   end
+  return {} unless tracked_event.present?
+
   JSON.parse(tracked_event[:message])
 end

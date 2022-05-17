@@ -47,9 +47,8 @@
               = f.submit 'Send back to action plan', class: 'w-full button black text-base mt-3'
             - else
               = f.hidden_field :completed, value: true
-              = f.button class: 'w-full button black' do
+              = f.button id: "#{ap_item.id}-mark-completed", class: 'w-full button black' do
                 .flex.justify-center.items-center
                   = inline_svg_tag('icons/action-gec.svg', class: 'object-contain fill-current inline h-6 xl:h-8 md:m-1')
                   .text-base.text-center.mx-2 Mark as completed
                   = inline_svg_tag('icons/action-tick.svg', class: 'object-contain fill-current inline h-6 xl:h-8 md:m-1')
-
