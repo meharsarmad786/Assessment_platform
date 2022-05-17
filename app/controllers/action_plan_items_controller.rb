@@ -18,21 +18,22 @@ class ActionPlanItemsController < ApplicationController
   end
 
   def create
-    if params[:action_plan_item][:recommendation_id]
+    @action_plan_item = if params[:action_plan_item][:recommendation_id]
       ActionPlanItem.create_from_recommendation!(
         @organisation,
         plan_item_params,
         current_user
       )
-      MixpanelTracker.track_add_action_plan_item(current_user, params[:action_plan_item], 'Suggested', request.remote_ip)
     else
       ActionPlanItem.create_custom!(
         @organisation,
         plan_item_params,
         current_user
       )
-      MixpanelTracker.track_add_action_plan_item(current_user, params[:action_plan_item], 'Custom', request.remote_ip)
     end
+
+    item_type = @action_plan_item.recommendation.present? ? 'Suggested' : 'Custom'
+    MixpanelTracker.track_add_action_plan_item(current_user, @action_plan_item, item_type, request.remote_ip)
   end
 
   def update
