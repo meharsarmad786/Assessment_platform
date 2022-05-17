@@ -103,6 +103,15 @@ class MixpanelTracker
       }, remote_ip)
     end
 
+    # Track the mark type that's downloaded: Member | Bronze | Silver | Gold
+    def track_download_mark(user, mark_type, remote_ip)
+      user_id = mixpanel_user_id(user)
+
+      $tracker.track(user_id, 'Download mark', {
+        'Mark type': mark_type,
+      }, remote_ip)
+    end
+
     private
 
     def mixpanel_user_role(user)
