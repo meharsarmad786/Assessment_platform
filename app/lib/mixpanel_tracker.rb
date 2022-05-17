@@ -78,6 +78,31 @@ class MixpanelTracker
       }, remote_ip)
     end
 
+    def track_view_results(user, assessment_type, remote_ip)
+      user_id = mixpanel_user_id(user)
+      user_role = mixpanel_user_role(user)
+
+      $tracker.people.set_once(user_id, {
+        'First results viewed': Date.current
+      })
+
+      $tracker.people.set(user_id, {
+        '$email': user.email,
+        'User role': user_role,
+        'Last results viewed': Date.current
+      })
+
+      $tracker.people.increment(user_id, {
+        'Number of results viewed': 1
+      })
+
+      $tracker.track(user_id, 'View results', {
+        'Results type': assessment_type,
+        '$email': user.email,
+        'User role': user_role
+      }, remote_ip)
+    end
+
     # Track the mark type that's downloaded: Member | Bronze | Silver | Gold
     def track_download_mark(user, mark_type, remote_ip)
       user_id = mixpanel_user_id(user)

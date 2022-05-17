@@ -198,6 +198,40 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
             expect(page).to have_css('.test-flag')
           end
         end
+
+        it 'tracks a view results event with Mixpanel' do
+          expect { click_link 'View full results' }.to change {
+            $tracker_log.length
+          }.by 4
+        end
+
+        it 'sends correct data to Mixpanel' do
+          click_link 'View full results'
+
+          # Check the event and its properties are correct
+          parsed_event_message = parse_mixpanel_message(:event)
+          parsed_profile_message_details = parsed_event_message['data']['properties']
+          expect(parsed_event_message['data']['event']).to eq('View results')
+          expect(parsed_profile_message_details.dig('distinct_id')).to eq("user-#{user.id}")
+          expect(parsed_profile_message_details.dig('User role')).to eq('Owner')
+          expect(parsed_profile_message_details.dig('Results type')).to eq('Self assessment')
+
+          # Check whether profile properties are right
+          # 1. Check first time the results were viewed - (set_once)
+          parsed_profile_message = parse_mixpanel_message(:profile_update, '$set_once')
+          expect(parsed_profile_message['data']['$set_once'].dig('First results viewed').to_date).to eq(Date.current)
+
+          # 2. Check number of times the results were viewed - (increment)
+          parsed_profile_message = parse_mixpanel_message(:profile_update, '$add')
+          expect(parsed_profile_message['data']['$add'].dig('Number of results viewed')).to eq(1)
+
+          # 3. Check the rest of people properties - (set)
+          parsed_profile_message = parse_mixpanel_message(:profile_update, '"$set"')
+          parsed_profile_message_details = parsed_profile_message['data']['$set']
+          expect(parsed_profile_message_details.dig('$email')).to eq(user.email)
+          expect(parsed_profile_message_details.dig('Last results viewed').to_date).to eq(Date.current)
+          expect(parsed_profile_message_details.dig('User role')).to eq('Owner')
+        end
       end
     end
   end
