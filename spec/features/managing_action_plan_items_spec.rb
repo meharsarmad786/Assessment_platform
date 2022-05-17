@@ -192,18 +192,17 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
         select 'High', from: 'action_plan_item[severity]'
         select 'Education', from: 'action_plan_item[category]'
         fill_in 'action_plan_item[notes]', with: notes
-        click_button 'Add to plan'
-
-        message = page.find('input[name="action_plan_item[title]"]').native.attribute('validationMessage')
-        expect(message).to be
-
-        fill_in 'action_plan_item[title]', with: title
         expect do
           click_button 'Add to plan'
-          expect(page).not_to have_button 'Add to plan'
+          message = page.find('input[name="action_plan_item[title]"]').native.attribute('validationMessage')
+          expect(message).to be
         end.to change {
           $tracker_log.length
         }.by 0
+
+        fill_in 'action_plan_item[title]', with: title
+        click_button 'Add to plan'
+        expect(page).not_to have_button 'Add to plan'
       end
 
       expect(page).to have_content title
