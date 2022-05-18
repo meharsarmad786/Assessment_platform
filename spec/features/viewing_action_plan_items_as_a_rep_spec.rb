@@ -50,7 +50,7 @@ RSpec.describe 'Viewing action plan items as a rep', type: :feature, js: true do
           expect(action_plan_item.reload.completed).to be true
         end
 
-        it 'tracks a sign in event with Mixpanel' do
+        it 'tracks a a change in action plan state with Mixpanel' do
           $tracker_log = []
 
           expect {
