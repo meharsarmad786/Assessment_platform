@@ -44,7 +44,7 @@
           = form_with model: ap_item, url: action_plan_item_path(ap_item), method: :patch do |f|
             - if ap_item.completed?
               = f.hidden_field :completed, value: false
-              = f.submit 'Send back to action plan', class: 'w-full button black text-base mt-3'
+              = f.submit 'Send back to action plan', id: "#{ap_item.id}-mark-incomplete", class: 'w-full button black text-base mt-3'
             - else
               = f.hidden_field :completed, value: true
               = f.button id: "#{ap_item.id}-mark-completed", class: 'w-full button black' do
