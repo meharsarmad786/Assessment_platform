@@ -35,6 +35,126 @@ RSpec.describe 'Viewing action plan items', type: :feature, js: true do
       expect(page).to have_text action_plan_item.notes
     end
 
+    context 'marking action plans as in progress' do
+      before do
+        action_plan_item.update!(completed: true)
+        visit '/action_plan?active_tab=1'
+        expect(page).to have_text action_plan_item.title
+        find('.summary-arrow').click
+      end
+
+      it 'can mark as incomplete' do
+        click_button("#{action_plan_item.id}-mark-incomplete")
+        expect(page).to have_text 'Item updated'
+        expect(action_plan_item.reload.completed).to be false
+      end
+
+      it 'tracks a a change in action plan state with Mixpanel' do
+        $tracker_log = []
+
+        expect {
+          click_button("#{action_plan_item.id}-mark-incomplete")
+          expect(page).to have_text 'Item updated'
+        }.to change {
+          $tracker_log.length
+        }.by 3
+      end
+
+      it 'sends an event to Mixpanel with the correct data' do
+        # give action plan item a due date to test format
+        action_plan_item.update(due_date: Date.tomorrow)
+        # mark as incomplete
+        click_button("#{action_plan_item.id}-mark-incomplete")
+        # wait for response
+        expect(page).to have_text 'Item updated'
+
+        # Check the event and its properties are correct
+        parsed_event_message = parse_mixpanel_message(:event)
+        expect(parsed_event_message['data']['event']).to eq('Change action plan item state')
+        expect(parsed_event_message['data']['properties'].dig('distinct_id')).to eq("user-#{user.id}")
+        expect(parsed_event_message['data']['properties'].dig('Deadline')).to eq(action_plan_item.due_date.strftime('%Y-%m-%d'))
+        expect(parsed_event_message['data']['properties'].dig('Priority level')).to eq(action_plan_item.severity.humanize)
+        expect(parsed_event_message['data']['properties'].dig('Category')).to eq(action_plan_item.category.humanize)
+        expect(parsed_event_message['data']['properties'].dig('Notes')).to eq(true)
+        expect(parsed_event_message['data']['properties'].dig('Item type')).to eq('Custom')
+        expect(parsed_event_message['data']['properties'].dig('Item state')).to eq('Incomplete')
+
+        # Check whether profile properties are correct
+        # 1. Check first item completed - (set_once)
+        parsed_profile_message = parse_mixpanel_message(:profile_update, '$set_once')
+        expect(parsed_profile_message.dig('data', '$set_once', 'First item completed')).to be_nil
+
+        # 2. Check number of items completed - (decrement)
+        parsed_profile_message = parse_mixpanel_message(:profile_update, '$add')
+        expect(parsed_profile_message['data']['$add'].dig('Number of items completed')).to eq(-1)
+
+        # 3. Check the rest of people properties - (set)
+        parsed_profile_message = parse_mixpanel_message(:profile_update, '"$set"')
+        parsed_profile_message_details = parsed_profile_message['data']['$set']
+        expect(parsed_profile_message_details.dig('Last item completed')).to be_nil
+        expect(parsed_profile_message_details.dig('User role')).to eq('Owner')
+      end
+    end
+
+    context 'marking action plans as done' do
+      before do
+        find('.summary-arrow').click
+      end
+
+      it 'can mark as complete' do
+        expect(page).to have_text action_plan_item.title
+        click_button("#{action_plan_item.id}-mark-completed")
+        expect(page).to have_text 'Item updated'
+        expect(action_plan_item.reload.completed).to be true
+      end
+
+      it 'tracks a sign in event with Mixpanel' do
+        $tracker_log = []
+
+        expect {
+          click_button("#{action_plan_item.id}-mark-completed")
+          expect(page).to have_text 'Item updated'
+        }.to change {
+          $tracker_log.length
+        }.by 4
+      end
+
+      it 'sends an event to Mixpanel with the correct data' do
+        # give action plan item a due date to test format
+        action_plan_item.update(due_date: Date.tomorrow)
+        # mark as completed
+        click_button("#{action_plan_item.id}-mark-completed")
+        # wait for response
+        expect(page).to have_text 'Item updated'
+
+        # Check the event and its properties are correct
+        parsed_event_message = parse_mixpanel_message(:event)
+        expect(parsed_event_message['data']['event']).to eq('Change action plan item state')
+        expect(parsed_event_message['data']['properties'].dig('distinct_id')).to eq("user-#{user.id}")
+        expect(parsed_event_message['data']['properties'].dig('Deadline')).to eq(action_plan_item.due_date.strftime('%Y-%m-%d'))
+        expect(parsed_event_message['data']['properties'].dig('Priority level')).to eq(action_plan_item.severity.humanize)
+        expect(parsed_event_message['data']['properties'].dig('Category')).to eq(action_plan_item.category.humanize)
+        expect(parsed_event_message['data']['properties'].dig('Notes')).to eq(true)
+        expect(parsed_event_message['data']['properties'].dig('Item type')).to eq('Custom')
+        expect(parsed_event_message['data']['properties'].dig('Item state')).to eq('Complete')
+
+        # Check whether profile properties are correct
+        # 1. Check first item completed - (set_once)
+        parsed_profile_message = parse_mixpanel_message(:profile_update, '$set_once')
+        expect(parsed_profile_message['data']['$set_once'].dig('First item completed').to_date).to eq(Date.current)
+
+        # 2. Check number of items completed - (increment)
+        parsed_profile_message = parse_mixpanel_message(:profile_update, '$add')
+        expect(parsed_profile_message['data']['$add'].dig('Number of items completed')).to eq(1)
+
+        # 3. Check the rest of people properties - (set)
+        parsed_profile_message = parse_mixpanel_message(:profile_update, '"$set"')
+        parsed_profile_message_details = parsed_profile_message['data']['$set']
+        expect(parsed_profile_message_details.dig('Last item completed').to_date).to eq(Date.current)
+        expect(parsed_profile_message_details.dig('User role')).to eq('Owner')
+      end
+    end
+
     context 'with action plan items created by reps' do
       let!(:location) { create :location, :with_representative, assessment: assessment }
       let(:rep) { location.representative }

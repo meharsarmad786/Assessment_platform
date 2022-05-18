@@ -24,7 +24,7 @@
             = form_with model: ap_item, url: action_plan_item_path(ap_item), method: :patch do |f|
               .flex
                 = f.hidden_field :completed, value: true
-                = f.button class: 'w-full button black flex justify-center py-1 px-2 js-do-not-expand' do
+                = f.button id: "#{ap_item.id}-mark-completed", class: 'w-full button black flex justify-center py-1 px-2 js-do-not-expand' do
                   = inline_svg_tag('icons/action-gec.svg', class: 'object-contain fill-current inline h-8 mr-1')
                   = inline_svg_tag('icons/action-tick.svg', class: 'object-contain fill-current inline h-8')
         - else
@@ -33,7 +33,7 @@
             = form_with model: ap_item, url: action_plan_item_path(ap_item), method: :patch do |f|
               - if ap_item.completed?
                 = f.hidden_field :completed, value: false
-                = f.button 'Send back to action plan', class: 'button w-full black p-1 text-sm font-semibold lg:px-1 js-do-not-expand'
+                = f.button 'Send back to action plan', id: "#{ap_item.id}-mark-incomplete", class: 'button w-full black p-1 text-sm font-semibold lg:px-1 js-do-not-expand'
     .hidden.bg-grey-main-bg.rounded-b.-mt-1.p-3{ data: { target: 'action-plan.details' } }
       .grid.grid-cols-5.xl:grid-cols-6.gap-x-4.mb-2
         - if ap_item.description.present? && ap_item.notes.present?
@@ -70,10 +70,10 @@
             = form_with model: ap_item, url: action_plan_item_path(ap_item), method: :patch do |f|
               - if ap_item.completed?
                 = f.hidden_field :completed, value: false
-                = f.button 'Send back to action plan', class: 'button black text-base'
+                = f.button 'Send back to action plan', id: "#{ap_item.id}-mark-incomplete", class: 'button black text-base'
               - else
                 = f.hidden_field :completed, value: true
-                = f.button class: 'w-full button black' do
+                = f.button id: "#{ap_item.id}-mark-completed", class: 'w-full button black' do
                   .flex.justify-center.mb-1
                     = inline_svg_tag('icons/action-gec.svg', class: 'object-contain fill-current inline h-4 md:h-6 xl:h-8 md:m-1')
                     = inline_svg_tag('icons/action-tick.svg', class: 'object-contain fill-current inline h-4 md:h-6 xl:h-8 md:m-1')
