@@ -160,4 +160,7 @@ Rails.application.configure do
       ]
     }
   end
+
+  # Mixpanel token
+  config.mixpanel_token = ENV['MIXPANEL_TOKEN']
 end

@@ -45,6 +45,8 @@ yarn-debug.log*
 
 /config/credentials/development.key
 
+.env
+
 # Ignore Redis dump
 dump.rdb
 

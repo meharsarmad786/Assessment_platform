@@ -73,4 +73,7 @@ Rails.application.configure do
   config.minimum_granularity = (ENV['MINIMUM_GRANULARITY'].presence || 0).to_i
 
   config.stripe_environment = :test
+
+  # Mixpanel token
+  config.mixpanel_token = ENV['MIXPANEL_TOKEN'] || 'test_token'
 end

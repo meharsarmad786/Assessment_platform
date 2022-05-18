@@ -81,4 +81,7 @@ Rails.application.configure do
 
   # Usually an environment variable
   config.stripe_tax_rate_id = 'txr_1HPmQvCTMoBp3yHRYg0sMPqo'
+
+  # Mixpanel token
+  config.mixpanel_token = ENV['MIXPANEL_TOKEN']
 end
