@@ -91,11 +91,11 @@ class MixpanelTracker
       user_id = mixpanel_user_id(user)
       user_role = mixpanel_user_role(user)
       completed = action_plan_item_state == 'Complete'
-      people_properties = { 'User role': user_role }
+      people_properties = {}
 
       # if action_plan_item is changing to 'Completed' then
       # set 'First item completed' (once)
-      # and set the 'Last item completed' date
+      # and set the 'Last item completed' date (always)
       if completed
         $tracker.people.set_once(user_id, {
           'First item completed': Date.current
@@ -104,7 +104,7 @@ class MixpanelTracker
         people_properties.merge!('Last item completed': Date.current)
       end
 
-      $tracker.people.set(user_id, people_properties)
+      $tracker.people.set(user_id, people_properties.merge!('User role': user_role))
 
       # if action_plan_item is changing to 'Completed' then increment count by 1
       # if action_plan_item is changing to 'Incompleted' then decrement count by 1
