@@ -129,6 +129,18 @@ EDITOR=vim rails credentials:edit
 
 ---
 
+## Mixpanel
+
+We have implemented Mixpanel to track various of actions made by app users (e.g. to see which and how different
+features are being used, and see the commonalities or trends there).
+To configure Mixpanel tracking in your development environment, you need to add Development project token for to your .env file
+(which can be found in the Global Equality Collective development project settings on Mixpanel website https://eu.mixpanel.com/).
+If you need access to the project, just ask one of the developers to grant you one.
+Once the token is added, you can just use the app as usual and see the data of tracked events and people profiles appear real-time
+in the Events and User sections (found in navbar).
+
+---
+
 ## Running the development server
 
 Login to the Stripe CLI using the test account in 1Password, then run:
