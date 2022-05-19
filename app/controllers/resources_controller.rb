@@ -21,10 +21,13 @@ class ResourcesController < ApplicationController
     @resource = Resource.fetch_by_id params[:id]
     user = current_employee.present? ? current_employee : current_user
     resource_type = @organisation.school? ? 'Education' : 'Business'
-    if @resource
+
+    unless @resource
+      return redirect_to resources_path, alert: "Sorry, we couldn't find that resource!"
+    end
+
+    unless current_admin
       MixpanelTracker.track_view_resource(user, @resource, resource_type, request.remote_ip)
-    else
-      redirect_to resources_path, alert: "Sorry, we couldn't find that resource!"
     end
   end
 
