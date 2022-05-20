@@ -96,7 +96,7 @@ RSpec.describe 'Viewing action plan items', type: :feature, js: true do
       end
     end
 
-    context 'marking action plans as done' do
+    context 'marking action plan items as done' do
       before do
         find('.summary-arrow').click
       end
@@ -108,7 +108,7 @@ RSpec.describe 'Viewing action plan items', type: :feature, js: true do
         expect(action_plan_item.reload.completed).to be true
       end
 
-      it 'tracks a sign in event with Mixpanel' do
+      it 'tracks change action plan item state change event with Mixpanel' do
         $tracker_log = []
 
         expect {
