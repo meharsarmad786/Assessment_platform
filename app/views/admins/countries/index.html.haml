@@ -1,0 +1,19 @@
+.mb-4
+  = link_to t('admin_access.create_new_country'), new_admins_country_path, class: 'button bg-black text-white'
+
+.bg-white.border.rounded-lg.p-5
+  %table.table-auto.w-full.divide-y-4.divide-solid
+    %thead
+      %tr.font-bold.text-xl
+        %td Name
+        %td Hidden demographics
+        %td
+    %tbody.divide-y-4.divide-solid
+      - @countries.each do |country|
+        %tr
+          %td.p-1= country.name
+          %td.p-1= country.hidden_demographics_str.presence || 'None'
+          %td
+            = link_to 'Edit', edit_admins_country_path(country), class: 'button green'
+            = link_to 'Delete', admins_country_path(country), method: :delete, class: 'button red', data: {confirm: 'Are you sure?'}
+

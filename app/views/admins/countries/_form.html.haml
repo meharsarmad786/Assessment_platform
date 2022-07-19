@@ -1,0 +1,13 @@
+= render 'admins/shared/errors', f: f
+
+%div
+  .field
+    = f.label :name, class: 'form-label'
+    = f.text_field :name, required: true, class: "form-field"
+
+  .field
+    = f.label :hidden_demographics, class: 'form-label'
+    = f.text_field :hidden_demographics_str, name: 'country[hidden_demographics]', class: 'form-field'
+
+.text-right.mt-6
+  = f.submit 'Save', class: 'button green'

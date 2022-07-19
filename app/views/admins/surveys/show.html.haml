@@ -1,6 +1,6 @@
 .w-full.mb-5.flex.justify-between.items-start
   .flex.flex-col
-    %h1.title.text-xl.md:text-2xl.lg:text-3xl= @survey.name
+    %h1.title.large= @survey.name
     .text-sm.md:text-lg.font-normal.inline-block.my-4
       = survey_type_display_name(@survey.organisation_type)
       .inline /
