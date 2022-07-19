@@ -188,6 +188,7 @@ Rails.application.routes.draw do
     resources :active_surveys, only: [:index]
     # Destroy is the same for all question types
     resources :questions, only: [:destroy]
+    resources :countries, except: [:show]
   end
 
   devise_scope :admin do
