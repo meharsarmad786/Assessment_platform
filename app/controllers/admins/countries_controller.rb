@@ -1,3 +1,6 @@
+# For admins to manage countries, which are used to decide which demographics
+# are not shown to employees when submitting their assessment, for legal
+# reasons.
 module Admins
   class CountriesController < BaseController
     before_action :set_country, only: [:edit, :update, :destroy]
@@ -47,10 +50,9 @@ module Admins
       @country = Country.find(params[:id])
     end
 
-    def country_params
-      params.require(:country).permit(:name)
-    end
-
+    # Internal: Transform the comma-separated list of hidden demographics
+    # input by the admin into an array we can save in the database. The reverse
+    # of Country#hidden_demographics_str.
     def hidden_demographics
       params[:country][:hidden_demographics]
         .split(',')

@@ -24,11 +24,11 @@ RSpec.describe 'Managing countries', type: :feature, js: true do
       click_link 'Countries'
       click_link 'Edit'
       fill_in 'Name', with: "#{country.name}_edited"
-      fill_in 'Hidden demographics', with: 'Sex'
+      fill_in 'Hidden demographics', with: 'sex'
       click_button 'Save'
       expect(page).to have_text 'Country updated'
       expect(page).to have_text "#{country.name}_edited"
-      expect(page).to have_text 'Sex'
+      expect(page).to have_text 'sex'
     end
 
     it 'can delete it' do
