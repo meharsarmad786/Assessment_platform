@@ -19,7 +19,7 @@
         = render 'application/dynamic_field', field_type: 'location', placeholder: t("location.#{@organisation.organisation_type.downcase}_placeholder")
 
       %div{data: {target: 'dynamic-fields.newField'}}
-        = link_to "#", data: {action: "dynamic-fields#addField"}, class: 'button rounded-md bg-grey-signup-steps-text px-4 mt-2 text-base text-white' do
+        = link_to "#", data: {action: "dynamic-fields#addField"}, class: 'button grey' do
           Add
           = inline_svg_tag "icons/plus-symbol.svg", class: "object-scale-down h-5 inline fill-current text-white"
         %br
