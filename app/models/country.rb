@@ -10,6 +10,11 @@ class Country < ApplicationRecord
   validates :name, presence: true, uniqueness: true
   validate :hidden_demographics_are_valid
 
+  # Use restrict_with_error so that if an admin tries to delete a country that
+  # has associated data, they'll be prevented from doing so.
+  has_many :locations, inverse_of: :country, dependent: :restrict_with_error
+  has_many :assessments, inverse_of: :country, dependent: :restrict_with_error
+
   # Public: Convert the array of hidden demographics into a friendly string
   # to show in the admin panel / when editing countries.
   #

@@ -40,8 +40,12 @@ module Admins
     end
 
     def destroy
-      @country.destroy
-      redirect_to admins_countries_path, notice: 'Country deleted'
+      if @country.destroy
+        flash[:notice] = 'Country deleted'
+      else
+        flash[:alert] = @country.errors.full_messages.to_sentence.presence || 'Something went wrong'
+      end
+      redirect_to admins_countries_path
     end
 
     private

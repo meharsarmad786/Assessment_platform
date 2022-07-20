@@ -13,6 +13,8 @@ class Location < ApplicationRecord
 
   validate :rep_assoc_with_one_org
 
+  belongs_to :country, inverse_of: :locations
+
   def rep_assoc_with_one_org
     return unless representative
     orgs = []

@@ -20,6 +20,9 @@ class Assessment < ApplicationRecord
   has_many :employee_assessments, through: :submissions, source: :result, source_type: 'EmployeeAssessment'
   has_many :aggregated_answers, dependent: :destroy
 
+  # If an assessment has no locations it can have a country associated with it.
+  belongs_to :country, optional: true
+
   include Statesman::Adapters::ActiveRecordQueries[
     transition_class: AssessmentTransition,
     initial_state: :setting_up
@@ -43,6 +46,7 @@ class Assessment < ApplicationRecord
     @state_machine ||= AssessmentStateMachine.new(self, transition_class: AssessmentTransition)
   end
 
+  # TODO: Add country check here
   def additional_information_complete?
     case organisation.organisation_type
     when 'business'
