@@ -103,7 +103,9 @@ class MixpanelTracker
       $tracker.track(user_id, 'View results', {
         'Results type': assessment_type,
         '$email': user.email,
-        'User role': user_role
+        'User role': user_role,
+        'Organisation name': user.organisation.name,
+        'Organisation type': user.organisation.organisation_type.capitalize
       }, remote_ip)
     end
 
