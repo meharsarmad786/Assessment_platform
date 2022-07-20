@@ -20,7 +20,12 @@ class InvitationsController < Devise::InvitationsController
   def after_accept_path_for(resource)
     # This is to track the first login of representatives and permitted viewers
     # when they are confirming their email address through an invitation email
-    MixpanelTracker.track_sign_in(resource, request.remote_ip)
+
+    if resource.representative_for.any?
+      MixpanelTracker.track_sign_up(resource, request.remote_ip)
+    else
+      MixpanelTracker.track_sign_in(resource, request.remote_ip)
+    end
 
     return new_otp_secret_path if resource.viewable_organisation_id
 

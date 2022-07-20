@@ -175,19 +175,22 @@ RSpec.feature 'Adding representatives to an assessment', type: :feature, js: tru
         it 'sends event to Mixpanel' do
           expect {
             click_button 'Set my password'
-          }.to change { $tracker_log.length }.by 4
+          }.to change { $tracker_log.length }.by 2
         end
 
         it 'sends an event to Mixpanel with the correct data (user role)' do
           click_button 'Set my password'
+          representative = User.last
 
           # Check the event and its properties are correct
           parsed_event_message = parse_mixpanel_message(:event)
-          expect(parsed_event_message['data']['event']).to eq('Log in')
-          expect(parsed_event_message['data']['properties'].dig('distinct_id')).to eq("user-#{User.last.id}")
-          expect(parsed_event_message['data']['properties'].dig('User role')).to eq('Representative')
-          expect(parsed_event_message['data']['properties'].dig('Organisation name')).to eq(user.organisation.name)
-          expect(parsed_event_message['data']['properties'].dig('Organisation type')).to eq(user.organisation.organisation_type.capitalize)
+          expect(parsed_event_message['data']['event']).to eq('Sign up')
+          expect(parsed_event_message['data']['properties'].dig('distinct_id')).to eq("user-#{representative.id}")
+          parsed_event_message_properties = parsed_event_message['data']['properties']
+          expect(parsed_event_message_properties.dig('$email')).to eq(email)
+          expect(parsed_event_message_properties.dig('User role')).to eq('Representative')
+          expect(parsed_event_message_properties.dig('Organisation name')).to eq(representative.organisation.name)
+          expect(parsed_event_message_properties.dig('Organisation type')).to eq(representative.organisation.organisation_type.capitalize)
         end
       end
     end
