@@ -27,11 +27,11 @@ class MixpanelTracker
 
       # people properties
       $tracker.people.set_once(user_id, {
-        'First login': Date.current
+        'First login': Time.current
       })
       $tracker.people.set(user_id, {
         '$email': user.email,
-        'Last login': Date.current,
+        'Last login': Time.current,
         'Organisation name': user.organisation.name,
         'Organisation type': user.organisation.organisation_type.capitalize,
         'User role': user_role
@@ -54,14 +54,14 @@ class MixpanelTracker
       user_role = mixpanel_user_role(user)
 
       $tracker.people.set_once(user_id, {
-        'First resource viewed': Date.current
+        'First resource viewed': Time.current
       })
 
       $tracker.people.set(user_id, {
         '$email': user.email,
         'User role': user_role,
         'Organisation type': user.organisation.organisation_type.capitalize,
-        'Last resource viewed': Date.current
+        'Last resource viewed': Time.current
       })
 
       $tracker.people.increment(user_id, {
@@ -83,13 +83,13 @@ class MixpanelTracker
       user_role = mixpanel_user_role(user)
 
       $tracker.people.set_once(user_id, {
-        'First results viewed': Date.current
+        'First results viewed': Time.current
       })
 
       $tracker.people.set(user_id, {
         '$email': user.email,
         'User role': user_role,
-        'Last results viewed': Date.current
+        'Last results viewed': Time.current
       })
 
       $tracker.people.increment(user_id, {
@@ -108,13 +108,13 @@ class MixpanelTracker
       user_role = mixpanel_user_role(user)
 
       $tracker.people.set_once(user_id, {
-        'First custom item added': Date.current
+        'First custom item added': Time.current
       })
 
       $tracker.people.set(user_id, {
         '$email': user.email,
         'User role': user_role,
-        'Last custom item added': Date.current
+        'Last custom item added': Time.current
       })
 
       $tracker.people.increment(user_id, {
@@ -152,10 +152,10 @@ class MixpanelTracker
       # and set the 'Last item completed' date (always)
       if completed
         $tracker.people.set_once(user_id, {
-          'First item completed': Date.current
+          'First item completed': Time.current
         })
 
-        people_properties.merge!('Last item completed': Date.current)
+        people_properties.merge!('Last item completed': Time.current)
       end
 
       $tracker.people.set(user_id, people_properties.merge!('User role': user_role))
