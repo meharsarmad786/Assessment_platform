@@ -1,0 +1,8 @@
+.dynamic-fields-container{ data: { target: "dynamic-fields.field" } ,class: 'w-2/3 dynamic-field' }
+  -if local_assigns[:department]
+    - department_id = department.persisted? ? department.id : Time.now.to_f
+    = text_field_tag "departments[#{department_id}]", department.name, placeholder: "e.g. #{placeholder}", class: 'w-full'
+  -else
+    = text_field_tag "departments[UNIQUE_ID]", nil, placeholder: "e.g. #{placeholder}", class: 'w-full'
+  = link_to "#", data: {action: "click->dynamic-fields#removeField"}, class: 'rounded bg-black text-base text-white' do
+    .align-middle.text-xs.px-2.py-1.font-medium Delete

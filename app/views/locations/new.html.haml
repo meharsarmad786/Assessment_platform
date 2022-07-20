@@ -11,12 +11,15 @@
 
   = form_with url: bulk_modify_locations_url, method: 'post', data: {turbo: false}, class: ''  do |form|
     %div{data: {controller: "dynamic-fields", dynamic_fields_max_value: @assessment.num_of_schools, dynamic_fields_school_type_value: @organisation.school_type }}
+      -# Template used to make more dynamic fields
       %template{data: {target: "dynamic-fields.fieldInputTemplate"}}
-        = render 'application/dynamic_field', field_type: 'location', placeholder: t("location.#{@organisation.organisation_type.downcase}_placeholder")
+        = render 'locations/form', placeholder: t("location.#{@organisation.organisation_type.downcase}_placeholder")
+      -# Pre-render any existing locations
       - @locations.each do |location|
-        = render 'application/dynamic_field', field_type: 'location', record: location, placeholder: t("location.#{@organisation.organisation_type.downcase}_placeholder")
+        = render 'locations/form', location: location, placeholder: t("location.#{@organisation.organisation_type.downcase}_placeholder")
+      -# If there are no existing locations, render an initial blank one.
       - if @locations.empty?
-        = render 'application/dynamic_field', field_type: 'location', placeholder: t("location.#{@organisation.organisation_type.downcase}_placeholder")
+        = render 'locations/form', placeholder: t("location.#{@organisation.organisation_type.downcase}_placeholder")
 
       %div{data: {target: 'dynamic-fields.newField'}}
         = link_to "#", data: {action: "dynamic-fields#addField"}, class: 'button grey' do

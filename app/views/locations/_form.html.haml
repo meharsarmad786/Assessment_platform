@@ -1,0 +1,8 @@
+.dynamic-fields-container{ data: { target: "dynamic-fields.field" } ,class: 'w-2/3 dynamic-field' }
+  - if local_assigns[:location]
+    - location_id = location.persisted? ? location.id : Time.now.to_f
+    = text_field_tag "locations[#{location_id}]", location.name, placeholder: "e.g. #{placeholder}", class: 'w-full'
+  - else
+    = text_field_tag "locations[UNIQUE_ID]", nil, placeholder: "e.g. #{placeholder}", class: 'w-full'
+  = link_to "#", data: {action: "click->dynamic-fields#removeField"}, class: 'rounded bg-black text-base text-white' do
+    .align-middle.text-xs.px-2.py-1.font-medium Delete
