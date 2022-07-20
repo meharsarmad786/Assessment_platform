@@ -179,6 +179,8 @@ class MixpanelTracker
         'Notes': action_plan_item.notes.present?,
         'Item type': action_plan_item.recommendation_id.present? ? 'Suggested' : 'Custom',
         'Item state': action_plan_item_state,
+        'Organisation name': user.organisation.name,
+        'Organisation type': user.organisation.organisation_type.capitalize
       }, remote_ip)
     end
 
