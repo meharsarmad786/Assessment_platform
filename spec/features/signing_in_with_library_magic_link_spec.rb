@@ -46,6 +46,8 @@ RSpec.describe 'Signing in with a library magic link' do
       expect(parsed_event_message['data']['event']).to eq('Log in')
       expect(parsed_event_message['data']['properties'].dig('distinct_id')).to eq("employee-#{employee.id}")
       expect(parsed_event_message['data']['properties'].dig('User role')).to eq('Employee')
+      expect(parsed_event_message['data']['properties'].dig('Organisation name')).to eq(employee.organisation.name)
+      expect(parsed_event_message['data']['properties'].dig('Organisation type')).to eq(employee.organisation.organisation_type.capitalize)
 
       # Check whether profile properties are right
       # 1. Check first login - (set_once)

@@ -186,6 +186,8 @@ RSpec.feature 'Adding representatives to an assessment', type: :feature, js: tru
           expect(parsed_event_message['data']['event']).to eq('Log in')
           expect(parsed_event_message['data']['properties'].dig('distinct_id')).to eq("user-#{User.last.id}")
           expect(parsed_event_message['data']['properties'].dig('User role')).to eq('Representative')
+          expect(parsed_event_message['data']['properties'].dig('Organisation name')).to eq(user.organisation.name)
+          expect(parsed_event_message['data']['properties'].dig('Organisation type')).to eq(user.organisation.organisation_type.capitalize)
         end
       end
     end
