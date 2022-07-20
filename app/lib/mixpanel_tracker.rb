@@ -144,6 +144,8 @@ class MixpanelTracker
 
       $tracker.track(user_id, 'Download mark', {
         'Mark type': mark_type,
+        'Organisation name': user.organisation.name,
+        'Organisation type': user.organisation.organisation_type.capitalize
       }, remote_ip)
     end
 
