@@ -132,7 +132,9 @@ class MixpanelTracker
         'Deadline': action_plan_item.due_date&.to_date,
         'Priority level': action_plan_item.severity.humanize,
         'Category': action_plan_item.category.humanize,
-        'Notes': action_plan_item.notes.present?
+        'Notes': action_plan_item.notes.present?,
+        'Organisation name': user.organisation.name,
+        'Organisation type': user.organisation.organisation_type.capitalize
       }, remote_ip)
     end
 
