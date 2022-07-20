@@ -8,9 +8,10 @@ class AddNewCountryFields < ActiveRecord::Migration[6.1]
     Location.update_all(country_id: united_kingdom.id)
 
     # And any assessments that don't have locations
-    Assessment.left_outer_joins(:locations).where(locations: { id: nil }).each do |assessment|
-      assessment.update!(country: united_kingdom)
-    end
+    Assessment
+      .left_outer_joins(:locations)
+      .where(locations: { id: nil })
+      .update_all(country_id: united_kingdom.id)
 
     # Now make Location#country_id a required field
     change_column_null :locations, :country_id, false
