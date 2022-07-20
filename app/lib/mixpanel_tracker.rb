@@ -78,7 +78,8 @@ class MixpanelTracker
         'Resource type': resource_type,
         '$email': user.email,
         'User role': user_role,
-        'Organisation type': user.organisation.organisation_type.capitalize
+        'Organisation type': user.organisation.organisation_type.capitalize,
+        'Organisation name': user.organisation.name
       }, remote_ip)
     end
 
