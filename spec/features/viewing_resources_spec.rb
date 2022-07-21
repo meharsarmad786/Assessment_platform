@@ -78,15 +78,6 @@ RSpec.describe 'Viewing the resources' do
           expect { resource_link.click }.to change { $tracker_log.length }.by 4
         end
 
-        it "sends a list of categories in an array to mixpanel" do
-          resource_link = all("##{dashboard_education_resource_title.parameterize}").first
-          resource_link.click
-
-          parsed_event_message = parse_mixpanel_message(:event)
-          # Cache is stopping us from seeing changes straight away
-          expect(parsed_event_message['data']['properties'].dig('Resource category')).to eq(["Category 2", "Category 1"])
-        end
-
         it 'sends correct data to Mixpanel' do
           resource_link = all("##{dashboard_education_resource_title.parameterize}").first
           resource_link.click
@@ -97,7 +88,7 @@ RSpec.describe 'Viewing the resources' do
           expect(parsed_event_message['data']['event']).to eq('View resource')
           parsed_event_message_details = parsed_event_message['data']['properties']
           expect(parsed_event_message_details.dig('distinct_id')).to eq("user-#{user.id}")
-          expect(parsed_event_message_details.dig('Resource category')).to eq(['Category 2'])
+          expect(parsed_event_message_details.dig('Resource category')).to eq(['Category 2', 'Category 1'])
           expect(parsed_event_message_details.dig('Resource media type')).to eq('Playbook')
           expect(parsed_event_message_details.dig('Resource type')).to eq('Education')
           expect(parsed_event_message_details.dig('$email')).to eq(user.email)
@@ -136,7 +127,7 @@ RSpec.describe 'Viewing the resources' do
         expect(page).not_to have_content 'Category 2'
         # expect resources
         expect(page).to have_link category_dashboard_education_resource_title
-        expect(page).not_to have_link dashboard_education_resource_title
+        expect(page).not_to have_link not_dashboard_business_resource_title
         # media types
         expect(page).to have_content 'Playbook'
       end
