@@ -73,7 +73,7 @@ class MixpanelTracker
       })
 
       $tracker.track(user_id, 'View resource', {
-        'Resource category': resource.category.map(&:name).join(', '),
+        'Resource category': resource.category.map(&:name),
         'Resource media type': resource.media_type.name,
         'Resource type': resource_type,
         '$email': user.email,
