@@ -61,12 +61,14 @@ RSpec.describe 'Managing organisation viewers', type: :feature do
             # Remove previous tracking from the logs
             $tracker_log = []
             click_button 'Set my password'
-
+            permitted_viewer = User.last
             # Check the event and its properties are correct
             parsed_event_message = parse_mixpanel_message(:event)
             expect(parsed_event_message['data']['event']).to eq('Log in')
-            expect(parsed_event_message['data']['properties'].dig('distinct_id')).to eq("user-#{User.last.id}")
+            expect(parsed_event_message['data']['properties'].dig('distinct_id')).to eq("user-#{permitted_viewer.id}")
             expect(parsed_event_message['data']['properties'].dig('User role')).to eq('Viewer')
+            expect(parsed_event_message['data']['properties'].dig('Organisation name')).to eq(permitted_viewer.organisation.name)
+            expect(parsed_event_message['data']['properties'].dig('Organisation type')).to eq(permitted_viewer.organisation.organisation_type.capitalize)
           end
         end
       end

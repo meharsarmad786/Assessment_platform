@@ -106,6 +106,8 @@ RSpec.feature 'When managing action plan items as a rep', type: :feature, js: tr
         expect(parsed_event_message_details.dig('Item type')).to eq('Suggested')
         expect(parsed_event_message_details.dig('$email')).to eq(rep.email)
         expect(parsed_event_message_details.dig('User role')).to eq(rep.type.to_s.humanize)
+        expect(parsed_event_message_details.dig('Organisation name')).to eq(rep.organisation.name)
+        expect(parsed_event_message_details.dig('Organisation type')).to eq(rep.organisation.organisation_type.capitalize)
 
         # Check the rest of people properties - (set)
         parsed_profile_message = parse_mixpanel_message(:profile_update, '"$set":')
@@ -245,6 +247,8 @@ RSpec.feature 'When managing action plan items as a rep', type: :feature, js: tr
       expect(parsed_event_message_details.dig('Item type')).to eq('Custom')
       expect(parsed_event_message_details.dig('$email')).to eq(rep.email)
       expect(parsed_event_message_details.dig('User role')).to eq(rep.type.to_s.humanize)
+      expect(parsed_event_message_details.dig('Organisation name')).to eq(rep.organisation.name)
+      expect(parsed_event_message_details.dig('Organisation type')).to eq(rep.organisation.organisation_type.capitalize)
 
       # Check the rest of people properties - (set)
       parsed_profile_message = parse_mixpanel_message(:profile_update, '"$set":')

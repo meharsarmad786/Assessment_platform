@@ -88,12 +88,13 @@ RSpec.describe 'Viewing the resources' do
           expect(parsed_event_message['data']['event']).to eq('View resource')
           parsed_event_message_details = parsed_event_message['data']['properties']
           expect(parsed_event_message_details.dig('distinct_id')).to eq("user-#{user.id}")
-          expect(parsed_event_message_details.dig('Resource category')).to eq('Category 2')
+          expect(parsed_event_message_details.dig('Resource category')).to eq(['Category 2', 'Category 1'])
           expect(parsed_event_message_details.dig('Resource media type')).to eq('Playbook')
           expect(parsed_event_message_details.dig('Resource type')).to eq('Education')
           expect(parsed_event_message_details.dig('$email')).to eq(user.email)
           expect(parsed_event_message_details.dig('User role')).to eq(user.type.to_s.capitalize)
-          expect(parsed_event_message_details.dig('Organisation type')).to eq(organisation.organisation_type.capitalize)
+          expect(parsed_event_message_details.dig('Organisation type')).to eq(user.organisation.organisation_type.capitalize)
+          expect(parsed_event_message_details.dig('Organisation name')).to eq(user.organisation.name)
 
           # Look at profile properties
           # 1. Check first resource viewed date - (set_once)
@@ -126,7 +127,7 @@ RSpec.describe 'Viewing the resources' do
         expect(page).not_to have_content 'Category 2'
         # expect resources
         expect(page).to have_link category_dashboard_education_resource_title
-        expect(page).not_to have_link dashboard_education_resource_title
+        expect(page).not_to have_link not_dashboard_business_resource_title
         # media types
         expect(page).to have_content 'Playbook'
       end

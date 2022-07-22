@@ -210,11 +210,13 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
 
           # Check the event and its properties are correct
           parsed_event_message = parse_mixpanel_message(:event)
-          parsed_profile_message_details = parsed_event_message['data']['properties']
+          parsed_event_message_details = parsed_event_message['data']['properties']
           expect(parsed_event_message['data']['event']).to eq('View results')
-          expect(parsed_profile_message_details.dig('distinct_id')).to eq("user-#{user.id}")
-          expect(parsed_profile_message_details.dig('User role')).to eq('Owner')
-          expect(parsed_profile_message_details.dig('Results type')).to eq('Self assessment')
+          expect(parsed_event_message_details.dig('distinct_id')).to eq("user-#{user.id}")
+          expect(parsed_event_message_details.dig('User role')).to eq('Owner')
+          expect(parsed_event_message_details.dig('Results type')).to eq('Self assessment')
+          expect(parsed_event_message_details.dig('Organisation name')).to eq(user.organisation.name)
+          expect(parsed_event_message_details.dig('Organisation type')).to eq(user.organisation.organisation_type.capitalize)
 
           # Check whether profile properties are right
           # 1. Check first time the results were viewed - (set_once)

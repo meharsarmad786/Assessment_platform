@@ -102,7 +102,6 @@ class RegistrationsController < Devise::RegistrationsController
   end
 
   # Set up mixpanel tracker for user sign up
-  # Questions: remote_ip?
   def track_sign_up
     if resource.persisted?
       MixpanelTracker.track_sign_up(resource, request.remote_ip)

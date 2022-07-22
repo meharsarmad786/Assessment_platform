@@ -131,12 +131,12 @@ EDITOR=vim rails credentials:edit
 
 ## Mixpanel
 
-We have implemented Mixpanel to track various of actions made by app users (e.g. to see which and how different
-features are being used, and see the commonalities or trends there).
-To configure Mixpanel tracking in your development environment, you need to add Development project token for to your .env file
+We have implemented Mixpanel to track various actions made by app users (e.g. to see which and how different
+features are being used, and the commonalities or trends there).
+To configure Mixpanel tracking in your development environment, you need to add Mixpanel project token to your .env file
 (which can be found in the Global Equality Collective development project settings on Mixpanel website https://eu.mixpanel.com/).
 If you need access to the project, just ask one of the developers to grant you one.
-Once the token is added, you can just use the app as usual and see the data of tracked events and people profiles appear real-time
+Once the token is added, you can just use the app as usual and see the data of tracked events and people profiles appearing in real-time
 in the Events and User sections (found in navbar).
 
 ---
@@ -165,8 +165,11 @@ heroku local
 ```
 bin/rspec
 ```
+If changes are made in DatoCMS, and you would like to test them:
+you need to uncomment `app/models/resource.rb:159` and comment out `app/models/resource.rb:160` the first time you test.
+Once tests are passing, undo the changes made in line above.
 
----
+ ---
 
 ## Committing
 

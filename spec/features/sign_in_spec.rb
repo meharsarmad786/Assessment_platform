@@ -35,6 +35,8 @@ RSpec.describe 'Signin', type: :feature do
       expect(parsed_event_message['data']['event']).to eq('Log in')
       expect(parsed_event_message['data']['properties'].dig('distinct_id')).to eq("user-#{user.id}")
       expect(parsed_event_message['data']['properties'].dig('User role')).to eq('Owner')
+      expect(parsed_event_message['data']['properties'].dig('Organisation name')).to eq(user.organisation.name)
+      expect(parsed_event_message['data']['properties'].dig('Organisation type')).to eq(user.organisation.organisation_type.capitalize)
 
       # Check whether profile properties are right
       # 1. Check first login - (set_once)

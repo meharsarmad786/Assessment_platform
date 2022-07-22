@@ -99,6 +99,8 @@ RSpec.describe 'Signup', type: :feature do
         expect(parsed_event_message_properties.dig('distinct_id')).to eq("user-#{User.last.id}")
         expect(parsed_event_message_properties.dig('$email')).to eq(email)
         expect(parsed_event_message_properties.dig('User role')).to eq('Owner')
+        expect(parsed_event_message_properties.dig('Organisation name')).to eq(organisation_name)
+        expect(parsed_event_message_properties.dig('Organisation type')).to eq(User.last.organisation.organisation_type.capitalize)
 
         # Check whether profile properties are right
         parsed_profile_message = parse_mixpanel_message(:profile_update, '"$set"')
@@ -139,8 +141,11 @@ RSpec.describe 'Signup', type: :feature do
             # Check the event and its properties are correct
             parsed_event_message = parse_mixpanel_message(:event)
             expect(parsed_event_message['data']['event']).to eq('Log in')
-            expect(parsed_event_message['data']['properties'].dig('distinct_id')).to eq("user-#{User.last.id}")
-            expect(parsed_event_message['data']['properties'].dig('User role')).to eq('Owner')
+            parsed_event_message_properties = parsed_event_message['data']['properties']
+            expect(parsed_event_message_properties.dig('distinct_id')).to eq("user-#{User.last.id}")
+            expect(parsed_event_message_properties.dig('User role')).to eq('Owner')
+            expect(parsed_event_message_properties.dig('Organisation name')).to eq(organisation_name)
+            expect(parsed_event_message_properties.dig('Organisation type')).to eq(User.last.organisation.organisation_type.capitalize)
           end
 
           context 'next step is 2FA setup' do
