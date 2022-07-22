@@ -53,6 +53,7 @@ You'll also need to set up a Stripe account, webhook etc.
 * A copy of `config/credentials/development.key`, `config/master.key` and
   `config/credentials/test.key` from a developer.
 * Chromedriver.
+* Redis (`brew install redis`)
 
 New to the GEC? You may want to watch [the user types lunch & learn][user-types]
 (link requires a Pixie Labs Zoom account) which goes through the signup 
