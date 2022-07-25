@@ -13,36 +13,47 @@ class LocationsController < ApplicationController
   def edit
     @locations = @assessment.locations
 
-    render "new"
+    render 'new'
   end
 
   # This bulk_modify method is a bulk create, update and delete method.
   def bulk_modify
     ActiveRecord::Base.transaction do
-      @assessment.save!
+      @assessment.locations.destroy_all
 
-      # Extract the location names from the params and filter away the empty strings
-      locations = (params["locations"]&.values || []).filter(&:present?)
-      if locations.empty?
+      # location_params is a hash, not an array, so that all our fields have
+      # unique IDs, which helps with tests, and if we have labels (which we
+      # don't but..y'know).
+      @locations = location_params['locations']&.values&.map { |p| @assessment.locations.new p }
+
+      if @locations.nil? || @locations.empty?
+        # TODO: Add wording for MATs
         flash[:alert] = "You wanted to view the results by office location, but you haven't added any locations here."
         redirect_to new_location_url
         return
       end
 
-      # All the location names must be unique
-      unless locations.uniq.length == locations.length
-        flash.now[:alert] = "You've provided multiple locations with the same name."
-        @locations = locations.map do |name|
-          @assessment.locations.new(name: name)
-        end
+      # all? shortcuts when one returns false, we want to show all errors
+      @locations.each(&:validate)
 
-        render "new"
+      # Make sure the locations are valid (e.g. country is present)
+      if @locations.any? { |l| l.errors.any? }
+        flash.now[:alert] = "You've provided invalid locations."
+        render 'new'
         return
       end
 
-      @locations = locations.map do |name|
-        @assessment.locations.find_or_create_by(name: name)
+      # All the location names must be unique
+      names = @locations.pluck(:name)
+      unless names.length == names.uniq.length
+        flash.now[:alert] = "You've provided multiple locations with the same name."
+
+        render 'new'
+        return
       end
+
+      @locations.each(&:save!)
+
       @assessment.locations = @locations
     end
 
@@ -67,6 +78,6 @@ class LocationsController < ApplicationController
   end
 
   def location_params
-    params.permit(locations: {})
+    params.permit(locations: [:name, :country_id])
   end
 end

@@ -13,13 +13,13 @@
     %div{data: {controller: "dynamic-fields", dynamic_fields_max_value: @assessment.num_of_schools, dynamic_fields_school_type_value: @organisation.school_type }}
       -# Template used to make more dynamic fields
       %template{data: {target: "dynamic-fields.fieldInputTemplate"}}
-        = render 'locations/form', placeholder: t("location.#{@organisation.organisation_type.downcase}_placeholder")
+        = render 'locations/form', id: 'UNIQUE_ID', placeholder: t("location.#{@organisation.organisation_type.downcase}_placeholder")
       -# Pre-render any existing locations
-      - @locations.each do |location|
-        = render 'locations/form', location: location, placeholder: t("location.#{@organisation.organisation_type.downcase}_placeholder")
+      - @locations.each_with_index do |location, index|
+        = render 'locations/form', id: index, location: location, placeholder: t("location.#{@organisation.organisation_type.downcase}_placeholder")
       -# If there are no existing locations, render an initial blank one.
       - if @locations.empty?
-        = render 'locations/form', placeholder: t("location.#{@organisation.organisation_type.downcase}_placeholder")
+        = render 'locations/form', id: 1, placeholder: t("location.#{@organisation.organisation_type.downcase}_placeholder")
 
       %div{data: {target: 'dynamic-fields.newField'}}
         = link_to "#", data: {action: "dynamic-fields#addField"}, class: 'button grey' do

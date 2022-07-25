@@ -7,11 +7,11 @@
   = form_with url: bulk_modify_departments_url, method: 'post', data: { turbo: false }, class: ''  do |form|
     %div{data: {controller: "dynamic-fields"}}
       %template{data: {target: "dynamic-fields.fieldInputTemplate"}}
-        = render 'application/dynamic_field', field_type: 'department', placeholder: 'Marketing'
+        = render 'departments/form', field_type: 'department', placeholder: 'Marketing'
       - @departments.each do |department|
-        = render 'application/dynamic_field', field_type: 'department', record: department, placeholder: 'Marketing'
+        = render 'departments/form', field_type: 'department', record: department, placeholder: 'Marketing'
       - if @departments.empty?
-        = render 'application/dynamic_field', field_type: 'department', placeholder: 'Marketing'
+        = render 'departments/form', field_type: 'department', placeholder: 'Marketing'
 
       %div{data: {target: 'dynamic-fields.newField'}}
         = link_to "#", data: {action: "dynamic-fields#addField"}, class: 'button grey' do
