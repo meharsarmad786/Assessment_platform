@@ -40,7 +40,7 @@ class LocationsController < ApplicationController
       if @locations.any? { |l| l.errors.any? }
         flash.now[:alert] = "You've provided invalid locations."
         render 'new'
-        return
+        raise ActiveRecord::Rollback
       end
 
       # All the location names must be unique
@@ -49,13 +49,15 @@ class LocationsController < ApplicationController
         flash.now[:alert] = "You've provided multiple locations with the same name."
 
         render 'new'
-        return
+        raise ActiveRecord::Rollback
       end
 
       @locations.each(&:save!)
 
       @assessment.locations = @locations
     end
+
+    return if performed?
 
     if @assessment.organisation.has_departments?
       redirect_to new_department_path

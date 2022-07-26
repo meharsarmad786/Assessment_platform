@@ -24,7 +24,7 @@
   }
 
   .country {
-    @apply bg-white rounded-md shadow-inner p-2 appearance-none pr-5;
+    @apply bg-white rounded-md shadow-inner p-2 appearance-none pr-8;
   }
 
   .delete {

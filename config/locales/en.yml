@@ -64,6 +64,10 @@ en:
           attributes:
             owner_is_senior:
               inclusion: "Please accept responsibility for GEC commitments"
+        location:
+          attributes:
+            country:
+              required: 'must be chosen from the list'
 
   assessment:
     shared:
