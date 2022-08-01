@@ -20,6 +20,7 @@
 @import '../stylesheets/_dropdown.css';
 @import '../stylesheets/_action_plan_items.css';
 @import '../stylesheets/_setup.css';
+@import '../stylesheets/components/_organisation_form';
 
 @import "tailwindcss/components";
 @import "tailwindcss/utilities";
