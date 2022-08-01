@@ -6,6 +6,7 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
   let!(:section_2) { FactoryBot.create(:section, :business_representative, :with_questions, number: 2) }
   let!(:organisation) { FactoryBot.create :organisation, owner: user }
   let!(:assessment) { FactoryBot.create :assessment, :setting_up, organisation: organisation }
+  let!(:country) { create :country }
 
   let(:organisation_name) { FFaker::Company.name }
   let(:industry) { Industry.names.sample }
@@ -24,9 +25,15 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
 
     it 'I can provide multiple locations' do
       expect(page).to have_content "First let's add the different branches or office locations that you'd like to be able to view separately in your results."
-      fill_in placeholder: 'e.g. London', with: 'The Big Smoke'
+      within '.dynamic-fields-container:nth-of-type(1)' do
+        fill_in placeholder: 'e.g. London', with: 'The Big Smoke'
+        select country.name
+      end
       click_link 'Add'
-      fill_in placeholder: 'e.g. London', currently_with: '', with: 'The Big Apple'
+      within '.dynamic-fields-container:nth-of-type(2)' do
+        fill_in placeholder: 'e.g. London', currently_with: '', with: 'The Big Apple'
+        select country.name
+      end
       click_button 'Continue'
       page.find('#test-representatives-no').click
       click_button 'Final check'
@@ -37,9 +44,15 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
 
     it 'I cannot provide multiple locations with the same name' do
       expect(page).to have_content "First let's add the different branches or office locations that you'd like to be able to view separately in your results."
-      fill_in placeholder: 'e.g. London', with: 'The Big Smoke'
+      within '.dynamic-fields-container:nth-of-type(1)' do
+        fill_in placeholder: 'e.g. London', with: 'The Big Smoke'
+        select country.name
+      end
       click_link 'Add'
-      fill_in placeholder: 'e.g. London', currently_with: '', with: 'The Big Smoke'
+      within '.dynamic-fields-container:nth-of-type(2)' do
+        fill_in placeholder: 'e.g. London', currently_with: '', with: 'The Big Smoke'
+        select country.name
+      end
       click_button 'Continue'
       expect(page).to have_text("You've provided multiple locations with the same name.")
       first("input[placeholder='e.g. London']").fill_in with: 'The Big Apple'
