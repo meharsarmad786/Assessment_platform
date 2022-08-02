@@ -6,12 +6,15 @@
 
   = form_with url: bulk_modify_departments_url, method: 'post', data: { turbo: false }, class: ''  do |form|
     %div{data: {controller: "dynamic-fields"}}
+      -# Template used for more dynamic fields
       %template{data: {target: "dynamic-fields.fieldInputTemplate"}}
-        = render 'departments/form', field_type: 'department', placeholder: 'Marketing'
-      - @departments.each do |department|
-        = render 'departments/form', field_type: 'department', record: department, placeholder: 'Marketing'
+        = render 'departments/form', id: 'UNIQUE_ID'
+      -# Pre-render any existing departments
+      - @departments.each_with_index do |department, index|
+        = render 'departments/form', id: index, department: department
+      -# No existing locations? Render an initial blank one
       - if @departments.empty?
-        = render 'departments/form', field_type: 'department', placeholder: 'Marketing'
+        = render 'departments/form', id: 1
 
       %div{data: {target: 'dynamic-fields.newField'}}
         = link_to "#", data: {action: "dynamic-fields#addField"}, class: 'button grey' do

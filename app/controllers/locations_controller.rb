@@ -24,7 +24,10 @@ class LocationsController < ApplicationController
       # location_params is a hash, not an array, so that all our fields have
       # unique IDs, which helps with tests, and if we have labels (which we
       # don't but..y'know).
-      @locations = location_params['locations']&.values&.map { |p| @assessment.locations.new p }
+      @locations = location_params['locations']
+        &.values
+        &.reject { |p| p['name'].blank? }
+        &.map { |p| @assessment.locations.new p }
 
       if @locations.nil? || @locations.empty?
         # TODO: Add wording for MATs
@@ -33,21 +36,21 @@ class LocationsController < ApplicationController
         return
       end
 
+      # All the location names must be unique
+      names = @locations.pluck(:name)
+      unless names.length == names.uniq.length
+        flash.now[:alert] = "You've provided multiple locations with the same name."
+
+        render 'new'
+        raise ActiveRecord::Rollback
+      end
+
       # all? shortcuts when one returns false, we want to show all errors
       @locations.each(&:validate)
 
       # Make sure the locations are valid (e.g. country is present)
       if @locations.any? { |l| l.errors.any? }
         flash.now[:alert] = "You've provided invalid locations."
-        render 'new'
-        raise ActiveRecord::Rollback
-      end
-
-      # All the location names must be unique
-      names = @locations.pluck(:name)
-      unless names.length == names.uniq.length
-        flash.now[:alert] = "You've provided multiple locations with the same name."
-
         render 'new'
         raise ActiveRecord::Rollback
       end

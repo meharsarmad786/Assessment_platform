@@ -17,6 +17,18 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
     visit edit_assessment_path(assessment)
   end
 
+  def add_two_locations
+    within '.dynamic-fields-container:nth-of-type(1)' do
+      fill_in placeholder: 'e.g. London', with: 'The Big Smoke'
+      select country.name
+    end
+    click_link 'Add'
+    within '.dynamic-fields-container:nth-of-type(2)' do
+      fill_in placeholder: 'e.g. London', currently_with: '', with: 'The Big Apple'
+      select country.name
+    end
+  end
+
   context 'when entering information about locations' do
     before do
       page.find('#test-has_locations').click
@@ -25,15 +37,7 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
 
     it 'I can provide multiple locations' do
       expect(page).to have_content "First let's add the different branches or office locations that you'd like to be able to view separately in your results."
-      within '.dynamic-fields-container:nth-of-type(1)' do
-        fill_in placeholder: 'e.g. London', with: 'The Big Smoke'
-        select country.name
-      end
-      click_link 'Add'
-      within '.dynamic-fields-container:nth-of-type(2)' do
-        fill_in placeholder: 'e.g. London', currently_with: '', with: 'The Big Apple'
-        select country.name
-      end
+      add_two_locations
       click_button 'Continue'
       page.find('#test-representatives-no').click
       click_button 'Final check'
@@ -65,6 +69,7 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
 
     it 'I can edit a location' do
       fill_in placeholder: 'e.g. London', with: 'The Big Smoke'
+      select country.name
       click_button 'Continue'
       page.find('#test-representatives-no').click
       click_button 'Final check'
@@ -87,9 +92,7 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
     end
 
     it 'I can delete a location' do
-      fill_in placeholder: 'e.g. London', with: 'The Big Smoke'
-      click_link 'Add'
-      fill_in placeholder: 'e.g. London', currently_with: '', with: 'The Big Apple'
+      add_two_locations
       click_button 'Continue'
       page.find('#test-representatives-no').click
       click_button 'Final check'
@@ -182,9 +185,7 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
 
     it 'I can provide multiple locations and then multiple departments' do
       expect(page).to have_content "First let's add the different branches or office locations that you'd like to be able to view separately in your results."
-      fill_in placeholder: 'e.g. London', with: 'The Big Smoke'
-      click_link 'Add'
-      fill_in placeholder: 'e.g. London', currently_with: '', with: 'The Big Apple'
+      add_two_locations
       click_button 'Continue'
       expect(page).to have_content "First let's add the different departments that you'd like to be able to view separately in your results."
       fill_in placeholder: 'e.g. Marketing', with: 'Finance'
