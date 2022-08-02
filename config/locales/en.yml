@@ -408,6 +408,8 @@ en:
       in_progress: in progress
       submitted: submitted
       unstarted: not started
+    school_empty_error: You need to provide the names of your settings below.
+    business_empty_error: You wanted to view the results by office location, but you haven't added any locations here.
 
   memberships:
     how_much: How much will GEC Membership be?

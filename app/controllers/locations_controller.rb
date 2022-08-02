@@ -31,7 +31,7 @@ class LocationsController < ApplicationController
 
       if @locations.nil? || @locations.empty?
         # TODO: Add wording for MATs
-        flash[:alert] = "You wanted to view the results by office location, but you haven't added any locations here."
+        flash[:alert] = t("location.#{@organisation.organisation_type}_empty_error")
         redirect_to new_location_url
         return
       end
