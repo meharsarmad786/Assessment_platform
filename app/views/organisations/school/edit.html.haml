@@ -8,6 +8,10 @@
   = form_with model: @organisation, data: { turbo: false } do |organisation_form|
     = fields_for :assessment, @assessment do |assessment_form|
       .about-the-organisation
+        -# Only render the country field if the assessment has no locations
+        - unless @assessment.locations.any?
+          = render 'form_field' do
+            = render 'form_field_label', form: organisation_form, field: :country
 
         = render 'form_text_field', form: organisation_form, field: :urn
 

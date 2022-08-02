@@ -8,6 +8,7 @@ class OrganisationsController < ApplicationController
   # For organisation owners this is a chance to tell us a bit about their
   # organisation and some other information (e.g. whether they are female led).
   def edit
+    @countries = Country.all
     if @organisation.business?
       @industries = Industry.names
     else
@@ -78,9 +79,9 @@ class OrganisationsController < ApplicationController
 
   def assessment_params
     params.require(:assessment).permit(
-      :gender_pay_gap, :female_led, :equal_leadership, :equal_management,
-      :age_phase, :students_on_role, :full_time_staff, :part_time_staff,
-      :focusing_on_whole_setting, :cluster_is_using_gec,
+      :country_id, :gender_pay_gap, :female_led, :equal_leadership,
+      :equal_management, :age_phase, :students_on_role, :full_time_staff,
+      :part_time_staff, :focusing_on_whole_setting, :cluster_is_using_gec,
       :existing_equalities_policy
     )
   end
