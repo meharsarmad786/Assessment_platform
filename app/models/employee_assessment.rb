@@ -95,6 +95,15 @@ class EmployeeAssessment < Result
 
   belongs_to :employee
 
+  # Returns which country this submission is for. It'll either be the lsubmission's location or the whole assessment location.
+  def country
+    if submission.location.present?
+      submission.location.country
+    else
+      submission.assessment.country
+    end
+  end
+
   def survey_type
     :employee
   end
