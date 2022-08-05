@@ -46,15 +46,15 @@ class Assessment < ApplicationRecord
     @state_machine ||= AssessmentStateMachine.new(self, transition_class: AssessmentTransition)
   end
 
-  # TODO: Add country check here
   def additional_information_complete?
+    country_required = locations.none?
     case organisation.organisation_type
     when 'business'
-      !(country.blank? || gender_pay_gap.blank? || female_led.nil? ||
+      !((country_required && country.blank?) || gender_pay_gap.blank? || female_led.nil? ||
         equal_leadership.nil? || equal_management.nil?)
     when 'school'
       !(
-        country.blank? || gender_pay_gap.blank? || age_phase.blank? ||
+        (country_required && country.blank?) || gender_pay_gap.blank? || age_phase.blank? ||
         students_on_role.blank? || full_time_staff.blank? ||
         part_time_staff.blank? || cluster_is_using_gec.nil? ||
         existing_equalities_policy.nil? || focusing_on_whole_setting.blank?
