@@ -90,8 +90,7 @@ class EmployeeAssessmentsController < ApplicationController
       fields = EmployeeAssessment.demographics_by_version('v1').keys
     when 'v2'
       # All demos minus optional ones
-      fields = EmployeeAssessment.demographics_by_version('v2').keys -
-        %w(disability_declared identifies_disability_as pregnancy single_parent)
+      fields = EmployeeAssessment.demographics_by_version('v2').keys - EmployeeAssessment.optional_v2_demographics
     else
       raise 'Unknown demographics version'
     end

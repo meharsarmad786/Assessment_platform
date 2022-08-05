@@ -199,5 +199,9 @@ class EmployeeAssessment < Result
         ]
       }.with_indifferent_access
     end
+
+    def optional_v2_demographics
+      %w(disability_declared identifies_disability_as pregnancy single_parent)
+    end
   end
 end
