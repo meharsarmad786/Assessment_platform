@@ -39,7 +39,7 @@
       = render 'radio_button', form: form, field: :ethnic_group, value: key, label:  fallback_t("employee_assessment.ethnic_group.#{key}", "v2"), is_required: true
 
 - if hidden_demographics.include? 'disability'
-  = render 'hidden_demographic', form: form, field: :ethnic_group
+  = render 'hidden_demographic', form: form, field: :disability
 - else
   %div{data: {controller: 'unfolding-demographics'}}
     .mb-7.lg:mb-10
