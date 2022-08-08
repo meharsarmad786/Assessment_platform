@@ -90,6 +90,9 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
 
       context 'if the user completes the self-assessment' do
         before do
+          # Make sure profile looks complete so we see 'View full results'
+          assessment.update(country: create(:country))
+
           complete_self_assessment_section(section)
           click_button 'Next'
           complete_self_assessment_section(section_2)
@@ -122,7 +125,7 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
 
         context 'if the organisation information is complete' do
           before do
-            assessment.update(country: create(:country))
+            # Doesn't need a country assigned; we have locations
             assessment.organisation.update(
               name: FFaker::Company.name,
               industry: Industry.names.sample,
