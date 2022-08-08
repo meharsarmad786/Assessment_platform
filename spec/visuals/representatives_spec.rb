@@ -1,6 +1,7 @@
 require 'rails_helper'
 
 RSpec.describe 'Representatives', :js, :visual, type: :feature do
+  let!(:country) { create :country }
   let(:city) { FFaker::Address.city }
   let!(:organisation) { FactoryBot.create :organisation }
   let(:user) { organisation.owner }
@@ -17,6 +18,7 @@ RSpec.describe 'Representatives', :js, :visual, type: :feature do
     locations_checkbox.click
     click_button 'Continue'
     fill_in placeholder: 'e.g. London', with: city
+    select country.name
     click_button 'Continue'
     page.find('#test-representatives-yes').click
     fill_in "locations[#{location.id}][name]", with: name
