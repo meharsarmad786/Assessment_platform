@@ -122,9 +122,9 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
 
         context 'if the organisation information is complete' do
           before do
+            assessment.update(country: create(:country))
             assessment.organisation.update(
               name: FFaker::Company.name,
-              country: create(:country),
               industry: Industry.names.sample,
               reason_for_signup: FFaker::Company.catch_phrase)
           end
