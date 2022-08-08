@@ -254,6 +254,60 @@ RSpec.describe 'Completing the Employee Assessment' do
                 expect(EmployeeAssessment.last.single_parent).to eq('yes')
                 expect(EmployeeAssessment.last.pregnancy).to eq('yes')
               end
+
+              describe 'hidden demographics', focus: true do
+                # Hide them _all_. This may seem extreme but we had an issue
+                # where just _one_ demographic, if hidden, didn't work properly.
+                # So this will help us catch anything like that.
+                let(:hidden_demographics) do
+                  EmployeeAssessment.demographics_by_version('v2').keys -
+                    EmployeeAssessment.optional_v2_demographics
+                end
+
+                let(:country) { create :country, hidden_demographics: hidden_demographics }
+
+                context 'if the assessment is in a country with hidden demographics' do
+                  before do
+                    assessment.update(country: country)
+                    # Refresh
+                    visit current_path
+                  end
+
+                  it 'lets you submit & marks as prefer not to say' do
+                    click_button 'Confirm and submit assessment'
+                    expect(page).to have_text 'Thank you, you did it!'
+
+                    assessment = EmployeeAssessment.last
+
+                    hidden_demographics.each do |demo|
+                      expect(assessment.send(demo)).to eq('prefer_not_to_say')
+                    end
+                  end
+                end
+
+                context 'if the submission belongs to a location in another country' do
+                  let(:location) { create :location, country: country }
+
+                  before do
+                    # Being a bit sneaky here.
+                    EmployeeAssessment.last.submission.update(location: location)
+
+                    # Refresh
+                    visit current_path
+                  end
+
+                  it 'lets you submit & marks as prefer not to say' do
+                    click_button 'Confirm and submit assessment'
+                    expect(page).to have_text 'Thank you, you did it!'
+
+                    assessment = EmployeeAssessment.last
+
+                    hidden_demographics.each do |demo|
+                      expect(assessment.send(demo)).to eq('prefer_not_to_say')
+                    end
+                  end
+                end
+              end
             end
           end
         end
