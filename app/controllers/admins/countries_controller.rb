@@ -14,10 +14,8 @@ module Admins
     end
 
     def create
-      @country = Country.new({
-        name: params[:country][:name],
-        hidden_demographics: hidden_demographics
-      })
+      @country = Country.new(country_params)
+      @country.hidden_demographics = hidden_demographics
 
       if @country.save
         redirect_to admins_countries_path, notice: 'Country created'
@@ -30,7 +28,7 @@ module Admins
     end
 
     def update
-      @country.name = params[:country][:name]
+      @country.assign_attributes(country_params)
       @country.hidden_demographics = hidden_demographics
       if @country.save
         redirect_to admins_countries_path, notice: 'Country updated'
@@ -49,6 +47,10 @@ module Admins
     end
 
     private
+
+    def country_params
+      params.require(:country).permit(:name, :position)
+    end
 
     def set_country
       @country = Country.find(params[:id])
