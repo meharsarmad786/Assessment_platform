@@ -112,9 +112,13 @@
         - @demographics[:single_parent].each do |key, value|
           = render 'radio_button', form: form, field: :single_parent, value: key, label:  fallback_t("employee_assessment.single_parent.#{key}", "v2"), is_required: false
 
-- if hidden_demographics.include? 'pregnancy'
-  = render 'hidden_demographic', form: form, field: :pregnancy
-- else
+-#
+  Watch out! This logic is different to the other demographics. That's because
+  pregnancy is an optional demographic (our only one that isn't also unfolding).
+
+  So in this case we don't need to render a hidden field to mark it as 
+  prefer_not_to_say, we can just not render it at all.
+- unless hidden_demographics.include? 'pregnancy'
   .mb-7.lg:mb-10
     = render 'field_label' do
       I have been pregnant whilst at this organisation
