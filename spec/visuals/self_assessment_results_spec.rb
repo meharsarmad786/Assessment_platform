@@ -1,6 +1,7 @@
 require 'rails_helper'
 
 RSpec.describe 'Self assessment results', :js, :visual, type: :feature do
+  let!(:country) { create :country }
   let!(:answer) { create(:answer, :progress) }
   let(:user) { answer.submission.result.user }
   let!(:assessment) { answer.submission.assessment }
@@ -46,6 +47,7 @@ RSpec.describe 'Self assessment results', :js, :visual, type: :feature do
 
     # Fill in company profile so we can get to results
     click_link 'Complete profile'
+    select country.name
     select industry, from: 'organisation_industry'
     fill_in 'assessment[gender_pay_gap]', with: gender_pay_gap
     fill_in 'organisation[reason_for_signup]', with: reason_for_signup

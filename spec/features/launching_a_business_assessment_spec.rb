@@ -4,6 +4,7 @@ RSpec.feature 'Launching a business assessment', type: :feature do
   let(:user) { FactoryBot.create :user, :confirmed }
   let!(:organisation) { FactoryBot.create :organisation, owner: user }
   let!(:assessment) { FactoryBot.create :assessment, :setting_up, organisation: organisation }
+  let!(:country) { create :country }
 
   context 'as a confirmed user' do
     before do
@@ -64,6 +65,7 @@ RSpec.feature 'Launching a business assessment', type: :feature do
       it 'I then must choose my reps' do
         expect(page).to have_content "First let's add the different branches or office locations that you'd like to be able to view separately in your results."
         fill_in placeholder: 'e.g. London', with: 'The Big Smoke'
+        select country.name
         click_button 'Continue'
         expect(page).to have_content "Now let's think about completing the Self Assessment"
       end
@@ -71,8 +73,12 @@ RSpec.feature 'Launching a business assessment', type: :feature do
       it 'I can provide multiple locations' do
         expect(page).to have_content "First let's add the different branches or office locations that you'd like to be able to view separately in your results."
         fill_in placeholder: 'e.g. London', with: 'The Big Smoke'
+        select country.name
         click_link 'Add'
-        fill_in placeholder: 'e.g. London', currently_with: '', with: 'The Big Apple'
+        within '.dynamic-fields-container:nth-of-type(2)' do
+          fill_in placeholder: 'e.g. London', currently_with: '', with: 'The Big Apple'
+          select country.name
+        end
         click_button 'Continue'
         # Skip adding reps
         expect(page).to have_content "Now let's think about completing the Self Assessment"
@@ -88,8 +94,12 @@ RSpec.feature 'Launching a business assessment', type: :feature do
       it 'I cannot provide multiple locations with the same name', js: true do
         expect(page).to have_content "First let's add the different branches or office locations that you'd like to be able to view separately in your results."
         fill_in placeholder: 'e.g. London', with: 'The Big Smoke'
+        select country.name
         click_link 'Add'
-        fill_in placeholder: 'e.g. London', currently_with: '', with: 'The Big Smoke'
+        within '.dynamic-fields-container:nth-of-type(2)' do
+          fill_in placeholder: 'e.g. London', currently_with: '', with: 'The Big Smoke'
+          select country.name
+        end
         click_button 'Continue'
         expect(page).to have_text("You've provided multiple locations with the same name.")
         first("input[placeholder='e.g. London']").fill_in with: 'The Big Apple'
@@ -102,6 +112,7 @@ RSpec.feature 'Launching a business assessment', type: :feature do
 
       it 'I can edit a location', js: true do
         fill_in placeholder: 'e.g. London', with: 'The Big Smoke'
+        select country.name
         click_button 'Continue'
         # Skip adding reps
         page.find('#test-representatives-no').click
@@ -120,8 +131,12 @@ RSpec.feature 'Launching a business assessment', type: :feature do
 
       it 'I can delete a location', js: true do
         fill_in placeholder: 'e.g. London', with: 'The Big Smoke'
+        select country.name
         click_link 'Add'
-        fill_in placeholder: 'e.g. London', currently_with: '', with: 'The Big Apple'
+        within '.dynamic-fields-container:nth-of-type(2)' do
+          fill_in placeholder: 'e.g. London', currently_with: '', with: 'The Big Apple'
+          select country.name
+        end
         click_button 'Continue'
         # Skip adding reps
         page.find('#test-representatives-no').click

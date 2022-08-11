@@ -39,5 +39,18 @@ RSpec.describe 'Managing countries', type: :feature, js: true do
       expect(page).to_not have_text country.name
       expect(page).to have_text 'Country deleted'
     end
+
+    context 'that has associated data' do
+      let!(:location) { create(:location, country: country) }
+
+      it 'cannot be deleted' do
+        visit '/admin'
+        click_link 'Countries'
+        click_link 'Delete'
+        page.accept_alert
+        expect(page).to have_text 'Cannot delete record'
+        expect(page).to have_text country.name
+      end
+    end
   end
 end

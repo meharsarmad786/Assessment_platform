@@ -5,6 +5,7 @@ RSpec.feature 'Adding representatives to an assessment', type: :feature, js: tru
   let!(:organisation) { FactoryBot.create :organisation }
   let(:user) { organisation.owner }
   let!(:assessment) { FactoryBot.create :assessment, :setting_up, organisation: organisation }
+  let!(:country) { create :country }
 
   before do
     sign_in_and_otp user
@@ -13,6 +14,7 @@ RSpec.feature 'Adding representatives to an assessment', type: :feature, js: tru
     locations_checkbox.click
     click_button 'Continue'
     fill_in placeholder: 'e.g. London', with: city
+    select country.name
     click_button 'Continue'
   end
 

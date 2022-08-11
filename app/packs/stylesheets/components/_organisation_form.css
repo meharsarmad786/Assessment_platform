@@ -1,0 +1,36 @@
+.organisation-form {
+  @apply rounded-sm bg-purple-dark shadow-emboss;
+
+  .header-container {
+    @apply px-2 md:px-5 lg:px-10 pt-4 lg:pt-6;
+  }
+
+  .header {
+    @apply font-medium text-base sm:text-xl md:text-2xl lg:text-3xl ml-2 text-white py-2 md:py-4 leading-tight;
+  }
+
+  .about-the-organisation {
+    @apply px-2 md:px-5 lg:px-10 pt-0 pb-3 md:py-3 lg:py-4;
+  }
+
+  .asterisk {
+    @apply text-purple-dark font-bold text-lg;
+  }
+
+  .confirm-button {
+    @apply inline-block px-6 md:px-12 py-3 md:py-5 my-5 rounded-md bg-green capitalize shadow-emboss text-white text-base md:text-lg font-medium;
+  }
+
+  .confirm-button-arrow {
+    @apply object-scale-down fill-current h-4 lg:h-6 inline ml-1 md:ml-2;
+  }
+
+  .footer {
+    @apply bg-white rounded-sm shadow-section-questions text-right px-2 md:px-5 lg:px-10;
+  }
+
+  .dropdown-container {
+    @apply flex-1 bg-grey-main-bg rounded-sm shadow-inner-field-left pr-2 text-sm md:text-base;
+  }
+
+}

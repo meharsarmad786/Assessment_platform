@@ -64,6 +64,10 @@ en:
           attributes:
             owner_is_senior:
               inclusion: "Please accept responsibility for GEC commitments"
+        location:
+          attributes:
+            country:
+              required: 'must be chosen from the list'
 
   assessment:
     shared:
@@ -379,6 +383,7 @@ en:
         gender_pay_gap: What is your gender pay gap?
         part_time_staff: Number of part-time staff
         students_on_role: Number of students on role?
+        country: What country is the organisation in?
       organisation:
         cluster_chain_or_mat: What is the context of this setting?
         educational_setting_type: Which type of organisation is this educational setting?
@@ -403,6 +408,8 @@ en:
       in_progress: in progress
       submitted: submitted
       unstarted: not started
+    school_empty_error: You need to provide the names of your settings below.
+    business_empty_error: You wanted to view the results by office location, but you haven't added any locations here.
 
   memberships:
     how_much: How much will GEC Membership be?

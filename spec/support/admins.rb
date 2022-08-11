@@ -22,7 +22,8 @@ def create_self_assessment_closed_assessment!(user)
   organisation = create(:organisation, :complete_with_info, owner: user)
   answer.submission.result.update!(user: user)
   # The user must be the organisation owner for that assessment.
-  assessment.update!(organisation: organisation)
+  # Also add a country so that the profile looks complete
+  assessment.update!(organisation: organisation, country: create(:country))
   # The assessment is in the employee assessment state
   assessment.transition_to! :setting_up
   assessment.transition_to! :self_assessment_launched

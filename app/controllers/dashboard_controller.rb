@@ -7,16 +7,14 @@ class DashboardController < ApplicationController
     else
       Section.none
     end
-
     begin
       # TODO: these could be just sample resources, or they could be a preview
       # of the actual resources for this user. Check which we want to use for
       # sample resources (e.g. for not logged-in, or not organisation-owner users)
       @resources = Resource.sample('Business')
-    rescue Graphlient::Errors::FaradayServerError => e
+    rescue Graphlient::Errors::FaradayServerError, Graphlient::Errors::ConnectionFailedError => e
       Rollbar.warn e
       @resources = []
-      @resources_error = 'Failed to load resources'
     end
 
     # Show a sample dashboard if the user isn't signed in
@@ -74,7 +72,11 @@ class DashboardController < ApplicationController
       @assessment = @organisation.current_assessment
 
       load_employee_assessment_sections!
-      load_education_data! if @organisation.school?
+      begin
+        load_education_data! if @organisation.school?
+      rescue Graphlient::Errors::ConnectionFailedError
+        @resources = []
+      end
 
       unless @assessment
         flash.now[:alert] = "Sorry, there's no assessment to view yet"
@@ -107,10 +109,14 @@ class DashboardController < ApplicationController
       render 'dashboard/owners/assessment_unpaid' and return
     end
 
-    # We already fetch some resources above for the logged-out sample, but at
-    # this point we may need to fetch a different sample if the user has a school
-    # type organisation.
-    load_education_data! if @organisation.school?
+    begin
+      # We already fetch some resources above for the logged-out sample, but at
+      # this point we may need to fetch a different sample if the user has a school
+      # type organisation.
+      load_education_data! if @organisation.school?
+    rescue Graphlient::Errors::ConnectionFailedError
+      @resources = []
+    end
 
     # Handle the various states of assessment progress
     if respond_to?(@assessment.current_state, true)
