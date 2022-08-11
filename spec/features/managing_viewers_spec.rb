@@ -16,9 +16,12 @@ RSpec.describe 'Managing organisation viewers', type: :feature do
       let!(:email) { "abigail@#{org.permitted_domains}" }
 
       context 'not already associated with a user' do
-        it 'creates the organisation viewer and sends an email' do
+        before do
           fill_in 'organisation_viewers', with: email
           click_button 'Update'
+        end
+
+        it 'creates the organisation viewer and sends an email' do
           expect(page).to have_text 'Viewers successfully updated!'
           expect(org.viewers.pluck(:email)).to include(email)
           sign_out org.owner
@@ -35,6 +38,38 @@ RSpec.describe 'Managing organisation viewers', type: :feature do
           otp = totp.now
           fill_in :otp_attempt, with: otp
           click_button 'Submit'
+        end
+
+        context 'permitted viewers log in when they confirm their email' do
+          before do
+            sign_out org.owner
+            open_email(email)
+            visit_in_email 'Follow this link'
+            fill_in 'user_password', with: password
+            fill_in 'user_password_confirmation', with: password
+          end
+
+          it 'sends an event to Mixpanel' do
+            # Remove previous tracking from the logs
+            $tracker_log = []
+            expect {
+              click_button 'Set my password'
+            }.to change { $tracker_log.length }.by 4
+          end
+
+          it 'sends an event to Mixpanel with the correct user role' do
+            # Remove previous tracking from the logs
+            $tracker_log = []
+            click_button 'Set my password'
+            permitted_viewer = User.last
+            # Check the event and its properties are correct
+            parsed_event_message = parse_mixpanel_message(:event)
+            expect(parsed_event_message['data']['event']).to eq('Log in')
+            expect(parsed_event_message['data']['properties'].dig('distinct_id')).to eq("user-#{permitted_viewer.id}")
+            expect(parsed_event_message['data']['properties'].dig('User role')).to eq('Viewer')
+            expect(parsed_event_message['data']['properties'].dig('Organisation name')).to eq(permitted_viewer.organisation.name)
+            expect(parsed_event_message['data']['properties'].dig('Organisation type')).to eq(permitted_viewer.organisation.organisation_type.capitalize)
+          end
         end
       end
 

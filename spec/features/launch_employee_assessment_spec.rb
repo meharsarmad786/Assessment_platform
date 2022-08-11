@@ -25,6 +25,9 @@ RSpec.describe 'Launching the employee assessment', type: :feature do
 
     context 'after completing my organisation profile' do
       before do
+        assessment.update!(
+          country: create(:country)
+        )
         assessment.organisation.update!(
           industry: Industry.names.sample,
           reason_for_signup: 'I love the GEC'

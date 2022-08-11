@@ -20,6 +20,9 @@ class Assessment < ApplicationRecord
   has_many :employee_assessments, through: :submissions, source: :result, source_type: 'EmployeeAssessment'
   has_many :aggregated_answers, dependent: :destroy
 
+  # If an assessment has no locations it can have a country associated with it.
+  belongs_to :country, optional: true
+
   include Statesman::Adapters::ActiveRecordQueries[
     transition_class: AssessmentTransition,
     initial_state: :setting_up
@@ -44,15 +47,17 @@ class Assessment < ApplicationRecord
   end
 
   def additional_information_complete?
+    country_required = locations.none?
     case organisation.organisation_type
     when 'business'
-      !(gender_pay_gap.blank? || female_led.nil? || equal_leadership.nil? || equal_management.nil?)
+      !((country_required && country.blank?) || gender_pay_gap.blank? || female_led.nil? ||
+        equal_leadership.nil? || equal_management.nil?)
     when 'school'
       !(
-        gender_pay_gap.blank? || age_phase.blank? || students_on_role.blank?
-        full_time_staff.blank? || part_time_staff.blank? ||
-        cluster_is_using_gec.nil? || existing_equalities_policy.nil?
-        focusing_on_whole_setting.blank?
+        (country_required && country.blank?) || gender_pay_gap.blank? || age_phase.blank? ||
+        students_on_role.blank? || full_time_staff.blank? ||
+        part_time_staff.blank? || cluster_is_using_gec.nil? ||
+        existing_equalities_policy.nil? || focusing_on_whole_setting.blank?
       )
     end
   end

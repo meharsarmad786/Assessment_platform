@@ -1,0 +1,6 @@
+- if f.object.errors.any?
+  %p.text-red.text-xl There was an issue saving the #{f.object.model_name.human}
+  %ul
+    - f.object.errors.each do |e|
+      %li.text-red= e.full_message
+

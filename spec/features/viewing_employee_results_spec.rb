@@ -80,6 +80,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
     it 'the results page has the section and question titles', js: true do
       close_assessment!
       click_link 'View full employee results'
+      expect(page).to have_content 'Here are your Employee results'
       find("#expand-section-#{employee_answer.question.section.number}-question-scores").click
       find("#expand-section-#{employee_answer2.question.section.number}-question-scores").click
 

@@ -45,6 +45,8 @@ yarn-debug.log*
 
 /config/credentials/development.key
 
+.env
+
 # Ignore Redis dump
 dump.rdb
 
@@ -59,3 +61,4 @@ dump.rdb
 
 # Don't track rspec failure file
 spec/examples.txt
+

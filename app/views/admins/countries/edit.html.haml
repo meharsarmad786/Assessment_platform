@@ -1,0 +1,6 @@
+%h1.title.large Edit country
+
+.bg-white.border.rounded-lg.p-5
+  = form_with url: admins_country_path(@country), model: @country, method: :patch, data: {turbo: false} do |f|
+    = render 'form', f: f
+

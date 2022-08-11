@@ -5,6 +5,7 @@ RSpec.feature 'Adding representatives to an assessment', type: :feature, js: tru
   let!(:organisation) { FactoryBot.create :organisation }
   let(:user) { organisation.owner }
   let!(:assessment) { FactoryBot.create :assessment, :setting_up, organisation: organisation }
+  let!(:country) { create :country }
 
   before do
     sign_in_and_otp user
@@ -13,6 +14,7 @@ RSpec.feature 'Adding representatives to an assessment', type: :feature, js: tru
     locations_checkbox.click
     click_button 'Continue'
     fill_in placeholder: 'e.g. London', with: city
+    select country.name
     click_button 'Continue'
   end
 
@@ -142,22 +144,6 @@ RSpec.feature 'Adding representatives to an assessment', type: :feature, js: tru
         expect(page).to have_content 'Successfully created account'
       end
 
-      it 'invites the representatives' do
-        # Sign out the organisation owner
-        sign_out user
-        open_email(email)
-        visit_in_email 'Follow this link'
-        expect(page).to have_content 'Set your password'
-        password = FFaker::Internet.password(15)
-        fill_in 'user_password', with: password
-        fill_in 'user_password_confirmation', with: password
-        click_button 'Set my password'
-        expect(page).to have_content('Upgrade your security')
-        setup_otp
-        expect(page).to have_content 'Your Dashboard'
-        expect(page).to have_content "#{location.name} Self Assessment"
-      end
-
       it 'I can see the representatives and locations widget on the dashboard' do
         expect(page).to have_content 'Here you can see how your representatives are getting on with completing the Self Assessment.'
         expect(page).to have_content name
@@ -166,6 +152,48 @@ RSpec.feature 'Adding representatives to an assessment', type: :feature, js: tru
         expect(page).to have_content "0\nRepresentatives have completed the assessment and submitted their answers"
         expect(page).to have_content "0\nRepresentatives are still in progress with their assessment"
         expect(page).to have_content "1\nRepresentative is still yet to start the assessment"
+      end
+
+      context 'representatives are invited to confirm their email address' do
+        before do
+          # Sign out the organisation owner
+          sign_out user
+          open_email(email)
+          visit_in_email 'Follow this link'
+          expect(page).to have_content 'Set your password'
+          password = FFaker::Internet.password(15)
+          fill_in 'user_password', with: password
+          fill_in 'user_password_confirmation', with: password
+        end
+
+        it 'representatives have to set up their password and otp' do
+          click_button 'Set my password'
+          expect(page).to have_content('Upgrade your security')
+          setup_otp
+          expect(page).to have_content 'Your Dashboard'
+          expect(page).to have_content "#{location.name} Self Assessment"
+        end
+
+        it 'sends event to Mixpanel' do
+          expect {
+            click_button 'Set my password'
+          }.to change { $tracker_log.length }.by 2
+        end
+
+        it 'sends an event to Mixpanel with the correct data (user role)' do
+          click_button 'Set my password'
+          representative = User.last
+
+          # Check the event and its properties are correct
+          parsed_event_message = parse_mixpanel_message(:event)
+          expect(parsed_event_message['data']['event']).to eq('Sign up')
+          expect(parsed_event_message['data']['properties'].dig('distinct_id')).to eq("user-#{representative.id}")
+          parsed_event_message_properties = parsed_event_message['data']['properties']
+          expect(parsed_event_message_properties.dig('$email')).to eq(email)
+          expect(parsed_event_message_properties.dig('User role')).to eq('Representative')
+          expect(parsed_event_message_properties.dig('Organisation name')).to eq(representative.organisation.name)
+          expect(parsed_event_message_properties.dig('Organisation type')).to eq(representative.organisation.organisation_type.capitalize)
+        end
       end
     end
 
@@ -211,6 +239,7 @@ RSpec.feature 'Adding representatives to an assessment', type: :feature, js: tru
           fill_in 'user_email', with: email
           fill_in 'user_password', with: password
           click_button 'Sign in'
+
           expect(page).to have_content 'Your Dashboard'
           expect(page).to have_content "#{location.name} Self Assessment"
           expect(page).to have_content "#{second_location.name} Self Assessment"

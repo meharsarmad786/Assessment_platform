@@ -13,38 +13,54 @@ class LocationsController < ApplicationController
   def edit
     @locations = @assessment.locations
 
-    render "new"
+    render 'new'
   end
 
   # This bulk_modify method is a bulk create, update and delete method.
   def bulk_modify
     ActiveRecord::Base.transaction do
-      @assessment.save!
+      @assessment.locations.destroy_all
 
-      # Extract the location names from the params and filter away the empty strings
-      locations = (params["locations"]&.values || []).filter(&:present?)
-      if locations.empty?
-        flash[:alert] = "You wanted to view the results by office location, but you haven't added any locations here."
+      # location_params is a hash, not an array, so that all our fields have
+      # unique IDs, which helps with tests, and if we have labels (which we
+      # don't but..y'know).
+      @locations = location_params['locations']
+        &.values
+        &.reject { |p| p['name'].blank? }
+        &.map { |p| @assessment.locations.new p }
+
+      if @locations.nil? || @locations.empty?
+        # TODO: Add wording for MATs
+        flash[:alert] = t("location.#{@organisation.organisation_type}_empty_error")
         redirect_to new_location_url
         return
       end
 
       # All the location names must be unique
-      unless locations.uniq.length == locations.length
+      names = @locations.pluck(:name)
+      unless names.length == names.uniq.length
         flash.now[:alert] = "You've provided multiple locations with the same name."
-        @locations = locations.map do |name|
-          @assessment.locations.new(name: name)
-        end
 
-        render "new"
-        return
+        render 'new'
+        raise ActiveRecord::Rollback
       end
 
-      @locations = locations.map do |name|
-        @assessment.locations.find_or_create_by(name: name)
+      # all? shortcuts when one returns false, we want to show all errors
+      @locations.each(&:validate)
+
+      # Make sure the locations are valid (e.g. country is present)
+      if @locations.any? { |l| l.errors.any? }
+        flash.now[:alert] = "You've provided invalid locations."
+        render 'new'
+        raise ActiveRecord::Rollback
       end
+
+      @locations.each(&:save!)
+
       @assessment.locations = @locations
     end
+
+    return if performed?
 
     if @assessment.organisation.has_departments?
       redirect_to new_department_path
@@ -67,6 +83,6 @@ class LocationsController < ApplicationController
   end
 
   def location_params
-    params.permit(locations: {})
+    params.permit(locations: [:name, :country_id])
   end
 end

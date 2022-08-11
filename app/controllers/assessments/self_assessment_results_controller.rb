@@ -4,6 +4,7 @@ class Assessments::SelfAssessmentResultsController < ApplicationController
   before_action :authenticate_user!, :find_organisation!, :find_assessment!
   before_action :ensure_assessment_is_paid!
   before_action :find_completed_assessments!, only: [:index]
+  after_action :track_view_results, only: :index
 
   def index
     @sections = Section.representative.joins(:survey)
@@ -68,5 +69,9 @@ class Assessments::SelfAssessmentResultsController < ApplicationController
       .joins(:assessment_transitions)
       .where(assessment_transitions: { to_state: 'self_assessment_closed' })
       .order(:created_at)
+  end
+
+  def track_view_results
+    MixpanelTracker.track_view_results(current_user, 'Self assessment', request.remote_ip) unless current_admin
   end
 end

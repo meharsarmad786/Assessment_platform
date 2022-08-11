@@ -1,0 +1,33 @@
+/* TODO: I've been editing this like it's just for locations, but it's also for
+ * departments, fix the departments field CSS */
+.dynamic-fields-container {
+  @apply md:mb-6 mb-4 space-y-2;
+
+  .fields {
+    @apply flex gap-x-2 justify-items-stretch;
+  }
+
+  .error-message {
+    @apply text-red-500 bg-red-100 p-2 w-full rounded;
+  }
+
+  .name {
+    @apply bg-white rounded-md p-2 pr-3 md:pl-4 lg:pl-6 shadow-inner flex-grow;
+  }
+
+  .country-wrapper {
+    @apply flex items-center mr-2;
+  }
+
+  .country-chevron {
+    @apply -ml-6;
+  }
+
+  .country {
+    @apply bg-white rounded-md shadow-inner p-2 appearance-none pr-8;
+  }
+
+  .delete {
+    @apply flex items-center rounded bg-black text-xs text-white px-4;
+  }
+}

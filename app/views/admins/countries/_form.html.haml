@@ -1,0 +1,23 @@
+= render 'admins/shared/errors', f: f
+
+%div
+  .field
+    = f.label :name, class: 'form-label'
+    = f.text_field :name, required: true, class: "form-field"
+
+  .field
+    = f.label :position, class: 'form-label'
+    = f.number_field :position, class: 'form-field'
+    %span.text-xs
+      Countries will be shown by position first, then alphabetically.
+
+  .field
+    = f.label :hidden_demographics, class: 'form-label'
+    = f.text_field :hidden_demographics_str, id: 'country_hidden_demographics', name: 'country[hidden_demographics]', class: 'form-field'
+    %span.text-xs
+      Available hidden demographics are:
+      #{(EmployeeAssessment.demographics_by_version('v2').keys - EmployeeAssessment.optional_v2_demographics + ['pregnancy']).to_sentence}
+
+
+.text-right.mt-6
+  = f.submit 'Save', class: 'button green'

@@ -19,8 +19,15 @@ class ResourcesController < ApplicationController
   def show
     @only_show_top_nav = true
     @resource = Resource.fetch_by_id params[:id]
+    user = current_employee.present? ? current_employee : current_user
+    resource_type = @organisation.school? ? 'Education' : 'Business'
+
     unless @resource
-      redirect_to resources_path, alert: "Sorry, we couldn't find that resource!"
+      return redirect_to resources_path, alert: "Sorry, we couldn't find that resource!"
+    end
+
+    unless current_admin
+      MixpanelTracker.track_view_resource(user, @resource, resource_type, request.remote_ip)
     end
   end
 

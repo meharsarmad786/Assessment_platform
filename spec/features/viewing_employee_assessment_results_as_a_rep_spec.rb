@@ -94,6 +94,54 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
     visit '/'
   end
 
+  context 'Mixpanel tracks ' do
+    before do
+      sign_in_and_otp rep.reload
+      visit '/'
+    end
+
+    it 'tracks a view results event with Mixpanel' do
+      expect do
+        click_link(title: 'View full employee results')
+        expect(page).to have_content 'Your employees are finished.'
+      end.to change {
+        $tracker_log.length
+      }.by 4
+    end
+
+    it 'sends Mixpanel right data' do
+      click_link(title: 'View full employee results')
+      expect(page).to have_content 'Your employees are finished.'
+
+      # Check the event and its properties are correct
+      parsed_event_message = parse_mixpanel_message(:event)
+      expect(parsed_event_message['data']['event']).to eq('View results')
+      parsed_event_message_details = parsed_event_message['data']['properties']
+      expect(parsed_event_message_details.dig('distinct_id')).to eq("user-#{rep.id}")
+      expect(parsed_event_message_details.dig('User role')).to eq('Representative')
+      expect(parsed_event_message_details.dig('$email')).to eq(rep.email)
+      expect(parsed_event_message_details.dig('Results type')).to eq('Employee assessment')
+      expect(parsed_event_message_details.dig('Organisation name')).to eq(user.organisation.name)
+      expect(parsed_event_message_details.dig('Organisation type')).to eq(user.organisation.organisation_type.capitalize)
+
+      # Check whether profile properties are right
+      # 1. Check first time results were viewed - (set_once)
+      parsed_profile_message = parse_mixpanel_message(:profile_update, '$set_once')
+      expect(parsed_profile_message['data']['$set_once'].dig('First results viewed').to_date).to eq(Date.current)
+
+      # 2. Check number of times the results were viewed - (increment)
+      parsed_profile_message = parse_mixpanel_message(:profile_update, '$add')
+      expect(parsed_profile_message['data']['$add'].dig('Number of results viewed')).to eq(1)
+
+      # 3. Check the rest of people properties - (set)
+      parsed_profile_message = parse_mixpanel_message(:profile_update, '"$set"')
+      parsed_profile_message_details = parsed_profile_message['data']['$set']
+      expect(parsed_profile_message_details.dig('$email')).to eq(rep.email)
+      expect(parsed_profile_message_details.dig('Last results viewed').to_date).to eq(Date.current)
+      expect(parsed_profile_message_details.dig('User role')).to eq('Representative')
+    end
+  end
+
   context 'as a rep' do
     before do
       sign_in_and_otp rep.reload

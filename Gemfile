@@ -93,6 +93,8 @@ gem 'hotwire-rails'
 gem 'mixpanel-ruby'
 
 group :development, :test do
+  # For loading ENV variables
+  gem 'dotenv-rails'
   # Call 'byebug' anywhere in the code to stop execution and get a debugger console
   gem 'byebug', platforms: [:mri, :mingw, :x64_mingw]
   gem 'rspec-rails'
@@ -110,6 +112,9 @@ group :development, :test do
   gem 'rubocop-shopify', require: false
   # Use overcommit to run rubocop as a git-hook
   gem 'overcommit', require: false
+
+  gem 'pry-byebug'
+  gem 'pry-rails'
 end
 
 group :development do
@@ -146,6 +151,8 @@ group :test do
   gem 'show_me_the_cookies'
   # Get screenshots of failures
   gem 'capybara-screenshot'
+  # For stubbing and setting expectations on HTTP requests
+  gem 'webmock'
 end
 
 group :production do

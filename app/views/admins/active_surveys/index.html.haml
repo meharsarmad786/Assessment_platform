@@ -1,5 +1,5 @@
 .w-full.mb-5
-  %h1.title.text-xl.md:text-2xl.lg:text-3xl Set Currently Active Surveys
+  %h1.title.large Set Currently Active Surveys
   .bg-white.border.rounded-sm.p-5
     = form_with url: update_active_surveys_path, method: :patch, data: { turbo: false } do |f|
       %h2.text-base.md:text-lg.font-semibold.my-4 Active business representative

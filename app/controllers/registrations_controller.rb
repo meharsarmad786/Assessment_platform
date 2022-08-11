@@ -1,4 +1,6 @@
 class RegistrationsController < Devise::RegistrationsController
+  after_action :track_sign_up, only: :create
+
   def new
     @num_of_respondents = params[:num_of_respondents].to_i
     @num_of_schools = params[:num_of_schools].to_i
@@ -97,5 +99,12 @@ class RegistrationsController < Devise::RegistrationsController
     # to click before they can get to the next step in the signup journey.
     # We redirect them to an interstitial page in the meantime.
     confirm_email_path
+  end
+
+  # Set up mixpanel tracker for user sign up
+  def track_sign_up
+    if resource.persisted?
+      MixpanelTracker.track_sign_up(resource, request.remote_ip)
+    end
   end
 end

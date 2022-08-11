@@ -24,7 +24,7 @@
               = user.owner_of.current_assessment.current_state.humanize
           %td.p-1.flex.justify-end{ 'data-controller': 'admin-actions', 'data-admin-actions-target': 'dropdownToggle' }
             .relative.inline-block.text-left
-              %button.button.purple.flex.gap-x-2{ 'data-action': 'click->admin-actions#openDropdown click@window->admin-actions#handleClick' }
+              %button.button.purple.flex.gap-x-2{ 'data-action': 'click->admin-actions#openDropdown click@window->admin-actions#handleClick', id: "actions-for-user-#{user.id}"}
                 Actions
                 .transition.duration-500{ 'data-admin-actions-target': 'chevron' }
                   = render 'icons/chevron_down'

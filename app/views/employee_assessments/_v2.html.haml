@@ -1,102 +1,136 @@
-.mb-7.lg:mb-10
-  = render 'field_label' do
-    = render 'required'
-    Your sex:
-  - @demographics[:sex].each do |key, value|
-    = render 'radio_button', form: form, field: :sex, value: key, label: fallback_t("employee_assessment.sex.#{key}", "v2"), is_required: true
-
-.mb-7.lg:mb-10
-  = render 'field_label' do
-    = render 'required'
-    Your gender identity:
-  - @demographics[:gender].each do |key, value|
-    = render 'radio_button', form: form, field: :gender, value: key, label:  fallback_t("employee_assessment.gender.#{key}", "v2"), is_required: true
-
-.mb-7.lg:mb-10
-  = render 'field_label' do
-    = render 'required'
-    Your sexuality:
-  - @demographics[:sexuality].each do |key, value|
-    = render 'radio_button', form: form, field: :sexuality, value: key, label:  fallback_t("employee_assessment.sexuality.#{key}", "v2"), is_required: true
-
-.mb-7.lg:mb-10
-  = render 'field_label' do
-    = render 'required'
-    Your ethnicity:
-  - @demographics[:ethnic_group].each do |key, value|
-    = render 'radio_button', form: form, field: :ethnic_group, value: key, label:  fallback_t("employee_assessment.ethnic_group.#{key}", "v2"), is_required: true
-
-%div{data: {controller: 'unfolding-demographics'}}
+- if hidden_demographics.include? 'sex'
+  = render 'hidden_demographic', form: form, field: :sex
+- else
   .mb-7.lg:mb-10
     = render 'field_label' do
       = render 'required'
-      Do you consider yourself to have a disability or additional needs?
-    - @demographics[:disability].each do |key, value|
-      = render 'radio_button', 
-        form: form, 
-        field: :disability, 
-        value: key, 
-        label: fallback_t("employee_assessment.disability.#{key}", "v2"), 
-        is_required: true, 
-        unfold_if_selected: ['yes', 'additional_needs', 'both'].include?(key)
+      Your sex:
+    - @demographics[:sex].each do |key, value|
+      = render 'radio_button', form: form, field: :sex, value: key, label: fallback_t("employee_assessment.sex.#{key}", "v2"), is_required: true
 
-  %div{data: {unfolding_demographics_target: 'unfolding'}}
-    .mb-7.lg:mb-10
-      = render 'field_label' do
-        Have you officially declared your disability at work?
-      - @demographics[:disability_declared].each do |key, value|
-        = render 'radio_button', form: form, field: :disability_declared, value: key, label:  fallback_t("employee_assessment.disability_declared.#{key}", "v2"), is_required: false
-
-    .mb-7.lg:mb-10
-      = render 'field_label' do
-        How would you identify your disability or additional needs?
-      - @demographics[:identifies_disability_as].each do |key, value|
-        = render 'radio_button', form: form, field: :identifies_disability_as, value: key, label:  fallback_t("employee_assessment.identifies_disability_as.#{key}", "v2"), is_required: false
-
-.mb-7.lg:mb-10
-  = render 'field_label' do
-    = render 'required'
-    Your religion:
-  - @demographics[:religion].each do |key, value|
-    = render 'radio_button', form: form, field: :religion, value: key, label:  fallback_t("employee_assessment.religion.#{key}", "v2"), is_required: true
-
-.mb-7.lg:mb-10
-  = render 'field_label' do
-    = render 'required'
-    Age bracket:
-  - @demographics[:age].each do |key, value|
-    = render 'radio_button', form: form, field: :age, value: key, label:  fallback_t("employee_assessment.age.#{key}", "v2"), is_required: true
-
-%div{data: {controller: 'unfolding-demographics'}}
+- if hidden_demographics.include? 'gender'
+  = render 'hidden_demographic', form: form, field: :gender
+- else 
   .mb-7.lg:mb-10
     = render 'field_label' do
       = render 'required'
-      How would you identify your parent/carer status?
-    - @demographics[:parental_status].each do |key, value|
-      = render 'radio_button',
-        form: form,
-        field: :parental_status,
-        value: key,
-        label: fallback_t("employee_assessment.parental_status.#{key}", "v2"),
-        is_required: true,
-        unfold_if_selected: key == 'parent_or_guardian'
+      Your gender identity:
+    - @demographics[:gender].each do |key, value|
+      = render 'radio_button', form: form, field: :gender, value: key, label:  fallback_t("employee_assessment.gender.#{key}", "v2"), is_required: true
 
-  %div{data: {unfolding_demographics_target: 'unfolding'}}
+- if hidden_demographics.include? 'sexuality'
+  = render 'hidden_demographic', form: form, field: :sexuality
+- else
+  .mb-7.lg:mb-10
+    = render 'field_label' do
+      = render 'required'
+      Your sexuality:
+    - @demographics[:sexuality].each do |key, value|
+      = render 'radio_button', form: form, field: :sexuality, value: key, label:  fallback_t("employee_assessment.sexuality.#{key}", "v2"), is_required: true
+
+- if hidden_demographics.include? 'ethnic_group'
+  = render 'hidden_demographic', form: form, field: :ethnic_group
+- else
+  .mb-7.lg:mb-10
+    = render 'field_label' do
+      = render 'required'
+      Your ethnicity:
+    - @demographics[:ethnic_group].each do |key, value|
+      = render 'radio_button', form: form, field: :ethnic_group, value: key, label:  fallback_t("employee_assessment.ethnic_group.#{key}", "v2"), is_required: true
+
+- if hidden_demographics.include? 'disability'
+  = render 'hidden_demographic', form: form, field: :disability
+- else
+  %div{data: {controller: 'unfolding-demographics'}}
     .mb-7.lg:mb-10
       = render 'field_label' do
-        Are you a single parent?
-      - @demographics[:single_parent].each do |key, value|
-        = render 'radio_button', form: form, field: :single_parent, value: key, label:  fallback_t("employee_assessment.single_parent.#{key}", "v2"), is_required: false
+        = render 'required'
+        Do you consider yourself to have a disability or additional needs?
+      - @demographics[:disability].each do |key, value|
+        = render 'radio_button', 
+          form: form, 
+          field: :disability, 
+          value: key, 
+          label: fallback_t("employee_assessment.disability.#{key}", "v2"), 
+          is_required: true, 
+          unfold_if_selected: ['yes', 'additional_needs', 'both'].include?(key)
 
-.mb-7.lg:mb-10
-  = render 'field_label' do
-    I have been pregnant whilst at this organisation
-  - @demographics[:pregnancy].each do |key, value|
-    = render 'radio_button', form: form, field: :pregnancy, value: key, label:  fallback_t("employee_assessment.pregnancy.#{key}", "v2"), is_required: false
+    %div{data: {unfolding_demographics_target: 'unfolding'}}
+      .mb-7.lg:mb-10
+        = render 'field_label' do
+          Have you officially declared your disability at work?
+        - @demographics[:disability_declared].each do |key, value|
+          = render 'radio_button', form: form, field: :disability_declared, value: key, label:  fallback_t("employee_assessment.disability_declared.#{key}", "v2"), is_required: false
 
-.mb-7.lg:mb-10
-  = render 'field_label' do
-    = render 'required'
-    Which of the following best describes your Socio-Economic Status?
-  - @demographics[:socio_economic_status].each do |key, value|
-    = render 'radio_button', form: form, field: :socio_economic_status, value: key, label:  fallback_t("employee_assessment.socio_economic_status.#{key}", "v2"), is_required: true
+      .mb-7.lg:mb-10
+        = render 'field_label' do
+          How would you identify your disability or additional needs?
+        - @demographics[:identifies_disability_as].each do |key, value|
+          = render 'radio_button', form: form, field: :identifies_disability_as, value: key, label:  fallback_t("employee_assessment.identifies_disability_as.#{key}", "v2"), is_required: false
+
+- if hidden_demographics.include? 'religion'
+  = render 'hidden_demographic', form: form, field: :religion
+- else
+  .mb-7.lg:mb-10
+    = render 'field_label' do
+      = render 'required'
+      Your religion:
+    - @demographics[:religion].each do |key, value|
+      = render 'radio_button', form: form, field: :religion, value: key, label:  fallback_t("employee_assessment.religion.#{key}", "v2"), is_required: true
+
+- if hidden_demographics.include? 'age'
+  = render 'hidden_demographic', form: form, field: :age
+- else
+  .mb-7.lg:mb-10
+    = render 'field_label' do
+      = render 'required'
+      Age bracket:
+    - @demographics[:age].each do |key, value|
+      = render 'radio_button', form: form, field: :age, value: key, label:  fallback_t("employee_assessment.age.#{key}", "v2"), is_required: true
+
+- if hidden_demographics.include? 'parental_status'
+  = render 'hidden_demographic', form: form, field: :parental_status
+- else
+  %div{data: {controller: 'unfolding-demographics'}}
+    .mb-7.lg:mb-10
+      = render 'field_label' do
+        = render 'required'
+        How would you identify your parent/carer status?
+      - @demographics[:parental_status].each do |key, value|
+        = render 'radio_button',
+          form: form,
+          field: :parental_status,
+          value: key,
+          label: fallback_t("employee_assessment.parental_status.#{key}", "v2"),
+          is_required: true,
+          unfold_if_selected: key == 'parent_or_guardian'
+
+    %div{data: {unfolding_demographics_target: 'unfolding'}}
+      .mb-7.lg:mb-10
+        = render 'field_label' do
+          Are you a single parent?
+        - @demographics[:single_parent].each do |key, value|
+          = render 'radio_button', form: form, field: :single_parent, value: key, label:  fallback_t("employee_assessment.single_parent.#{key}", "v2"), is_required: false
+
+-#
+  Watch out! This logic is different to the other demographics. That's because
+  pregnancy is an optional demographic (our only one that isn't also unfolding).
+
+  So in this case we don't need to render a hidden field to mark it as 
+  prefer_not_to_say, we can just not render it at all.
+- unless hidden_demographics.include? 'pregnancy'
+  .mb-7.lg:mb-10
+    = render 'field_label' do
+      I have been pregnant whilst at this organisation
+    - @demographics[:pregnancy].each do |key, value|
+      = render 'radio_button', form: form, field: :pregnancy, value: key, label:  fallback_t("employee_assessment.pregnancy.#{key}", "v2"), is_required: false
+
+- if hidden_demographics.include? 'socio_economic_status'
+  = render 'hidden_demographic', form: form, field: :socio_economic_status
+- else
+  .mb-7.lg:mb-10
+    = render 'field_label' do
+      = render 'required'
+      Which of the following best describes your Socio-Economic Status?
+    - @demographics[:socio_economic_status].each do |key, value|
+      = render 'radio_button', form: form, field: :socio_economic_status, value: key, label:  fallback_t("employee_assessment.socio_economic_status.#{key}", "v2"), is_required: true
