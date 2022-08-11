@@ -4,7 +4,7 @@ class AddNewCountryFields < ActiveRecord::Migration[6.1]
     add_reference :assessments, :country
 
     # Now make sure every location has a country. UK has no hidden demographics
-    united_kingdom = Country.find_or_create_by!(name: 'United Kingdom')
+    united_kingdom = Country.unscoped.find_or_create_by!(name: 'United Kingdom')
     Location.update_all(country_id: united_kingdom.id)
 
     # And any assessments that don't have locations
