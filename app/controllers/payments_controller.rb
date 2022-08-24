@@ -95,7 +95,7 @@ class PaymentsController < ApplicationController
     end
 
     if organisation.school_type == 'multi_academy_trust'
-      organisation.update!(has_locations: true, has_departments: false)
+      organisation.update!(has_departments: false)
       redirect_to new_location_path and return
     end
 

@@ -8,10 +8,6 @@ class Admins::AssessmentsController < Admins::BaseController
     else
       @assessment.transition_to! :setting_up
 
-      if @assessment.organisation.school_type == 'multi_academy_trust'
-        @assessment.organisation.update!(has_locations: true)
-      end
-
       redirect_to admins_users_path(q: params[:q]), notice: 'Assessment successfully pushed through payment.'
     end
   end
