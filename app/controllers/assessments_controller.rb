@@ -145,13 +145,7 @@ class AssessmentsController < ApplicationController
   # this action will re-direct the owner to the correct form for them to complete before
   # launching the self-assessment.
   def start
-    if @assessment.organisation.organisation_type == 'business'
-      redirect_to edit_assessment_path(@assessment)
-    elsif @assessment.organisation.school_type == 'multi_academy_trust'
-      redirect_to edit_location_path(@assessment)
-    else
-      redirect_to assessment_path(@assessment)
-    end
+    redirect_to edit_assessment_path(@assessment)
   end
 
   private
