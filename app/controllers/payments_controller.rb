@@ -90,16 +90,7 @@ class PaymentsController < ApplicationController
     organisation = current_user.owner_of
     assessment = organisation.current_assessment
 
-    if organisation.business?
-      redirect_to edit_assessment_path(assessment) and return
-    end
-
-    if organisation.school_type == 'multi_academy_trust'
-      organisation.update!(has_departments: false)
-      redirect_to new_location_path and return
-    end
-
-    redirect_to assessment_path(assessment)
+    redirect_to edit_assessment_path(assessment)
   end
 
   private
