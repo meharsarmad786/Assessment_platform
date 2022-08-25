@@ -5,21 +5,22 @@
     We want to display your results in a way that makes sense for your organisation.
 
   = form_with model: @organisation, url: assessment_path(@assessment), class: 'text-sm md:text-base'  do |form|
-    = render 'form_field' do
-      .pr-2.md:pr-6{class: 'w-4/5'}
-        %p
-          Do you have 
-          %span.font-bold different branches or office locations
-          that you'd like to be able to view separately?
-      .w-24
-        .pr-1
-          = render 'components/swanky_checkbox_switch', form: form, field: :has_locations
+    - if @organisation.organisation_type == 'business'
+      = render 'form_field' do
+        .pr-2.md:pr-6{class: 'w-4/5'}
+          %p
+            Do you have
+            %span.font-bold different branches or office locations
+            that you'd like to be able to view separately?
+        .w-24
+          .pr-1
+            = render 'components/swanky_checkbox_switch', form: form, field: :has_locations
 
     = render 'form_field' do
       .pr-2.md:pr-6{class: 'w-4/5'}
         %p.text-sm.md:text-base
-          Do you have 
-          %span.font-bold different departments
+          Do you have
+          %span.font-bold different #{@organisation.organisation_type == 'school' ? 'groups' : 'departments'}
           that you'd like to be able to view separately?
       .w-24
         .pr-1
