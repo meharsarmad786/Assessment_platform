@@ -12,10 +12,12 @@ RSpec.feature 'Launching a school assessment', type: :feature do
       click_link 'Start assessment'
     end
 
-    it 'skips adding custom filters' do
-      expect(page).to_not have_content 'Custom filters'
+    # Perhaps we can have a separate context for MATs here
+
+    it 'shows correct steps' do
+      expect(page).to have_content 'Custom filters'
+      expect(page).to have_content 'Custom groups'
       expect(page).to_not have_content 'Custom locations'
-      expect(page).to_not have_content 'Custom departments'
       expect(page).to_not have_content 'Add representatives'
       expect(page).to have_content 'Final check'
       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
