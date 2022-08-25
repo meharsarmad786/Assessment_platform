@@ -3,8 +3,8 @@
   - when "business"
     = render 'assessments/business_signup_header', current_step: 3
   - when "school"
-    -# Must be a multi-academy trust to be here, step 2.
-    = render 'assessments/school_signup_header', current_step: 2
+    -# Must be a multi-academy trust to be here, step 3.
+    = render 'assessments/school_signup_header', current_step: 3
 
   .text-lg.md:text-xl.lg:text-2xl.font-semibold.leading-tight.lg:mx-12.mb-4.md:mb-8
     = t("location.#{@organisation.organisation_type.downcase}_info")
