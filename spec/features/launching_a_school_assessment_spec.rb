@@ -19,15 +19,16 @@ RSpec.feature 'Launching a school assessment', type: :feature do
       expect(page).to have_content 'Custom groups'
       expect(page).to_not have_content 'Custom locations'
       expect(page).to_not have_content 'Add representatives'
-      expect(page).to have_content 'Final check'
-      expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
+      expect(page).to have_content 'We want to display your results in a way that makes sense for your setting.'
+      expect(page).to have_button 'Continue'
     end
 
-    it 'works' do
-      click_link 'Confirm'
-      expect(page).to have_content 'Setting Self Assessment'
-      expect(page).to have_link 'Complete profile'
-      expect(page).to have_link 'Complete Self Assessment'
+    it 'starts an assessment' do
+      expect(page).to have_content 'We want to display your results in a way that makes sense for your setting.'
+      expect(page).to have_content 'Do you have different groups that you\'d like to be able to view separately?'
+      click_button 'Continue'
+      expect(page).to have_content 'Let\'s just check everything is correct before we launch your Self Assessment'
+      expect(page).to have_link 'Confirm'
     end
   end
 end
