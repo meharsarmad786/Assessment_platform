@@ -1,5 +1,5 @@
 .dynamic-fields-container.dynamic-field{ data: { target: "dynamic-fields.field"}, class: 'w-2/3 mx-auto'}
   .fields
-    = text_field_tag "departments[#{id}][name]", local_assigns[:department]&.name, placeholder: "e.g. Marketing", class: 'name'
+    = text_field_tag "#{department_name_for(@organisation)}[#{id}][name]", local_assigns[:department]&.name, placeholder: "e.g. Marketing", class: 'name'
 
     = link_to 'Delete', "#", data: {action: "click->dynamic-fields#removeField"}, class: 'delete'
