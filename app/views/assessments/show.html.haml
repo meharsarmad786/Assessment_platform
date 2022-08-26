@@ -15,11 +15,11 @@
       - if @organisation.has_locations && @organisation.has_departments
         .grid.grid-cols-2.gap-4
           = render 'filter_list', filter_collection: @locations, filter_name: 'locations'
-          = render 'filter_list', filter_collection: @departments, filter_name: department_name_for(@organisation)
+          = render 'filter_list', filter_collection: @departments, filter_name: 'departments'
       - elsif @organisation.has_locations
         = render 'filter_list', filter_collection: @locations, filter_name: 'locations'
       - elsif @organisation.has_departments
-        = render 'filter_list', filter_collection: @departments, filter_name: department_name_for(@organisation)
+        = render 'filter_list', filter_collection: @departments, filter_name: 'departments'
 
   - if @show_representatives
     #test-representatives.bg-white.rounded-sm.p-2.text-left.md:p-4.lg:px-6.mb-4.md:mb-6.lg:mb-8.shadow-emboss
