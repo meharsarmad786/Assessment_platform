@@ -240,24 +240,24 @@ en:
       asian_bangladeshi: Bangladeshi
       asian_chinese: Chinese
       asian_indian: Indian
-      asian_or_asian_british: Asian or Asian British
+      asian_or_asian_british: Asian (including Asian British, Asian American etc)
       asian_other: Any other Asian background
       asian_pakistani: Pakistani
       black_african: African
-      black_african_caribbean_or_black_british: Black, African, Caribbean or Black British
+      black_african_caribbean_or_black_british: Black, African, Caribbean (including Black British, African American etc)
       black_caribbean: Caribbean
       black_other: Any other Black / African / Caribbean background
-      indigenous: Indigenous
+      indigenous: Indigenous (including Native American, Alaska Native, Native Hawaiian, Pacific Islander, Aboriginal, First Nations etc)
       mixed_other:
         v1: Any other Mixed / Multiple ethnic background
         v2: Mixed or Multiple ethnic groups
       mixed_white_and_black_caribbean: White and Black Caribbean
       mixed_white_and_black_african: White and Black African
       mixed_white_and_asian: White and Asian
-      other_arab: Arab or Arab British
+      other_arab: Arab (including Arab British, Arab American etc)
       other_other:
         v1: Any other ethnic group
-        v2: Something else
+        v2: I identify as a race or ethnicity that's not listed here
       prefer_not_to_say: I'd prefer not to say
       white_british: English / Welsh / Scottish / Northern Irish / British
       white_irish: Irish
@@ -325,7 +325,7 @@ en:
       lgbq:
         v1: LGBQ+
         v2: LGBQ+ (Lesbian, Gay, Bisexual, Queer, Pansexual, Asexual+)
-      none: I don’t identify as having an orientation
+      none: I don’t identify as having a sexuality or sexual orientation
       prefer_not_to_say: I'd prefer not to say
     disability_declared:
       'no': 'No'

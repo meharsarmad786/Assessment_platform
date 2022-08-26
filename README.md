@@ -23,13 +23,7 @@
 ## Deployments
 [The GEC is deployed using Heroku](https://dashboard.heroku.com/teams/the-gec/apps)
 
-## Deploy to staging/production
-
-Make a PR from `master` to `staging` or `production` depending on which
-environment you want to deploy to. When you merge it in, after CI passes,
-Heroku will start the deployment.
-
-### Deploying to a phresh environment
+### Deploying to a phresh environment
 
 1. Create a new Heroku app in the assessment-platform pipeline
 2. Add the required addons (see `app.json` for a list)
