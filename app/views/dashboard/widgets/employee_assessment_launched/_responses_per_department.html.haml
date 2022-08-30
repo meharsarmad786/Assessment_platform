@@ -1,6 +1,6 @@
 - if @departments.any?
   = render 'dashboard/utility/card_container' do
-    %h2.font-semibold.text-xl #{employee_name_for(@organisation).capitalize} assessment responses per department:
+    %h2.font-semibold.text-xl #{employee_name_for(@organisation).capitalize} assessment responses per #{department_name_for(@organisation)}:
     - @departments.each do |department|
       .flex.justify-between.border-dotted.border-gray.border-b-2
         .py-2= department.name

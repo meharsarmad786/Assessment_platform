@@ -5,14 +5,16 @@ RSpec.describe PaymentsController do
   let!(:organisation) { FactoryBot.create :organisation }
   let!(:assessment) { FactoryBot.create :assessment, organisation: organisation }
 
-  let(:event_double) { {
-    'type' => 'checkout.session.completed',
-    'data' => {
-      'object' => {
-        'customer_email' => user.email
+  let(:event_double) {
+    {
+      'type' => 'checkout.session.completed',
+      'data' => {
+        'object' => {
+          'customer_email' => user.email
+        }
       }
     }
-  } }
+  }
 
   before { organisation.update(owner: user) }
 
@@ -29,7 +31,7 @@ RSpec.describe PaymentsController do
       }.from('unpaid').to('setting_up')
     end
 
-    it "returns an :ok" do
+    it 'returns an :ok' do
       post :success_webhook
       expect(response).to have_http_status(:ok)
     end
@@ -48,7 +50,7 @@ RSpec.describe PaymentsController do
       }
     end
 
-    it "returns an :bad_request" do
+    it 'returns an :bad_request' do
       post :success_webhook
       expect(response).to have_http_status(:bad_request)
     end
@@ -69,9 +71,20 @@ RSpec.describe PaymentsController do
       }
     end
 
-    it "returns an :bad_request" do
+    it 'returns an :bad_request' do
       post :success_webhook
       expect(response).to have_http_status(:bad_request)
+    end
+  end
+
+  describe 'GET #success' do
+    before do
+      sign_in user
+    end
+
+    it 'redirects to edit assessment path after payment' do
+      get :success
+      expect(response).to redirect_to edit_assessment_path(assessment)
     end
   end
 end

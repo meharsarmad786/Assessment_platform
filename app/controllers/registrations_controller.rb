@@ -59,13 +59,19 @@ class RegistrationsController < Devise::RegistrationsController
       # organisation.
       parsed_email = Mail::Address.new(resource.email)
 
-      @organisation = resource.build_owner_of(
+      organisation_params = {
         name: params[:organisation_name],
         organisation_type: params[:organisation_type],
         permitted_domains: parsed_email.domain,
         membership_active_until: 1.year.from_now,
         school_type: @school_type
-      )
+      }
+
+      if @school_type == 'multi_academy_trust'
+        organisation_params.merge!(has_locations: true)
+      end
+
+      @organisation = resource.build_owner_of(organisation_params)
 
       @organisation.save!
 

@@ -319,10 +319,9 @@ RSpec.describe 'Signup', type: :feature do
           expect(page).to have_content('Thank you for your payment', wait: 15)
         end
 
-        it 'takes me straight to the final check page' do
+        it 'takes me straight to the edit assessment page' do
           mock_stripe_checkout
-          expect(page).to have_content "Let's just check everything is correct"
-          expect(page).to have_content 25
+          expect(page).to have_content 'We want to display your results in a way that makes sense for your setting.'
         end
       end
     end
@@ -393,9 +392,8 @@ RSpec.describe 'Signup', type: :feature do
             mock_stripe_checkout
           end
 
-          it 'takes me straight to locations page' do
-            expect(page).to have_content "Let's add the different settings that you'd like to be able to view separately in your results."
-            expect(page).to have_content 2
+          it 'takes me to edit assessment page' do
+            expect(page).to have_content 'We want to display your results in a way that makes sense for your setting.'
           end
         end
       end
@@ -467,9 +465,8 @@ RSpec.describe 'Signup', type: :feature do
             mock_stripe_checkout
           end
 
-          it 'takes me straight to final check page' do
-            expect(page).to have_content "Let's just check everything is correct"
-            expect(page).to have_content 25
+          it 'takes me to edit assessment page' do
+            expect(page).to have_content 'We want to display your results in a way that makes sense for your setting.'
           end
         end
       end
