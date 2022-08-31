@@ -9,7 +9,7 @@ RSpec.describe 'Employee results', :js, :visual, type: :feature do
   # The assessment we'll be tying stuff to
   let(:assessment) { answer.submission.assessment }
   # We'll move the assessment so it's owned by this org
-  let(:organisation) { create(:organisation, :complete_with_info, owner: user) }
+  let(:organisation) { create(:organisation, :complete_with_info, owner: user, id: 120) }
   let(:employee_answer) { create(:answer, :likert) }
   let(:mark_license_copy) { 'You can display your GEC Mark, in its original form, on your website and marketing materials.' }
 
