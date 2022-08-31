@@ -92,7 +92,7 @@ class ViewersController < ApplicationController
 
   def addresses
     @addresses ||= organisation_params['viewers']
-      .split(',')
+      .split(/[,|;]/)
       .uniq
       .map!(&:strip)
   end
