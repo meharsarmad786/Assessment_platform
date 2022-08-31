@@ -4,40 +4,40 @@ namespace :user do
   # the user will still need to set up OTP when they first log in
   # if we are running this task in a live environment for a client
   # we will need to share the password with them securely and they can reset it
-  desc "Create a user, organisation and assessment. This task auto-confirms the user and skips the stripe payment."
-  task :register => :environment do
-    puts "Create User:"
+  desc 'Create a user, organisation and assessment. This task auto-confirms the user and skips the stripe payment.'
+  task register: :environment do
+    puts 'Create User:'
 
-    $stdout.print "Enter email "
+    $stdout.print 'Enter email '
     email = $stdin.gets
     email.strip!
     abort "\nError: email required" unless email.present?
 
-    $stdout.print "Enter password "
+    $stdout.print 'Enter password '
     password = $stdin.noecho(&:gets)
     password.strip!
     abort "\nError: password required" unless password.present?
 
-    user = User.new(email: email, password: password, otp_enabled: true)
+    user = User.new(email: email, password: password)
     if user.save
       puts "\nUser created."
 
-      puts "User confirmed." if user.confirm
+      puts 'User confirmed.' if user.confirm
     else
       abort "\nCould not create user: \n#{user.errors.full_messages}"
     end
 
     puts "\nCreate Organisation:"
 
-    $stdout.print "Enter the organisation name "
+    $stdout.print 'Enter the organisation name '
     organisation_name = $stdin.gets.strip!
     abort "\nError: name required" unless organisation_name.present?
 
-    $stdout.print "Enter 0 for Business or 1 for School "
+    $stdout.print 'Enter 0 for Business or 1 for School '
     organisation_type = $stdin.gets.strip!
-    abort "\nError: invalid response" unless ["0", "1"].include? organisation_type
+    abort "\nError: invalid response" unless ['0', '1'].include? organisation_type
 
-    $stdout.print "Enter the number of respondents "
+    $stdout.print 'Enter the number of respondents '
     response = $stdin.gets.strip!
     num_respondents = response.to_i
 
@@ -62,7 +62,7 @@ namespace :user do
     assessment = organisation.assessments.new(num_of_respondents: num_respondents, representative_survey: rep_survey, employee_survey: empl_survey)
 
     if assessment.save
-      puts "Assessment created."
+      puts 'Assessment created.'
     else
       abort "\nCould not create Assessment: \n#{assessment.errors.full_messages}"
     end
@@ -71,7 +71,7 @@ namespace :user do
     emp_assessment_survey = assessment.assessment_surveys.new(survey_id: empl_survey.id, respondent_type: empl_survey.respondent_type)
 
     if rep_assessment_survey.save && emp_assessment_survey.save
-      puts "Assessment Surveys created."
+      puts 'Assessment Surveys created.'
     else
       abort "\nCould not create Assessment surveys: \n#{rep_assessment_survey.errors.full_messages}. \n#{emp_assessment_survey.errors.full_messages}"
     end
@@ -93,14 +93,14 @@ namespace :user do
     puts "\n Success :)"
   end
 
-  desc "Push a user past the Stripe payment step."
-  task :skip_stripe => :environment do
-    $stdout.print "Enter email: "
+  desc 'Push a user past the Stripe payment step.'
+  task skip_stripe: :environment do
+    $stdout.print 'Enter email: '
     email = $stdin.gets
     email.strip!
 
     user = User.find_by(email: email)
-    abort "Could not find user with that email" unless user.present?
+    abort 'Could not find user with that email' unless user.present?
 
     if skip_stripe!(user)
       puts "\nSuccess :)"
@@ -123,23 +123,23 @@ end
 # create some test departments and locations
 # no representatives added
 def complete_organisation_profile(organisation, assessment)
-  assessment.locations.create!(name: 'London')
-  assessment.locations.create!(name: 'Berlin')
-  puts "\nCreated locations in London and Berlin"
+  assessment.locations.create!(name: 'London', country_id: 37)
+  assessment.locations.create!(name: 'Paris', country_id: 2)
+  puts "\nCreated locations in United Kingdom and France"
 
   assessment.departments.create!(name: 'Marketing')
   assessment.departments.create!(name: 'Sales')
-  puts "Created Sales and Marketing departments"
+  puts 'Created Sales and Marketing departments'
 
   assessment.transition_to! :self_assessment_launched
-  if organisation.organisation_type == "business"
-  # business
+  if organisation.organisation_type == 'business'
+    # business
     organisation.update!(
       industry: 'Banking',
       reason_for_signup: 'Lorem ipsum'
     )
   else
-  # school
+    # school
     organisation.update!(
       reason_for_signup: 'Lorem ipsum',
       urn: '1234',
