@@ -123,8 +123,10 @@ end
 # create some test departments and locations
 # no representatives added
 def complete_organisation_profile(organisation, assessment)
-  assessment.locations.create!(name: 'London', country_id: 37)
-  assessment.locations.create!(name: 'Paris', country_id: 2)
+  uk = Country.find_or_create_by(name: 'United Kingdom')
+  france = Country.find_or_create_by(name: 'France')
+  assessment.locations.create!(name: 'London', country_id: uk.id)
+  assessment.locations.create!(name: 'Paris', country_id: france.id)
   puts "\nCreated locations in United Kingdom and France"
 
   assessment.departments.create!(name: 'Marketing')
