@@ -4,4 +4,4 @@
     - @departments.each do |department|
       .flex.justify-between.border-dotted.border-gray.border-b-2
         .py-2= department.name
-        .py-2= department.submissions.where.not(submitted_at: nil).count
+        .py-2= department.submissions.where.not(submitted_at: nil).where.not(result_type: 'SelfAssessment').count
