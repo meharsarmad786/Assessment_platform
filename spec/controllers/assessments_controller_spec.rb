@@ -15,7 +15,7 @@ RSpec.describe AssessmentsController do
         organisation.update(permitted_domains: 'original.com', organisation_type: 'school', school_type: 'multi_academy_trust')
 
         get :start, params: { id: assessment.id }
-        expect(response).to redirect_to(edit_location_path(assessment))
+        expect(response).to redirect_to(edit_assessment_path(assessment))
       end
 
       it 'works for a school' do
@@ -23,7 +23,7 @@ RSpec.describe AssessmentsController do
         organisation.update(organisation_type: 'school', school_type: 'state_school')
 
         get :start, params: { id: assessment.id }
-        expect(response).to redirect_to(assessment_path(assessment))
+        expect(response).to redirect_to(edit_assessment_path(assessment))
       end
 
       it 'works for a business' do

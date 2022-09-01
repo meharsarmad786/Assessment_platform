@@ -29,6 +29,9 @@ if ENV['LOAD_CHROME_BROWSER']
   Capybara.javascript_driver = :selenium_chrome
 end
 
+# the port number will always be the same in percy
+Capybara.server_port = 3001
+
 class JavaScriptError < StandardError; end
 
 Dir[Rails.root.join('spec', 'support', '**', '*.rb')].sort.each { |f| require f }

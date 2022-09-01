@@ -23,8 +23,8 @@ RSpec.describe Admins::AssessmentsController do
         organisation = assessment.organisation
         organisation.update!(permitted_domains: 'original.com', organisation_type: 'school', school_type: 'multi_academy_trust')
 
-        expect { post :skip_payment, params: { id: assessment.id } }
-          .to change { organisation.reload.has_locations }.from(false).to(true)
+        post :skip_payment, params: { id: assessment.id }
+
         expect(response).to redirect_to(admins_users_path)
         expect(flash.notice).to eq('Assessment successfully pushed through payment.')
       end

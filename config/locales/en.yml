@@ -186,7 +186,7 @@ en:
             previously_lower: Previously low SES
 
     new:
-      school_locations: 'setting/ site, department or team:'
+      school_locations: 'setting:'
       business_locations: 'location, office or branch:'
   dashboard:
     representatives:
