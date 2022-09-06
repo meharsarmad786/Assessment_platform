@@ -16,6 +16,9 @@
           .text-xs.md:text-base.md:mr-8.text-grey-cta
             = question.title
 
+        .text-xs.md:text-base
+          Tickbox questions are not comparable on a year-on-year basis.
+
     .hidden.xl:mx-8.pb-4.mt-4{ data: { results: { target: 'questionDetails' }, question_number: question.number_as_text } }
       = turbo_frame_tag "question-show-#{question.id}",
         src: assessment_question_path(@assessment, question, filterable_params),
