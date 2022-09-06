@@ -20,7 +20,7 @@
     .hidden.pb-4.mt-4{ data: { results: { target: 'questionDetails' }, question_number: question.number_as_text } }
       .rounded-b.px-4.lg:px-4
         .lg:bg-white.lg:px-6.lg:py-4.lg:rounded
-          Tickbox questions are not comparable on a year-on-year basis
+          Tickbox questions are not comparable on a year-on-year basis.
   - else
     .hidden.xl:mx-8.pb-4.mt-4{ data: { results: { target: 'questionDetails' }, question_number: question.number_as_text } }
       = turbo_frame_tag "question-show-#{question.id}",
