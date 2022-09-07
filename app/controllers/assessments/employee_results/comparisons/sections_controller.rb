@@ -2,6 +2,8 @@ module Assessments
   module EmployeeResults
     module Comparisons
       class SectionsController < BaseController
+        include HasFilterableParams
+
         def show
           @section = Section.find params[:id]
 
