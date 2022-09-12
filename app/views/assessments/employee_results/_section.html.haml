@@ -9,7 +9,7 @@
         %p.text-grey-cta.font-normal.antialiased.text-sm.md:text-xl.md:mr-7.flex-grow
           = section.title
 
-      - if @comparison
+      - if local_assigns[:comparison]
         = render "assessments/employee_results/comparisons/section_scores", section: section
       - else
         .flex.items-center.justify-between.w-full.lg:w-auto.flex-grow
