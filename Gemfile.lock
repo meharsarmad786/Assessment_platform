@@ -255,7 +255,7 @@ GEM
       ast (~> 2.4.1)
     percy-capybara (5.0.0)
       capybara (>= 3)
-    pg (1.2.3)
+    pg (1.4.5)
     postmark (1.21.3)
       json
     postmark-rails (0.20.0)
