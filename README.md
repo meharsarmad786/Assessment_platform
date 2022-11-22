@@ -42,7 +42,7 @@ You'll also need to set up a Stripe account, webhook etc.
 ## Requirements
 
 * Rails 6
-* Ruby 2.7.2
+* Ruby 2.7.6
 * [Stripe CLI](https://stripe.com/docs/stripe-cli)
 * A copy of `config/credentials/development.key`, `config/master.key` and
   `config/credentials/test.key` from a developer.
