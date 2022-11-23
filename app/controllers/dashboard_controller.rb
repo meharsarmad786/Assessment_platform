@@ -38,7 +38,7 @@ class DashboardController < ApplicationController
       if @assessment.in_state? :employee_assessment_processed
         @self_assessments = @assessment.self_assessments.submitted.where(user: current_user)
         @self_assessment_overview = SelfAssessmentOverview.new @self_assessments, @assessment
-        @self_assessments_sections = @assessment.representative_survey.sections
+        @self_assessments_sections = @assessment.representative_survey.sections.order(number: :asc)
 
         load_employee_assessment_sections!
         load_employee_assessment_results!
@@ -50,7 +50,7 @@ class DashboardController < ApplicationController
       if current_user.incomplete_self_assessments.empty?
         @self_assessments = @assessment.self_assessments.submitted.where(user: current_user)
         @self_assessment_overview = SelfAssessmentOverview.new @self_assessments, @assessment
-        @self_assessments_sections = @assessment.representative_survey.sections
+        @self_assessments_sections = @assessment.representative_survey.sections.order(number: :asc)
 
         render 'dashboard/representatives/self_assessment_complete'
         return
@@ -210,7 +210,7 @@ class DashboardController < ApplicationController
     @self_assessments = @assessment.self_assessments.submitted
     @self_assessment_overview = SelfAssessmentOverview.new @self_assessments, @assessment
     # Overload the sample sections with the real ones for this assessment
-    @self_assessments_sections = @assessment.representative_survey.sections
+    @self_assessments_sections = @assessment.representative_survey.sections.order(number: :asc)
   end
 
   def load_employee_assessment_results!
