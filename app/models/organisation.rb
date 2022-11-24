@@ -81,7 +81,7 @@ class Organisation < ApplicationRecord
   end
 
   def membership_active?
-    membership_active_until < Date.today
+    membership_active_until > Date.today
   end
 
   def membership_about_to_expire_or_expired?
