@@ -517,7 +517,7 @@ DEPENDENCIES
   sidekiq (~> 6.2)
   spring
   spring-commands-rspec
-  spring-watcher-listen
+  spring-watcher-listen (~> 2.1.0)
   stackprof
   statesman (~> 9.0.0)
   stripe
