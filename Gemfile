@@ -30,6 +30,9 @@ gem 'statesman', '~> 9.0.0'
 gem 'sidekiq', '~> 6.2'
 
 gem 'haml-rails', '~> 2.0'
+# Locking Haml to version 5 for rich_text support
+gem 'haml', '< 6'
+
 # For rendering markdown
 gem 'redcarpet'
 
