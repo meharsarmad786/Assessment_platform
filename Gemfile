@@ -16,7 +16,7 @@ gem 'webpacker', '~> 6.0.0.beta.7'
 # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
 gem 'jbuilder', '~> 2.10'
 # Use Redis adapter to run Action Cable in production
-gem 'redis'
+gem 'redis', '~> 5.0', '>= 5.0.5'
 # Use Active Model has_secure_password
 # gem 'bcrypt', '~> 3.1.7'
 
