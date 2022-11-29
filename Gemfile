@@ -16,7 +16,7 @@ gem 'webpacker', '~> 6.0.0.beta.7'
 # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
 gem 'jbuilder', '~> 2.10'
 # Use Redis adapter to run Action Cable in production
-gem 'redis', '~> 4.5'
+gem 'redis', '~> 5.0', '>= 5.0.5'
 # Use Active Model has_secure_password
 # gem 'bcrypt', '~> 3.1.7'
 
@@ -27,7 +27,7 @@ gem 'redis', '~> 4.5'
 gem 'statesman', '~> 9.0.0'
 
 # SideKiq
-gem 'sidekiq', '~> 6.2'
+gem 'sidekiq', '~> 7.0.1'
 
 gem 'haml-rails', '~> 2.0'
 # Locking Haml to version 5 for rich_text support
@@ -128,7 +128,7 @@ group :development do
   gem 'letter_opener'
   # Spring speeds up development by keeping your application running in the background. Read more: https://github.com/rails/spring
   gem 'spring'
-  gem 'spring-watcher-listen', '~> 2.0.0'
+  gem 'spring-watcher-listen', '~> 2.1.0'
   # For generating favicons from config generated at realfavicongenerator.net
   gem 'rails_real_favicon'
   # Better error pages in development
