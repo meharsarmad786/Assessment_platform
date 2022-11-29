@@ -15,7 +15,7 @@ Rollbar.configure do |config|
       accessToken: ENV['ROLLBAR_CLIENT_ITEM_ACCESS_TOKEN'],
       captureUncaught: true,
       payload: {
-        environment: "production"
+        environment: 'production'
       }
     }
   end
@@ -23,7 +23,7 @@ Rollbar.configure do |config|
   # By default, Rollbar will try to call the `current_user` controller method
   # to fetch the logged-in user object, and then call that object's `id`
   # method to fetch this property. To customize:
-  config.person_method = "current_rollbar_user"
+  config.person_method = 'current_rollbar_user'
   # config.person_id_method = "my_id"
 
   # Additionally, you may specify the following:
@@ -60,6 +60,12 @@ Rollbar.configure do |config|
   config.use_sidekiq
   # You can supply custom Sidekiq options:
   config.use_sidekiq 'queue' => 'default'
+  config.async_json_payload = true
+
+  # Failsafe if Sidekiq fails
+  config.failover_handlers = [
+    Rollbar::Delay::Thread
+  ]
 
   # If your application runs behind a proxy server, you can set proxy parameters here.
   # If https_proxy is set in your environment, that will be used. Settings here have precedence.
@@ -73,7 +79,7 @@ Rollbar.configure do |config|
   #   password: 'password_if_auth_required'
   # }
 
-  config.environment = 
+  config.environment =
     ENV['HEROKU_APP_NAME'].presence ||
     ENV['ROLLBAR_ENV'].presence ||
     Rails.env
