@@ -255,7 +255,7 @@ RSpec.describe 'Completing the Employee Assessment' do
                 expect(EmployeeAssessment.last.pregnancy).to eq('yes')
               end
 
-              describe 'hidden demographics', focus: true do
+              describe 'hidden demographics' do
                 # Hide them _all_. This may seem extreme but we had an issue
                 # where just _one_ demographic, if hidden, didn't work properly.
                 # So this will help us catch anything like that.
