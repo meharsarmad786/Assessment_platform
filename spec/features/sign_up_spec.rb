@@ -43,9 +43,6 @@ RSpec.describe 'Signup', type: :feature do
     expect(page).to have_text 'Password not strong enough'
   end
 
-    context 'if I fail to sign up properly' do
-      let(:number_of_respondents) { 12 }
-
   context 'as a school', js: true do
     before do
       create :survey, :employee, :school
