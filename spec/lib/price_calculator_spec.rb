@@ -16,7 +16,6 @@ RSpec.describe 'PriceCalculator', type: :unit do
       expect(calculated_price).to eq(90000)
     end
 
-
     it 'if school is a multi academy trust' do
       calculated_price = PriceCalculator.school_cost(number_of_trusts, 'multi_academy_trust')
       #  price in pennies

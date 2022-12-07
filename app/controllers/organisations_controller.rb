@@ -9,9 +9,7 @@ class OrganisationsController < ApplicationController
   # organisation and some other information (e.g. whether they are female led).
   def edit
     @countries = Country.all
-    if @organisation.business?
-      @industries = Industry.names
-    else
+    if @organisation.school?
       @educational_setting_types = EducationalSettingType.names
     end
     render "organisations/#{@organisation.organisation_type}/edit"
@@ -28,9 +26,7 @@ class OrganisationsController < ApplicationController
     else
       flash.now[:alert] = 'Please complete all the fields'
       # We need these in order to show the :edit template.
-      if @organisation.business?
-        @industries = Industry.names
-      else
+      if @organisation.school?
         @educational_setting_types = EducationalSettingType.names
       end
       render "organisations/#{@organisation.organisation_type}/edit"

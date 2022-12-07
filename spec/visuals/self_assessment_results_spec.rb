@@ -11,7 +11,7 @@ RSpec.describe 'Self assessment results', :js, :visual, type: :feature do
   let(:reason_for_signup) { FFaker::Company.catch_phrase }
   let!(:tick_answer) { create(:answer, :rep_tick) }
   let!(:tick_answer2) { create(:answer, :rep_tick, question: tick_answer.question) }
-  let(:resource_title) { 'TEST Dashboard - Business resource' }
+  let(:resource_title) { 'TEST Dashboard - Education resource' }
   let(:resource_id) { '5827983' }
 
   scenario 'is visually consistent' do
@@ -48,7 +48,7 @@ RSpec.describe 'Self assessment results', :js, :visual, type: :feature do
     # Fill in company profile so we can get to results
     click_link 'Complete profile'
     select country.name
-    select industry, from: 'organisation_industry'
+    select 'Early years', from: 'organisation[educational_setting_type]'
     fill_in 'assessment[gender_pay_gap]', with: gender_pay_gap
     fill_in 'organisation[reason_for_signup]', with: reason_for_signup
     click_button 'Confirm'

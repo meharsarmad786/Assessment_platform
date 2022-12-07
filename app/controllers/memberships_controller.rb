@@ -9,7 +9,7 @@ class MembershipsController < ApplicationController
     # to sign up for!
     redirect_to root_path and return unless @organisation_type.present?
 
-    unless ['school', 'business'].include?(@organisation_type)
+    unless @organisation_type == 'school'
       flash[:alert] = 'Invalid organisation type'
       redirect_back fallback_location: root_url
       return
@@ -27,19 +27,18 @@ class MembershipsController < ApplicationController
 
   def create
     respondents_string = params[:num_of_respondents]
-    respondent_type = params[:organisation_type] == 'school' ? 'staff' : 'employees' ;
     school_type = params[:school_type]
     num_of_schools = params[:num_of_schools]
 
     if is_not_integer?(respondents_string)
-      flash[:alert] = "The number of #{respondent_type} must be a whole number."
+      flash[:alert] = "The number of staff must be a whole number."
       redirect_to new_membership_path
       return
     end
 
     respondents = respondents_string.to_i
     if respondents < 1
-      flash[:alert] = "The number of #{respondent_type} must be 1 or greater."
+      flash[:alert] = "The number of staff must be 1 or greater."
       redirect_to new_membership_path
       return
     end
@@ -50,17 +49,16 @@ class MembershipsController < ApplicationController
     @organisation = Organisation.find_by(id: params[:organisation_id])
 
     respondents_string = params[:num_of_respondents]
-    respondent_type = params[:organisation_type] == 'school' ? 'staff' : 'employees' ;
 
     if is_not_integer?(respondents_string)
-      flash[:alert] = "The number of #{respondent_type} must be a whole number."
+      flash[:alert] = "The number of staff must be a whole number."
       redirect_to renew_membership_path
       return
     end
 
     respondents = respondents_string.to_i
     if respondents < 1
-      flash[:alert] = "The number of #{respondent_type} must be 1 or greater."
+      flash[:alert] = "The number of staff must be 1 or greater."
       redirect_to renew_membership_path
       return
     end
