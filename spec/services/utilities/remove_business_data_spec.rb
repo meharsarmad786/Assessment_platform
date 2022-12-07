@@ -146,15 +146,10 @@ RSpec.describe Utilities::RemoveBusinessData do
         Question.find(question_id).answers.pluck(:id)
       end.flatten
 
-      question_ids.each do |question_id|
-        pp Question.find(question_id).answers
-        expect(Question.find(question_id)).to be_present
-      end
-
       service_removes_business_data
 
-      expect(Survey.exists?(edu_survey_employee.id)).to eq true
-      expect(Section.exists?(edu_section_with_answers.id)).to eq true
+      expect(edu_survey_employee.reload).to be_present
+      expect(edu_section_with_answers.reload).to be_present
 
       question_ids.each do |question_id|
         expect(Question.find(question_id)).to be_present

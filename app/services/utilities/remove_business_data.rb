@@ -5,10 +5,6 @@ module Utilities
     def self.call
       puts 'Starting'
 
-      puts 'Removing business surveys'
-      Survey.where(organisation_type: 0).destroy_all
-      puts 'Business surveys deleted'
-
       puts 'Gathering all business organisations'
       organisations = Organisation.where(organisation_type: 0)
 
@@ -21,6 +17,10 @@ module Utilities
       puts 'Deleting business organisations'
 
       puts 'Done'
+
+      puts 'Removing business surveys'
+      Survey.where(organisation_type: 0).destroy_all
+      puts 'Business surveys deleted'
     end
   end
 end
