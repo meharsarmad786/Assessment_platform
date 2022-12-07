@@ -132,4 +132,58 @@ RSpec.describe Utilities::RemoveBusinessData do
       end
     end
   end
+
+  context 'with surveys, sections, questions and answers' do
+    let(:business_survey_employee) { FactoryBot.create :survey, :employee, organisation_type: 'business' }
+    let!(:business_section_with_answers) { FactoryBot.create :section, :with_answered_questions, survey: business_survey_employee }
+
+    let(:edu_survey_employee) { FactoryBot.create :survey, :employee, organisation_type: 'school' }
+    let!(:edu_section_with_answers) { FactoryBot.create :section, :with_answered_questions, survey: edu_survey_employee }
+
+    it 'keeps educational surveys, sections, questions and their answers' do
+      question_ids = edu_section_with_answers.questions.pluck(:id)
+      answer_ids = question_ids.map do |question_id|
+        Question.find(question_id).answers.pluck(:id)
+      end.flatten
+
+      question_ids.each do |question_id|
+        pp Question.find(question_id).answers
+        expect(Question.find(question_id)).to be_present
+      end
+
+      service_removes_business_data
+
+      expect(Survey.exists?(edu_survey_employee.id)).to eq true
+      expect(Section.exists?(edu_section_with_answers.id)).to eq true
+
+      question_ids.each do |question_id|
+        expect(Question.find(question_id)).to be_present
+      end
+
+      answer_ids.each do |answer_id|
+        expect(Answer.find(answer_id)).to be_present
+      end
+    end
+
+    it 'removes business surveys, sections and questions with answers' do
+      question_ids = business_section_with_answers.questions.pluck(:id)
+      answer_ids = question_ids.map do |question_id|
+        Question.find(question_id).answers.pluck(:id)
+      end.flatten
+
+      service_removes_business_data
+
+      expect(Survey.exists?(business_survey_employee.id)).to eq false
+      expect(Section.exists?(business_section_with_answers.id)).to eq false
+
+      question_ids.each do |question_id|
+        expect(Question.exists?(question_id)).to eq false
+      end
+
+      answer_ids.each do |answer_id|
+        expect(Answer.exists?(answer_id)).to eq false
+
+      end
+    end
+  end
 end

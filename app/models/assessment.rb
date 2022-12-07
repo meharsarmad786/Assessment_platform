@@ -15,7 +15,7 @@ class Assessment < ApplicationRecord
   has_one :employee_assessment_survey, -> { employee }, class_name: 'AssessmentSurvey'
   has_one :employee_survey, through: :employee_assessment_survey, source: :survey, class_name: 'Survey'
 
-  has_many :submissions
+  has_many :submissions, dependent: :destroy
   has_many :self_assessments, through: :submissions, source: :result, source_type: 'SelfAssessment'
   has_many :employee_assessments, through: :submissions, source: :result, source_type: 'EmployeeAssessment'
   has_many :aggregated_answers, dependent: :destroy
