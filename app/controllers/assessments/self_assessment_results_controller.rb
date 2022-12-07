@@ -43,8 +43,7 @@ class Assessments::SelfAssessmentResultsController < ApplicationController
       @self_assessments, @assessment
     )
 
-    resource_type = @organisation.school? ? 'Education' : 'Business'
-    @resources = Resource.all resource_type
+    @resources = Resource.all 'Education'
   end
 
   private
