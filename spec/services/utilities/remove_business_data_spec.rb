@@ -158,10 +158,6 @@ RSpec.describe Utilities::RemoveBusinessData do
       question_ids.each do |question_id|
         expect(Question.find(question_id)).to be_present
       end
-
-      answer_ids.each do |answer_id|
-        expect(Answer.find(answer_id)).to be_present
-      end
     end
 
     it 'removes business surveys, sections and questions with answers' do
