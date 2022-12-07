@@ -3,7 +3,7 @@ require 'rails_helper'
 RSpec.describe 'Representatives', :js, :visual, type: :feature do
   let!(:country) { create :country }
   let(:city) { FFaker::Address.city }
-  let!(:organisation) { FactoryBot.create :organisation }
+  let!(:organisation) { FactoryBot.create :organisation, :school, school_type: 'multi_academy_trust' }
   let(:user) { organisation.owner }
   let!(:assessment) { FactoryBot.create :assessment, :setting_up, organisation: organisation }
 
@@ -28,12 +28,12 @@ RSpec.describe 'Representatives', :js, :visual, type: :feature do
 
   scenario 'having added a representative' do
     expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
-    page.percy_snapshot page, name: 'Having added a representative'
+    page.percy_snapshot page, name: 'Having added a champion'
   end
 
   scenario 'A dashboard after launching an assessment with a rep' do
     click_link 'Confirm'
-    expect(page).to have_content 'Here you can see how your representatives are getting on with completing the Self Assessment.'
+    expect(page).to have_content 'Here you can see how your champions are getting on with completing the Self Assessment.'
     page.percy_snapshot page, name: 'A dashboard after launching an assessment with a rep'
   end
 end

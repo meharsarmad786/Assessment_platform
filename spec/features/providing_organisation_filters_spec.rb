@@ -1,204 +1,205 @@
-require 'rails_helper'
+# can be edited for schools
+# require 'rails_helper'
 
-RSpec.describe 'Providing organisation filters', type: :feature, js: true do
-  let(:user) { FactoryBot.create :user, :confirmed }
-  let!(:section) { FactoryBot.create(:section, :business_representative, :with_questions, number: 1) }
-  let!(:section_2) { FactoryBot.create(:section, :business_representative, :with_questions, number: 2) }
-  let!(:organisation) { FactoryBot.create :organisation, owner: user }
-  let!(:assessment) { FactoryBot.create :assessment, :setting_up, organisation: organisation }
-  let!(:country) { create :country }
+# RSpec.describe 'Providing organisation filters', type: :feature, js: true do
+#   let(:user) { FactoryBot.create :user, :confirmed }
+#   let!(:section) { FactoryBot.create(:section, :business_representative, :with_questions, number: 1) }
+#   let!(:section_2) { FactoryBot.create(:section, :business_representative, :with_questions, number: 2) }
+#   let!(:organisation) { FactoryBot.create :organisation, owner: user }
+#   let!(:assessment) { FactoryBot.create :assessment, :setting_up, organisation: organisation }
+#   let!(:country) { create :country }
 
-  let(:organisation_name) { FFaker::Company.name }
-  let(:industry) { Industry.names.sample }
-  let(:gender_pay_gap) { 0 }
-  let(:reason_for_signup) { FFaker::Company.catch_phrase }
-  before do
-    sign_in_and_otp user
-    visit edit_assessment_path(assessment)
-  end
+#   let(:organisation_name) { FFaker::Company.name }
+#   let(:industry) { Industry.names.sample }
+#   let(:gender_pay_gap) { 0 }
+#   let(:reason_for_signup) { FFaker::Company.catch_phrase }
+#   before do
+#     sign_in_and_otp user
+#     visit edit_assessment_path(assessment)
+#   end
 
-  def add_two_locations
-    within '.dynamic-fields-container:nth-of-type(1)' do
-      fill_in placeholder: 'e.g. London', with: 'The Big Smoke'
-      select country.name
-    end
-    click_link 'Add'
-    within '.dynamic-fields-container:nth-of-type(2)' do
-      fill_in placeholder: 'e.g. London', currently_with: '', with: 'The Big Apple'
-      select country.name
-    end
-  end
+#   def add_two_locations
+#     within '.dynamic-fields-container:nth-of-type(1)' do
+#       fill_in placeholder: 'e.g. London', with: 'The Big Smoke'
+#       select country.name
+#     end
+#     click_link 'Add'
+#     within '.dynamic-fields-container:nth-of-type(2)' do
+#       fill_in placeholder: 'e.g. London', currently_with: '', with: 'The Big Apple'
+#       select country.name
+#     end
+#   end
 
-  context 'when entering information about locations' do
-    before do
-      page.find('#test-has_locations').click
-      click_button 'Continue'
-    end
+#   context 'when entering information about locations' do
+#     before do
+#       page.find('#test-has_locations').click
+#       click_button 'Continue'
+#     end
 
-    it 'I can provide multiple locations' do
-      expect(page).to have_content "First let's add the different branches or office locations that you'd like to be able to view separately in your results."
-      add_two_locations
-      click_button 'Continue'
-      page.find('#test-representatives-no').click
-      click_button 'Final check'
-      expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
-      expect(page).to have_content 'The Big Smoke'
-      expect(page).to have_content 'The Big Apple'
-    end
+#     it 'I can provide multiple locations' do
+#       expect(page).to have_content "First let's add the different branches or office locations that you'd like to be able to view separately in your results."
+#       add_two_locations
+#       click_button 'Continue'
+#       page.find('#test-representatives-no').click
+#       click_button 'Final check'
+#       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
+#       expect(page).to have_content 'The Big Smoke'
+#       expect(page).to have_content 'The Big Apple'
+#     end
 
-    it 'I cannot provide multiple locations with the same name' do
-      expect(page).to have_content "First let's add the different branches or office locations that you'd like to be able to view separately in your results."
-      within '.dynamic-fields-container:nth-of-type(1)' do
-        fill_in placeholder: 'e.g. London', with: 'The Big Smoke'
-        select country.name
-      end
-      click_link 'Add'
-      within '.dynamic-fields-container:nth-of-type(2)' do
-        fill_in placeholder: 'e.g. London', currently_with: '', with: 'The Big Smoke'
-        select country.name
-      end
-      click_button 'Continue'
-      expect(page).to have_text("You've provided multiple locations with the same name.")
-      first("input[placeholder='e.g. London']").fill_in with: 'The Big Apple'
-      click_button 'Continue'
-      page.find('#test-representatives-no').click
-      click_button 'Final check'
-      expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
-      expect(page).to have_text('The Big Smoke').once
-    end
+#     it 'I cannot provide multiple locations with the same name' do
+#       expect(page).to have_content "First let's add the different branches or office locations that you'd like to be able to view separately in your results."
+#       within '.dynamic-fields-container:nth-of-type(1)' do
+#         fill_in placeholder: 'e.g. London', with: 'The Big Smoke'
+#         select country.name
+#       end
+#       click_link 'Add'
+#       within '.dynamic-fields-container:nth-of-type(2)' do
+#         fill_in placeholder: 'e.g. London', currently_with: '', with: 'The Big Smoke'
+#         select country.name
+#       end
+#       click_button 'Continue'
+#       expect(page).to have_text("You've provided multiple locations with the same name.")
+#       first("input[placeholder='e.g. London']").fill_in with: 'The Big Apple'
+#       click_button 'Continue'
+#       page.find('#test-representatives-no').click
+#       click_button 'Final check'
+#       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
+#       expect(page).to have_text('The Big Smoke').once
+#     end
 
-    it 'I can edit a location' do
-      fill_in placeholder: 'e.g. London', with: 'The Big Smoke'
-      select country.name
-      click_button 'Continue'
-      page.find('#test-representatives-no').click
-      click_button 'Final check'
-      expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
-      expect(page).to have_content 'The Big Smoke'
-      click_link 'Edit'
-      fill_in placeholder: 'e.g. London', with: 'The Big Apple'
-      click_button 'Continue'
-      page.find('#test-representatives-no').click
-      click_button 'Final check'
-      expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
-      expect(page).to have_content 'The Big Apple'
-    end
+#     it 'I can edit a location' do
+#       fill_in placeholder: 'e.g. London', with: 'The Big Smoke'
+#       select country.name
+#       click_button 'Continue'
+#       page.find('#test-representatives-no').click
+#       click_button 'Final check'
+#       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
+#       expect(page).to have_content 'The Big Smoke'
+#       click_link 'Edit'
+#       fill_in placeholder: 'e.g. London', with: 'The Big Apple'
+#       click_button 'Continue'
+#       page.find('#test-representatives-no').click
+#       click_button 'Final check'
+#       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
+#       expect(page).to have_content 'The Big Apple'
+#     end
 
-    it "I am told if I don't provide any locations" do
-      expect(page).to have_content "First let's add the different branches or office locations that you'd like to be able to view separately in your results."
-      click_button 'Continue'
-      expect(page).to have_content "You wanted to view the results by office location, but you haven't added any locations here."
-      expect(page).to have_content "First let's add the different branches or office locations that you'd like to be able to view separately in your results."
-    end
+#     it "I am told if I don't provide any locations" do
+#       expect(page).to have_content "First let's add the different branches or office locations that you'd like to be able to view separately in your results."
+#       click_button 'Continue'
+#       expect(page).to have_content "You wanted to view the results by office location, but you haven't added any locations here."
+#       expect(page).to have_content "First let's add the different branches or office locations that you'd like to be able to view separately in your results."
+#     end
 
-    it 'I can delete a location' do
-      add_two_locations
-      click_button 'Continue'
-      page.find('#test-representatives-no').click
-      click_button 'Final check'
-      expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
-      expect(page).to have_content 'The Big Smoke'
-      click_link 'Edit'
-      first(:link, 'Delete').click
-      click_button 'Continue'
-      page.find('#test-representatives-no').click
-      click_button 'Final check'
-      expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
-      expect(page).to_not have_content 'The Big Smoke'
-      expect(page).to have_content 'The Big Apple'
-    end
-  end
+#     it 'I can delete a location' do
+#       add_two_locations
+#       click_button 'Continue'
+#       page.find('#test-representatives-no').click
+#       click_button 'Final check'
+#       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
+#       expect(page).to have_content 'The Big Smoke'
+#       click_link 'Edit'
+#       first(:link, 'Delete').click
+#       click_button 'Continue'
+#       page.find('#test-representatives-no').click
+#       click_button 'Final check'
+#       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
+#       expect(page).to_not have_content 'The Big Smoke'
+#       expect(page).to have_content 'The Big Apple'
+#     end
+#   end
 
-  context 'when entering information about departments' do
-    before do
-      page.find('#test-has_departments').click
-      click_button 'Continue'
-    end
+#   context 'when entering information about departments' do
+#     before do
+#       page.find('#test-has_departments').click
+#       click_button 'Continue'
+#     end
 
-    it 'I can provide multiple departments' do
-      expect(page).to have_content "First let's add the different departments that you'd like to be able to view separately in your results."
-      fill_in placeholder: 'e.g. Marketing', with: 'Finance'
-      click_link 'Add'
-      fill_in placeholder: 'e.g. Marketing', currently_with: '', with: 'Sales'
-      click_button 'Continue'
-      expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
-      expect(page).to have_content 'Finance'
-      expect(page).to have_content 'Sales'
-    end
+#     it 'I can provide multiple departments' do
+#       expect(page).to have_content "First let's add the different departments that you'd like to be able to view separately in your results."
+#       fill_in placeholder: 'e.g. Marketing', with: 'Finance'
+#       click_link 'Add'
+#       fill_in placeholder: 'e.g. Marketing', currently_with: '', with: 'Sales'
+#       click_button 'Continue'
+#       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
+#       expect(page).to have_content 'Finance'
+#       expect(page).to have_content 'Sales'
+#     end
 
-    it 'I cannot provide multiple departments with the same name' do
-      expect(page).to have_content "First let's add the different departments that you'd like to be able to view separately in your results."
-      fill_in placeholder: 'e.g. Marketing', with: 'Finance'
-      click_link 'Add'
-      fill_in placeholder: 'e.g. Marketing', currently_with: '', with: 'Finance'
-      click_button 'Continue'
-      expect(page).to have_text("You've provided multiple departments with the same name.")
-      first("input[placeholder='e.g. Marketing']").fill_in with: 'Sales'
-      click_button 'Continue'
-      expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
-      expect(page).to have_text('Finance').once
-      expect(page).to have_text('Sales').once
-    end
+#     it 'I cannot provide multiple departments with the same name' do
+#       expect(page).to have_content "First let's add the different departments that you'd like to be able to view separately in your results."
+#       fill_in placeholder: 'e.g. Marketing', with: 'Finance'
+#       click_link 'Add'
+#       fill_in placeholder: 'e.g. Marketing', currently_with: '', with: 'Finance'
+#       click_button 'Continue'
+#       expect(page).to have_text("You've provided multiple departments with the same name.")
+#       first("input[placeholder='e.g. Marketing']").fill_in with: 'Sales'
+#       click_button 'Continue'
+#       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
+#       expect(page).to have_text('Finance').once
+#       expect(page).to have_text('Sales').once
+#     end
 
-    it 'I can edit a department name' do
-      fill_in placeholder: 'e.g. Marketing', with: 'Finance'
-      click_button 'Continue'
-      expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
-      expect(page).to have_content 'Finance'
-      click_link 'Edit'
-      fill_in placeholder: 'e.g. Marketing', with: 'Sales'
-      click_button 'Continue'
-      expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
-      expect(page).to have_content 'Sales'
-    end
+#     it 'I can edit a department name' do
+#       fill_in placeholder: 'e.g. Marketing', with: 'Finance'
+#       click_button 'Continue'
+#       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
+#       expect(page).to have_content 'Finance'
+#       click_link 'Edit'
+#       fill_in placeholder: 'e.g. Marketing', with: 'Sales'
+#       click_button 'Continue'
+#       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
+#       expect(page).to have_content 'Sales'
+#     end
 
-    it "I am told if I don't provide any departments" do
-      expect(page).to have_content "First let's add the different departments that you'd like to be able to view separately in your results."
-      click_button 'Continue'
-      expect(page).to have_content "You wanted to view the results by department, but you haven't added any departments here."
-      expect(page).to have_content "First let's add the different departments that you'd like to be able to view separately in your results."
-    end
+#     it "I am told if I don't provide any departments" do
+#       expect(page).to have_content "First let's add the different departments that you'd like to be able to view separately in your results."
+#       click_button 'Continue'
+#       expect(page).to have_content "You wanted to view the results by department, but you haven't added any departments here."
+#       expect(page).to have_content "First let's add the different departments that you'd like to be able to view separately in your results."
+#     end
 
-    it 'I can delete a department' do
-      fill_in placeholder: 'e.g. Marketing', with: 'Finance'
-      click_link 'Add'
-      fill_in placeholder: 'e.g. Marketing', currently_with: '', with: 'Sales'
-      click_button 'Continue'
-      expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
-      expect(page).to have_content 'Finance'
-      expect(page).to have_content 'Sales'
-      click_link 'Edit'
-      first(:link, 'Delete').click
-      click_button 'Continue'
-      expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
-      expect(page).to_not have_content 'Finance'
-      expect(page).to have_content 'Sales'
-    end
-  end
+#     it 'I can delete a department' do
+#       fill_in placeholder: 'e.g. Marketing', with: 'Finance'
+#       click_link 'Add'
+#       fill_in placeholder: 'e.g. Marketing', currently_with: '', with: 'Sales'
+#       click_button 'Continue'
+#       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
+#       expect(page).to have_content 'Finance'
+#       expect(page).to have_content 'Sales'
+#       click_link 'Edit'
+#       first(:link, 'Delete').click
+#       click_button 'Continue'
+#       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
+#       expect(page).to_not have_content 'Finance'
+#       expect(page).to have_content 'Sales'
+#     end
+#   end
 
-  context 'when entering information about both locations and departments' do
-    before do
-      page.find('#test-has_locations').click
-      page.find('#test-has_departments').click
-      click_button 'Continue'
-    end
+#   context 'when entering information about both locations and departments' do
+#     before do
+#       page.find('#test-has_locations').click
+#       page.find('#test-has_departments').click
+#       click_button 'Continue'
+#     end
 
-    it 'I can provide multiple locations and then multiple departments' do
-      expect(page).to have_content "First let's add the different branches or office locations that you'd like to be able to view separately in your results."
-      add_two_locations
-      click_button 'Continue'
-      expect(page).to have_content "First let's add the different departments that you'd like to be able to view separately in your results."
-      fill_in placeholder: 'e.g. Marketing', with: 'Finance'
-      click_link 'Add'
-      fill_in placeholder: 'e.g. Marketing', currently_with: '', with: 'Sales'
-      click_button 'Continue'
-      page.find('#test-representatives-no').click
-      click_button 'Final check'
-      expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
-      expect(page).to have_content 'The Big Smoke'
-      expect(page).to have_content 'The Big Apple'
-      expect(page).to have_content 'Finance'
-      expect(page).to have_content 'Sales'
-    end
-  end
-end
+#     it 'I can provide multiple locations and then multiple departments' do
+#       expect(page).to have_content "First let's add the different branches or office locations that you'd like to be able to view separately in your results."
+#       add_two_locations
+#       click_button 'Continue'
+#       expect(page).to have_content "First let's add the different departments that you'd like to be able to view separately in your results."
+#       fill_in placeholder: 'e.g. Marketing', with: 'Finance'
+#       click_link 'Add'
+#       fill_in placeholder: 'e.g. Marketing', currently_with: '', with: 'Sales'
+#       click_button 'Continue'
+#       page.find('#test-representatives-no').click
+#       click_button 'Final check'
+#       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
+#       expect(page).to have_content 'The Big Smoke'
+#       expect(page).to have_content 'The Big Apple'
+#       expect(page).to have_content 'Finance'
+#       expect(page).to have_content 'Sales'
+#     end
+#   end
+# end
