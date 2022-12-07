@@ -31,7 +31,7 @@ class MembershipsController < ApplicationController
     num_of_schools = params[:num_of_schools]
 
     if is_not_integer?(respondents_string)
-      flash[:alert] = "The number of #{respondent_type} must be a whole number."
+      flash[:alert] = "The number of staff must be a whole number."
       redirect_to new_membership_path
       return
     end
@@ -58,7 +58,7 @@ class MembershipsController < ApplicationController
 
     respondents = respondents_string.to_i
     if respondents < 1
-      flash[:alert] = "The number of #{respondent_type} must be 1 or greater."
+      flash[:alert] = "The number of staff must be 1 or greater."
       redirect_to renew_membership_path
       return
     end

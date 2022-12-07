@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.describe OrganisationsController do
   let(:user) { FactoryBot.create :user, :confirmed }
-  let!(:organisation) { FactoryBot.create :organisation }
+  let!(:organisation) { FactoryBot.create :organisation, :school }
   let!(:assessment) { FactoryBot.create :assessment, :self_assessment_launched, organisation: organisation }
   let!(:self_assessment) { FactoryBot.create :self_assessment, user: user }
   let(:reason_for_signup) { FFaker::Company.catch_phrase }
