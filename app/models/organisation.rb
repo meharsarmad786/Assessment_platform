@@ -64,15 +64,10 @@ class Organisation < ApplicationRecord
   end
 
   def about_information_complete?
-    case organisation_type
-    when 'business'
-      [industry, reason_for_signup].all?(&:present?)
-    when 'school'
-      [
-        urn, educational_setting_type, website, cluster_chain_or_mat,
-        student_body_makeup, reason_for_signup, represented_organisation
-      ].all?(&:present?) && !!owner_is_senior
-    end
+    [
+      urn, educational_setting_type, website, cluster_chain_or_mat,
+      student_body_makeup, reason_for_signup, represented_organisation
+    ].all?(&:present?) && !!owner_is_senior
   end
 
   # Returns the permitted domains as an array of strings, stripped of whitespace.

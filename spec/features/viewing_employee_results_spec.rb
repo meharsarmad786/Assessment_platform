@@ -8,7 +8,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
   # The assessment we'll be tying stuff to
   let(:assessment) { answer.submission.assessment }
   # We'll move the assessment so it's owned by this org
-  let(:organisation) { create(:organisation, :complete_with_info) }
+  let(:organisation) { create(:organisation, :school, :complete_with_info) }
   let(:user) { organisation.owner }
 
   before do
@@ -148,39 +148,6 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
       before do
         close_assessment!
-      end
-
-      context 'if the organisation is a business' do
-        # These live in our test Dato project.
-        let(:resource_title) { 'TEST Dashboard - Business resource' }
-        let(:resource_id) { '6402214' }
-        let(:why_important) { 'This is some text to explain why this is important' }
-
-        before do
-          employee_answer.question.update(resource_one: resource_id)
-          employee_answer.question.update(why_important: why_important)
-          visit "/assessments/#{assessment.id}/employee_results"
-        end
-
-        it 'can view recommended resources for a question', js: true do
-          expect(page).to have_content 'Your employees are finished'
-          find("#expand-section-#{section_number}-question-scores").click
-          el = find("#expand-#{employee_answer.question.id}")
-          page.scroll_to(el, :center)
-          el.click
-          expect(page).to have_content resource_title
-        end
-
-        it 'can view Why this is important text block', js: true do
-          resize_to 1920, 1200 do
-            expect(page).to have_content 'Your employees are finished'
-            find("#expand-section-#{section_number}-question-scores").click
-            el = find("#expand-#{employee_answer.question.id}")
-            page.scroll_to(el, :center)
-            el.click
-            expect(page).to have_content why_important
-          end
-        end
       end
 
       context 'if the organisation is a school', js: true do
