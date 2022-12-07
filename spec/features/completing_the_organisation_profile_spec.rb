@@ -8,7 +8,7 @@ RSpec.describe 'Completing the organisation profile', type: :feature do
 
   context 'signed in as a business owner' do
     let(:assessment) { create :assessment, :self_assessment_launched }
-    let(:organisation) { assessment.organisation }
+    let(:organisation) { assessment.organisation, :school }
     let(:industry) { Industry.names.sample }
 
     before do

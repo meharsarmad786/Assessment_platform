@@ -5,23 +5,14 @@ RSpec.describe 'Signup', type: :feature do
   let(:password) { FFaker::Internet.password(15) }
   let(:organisation_name) { FFaker::Company.name }
 
-  let!(:employee_business_survey) { FactoryBot.create(:survey, :business, :employee) }
   let!(:employee_school_survey) { FactoryBot.create(:survey, :school, :employee) }
-  let!(:rep_business_survey) { FactoryBot.create(:survey, :business, :representative) }
   let!(:rep_school_survey) { FactoryBot.create(:survey, :school, :representative) }
-  let!(:employee_business_active_survey) { ActiveSurvey.create(survey: employee_business_survey, organisation_type: employee_business_survey.organisation_type, respondent_type: employee_business_survey.respondent_type) }
   let!(:employee_school_active_survey) { ActiveSurvey.create(survey: employee_school_survey, organisation_type: employee_school_survey.organisation_type, respondent_type: employee_school_survey.respondent_type) }
-  let!(:rep_business_active_survey) { ActiveSurvey.create(survey: rep_business_survey, organisation_type: rep_business_survey.organisation_type, respondent_type: rep_business_survey.respondent_type) }
   let!(:rep_school_active_survey) { ActiveSurvey.create(survey: rep_school_survey, organisation_type: rep_school_survey.organisation_type, respondent_type: rep_school_survey.respondent_type) }
 
   let(:mock_stripe_checkout) do
     Assessment.last.transition_to! :setting_up
     visit success_payments_path
-  end
-
-  before do
-    create :survey, :employee, :business
-    create :survey, :representative, :business
   end
 
   it 'I cannot directly visit the sign up page' do
@@ -33,7 +24,7 @@ RSpec.describe 'Signup', type: :feature do
   it "doesn't let me use a weak password" do
     weedy_password = 'thegec'
 
-    visit '/users/sign_up?num_of_respondents=10&organisation_type=business'
+    visit '/users/sign_up?num_of_respondents=10&organisation_type=school'
     fill_in 'organisation_name', with: organisation_name
     fill_in 'user_email', with: email
     fill_in 'user_password', with: weedy_password
