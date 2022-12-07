@@ -8,7 +8,10 @@ RSpec.describe 'When managing users', type: :feature, js: true do
   let!(:location) { FactoryBot.create :location, :with_representative, assessment: assessment }
   let!(:representative) { location.representative }
 
-  before { admin_sign_in_and_otp admin }
+  before do
+    organisation.update!(organisation_type: 'school')
+    admin_sign_in_and_otp admin
+  end
 
   context 'when visiting the organisation index' do
     it 'displays the organisation details' do
@@ -18,7 +21,7 @@ RSpec.describe 'When managing users', type: :feature, js: true do
 
       expect(first_table_row).to have_text(organisation.name)
       expect(first_table_row).to have_text(organisation.owner.email)
-      expect(first_table_row).to have_text('Business')
+      expect(first_table_row).to have_text('School')
       expect(first_table_row).to have_text('1')
     end
 
