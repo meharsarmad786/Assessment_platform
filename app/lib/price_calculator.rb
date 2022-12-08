@@ -5,7 +5,7 @@ module PriceCalculator
   NON_MAINTAINED_SCHOOL_COST = 900 * 100 # Default school cost
 
   # This method returns the cost for a GEC membership.
-  # Takes an integer for the number_of_employees at the organisation.
+  # Takes an integer for the number_of_staff at the organisation.
   def self.school_cost(number_of_trusts, school_type)
     if school_type == 'multi_academy_trust'
       SCHOOL_COST * number_of_trusts
