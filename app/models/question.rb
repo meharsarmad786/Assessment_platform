@@ -7,7 +7,7 @@ class Question < ApplicationRecord
   has_many :child_questions, class_name: 'Question', foreign_key: 'parent_question_id', dependent: :destroy
   has_many :recommendations, dependent: :destroy
   belongs_to :old_question, class_name: 'Question', optional: true
-  has_many :new_questions, class_name: 'Question', foreign_key: 'old_question_id', dependent: :destroy
+  has_many :new_questions, class_name: 'Question', foreign_key: 'old_question_id', dependent: :nullify
 
   enum response_type: { likert: 0, progress: 1, tick: 2, likert_na: 3 }
   has_rich_text :why_important
