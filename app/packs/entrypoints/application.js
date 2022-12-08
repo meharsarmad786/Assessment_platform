@@ -52,4 +52,3 @@ require("@rails/actiontext")
 // const imagePath = (name) => images(name, true)
 
 import 'controllers'
-import 'donut'
