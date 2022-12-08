@@ -8,5 +8,5 @@ class Answer < ApplicationRecord
   belongs_to :answer_value, polymorphic: true, dependent: :destroy, optional: true
 
   delegate :chosen_option, to: :answer_value
-  
+
 end
