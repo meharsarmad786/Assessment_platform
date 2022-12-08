@@ -10,7 +10,7 @@
   = yield
 
 - content_for :stylesheets do
-  = stylesheet_packs_with_chunks_tag 'admin', 'data-turbolinks-track': 'reload'
+  = stylesheet_pack_tag 'admin', 'data-turbolinks-track': 'reload'
   = stylesheet_link_tag 'admin'
 
 = render template: "layouts/application"
