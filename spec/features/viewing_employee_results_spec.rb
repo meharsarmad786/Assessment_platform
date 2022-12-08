@@ -38,7 +38,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
     it 'trying to view the results redirects with a nice flash message' do
       visit "/assessments/#{assessment.id}/employee_results"
       expect(page).to have_content 'You cannot view the assessment results. No employees have responded yet.'
-      expect(page).to have_content 'You have launched your employee assessments'
+      expect(page).to have_content 'You have launched your staff assessments'
     end
   end
 
@@ -74,13 +74,13 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
     it 'closing the assessment displays the "Assessment Processing" widget' do
       click_link 'Close Assessment'
-      expect(page).to have_content 'Your employee assessment is being processed.'
+      expect(page).to have_content 'Your staff assessment is being processed.'
     end
 
     it 'the results page has the section and question titles', js: true do
       close_assessment!
+      expect(page).to have_content 'Here are your Staff results'
       click_link 'View full employee results'
-      expect(page).to have_content 'Here are your Employee results'
       find("#expand-section-#{employee_answer.question.section.number}-question-scores").click
       find("#expand-section-#{employee_answer2.question.section.number}-question-scores").click
 
@@ -120,8 +120,8 @@ RSpec.describe 'Viewing employee results', type: :feature do
       end
 
       it 'the dashboard shows the employee results summary widget' do
-        expect(page).to have_content 'Here are your Employee results'
-        expect(page).to have_content 'Your Employee Assessment results are ready to view.'
+        expect(page).to have_content 'Here are your Staff results'
+        expect(page).to have_content 'Your Staff Assessment results are ready to view.'
       end
 
       it 'the dashboard colour bars match the results page', js: true do
@@ -209,7 +209,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
         context 'for a question without resources' do
           before do
             visit "/assessments/#{assessment.id}/employee_results"
-            expect(page).to have_content 'Your employees are finished'
+            expect(page).to have_content 'Your staff are finished'
             find("#expand-section-#{section_number}-question-scores").click
             el = find("#expand-#{employee_answer.question.id}")
             page.scroll_to(el, :center)
@@ -244,7 +244,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
           end
 
           it 'can only view the recommendations not the resources', js: true do
-            expect(page).to have_content 'Your employees are finished'
+            expect(page).to have_content 'Your staff are finished'
             find("#expand-section-#{section_number}-question-scores").click
 
             el = find("#expand-#{employee_answer.question.id}")
@@ -880,7 +880,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
         # should be 3 happy LGBQ+s and 4 unhappy Heterosexuals! expect LGBQ+ to not be hidden
         expect(page).not_to have_css('.test-top-3-label', text: 'LGBQ+')
         expect(page).not_to have_css('.test-bottom-3-label', text: 'Heterosexual')
-        expect(page).to have_text('Demographic groups representing fewer than 6 employees cannot be displayed, as to protect their anonymity.')
+        expect(page).to have_text('Demographic groups representing fewer than 6 staff cannot be displayed, as to protect their anonymity.')
       end
     end
   end
