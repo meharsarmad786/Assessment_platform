@@ -5,6 +5,8 @@ RSpec.describe Utilities::RemoveBusinessData do
 
   let!(:business_org) { FactoryBot.create :organisation }
   let!(:educational_org) { FactoryBot.create :organisation, :school }
+  let!(:education_assessment) { FactoryBot.create :assessment, organisation: educational_org }
+  let!(:business_assessment) { FactoryBot.create :assessment, organisation: business_org }
 
   it 'removes business owners and keeps education owners' do
     business_owner = business_org.owner
@@ -24,10 +26,8 @@ RSpec.describe Utilities::RemoveBusinessData do
   end
 
   context 'with representatives' do
-    let!(:business_assessment) { FactoryBot.create :assessment, organisation: business_org }
     let!(:business_location) { FactoryBot.create :location, :with_representative, assessment: business_assessment }
 
-    let!(:education_assessment) { FactoryBot.create :assessment, organisation: educational_org }
     let!(:education_location) { FactoryBot.create :location, :with_representative, assessment: education_assessment }
 
     it 'keeps educational representatives and locations' do
@@ -135,49 +135,51 @@ RSpec.describe Utilities::RemoveBusinessData do
 
   context 'with surveys, sections, questions and answers' do
     let(:business_survey_employee) { FactoryBot.create :survey, :employee, organisation_type: 'business' }
-    let!(:business_section_with_answers) { FactoryBot.create :section, :with_answered_questions, survey: business_survey_employee }
+    let!(:business_section) { FactoryBot.create :section, survey: business_survey_employee }
 
     let(:edu_survey_employee) { FactoryBot.create :survey, :employee, organisation_type: 'school' }
-    let!(:edu_section_with_answers) { FactoryBot.create :section, :with_answered_questions, survey: edu_survey_employee }
+    let!(:edu_section) { FactoryBot.create :section, survey: edu_survey_employee }
 
-    it 'keeps educational surveys, sections, questions and their answers' do
-      question_ids = edu_section_with_answers.questions.pluck(:id)
-      answer_ids = question_ids.map do |question_id|
-        Question.find(question_id).answers.pluck(:id)
-      end.flatten
+    let!(:education_answer) { create(:answer, :likert) }
+    let!(:business_answer) { create(:answer, :likert) }
 
-      answer_ids.each do |answer_id|
-        expect(Answer.find(answer_id)).to be_present
-      end
+    before do
+      # Make sure that the answer questions are linked to the correct sections
+      business_answer.question.update!(section: business_section)
+      education_answer.question.update!(section: edu_section)
 
-      service_removes_business_data
+      # Make sure that the answer submissions are part of the right
+      # assessments
+      business_answer.submission.update!(assessment: business_assessment)
+      education_answer.submission.update!(assessment: education_assessment)
 
-      expect(edu_survey_employee.reload).to be_present
-      expect(edu_section_with_answers.reload).to be_present
+      # Make sure the assessments are using the surveys we created
+      business_assessment.update!(employee_survey: business_survey_employee)
+      education_assessment.update!(employee_survey: edu_survey_employee)
 
-      question_ids.each do |question_id|
-        expect(Question.find(question_id)).to be_present
-      end
+      # Make sure that the employees that answered the questions are part of
+      # the right organisations
+      business_answer.submission.result.employee.update!(organisation: business_org)
+      education_answer.submission.result.employee.update!(organisation: educational_org)
     end
 
-    it 'removes business surveys, sections and questions with answers' do
-      question_ids = business_section_with_answers.questions.pluck(:id)
-      answer_ids = question_ids.map do |question_id|
-        Question.find(question_id).answers.pluck(:id)
-      end.flatten
-
+    it 'Removes business stuff, keeps education stuff' do
       service_removes_business_data
 
-      expect(Survey.exists?(business_survey_employee.id)).to eq false
-      expect(Section.exists?(business_section_with_answers.id)).to eq false
+      expect(Survey.exists?(id: business_survey_employee.id)).to be false
+      expect(Section.exists?(id: business_section.id)).to be false
 
-      question_ids.each do |question_id|
-        expect(Question.exists?(question_id)).to eq false
-      end
+      expect(edu_survey_employee.reload).to be_present
+      expect(edu_section.reload).to be_present
 
-      answer_ids.each do |answer_id|
-        expect(Answer.exists?(answer_id)).to eq false
-      end
+      expect(Assessment.exists?(id: education_assessment)).to be true
+      expect(Assessment.exists?(id: business_assessment)).to be false
+
+      expect(Question.find_by(id: business_answer.question_id)).to be_nil
+      expect(Question.find_by(id: education_answer.question_id)).to be_present
+
+      expect(Answer.find_by(id: business_answer.id)).to be_nil
+      expect(Answer.find_by(id: education_answer.id)).to be_present
     end
   end
 end
