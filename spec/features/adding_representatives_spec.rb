@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.feature 'Adding representatives to an assessment', type: :feature, js: true do
   let(:city) { FFaker::Address.city }
-  let!(:organisation) { FactoryBot.create :organisation, :school, school_type: 'multi_academy_trust'}
+  let!(:organisation) { FactoryBot.create :organisation, :school}
   let(:user) { organisation.owner }
   let!(:assessment) { FactoryBot.create :assessment, :setting_up, organisation: organisation }
   let!(:country) { create :country }
