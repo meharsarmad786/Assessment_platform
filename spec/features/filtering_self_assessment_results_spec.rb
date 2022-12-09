@@ -4,7 +4,7 @@ RSpec.describe 'Filtering self assessment results', type: :feature do
   let!(:answer) { create(:answer, :progress) }
   let(:user) { answer.submission.result.user }
   let!(:assessment) { answer.submission.assessment }
-  let(:organisation) { create :organisation, :complete_with_info }
+  let(:organisation) { create :organisation, :school, :complete_with_info2 }
   let(:question) { answer.question }
   let!(:locations) { FactoryBot.create_list :location, 2, assessment: assessment }
 
@@ -12,7 +12,7 @@ RSpec.describe 'Filtering self assessment results', type: :feature do
     # Give the user a name so we can spot them in the results
     user.update!(name: FFaker::Name.name)
 
-    assessment.update!(organisation: organisation)
+    assessment.update!( organisation: organisation)
     # Make sure assessment is for the survey that has been answered
     assessment.representative_survey = answer.question.section.survey
     # The user must be the organisation owner.
