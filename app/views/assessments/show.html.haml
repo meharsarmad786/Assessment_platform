@@ -24,7 +24,7 @@
   - if @show_representatives
     #test-representatives.bg-white.rounded-sm.p-2.text-left.md:p-4.lg:px-6.mb-4.md:mb-6.lg:mb-8.shadow-emboss
       .flex.justify-between
-        %h2.text-base.md:text-lg.font-semibold.mb-4 Representatives
+        %h2.text-base.md:text-lg.font-semibold.mb-4 Champions
         %div
           = link_to "Edit", new_assessment_representative_path(@assessment), class: "rounded inline-block bg-black text-white py-1 px-2 text-xs font-semibold"
       - if @locations.any?
@@ -44,7 +44,7 @@
                   %td.py-2.px-1= l.temp_representative_email
                   %td.py-2.pl-1= l.name
       - else
-        .text-sm.font-semibold.pb-1.mb-2 You haven't added any representatives
+        .text-sm.font-semibold.pb-1.mb-2 You haven't added any #{ @organisation.school? ? 'Champion' : 'Representative' }
 
 
   .bg-white.rounded-sm.p-2.text-left.md:p-4.lg:px-6.mb-4.md:mb-6.lg:mb-8.shadow-emboss
