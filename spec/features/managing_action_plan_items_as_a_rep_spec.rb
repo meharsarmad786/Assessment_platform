@@ -137,7 +137,7 @@ RSpec.feature 'When managing action plan items as a rep', type: :feature, js: tr
       expect(page).to have_button('Added to plan', disabled: true)
 
       visit "/assessments/#{assessment.id}/employee_results"
-      expect(page).to have_content 'Your employees are finished.'
+      expect(page).to have_content 'Your staff are finished.'
       find("#expand-section-#{employee_answer.question.section.number}-question-scores")
         .scroll_to(:center)
         .click
