@@ -8,20 +8,13 @@ class MembershipsController < ApplicationController
     # back to the start. They have to choose what type of organisation they want
     # to sign up for!
     redirect_to root_path and return unless @organisation_type.present?
-
-    unless @organisation_type == 'school'
-      flash[:alert] = 'Invalid organisation type'
-      redirect_back fallback_location: root_url
-      return
-    end
-
-    render 'new_school'
+    render 'new'
   end
 
   def renew
     @organisation = Organisation.find_by(id: params[:organisation_id])
 
-    render 'renew_school'
+    render 'renew'
   end
 
   def create

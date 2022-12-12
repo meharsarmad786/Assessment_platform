@@ -10,7 +10,7 @@ class OrganisationsController < ApplicationController
   def edit
     @countries = Country.all
     @educational_setting_types = EducationalSettingType.names
-    render "organisations/school/edit"
+    render 'organisations/edit'
   end
 
   # Simultaneously updates the organisation with its 'about' information, and
@@ -25,7 +25,7 @@ class OrganisationsController < ApplicationController
       flash.now[:alert] = 'Please complete all the fields'
       # We need these in order to show the :edit template.
       @educational_setting_types = EducationalSettingType.names
-      render "organisations/school/edit"
+      render 'organisations/edit'
     end
   end
 
