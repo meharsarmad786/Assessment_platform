@@ -148,6 +148,15 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
       before do
         close_assessment!
+        employee_answer.question.section.survey.update(organisation_type: :school)
+        employee_answer.submission.assessment.organisation.update(
+          organisation_type: :school,
+          urn: '1234',
+          educational_setting_type: EducationalSettingType.names.sample,
+          website: FFaker::Internet.http_url,
+          cluster_chain_or_mat: 'no',
+          student_body_makeup: :mixed_sex
+        )
       end
 
       context 'if the organisation is a school', js: true do
@@ -158,16 +167,6 @@ RSpec.describe 'Viewing employee results', type: :feature do
         before do
           employee_answer.question.update(resource_one: resource_id)
           employee_answer.question.update(why_important: why_important)
-          employee_answer.question.section.survey.update(organisation_type: :school)
-          employee_answer.submission.assessment.organisation.update(
-            organisation_type: :school,
-            urn: '1234',
-            educational_setting_type: EducationalSettingType.names.sample,
-            website: FFaker::Internet.http_url,
-            cluster_chain_or_mat: 'no',
-            student_body_makeup: :mixed_sex
-          )
-
           employee_answer.question.update(resource_one: resource_id)
           visit "/assessments/#{assessment.id}/employee_results"
         end
@@ -206,17 +205,6 @@ RSpec.describe 'Viewing employee results', type: :feature do
       end
 
       context 'if the organisation is a school', js: true do
-        before do
-          employee_answer.question.section.survey.update(organisation_type: :school)
-          employee_answer.submission.assessment.organisation.update(
-            organisation_type: :school,
-            urn: '1234',
-            educational_setting_type: EducationalSettingType.names.sample,
-            website: FFaker::Internet.http_url,
-            cluster_chain_or_mat: 'no',
-            student_body_makeup: :mixed_sex
-          )
-        end
 
         context 'for a question without resources' do
           before do

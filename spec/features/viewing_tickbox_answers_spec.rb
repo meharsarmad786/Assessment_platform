@@ -60,8 +60,8 @@ RSpec.describe 'Viewing tickbox answers', js: true do
     end
 
     it 'result section displays that comment' do
-      expect(page).to have_text('Employee comments (1)')
-      find('.text-center', text: 'Employee comments (1)').click
+      expect(page).to have_text('Staff comments (1)')
+      find('.text-center', text: 'Staff comments (1)').click
       expect(page).to have_content('Hello!!')
     end
   end
