@@ -15,11 +15,6 @@ RSpec.describe 'Signup', type: :feature do
     visit success_payments_path
   end
 
-  before do
-    create :survey, :employee, :school
-    create :survey, :representative, :school
-  end
-
   context 'previewing costs', js: true do
     before do
       visit '/'

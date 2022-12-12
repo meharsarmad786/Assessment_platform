@@ -9,4 +9,4 @@
     GEC Membership for education is sponsored by our business side, so you get the full-fat GEC experience for a teeny weeny fee!
 
 .max-w-2xl.mx-auto
-  = render 'school_form', school_url: create_renew_membership_url, assessment: @assessment, organisation_type: @organisation.organisation_type, school_type: @organisation.school_type
+  = render 'form', school_url: memberships_path, assessment: @assessment, organisation_type: @organisation_type, school_type: nil
