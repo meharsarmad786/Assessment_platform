@@ -5,7 +5,7 @@ RSpec.describe 'Surveys', type: :request do
   let(:user) { FactoryBot.create :user }
   # Survey names are specified so Factory Bot does not add some special characters to them,
   # which appear as html codes after rendering and break tests :(
-  let(:survey) { FactoryBot.create :survey, name: 'Simple survey name' }
+  let(:survey) { FactoryBot.create :survey, name: 'Simple survey name', organisation_type: 'school' }
   let(:published_survey) { FactoryBot.create :survey, :published, name: 'Published survey name' }
 
   before do
@@ -29,7 +29,7 @@ RSpec.describe 'Surveys', type: :request do
           survey: {
             name: 'My Survey',
             respondent_type: 'employee',
-            organisation_type: 'business',
+            organisation_type: 'school',
             demographics_version: 'v1'
           }
         }
@@ -42,7 +42,7 @@ RSpec.describe 'Surveys', type: :request do
           survey: {
             name: 'My Survey',
             respondent_type: 'employee',
-            organisation_type: 'business',
+            organisation_type: 'school',
             demographics_version: 'v1'
           },
           commit: 'Save'
@@ -56,7 +56,7 @@ RSpec.describe 'Surveys', type: :request do
           survey: {
             name: 'My Survey',
             respondent_type: 'employee',
-            organisation_type: 'business',
+            organisation_type: 'school',
             demographics_version: 'v1'
           },
           commit: 'Publish'
@@ -71,7 +71,7 @@ RSpec.describe 'Surveys', type: :request do
           survey: {
             name: '',
             respondent_type: 'employee',
-            organisation_type: 'business',
+            organisation_type: 'school',
             demographics_version: 'v1'
           }
         }
@@ -84,7 +84,7 @@ RSpec.describe 'Surveys', type: :request do
             survey: {
               name: 'My Survey',
               respondent_type: 'wrong',
-              organisation_type: 'business',
+              organisation_type: 'school',
               demographics_version: 'v1'
             }
           }
@@ -97,7 +97,7 @@ RSpec.describe 'Surveys', type: :request do
             survey: {
               name: 'My Survey',
               respondent_type: 'employee',
-              organisation_type: 'business',
+              organisation_type: 'school',
               demographics_version: 'wrong'
             }
           }
@@ -128,7 +128,7 @@ RSpec.describe 'Surveys', type: :request do
       end
 
       context 'when a survey is valid' do
-        let!(:section) { create(:section, :tick, :business_employee, number: 1, survey: survey)}
+        let!(:section) { create(:section, :tick, :school_employee, number: 1, survey: survey) }
 
         it 'can publish the survey' do
           patch admins_survey_path(survey), params: {
@@ -178,7 +178,7 @@ RSpec.describe 'Surveys', type: :request do
       get admins_survey_path(survey)
 
       expect(response.body).to include('Your survey currently has no sections.')
-      expect(response.body).to include('Business', 'Employee Assessment', 'Draft')
+      expect(response.body).to include('Education', 'Employee Assessment', 'Draft')
       expect(response.body).to include('Add new section')
     end
   end

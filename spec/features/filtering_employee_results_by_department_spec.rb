@@ -63,7 +63,7 @@ RSpec.describe 'Filtering employee results by department', type: :feature, js: t
 
   it 'works' do
     resize_to 1440, 1500 do
-      expect(page).to have_text 'Your employees are finished'
+      expect(page).to have_text 'Your staff are finished'
 
       # Expecting to see 50/50 for the section
       expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
