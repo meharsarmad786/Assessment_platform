@@ -1,13 +1,14 @@
 require 'rails_helper'
 
-RSpec.describe 'Viewing employee results', type: :feature, js: true do
+RSpec.describe 'Viewing staff results', type: :feature, js: true do
   # Create an answer to a self-assessment so we can progress the assessment
   # through all the stages.
-  let!(:answer) { create :answer, :progress }
+  # TODO: revert back once business code is removed
+  let!(:answer) { create :answer, :progress2 }
   # The assessment we'll be tying stuff to
   let(:assessment) { answer.submission.assessment }
   # We'll move the assessment so it's owned by this org
-  let(:organisation) { create :organisation, :complete_with_info }
+  let(:organisation) { create :organisation, :school, :complete_with_info2 }
   let(:user) { organisation.owner }
 
   # Add some locations for filtering later.
@@ -33,7 +34,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
   before do
     # The user must be the organisation owner for that assessment.
     assessment.update!(organisation: organisation)
-    # The assessment is in the employee assessment state
+    # The assessment is in the staff assessment state
     assessment.transition_to! :setting_up
     assessment.transition_to! :self_assessment_launched
     answer.submission.update!(submitted_at: Time.now)
@@ -103,7 +104,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
     it 'tracks a view results event with Mixpanel' do
       expect do
         click_link(title: 'View full employee results')
-        expect(page).to have_content 'Your employees are finished.'
+        expect(page).to have_content 'Your staff are finished.'
       end.to change {
         $tracker_log.length
       }.by 4
@@ -111,7 +112,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
 
     it 'sends Mixpanel right data' do
       click_link(title: 'View full employee results')
-      expect(page).to have_content 'Your employees are finished.'
+      expect(page).to have_content 'Your staff are finished.'
 
       # Check the event and its properties are correct
       parsed_event_message = parse_mixpanel_message(:event)
@@ -177,7 +178,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
         end
 
         # Comments are scoped to location
-        find('.text-center', text: 'Employee comments (1)').click
+        find('.text-center', text: 'Staff comments (1)').click
         expect(page).to have_content(comment_1)
         expect(page).to_not have_content(comment_2)
 
@@ -221,7 +222,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
         end
 
         # Comments are scoped to location
-        find('.text-center', text: 'Employee comments (1)').click
+        find('.text-center', text: 'Staff comments (1)').click
         expect(page).to have_content(comment_2)
         expect(page).to_not have_content(comment_1)
 

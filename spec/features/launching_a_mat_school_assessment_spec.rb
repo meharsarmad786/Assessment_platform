@@ -13,6 +13,9 @@ RSpec.feature 'Launching a school assessment', type: :feature, js: true do
       click_link 'Start assessment'
     end
 
+    #  TODO tests for adding a location
+    # TODO tests for adding a champion
+    
     it 'shows correct steps' do
       expect(page).to have_content 'Custom Filters'
       expect(page).to have_content 'Add Settings'

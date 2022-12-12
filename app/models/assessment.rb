@@ -48,18 +48,12 @@ class Assessment < ApplicationRecord
 
   def additional_information_complete?
     country_required = locations.none?
-    case organisation.organisation_type
-    when 'business'
-      !((country_required && country.blank?) || gender_pay_gap.blank? || female_led.nil? ||
-        equal_leadership.nil? || equal_management.nil?)
-    when 'school'
-      !(
-        (country_required && country.blank?) || gender_pay_gap.blank? || age_phase.blank? ||
-        students_on_role.blank? || full_time_staff.blank? ||
-        part_time_staff.blank? || cluster_is_using_gec.nil? ||
-        existing_equalities_policy.nil? || focusing_on_whole_setting.blank?
-      )
-    end
+    !(
+      (country_required && country.blank?) || gender_pay_gap.blank? || age_phase.blank? ||
+      students_on_role.blank? || full_time_staff.blank? ||
+      part_time_staff.blank? || cluster_is_using_gec.nil? ||
+      existing_equalities_policy.nil? || focusing_on_whole_setting.blank?
+    )
   end
 
   # Check whether all the self-assessments have been submitted for this

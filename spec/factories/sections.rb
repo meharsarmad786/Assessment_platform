@@ -6,6 +6,8 @@ FactoryBot.define do
     duration { 5 }
     survey
 
+    #TODO: remove business_representative and business_employee from code 
+
     # Old traits for compatibility
     trait :employee_survey do
       association(:survey, :business, :employee)

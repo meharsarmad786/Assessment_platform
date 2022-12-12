@@ -33,7 +33,8 @@ RSpec.feature 'Admin access', type: :feature do
       let!(:user3) { FactoryBot.create :user, :confirmed }
 
       before do
-        create_self_assessment_closed_assessment!(user3)
+        # TODO: rever back once business code is removed
+        create_self_assessment_closed_assessment_for_schools!(user3)
         # Refresh the page
         visit admins_users_path
       end
@@ -77,7 +78,7 @@ RSpec.feature 'Admin access', type: :feature do
       end
 
       context "Mixpanel does not track impersonated user's actions:" do
-        let(:dashboard_business_resource_title) { 'TEST Dashboard - Business resource' }
+        let(:dashboard_business_resource_title) { 'TEST Dashboard - Education resource' }
 
         before do
           click_button('Actions', id: "actions-for-user-#{user3.id}")

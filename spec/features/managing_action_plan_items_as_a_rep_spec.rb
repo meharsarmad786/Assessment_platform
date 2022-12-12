@@ -1,8 +1,10 @@
 require 'rails_helper'
 
 RSpec.feature 'When managing action plan items as a rep', type: :feature, js: true do
+  let(:edu_survey_employee) { FactoryBot.create :survey, :employee, organisation_type: 'school' }
+  let!(:edu_section) { FactoryBot.create :section, survey: edu_survey_employee }
   let!(:notes) { 'Notes for the Action Plan Item' }
-  let!(:organisation) { create(:organisation, :complete_with_info) }
+  let!(:organisation) { create(:organisation, :school, :complete_with_info) }
   let(:rep_answer) { create(:answer, :progress) }
   let!(:assessment) { rep_answer.submission.assessment }
   let!(:location) { create :location, :with_representative, assessment: assessment }
@@ -12,8 +14,13 @@ RSpec.feature 'When managing action plan items as a rep', type: :feature, js: tr
 
   before do
     assessment.update!(organisation: organisation)
+    employee_answer.submission.result.employee.update!(organisation: organisation)
+    employee_answer.submission.update!(assessment: assessment)
+    employee_answer.question.update!(section: edu_section )
+
     sign_in_and_otp organisation.owner
     complete_assessment(organisation, assessment, rep_answer, employee_answer)
+
     sign_out organisation.owner
     visit root_path
 
@@ -130,7 +137,7 @@ RSpec.feature 'When managing action plan items as a rep', type: :feature, js: tr
       expect(page).to have_button('Added to plan', disabled: true)
 
       visit "/assessments/#{assessment.id}/employee_results"
-      expect(page).to have_content 'Your employees are finished.'
+      expect(page).to have_content 'Your staff are finished.'
       find("#expand-section-#{employee_answer.question.section.number}-question-scores")
         .scroll_to(:center)
         .click

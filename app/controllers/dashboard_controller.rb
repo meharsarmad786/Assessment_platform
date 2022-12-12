@@ -1,7 +1,8 @@
 class DashboardController < ApplicationController
   def show
     # sections for sample
-    most_recent_survey = Survey.representative.business.order(created_at: :desc).first
+    #TODO remove school scope
+    most_recent_survey = Survey.representative.school.order(created_at: :desc).first
     @self_assessments_sections = if most_recent_survey
       most_recent_survey.sections.order(number: :asc)
     else
@@ -11,7 +12,7 @@ class DashboardController < ApplicationController
       # TODO: these could be just sample resources, or they could be a preview
       # of the actual resources for this user. Check which we want to use for
       # sample resources (e.g. for not logged-in, or not organisation-owner users)
-      @resources = Resource.sample('Business')
+      @resources = Resource.sample('Education')
     rescue Graphlient::Errors::FaradayServerError, Graphlient::Errors::ConnectionFailedError => e
       Rollbar.warn e
       @resources = []

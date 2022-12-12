@@ -1,10 +1,10 @@
 require 'rails_helper'
 
 RSpec.describe 'Filtering self assessment results', type: :feature do
-  let!(:answer) { create(:answer, :progress) }
+  let!(:answer) { create(:answer, :progress2) }
   let(:user) { answer.submission.result.user }
   let!(:assessment) { answer.submission.assessment }
-  let(:organisation) { create :organisation, :complete_with_info }
+  let(:organisation) { create :organisation, :school, :complete_with_info2 }
   let(:question) { answer.question }
   let!(:locations) { FactoryBot.create_list :location, 2, assessment: assessment }
 

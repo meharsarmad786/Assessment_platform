@@ -74,7 +74,7 @@ RSpec.describe 'Self assessment results', :js, :visual, type: :feature do
     find("#expand-section-#{tick_answer.question.section.number}-question-scores").click
     find("#expand-#{tick_answer.question.id}").click
     find("#expand-section-#{answer.question.section.number}-question-scores").click
-    find("#expand-#{tick_answer2.question.id}").click
+    find("#expand-#{answer.question.id}").click
 
     page.percy_snapshot page, name: 'Viewing self assessment results'
   end

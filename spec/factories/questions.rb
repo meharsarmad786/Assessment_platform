@@ -12,9 +12,15 @@ FactoryBot.define do
       reverse_score { true }
     end
 
+    #TODO delete once all business code is removed, but for now it remains to prevent other tests from breaking
     trait :progress do
       response_type { :progress }
       association(:section, :business_representative)
+    end
+
+    trait :progress2 do
+      response_type { :progress }
+      association(:section, :school_representative)
     end
 
     trait :tick do

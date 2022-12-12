@@ -15,6 +15,11 @@ RSpec.describe 'Signup', type: :feature do
     visit success_payments_path
   end
 
+  before do
+    create :survey, :employee, :school
+    create :survey, :representative, :school
+  end
+
   it 'I cannot directly visit the sign up page' do
     visit '/users/sign_up'
     expect(page).to_not have_content "Before you can make payment we need to set up your organisation's account."
@@ -90,11 +95,11 @@ RSpec.describe 'Signup', type: :feature do
 
   context 'as a Multi Trust Academy school', js: true do
     let!(:number_of_trusts) { 2 }
-    let!(:expected_school_price) do
+    let!(:expected_price) do
       format(
         '%.2f',
         PriceCalculator
-          .school_cost(number_of_trusts, 'multi_academy_trust')
+          .cost(number_of_trusts, 'multi_academy_trust')
           .fdiv(100)
       )
     end
@@ -139,7 +144,7 @@ RSpec.describe 'Signup', type: :feature do
         end
 
         it 'accepts payment through stripe Checkout portal' do
-          expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{expected_school_price}", wait: 15)
+          expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{expected_price}", wait: 15)
           expect(page).to have_content(email)
           mock_stripe_checkout
           expect(page).to have_content('Thank you for your payment', wait: 15)
@@ -148,7 +153,7 @@ RSpec.describe 'Signup', type: :feature do
         context 'after payment' do
           before do
             visit new_payment_path
-            expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{expected_school_price}", wait: 15)
+            expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{expected_price}", wait: 15)
             expect(page).to have_content(email)
             mock_stripe_checkout
           end
@@ -163,11 +168,11 @@ RSpec.describe 'Signup', type: :feature do
 
   context 'as an international school', js: true do
     let!(:number_of_trusts) { 2 }
-    let!(:expected_school_price) do
+    let!(:expected_price) do
       format(
         '%.2f',
         PriceCalculator
-          .school_cost(number_of_trusts, 'non_maintained_school')
+          .cost(number_of_trusts, 'non_maintained_school')
           .fdiv(100)
       )
     end
@@ -213,7 +218,7 @@ RSpec.describe 'Signup', type: :feature do
         end
 
         it 'accepts payment through stripe Checkout portal' do
-          expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{expected_school_price}", wait: 15)
+          expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{expected_price}", wait: 15)
           expect(page).to have_content(email)
           mock_stripe_checkout
           expect(page).to have_content('Thank you for your payment', wait: 15)
@@ -221,7 +226,7 @@ RSpec.describe 'Signup', type: :feature do
 
         context 'after payment' do
           before do
-            expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{expected_school_price}", wait: 15)
+            expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{expected_price}", wait: 15)
             expect(page).to have_content(email)
             mock_stripe_checkout
           end
