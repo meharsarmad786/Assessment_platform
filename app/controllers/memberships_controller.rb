@@ -15,34 +15,33 @@ class MembershipsController < ApplicationController
       return
     end
 
-    render "new_#{@organisation_type}"
+    render 'new_school'
   end
 
   def renew
     @organisation = Organisation.find_by(id: params[:organisation_id])
 
-    render "renew_school"
+    render 'renew_school'
   end
-
 
   def create
     respondents_string = params[:num_of_respondents]
     school_type = params[:school_type]
     num_of_schools = params[:num_of_schools]
 
-    if is_not_integer?(respondents_string)
-      flash[:alert] = "The number of staff must be a whole number."
+    if not_integer?(respondents_string)
+      flash[:alert] = 'The number of staff must be a whole number.'
       redirect_to new_membership_path
       return
     end
 
     respondents = respondents_string.to_i
     if respondents < 1
-      flash[:alert] = "The number of staff must be 1 or greater."
+      flash[:alert] = 'The number of staff must be 1 or greater.'
       redirect_to new_membership_path
       return
     end
-    redirect_to new_user_registration_path(num_of_respondents: respondents, organisation_type: 'school', school_type: school_type, num_of_schools: num_of_schools)
+    redirect_to new_user_registration_path(num_of_respondents: respondents, organisation_type: params[:organisation_type], school_type: school_type, num_of_schools: num_of_schools)
   end
 
   def renew_create
@@ -50,15 +49,15 @@ class MembershipsController < ApplicationController
 
     respondents_string = params[:num_of_respondents]
 
-    if is_not_integer?(respondents_string)
-      flash[:alert] = "The number of staff must be a whole number."
+    if not_integer?(respondents_string)
+      flash[:alert] = 'The number of staff must be a whole number.'
       redirect_to renew_membership_path
       return
     end
 
     respondents = respondents_string.to_i
     if respondents < 1
-      flash[:alert] = "The number of staff must be 1 or greater."
+      flash[:alert] = 'The number of staff must be a whole number.'
       redirect_to renew_membership_path
       return
     end
@@ -87,8 +86,9 @@ class MembershipsController < ApplicationController
   end
 
   private
+
   # Checks to see if the String argument is not an integer
-  def is_not_integer?(str)
+  def not_integer?(str)
     str.to_i.to_s != str
   end
 end
