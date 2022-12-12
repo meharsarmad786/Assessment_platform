@@ -58,7 +58,7 @@ RSpec.describe 'Filtering employee results by department', type: :feature, js: t
     sign_in_and_otp user
     visit '/'
     close_assessment!
-    click_link(title: 'View full staff results')
+    click_link(title: 'View full employee results')
   end
 
   it 'works' do
