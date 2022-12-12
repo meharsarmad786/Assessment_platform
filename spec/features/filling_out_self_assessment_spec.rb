@@ -125,10 +125,16 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
         context 'if the organisation information is complete' do
           before do
             # Doesn't need a country assigned; we have locations
-            assessment.organisation.update(
-              name: FFaker::Company.name,
-              industry: Industry.names.sample,
-              reason_for_signup: FFaker::Company.catch_phrase)
+            assessment.organisation.update!(
+              urn: '1234',
+              educational_setting_type: 'Primary',
+              website: 'www.example.com',
+              cluster_chain_or_mat: 'no',
+              student_body_makeup: 'mixed_sex',
+              represented_organisation: FFaker::Company.name,
+              owner_is_senior: true,
+              reason_for_signup: 'I love the GEC'
+            )
           end
 
           it 'works' do

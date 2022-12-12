@@ -42,7 +42,7 @@ RSpec.describe 'Viewing the resources' do
   end
 
   context 'signed in as an organisation owner' do
-    let(:organisation) { create :organisation, :complete_with_info }
+    let(:organisation) { create :organisation, :school, :complete_with_info2 }
     let!(:assessment) { create :assessment, :self_assessment_launched, organisation: organisation }
 
     before do
@@ -52,7 +52,6 @@ RSpec.describe 'Viewing the resources' do
 
     context 'for a school' do
       before do
-        assessment.organisation.update!(organisation_type: :school)
         visit '/resources'
       end
 

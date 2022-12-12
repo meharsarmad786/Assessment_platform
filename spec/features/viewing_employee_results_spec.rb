@@ -3,12 +3,12 @@ require 'rails_helper'
 RSpec.describe 'Viewing employee results', type: :feature do
   # Create an answer to a self-assessment so we can progress the assessment
   # through all the stages.
-  let!(:answer) { create(:answer, :progress) }
-  let!(:answer2) { create(:answer, :progress) }
+  let!(:answer) { create(:answer, :progress2) }
+  let!(:answer2) { create(:answer, :progress2) }
   # The assessment we'll be tying stuff to
   let(:assessment) { answer.submission.assessment }
   # We'll move the assessment so it's owned by this org
-  let(:organisation) { create(:organisation, :school, :complete_with_info) }
+  let(:organisation) { create(:organisation, :school, :complete_with_info2) }
   let(:user) { organisation.owner }
 
   before do
@@ -205,58 +205,6 @@ RSpec.describe 'Viewing employee results', type: :feature do
         close_assessment!
       end
 
-      context 'if the organisation is a business' do
-        context 'for a question without resources' do
-          before do
-            visit "/assessments/#{assessment.id}/employee_results"
-            expect(page).to have_content 'Your staff are finished'
-            find("#expand-section-#{section_number}-question-scores").click
-            el = find("#expand-#{employee_answer.question.id}")
-            page.scroll_to(el, :center)
-            el.click
-          end
-
-          it 'can view the recommended for a question', js: true do
-            expect(page).to have_content recommendation_1.title
-            expect(page).to have_content recommendation_1.body.to_plain_text
-          end
-
-          it 'only displays the top three recommendations', js: true do
-            expect(page).to have_content recommendation_1.title
-            expect(page).to have_content recommendation_2.title
-            expect(page).to have_content recommendation_3.title
-            expect(page).not_to have_content recommendation_4.title
-          end
-
-          it 'displays the recommendations in postion order', js: true do
-            expect(page) =~ /#{recommendation_1.title}.*#{recommendation_2.title}.*#{recommendation_4.title}/
-          end
-        end
-
-        context 'for a question with resources' do
-          # These live in our test Dato project.
-          let(:resource_title) { 'TEST Dashboard - Business resource' }
-          let(:resource_id) { '6402214' }
-
-          before do
-            employee_answer.question.update(resource_one: resource_id)
-            visit "/assessments/#{assessment.id}/employee_results"
-          end
-
-          it 'can only view the recommendations not the resources', js: true do
-            expect(page).to have_content 'Your staff are finished'
-            find("#expand-section-#{section_number}-question-scores").click
-
-            el = find("#expand-#{employee_answer.question.id}")
-            page.scroll_to(el, :center)
-            el.click
-
-            expect(page).to have_content recommendation_1.title
-            expect(page).not_to have_content resource_title
-          end
-        end
-      end
-
       context 'if the organisation is a school', js: true do
         before do
           employee_answer.question.section.survey.update(organisation_type: :school)
@@ -288,7 +236,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
         context 'for a question with resources' do
           # These live in our test Dato project.
-          let(:resource_title) { 'TEST Dashboard - Business resource' }
+          let(:resource_title) { 'TEST Dashboard - Education resource' }
           let(:resource_id) { '6402214' }
 
           before do

@@ -4,13 +4,13 @@ RSpec.describe 'Viewing self-assessment results', type: :feature, js: true do
   let!(:year_old_section_title) { 'Section from a year ago' }
   let!(:current_section_title) { 'Section from this year' }
 
-  let!(:organisation) { create(:organisation, :complete_with_info) }
+  let!(:organisation) { create(:organisation, :school, :complete_with_info2) }
 
-  let!(:rep_answer_1) { create(:answer, :progress) }
+  let!(:rep_answer_1) { create(:answer, :progress2) }
   let!(:assessment_1) { rep_answer_1.submission.assessment }
   let!(:employee_answer_1) { create(:answer, :likert) }
 
-  let!(:rep_answer_2) { create(:answer, :progress) }
+  let!(:rep_answer_2) { create(:answer, :progress2) }
   let!(:assessment_2) { rep_answer_2.submission.assessment }
 
   before do

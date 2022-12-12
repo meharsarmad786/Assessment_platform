@@ -38,7 +38,7 @@ end
 def create_self_assessment_closed_assessment_for_schools!(user)
   # Create an answer to a self-assessment so we can progress the assessment
   # through all the stages.
-  answer = create(:answer, :progress)
+  answer = create(:answer, :progress2)
   # The assessment we'll be tying stuff to
   assessment = answer.submission.assessment
   # We'll move the assessment so it's owned by this org

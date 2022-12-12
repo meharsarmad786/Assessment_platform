@@ -1,10 +1,10 @@
 require 'rails_helper'
 
 RSpec.describe 'Employee tickbox answers', :js, :visual, type: :feature do
-  let!(:self_assessment_answer) { create(:answer, :progress) }
+  let!(:self_assessment_answer) { create(:answer, :progress2) }
   let!(:answer) { create(:answer, :tick) }
   let(:assessment) { answer.submission.assessment }
-  let(:organisation) { create(:organisation, :complete_with_info) }
+  let(:organisation) { create(:organisation, :school, :complete_with_info2) }
   let(:question) { answer.question }
   let(:answer2) { create(:answer, :tick, question: question) }
   let(:survey) { assessment.employee_survey }

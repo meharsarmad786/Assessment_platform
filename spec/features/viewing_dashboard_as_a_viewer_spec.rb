@@ -1,7 +1,7 @@
 require 'rails_helper'
 
 RSpec.describe 'Viewing dashboard as a viewer', type: :feature do
-  let(:organisation) { create :organisation, :complete_with_info }
+  let(:organisation) { create :organisation, :school, :complete_with_info2 }
   let(:viewer) do
     create(
       :user,
@@ -95,7 +95,7 @@ RSpec.describe 'Viewing dashboard as a viewer', type: :feature do
           end
         end
 
-        context 'when employee results are processed' do
+        context 'when staff results are processed' do
           before do
             assessment.transition_to! :employee_assessment_launched
             assessment.transition_to! :employee_assessment_closed
@@ -103,8 +103,8 @@ RSpec.describe 'Viewing dashboard as a viewer', type: :feature do
             visit '/'
           end
 
-          it 'shows the self assessment and the employee assessment' do
-            expect(page).to have_text 'Here are your Employee results'
+          it 'shows the self assessment and the staff assessment' do
+            expect(page).to have_text 'Here are your Staff results'
             expect(page).to have_text 'Here are your Self Assessment results'
           end
         end
