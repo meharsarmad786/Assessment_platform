@@ -5,14 +5,14 @@ class Assessments::RepresentativesController < ApplicationController
   before_action :ensure_assessment_is_paid!
 
   def new
-    render "new_#{@organisation.organisation_type}"
+    render 'new_school'
   end
 
   def create
     unless params[:representatives].present?
       flash.now[:alert] = 'Please choose whether you would like to add representatives to help fill out your Self Assessment'
 
-      render "new_#{@organisation.organisation_type}"
+      render 'new_school'
       return
     end
 
@@ -35,7 +35,7 @@ class Assessments::RepresentativesController < ApplicationController
         existing_user = User.find_by(email: rep['email'])
         if existing_user.present? && existing_user.assoc_with_another_org?(@organisation)
           flash.now[:alert] = "#{rep["email"]} is associated with another organisation."
-          render "new_#{@organisation.organisation_type}"
+          render 'new_school'
           return
         end
 
@@ -58,7 +58,7 @@ class Assessments::RepresentativesController < ApplicationController
         redirect_to assessment_path(@assessment)
       else
         flash.now[:alert] = 'Please provide the name and email of one representive for each location'
-        render "new_#{@organisation.organisation_type}"
+        render 'new_school'
       end
     end
   end

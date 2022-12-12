@@ -34,7 +34,7 @@ class MembershipsController < ApplicationController
       redirect_to new_membership_path
       return
     end
-    redirect_to new_user_registration_path(num_of_respondents: respondents, organisation_type: 'staff', school_type: school_type, num_of_schools: num_of_schools)
+    redirect_to new_user_registration_path(num_of_respondents: respondents, organisation_type: 'school', school_type: school_type, num_of_schools: num_of_schools)
   end
 
   def renew_create
