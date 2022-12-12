@@ -30,9 +30,9 @@ export default class extends Controller {
     }
 
     this._hideMinNumOfEmployeesMessage();
-    
+
     // Fetch the cost of the membership
-    const response = await fetch("/memberships/calculate_school_cost.json", {
+    const response = await fetch("/memberships/calculate_cost.json", {
       method: "POST",
       headers: {
         "X-CSRF-Token": Rails.csrfToken()

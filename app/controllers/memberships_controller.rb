@@ -81,10 +81,10 @@ class MembershipsController < ApplicationController
   end
 
   # Custom path for estimating the cost of a GEC membership.
-  def calculate_school_cost
+  def calculate_cost
     number_of_trusts = params[:num_of_schools].to_i
     school_type = params[:school_type]
-    cost = PriceCalculator.school_cost(number_of_trusts, school_type)
+    cost = PriceCalculator.cost(number_of_trusts, school_type)
     render json: { cost: cost }
   end
 

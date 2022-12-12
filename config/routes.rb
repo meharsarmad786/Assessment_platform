@@ -83,7 +83,7 @@ Rails.application.routes.draw do
 
   resources :memberships, only: [:new, :create] do
     collection do
-      post :calculate_school_cost
+      post :calculate_cost
     end
   end
 
