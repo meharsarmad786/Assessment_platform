@@ -57,22 +57,22 @@ RSpec.describe 'Employee results', :js, :visual, type: :feature do
 
   scenario 'is visually consistent' do
     resize_to 1_920, 4000 do
-      expect(page).to have_content 'Here are your Employee results'
+      expect(page).to have_content 'Here are your Staff results'
       # Wait for the section bar to load
       expect(page).to have_css '.test-colour-bar', visible: false
       page.percy_snapshot page, name: 'A closed assessment dashboard'
 
       # This is the link title, not the copy. The copy is identical to the
       # self assessment widget.
-      click_link 'View full employee results'
+      click_link 'View full results'
       find("#expand-section-#{employee_answer.question.section.number}-question-scores").click
       expect(page).to_not have_text 'Fetching results...'
       find("#expand-#{employee_answer.question.id}").click
-      expect(page).to have_text 'Employee comments'
+      expect(page).to have_text 'Staff comments'
 
-      page.percy_snapshot page, name: 'Viewing employee results with expanded sections'
+      page.percy_snapshot page, name: 'Viewing staff results with expanded sections'
 
-      find('.text-center', text: 'Employee comments (1)').click
+      find('.text-center', text: 'Staff comments (1)').click
       page.percy_snapshot page, name: 'Viewing comments on question results'
 
       find('.text-center', text: 'Why this is important').click
