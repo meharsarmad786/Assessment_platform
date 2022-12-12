@@ -34,7 +34,7 @@ class MembershipsController < ApplicationController
       redirect_to new_membership_path
       return
     end
-    redirect_to new_user_registration_path(num_of_respondents: respondents, organisation_type: params[:organisation_type], school_type: school_type, num_of_schools: num_of_schools)
+    redirect_to new_user_registration_path(num_of_respondents: respondents, organisation_type: 'staff', school_type: school_type, num_of_schools: num_of_schools)
   end
 
   def renew_create
@@ -56,6 +56,7 @@ class MembershipsController < ApplicationController
     end
 
     # Get the current two active surveys.
+    # TODO: will change org type once all business data removed
     active_employee_survey = ActiveSurvey.find_by(respondent_type: :employee, organisation_type: @organisation.organisation_type)
     active_representative_survey = ActiveSurvey.find_by(respondent_type: :representative, organisation_type: @organisation.organisation_type)
 
