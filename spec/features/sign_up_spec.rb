@@ -20,6 +20,47 @@ RSpec.describe 'Signup', type: :feature do
     create :survey, :representative, :school
   end
 
+  context 'previewing costs', js: true do
+    before do
+      visit '/'
+      click_link 'Education membership'
+    end
+
+    it 'works for a state school' do
+      expect(page).to have_content 'How much will GEC Membership be?'
+      fill_in 'num_of_respondents', with: 12
+      click_link 'Calculate'
+      expect(page).to have_content '£450'
+      fill_in 'num_of_respondents', with: 120
+      click_link 'Calculate'
+      expect(page).to have_content '£450'
+    end
+
+    it 'works for a non-maintained/international school' do
+      expect(page).to have_content 'How much will GEC Membership be?'
+      page.choose('A Non-Maintained/ International School')
+      fill_in 'num_of_respondents', with: 12
+      click_link 'Calculate'
+      expect(page).to have_content '£900'
+      fill_in 'num_of_respondents', with: 120
+      click_link 'Calculate'
+      expect(page).to have_content '£900'
+    end
+
+    it 'works for a multi academy trust/ LAs' do
+      expect(page).to have_content 'How much will GEC Membership be?'
+      page.choose('Multi-academy trust (MAT)/ LAs')
+      fill_in 'Number of settings', with: 2
+      fill_in 'num_of_respondents', with: 12
+      click_link 'Calculate'
+      expect(page).to have_content '£900'
+      fill_in 'Number of settings', with: 3
+      fill_in 'num_of_respondents', with: 120
+      click_link 'Calculate'
+      expect(page).to have_content '£1350'
+    end
+  end
+
   it 'I cannot directly visit the sign up page' do
     visit '/users/sign_up'
     expect(page).to_not have_content "Before you can make payment we need to set up your organisation's account."
@@ -41,8 +82,6 @@ RSpec.describe 'Signup', type: :feature do
 
   context 'as a school', js: true do
     before do
-      create :survey, :employee, :school
-      create :survey, :representative, :school
       visit '/'
       click_link 'Education membership'
       fill_in 'num_of_respondents', with: 25
@@ -104,8 +143,6 @@ RSpec.describe 'Signup', type: :feature do
       )
     end
     before do
-      create :survey, :employee, :school
-      create :survey, :representative, :school
       visit '/'
       click_link 'Education membership'
       choose('Multi-academy trust (MAT)/ LAs')
@@ -176,16 +213,14 @@ RSpec.describe 'Signup', type: :feature do
           .fdiv(100)
       )
     end
+
     before do
-      create :survey, :employee, :school
-      create :survey, :representative, :school
       visit '/'
       click_link 'Education membership'
       choose('A Non-Maintained/ International School')
       fill_in 'num_of_schools', with: number_of_trusts
       fill_in 'num_of_respondents', with: 25
       click_link 'Calculate'
-      expect(page).to have_content '900'
       click_button 'Continue'
       expect(page).to have_content 'Great!'
       fill_in 'organisation_name', with: FFaker::Education.school
