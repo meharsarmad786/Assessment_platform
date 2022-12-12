@@ -15,6 +15,11 @@ RSpec.describe 'Signup', type: :feature do
     visit success_payments_path
   end
 
+  before do
+    create :survey, :employee, :school
+    create :survey, :representative, :school
+  end
+
   it 'I cannot directly visit the sign up page' do
     visit '/users/sign_up'
     expect(page).to_not have_content "Before you can make payment we need to set up your organisation's account."

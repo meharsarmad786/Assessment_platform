@@ -1,6 +1,7 @@
 FactoryBot.define do
   factory :organisation do
     association :owner, :confirmed, factory: :user
+    #TODO: once business has been removed,  default type will be changed to school
 
     name { FFaker::Company.name }
     organisation_type { :business }

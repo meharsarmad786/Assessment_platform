@@ -1,6 +1,7 @@
 class DashboardController < ApplicationController
   def show
     # sections for sample
+    #TODO remove school scope
     most_recent_survey = Survey.representative.school.order(created_at: :desc).first
     @self_assessments_sections = if most_recent_survey
       most_recent_survey.sections.order(number: :asc)

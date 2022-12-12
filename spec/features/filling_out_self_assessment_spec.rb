@@ -33,6 +33,7 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
       it 'shows me the correct questions' do
         expect(page).to have_content section.questions.first.title
         expect(page).to have_content section.lead
+        expect(page).to_not have_content section_2.lead
       end
     end
 

@@ -20,26 +20,6 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
     visit edit_assessment_path(assessment)
   end
 
-  def add_two_locations
-    within '.dynamic-fields-container:nth-of-type(1)' do
-      fill_in placeholder: 'e.g. Setting name', with: 'The Big Smoke'
-      select country.name
-    end
-    click_link 'Add'
-    within '.dynamic-fields-container:nth-of-type(2)' do
-      fill_in placeholder: 'e.g. Setting name', currently_with: '', with: 'The Big Apple'
-      select country.name
-    end
-  end
-
-  def add_two_representatives
-    fill_in "locations[#{location.id}][name]", with: 'GEC'
-    fill_in "locations[#{location.id}][email]", with: 'test@GEC.com'
-
-    fill_in "locations[#{location2.id}][name]", with: 'GEC2'
-    fill_in "locations[#{location2.id}][email]", with: 'test2@GEC.com'
-  end
-
   context 'when entering information about locations' do
     before do
       click_button 'Continue'
@@ -146,7 +126,6 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
     end
 
     it 'I cannot provide multiple groups with the same name' do
-      #TODO change error meesage to different groups
       expect(page).to have_content "First let's add the different groups that you'd like to be able to view separately in your results."
       fill_in placeholder: 'e.g. Marketing', with: 'Finance'
       click_link 'Add'
@@ -221,4 +200,27 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
       expect(page).to have_content 'Sales'
     end
   end
+
+  private
+
+    def add_two_locations
+      within '.dynamic-fields-container:nth-of-type(1)' do
+        fill_in placeholder: 'e.g. Setting name', with: 'The Big Smoke'
+        select country.name
+      end
+      click_link 'Add'
+      within '.dynamic-fields-container:nth-of-type(2)' do
+        fill_in placeholder: 'e.g. Setting name', currently_with: '', with: 'The Big Apple'
+        select country.name
+      end
+    end
+
+    def add_two_representatives
+      fill_in "locations[#{location.id}][name]", with: 'GEC'
+      fill_in "locations[#{location.id}][email]", with: 'test@GEC.com'
+
+      fill_in "locations[#{location2.id}][name]", with: 'GEC2'
+      fill_in "locations[#{location2.id}][email]", with: 'test2@GEC.com'
+    end
+
 end

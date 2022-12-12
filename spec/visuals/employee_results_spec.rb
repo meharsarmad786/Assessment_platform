@@ -64,7 +64,7 @@ RSpec.describe 'Employee results', :js, :visual, type: :feature do
 
       # This is the link title, not the copy. The copy is identical to the
       # self assessment widget.
-      click_link 'View full results'
+      click_link 'View full employee results'
       find("#expand-section-#{employee_answer.question.section.number}-question-scores").click
       expect(page).to_not have_text 'Fetching results...'
       find("#expand-#{employee_answer.question.id}").click
