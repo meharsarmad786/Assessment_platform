@@ -58,7 +58,7 @@ RSpec.describe 'Filtering employee results by department', type: :feature, js: t
     sign_in_and_otp user
     visit '/'
     close_assessment!
-    click_link(title: 'View full employee results')
+    click_link(title: 'View full staff results')
   end
 
   it 'works' do
@@ -77,12 +77,12 @@ RSpec.describe 'Filtering employee results by department', type: :feature, js: t
       find("#expand-#{likert_answer_1.question.id}").click
       # Wait for it to load
       expect(page).to_not have_text 'Loading...'
-      click_link('Employee comments (2)')
+      click_link('Staff comments (2)')
       expect(page).to have_text comment_1
       expect(page).to have_text comment_2
 
       # Now filter by department
-      click_on('All Departments')
+      click_on('All Groups')
       click_on('Department 1')
 
       # Wait for the page to reload - wait for the question copy to disappear
@@ -100,7 +100,7 @@ RSpec.describe 'Filtering employee results by department', type: :feature, js: t
       expect(page).to_not have_text 'Loading...'
 
       # Only shows comment for this department
-      click_link('Employee comments (1)')
+      click_link('Staff comments (1)')
       expect(page).to have_text comment_1
 
       # Check the demographics are showing the right results too (100% positive)
@@ -125,7 +125,7 @@ RSpec.describe 'Filtering employee results by department', type: :feature, js: t
       expect(page).to_not have_text 'Loading...'
 
       # Only shows comment for this department
-      click_link('Employee comments (1)')
+      click_link('Staff comments (1)')
       expect(page).to have_text comment_2
 
       # Check the demographics are showing the right results too (100% positive)

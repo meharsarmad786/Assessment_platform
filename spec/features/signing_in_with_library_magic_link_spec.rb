@@ -17,7 +17,7 @@ RSpec.describe 'Signing in with a library magic link' do
       open_email(email)
       visit_in_email('Login to the GEC Library')
       expect(page).to have_text('GEC Library')
-      expect(page).to have_text('TEST Category-1 Dashboard - Business resource')
+      expect(page).to have_text('TEST Category-1 Dashboard - Education resource')
     end
 
     it 'tracks a sign in event with Mixpanel' do
@@ -67,38 +67,44 @@ RSpec.describe 'Signing in with a library magic link' do
       expect(parsed_profile_message_details.dig('Organisation type')).to eq(organisation.organisation_type.capitalize)
     end
 
-    context 'with an education organisation' do
-      before do
-        organisation.update(organisation_type: 'school')
-      end
+    it 'Mixpanel receives correct organisation type' do
+      visit new_library_magic_link_path(organisation)
+      fill_in 'email', with: email
+      click_button 'Send me a link'
+      open_email(email)
+      visit_in_email('Login to the GEC Library')
 
-      it 'works' do
+      parsed_profile_message = parse_mixpanel_message(:profile_update, '"$set"')
+      expect(parsed_profile_message['data']['$set'].dig('Organisation type')).to eq(organisation.organisation_type.capitalize)
+    end
+
+    context 'if signed in employee user re-visits the library' do
+      it 'Mixpanel gets sent another event' do
         visit new_library_magic_link_path(organisation)
         fill_in 'email', with: email
         click_button 'Send me a link'
         open_email(email)
-        visit_in_email('Login to the GEC Library')
-        expect(page).to have_text('GEC Library')
-        expect(page).to have_text('TEST Category-1 Dashboard - Education resource')
+
+        # This is the best I could come up with for simulating closing the
+        # browser, i.e. getting rid of the session cookies but keeping the
+        # remember me cookies around.
+        expire_cookies
+
+        # We want to test the link, not the membership expiry.
+        extended_membership = Date.today + 3.years
+        organisation.update!(membership_active_until: extended_membership)
+        expect { visit_in_email('Login to the GEC Library') }.to change {
+          $tracker_log.length
+        }.by 4
       end
 
-      it 'Mixpanel receives correct organisation type' do
-        visit new_library_magic_link_path(organisation)
-        fill_in 'email', with: email
-        click_button 'Send me a link'
-        open_email(email)
-        visit_in_email('Login to the GEC Library')
-
-        parsed_profile_message = parse_mixpanel_message(:profile_update, '"$set"')
-        expect(parsed_profile_message['data']['$set'].dig('Organisation type')).to eq(organisation.organisation_type.capitalize)
-      end
-
-      context 'if signed in employee user re-visits the library' do
-        it 'Mixpanel gets sent another event' do
+      context 'the accessibility period is one year' do
+        before do
           visit new_library_magic_link_path(organisation)
           fill_in 'email', with: email
           click_button 'Send me a link'
           open_email(email)
+          visit_in_email('Login to the GEC Library')
 
           # This is the best I could come up with for simulating closing the
           # browser, i.e. getting rid of the session cookies but keeping the
@@ -108,46 +114,24 @@ RSpec.describe 'Signing in with a library magic link' do
           # We want to test the link, not the membership expiry.
           extended_membership = Date.today + 3.years
           organisation.update!(membership_active_until: extended_membership)
-          expect { visit_in_email('Login to the GEC Library') }.to change {
-            $tracker_log.length
-          }.by 4
         end
 
-        context 'the accessibility period is one year' do
-          before do
-            visit new_library_magic_link_path(organisation)
-            fill_in 'email', with: email
-            click_button 'Send me a link'
-            open_email(email)
-            visit_in_email('Login to the GEC Library')
-
-            # This is the best I could come up with for simulating closing the
-            # browser, i.e. getting rid of the session cookies but keeping the
-            # remember me cookies around.
-            expire_cookies
-
-            # We want to test the link, not the membership expiry.
-            extended_membership = Date.today + 3.years
-            organisation.update!(membership_active_until: extended_membership)
+        it 'within a year it works' do
+          travel(1.year - 1.day) do
+            visit resources_path
+            expect(current_path).to eq resources_path
           end
+        end
 
-          it 'within a year it works' do
-            travel(1.year - 1.day) do
-              visit resources_path
-              expect(current_path).to eq resources_path
-            end
-          end
-
-          it 'over a year requires them to login again' do
-            travel(1.year + 1.day) do
-              visit resources_path
-              message = "If you're a member of staff at an organisation/school that " \
-                        'uses the GEC, you need a link to access the library; ' \
-                        "ask your GEC representative or champion. If you're a GEC user, " \
-                        'please sign in.'
-              expect(page).to have_text(message)
-              expect(current_path).not_to eq resources_path
-            end
+        it 'over a year requires them to login again' do
+          travel(1.year + 1.day) do
+            visit resources_path
+            message = "If you're a member of staff at an organisation/school that " \
+                      'uses the GEC, you need a link to access the library; ' \
+                      "ask your GEC representative or champion. If you're a GEC user, " \
+                      'please sign in.'
+            expect(page).to have_text(message)
+            expect(current_path).not_to eq resources_path
           end
         end
       end
@@ -168,7 +152,7 @@ RSpec.describe 'Signing in with a library magic link' do
         open_email(email)
         visit_in_email('Login to the GEC Library')
         expect(page).to have_text('GEC Library')
-        expect(page).to have_text('TEST Category-1 Dashboard - Business resource')
+        expect(page).to have_text('TEST Category-1 Dashboard - Education resource')
       end
 
       context 'when there is whitespace in the permitted domains' do
@@ -183,7 +167,7 @@ RSpec.describe 'Signing in with a library magic link' do
           open_email(email)
           visit_in_email('Login to the GEC Library')
           expect(page).to have_text('GEC Library')
-          expect(page).to have_text('TEST Category-1 Dashboard - Business resource')
+          expect(page).to have_text('TEST Category-1 Dashboard - Education resource')
         end
       end
 
@@ -268,7 +252,7 @@ RSpec.describe 'Signing in with a library magic link' do
         visit new_library_magic_link_path(organisation)
 
         expect(page).to have_text('You are already signed in.')
-        expect(page).to have_text('TEST Category-1 Dashboard - Business resource')
+        expect(page).to have_text('TEST Category-1 Dashboard - Education resource')
       end
     end
 
@@ -288,7 +272,7 @@ RSpec.describe 'Signing in with a library magic link' do
           fill_in 'user_password', with: user.password
           click_button 'Sign in'
           expect(current_path).to eq resources_path
-          expect(page).to have_text('TEST Category-1 Dashboard - Business resource')
+          expect(page).to have_text('TEST Category-1 Dashboard - Education resource')
         end
       end
 
@@ -321,7 +305,7 @@ RSpec.describe 'Signing in with a library magic link' do
             page.switch_to_window(page.windows[1])
             # Library page
             expect(current_path).to eq resources_path
-            expect(page).to have_text('TEST Category-1 Dashboard - Business resource')
+            expect(page).to have_text('TEST Category-1 Dashboard - Education resource')
           end
         end
       end
