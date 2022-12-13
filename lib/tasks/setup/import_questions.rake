@@ -33,9 +33,7 @@ namespace :setup do
       end
 
       %w(school-employee-questions.csv
-         school-representative-questions.csv
-         business-employee-questions.csv
-         business-representative-questions.csv).each do |f|
+        school-representative-questions.csv).each do |f|
         path = Rails.root.join base_path, f
 
         puts "\nImporting #{path}..."
