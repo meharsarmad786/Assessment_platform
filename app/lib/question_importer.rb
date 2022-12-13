@@ -18,21 +18,6 @@ class QuestionImporter
       current_section = nil
       question_section_map = {}
 
-      business_representative = Survey.find_or_initialize_by(
-        name: '2020 Business SA',
-        draft: false,
-        respondent_type: Survey.respondent_types['representative'],
-        organisation_type: Survey.organisation_types['business']
-      )
-      business_representative.save
-      business_employee = Survey.find_or_initialize_by(
-        name: '2020 Business EA',
-        draft: false,
-        respondent_type: Survey.respondent_types['employee'],
-        organisation_type: Survey.organisation_types['business'],
-        demographics_version: 'v1'
-      )
-      business_employee.save
       school_representative = Survey.find_or_initialize_by(
         name: '2020 Education SA',
         draft: false,
