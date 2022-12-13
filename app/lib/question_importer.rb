@@ -40,7 +40,7 @@ class QuestionImporter
 
         if !current_section || row['section_number'] != current_section.number
           # Quite important that the sections are all in order in the CSVs...
-          survey = Survey.find_by(respondent_type: row['survey'], organisation_type: Survey.organisation_types[row['organisation_type']])
+          survey = Survey.find_by(respondent_type: row['survey'], organisation_type: 'school')
           current_section = Section.find_or_initialize_by(
             survey_id: survey.id,
             number: row['section_number']
