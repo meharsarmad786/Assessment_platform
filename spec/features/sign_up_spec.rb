@@ -24,6 +24,47 @@ RSpec.describe 'Signup', type: :feature do
     create :survey, :representative, :business
   end
 
+  context 'previewing costs', js: true do
+    before do
+      visit '/'
+      click_link 'Education membership'
+    end
+
+    it 'works for a state school' do
+      expect(page).to have_content 'How much will GEC Membership be?'
+      fill_in 'num_of_respondents', with: 12
+      click_link 'Calculate'
+      expect(page).to have_content '£450'
+      fill_in 'num_of_respondents', with: 120
+      click_link 'Calculate'
+      expect(page).to have_content '£450'
+    end
+
+    it 'works for a non-maintained/international school' do
+      expect(page).to have_content 'How much will GEC Membership be?'
+      page.choose('A Non-Maintained/ International School')
+      fill_in 'num_of_respondents', with: 12
+      click_link 'Calculate'
+      expect(page).to have_content '£900'
+      fill_in 'num_of_respondents', with: 120
+      click_link 'Calculate'
+      expect(page).to have_content '£900'
+    end
+
+    it 'works for a multi academy trust/ LAs' do
+      expect(page).to have_content 'How much will GEC Membership be?'
+      page.choose('Multi-academy trust (MAT)/ LAs')
+      fill_in 'Number of settings', with: 2
+      fill_in 'num_of_respondents', with: 12
+      click_link 'Calculate'
+      expect(page).to have_content '£900'
+      fill_in 'Number of settings', with: 3
+      fill_in 'num_of_respondents', with: 120
+      click_link 'Calculate'
+      expect(page).to have_content '£1350'
+    end
+  end
+
   it 'I cannot directly visit the sign up page' do
     visit '/users/sign_up'
     expect(page).to_not have_content "Before you can make payment we need to set up your organisation's account."
@@ -43,240 +84,8 @@ RSpec.describe 'Signup', type: :feature do
     expect(page).to have_text 'Password not strong enough'
   end
 
-  context 'as a business', js: true do
-    before do
-      visit '/'
-      click_link 'Business membership'
-    end
-
-    it 'I can preview the cost' do
-      expect(page).to have_content 'How much will GEC Membership be?'
-      fill_in 'num_of_respondents', with: 12
-      click_link 'Calculate'
-      expect(page).to have_content '531'
-      fill_in 'num_of_respondents', with: 14_999
-      click_link 'Calculate'
-      expect(page).to have_content '44998'
-      click_button 'Continue'
-      expect(page).to have_content 'Great!'
-    end
-
-    context 'filling out the registration form correctly' do
-      let(:number_of_respondents) { 12 }
-
-      before do
-        fill_in 'num_of_respondents', with: number_of_respondents
-        click_link 'Calculate'
-        click_button 'Continue'
-        expect(page).to have_content 'Great!'
-        fill_in 'organisation_name', with: organisation_name
-        fill_in 'user_email', with: email
-        fill_in 'user_password', with: password
-        fill_in 'user_password_confirmation', with: password
-        check('terms_and_privacy', allow_label_click: true)
-      end
-
-      it "creates surveys for an organisation's assessments" do
-        expect {
-          click_button 'Send confirmation'
-        }.to change { AssessmentSurvey.count }.from(0).to(ActiveSurvey.business.count)
-      end
-
-      it 'tracks a sign up event with Mixpanel' do
-        expect { click_button 'Send confirmation' }.to change {
-          $tracker_log.length
-        }.by 2
-      end
-
-      it 'sends an event to Mixpanel with the correct data' do
-        click_button 'Send confirmation'
-        expect(page).to have_text 'A message with a confirmation link has been sent to your email address. Please follow the link to activate your account'
-
-        # Check the event and its properties are correct
-        parsed_event_message = parse_mixpanel_message(:event)
-        expect(parsed_event_message['data']['event']).to eq('Sign up')
-        parsed_event_message_properties = parsed_event_message['data']['properties']
-        expect(parsed_event_message_properties.dig('distinct_id')).to eq("user-#{User.last.id}")
-        expect(parsed_event_message_properties.dig('$email')).to eq(email)
-        expect(parsed_event_message_properties.dig('User role')).to eq('Owner')
-        expect(parsed_event_message_properties.dig('Organisation name')).to eq(organisation_name)
-        expect(parsed_event_message_properties.dig('Organisation type')).to eq(User.last.organisation.organisation_type.capitalize)
-
-        # Check whether profile properties are right
-        parsed_profile_message = parse_mixpanel_message(:profile_update, '"$set"')
-        parsed_profile_message_details = parsed_profile_message['data']['$set']
-        expect(parsed_profile_message_details.dig('$email')).to eq(email)
-        expect(parsed_profile_message_details.dig('$created').to_date).to eq(User.last.created_at.to_date)
-        expect(parsed_profile_message_details.dig('Organisation type')).to eq(User.last.organisation.organisation_type.capitalize)
-        expect(parsed_profile_message_details.dig('Organisation name')).to eq(organisation_name)
-        expect(parsed_profile_message_details.dig('User role')).to eq('Owner')
-      end
-
-      context 'and submitting it' do
-        before do
-          click_button 'Send confirmation'
-        end
-
-        it 'works' do
-          expect(page).to have_content 'A message with a confirmation link has been sent to your email address. Please follow the link to activate your account'
-        end
-
-        context 'sends a confirmation email' do
-          before do
-            open_email(email)
-          end
-
-          it 'confirming email sends a log in event to Mixpanel' do
-            expect {
-              visit_in_email 'Confirm my account'
-            }.to change { $tracker_log.length }.by 4
-          end
-
-          it 'and sends correct data to Mixpanel' do
-            # Remove previous tracking from the logs
-            $tracker_log = []
-
-            visit_in_email 'Confirm my account'
-
-            # Check the event and its properties are correct
-            parsed_event_message = parse_mixpanel_message(:event)
-            expect(parsed_event_message['data']['event']).to eq('Log in')
-            parsed_event_message_properties = parsed_event_message['data']['properties']
-            expect(parsed_event_message_properties.dig('distinct_id')).to eq("user-#{User.last.id}")
-            expect(parsed_event_message_properties.dig('User role')).to eq('Owner')
-            expect(parsed_event_message_properties.dig('Organisation name')).to eq(organisation_name)
-            expect(parsed_event_message_properties.dig('Organisation type')).to eq(User.last.organisation.organisation_type.capitalize)
-          end
-
-          context 'next step is 2FA setup' do
-            let!(:expected_price) do
-              format(
-                '%.2f',
-                PriceCalculator
-                  .business_cost(number_of_respondents)
-                  .fdiv(100)
-              )
-            end
-
-            before do
-              visit_in_email 'Confirm my account'
-            end
-
-            context 'setting up 2FA' do
-              before do
-                # Get the secret from the hidden input field. It's a bit sneaky but easier
-                # than scanning the QR code...
-                otp_secret = page.find('#otp_secret', visible: false).value
-                totp = ROTP::TOTP.new(otp_secret)
-                otp = totp.now
-                fill_in :otp_attempt, with: otp
-                click_button 'Submit'
-              end
-
-              it 'works' do
-                expect(page).to have_content 'Successfully configured two-factor authentication'
-              end
-            end
-
-            context 'if I fail to configure two-factor authentication' do
-              before do
-                fill_in :otp_attempt, with: 'wrong otp'
-                click_button 'Submit'
-              end
-
-              it 'lets me try again' do
-                expect(page).to have_content 'The code you provided was invalid, please try again.'
-                expect(page).to have_content 'Upgrade your security'
-              end
-
-              it 'does not let me start the assessment' do
-                visit '/'
-                expect(page).to have_content 'Upgrade your security'
-              end
-            end
-
-            context 'having setup OTP' do
-              before { setup_otp }
-
-              it 'I can make payment through stripe Checkout portal' do
-                expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{expected_price}", wait: 15)
-                expect(page).to have_content(email)
-                mock_stripe_checkout
-                expect(page).to have_content('Thank you for your payment', wait: 10)
-              end
-
-              context 'after payment' do
-                before { mock_stripe_checkout }
-
-                it 'I can see the correct number of respondents' do
-                  expect(page).to have_content 'We want to display your results in a way that makes sense for your organisation.'
-                  click_button 'Continue'
-                  element = page.find('#test-num-of-respondents')
-                  expect(element).to have_content number_of_respondents
-                end
-              end
-
-              context 'after not paying and visiting the dashboard' do
-                before do
-                  expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{expected_price}", wait: 15)
-                  expect(page).to have_content(email)
-                  # Click the cancel link. (I cannot add a helpful id to the page
-                  # because it is the Stripe Checkout page.)
-                  click_on(class: 'Header-BusinessLink')
-                end
-
-                xit 'accepts payment through stripe Checkout portal' do
-                  expect(page).to have_content('To begin your assessment, we need to take payment.')
-                  click_button 'Make Payment'
-                  expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{expected_price}", wait: 15)
-                  mock_stripe_checkout
-                  expect(page).to have_content('Thank you for your payment', wait: 10)
-                  expect(page).to have_content 'Upgrade your security'
-                end
-              end
-            end
-          end
-        end
-      end
-    end
-
-    context 'if I fail to sign up properly' do
-      let(:number_of_respondents) { 12 }
-
-      before do
-        fill_in 'num_of_respondents', with: number_of_respondents
-        click_link 'Calculate'
-        click_button 'Continue'
-        fill_in 'organisation_name', with: organisation_name
-        fill_in 'user_email', with: email
-        fill_in 'user_password', with: password
-        fill_in 'user_password_confirmation', with: 'Not the password'
-        check('terms_and_privacy', allow_label_click: true)
-        click_button 'Send confirmation'
-      end
-
-      it 'I am shown an appropriate error message' do
-        expect(page).to have_content 'Great!'
-        expect(page).to have_content "Password confirmation doesn't match Password"
-      end
-
-      it 'I can retry' do
-        expect(page).to have_content 'Great!'
-        fill_in 'organisation_name', with: organisation_name
-        fill_in 'user_password', with: password
-        fill_in 'user_password_confirmation', with: password
-        check('terms_and_privacy', allow_label_click: true)
-        click_button 'Send confirmation'
-        expect(page).to have_content 'A message with a confirmation link has been sent to your email address. Please follow the link to activate your account'
-        expect(current_path).to eq confirm_email_path
-      end
-    end
-  end
-
   context 'as a school', js: true do
     before do
-      create :survey, :employee, :school
-      create :survey, :representative, :school
       visit '/'
       click_link 'Education membership'
       fill_in 'num_of_respondents', with: 25
@@ -329,17 +138,15 @@ RSpec.describe 'Signup', type: :feature do
 
   context 'as a Multi Trust Academy school', js: true do
     let!(:number_of_trusts) { 2 }
-    let!(:expected_school_price) do
+    let!(:expected_price) do
       format(
         '%.2f',
         PriceCalculator
-          .school_cost(number_of_trusts, 'multi_academy_trust')
+          .cost(number_of_trusts, 'multi_academy_trust')
           .fdiv(100)
       )
     end
     before do
-      create :survey, :employee, :school
-      create :survey, :representative, :school
       visit '/'
       click_link 'Education membership'
       choose('Multi-academy trust (MAT)/ LAs')
@@ -378,7 +185,7 @@ RSpec.describe 'Signup', type: :feature do
         end
 
         it 'accepts payment through stripe Checkout portal' do
-          expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{expected_school_price}", wait: 15)
+          expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{expected_price}", wait: 15)
           expect(page).to have_content(email)
           mock_stripe_checkout
           expect(page).to have_content('Thank you for your payment', wait: 15)
@@ -387,7 +194,7 @@ RSpec.describe 'Signup', type: :feature do
         context 'after payment' do
           before do
             visit new_payment_path
-            expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{expected_school_price}", wait: 15)
+            expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{expected_price}", wait: 15)
             expect(page).to have_content(email)
             mock_stripe_checkout
           end
@@ -402,24 +209,22 @@ RSpec.describe 'Signup', type: :feature do
 
   context 'as an international school', js: true do
     let!(:number_of_trusts) { 2 }
-    let!(:expected_school_price) do
+    let!(:expected_price) do
       format(
         '%.2f',
         PriceCalculator
-          .school_cost(number_of_trusts, 'non_maintained_school')
+          .cost(number_of_trusts, 'non_maintained_school')
           .fdiv(100)
       )
     end
+
     before do
-      create :survey, :employee, :school
-      create :survey, :representative, :school
       visit '/'
       click_link 'Education membership'
       choose('A Non-Maintained/ International School')
       fill_in 'num_of_schools', with: number_of_trusts
       fill_in 'num_of_respondents', with: 25
       click_link 'Calculate'
-      expect(page).to have_content '900'
       click_button 'Continue'
       expect(page).to have_content 'Great!'
       fill_in 'organisation_name', with: FFaker::Education.school
@@ -452,7 +257,7 @@ RSpec.describe 'Signup', type: :feature do
         end
 
         it 'accepts payment through stripe Checkout portal' do
-          expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{expected_school_price}", wait: 15)
+          expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{expected_price}", wait: 15)
           expect(page).to have_content(email)
           mock_stripe_checkout
           expect(page).to have_content('Thank you for your payment', wait: 15)
@@ -460,7 +265,7 @@ RSpec.describe 'Signup', type: :feature do
 
         context 'after payment' do
           before do
-            expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{expected_school_price}", wait: 15)
+            expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{expected_price}", wait: 15)
             expect(page).to have_content(email)
             mock_stripe_checkout
           end
