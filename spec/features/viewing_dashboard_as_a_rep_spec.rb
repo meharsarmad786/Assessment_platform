@@ -49,7 +49,7 @@ RSpec.feature 'Viewing the dashboard as a rep', type: :feature, js: true do
 
         it 'rep can view resources page' do
           click_link 'View all resources'
-          expect(page).to have_content 'TEST Dashboard - Business resource'
+          expect(page).to have_content 'TEST Dashboard - Education resource'
         end
       end
     end

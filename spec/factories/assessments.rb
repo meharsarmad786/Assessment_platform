@@ -3,11 +3,17 @@ FactoryBot.define do
     organisation
 
     num_of_respondents { 1000 }
-
     gender_pay_gap { 10 }
     female_led { true }
     equal_leadership { true }
     equal_management { true }
+    students_on_role { 10 }
+    full_time_staff { 2 }
+    part_time_staff { 2 }
+    focusing_on_whole_setting { true }
+    cluster_is_using_gec { true }
+    existing_equalities_policy { false }
+    age_phase { 'All through' }
 
     # An ssessment must have surveys associated with it at the point of
     # creation.

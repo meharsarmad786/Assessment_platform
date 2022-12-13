@@ -18,8 +18,15 @@ FactoryBot.define do
       association :answer_value, factory: :likert_value
     end
 
+    #TODO delete once all off the business code is removed but keep for now to prevent other tests from failing
     trait :progress do
       association :question, :progress
+      association :submission, :representative
+      association :answer_value, factory: :progress_value
+    end
+
+    trait :progress2 do
+      association :question, :progress2
       association :submission, :representative
       association :answer_value, factory: :progress_value
     end

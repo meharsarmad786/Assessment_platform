@@ -1,7 +1,5 @@
 .max-w-lg.lg:max-w-xl.mx-auto.text-center
-  - if @organisation.organisation_type == 'business'
-    = render 'assessments/business_signup_header', current_step: 4
-  - elsif @organisation.school_type == 'multi_academy_trust'
+  - if @organisation.school_type == 'multi_academy_trust'
     = render 'assessments/multi_academy_trust_school_signup_header', current_step: 4
   - else
     = render 'assessments/school_signup_header', current_step: 3
