@@ -1,21 +1,21 @@
 = render 'dashboard/utility/card_container' do
   #test-locations-representatives
     %h2.title.text-xl.xl:text-2xl
-      = t("dashboard.representatives.#{@organisation.organisation_type}_intro")
+      Here you can see how your champions are getting on with completing the Self Assessment.
 
     .grid.lg:grid-cols-2.gap-3.my-3.lg:my-6.font-semibold.leading-tight
       .flex.items-center
         %span.font-number.text-6xl= @locations.size
-        %p.ml-2= t("dashboard.representatives.#{@organisation.organisation_type}_invited", count: @locations.size)
+        %p.ml-2= t("dashboard.champions.invited", count: @locations.size)
       .flex.items-center.text-green
         %span.font-number.text-6xl= @submitted_count
-        %p.ml-2= t("dashboard.representatives.#{@organisation.organisation_type}_submitted", count: @submitted_count)
+        %p.ml-2= t("dashboard.champions.submitted", count: @submitted_count)
       .flex.items-center.text-orange-dark
         %span.font-number.text-6xl= @in_progress_count
-        %p.ml-2= t("dashboard.representatives.#{@organisation.organisation_type}_in_progress", count: @in_progress_count)
+        %p.ml-2= t("dashboard.champions.in_progress", count: @in_progress_count)
       .flex.items-center.text-red
         %span.font-number.text-6xl= @unstarted_count
-        %p.ml-2= t("dashboard.representatives.#{@organisation.organisation_type}_unstarted", count: @unstarted_count)
+        %p.ml-2= t("dashboard.champions.unstarted", count: @unstarted_count)
 
     - @locations.each do |location|
       .border-dotted.border-b-2.leading-tight.py-2
@@ -25,4 +25,4 @@
               = location.representative.name
             %span.text-xs.md:text-base= location.name
           %div.rounded.px-2.w-24.text-center{class: "bg-#{status_colour_for(location.self_assessment_status)}"}
-            %span.text-sm.font-semibold.text-white.capitalize= t("location.self_assessment_status.#{location.self_assessment_status}")
+            %span.text-sm.font-semibold.text-white.capitalize= t("setting.self_assessment_status.#{location.self_assessment_status}")

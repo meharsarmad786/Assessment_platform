@@ -31,15 +31,15 @@ class LocationsController < ApplicationController
 
       if @locations.nil? || @locations.empty?
         # TODO: Add wording for MATs
-        flash[:alert] = t('location.school_empty_error')
+        flash[:alert] = t('setting.empty_error')
         redirect_to new_location_url
         return
       end
 
-      # All the location names must be unique
+      # All the setting names must be unique
       names = @locations.pluck(:name)
       unless names.length == names.uniq.length
-        flash.now[:alert] = "You've provided multiple locations with the same name."
+        flash.now[:alert] = "You've provided multiple settings with the same name."
 
         render 'new'
         raise ActiveRecord::Rollback
@@ -48,9 +48,9 @@ class LocationsController < ApplicationController
       # all? shortcuts when one returns false, we want to show all errors
       @locations.each(&:validate)
 
-      # Make sure the locations are valid (e.g. country is present)
+      # Make sure the settings are valid (e.g. country is present)
       if @locations.any? { |l| l.errors.any? }
-        flash.now[:alert] = "You've provided invalid locations."
+        flash.now[:alert] = "You've provided invalid settings."
         render 'new'
         raise ActiveRecord::Rollback
       end
