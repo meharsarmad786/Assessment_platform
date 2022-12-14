@@ -56,9 +56,8 @@ class MembershipsController < ApplicationController
     end
 
     # Get the current two active surveys.
-    # TODO: will change org type once all business data removed
-    active_employee_survey = ActiveSurvey.find_by(respondent_type: :employee, organisation_type: @organisation.organisation_type)
-    active_representative_survey = ActiveSurvey.find_by(respondent_type: :representative, organisation_type: @organisation.organisation_type)
+    active_employee_survey = ActiveSurvey.find_by(respondent_type: :employee, organisation_type: 'school')
+    active_representative_survey = ActiveSurvey.find_by(respondent_type: :representative, organisation_type: 'school')
 
     @assessment = @organisation.assessments.create!(
       num_of_respondents: respondents_string.to_i,

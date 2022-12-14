@@ -51,7 +51,7 @@ You'll also need to set up a Stripe account, webhook etc.
 
 New to the GEC? You may want to watch [the user types lunch & learn][user-types]
 (link requires a Pixie Labs Zoom account) which goes through the signup 
-journey for businesses and education, and how the different user types work
+education, and how the different user types work
 under the hood.
 
 ---
