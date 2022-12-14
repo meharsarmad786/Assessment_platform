@@ -204,43 +204,51 @@ RSpec.describe 'Viewing employee results', type: :feature do
         close_assessment!
       end
 
-      context 'if the organisation is a school', js: true do
-
-        context 'for a question without resources' do
-          before do
-            visit "/assessments/#{assessment.id}/employee_results"
-          end
-
-          it 'can view the recommended for a question', js: true do
-            expect(page).to have_content 'Your staff are finished'
-            find("#expand-section-#{section_number}-question-scores").click
-            el = find("#expand-#{employee_answer.question.id}")
-            page.scroll_to(el, :center)
-            el.click
-            expect(page).to have_content recommendation_1.title
-            expect(page).to have_content recommendation_1.body.to_plain_text
-          end
+      context 'for a question without resources' do
+        before do
+          visit "/assessments/#{assessment.id}/employee_results"
+          expect(page).to have_content 'Your staff are finished'
+          find("#expand-section-#{section_number}-question-scores").click
+          el = find("#expand-#{employee_answer.question.id}")
+          page.scroll_to(el, :center)
+          el.click
         end
 
-        context 'for a question with resources' do
-          # These live in our test Dato project.
-          let(:resource_title) { 'TEST Dashboard - Education resource' }
-          let(:resource_id) { '6402214' }
+        it 'can view the recommended for a question', js: true do
+          expect(page).to have_content recommendation_1.title
+          expect(page).to have_content recommendation_1.body.to_plain_text
+        end
 
-          before do
-            employee_answer.question.update(resource_one: resource_id)
-            visit "/assessments/#{assessment.id}/employee_results"
-          end
+        it 'only displays the top three recommendations', js: true do
+          expect(page).to have_content recommendation_1.title
+          expect(page).to have_content recommendation_2.title
+          expect(page).to have_content recommendation_3.title
+          expect(page).not_to have_content recommendation_4.title
+        end
 
-          it 'can only view the recommendations not the resources', js: true do
-            expect(page).to have_content 'Your staff are finished'
-            find("#expand-section-#{section_number}-question-scores").click
-            el = find("#expand-#{employee_answer.question.id}")
-            page.scroll_to(el, :center)
-            el.click
-            expect(page).to have_content recommendation_1.title
-            expect(page).not_to have_content resource_title
-          end
+        it 'displays the recommendations in postion order', js: true do
+          expect(page) =~ /#{recommendation_1.title}.*#{recommendation_2.title}.*#{recommendation_4.title}/
+        end
+      end
+
+      context 'for a question with resources' do
+        # These live in our test Dato project.
+        let(:resource_title) { 'TEST Dashboard - Education resource' }
+        let(:resource_id) { '6402214' }
+
+        before do
+          employee_answer.question.update(resource_one: resource_id)
+          visit "/assessments/#{assessment.id}/employee_results"
+        end
+
+        it 'can only view the recommendations not the resources', js: true do
+          expect(page).to have_content 'Your staff are finished'
+          find("#expand-section-#{section_number}-question-scores").click
+          el = find("#expand-#{employee_answer.question.id}")
+          page.scroll_to(el, :center)
+          el.click
+          expect(page).to have_content recommendation_1.title
+          expect(page).not_to have_content resource_title
         end
       end
     end
