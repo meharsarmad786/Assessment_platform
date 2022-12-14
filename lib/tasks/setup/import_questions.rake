@@ -32,7 +32,7 @@ namespace :setup do
         'db/seeds'
       end
 
-      %w(employee-questions.csv representative-questions.csv).each do |f|
+      %w(staff-questions.csv representative-questions.csv).each do |f|
         path = Rails.root.join base_path, f
 
         puts "\nImporting #{path}..."
