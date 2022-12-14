@@ -25,11 +25,6 @@ RSpec.describe AssessmentsController do
         get :start, params: { id: assessment.id }
         expect(response).to redirect_to(edit_assessment_path(assessment))
       end
-
-      it 'works for a business' do
-        get :start, params: { id: assessment.id }
-        expect(response).to redirect_to(edit_assessment_path(assessment))
-      end
     end
 
     context '#update' do

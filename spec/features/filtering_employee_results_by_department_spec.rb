@@ -17,7 +17,7 @@ RSpec.describe 'Filtering employee results by department', type: :feature, js: t
 
   before do
     # Sort out the self-assessment step.
-    assessment = create_self_assessment_closed_assessment_for_schools! user
+    assessment = create_self_assessment_closed_assessment! user
 
     # Launch it
     assessment.transition_to! :employee_assessment_launched

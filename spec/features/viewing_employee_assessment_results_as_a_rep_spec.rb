@@ -3,12 +3,11 @@ require 'rails_helper'
 RSpec.describe 'Viewing staff results', type: :feature, js: true do
   # Create an answer to a self-assessment so we can progress the assessment
   # through all the stages.
-  # TODO: revert back once business code is removed
-  let!(:answer) { create :answer, :progress2 }
+  let!(:answer) { create :answer, :progress }
   # The assessment we'll be tying stuff to
   let(:assessment) { answer.submission.assessment }
   # We'll move the assessment so it's owned by this org
-  let(:organisation) { create :organisation, :school, :complete_with_info2 }
+  let(:organisation) { create :organisation, :complete_with_info }
   let(:user) { organisation.owner }
 
   # Add some locations for filtering later.

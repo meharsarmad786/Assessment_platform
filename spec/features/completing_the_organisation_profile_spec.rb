@@ -1,13 +1,12 @@
 require 'rails_helper'
 
 RSpec.describe 'Completing the organisation profile', type: :feature do
-  # Fields common across business and education orgs.
   let(:gender_pay_gap) { 0 }
   let(:reason_for_signup) { FFaker::Company.catch_phrase }
   let!(:country) { create :country }
 
   context 'signed in as a school admin' do
-    let(:organisation) { create :organisation, :school }
+    let(:organisation) { create :organisation }
     let!(:assessment) { create :assessment, :self_assessment_launched, organisation: organisation }
     let(:educational_setting_type) { EducationalSettingType.names.sample }
 

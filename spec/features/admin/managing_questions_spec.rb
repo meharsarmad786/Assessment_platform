@@ -5,7 +5,7 @@ RSpec.describe 'When managing questions', type: :feature do
   before { admin_sign_in_and_otp admin }
 
   describe 'for self assessments' do
-    let!(:section) { create :section, :business_representative }
+    let!(:section) { create :section, :school_representative }
     let(:survey) { section.survey }
 
     it 'can create, update and delete progress questions' do
@@ -99,7 +99,7 @@ RSpec.describe 'When managing questions', type: :feature do
   end
 
   describe 'for employee assessments', js: true do
-    let!(:section) { create :section, :business_employee }
+    let!(:section) { create :section, :school_employee }
     let(:survey) { section.survey }
 
     it 'can create, update and delete likert questions' do

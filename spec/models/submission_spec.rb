@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.describe Submission, type: :model do
   let(:employee_submission) { create :submission, :employee }
-  let(:section) { create :section, :employee_survey }
+  let(:section) { create :section, :school_employee }
   let(:question) { create :question, :likert, section: section }
   let(:answer) { create :answer, :likert, question: question, submission: employee_submission }
   let(:optional_question) { create :question, :likert, :optional, section: section }

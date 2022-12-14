@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.describe SelfAssessmentsController do
   let(:user) { FactoryBot.create :user, :confirmed }
-  let!(:section) { FactoryBot.create :section, :business_representative }
+  let!(:section) { FactoryBot.create :section, :school_representative }
   let!(:assessment) { FactoryBot.create :assessment, :self_assessment_launched }
 
   describe 'POST create' do
@@ -24,10 +24,9 @@ RSpec.describe SelfAssessmentsController do
       end
 
       it 'redirects to the dashboard and shows an error' do
-        post :create, params: {assessment_id: assessment.id}
+        post :create, params: { assessment_id: assessment.id }
         expect(flash.alert).to include 'Oops, something went wrong! Please try again'
       end
     end
-
   end
 end
