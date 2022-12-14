@@ -1,12 +1,12 @@
 require 'rails_helper'
 
 RSpec.describe 'Viewing tickbox answers', js: true do
-  let!(:self_assessment_answer) { create(:answer, :progress) }
+  let!(:self_assessment_answer) { create(:answer, :progress2) }
   let!(:answer) { create(:answer, :tick) }
   let(:question) { answer.question }
   let(:survey) { assessment.employee_survey }
   let(:assessment) { answer.submission.assessment }
-  let(:organisation) { create(:organisation, :complete_with_info) }
+  let(:organisation) { create(:organisation, :school, :complete_with_info2) }
   let!(:location1) { create(:location, assessment: assessment) }
   let!(:location2) { create(:location, assessment: assessment) }
   let!(:department1) { create(:department, assessment: assessment) }
@@ -60,8 +60,8 @@ RSpec.describe 'Viewing tickbox answers', js: true do
     end
 
     it 'result section displays that comment' do
-      expect(page).to have_text('Employee comments (1)')
-      find('.text-center', text: 'Employee comments (1)').click
+      expect(page).to have_text('Staff comments (1)')
+      find('.text-center', text: 'Staff comments (1)').click
       expect(page).to have_content('Hello!!')
     end
   end

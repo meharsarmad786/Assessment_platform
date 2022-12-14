@@ -14,3 +14,4 @@ module Admins::SurveysHelper
     end
   end
 end
+# TODO: remove business once business code is removed

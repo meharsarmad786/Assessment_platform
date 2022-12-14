@@ -7,6 +7,7 @@ class Assessments::SelfAssessmentResultsController < ApplicationController
   after_action :track_view_results, only: :index
 
   def index
+    # TODO: change org_type to school
     @sections = Section.representative.joins(:survey)
       .where(survey: { id: @assessment.representative_survey, organisation_type: @organisation.organisation_type })
       .order(:number)
@@ -43,8 +44,7 @@ class Assessments::SelfAssessmentResultsController < ApplicationController
       @self_assessments, @assessment
     )
 
-    resource_type = @organisation.school? ? 'Education' : 'Business'
-    @resources = Resource.all resource_type
+    @resources = Resource.all 'Education'
   end
 
   private

@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.describe ComparisonQuery, type: :model do
   let!(:original_minimum_granularity) { Rails.configuration.minimum_granularity }
-  let!(:organisation) { create(:organisation, :complete_with_info) }
+  let!(:organisation) { create(:organisation, :school, :complete_with_info2) }
 
   let!(:answer) { create(:answer, :likert) }
   let!(:question) { answer.question }

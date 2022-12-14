@@ -1,4 +1,5 @@
 FactoryBot.define do
+  # TODO: remove business org type once business code is removed.
   factory :survey do
     name { FFaker::Company.name }
     respondent_type { :employee }
