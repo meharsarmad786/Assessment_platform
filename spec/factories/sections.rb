@@ -30,21 +30,22 @@ FactoryBot.define do
     end
 
     trait :tick do
-      after :create do |section, evaluator|
+      after :create do |section, _evaluator|
         create_list(:question, 5, :tick, section: section)
       end
     end
 
     trait :with_questions do
-      after :create do |section, evaluator|
+      after :create do |section, _evaluator|
         response_type = section.survey.representative? ? :progress : :likert
         create_list(:question, 5, response_type, section: section)
       end
     end
 
     trait :with_answered_questions do
-      after(:create) do |section, evaluator|
-        FactoryBot.create_list :question, 5, :with_answers, :progress, section: section
+      after(:create) do |section, _evaluator|
+        response_type = section.survey.representative? ? :progress : :likert
+        FactoryBot.create_list :question, 5, :with_answers, response_type, section: section
       end
     end
   end
