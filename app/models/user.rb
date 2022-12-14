@@ -28,7 +28,8 @@ class User < ApplicationRecord
 
   has_many :action_plan_items,
     inverse_of: :created_by,
-    foreign_key: :created_by_id
+    foreign_key: :created_by_id,
+    dependent: :destroy
 
   def assoc_with_another_org?(other_org)
     organisation != other_org

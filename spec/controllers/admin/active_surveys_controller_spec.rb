@@ -3,8 +3,8 @@ require 'rails_helper'
 RSpec.describe Admins::ActiveSurveysController do
   let!(:admin) { FactoryBot.create :admin }
   let!(:user) { FactoryBot.create :user }
-  let!(:education_representative_survey) { FactoryBot.create(:survey, :school, :representative) }
-  let!(:education_employee_survey) { FactoryBot.create(:survey, :school, :employee) }
+  let!(:representative_survey) { FactoryBot.create(:survey, :school, :representative) }
+  let!(:employee_survey) { FactoryBot.create(:survey, :school, :employee) }
 
   context "when an admin is signed in" do
     before do
@@ -21,8 +21,8 @@ RSpec.describe Admins::ActiveSurveysController do
       it "can create active surveys" do
         expect {
           patch :update_all, params: {
-            active_education_representative: education_representative_survey.id,
-            active_education_employee: education_employee_survey.id
+            active_education_representative: representative_survey.id,
+            active_education_employee: employee_survey.id
           }
         }.to change {
           ActiveSurvey.count
@@ -40,23 +40,23 @@ RSpec.describe Admins::ActiveSurveysController do
     end
 
     context "with active surveys already set" do
-      let!(:education_representative_active_survey) { ActiveSurvey.create(survey: education_representative_survey, organisation_type: :school, respondent_type: :representative) }
-      let!(:education_employee_active_survey) { ActiveSurvey.create(survey: education_employee_survey, organisation_type: :school, respondent_type: :employee) }
-      let!(:new_education_representative_survey) { FactoryBot.create(:survey, :school, :representative) }
-      let!(:new_education_employee_survey) { FactoryBot.create(:survey, :school, :employee) }
+      let!(:representative_active_survey) { ActiveSurvey.create(survey: representative_survey, organisation_type: :school, respondent_type: :representative) }
+      let!(:employee_active_survey) { ActiveSurvey.create(survey: employee_survey, organisation_type: :school, respondent_type: :employee) }
+      let!(:new_representative_survey) { FactoryBot.create(:survey, :school, :representative) }
+      let!(:new_employee_survey) { FactoryBot.create(:survey, :school, :employee) }
 
       it "can update active surveys" do
         expect {
           patch :update_all, params: {
-            active_education_representative: new_education_representative_survey.id,
-            active_education_employee: new_education_employee_survey.id
+            active_education_representative: new_representative_survey.id,
+            active_education_employee: new_employee_survey.id
           }
         }.to change { ActiveSurvey.school.representative.first.survey }
-          .from(education_representative_survey)
-          .to(new_education_representative_survey)
+          .from(representative_survey)
+          .to(new_representative_survey)
         .and change { ActiveSurvey.school.employee.first.survey }
-          .from(education_employee_survey)
-          .to(new_education_employee_survey)
+          .from(employee_survey)
+          .to(new_employee_survey)
       end
 
       it "can display error if update all fails" do
