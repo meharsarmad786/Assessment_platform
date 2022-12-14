@@ -15,7 +15,7 @@ RSpec.describe 'Viewing the resources' do
   end
 
   context 'signed in as an organisation owner who has not yet launched their assessment' do
-    let(:organisation) { create :organisation, :school, :complete_with_info2 }
+    let(:organisation) { create :organisation, :complete_with_info }
     let!(:assessment) { create :assessment, organisation: organisation }
 
     before do
@@ -42,7 +42,7 @@ RSpec.describe 'Viewing the resources' do
   end
 
   context 'signed in as an organisation owner' do
-    let(:organisation) { create :organisation, :school, :complete_with_info2 }
+    let(:organisation) { create :organisation, :complete_with_info }
     let!(:assessment) { create :assessment, :self_assessment_launched, organisation: organisation }
 
     before do

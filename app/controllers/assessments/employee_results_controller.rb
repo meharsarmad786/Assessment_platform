@@ -85,6 +85,6 @@ class Assessments::EmployeeResultsController < ApplicationController
   end
 
   def track_view_results
-    MixpanelTracker.track_view_results(current_user, 'Employee assessment', request.remote_ip) unless current_admin
+    MixpanelTracker.track_view_results(current_user, 'Staff assessment', request.remote_ip) unless current_admin
   end
 end

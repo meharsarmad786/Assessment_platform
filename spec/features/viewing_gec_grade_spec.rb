@@ -6,7 +6,7 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
   let!(:section) { FactoryBot.create(:section, :school_representative, :with_questions, number: 1, survey: assessment.representative_survey) }
   let!(:section_2) { FactoryBot.create(:section, :school_representative, :with_questions, number: 2, survey: assessment.representative_survey) }
   let(:user) { FactoryBot.create :user, :confirmed }
-  let(:organisation) { FactoryBot.create :organisation, :school, :complete_with_info2, owner: user }
+  let(:organisation) { FactoryBot.create :organisation, :complete_with_info, owner: user }
   let!(:assessment) { FactoryBot.create :assessment, :setting_up }
   let(:mark_license_copy) { 'You can display your GEC Mark, in its original form, on your website and marketing materials.' }
 
@@ -317,7 +317,7 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
 
       context 'with two assessments' do
         let(:user2) { FactoryBot.create :user, :confirmed }
-        let(:organisation2) { FactoryBot.create :organisation, :school, :complete_with_info2, owner: user2 }
+        let(:organisation2) { FactoryBot.create :organisation, :complete_with_info, owner: user2 }
 
         context 'first one a year ago' do
           let(:old_assessment) { FactoryBot.create :assessment, :setting_up }
