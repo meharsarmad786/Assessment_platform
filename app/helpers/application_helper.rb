@@ -54,14 +54,6 @@ module ApplicationHelper
     Markdown.new(text).to_html.html_safe
   end
 
-  def organisation_name_for(organisation)
-    organisation.organisation_type == 'business' ? 'organisation' : 'setting'
-  end
-
-  def department_name_for(organisation)
-    organisation.organisation_type == 'business' ? 'department' : 'group'
-  end
-
   def comparison_params
     params.permit(:assessment_id, compare: [:assessment_id, :location_id, :department_id])
   end

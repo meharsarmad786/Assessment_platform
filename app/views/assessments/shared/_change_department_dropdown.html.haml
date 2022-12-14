@@ -1,5 +1,5 @@
-= render 'assessments/shared/custom_dropdown', dropdown_button_copy: selected_dropdown_copy(@department, default: "All #{department_name_for(assessment.organisation).capitalize.pluralize}") do
-  = link_to "All #{department_name_for(assessment.organisation).capitalize.pluralize}", send(path_helper, assessment.id, filterable_params.merge(department: nil)), class: dropdown_option_styles(@department.nil?)
+= render 'assessments/shared/custom_dropdown', dropdown_button_copy: selected_dropdown_copy(@department, default: "All Groups") do
+  = link_to "All Groups", send(path_helper, assessment.id, filterable_params.merge(department: nil)), class: dropdown_option_styles(@department.nil?)
   - departments.each do |department|
     = link_to department.name, send(path_helper, assessment.id, filterable_params.merge(department: department.id)), class: highlighted_option_styles(department, currently_selected: @department)
 
