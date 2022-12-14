@@ -120,7 +120,7 @@ RSpec.describe 'Viewing staff results', type: :feature, js: true do
       expect(parsed_event_message_details.dig('distinct_id')).to eq("user-#{rep.id}")
       expect(parsed_event_message_details.dig('User role')).to eq('Representative')
       expect(parsed_event_message_details.dig('$email')).to eq(rep.email)
-      expect(parsed_event_message_details.dig('Results type')).to eq('Employee assessment')
+      expect(parsed_event_message_details.dig('Results type')).to eq('Staff assessment')
       expect(parsed_event_message_details.dig('Organisation name')).to eq(user.organisation.name)
       expect(parsed_event_message_details.dig('Organisation type')).to eq(user.organisation.organisation_type.capitalize)
 
@@ -146,7 +146,7 @@ RSpec.describe 'Viewing staff results', type: :feature, js: true do
     before do
       sign_in_and_otp rep.reload
       visit '/'
-      click_link(title: 'View full staff results')
+      click_link(title: 'View full employee results')
     end
 
     it 'only shows one settings results' do
