@@ -54,16 +54,6 @@ module ApplicationHelper
     Markdown.new(text).to_html.html_safe
   end
 
-  # Get the correct name for employees, based on org type
-  def employee_name_for(organisation)
-    organisation.business? ? 'employee' : 'staff'
-  end
-
-  # No 'staffs'...
-  def pluralized_employee_name_for(organisation)
-    organisation.organisation_type == 'business' ? 'employees' : 'staff'
-  end
-
   def organisation_name_for(organisation)
     organisation.organisation_type == 'business' ? 'organisation' : 'setting'
   end
