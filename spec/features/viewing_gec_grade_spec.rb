@@ -3,8 +3,8 @@ require 'active_support/testing/time_helpers'
 include ActiveSupport::Testing::TimeHelpers
 
 RSpec.describe 'Viewing GEC mark', type: :feature do
-  let!(:section) { FactoryBot.create(:section, :school_representative, :with_questions, number: 1, survey: assessment.representative_survey) }
-  let!(:section_2) { FactoryBot.create(:section, :school_representative, :with_questions, number: 2, survey: assessment.representative_survey) }
+  let!(:section) { FactoryBot.create(:section, :representative, :with_questions, number: 1, survey: assessment.representative_survey) }
+  let!(:section_2) { FactoryBot.create(:section, :representative, :with_questions, number: 2, survey: assessment.representative_survey) }
   let(:user) { FactoryBot.create :user, :confirmed }
   let(:organisation) { FactoryBot.create :organisation, :complete_with_info, owner: user }
   let!(:assessment) { FactoryBot.create :assessment, :setting_up }

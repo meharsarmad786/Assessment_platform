@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.describe 'Launching the employee assessment', js: true, type: :feature do
   context 'as an organisation owner' do
-    let!(:section) { FactoryBot.create :section, :school_representative, :with_questions }
+    let!(:section) { FactoryBot.create :section, :representative, :with_questions }
     let(:assessment) { FactoryBot.create :assessment, :self_assessment_launched }
     let(:submission) { FactoryBot.create :submission, :representative, assessment: assessment }
     let(:user) { submission.result.user }

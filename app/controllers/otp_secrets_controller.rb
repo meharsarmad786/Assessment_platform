@@ -22,8 +22,7 @@ class OtpSecretsController < ApplicationController
     redirect_to after_create_path if current_user.last_otp_at.present?
   end
 
-  # Decide where to go once 2FA is enabled. If
-  # it's a school go straight to the final check (Assessments#show).
+  # Decide where to go once 2FA is enabled.
   def after_create_path
     if @organisation.owner == current_user && @organisation.current_assessment.in_state?(:unpaid)
       return new_payment_path
