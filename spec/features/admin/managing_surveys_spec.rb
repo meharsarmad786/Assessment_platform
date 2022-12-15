@@ -37,7 +37,7 @@ RSpec.describe 'Admin', type: :feature do
   end
 
   context 'when a survey is complete with sections and questions' do
-    let!(:section) { create(:section, :tick, :school_employee, number: 1, survey: survey) }
+    let!(:section) { create(:section, :tick, :employee, number: 1, survey: survey) }
 
     it 'can publish a valid survey' do
       visit edit_admins_survey_path(survey)

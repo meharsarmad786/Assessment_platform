@@ -4,7 +4,7 @@ RSpec.describe 'Using the save button', type: :feature do
   context 'as a rep/admin' do
     let!(:assessment) { FactoryBot.create :assessment, :self_assessment_launched }
     let(:survey) { assessment.representative_survey }
-    let!(:section) { FactoryBot.create(:section, :school_representative, :with_questions, number: 1, survey: survey) }
+    let!(:section) { FactoryBot.create(:section, :representative, :with_questions, number: 1, survey: survey) }
     let(:user) { FactoryBot.create :user, :confirmed }
 
     it 'saves your progress, brings you back to the section' do
@@ -41,7 +41,7 @@ RSpec.describe 'Using the save button', type: :feature do
     let(:assessment) { create(:assessment, :employee_assessment_launched) }
     let(:survey) { assessment.employee_survey }
     let(:organisation) { assessment.organisation }
-    let!(:section) { create(:section, :school_employee, :with_questions, number: 1, survey: survey) }
+    let!(:section) { create(:section, :employee, :with_questions, number: 1, survey: survey) }
 
     it 'saves your progress, brings you back to the section' do
       token = MagicLink.for(email, organisation)
