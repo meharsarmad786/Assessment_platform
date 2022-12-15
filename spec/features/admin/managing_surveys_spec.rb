@@ -14,7 +14,6 @@ RSpec.describe 'Admin', type: :feature do
     expect(page).to have_content('New Survey:')
     expect(page).to_not have_button('Publish')
     fill_in('survey_name', with: 'New Survey')
-    select('Education', from: 'survey_organisation_type')
     select('Employee Assessment', from: 'survey_respondent_type')
     select('V1', from: 'survey_demographics_version')
 
