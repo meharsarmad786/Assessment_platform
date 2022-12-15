@@ -48,13 +48,13 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
         select country.name
       end
       click_button 'Continue'
-      expect(page).to have_text("You've provided multiple locations with the same name.")
+      expect(page).to have_text("You've provided multiple settings with the same name.")
       first("input[placeholder='e.g. Setting name']").fill_in with: 'The Big Apple'
       click_button 'Continue'
       add_two_representatives
       click_button 'Final check'
       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
-      # MATs need to have champions, so we would see location twice, once with locations and once with champions.
+      # MATs need to have champions, so we would see location twice, once with settings and once with champions.
       expect(page).to have_text('The Big Smoke').twice
     end
 
