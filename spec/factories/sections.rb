@@ -6,11 +6,11 @@ FactoryBot.define do
     duration { 5 }
     survey
 
-    trait :school_representative do
+    trait :representative do
       association(:survey, :school, :representative)
     end
 
-    trait :school_employee do
+    trait :employee do
       association(:survey, :school, :employee)
     end
 

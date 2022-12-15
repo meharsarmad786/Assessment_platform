@@ -5,8 +5,8 @@ RSpec.describe 'Employee assessments', :js, :visual, type: :feature do
   let(:email) { FFaker::Internet.email }
   let(:assessment) { create(:assessment, :employee_assessment_launched) }
   let(:organisation) { assessment.organisation }
-  let!(:section) { FactoryBot.create(:section, :school_employee, :with_questions, number: 1) }
-  let!(:section_2) { FactoryBot.create(:section, :school_employee, :with_questions, number: 2, survey: section.survey) }
+  let!(:section) { FactoryBot.create(:section, :employee, :with_questions, number: 1) }
+  let!(:section_2) { FactoryBot.create(:section, :employee, :with_questions, number: 2, survey: section.survey) }
   let!(:location) { create(:location, assessment: assessment) }
   let!(:department) { create(:department, assessment: assessment) }
 
