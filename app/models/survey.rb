@@ -8,10 +8,9 @@ class Survey < ApplicationRecord
   has_one :active_survey, dependent: :destroy
 
   enum respondent_type: { employee: 0, representative: 1 }
-  enum organisation_type: { school: 1 }
   enum demographics_version: { v1: 0, v2: 1 }, _suffix: 'demographics'
 
-  validates :name, :respondent_type, :organisation_type, presence: true
+  validates :name, :respondent_type, presence: true
   validates :demographics_version, presence: true,
     if: Proc.new { |s| s.employee? }
 end

@@ -5,10 +5,10 @@ RSpec.describe 'Signup', type: :feature do
   let(:password) { FFaker::Internet.password(15) }
   let(:organisation_name) { FFaker::Company.name }
 
-  let!(:employee_school_survey) { FactoryBot.create(:survey, :school, :employee) }
-  let!(:rep_school_survey) { FactoryBot.create(:survey, :school, :representative) }
-  let!(:employee_school_active_survey) { ActiveSurvey.create(survey: employee_school_survey, respondent_type: employee_school_survey.respondent_type) }
-  let!(:rep_school_active_survey) { ActiveSurvey.create(survey: rep_school_survey, respondent_type: rep_school_survey.respondent_type) }
+  let!(:employee_survey) { FactoryBot.create(:survey, :employee) }
+  let!(:rep_survey) { FactoryBot.create(:survey, :representative) }
+  let!(:employee_active_survey) { ActiveSurvey.create(survey: employee_survey, respondent_type: employee_survey.respondent_type) }
+  let!(:rep_active_survey) { ActiveSurvey.create(survey: rep_survey, respondent_type: rep_survey.respondent_type) }
 
   let(:mock_stripe_checkout) do
     Assessment.last.transition_to! :setting_up

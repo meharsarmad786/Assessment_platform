@@ -8,7 +8,7 @@ class Assessments::SelfAssessmentResultsController < ApplicationController
 
   def index
     @sections = Section.representative.joins(:survey)
-      .where(survey: { id: @assessment.representative_survey, organisation_type: 'school' })
+      .where(survey: { id: @assessment.representative_survey })
       .order(:number)
     @representatives = @assessment.representatives
     @locations = @assessment.locations

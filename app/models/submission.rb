@@ -49,7 +49,7 @@ class Submission < ApplicationRecord
 
     total_questions = Question.
       joins(section: :survey).
-      where(survey: { id: assessment.surveys.pluck(:id), respondent_type: respondent_type, organisation_type: 'school' })
+      where(survey: { id: assessment.surveys.pluck(:id), respondent_type: respondent_type })
       .required.count
 
     total_questions == self.answers.joins(:question).

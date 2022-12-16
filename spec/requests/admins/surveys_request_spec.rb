@@ -5,7 +5,7 @@ RSpec.describe 'Surveys', type: :request do
   let(:user) { FactoryBot.create :user }
   # Survey names are specified so Factory Bot does not add some special characters to them,
   # which appear as html codes after rendering and break tests :(
-  let(:survey) { FactoryBot.create :survey, name: 'Simple survey name', organisation_type: 'school' }
+  let(:survey) { FactoryBot.create :survey, name: 'Simple survey name' }
   let(:published_survey) { FactoryBot.create :survey, :published, name: 'Published survey name' }
 
   before do
@@ -29,7 +29,6 @@ RSpec.describe 'Surveys', type: :request do
           survey: {
             name: 'My Survey',
             respondent_type: 'employee',
-            organisation_type: 'school',
             demographics_version: 'v1'
           }
         }
@@ -42,7 +41,6 @@ RSpec.describe 'Surveys', type: :request do
           survey: {
             name: 'My Survey',
             respondent_type: 'employee',
-            organisation_type: 'school',
             demographics_version: 'v1'
           },
           commit: 'Save'
@@ -56,7 +54,6 @@ RSpec.describe 'Surveys', type: :request do
           survey: {
             name: 'My Survey',
             respondent_type: 'employee',
-            organisation_type: 'school',
             demographics_version: 'v1'
           },
           commit: 'Publish'
@@ -71,7 +68,6 @@ RSpec.describe 'Surveys', type: :request do
           survey: {
             name: '',
             respondent_type: 'employee',
-            organisation_type: 'school',
             demographics_version: 'v1'
           }
         }
@@ -84,7 +80,6 @@ RSpec.describe 'Surveys', type: :request do
             survey: {
               name: 'My Survey',
               respondent_type: 'wrong',
-              organisation_type: 'school',
               demographics_version: 'v1'
             }
           }
@@ -97,7 +92,6 @@ RSpec.describe 'Surveys', type: :request do
             survey: {
               name: 'My Survey',
               respondent_type: 'employee',
-              organisation_type: 'school',
               demographics_version: 'wrong'
             }
           }

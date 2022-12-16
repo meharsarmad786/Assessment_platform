@@ -1,7 +1,6 @@
 = render 'admins/shared/errors', f: f
 
 %div
-  = f.hidden_field :organisation_type, value: 'school'
   .field
     = f.label :name, 'Survey title', class: 'form-label'
     = f.text_field :name, required: true, class: "form-field"

@@ -1,7 +1,7 @@
 class DashboardController < ApplicationController
   def show
     # sections for sample
-    most_recent_survey = Survey.representative.school.order(created_at: :desc).first
+    most_recent_survey = Survey.representative.order(created_at: :desc).first
     @self_assessments_sections = if most_recent_survey
       most_recent_survey.sections.order(number: :asc)
     else
@@ -197,7 +197,6 @@ class DashboardController < ApplicationController
         .order(number: :asc)
     else
       most_recent_survey = Survey.employee
-        .where(organisation_type: 'school')
         .order(created_at: :desc).first
       @employee_assessments_sections = if most_recent_survey
         most_recent_survey.sections.order(number: :asc)
@@ -227,7 +226,7 @@ class DashboardController < ApplicationController
   def load_education_data!
     @resources = Resource.sample('Education')
     # scope sections to the assessment survey
-    most_recent_survey = Survey.representative.school
+    most_recent_survey = Survey.representative
       .order(created_at: :desc).first
 
     # Safety check; especially in tests we don't always have a survey

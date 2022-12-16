@@ -3,8 +3,8 @@ require 'rails_helper'
 RSpec.describe Admins::ActiveSurveysController do
   let!(:admin) { FactoryBot.create :admin }
   let!(:user) { FactoryBot.create :user }
-  let!(:representative_survey) { FactoryBot.create(:survey, :school, :representative) }
-  let!(:employee_survey) { FactoryBot.create(:survey, :school, :employee) }
+  let!(:representative_survey) { FactoryBot.create(:survey, :representative) }
+  let!(:employee_survey) { FactoryBot.create(:survey, :employee) }
 
   context "when an admin is signed in" do
     before do
@@ -42,8 +42,8 @@ RSpec.describe Admins::ActiveSurveysController do
     context "with active surveys already set" do
       let!(:representative_active_survey) { ActiveSurvey.create(survey: representative_survey, respondent_type: :representative) }
       let!(:employee_active_survey) { ActiveSurvey.create(survey: employee_survey, respondent_type: :employee) }
-      let!(:new_representative_survey) { FactoryBot.create(:survey, :school, :representative) }
-      let!(:new_employee_survey) { FactoryBot.create(:survey, :school, :employee) }
+      let!(:new_representative_survey) { FactoryBot.create(:survey, :representative) }
+      let!(:new_employee_survey) { FactoryBot.create(:survey, :employee) }
 
       it "can update active surveys" do
         expect {
