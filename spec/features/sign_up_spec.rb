@@ -7,8 +7,8 @@ RSpec.describe 'Signup', type: :feature do
 
   let!(:employee_school_survey) { FactoryBot.create(:survey, :school, :employee) }
   let!(:rep_school_survey) { FactoryBot.create(:survey, :school, :representative) }
-  let!(:employee_school_active_survey) { ActiveSurvey.create(survey: employee_school_survey, organisation_type: employee_school_survey.organisation_type, respondent_type: employee_school_survey.respondent_type) }
-  let!(:rep_school_active_survey) { ActiveSurvey.create(survey: rep_school_survey, organisation_type: rep_school_survey.organisation_type, respondent_type: rep_school_survey.respondent_type) }
+  let!(:employee_school_active_survey) { ActiveSurvey.create(survey: employee_school_survey, respondent_type: employee_school_survey.respondent_type) }
+  let!(:rep_school_active_survey) { ActiveSurvey.create(survey: rep_school_survey, respondent_type: rep_school_survey.respondent_type) }
 
   let(:mock_stripe_checkout) do
     Assessment.last.transition_to! :setting_up
