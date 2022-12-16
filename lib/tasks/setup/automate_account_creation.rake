@@ -89,7 +89,7 @@ namespace :setup do
     ActiveRecord::Base.transaction do
       email_domain = organisation.permitted_domains_array.first
       # To avoid clashes with employee emails when running this more than once
-      # for the same business
+      # for the same organisation
       timestamp = Time.now.to_i
       ENV['COUNT'].to_i.times do |iteration|
         # Submitting a survey involves:
