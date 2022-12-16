@@ -74,7 +74,7 @@ class DashboardController < ApplicationController
 
       load_employee_assessment_sections!
       begin
-        load_education_data! if @organisation.school?
+        load_education_data!
       rescue Graphlient::Errors::ConnectionFailedError
         @resources = []
       end
@@ -114,7 +114,7 @@ class DashboardController < ApplicationController
       # We already fetch some resources above for the logged-out sample, but at
       # this point we may need to fetch a different sample if the user has a school
       # type organisation.
-      load_education_data! if @organisation.school?
+      load_education_data!
     rescue Graphlient::Errors::ConnectionFailedError
       @resources = []
     end
