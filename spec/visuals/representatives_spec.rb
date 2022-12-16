@@ -3,7 +3,7 @@ require 'rails_helper'
 RSpec.describe 'Representatives', :js, :visual, type: :feature do
   let!(:country) { create :country }
   let(:city) { FFaker::Address.city }
-  let!(:organisation) { FactoryBot.create :organisation, :school, school_type: 'multi_academy_trust' }
+  let!(:organisation) { FactoryBot.create :organisation, school_type: 'multi_academy_trust' }
   let(:user) { organisation.owner }
   let!(:assessment) { FactoryBot.create :assessment, :setting_up, organisation: organisation }
 

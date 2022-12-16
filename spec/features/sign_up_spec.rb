@@ -65,7 +65,7 @@ RSpec.describe 'Signup', type: :feature do
   it "doesn't let me use a weak password" do
     weedy_password = 'thegec'
 
-    visit '/users/sign_up?num_of_respondents=10&organisation_type=school'
+    visit '/users/sign_up?num_of_respondents=10'
     fill_in 'organisation_name', with: organisation_name
     fill_in 'user_email', with: email
     fill_in 'user_password', with: weedy_password

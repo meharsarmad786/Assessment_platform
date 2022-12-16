@@ -107,7 +107,6 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
         expect(parsed_event_message_details.dig('$email')).to eq(user.email)
         expect(parsed_event_message_details.dig('User role')).to eq(user.type.to_s.humanize)
         expect(parsed_event_message_details.dig('Organisation name')).to eq(user.organisation.name)
-        expect(parsed_event_message_details.dig('Organisation type')).to eq(user.organisation.organisation_type.capitalize)
 
         # Look at profile properties
         # 1. Check first action plan added date - (set_once)
@@ -260,7 +259,6 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
         expect(parsed_event_message_details.dig('$email')).to eq(user.email)
         expect(parsed_event_message_details.dig('User role')).to eq(user.type.to_s.humanize)
         expect(parsed_event_message_details.dig('Organisation name')).to eq(user.organisation.name)
-        expect(parsed_event_message_details.dig('Organisation type')).to eq(user.organisation.organisation_type.capitalize)
 
         # Look at profile properties
         # 1. Check first action plan added date - (set_once)

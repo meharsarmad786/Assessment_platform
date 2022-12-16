@@ -3,9 +3,8 @@ require 'rails_helper'
 RSpec.describe MembershipsController do
 
   context 'as a school' do
-    let(:org_type) { "school" }
-    context "if the submitted number of employees submitted is not a number" do
-      let(:params) { { num_of_respondents: "Not a number", organisation_type: org_type } }
+    context 'if the submitted number of employees submitted is not a number' do
+      let(:params) { { num_of_respondents: "Not a number" } }
       it 'shows an helpful flash message' do
         patch :create, params: params
         expect(flash[:alert]).to include("The number of staff must be a whole number.")
@@ -18,7 +17,7 @@ RSpec.describe MembershipsController do
     end
 
     context "if the submitted number of employees submitted is not positive number" do
-      let(:params) { { num_of_respondents: 0, organisation_type: org_type } }
+      let(:params) { { num_of_respondents: 0 } }
       it 'shows an helpful flash message' do
         patch :create, params: params
         expect(flash[:alert]).to include('The number of staff must be 1 or greater')

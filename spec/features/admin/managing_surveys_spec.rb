@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.describe 'Admin', type: :feature do
   let(:admin) { FactoryBot.create :admin, :previously_signed_in }
-  let(:survey) { FactoryBot.create :survey, organisation_type: 'school' }
+  let(:survey) { FactoryBot.create :survey }
 
   before do
     admin_sign_in_and_otp admin

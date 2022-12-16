@@ -24,7 +24,6 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
 
     context 'shows me the correct questions' do
       before do
-        organisation.update(organisation_type: :school)
         assessment.representative_survey = section.survey
         visit '/'
         click_link 'Complete Self Assessment'

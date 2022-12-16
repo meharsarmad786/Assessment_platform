@@ -150,7 +150,6 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
             let(:section_number) { question.section.number }
 
             before do
-              assessment.organisation.update!(organisation_type: 'school')
               answer.question.update(resource_one: resource_id)
               answer.question.section.survey.update(organisation_type: :school)
               answer.submission.assessment.organisation.update(
@@ -212,7 +211,6 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
           expect(parsed_event_message_details.dig('User role')).to eq('Owner')
           expect(parsed_event_message_details.dig('Results type')).to eq('Self assessment')
           expect(parsed_event_message_details.dig('Organisation name')).to eq(user.organisation.name)
-          expect(parsed_event_message_details.dig('Organisation type')).to eq(user.organisation.organisation_type.capitalize)
 
           # Check whether profile properties are right
           # 1. Check first time the results were viewed - (set_once)

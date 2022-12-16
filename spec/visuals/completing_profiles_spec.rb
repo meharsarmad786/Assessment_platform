@@ -5,7 +5,7 @@ RSpec.describe 'Completing profiles', :js, :visual, type: :feature do
   let(:reason_for_signup) { FFaker::Company.catch_phrase }
 
   context 'as a school admin' do
-    let(:organisation) { create :organisation, :school }
+    let(:organisation) { create :organisation }
     let!(:assessment) { create :assessment, :self_assessment_launched, organisation: organisation }
     let(:educational_setting_type) { EducationalSettingType.names.sample }
 

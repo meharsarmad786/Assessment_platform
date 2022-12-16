@@ -2,7 +2,6 @@ FactoryBot.define do
   factory :organisation do
     association :owner, :confirmed, factory: :user
     name { FFaker::Company.name }
-    organisation_type { :school }
     permitted_domains { FFaker::Internet.domain_name }
     membership_active_until { 1.year.from_now }
 

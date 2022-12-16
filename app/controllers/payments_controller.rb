@@ -10,7 +10,6 @@ class PaymentsController < ApplicationController
   # Creates a Checkout session in Stripe and renders the `new` page which
   # immediately redirects users to a Stripe checkout page.
   def create_checkout_session
-    organisation_type = current_user.owner_of.organisation_type
     cost = PriceCalculator.cost(@assessment.num_of_schools, @assessment.organisation.school_type)
 
     line_item = {
