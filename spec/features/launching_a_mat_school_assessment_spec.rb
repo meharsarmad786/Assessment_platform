@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.feature 'Launching a school assessment', type: :feature, js: true do
   let(:user) { FactoryBot.create :user, :confirmed }
-  let!(:organisation) { FactoryBot.create :organisation, :school, owner: user, school_type: 'multi_academy_trust', has_locations: true }
+  let!(:organisation) { FactoryBot.create :organisation, owner: user, school_type: 'multi_academy_trust', has_locations: true }
   let!(:assessment) { FactoryBot.create :assessment, :setting_up, organisation: organisation }
   let!(:country) { create :country }
 
@@ -13,9 +13,6 @@ RSpec.feature 'Launching a school assessment', type: :feature, js: true do
       click_link 'Start assessment'
     end
 
-    #  TODO tests for adding a location
-    # TODO tests for adding a champion
-    
     it 'shows correct steps' do
       expect(page).to have_content 'Custom Filters'
       expect(page).to have_content 'Add Settings'
