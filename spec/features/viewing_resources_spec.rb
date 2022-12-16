@@ -89,7 +89,6 @@ RSpec.describe 'Viewing the resources' do
           expect(parsed_event_message_details.dig('Resource type')).to eq('Education')
           expect(parsed_event_message_details.dig('$email')).to eq(user.email)
           expect(parsed_event_message_details.dig('User role')).to eq(user.type.to_s.capitalize)
-          expect(parsed_event_message_details.dig('Organisation type')).to eq(user.organisation.organisation_type.capitalize)
           expect(parsed_event_message_details.dig('Organisation name')).to eq(user.organisation.name)
 
           # Look at profile properties
@@ -105,7 +104,6 @@ RSpec.describe 'Viewing the resources' do
           parsed_profile_message = parse_mixpanel_message(:profile_update, '"$set":')
           parsed_profile_message_details = parsed_profile_message['data']['$set']
           expect(parsed_profile_message_details.dig('$email')).to eq(user.email)
-          expect(parsed_profile_message_details.dig('Organisation type')).to eq(user.organisation.organisation_type.capitalize)
           expect(parsed_profile_message_details.dig('User role')).to eq(user.type.to_s.capitalize)
           expect(parsed_profile_message_details.dig('Last resource viewed').to_date).to eq(Date.current)
         end

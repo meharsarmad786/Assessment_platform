@@ -191,13 +191,14 @@ class DashboardController < ApplicationController
 
   def load_employee_assessment_sections!
     # scope sections to the assessment survey and organisation type
+    # will remove line 201once we renove org type from surveys
     if @assessment.present?
       @employee_assessments_sections = Section.employee.joins(:survey)
         .where(survey: { id: @assessment.employee_survey })
         .order(number: :asc)
     else
       most_recent_survey = Survey.employee
-        .where(organisation_type: @organisation.organisation_type)
+        .where(organisation_type: 'school')
         .order(created_at: :desc).first
       @employee_assessments_sections = if most_recent_survey
         most_recent_survey.sections.order(number: :asc)

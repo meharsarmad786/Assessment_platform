@@ -122,7 +122,6 @@ RSpec.describe 'Viewing staff results', type: :feature, js: true do
       expect(parsed_event_message_details.dig('$email')).to eq(rep.email)
       expect(parsed_event_message_details.dig('Results type')).to eq('Employee assessment')
       expect(parsed_event_message_details.dig('Organisation name')).to eq(user.organisation.name)
-      expect(parsed_event_message_details.dig('Organisation type')).to eq(user.organisation.organisation_type.capitalize)
 
       # Check whether profile properties are right
       # 1. Check first time results were viewed - (set_once)

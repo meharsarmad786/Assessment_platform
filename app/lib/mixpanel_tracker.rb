@@ -9,7 +9,6 @@ class MixpanelTracker
       $tracker.people.set(user_id, {
         '$email': user.email,
         '$created': user.created_at,
-        'Organisation type': user.organisation.organisation_type.capitalize,
         'Organisation name': user.organisation.name,
         'User role': user_role
       })
@@ -18,7 +17,6 @@ class MixpanelTracker
       $tracker.track(user_id, 'Sign up', {
         '$email': user.email,
         'User role': user_role,
-        'Organisation type': user.organisation.organisation_type.capitalize,
         'Organisation name': user.organisation.name
       }, remote_ip)
     end
@@ -35,7 +33,6 @@ class MixpanelTracker
         '$email': user.email,
         'Last login': Time.current,
         'Organisation name': user.organisation.name,
-        'Organisation type': user.organisation.organisation_type.capitalize,
         'User role': user_role
       })
 
@@ -49,7 +46,6 @@ class MixpanelTracker
         '$email': user.email,
         'User role': user_role,
         'Organisation name': user.organisation.name,
-        'Organisation type': user.organisation.organisation_type.capitalize
       }, remote_ip)
     end
 
@@ -64,7 +60,6 @@ class MixpanelTracker
       $tracker.people.set(user_id, {
         '$email': user.email,
         'User role': user_role,
-        'Organisation type': user.organisation.organisation_type.capitalize,
         'Last resource viewed': Time.current
       })
 
@@ -78,7 +73,6 @@ class MixpanelTracker
         'Resource type': resource_type,
         '$email': user.email,
         'User role': user_role,
-        'Organisation type': user.organisation.organisation_type.capitalize,
         'Organisation name': user.organisation.name
       }, remote_ip)
     end
@@ -106,7 +100,6 @@ class MixpanelTracker
         '$email': user.email,
         'User role': user_role,
         'Organisation name': user.organisation.name,
-        'Organisation type': user.organisation.organisation_type.capitalize
       }, remote_ip)
     end
 
@@ -137,7 +130,6 @@ class MixpanelTracker
         'Category': action_plan_item.category.humanize,
         'Notes': action_plan_item.notes.present?,
         'Organisation name': user.organisation.name,
-        'Organisation type': user.organisation.organisation_type.capitalize
       }, remote_ip)
     end
 
@@ -148,7 +140,6 @@ class MixpanelTracker
       $tracker.track(user_id, 'Download mark', {
         'Mark type': mark_type,
         'Organisation name': user.organisation.name,
-        'Organisation type': user.organisation.organisation_type.capitalize
       }, remote_ip)
     end
 
@@ -185,7 +176,6 @@ class MixpanelTracker
         'Item type': action_plan_item.recommendation_id.present? ? 'Suggested' : 'Custom',
         'Item state': action_plan_item_state,
         'Organisation name': user.organisation.name,
-        'Organisation type': user.organisation.organisation_type.capitalize
       }, remote_ip)
     end
 

@@ -150,7 +150,6 @@ RSpec.describe 'Viewing employee results', type: :feature do
         close_assessment!
         employee_answer.question.section.survey.update(organisation_type: :school)
         employee_answer.submission.assessment.organisation.update(
-          organisation_type: :school,
           urn: '1234',
           educational_setting_type: EducationalSettingType.names.sample,
           website: FFaker::Internet.http_url,

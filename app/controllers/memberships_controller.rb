@@ -1,15 +1,7 @@
 # Responsible for capturing the number of new respondents and presenting the
 # cost to the user.
 class MembershipsController < ApplicationController
-  def new
-    @organisation_type = params[:organisation_type]
-
-    # In case someone tries to sign up by visiting 'memberships/new', take them
-    # back to the start. They have to choose what type of organisation they want
-    # to sign up for!
-    redirect_to root_path and return unless @organisation_type.present?
-    render 'new'
-  end
+  def new; end
 
   def renew
     @organisation = Organisation.find_by(id: params[:organisation_id])
@@ -34,7 +26,7 @@ class MembershipsController < ApplicationController
       redirect_to new_membership_path
       return
     end
-    redirect_to new_user_registration_path(num_of_respondents: respondents, organisation_type: 'school', school_type: school_type, num_of_schools: num_of_schools)
+    redirect_to new_user_registration_path(num_of_respondents: respondents, school_type: school_type, num_of_schools: num_of_schools)
   end
 
   def renew_create

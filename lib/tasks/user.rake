@@ -43,7 +43,6 @@ namespace :user do
 
     organisation = user.build_owner_of(
       name: organisation_name,
-      organisation_type: 'school',
       permitted_domains: parsed_email.domain,
       membership_active_until: 1.year.from_now)
 

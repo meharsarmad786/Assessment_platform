@@ -47,7 +47,6 @@ RSpec.describe 'Signing in with a library magic link' do
       expect(parsed_event_message['data']['properties'].dig('distinct_id')).to eq("employee-#{employee.id}")
       expect(parsed_event_message['data']['properties'].dig('User role')).to eq('Employee')
       expect(parsed_event_message['data']['properties'].dig('Organisation name')).to eq(employee.organisation.name)
-      expect(parsed_event_message['data']['properties'].dig('Organisation type')).to eq(employee.organisation.organisation_type.capitalize)
 
       # Check whether profile properties are right
       # 1. Check first login - (set_once)
@@ -64,7 +63,6 @@ RSpec.describe 'Signing in with a library magic link' do
       expect(parsed_profile_message_details.dig('$email')).to eq(email)
       expect(parsed_profile_message_details.dig('Last login').to_date).to eq(Date.current)
       expect(parsed_profile_message_details.dig('Organisation name')).to eq(organisation.name)
-      expect(parsed_profile_message_details.dig('Organisation type')).to eq(organisation.organisation_type.capitalize)
     end
 
     it 'Mixpanel receives correct organisation type' do
@@ -75,7 +73,6 @@ RSpec.describe 'Signing in with a library magic link' do
       visit_in_email('Login to the GEC Library')
 
       parsed_profile_message = parse_mixpanel_message(:profile_update, '"$set"')
-      expect(parsed_profile_message['data']['$set'].dig('Organisation type')).to eq(organisation.organisation_type.capitalize)
     end
 
     context 'if signed in employee user re-visits the library' do

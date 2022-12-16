@@ -1,7 +1,6 @@
 class Organisation < ApplicationRecord
   belongs_to :owner, class_name: 'User', inverse_of: :owner_of
 
-  enum organisation_type: { school: 1 }
   enum student_body_makeup: { mixed_sex: 0, single_sex: 1 }
 
   has_many :assessments, dependent: :destroy

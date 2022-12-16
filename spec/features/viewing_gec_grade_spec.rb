@@ -56,7 +56,6 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
         expect(parsed_event_message['data']['properties'].dig('distinct_id')).to eq("user-#{user.id}")
         expect(parsed_event_message['data']['properties'].dig('Mark type')).to eq('Member')
         expect(parsed_event_message['data']['properties'].dig('Organisation name')).to eq(user.organisation.name)
-        expect(parsed_event_message['data']['properties'].dig('Organisation type')).to eq(user.organisation.organisation_type.capitalize)
       end
 
       it 'with the last year assessment, the user can visit the Mark information page but cannot download their official member badge' do
@@ -98,7 +97,6 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
         expect(parsed_event_message['data']['properties'].dig('distinct_id')).to eq("user-#{user.id}")
         expect(parsed_event_message['data']['properties'].dig('Mark type')).to eq('Member')
         expect(parsed_event_message['data']['properties'].dig('Organisation name')).to eq(user.organisation.name)
-        expect(parsed_event_message['data']['properties'].dig('Organisation type')).to eq(user.organisation.organisation_type.capitalize)
       end
     end
 
@@ -145,7 +143,6 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
           expect(parsed_event_message['data']['properties'].dig('distinct_id')).to eq("user-#{user.id}")
           expect(parsed_event_message['data']['properties'].dig('Mark type')).to eq('Gold')
           expect(parsed_event_message['data']['properties'].dig('Organisation name')).to eq(user.organisation.name)
-          expect(parsed_event_message['data']['properties'].dig('Organisation type')).to eq(user.organisation.organisation_type.capitalize)
         end
 
         it 'gold mark badge cannot be downloaded if the assessment was closed and processed earlier than this year' do
@@ -204,7 +201,6 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
           expect(parsed_event_message['data']['properties'].dig('distinct_id')).to eq("user-#{user.id}")
           expect(parsed_event_message['data']['properties'].dig('Mark type')).to eq('Silver')
           expect(parsed_event_message['data']['properties'].dig('Organisation name')).to eq(user.organisation.name)
-          expect(parsed_event_message['data']['properties'].dig('Organisation type')).to eq(user.organisation.organisation_type.capitalize)
         end
 
         it 'silver mark badge cannot be downloaded if the assessment was closed and processed earlier than this year' do
@@ -261,7 +257,6 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
           expect(parsed_event_message['data']['properties'].dig('distinct_id')).to eq("user-#{user.id}")
           expect(parsed_event_message['data']['properties'].dig('Mark type')).to eq('Bronze')
           expect(parsed_event_message['data']['properties'].dig('Organisation name')).to eq(user.organisation.name)
-          expect(parsed_event_message['data']['properties'].dig('Organisation type')).to eq(user.organisation.organisation_type.capitalize)
         end
 
         it 'bronze mark badge cannot be downloaded if the assessment was closed and processed earlier than this year' do
@@ -311,7 +306,6 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
           expect(parsed_event_message['data']['properties'].dig('distinct_id')).to eq("user-#{user.id}")
           expect(parsed_event_message['data']['properties'].dig('Mark type')).to eq('Member')
           expect(parsed_event_message['data']['properties'].dig('Organisation name')).to eq(user.organisation.name)
-          expect(parsed_event_message['data']['properties'].dig('Organisation type')).to eq(user.organisation.organisation_type.capitalize)
         end
       end
 
