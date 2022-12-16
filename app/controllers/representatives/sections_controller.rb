@@ -4,7 +4,6 @@ class Representatives::SectionsController < ApplicationController
 
   def show
     @self_assessment = current_user.self_assessments.find params[:self_assessment_id]
-    @organisation_type = @self_assessment.submission.assessment.organisation_type
 
     # Fetch all the self assessment sections, and for each one determine
     # whether the current user has completed the section. This is so that
