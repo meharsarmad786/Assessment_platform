@@ -48,7 +48,7 @@ en:
           updated: "Question updated"
     users:
       index:
-        representative: 'Representative/Champion'
+        representative: 'Champion'
 
   activerecord:
     attributes:
