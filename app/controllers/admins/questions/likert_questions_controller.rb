@@ -129,7 +129,6 @@ module Admins
           .map { |name, _| [I18n.t("question.response_types.#{name}"), name] }
       end
 
-      # TODO: Change survey org_type to school
       def find_previous_surveys
         @surveys = Survey.where("created_at < ?", @survey.created_at)
           .where(

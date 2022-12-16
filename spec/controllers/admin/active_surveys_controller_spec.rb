@@ -40,8 +40,8 @@ RSpec.describe Admins::ActiveSurveysController do
     end
 
     context "with active surveys already set" do
-      let!(:representative_active_survey) { ActiveSurvey.create(survey: representative_survey, organisation_type: :school, respondent_type: :representative) }
-      let!(:employee_active_survey) { ActiveSurvey.create(survey: employee_survey, organisation_type: :school, respondent_type: :employee) }
+      let!(:representative_active_survey) { ActiveSurvey.create(survey: representative_survey, respondent_type: :representative) }
+      let!(:employee_active_survey) { ActiveSurvey.create(survey: employee_survey, respondent_type: :employee) }
       let!(:new_representative_survey) { FactoryBot.create(:survey, :school, :representative) }
       let!(:new_employee_survey) { FactoryBot.create(:survey, :school, :employee) }
 
@@ -51,10 +51,10 @@ RSpec.describe Admins::ActiveSurveysController do
             active_education_representative: new_representative_survey.id,
             active_education_employee: new_employee_survey.id
           }
-        }.to change { ActiveSurvey.school.representative.first.survey }
+        }.to change { ActiveSurvey.representative.first.survey }
           .from(representative_survey)
           .to(new_representative_survey)
-        .and change { ActiveSurvey.school.employee.first.survey }
+          .and change { ActiveSurvey.employee.first.survey }
           .from(employee_survey)
           .to(new_employee_survey)
       end
