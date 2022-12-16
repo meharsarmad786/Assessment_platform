@@ -31,7 +31,7 @@ class LocationsController < ApplicationController
 
       if @locations.nil? || @locations.empty?
         # TODO: Add wording for MATs
-        flash[:alert] = t("location.#{@organisation.organisation_type}_empty_error")
+        flash[:alert] = t('location.school_empty_error')
         redirect_to new_location_url
         return
       end

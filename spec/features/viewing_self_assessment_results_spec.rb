@@ -2,8 +2,8 @@
 require 'rails_helper'
 
 RSpec.describe 'Viewing self assessment results', type: :feature do
-  let!(:organisation) { FactoryBot.create :organisation, :school }
-  let!(:answer) { create(:answer, :progress2) }
+  let!(:organisation) { FactoryBot.create :organisation }
+  let!(:answer) { create(:answer, :progress) }
   let(:user) { answer.submission.result.user }
   let!(:assessment) { answer.submission.assessment }
   let(:question) { answer.question }

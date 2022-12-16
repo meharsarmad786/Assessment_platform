@@ -6,27 +6,12 @@ FactoryBot.define do
     duration { 5 }
     survey
 
-    #TODO: remove business_representative and business_employee from code 
-
-    # Old traits for compatibility
-    trait :employee_survey do
-      association(:survey, :business, :employee)
-    end
-
-    trait :school_representative do
+    trait :representative do
       association(:survey, :school, :representative)
     end
 
-    trait :business_representative do
-      association(:survey, :business, :representative)
-    end
-
-    trait :school_employee do
+    trait :employee do
       association(:survey, :school, :employee)
-    end
-
-    trait :business_employee do
-      association(:survey, :business, :employee)
     end
 
     trait :tick do

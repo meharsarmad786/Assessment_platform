@@ -1,8 +1,6 @@
 module Admins::SurveysHelper
   def survey_type_display_name(type_name)
     case type_name
-    when 'school'
-      'Education'
     when 'employee'
       'Employee Assessment'
     when 'representative'
@@ -12,4 +10,3 @@ module Admins::SurveysHelper
     end
   end
 end
-# TODO: remove business once business code is removed

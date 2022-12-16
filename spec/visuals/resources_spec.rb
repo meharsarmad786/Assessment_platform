@@ -3,7 +3,7 @@ require 'rails_helper'
 RSpec.describe 'Resources', :js, :visual, type: :feature do
   let(:dashboard_education_resource_title) { 'TEST Dashboard - Education resource' }
   let(:not_dashboard_education_resource_title) { 'TEST Not dashboard - Education resource' }
-  let(:organisation) { create :organisation, :school, :complete_with_info2 }
+  let(:organisation) { create :organisation, :complete_with_info }
   let!(:assessment) { create :assessment, :self_assessment_launched, organisation: organisation }
 
   context 'for a school' do

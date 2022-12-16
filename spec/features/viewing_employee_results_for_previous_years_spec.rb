@@ -13,12 +13,12 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
   let!(:year_old_section_title) { 'Section from a year ago' }
   let!(:current_section_title) { 'Section from this year' }
 
-  let!(:organisation) { create(:organisation, :school, :complete_with_info2) }
+  let!(:organisation) { create(:organisation, :complete_with_info) }
 
   # I know these variable names won't age well, but the tests should still work
   # as the years progress... This was also specifically about testing issues to
   # do with migrating from V1 to V2 which coincided with 2020 and 2021 so...
-  let!(:rep_answer_1) { create(:answer, :progress2) }
+  let!(:rep_answer_1) { create(:answer, :progress) }
   let!(:assessment_1) { rep_answer_1.submission.assessment }
   let!(:employee_answer_2020_a) { create(:answer, :likert) }
   let!(:employee_answer_2020_b) { create(:answer, :likert) }
@@ -27,7 +27,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
   # data works OK
   let!(:employee_answer_2020_alt_question) { create(:answer, :likert) }
 
-  let!(:rep_answer_2) { create(:answer, :progress2) }
+  let!(:rep_answer_2) { create(:answer, :progress) }
   let!(:assessment_2) { rep_answer_2.submission.assessment }
   let!(:employee_answer_2021_a) { create(:answer, :likert) }
   let!(:employee_answer_2021_b) { create(:answer, :likert) }

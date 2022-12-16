@@ -10,8 +10,7 @@
     - if @show_dashboard_link
       = render 'application/mobile_link', text: 'Dashboard', path: "/"
     - if @show_employee_results_link
-      - assessment_name = current_user.organisation.organisation_type == 'business' ? 'Employee Results' : 'Staff Results'
-      = render 'application/mobile_link', text: assessment_name, path: assessment_employee_results_path(current_user.organisation.most_recent_employee_assessment)
+      = render 'application/mobile_link', text: 'Staff Results', path: assessment_employee_results_path(current_user.organisation.most_recent_employee_assessment)
     - if @show_self_assessment_results_link
       = render 'application/mobile_link', text: 'Self Assessment', path: assessment_self_assessment_results_path(current_user.organisation.most_recent_self_assessment)
     - if @show_action_plan_link

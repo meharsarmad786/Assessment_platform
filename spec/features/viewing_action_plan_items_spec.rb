@@ -192,7 +192,7 @@ RSpec.describe 'Viewing action plan items', type: :feature, js: true do
   end
 
   context 'without any action plan items' do
-    let(:organisation) { create :organisation, :school, :complete_with_info2 }
+    let(:organisation) { create :organisation, :complete_with_info }
     let(:user) { organisation.owner }
     let!(:assessment) { create(:assessment, :employee_assessment_launched, organisation: organisation) }
 

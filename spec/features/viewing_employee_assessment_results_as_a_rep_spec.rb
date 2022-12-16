@@ -3,18 +3,17 @@ require 'rails_helper'
 RSpec.describe 'Viewing staff results', type: :feature, js: true do
   # Create an answer to a self-assessment so we can progress the assessment
   # through all the stages.
-  # TODO: revert back once business code is removed
-  let!(:answer) { create :answer, :progress2 }
+  let!(:answer) { create :answer, :progress }
   # The assessment we'll be tying stuff to
   let(:assessment) { answer.submission.assessment }
   # We'll move the assessment so it's owned by this org
-  let(:organisation) { create :organisation, :school, :complete_with_info2 }
+  let(:organisation) { create :organisation, :complete_with_info }
   let(:user) { organisation.owner }
 
-  # Add some locations for filtering later.
+  # Add some settings for filtering later.
   let!(:location_1) { create :location, :with_representative, name: 'London', assessment: assessment }
   let!(:location_2) { create :location, name: 'Glasgow', assessment: assessment }
-  # Get the rep for the locations.
+  # Get the rep for the settings.
   let!(:rep) do
     rep = location_1.representative
     rep.update!(confirmed_at: Time.now)
@@ -150,7 +149,7 @@ RSpec.describe 'Viewing staff results', type: :feature, js: true do
       click_link(title: 'View full employee results')
     end
 
-    it 'only shows one locations results' do
+    it 'only shows one settings results' do
       resize_to 1920, 1200 do
         expect(page).to have_content location_1.name
 
@@ -172,12 +171,12 @@ RSpec.describe 'Viewing staff results', type: :feature, js: true do
         # Wait for it to load
         expect(page).to_not have_text 'Loading...'
 
-        # Expect the demographic results to scoped to location
+        # Expect the demographic results to scoped to settings
         within "#test-question-#{likert_answer_2.question.id}-demodata" do
           expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-0-0')
         end
 
-        # Comments are scoped to location
+        # Comments are scoped to setting
         find('.text-center', text: 'Staff comments (1)').click
         expect(page).to have_content(comment_1)
         expect(page).to_not have_content(comment_2)
@@ -216,12 +215,12 @@ RSpec.describe 'Viewing staff results', type: :feature, js: true do
         # Wait for it to load
         expect(page).to_not have_text 'Loading...'
 
-        # Expect the demographic results to scoped to location
+        # Expect the demographic results to scoped to settings
         within "#test-question-#{likert_answer_2.question.id}-demodata" do
           expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-100-100')
         end
 
-        # Comments are scoped to location
+        # Comments are scoped to settings
         find('.text-center', text: 'Staff comments (1)').click
         expect(page).to have_content(comment_2)
         expect(page).to_not have_content(comment_1)
@@ -240,7 +239,7 @@ RSpec.describe 'Viewing staff results', type: :feature, js: true do
       end
     end
 
-    it 'filtered results are scoped to the correct location' do
+    it 'filtered results are scoped to the correct settings' do
       resize_to 1920, 1200 do
         # Open the section
         find("#expand-section-#{likert_answer_2.question.section.number}-question-scores").click
@@ -252,7 +251,7 @@ RSpec.describe 'Viewing staff results', type: :feature, js: true do
         # Wait for it to load
         expect(page).to_not have_text 'Loading...'
 
-        # Expect the demographic results to scoped to location
+        # Expect the demographic results to scoped to settings
         within "#test-question-#{likert_answer_2.question.id}-demodata" do
           # Check the gender filter
           find('label', text: 'Gender').click
@@ -276,7 +275,7 @@ RSpec.describe 'Viewing staff results', type: :feature, js: true do
         # Close the lickert section
         find("#expand-section-#{likert_answer_2.question.section.number}-question-scores").click
 
-        # Change location
+        # Change settings
         click_button location_1.name
         click_link location_2.name
         expect(page).to_not have_text location_1.name
@@ -291,7 +290,7 @@ RSpec.describe 'Viewing staff results', type: :feature, js: true do
         # Wait for it to load
         expect(page).to_not have_text 'Loading...'
 
-        # Expect the demographic results to scoped to location
+        # Expect the demographic results to scoped to settings
         within "#test-question-#{likert_answer_2.question.id}-demodata" do
           # Check the gender filter
           find('label', text: 'Gender').click

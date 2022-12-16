@@ -3,12 +3,12 @@ require 'rails_helper'
 RSpec.describe 'Viewing employee results', type: :feature do
   # Create an answer to a self-assessment so we can progress the assessment
   # through all the stages.
-  let!(:answer) { create(:answer, :progress2) }
-  let!(:answer2) { create(:answer, :progress2) }
+  let!(:answer) { create(:answer, :progress) }
+  let!(:answer2) { create(:answer, :progress) }
   # The assessment we'll be tying stuff to
   let(:assessment) { answer.submission.assessment }
   # We'll move the assessment so it's owned by this org
-  let(:organisation) { create(:organisation, :school, :complete_with_info2) }
+  let(:organisation) { create(:organisation, :complete_with_info) }
   let(:user) { organisation.owner }
 
   before do

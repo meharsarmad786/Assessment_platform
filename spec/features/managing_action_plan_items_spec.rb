@@ -10,8 +10,8 @@ require 'rails_helper'
 
 RSpec.feature 'When managing action plan items', type: :feature, js: true do
   let!(:notes) { 'Notes for the Action Plan Item' }
-  let!(:organisation) { create(:organisation, :school, :complete_with_info2) }
-  let(:rep_answer) { create(:answer, :progress2) }
+  let!(:organisation) { create(:organisation, :complete_with_info) }
+  let(:rep_answer) { create(:answer, :progress) }
   let!(:assessment) { rep_answer.submission.assessment }
   let(:employee_answer) { create(:answer, :likert) }
   let!(:recommendation) { create :recommendation, question: employee_answer.question }

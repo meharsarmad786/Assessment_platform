@@ -5,9 +5,8 @@ RSpec.describe 'Employee assessments', :js, :visual, type: :feature do
   let(:email) { FFaker::Internet.email }
   let(:assessment) { create(:assessment, :employee_assessment_launched) }
   let(:organisation) { assessment.organisation }
-  let!(:section) { FactoryBot.create(:section, :business_employee, :with_questions, number: 1) }
-  let!(:section_2) { FactoryBot.create(:section, :business_employee, :with_questions, number: 2, survey: section.survey) }
-  let!(:school_section) { FactoryBot.create :section, :school_employee, :with_questions, number: 1 }
+  let!(:section) { FactoryBot.create(:section, :employee, :with_questions, number: 1) }
+  let!(:section_2) { FactoryBot.create(:section, :employee, :with_questions, number: 2, survey: section.survey) }
   let!(:location) { create(:location, assessment: assessment) }
   let!(:department) { create(:department, assessment: assessment) }
 
@@ -22,10 +21,10 @@ RSpec.describe 'Employee assessments', :js, :visual, type: :feature do
   end
 
   scenario 'is visually consistent' do
-    expect(page).to have_text('please choose your location')
-    page.percy_snapshot page, name: 'When asked for location and department'
-    select location.name, from: 'location'
-    select department.name, from: 'department'
+    expect(page).to have_text('please choose your setting')
+    page.percy_snapshot page, name: 'When asked for setting and group'
+    select location.name, from: 'location_id'
+    select department.name, from: 'department_id'
     click_button 'Start assessment'
 
     expect(page).to have_content section.questions.first.title

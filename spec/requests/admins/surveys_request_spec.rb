@@ -128,7 +128,7 @@ RSpec.describe 'Surveys', type: :request do
       end
 
       context 'when a survey is valid' do
-        let!(:section) { create(:section, :tick, :school_employee, number: 1, survey: survey) }
+        let!(:section) { create(:section, :tick, :employee, number: 1, survey: survey) }
 
         it 'can publish the survey' do
           patch admins_survey_path(survey), params: {

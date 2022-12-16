@@ -6,11 +6,9 @@ RSpec.describe 'Completing the Employee Assessment' do
   context 'with a new employee' do
     let(:email) { FFaker::Internet.email }
     let(:assessment) { create(:assessment, :employee_assessment_launched) }
-    let(:school_assessment) { create(:assessment, :employee_assessment_launched) }
     let(:organisation) { assessment.organisation }
-    let!(:section) { FactoryBot.create(:section, :business_employee, :with_questions, number: 1, survey: assessment.employee_survey) }
+    let!(:section) { FactoryBot.create(:section, :employee, :with_questions, number: 1, survey: assessment.employee_survey) }
     let!(:section_2) { FactoryBot.create(:section, :with_questions, number: 2, survey: section.survey) }
-    let!(:school_section) { FactoryBot.create :section, :school_employee, :with_questions, number: 1, survey: school_assessment.employee_survey }
 
     # DB setup order is important in these tests, but the starting journey is
     # the same.
@@ -31,56 +29,55 @@ RSpec.describe 'Completing the Employee Assessment' do
     # be a really good feature test.
     #
     # Please don't ask me to do that.
-    context 'if the organisation has a location' do
+    context 'if the organisation has a settings' do
       let!(:location) { create(:location, assessment: assessment) }
 
       before { get_started }
 
-      scenario 'the user is prompted to choose a location' do
-        expect(page).to have_text('please choose your location')
+      scenario 'the user is prompted to choose a setting' do
+        expect(page).to have_text('please choose your setting')
 
-        select location.name, from: 'location'
+        select location.name, from: 'location_id'
         click_button 'Start assessment'
         expect(page).to have_content section.questions.first.title
       end
 
-      scenario 'the user can choose not to submit a location' do
-        expect(page).to have_text('please choose your location')
+      scenario 'the user can choose not to submit a setting' do
+        expect(page).to have_text('please choose your setting')
         click_button 'Start assessment'
         expect(page).to have_content section.questions.first.title
       end
     end
 
-    context 'if the organisation has a department' do
+    context 'if the organisation has a group' do
       let!(:department) { create(:department, assessment: assessment) }
 
       before { get_started }
 
       scenario 'the user is prompted to choose a department' do
-        expect(page).to have_text('please choose your department')
+        expect(page).to have_text('please choose your group')
 
-        select department.name, from: 'department'
+        select department.name, from: 'department_id'
         click_button 'Start assessment'
         expect(page).to have_content section.questions.first.title
       end
 
-      scenario 'the user can choose not to submit a department' do
-        expect(page).to have_text('please choose your department')
+      scenario 'the user can choose not to submit a group' do
+        expect(page).to have_text('please choose your group')
         click_button 'Start assessment'
         expect(page).to have_content section.questions.first.title
       end
     end
 
-    context 'if the organisation is a school' do
+    context 'shows the correct questions' do
       before do
-        school_assessment.organisation.update(organisation_type: :school)
-        get_started(school_assessment.organisation)
+        get_started(assessment.organisation)
       end
 
-      it 'shows the employee the correct questions' do
-        expect(page).to have_content school_section.questions.first.title
-        expect(page).to have_content school_section.lead
-        expect(page).to_not have_content section.lead
+      it 'it works' do
+        expect(page).to have_content section.questions.first.title
+        expect(page).to have_content section.lead
+        expect(page).to_not have_content section_2.lead
       end
     end
 

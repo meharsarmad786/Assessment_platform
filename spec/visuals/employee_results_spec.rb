@@ -3,13 +3,13 @@ require 'rails_helper'
 RSpec.describe 'Employee results', :js, :visual, type: :feature do
   # Create an answer to a self-assessment so we can progress the assessment
   # through all the stages.
-  let!(:answer) { create(:answer, :progress2) }
+  let!(:answer) { create(:answer, :progress) }
   # The owner of everything
   let(:user) { answer.submission.result.user }
   # The assessment we'll be tying stuff to
   let(:assessment) { answer.submission.assessment }
   # We'll move the assessment so it's owned by this org
-  let(:organisation) { create(:organisation, :school, :complete_with_info2, owner: user, id: 120) }
+  let(:organisation) { create(:organisation, :complete_with_info, owner: user, id: 120) }
   let(:employee_answer) { create(:answer, :likert) }
   let(:mark_license_copy) { 'You can display your GEC Mark, in its original form, on your website and marketing materials.' }
 

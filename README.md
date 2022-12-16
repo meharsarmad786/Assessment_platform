@@ -50,9 +50,10 @@ You'll also need to set up a Stripe account, webhook etc.
 * Redis (`brew install redis`)
 
 New to the GEC? You may want to watch [the user types lunch & learn][user-types]
-(link requires a Pixie Labs Zoom account) which goes through the signup 
-journey for businesses and education, and how the different user types work
+(link requires a Pixie Labs Zoom account) which goes through the signup and how the different user types work
 under the hood.
+
+Note: For context, the GEC codebase used to support Business organisations as well as Schools. Business was split out into the [Powered By Diversity](https://github.com/poweredbydiversity/pbd-assessment-platform) codebase after this video was recorded.
 
 ---
 
