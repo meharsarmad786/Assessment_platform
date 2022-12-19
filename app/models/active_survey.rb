@@ -1,6 +1,6 @@
 # Surveys can be marked as 'Active' when they are no longer draft.
 # Active surveys are the ones currently in use and should not be edited unless for typos.
-# There should only be one active survey per respondent_type + organisation_type combination
+# There should only be one active survey per respondent_type
 class ActiveSurvey < ApplicationRecord
   belongs_to :survey
 
@@ -11,6 +11,6 @@ class ActiveSurvey < ApplicationRecord
   private
 
   def respondent_type_matches_survey
-    errors.add(:respondent_type, 'respondent_type must match the surveys respondent_type') if self.respondent_type != self.survey&.respondent_type
+    errors.add(:respondent_type, 'respondent_type must match the surveys respondent_type') if respondent_type != survey&.respondent_type
   end
 end
