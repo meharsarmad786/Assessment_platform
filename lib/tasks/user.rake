@@ -52,8 +52,8 @@ namespace :user do
       abort "\nCould not create Organisation: \n#{organisation.errors.full_messages}"
     end
 
-    empl_survey = ActiveSurvey.find_by(respondent_type: :representative, organisation_type: 'school').survey
-    rep_survey = ActiveSurvey.find_by(respondent_type: :employee, organisation_type: 'school').survey
+    empl_survey = ActiveSurvey.find_by(respondent_type: :representative).survey
+    rep_survey = ActiveSurvey.find_by(respondent_type: :employee).survey
     assessment = organisation.assessments.new(num_of_respondents: num_respondents, representative_survey: rep_survey, employee_survey: empl_survey)
 
     if assessment.save

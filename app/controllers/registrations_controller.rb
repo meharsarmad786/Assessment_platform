@@ -68,8 +68,8 @@ class RegistrationsController < Devise::RegistrationsController
       @organisation.save!
 
       # Get the current two active surveys.
-      active_employee_survey = ActiveSurvey.find_by(respondent_type: :employee, organisation_type: 'school')
-      active_representative_survey = ActiveSurvey.find_by(respondent_type: :representative, organisation_type: 'school')
+      active_employee_survey = ActiveSurvey.find_by(respondent_type: :employee)
+      active_representative_survey = ActiveSurvey.find_by(respondent_type: :representative)
 
       @assessment = @organisation.assessments.create!(
         num_of_respondents: @num_of_respondents,

@@ -75,7 +75,6 @@ ActiveRecord::Schema.define(version: 2022_12_19_153306) do
     t.integer "respondent_type", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.integer "organisation_type"
     t.index ["survey_id"], name: "index_active_surveys_on_survey_id"
   end
 

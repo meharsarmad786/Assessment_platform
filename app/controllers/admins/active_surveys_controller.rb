@@ -35,8 +35,8 @@ class Admins::ActiveSurveysController < Admins::BaseController
     # Find the 2 active surveys or initialize them.
     def set_active_surveys
       active_surveys = ActiveSurvey.all
-      @active_representative = ActiveSurvey.find_or_initialize_by(organisation_type: :school, respondent_type: :representative)
-      @active_employee = ActiveSurvey.find_or_initialize_by(organisation_type: :school, respondent_type: :employee)
+      @active_representative = ActiveSurvey.find_or_initialize_by(respondent_type: :representative)
+      @active_employee = ActiveSurvey.find_or_initialize_by(respondent_type: :employee)
     end
 
     # Only allow a list of trusted parameters through.
