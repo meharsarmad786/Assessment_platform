@@ -41,7 +41,6 @@ namespace :user do
     # organisation.
     parsed_email = Mail::Address.new(user.email)
 
-    # TODO: remove organisation_type later!
     organisation = user.build_owner_of(
       name: organisation_name,
       permitted_domains: parsed_email.domain,
