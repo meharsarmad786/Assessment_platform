@@ -4,18 +4,6 @@ class OtpSecretsController < ApplicationController
   skip_before_action :authenticate_with_otp!
   before_action :authenticate_user!, :set_organisation!, :two_factor_auth_enabled?
 
-  def new
-    # Call the #new method in the Otp::SetUpRoutes module
-    super
-  end
-
-  def create
-    # We need this to render :new, if there is an error
-    @organisation_type = @organisation.organisation_type
-    # Call the #create method in the Otp::SetUpRoutes module
-    super
-  end
-
   private
 
   def two_factor_auth_enabled?

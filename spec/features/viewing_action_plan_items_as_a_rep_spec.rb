@@ -82,7 +82,6 @@ RSpec.describe 'Viewing action plan items as a rep', type: :feature, js: true do
           expect(parsed_event_message['data']['properties'].dig('Item type')).to eq('Custom')
           expect(parsed_event_message['data']['properties'].dig('Item state')).to eq('Incomplete')
           expect(parsed_event_message['data']['properties'].dig('Organisation name')).to eq(rep.organisation.name)
-        expect(parsed_event_message['data']['properties'].dig('Organisation type')).to eq(rep.organisation.organisation_type.capitalize)
 
           # Check whether profile properties are correct
           # 1. Check first item completed - (set_once)
@@ -143,7 +142,6 @@ RSpec.describe 'Viewing action plan items as a rep', type: :feature, js: true do
           expect(parsed_event_message['data']['properties'].dig('Item type')).to eq('Custom')
           expect(parsed_event_message['data']['properties'].dig('Item state')).to eq('Complete')
           expect(parsed_event_message['data']['properties'].dig('Organisation name')).to eq(rep.organisation.name)
-        expect(parsed_event_message['data']['properties'].dig('Organisation type')).to eq(rep.organisation.organisation_type.capitalize)
 
           # Check whether profile properties are correct
           # 1. Check first item completed - (set_once)

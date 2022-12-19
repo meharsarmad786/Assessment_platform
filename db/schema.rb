@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_08_09_120507) do
+ActiveRecord::Schema.define(version: 2022_12_19_153306) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -73,9 +73,9 @@ ActiveRecord::Schema.define(version: 2022_08_09_120507) do
   create_table "active_surveys", force: :cascade do |t|
     t.bigint "survey_id", null: false
     t.integer "respondent_type", null: false
-    t.integer "organisation_type", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.integer "organisation_type"
     t.index ["survey_id"], name: "index_active_surveys_on_survey_id"
   end
 
@@ -259,14 +259,12 @@ ActiveRecord::Schema.define(version: 2022_08_09_120507) do
 
   create_table "organisations", force: :cascade do |t|
     t.string "name"
-    t.string "industry"
     t.text "reason_for_signup"
     t.bigint "owner_id"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.boolean "has_locations", default: false
     t.boolean "has_departments"
-    t.integer "organisation_type", null: false
     t.string "urn"
     t.string "educational_setting_type"
     t.string "website"
@@ -364,10 +362,10 @@ ActiveRecord::Schema.define(version: 2022_08_09_120507) do
     t.string "name"
     t.boolean "draft", default: true, null: false
     t.integer "respondent_type", null: false
-    t.integer "organisation_type", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.integer "demographics_version"
+    t.integer "organisation_type"
   end
 
   create_table "tick_values", force: :cascade do |t|

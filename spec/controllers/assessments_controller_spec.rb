@@ -12,7 +12,7 @@ RSpec.describe AssessmentsController do
     context '#start' do
       it 'works for multi academy trust' do
         organisation = assessment.organisation
-        organisation.update(permitted_domains: 'original.com', organisation_type: 'school', school_type: 'multi_academy_trust')
+        organisation.update(permitted_domains: 'original.com', school_type: 'multi_academy_trust')
 
         get :start, params: { id: assessment.id }
         expect(response).to redirect_to(edit_assessment_path(assessment))
@@ -20,7 +20,7 @@ RSpec.describe AssessmentsController do
 
       it 'works for a school' do
         organisation = assessment.organisation
-        organisation.update(organisation_type: 'school', school_type: 'state_school')
+        organisation.update(school_type: 'state_school')
 
         get :start, params: { id: assessment.id }
         expect(response).to redirect_to(edit_assessment_path(assessment))

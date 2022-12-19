@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.feature 'Adding representatives to an assessment', type: :feature, js: true do
   let(:city) { FFaker::Address.city }
-  let!(:organisation) { FactoryBot.create :organisation, :school}
+  let!(:organisation) { FactoryBot.create :organisation }
   let(:user) { organisation.owner }
   let!(:assessment) { FactoryBot.create :assessment, :setting_up, organisation: organisation }
   let!(:country) { create :country }
@@ -189,7 +189,6 @@ RSpec.feature 'Adding representatives to an assessment', type: :feature, js: tru
           expect(parsed_event_message_properties.dig('$email')).to eq(email)
           expect(parsed_event_message_properties.dig('User role')).to eq('Representative')
           expect(parsed_event_message_properties.dig('Organisation name')).to eq(representative.organisation.name)
-          expect(parsed_event_message_properties.dig('Organisation type')).to eq(representative.organisation.organisation_type.capitalize)
         end
       end
     end

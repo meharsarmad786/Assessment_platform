@@ -1,6 +1,5 @@
 class Assessment < ApplicationRecord
   belongs_to :organisation
-  delegate :organisation_type, to: :organisation
 
   has_many :locations, dependent: :destroy
   has_many :representatives, through: :locations

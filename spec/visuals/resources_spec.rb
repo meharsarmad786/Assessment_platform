@@ -6,10 +6,7 @@ RSpec.describe 'Resources', :js, :visual, type: :feature do
   let(:organisation) { create :organisation, :complete_with_info }
   let!(:assessment) { create :assessment, :self_assessment_launched, organisation: organisation }
 
-  context 'for a school' do
-    before do
-      assessment.organisation.update!(organisation_type: :school)
-    end
+  context 'for an organisation' do
 
     scenario 'is visually consistent' do
       sign_in_and_otp assessment.organisation.owner

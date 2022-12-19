@@ -9,7 +9,6 @@ RSpec.describe 'When managing users', type: :feature, js: true do
   let!(:representative) { location.representative }
 
   before do
-    organisation.update!(organisation_type: 'school')
     admin_sign_in_and_otp admin
   end
 

@@ -56,16 +56,10 @@ RSpec.describe 'Signup', type: :feature do
     end
   end
 
-  it 'I cannot directly visit the sign up page' do
-    visit '/users/sign_up'
-    expect(page).to_not have_content "Before you can make payment we need to set up your organisation's account."
-    expect(page).to have_content 'Ready to jump in?'
-  end
-
   it "doesn't let me use a weak password" do
     weedy_password = 'thegec'
 
-    visit '/users/sign_up?num_of_respondents=10&organisation_type=school'
+    visit '/users/sign_up?num_of_respondents=10'
     fill_in 'organisation_name', with: organisation_name
     fill_in 'user_email', with: email
     fill_in 'user_password', with: weedy_password
