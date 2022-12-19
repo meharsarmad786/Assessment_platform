@@ -11,5 +11,4 @@ class Section < ApplicationRecord
 
   scope :employee, -> { joins(:survey).where(survey: { respondent_type: 'employee' }) }
   scope :representative, -> { joins(:survey).where(survey: { respondent_type: 'representative' }) }
-  scope :school, -> { joins(:survey).where(survey: { organisation_type: 'school' }) }
 end

@@ -1,7 +1,7 @@
 require 'rails_helper'
 
 RSpec.feature 'When managing action plan items as a rep', type: :feature, js: true do
-  let(:edu_survey_employee) { FactoryBot.create :survey, :employee, organisation_type: 'school' }
+  let(:edu_survey_employee) { FactoryBot.create :survey, :employee }
   let!(:edu_section) { FactoryBot.create :section, survey: edu_survey_employee }
   let!(:notes) { 'Notes for the Action Plan Item' }
   let!(:organisation) { create(:organisation, :complete_with_info) }

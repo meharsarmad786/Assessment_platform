@@ -9,8 +9,8 @@ class Admins::ActiveSurveysController < Admins::BaseController
   # The form posts to admins/active_surveys#update_all.
   def index
     available_surveys = Survey.where(draft: false)
-    @representative_surveys = available_surveys.school.representative
-    @employee_surveys = available_surveys.school.employee
+    @representative_surveys = available_surveys.representative
+    @employee_surveys = available_surveys.employee
   end
 
   # PATCH/PUT /admins/active_surveys/update_all

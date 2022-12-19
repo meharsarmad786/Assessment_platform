@@ -7,11 +7,11 @@ FactoryBot.define do
     survey
 
     trait :representative do
-      association(:survey, :school, :representative)
+      association(:survey, :representative)
     end
 
     trait :employee do
-      association(:survey, :school, :employee)
+      association(:survey, :employee)
     end
 
     trait :tick do

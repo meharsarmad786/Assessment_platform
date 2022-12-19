@@ -22,14 +22,12 @@ class QuestionImporter
         name: '2020 Education SA',
         draft: false,
         respondent_type: Survey.respondent_types['representative'],
-        organisation_type: Survey.organisation_types['school']
       )
       school_representative.save
       school_employee = Survey.find_or_initialize_by(
         name: '2020 Education EA',
         draft: false,
         respondent_type: Survey.respondent_types['employee'],
-        organisation_type: Survey.organisation_types['school'],
         demographics_version: 'v1'
       )
       school_employee.save
@@ -40,7 +38,7 @@ class QuestionImporter
 
         if !current_section || row['section_number'] != current_section.number
           # Quite important that the sections are all in order in the CSVs...
-          survey = Survey.find_by(respondent_type: row['survey'], organisation_type: 'school')
+          survey = Survey.find_by(respondent_type: row['survey'])
           current_section = Section.find_or_initialize_by(
             survey_id: survey.id,
             number: row['section_number']

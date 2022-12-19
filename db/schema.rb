@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_12_19_153306) do
+ActiveRecord::Schema.define(version: 2022_12_19_154149) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -364,7 +364,6 @@ ActiveRecord::Schema.define(version: 2022_12_19_153306) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.integer "demographics_version"
-    t.integer "organisation_type"
   end
 
   create_table "tick_values", force: :cascade do |t|

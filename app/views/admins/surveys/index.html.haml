@@ -15,7 +15,7 @@
       - @surveys.each do |survey|
         %tr
           %td.p-1= survey.name
-          %td.p-1= survey.organisation_type.capitalize + " " + survey.respondent_type
+          %td.p-1= "School " + survey.respondent_type
           %td.p-1
             - if survey.employee?
               = survey.demographics_version
