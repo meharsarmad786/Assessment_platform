@@ -6,12 +6,12 @@ class ActiveSurvey < ApplicationRecord
 
   enum respondent_type: { employee: 0, representative: 1 }
 
-  validates :respondent_type, presence: true
-  validate :respondent_type_matches_survey
+  validates :respondent_type, presence: true, uniqueness: true
+  validate :respondent_type_matches_survey, uniqueness: true
 
   private
 
   def respondent_type_matches_survey
-    errors.add(:respondent_type, 'respondent_type must match the surveys respondent_type') if self.respondent_type != self.survey&.respondent_type
+    errors.add(:respondent_type, 'respondent_type must match the surveys respondent_type') if respondent_type != survey&.respondent_type
   end
 end
