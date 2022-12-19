@@ -13,7 +13,6 @@ class Organisation < ApplicationRecord
   has_many :action_plan_items, dependent: :destroy
 
   validates :name, presence: true
-  validates :industry, presence: true, allow_nil: true
   validates :reason_for_signup, :educational_setting_type, :urn, :website, :cluster_chain_or_mat, :student_body_makeup, :reason_for_signup, :represented_organisation, presence: true, allow_nil: true
   validates :owner_is_senior, inclusion: { in: [true, nil] }
 
