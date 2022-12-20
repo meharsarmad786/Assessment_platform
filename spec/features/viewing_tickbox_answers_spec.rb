@@ -49,20 +49,25 @@ RSpec.describe 'Viewing tickbox answers', js: true do
   end
 
   context 'if someone writes a comment with their answer' do
-    before do
+    it 'result section displays that comment' do
+      # set up assessment.
       answer.update!(comment: 'Hello!!')
       close_assessment!
-      visit "/assessments/#{assessment.id}/employee_results"
-      find("#expand-section-#{question.section.number}-question-scores").click
-      el = find("#expand-#{question.id}")
-      page.scroll_to(el, :center)
-      el.click
-    end
 
-    it 'result section displays that comment' do
-      expect(page).to have_text('Staff comments (1)')
-      find('.text-center', text: 'Staff comments (1)').click
-      expect(page).to have_content('Hello!!')
+      # setting a fixed size so that the question_element does not get pushed out of the view.
+      resize_to 1920, 2400 do
+        visit "/assessments/#{assessment.id}/employee_results"
+        section_element = find("#expand-section-#{question.section.number}-question-scores")
+        section_element.click
+        page.scroll_to(section_element, :center)
+        question_element = find("#expand-#{question.id}")
+        page.scroll_to(question_element, :center)
+        question_element.click
+
+        expect(page).to have_text('Staff comments (1)')
+        find('.text-center', text: 'Staff comments (1)').click
+        expect(page).to have_content('Hello!!')
+      end
     end
   end
 
