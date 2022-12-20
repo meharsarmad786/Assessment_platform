@@ -8,7 +8,7 @@ RSpec.describe 'Resuming a self assessment' do
   let(:user) { FactoryBot.create :user, :confirmed }
 
   context 'as a rep with a location and a completed section' do
-    let!(:locations) { FactoryBot.create_list :location, 5, :with_representative, assessment: assessment }
+    let(:locations) { FactoryBot.build_list :location, 5, :with_representative, assessment: assessment }
 
     before do
       locations.first.update(representative: user)

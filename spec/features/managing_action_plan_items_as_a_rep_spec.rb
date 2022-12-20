@@ -27,6 +27,7 @@ RSpec.feature 'When managing action plan items as a rep', type: :feature, js: tr
     rep.update(confirmed_at: Time.now)
     sign_in_and_otp rep
 
+    # size the screen so that question_element is always rendered in view.
     resize_to 1920, 2400 do
       visit "/assessments/#{assessment.id}/employee_results"
       el = find("#expand-section-#{employee_answer.question.section.number}-question-scores")
@@ -58,16 +59,19 @@ RSpec.feature 'When managing action plan items as a rep', type: :feature, js: tr
       expect(page).not_to have_selector '.modal'
       expect(page).to have_button('Added to plan', disabled: true)
 
-      # Visit the Action plan page
-      click_link 'Open menu'
-      click_link 'Action Plan'
-      find('.summary-arrow').click
+      # Set size so that the action plan link is always visible, otherwise
+      # Capybara might decide it's a mobile and hide it inside a burger menu.
+      resize_to 1920, 2400 do
+        # Visit the Action plan page
+        click_link 'Action Plan'
+        find('.summary-arrow').click
 
-      # Check for the new
-      expect(page).to have_content recommendation.title
-      expect(page).to have_content 'Low'
-      expect(page).to have_content notes
-      expect(page).to have_content Date.tomorrow.strftime('%d %b %y')
+        # Check for the new
+        expect(page).to have_content recommendation.title
+        expect(page).to have_content 'Low'
+        expect(page).to have_content notes
+        expect(page).to have_content Date.tomorrow.strftime('%d %b %y')
+      end
     end
 
     it 'Mixpanel receives an event tracking with correct data' do
@@ -141,8 +145,11 @@ RSpec.feature 'When managing action plan items as a rep', type: :feature, js: tr
   context 'on the action plan page', js: true do
     let(:title) { 'Custom Title' }
     before do
-      click_link 'Open menu'
-      click_link 'Action Plan'
+      # Set size so that the action plan link is always visible, otherwise
+      # Capybara might decide it's a mobile and hide it inside a burger menu.
+      resize_to 1920, 2400 do
+        click_link 'Action Plan'
+      end
     end
 
     it 'can create a custom action plan item' do
@@ -199,9 +206,12 @@ RSpec.feature 'When managing action plan items as a rep', type: :feature, js: tr
       # Clear log from previous events
       $tracker_log = []
 
-      # Navigate to the custom item modal
-      click_link 'Open menu'
-      click_link 'Action Plan'
+      # Set size so that the action plan link is always visible, otherwise
+      # Capybara might decide it's a mobile and hide it inside a burger menu.
+      resize_to 1920, 2400 do
+        click_link 'Action Plan'
+      end
+      # Open the modal
       click_button 'Add custom item'
       # Fill in additional details
       within '.modal' do
@@ -252,8 +262,11 @@ RSpec.feature 'When managing action plan items as a rep', type: :feature, js: tr
     end
 
     before do
-      click_link 'Open menu'
-      click_link 'Action Plan'
+      # Set size so that the action plan link is always visible, otherwise
+      # Capybara might decide it's a mobile and hide it inside a burger menu.
+      resize_to 1920, 2400 do
+        click_link 'Action Plan'
+      end
     end
 
     it 'can be edited from the action plan page' do

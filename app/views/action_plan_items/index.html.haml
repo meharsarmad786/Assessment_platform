@@ -20,9 +20,9 @@
                 = render 'tablet_action_plan_item', action_plan_items: @upcoming_action_plan_items, completed: false
             .hidden{ "data-tabs-target" => "panel"}
               .md:hidden
-                = render 'mobile_action_plan_item', action_plan_items: @completed_action_plan_items, completed: false
+                = render 'mobile_action_plan_item', action_plan_items: @completed_action_plan_items, completed: true
               .hidden.md:block
-                = render 'tablet_action_plan_item', action_plan_items: @completed_action_plan_items, completed: false
+                = render 'tablet_action_plan_item', action_plan_items: @completed_action_plan_items, completed: true
       - else
         .text-lg.font-normal.mt-5
           %div Currently there are no items in your action plan.

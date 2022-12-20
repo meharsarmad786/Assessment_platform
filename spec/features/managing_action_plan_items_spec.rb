@@ -51,9 +51,11 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
       expect(page).not_to have_selector '.modal'
       expect(page).to have_button('Added to plan', disabled: true)
 
-      # Visit the Action Plan page
-      click_link 'Open menu'
-      click_link 'Action Plan'
+      # Set size so that the action plan link is always visible, otherwise
+      # Capybara might decide it's a mobile and hide it inside a burger menu.
+      resize_to 1920, 2400 do
+        click_link 'Action Plan'
+      end
       find('.summary-arrow').click
 
       # Check for the new
@@ -148,8 +150,11 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
   context 'on the action plan page', js: true do
     let(:title) { 'Custom Title' }
     before do
-      click_link 'Open menu'
-      click_link 'Action Plan'
+      # Set size so that the action plan link is always visible, otherwise
+      # Capybara might decide it's a mobile and hide it inside a burger menu.
+      resize_to 1920, 2400 do
+        click_link 'Action Plan'
+      end
     end
 
     it 'can create a custom action plan item' do
@@ -268,8 +273,11 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
     end
 
     before do
-      click_link 'Open menu'
-      click_link 'Action Plan'
+      # Set size so that the action plan link is always visible, otherwise
+      # Capybara might decide it's a mobile and hide it inside a burger menu.
+      resize_to 1920, 2400 do
+        click_link 'Action Plan'
+      end
     end
 
     it 'can be edited from the action plan page' do
@@ -362,10 +370,16 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
       end
 
       before do
-        expect(page).to have_content action_plan_item.title
-        expect(page).not_to have_content completed_action_plan_item.title
-        expect(page).to have_text 'Completed'
-        find('.text-center', text: 'Completed').click
+        # Set size so that the action plan link is always visible, otherwise
+        # Capybara might decide it's a mobile and hide it inside a burger menu.
+        resize_to 1920, 2400 do
+          # reload page after completed_action_plan_item created
+          click_link 'Action Plan'
+          expect(page).to have_content action_plan_item.title
+          expect(page).not_to have_content completed_action_plan_item.title
+          expect(page).to have_text 'Completed'
+          find('.text-center', text: 'Completed').click
+        end
       end
 
       it 'completed action plan items can only be found in a completed tab' do
@@ -421,8 +435,11 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
     end
 
     before do
-      click_link 'Open menu'
-      click_link 'Action Plan'
+      # Set size so that the action plan link is always visible, otherwise
+      # Capybara might decide it's a mobile and hide it inside a burger menu.
+      resize_to 1920, 2400 do
+        click_link 'Action Plan'
+      end
     end
 
     it 'can be edited from the action plan page by the org owner' do
