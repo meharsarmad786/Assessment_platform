@@ -86,17 +86,22 @@ RSpec.describe 'Viewing tickbox answers', js: true do
 
     it 'shows the percentage result' do
       close_assessment!
-      # This is the link title, not the copy. The copy is identical to the
-      # self assessment widget.
-      click_link 'View full employee results'
+      # setting a fixed size so that the question_element does not get pushed out of the view.
+      resize_to 1920, 2400 do
+        # This is the link title, not the copy. The copy is identical to the
+        # self assessment widget.
+        click_link 'View full employee results'
+        section_element = find("#expand-section-#{question.section.number}-question-scores")
+        section_element.click
+        page.scroll_to(section_element, :center)
 
-      find("#expand-section-#{question.section.number}-question-scores").click
-      el = find("#expand-#{question.id}")
-      page.scroll_to(el, :center)
-      el.click
+        question_element = find("#expand-#{question.id}")
+        page.scroll_to(question_element, :center)
+        question_element.click
 
-      within("#test-question-#{question.id}-option-0") do
-        expect(page).to have_text("50\n%")
+        within("#test-question-#{question.id}-option-0") do
+          expect(page).to have_text("50\n%")
+        end
       end
     end
 
