@@ -16,7 +16,7 @@ RSpec.feature 'When managing action plan items as a rep', type: :feature, js: tr
     assessment.update!(organisation: organisation)
     employee_answer.submission.result.employee.update!(organisation: organisation)
     employee_answer.submission.update!(assessment: assessment)
-    employee_answer.question.update!(section: edu_section )
+    employee_answer.question.update!(section: edu_section)
 
     sign_in_and_otp organisation.owner
     complete_assessment(organisation, assessment, rep_answer, employee_answer)
@@ -27,13 +27,17 @@ RSpec.feature 'When managing action plan items as a rep', type: :feature, js: tr
     rep.update(confirmed_at: Time.now)
     sign_in_and_otp rep
 
-    visit "/assessments/#{assessment.id}/employee_results"
-    el = find("#expand-section-#{employee_answer.question.section.number}-question-scores")
-    page.scroll_to(el, :center)
-    el.click
-    el = find("#expand-#{employee_answer.question.id}")
-    page.scroll_to(el, :center)
-    el.click
+    resize_to 1920, 2400 do
+      visit "/assessments/#{assessment.id}/employee_results"
+      el = find("#expand-section-#{employee_answer.question.section.number}-question-scores")
+      page.scroll_to(el, :center)
+      el.click
+      el = find("#expand-#{employee_answer.question.id}")
+      page.scroll_to(el, :center)
+      el.click
+      # wait for it to stop loading
+      expect(page).not_to have_text 'Loading...'
+    end
   end
 
   context 'creating and adding an action plan item to the list' do
@@ -124,8 +128,9 @@ RSpec.feature 'When managing action plan items as a rep', type: :feature, js: tr
     end
   end
 
-  context 'for a particular recommendation' do
-    before do
+  it 'can be added to a plan only once for a particular recommendation' do
+    # size the screen so that question_element is always rendered in view.
+    resize_to 1920, 2400 do
       click_button 'Add to plan'
       within '.modal' do
         click_button 'Add to plan'
@@ -140,15 +145,15 @@ RSpec.feature 'When managing action plan items as a rep', type: :feature, js: tr
       find("#expand-section-#{employee_answer.question.section.number}-question-scores")
         .scroll_to(:center)
         .click
-      el = find("#expand-#{employee_answer.question.id}")
-      page.scroll_to(el, :center)
-      el.click
+      question_element = find("#expand-#{employee_answer.question.id}")
+      page.scroll_to(question_element, :center)
+      question_element.click
+      # wait for it to stop loading
+      expect(page).not_to have_text 'Loading...'
     end
 
-    it 'can be done only once' do
-      expect(page).not_to have_text 'Add to plan'
-      expect(page).to have_text 'Added to plan'
-    end
+    expect(page).not_to have_text 'Add to plan'
+    expect(page).to have_text 'Added to plan'
   end
 
   context 'on the action plan page', js: true do

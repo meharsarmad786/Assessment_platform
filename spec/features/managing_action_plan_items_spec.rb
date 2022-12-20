@@ -128,26 +128,27 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
   end
 
   context 'for a particular recommendation' do
-    before do
-      click_button 'Add to plan'
-      within '.modal' do
-        click_button 'Add to plan'
-        expect(page).not_to have_button 'Add to plan'
-        expect(page).to have_button('Added to plan', disabled: true)
-      end
-      expect(page).not_to have_selector '.modal'
-      expect(page).to have_button('Added to plan', disabled: true)
-
-      visit "/assessments/#{assessment.id}/employee_results"
-      find("#expand-section-#{employee_answer.question.section.number}-question-scores")
-        .scroll_to(:center)
-        .click
-      el = find("#expand-#{employee_answer.question.id}")
-      page.scroll_to(el, :center)
-      el.click
-    end
-
     it 'can be done only once' do
+      # set the screen size so that the expand question button can always be found
+      resize_to 1920, 2400 do
+        click_button 'Add to plan'
+        within '.modal' do
+          click_button 'Add to plan'
+          expect(page).not_to have_button 'Add to plan'
+          expect(page).to have_button('Added to plan', disabled: true)
+        end
+        expect(page).not_to have_selector '.modal'
+        expect(page).to have_button('Added to plan', disabled: true)
+
+        visit "/assessments/#{assessment.id}/employee_results"
+        find("#expand-section-#{employee_answer.question.section.number}-question-scores")
+          .scroll_to(:center)
+          .click
+        question_element = find("#expand-#{employee_answer.question.id}")
+        page.scroll_to(question_element, :center)
+        question_element.click
+      end
+
       expect(page).not_to have_text 'Add to plan'
       expect(page).to have_text 'Added to plan'
     end
