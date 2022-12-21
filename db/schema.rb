@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_10_27_125615) do
+ActiveRecord::Schema.define(version: 2022_12_19_154149) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -73,7 +73,6 @@ ActiveRecord::Schema.define(version: 2021_10_27_125615) do
   create_table "active_surveys", force: :cascade do |t|
     t.bigint "survey_id", null: false
     t.integer "respondent_type", null: false
-    t.integer "organisation_type", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.index ["survey_id"], name: "index_active_surveys_on_survey_id"
@@ -177,7 +176,18 @@ ActiveRecord::Schema.define(version: 2021_10_27_125615) do
     t.string "focusing_on_whole_setting"
     t.boolean "cluster_is_using_gec"
     t.boolean "existing_equalities_policy"
+    t.bigint "country_id"
+    t.index ["country_id"], name: "index_assessments_on_country_id"
     t.index ["organisation_id"], name: "index_assessments_on_organisation_id"
+  end
+
+  create_table "countries", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "hidden_demographics", default: [], null: false, array: true
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.integer "position"
+    t.index ["name"], name: "index_countries_on_name", unique: true
   end
 
   create_table "departments", force: :cascade do |t|
@@ -240,20 +250,20 @@ ActiveRecord::Schema.define(version: 2021_10_27_125615) do
     t.string "temp_representative_name"
     t.string "temp_representative_email"
     t.bigint "assessment_id"
+    t.bigint "country_id", null: false
     t.index ["assessment_id"], name: "index_locations_on_assessment_id"
+    t.index ["country_id"], name: "index_locations_on_country_id"
     t.index ["representative_id"], name: "index_locations_on_representative_id"
   end
 
   create_table "organisations", force: :cascade do |t|
     t.string "name"
-    t.string "industry"
     t.text "reason_for_signup"
     t.bigint "owner_id"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.boolean "has_locations", default: false
     t.boolean "has_departments"
-    t.integer "organisation_type", null: false
     t.string "urn"
     t.string "educational_setting_type"
     t.string "website"
@@ -351,7 +361,6 @@ ActiveRecord::Schema.define(version: 2021_10_27_125615) do
     t.string "name"
     t.boolean "draft", default: true, null: false
     t.integer "respondent_type", null: false
-    t.integer "organisation_type", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.integer "demographics_version"

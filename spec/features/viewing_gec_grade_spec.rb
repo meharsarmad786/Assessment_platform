@@ -1,8 +1,10 @@
 require 'rails_helper'
+require 'active_support/testing/time_helpers'
+include ActiveSupport::Testing::TimeHelpers
 
 RSpec.describe 'Viewing GEC mark', type: :feature do
-  let!(:section) { FactoryBot.create(:section, :business_representative, :with_questions, number: 1, survey: assessment.representative_survey) }
-  let!(:section_2) { FactoryBot.create(:section, :business_representative, :with_questions, number: 2, survey: assessment.representative_survey) }
+  let!(:section) { FactoryBot.create(:section, :representative, :with_questions, number: 1, survey: assessment.representative_survey) }
+  let!(:section_2) { FactoryBot.create(:section, :representative, :with_questions, number: 2, survey: assessment.representative_survey) }
   let(:user) { FactoryBot.create :user, :confirmed }
   let(:organisation) { FactoryBot.create :organisation, :complete_with_info, owner: user }
   let!(:assessment) { FactoryBot.create :assessment, :setting_up }
@@ -41,6 +43,27 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
         expect(page).to have_content mark_license_copy
         click_link 'Download Assets'
       end
+
+      it 'sends an event to mixpanel with the mark type' do
+        click_link 'Your Mark explained'
+
+        expect {
+          click_link 'Download Assets'
+        }.to change { $tracker_log.length }.by 1
+
+        parsed_event_message = parse_mixpanel_message(:event)
+        expect(parsed_event_message['data']['event']).to eq('Download mark')
+        expect(parsed_event_message['data']['properties'].dig('distinct_id')).to eq("user-#{user.id}")
+        expect(parsed_event_message['data']['properties'].dig('Mark type')).to eq('Member')
+        expect(parsed_event_message['data']['properties'].dig('Organisation name')).to eq(user.organisation.name)
+      end
+
+      it 'with the last year assessment, the user can visit the Mark information page but cannot download their official member badge' do
+        assessment.state_machine.last_transition.update(created_at: 1.year.ago)
+        click_link 'Your Mark explained'
+        expect(page).to have_content mark_license_copy
+        expect(page).to_not have_link 'Download Assets', href: official_member_assessment_path(assessment)
+      end
     end
 
     context 'after launching the employee assessment' do
@@ -60,6 +83,20 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
         click_link 'Your Mark explained'
         expect(page).to have_content mark_license_copy
         click_link 'Download Assets'
+      end
+
+      it 'sends an event to mixpanel with the mark type' do
+        click_link 'Your Mark explained'
+
+        expect {
+          click_link 'Download Assets'
+        }.to change { $tracker_log.length }.by 1
+
+        parsed_event_message = parse_mixpanel_message(:event)
+        expect(parsed_event_message['data']['event']).to eq('Download mark')
+        expect(parsed_event_message['data']['properties'].dig('distinct_id')).to eq("user-#{user.id}")
+        expect(parsed_event_message['data']['properties'].dig('Mark type')).to eq('Member')
+        expect(parsed_event_message['data']['properties'].dig('Organisation name')).to eq(user.organisation.name)
       end
     end
 
@@ -92,6 +129,29 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
             expect(page).to have_link 'Download Assets'
           end
           within('#gold-mark-test') { click_link 'Download Assets' }
+        end
+
+        it 'sends an event to mixpanel with the mark type' do
+          click_link 'Your Mark explained'
+
+          expect {
+            within('#gold-mark-test') { click_link 'Download Assets' }
+          }.to change { $tracker_log.length }.by 1
+
+          parsed_event_message = parse_mixpanel_message(:event)
+          expect(parsed_event_message['data']['event']).to eq('Download mark')
+          expect(parsed_event_message['data']['properties'].dig('distinct_id')).to eq("user-#{user.id}")
+          expect(parsed_event_message['data']['properties'].dig('Mark type')).to eq('Gold')
+          expect(parsed_event_message['data']['properties'].dig('Organisation name')).to eq(user.organisation.name)
+        end
+
+        it 'gold mark badge cannot be downloaded if the assessment was closed and processed earlier than this year' do
+          assessment.state_machine.last_transition.update(created_at: 1.year.ago)
+          click_link 'Your Mark explained'
+          expect(page).to have_content mark_license_copy
+          within('#default-mark-test') do
+            expect(page).to_not have_link(nil, { href: gold_assessment_path(assessment) })
+          end
         end
       end
 
@@ -128,6 +188,29 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
           end
           within('#silver-mark-test') { click_link 'Download Assets' }
         end
+
+        it 'sends an event to mixpanel with the mark type' do
+          click_link 'Your Mark explained'
+
+          expect {
+            within('#silver-mark-test') { click_link 'Download Assets' }
+          }.to change { $tracker_log.length }.by 1
+
+          parsed_event_message = parse_mixpanel_message(:event)
+          expect(parsed_event_message['data']['event']).to eq('Download mark')
+          expect(parsed_event_message['data']['properties'].dig('distinct_id')).to eq("user-#{user.id}")
+          expect(parsed_event_message['data']['properties'].dig('Mark type')).to eq('Silver')
+          expect(parsed_event_message['data']['properties'].dig('Organisation name')).to eq(user.organisation.name)
+        end
+
+        it 'silver mark badge cannot be downloaded if the assessment was closed and processed earlier than this year' do
+          assessment.state_machine.last_transition.update(created_at: 1.year.ago)
+          click_link 'Your Mark explained'
+          expect(page).to have_content mark_license_copy
+          within('#default-mark-test') do
+            expect(page).to_not have_link(nil, { href: silver_assessment_path(assessment) })
+          end
+        end
       end
 
       context 'with only a mark of 67%' do
@@ -161,6 +244,29 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
           end
           within('#bronze-mark-test') { click_link 'Download Assets' }
         end
+
+        it 'sends an event to mixpanel with the mark type' do
+          click_link 'Your Mark explained'
+
+          expect {
+            within('#bronze-mark-test') { click_link 'Download Assets' }
+          }.to change { $tracker_log.length }.by 1
+
+          parsed_event_message = parse_mixpanel_message(:event)
+          expect(parsed_event_message['data']['event']).to eq('Download mark')
+          expect(parsed_event_message['data']['properties'].dig('distinct_id')).to eq("user-#{user.id}")
+          expect(parsed_event_message['data']['properties'].dig('Mark type')).to eq('Bronze')
+          expect(parsed_event_message['data']['properties'].dig('Organisation name')).to eq(user.organisation.name)
+        end
+
+        it 'bronze mark badge cannot be downloaded if the assessment was closed and processed earlier than this year' do
+          assessment.state_machine.last_transition.update(created_at: 1.year.ago)
+          click_link 'Your Mark explained'
+          expect(page).to have_content mark_license_copy
+          within('#default-mark-test') do
+            expect(page).to_not have_link(nil, { href: bronze_assessment_path(assessment) })
+          end
+        end
       end
 
       context 'with only a mark of 50%' do
@@ -186,6 +292,102 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
           click_link 'Your Mark explained'
           expect(page).to have_content mark_license_copy
           click_link 'Download Assets'
+        end
+
+        it 'sends an event to mixpanel with the mark type' do
+          click_link 'Your Mark explained'
+
+          expect {
+            click_link 'Download Assets'
+          }.to change { $tracker_log.length }.by 1
+
+          parsed_event_message = parse_mixpanel_message(:event)
+          expect(parsed_event_message['data']['event']).to eq('Download mark')
+          expect(parsed_event_message['data']['properties'].dig('distinct_id')).to eq("user-#{user.id}")
+          expect(parsed_event_message['data']['properties'].dig('Mark type')).to eq('Member')
+          expect(parsed_event_message['data']['properties'].dig('Organisation name')).to eq(user.organisation.name)
+        end
+      end
+
+      context 'with two assessments' do
+        let(:user2) { FactoryBot.create :user, :confirmed }
+        let(:organisation2) { FactoryBot.create :organisation, :complete_with_info, owner: user2 }
+
+        context 'first one a year ago' do
+          let(:old_assessment) { FactoryBot.create :assessment, :setting_up }
+          let(:answer1) { create(:answer, :likert) }
+          let(:answer2) { create(:answer, :likert) }
+          let(:answer3) { create(:answer, :likert) }
+          let(:answer4) { create(:answer, :likert) }
+
+          before do
+            travel_to 1.year.ago
+            old_assessment.update(organisation: organisation2)
+            sign_in_and_otp user2
+            old_assessment.transition_to! :self_assessment_launched
+            old_assessment.transition_to! :self_assessment_closed
+            old_assessment.transition_to! :employee_assessment_launched
+
+            # with only positive answers
+            [answer1, answer2, answer3, answer1, answer2].each do |ans|
+              ans.submission.update!(assessment: old_assessment, submitted_at: Time.now)
+              ans.answer_value.update!(chosen_option: :agree)
+              ans.question.section.update(survey: old_assessment.employee_survey)
+            end
+
+            visit '/'
+            close_assessment!
+            travel_back
+          end
+
+          it 'does not let downloading assets' do
+            click_link 'Your Mark explained'
+            expect(page).to have_content mark_license_copy
+            expect(page).to_not have_link 'Download Assets', href: official_member_assessment_path(old_assessment)
+            expect(page).to_not have_content("You can now display your GEC Membership Mark for #{Date.today.year}")
+            expect(page).to_not have_content("You have been awarded GOLD for #{Date.today.year}")
+          end
+
+          context 'and another one in the current year' do
+            let(:new_assessment) { FactoryBot.create :assessment, :setting_up }
+
+            before do
+              new_assessment.update(organisation: organisation2)
+              new_assessment.transition_to! :self_assessment_launched
+              new_assessment.transition_to! :self_assessment_closed
+              new_assessment.transition_to! :employee_assessment_launched
+
+              # with only a mark of 75%
+              [answer1, answer2, answer3].each do |ans|
+                ans.submission.update!(assessment: new_assessment, submitted_at: Time.now)
+                ans.answer_value.update!(chosen_option: :agree)
+                ans.question.section.update(survey: new_assessment.employee_survey)
+              end
+              answer4.submission.update!(assessment: new_assessment, submitted_at: Time.now)
+              answer4.answer_value.update!(chosen_option: :disagree)
+              answer4.question.section.update(survey: new_assessment.employee_survey)
+
+              visit '/'
+              close_assessment!
+            end
+
+            it 'shows only latest assessment results' do
+              click_link 'Your Mark explained'
+              expect(page).to have_content mark_license_copy
+              expect(page).to_not have_content("You have been awarded GOLD for #{Date.today.year}")
+              expect(page).to_not have_content("You have been awarded SILVER for #{Date.today.year}")
+            end
+
+            it 'lets download the new assessments assets' do
+              click_link 'Your Mark explained'
+              expect(page).to have_link 'Download Assets', href: official_member_assessment_path(new_assessment)
+            end
+
+            it 'does not let downloading the old assessments assets' do
+              visit mark_information_assessment_url(old_assessment)
+              expect(page).not_to have_link 'Download Assets', href: official_member_assessment_path(old_assessment)
+            end
+          end
         end
       end
     end

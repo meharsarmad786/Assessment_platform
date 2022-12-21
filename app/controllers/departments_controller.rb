@@ -16,33 +16,41 @@ class DepartmentsController < ApplicationController
   end
 
   # This bulk_modify method is a bulk create, update and delete method.
+  #
+  # See LocationsController for similar behaviour, and thus some helpful
+  # understanding of how this works.
   def bulk_modify
     ActiveRecord::Base.transaction do
-      @assessment.save!
+      @assessment.departments.destroy_all
 
       # Extract the department names from the params and filter away the empty strings
-      departments = (params["departments"]&.values || []).filter(&:present?)
-      if departments.empty?
+      @departments = department_params['departments']
+        &.values
+        &.reject { |p| p['name'].blank? }
+        &.map { |p| @assessment.departments.new p }
+
+      if @departments.nil? || @departments.empty?
         flash[:alert] = "You wanted to view the results by department, but you haven't added any departments here."
         redirect_to new_department_url
-        return
+        raise ActiveRecord::Rollback
       end
+
+      @departments.each(&:validate)
 
       # All the department names must be unique
-      unless departments.uniq.length == departments.length
+      names = @departments.pluck(:name)
+      unless names.length == names.uniq.length
         flash.now[:alert] = "You've provided multiple departments with the same name."
-        @departments = departments.map do |name|
-          @assessment.departments.new(name: name)
-        end
         render :new
-        return
+        raise ActiveRecord::Rollback
       end
 
-      @departments = departments.map do |name|
-        @assessment.departments.find_or_create_by(name: name)
-      end
+      @departments.each(&:save!)
+
       @assessment.departments = @departments
     end
+
+    return if performed?
 
     if @assessment.organisation.has_locations?
       redirect_to new_assessment_representative_path(@assessment)
@@ -65,6 +73,6 @@ class DepartmentsController < ApplicationController
   end
 
   def department_params
-    params.permit(departments: {})
+    params.permit(departments: [:name])
   end
 end

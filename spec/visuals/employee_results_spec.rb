@@ -9,7 +9,7 @@ RSpec.describe 'Employee results', :js, :visual, type: :feature do
   # The assessment we'll be tying stuff to
   let(:assessment) { answer.submission.assessment }
   # We'll move the assessment so it's owned by this org
-  let(:organisation) { create(:organisation, :complete_with_info, owner: user) }
+  let(:organisation) { create(:organisation, :complete_with_info, owner: user, id: 120) }
   let(:employee_answer) { create(:answer, :likert) }
   let(:mark_license_copy) { 'You can display your GEC Mark, in its original form, on your website and marketing materials.' }
 
@@ -57,7 +57,7 @@ RSpec.describe 'Employee results', :js, :visual, type: :feature do
 
   scenario 'is visually consistent' do
     resize_to 1_920, 4000 do
-      expect(page).to have_content 'Here are your Employee results'
+      expect(page).to have_content 'Here are your Staff results'
       # Wait for the section bar to load
       expect(page).to have_css '.test-colour-bar', visible: false
       page.percy_snapshot page, name: 'A closed assessment dashboard'
@@ -68,11 +68,11 @@ RSpec.describe 'Employee results', :js, :visual, type: :feature do
       find("#expand-section-#{employee_answer.question.section.number}-question-scores").click
       expect(page).to_not have_text 'Fetching results...'
       find("#expand-#{employee_answer.question.id}").click
-      expect(page).to have_text 'Employee comments'
+      expect(page).to have_text 'Staff comments'
 
-      page.percy_snapshot page, name: 'Viewing employee results with expanded sections'
+      page.percy_snapshot page, name: 'Viewing staff results with expanded sections'
 
-      find('.text-center', text: 'Employee comments (1)').click
+      find('.text-center', text: 'Staff comments (1)').click
       page.percy_snapshot page, name: 'Viewing comments on question results'
 
       find('.text-center', text: 'Why this is important').click

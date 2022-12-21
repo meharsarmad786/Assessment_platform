@@ -40,6 +40,9 @@ Rails.application.configure do
 
   config.action_mailer.default_url_options = { host: 'localhost', port: 5000 }
 
+  config.action_mailer.delivery_method = :letter_opener
+  config.action_mailer.perform_deliveries = true
+
   # Print deprecation notices to the Rails logger.
   config.active_support.deprecation = :log
 
@@ -81,4 +84,7 @@ Rails.application.configure do
 
   # Usually an environment variable
   config.stripe_tax_rate_id = 'txr_1HPmQvCTMoBp3yHRYg0sMPqo'
+
+  # Mixpanel token
+  config.mixpanel_token = ENV['MIXPANEL_TOKEN']
 end

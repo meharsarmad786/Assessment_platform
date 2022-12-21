@@ -1,0 +1,19 @@
+.w-full.mb-5
+  %h1.title.large Edit user
+  .bg-white.border.rounded-lg.p-5
+    = form_with(url: admins_user_path(@user), model: @user) do |form|
+      - if @user.errors.any?
+        %div
+          %h2= "#{pluralize(@user.errors.count, "error")} prohibited this user from being saved:"
+
+          %ul
+            - @user.errors.each do |error|
+              %li.text-red= error.full_message
+
+      .field
+        = form.label :email, class: 'form-label'
+        %p.text-sm.text-red.ml-2.mb-1 Important: Updating a user's email address will also trigger a password reset and 2FA reset!
+        = form.text_field :email, class: 'form-field', required: true
+
+      .text-right
+        = form.submit 'Update', class: 'button green mt-6', data: { confirm: 'This will change the user\'s login credentials and trigger a password reset. Are you sure you want to do this?' }

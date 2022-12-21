@@ -10,12 +10,7 @@ class PaymentsController < ApplicationController
   # Creates a Checkout session in Stripe and renders the `new` page which
   # immediately redirects users to a Stripe checkout page.
   def create_checkout_session
-    organisation_type = current_user.owner_of.organisation_type
-    cost = if organisation_type == 'business'
-      PriceCalculator.business_cost(@assessment.num_of_respondents)
-    else
-      PriceCalculator.school_cost(@assessment.num_of_schools, @assessment.organisation.school_type)
-    end
+    cost = PriceCalculator.cost(@assessment.num_of_schools, @assessment.organisation.school_type)
 
     line_item = {
       price_data: {
@@ -90,16 +85,7 @@ class PaymentsController < ApplicationController
     organisation = current_user.owner_of
     assessment = organisation.current_assessment
 
-    if organisation.business?
-      redirect_to edit_assessment_path(assessment) and return
-    end
-
-    if organisation.school_type == 'multi_academy_trust'
-      organisation.update!(has_locations: true, has_departments: false)
-      redirect_to new_location_path and return
-    end
-
-    redirect_to assessment_path(assessment)
+    redirect_to edit_assessment_path(assessment)
   end
 
   private

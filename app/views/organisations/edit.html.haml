@@ -1,0 +1,74 @@
+.organisation-form
+  .header-container
+    %h2.header
+      Let's begin with some information about your setting
+
+  = render 'errors'
+
+  = form_with model: @organisation, data: { turbo: false } do |organisation_form|
+    = fields_for :assessment, @assessment do |assessment_form|
+      .about-the-organisation
+        -# Only render the country field if the assessment has no locations
+        - unless @assessment.locations.any?
+          = render 'form_field' do
+            = render 'form_field_label', form: organisation_form, field: :country
+            .dropdown-container
+              = assessment_form.collection_select :country_id, Country.all, :id, :name, { selected: @assessment.country_id || '', disabled: '', prompt: 'Select country'}, { required: true, class: "bg-transparent h-full w-full py-2 px-1 md:px-4 text-left" }
+
+        = render 'form_text_field', form: organisation_form, field: :urn
+
+        = render 'form_checkbox', form: organisation_form, field: :owner_is_senior, required_asterisk: true
+
+        = render 'form_text_field_with_helper', form: organisation_form, field: :represented_organisation, help: t('helpers.label.organisation.explainer_represented_organisation')
+
+        = render 'form_text_field', form: organisation_form, field: :website
+
+        = render 'form_field' do
+          = render 'form_field_label', form: organisation_form, field: :educational_setting_type
+          .dropdown-container
+            = organisation_form.select :educational_setting_type, options_for_select(@educational_setting_types),  { selected: @organisation.educational_setting_type.presence || "", disabled: "", prompt: "Select an educational setting type" }, { required: true, class: "bg-transparent h-full w-full py-2 px-1 md:px-4 text-left" }
+
+        = render 'form_text_field_with_helper', form: assessment_form, field: :age_phase, help: t('helpers.label.organisation.explainer_represented_organisation')
+
+        = render 'form_radio_button', form: organisation_form, field: :student_body_makeup, false_value: :mixed_sex, false_label: t('organisation.student_body_makeup.mixed_sex'), true_value: :single_sex, true_label: t('organisation.student_body_makeup.single_sex')
+
+        = render 'form_number_field_with_helper', form: assessment_form, field: :students_on_role, help: t('helpers.label.assessment.explainer_students_on_role')
+
+        = render 'form_text_area_with_helper', form: organisation_form, field: :cluster_chain_or_mat, help: t('helpers.label.organisation.explainer_cluster_chain_or_mat')
+
+        = render 'form_field' do
+          .flex.items-center.justify-between{ class: 'md:w-2/3' }
+            = render 'form_field_label', form: assessment_form, field: :full_time_staff
+          = assessment_form.label :full_time_staff, class: 'md:w-1/3 flex items-stretch' do
+            .flex-1.flex.item-center.bg-grey-main-bg.rounded-sm.shadow-inner-field-left
+              .flex.items-center.justify-between.w-full.text-purple-dark.font-semibold.px-2.md:px-4.text-left.text-sm.md:text-base
+                = assessment_form.number_field :full_time_staff, required: true, min: 0, placeholder: 0, class: "bg-transparent inline my-1 md:my-2"
+
+        = render 'form_number_field_with_helper', form: assessment_form, field: :part_time_staff, help: t('helpers.label.assessment.explainer_part_time_staff')
+
+        = render 'form_text_field', form: assessment_form, field: :focusing_on_whole_setting
+
+        = render 'form_checkbox', form: assessment_form, field: :cluster_is_using_gec
+
+        = render 'form_text_area', form: organisation_form, field: :reason_for_signup, label: t('helpers.label.organisation.reason_for_signup.school')
+
+        = render 'form_checkbox', form: assessment_form, field: :existing_equalities_policy
+
+        = render 'form_field' do
+          .flex.items-center.justify-between{ class: 'md:w-2/3' }
+            = render 'form_field_label', form: assessment_form, field: :gender_pay_gap
+            .mr-4.md:hidden
+              = render 'components/help_popup', help: t('helpers.label.assessment.explainer_gender_pay_gap')
+          = assessment_form.label :gender_pay_gap, class: 'md:w-1/3 flex items-stretch' do
+            .flex-1.flex.item-center.bg-grey-main-bg.rounded-sm.shadow-inner-field-left
+              .flex.items-center.justify-between.w-full.text-purple-dark.font-semibold.px-2.md:px-4.text-left.text-sm.md:text-base
+                %div
+                  = assessment_form.number_field :gender_pay_gap, required: true, min: 0, max: 100, placeholder: 0, class: "bg-transparent inline my-1 md:my-2 text-right"
+                  ='%'
+                .hidden.md:block
+                  = render 'components/help_popup', help: t('helpers.label.assessment.explainer_gender_pay_gap')
+
+    .footer
+      = button_tag type: 'submit', class: "confirm-button" do
+        Confirm
+        = inline_svg_tag("icons/arrow-right.svg", class: "confirm-button-arrow")

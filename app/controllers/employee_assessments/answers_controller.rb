@@ -19,7 +19,7 @@ class EmployeeAssessments::AnswersController < ApplicationController
 
       create_value_for! question, answer, current_answer
 
-      # If we created an answer value, also save the comment, otherwise 
+      # If we created an answer value, also save the comment, otherwise
       # remove it
       if current_answer.answer_value.present? && !current_answer.answer_value.destroyed?
         current_answer.comment = answer["comment"].presence

@@ -1,10 +1,10 @@
 .max-w-lg.lg:max-w-xl.mx-auto.text-center
-  = render "assessments/#{@organisation_type}_signup_header", current_step: 1
+  = render "assessments/signup_header", current_step: 1
 
 .max-w-lg.mx-auto.text-center.font-semibold
   %h1.title.text-4xl Great!
   %p
-    Before you can make payment we need to set up your #{@organisation_type == 'business' ? 'organisation' : 'setting'}'s
+    Before you can make payment we need to set up your setting's
     account.
 
   .my-6
@@ -12,12 +12,11 @@
       = render "devise/shared/error_messages", resource: resource
       = hidden_field_tag :num_of_respondents, @num_of_respondents
       = hidden_field_tag :num_of_schools, @num_of_schools
-      = hidden_field_tag :organisation_type, @organisation_type
       = hidden_field_tag :school_type, @school_type
       .max-w-md.mx-auto.px-4
         .field
           = f.label :organisation_name, class: 'sr-only'
-          = text_field_tag :organisation_name, @organisation_name, autofocus: true, autocomplete: 'off', placeholder: @organisation_type == 'school' ? 'Setting name' : 'Organisation name', required: true
+          = text_field_tag :organisation_name, @organisation_name, autofocus: true, autocomplete: 'off', placeholder: 'Setting name', required: true
         .field
           = f.label :email, class: 'sr-only'
           = f.email_field :email, autofocus: true, autocomplete: "off", placeholder: 'Email', required: true

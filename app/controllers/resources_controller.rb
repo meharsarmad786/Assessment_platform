@@ -3,24 +3,28 @@ class ResourcesController < ApplicationController
   before_action :authenticate_user_or_employee!, :find_organisation!, :ensure_paid!
 
   def index
-    resource_type = @organisation.school? ? 'Education' : 'Business'
-    @resources = Resource.all resource_type
+    @resources = Resource.all 'Education'
     @categories = Resource.categories
     @organised_categories = Resource.organised_categories(@categories, @resources)
   end
 
   def category
-    resource_type = @organisation.school? ? 'Education' : 'Business'
     category_id = params['category_id']
     @category = Resource.category(category_id)
-    @resources = Resource.category_resources(resource_type, category_id)
+    @resources = Resource.category_resources('Education', category_id)
   end
 
   def show
     @only_show_top_nav = true
     @resource = Resource.fetch_by_id params[:id]
+    user = current_employee.present? ? current_employee : current_user
+
     unless @resource
-      redirect_to resources_path, alert: "Sorry, we couldn't find that resource!"
+      return redirect_to resources_path, alert: "Sorry, we couldn't find that resource!"
+    end
+
+    unless current_admin
+      MixpanelTracker.track_view_resource(user, @resource, 'Education', request.remote_ip)
     end
   end
 
@@ -38,7 +42,7 @@ class ResourcesController < ApplicationController
                                     'owner or rep to view resources'
     end
 
-    if @organisation.present? && @organisation.membership_active?
+    if @organisation.present? && !@organisation.membership_active?
       redirect_to root_path, alert: 'You must have an active membership to '\
                                     'view resources'
     end

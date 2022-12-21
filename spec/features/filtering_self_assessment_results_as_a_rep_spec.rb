@@ -3,7 +3,7 @@ require 'rails_helper'
 RSpec.describe 'Filtering self assessment results as a rep', type: :feature, js: true do
   context 'as a logged in user' do
     let(:user) { create(:user, :confirmed) }
-    let!(:section) { create(:section, :business_representative, number: 1) }
+    let!(:section) { create(:section, :representative, number: 1) }
     let!(:question) { create :question, :progress, section: section }
     let!(:organisation) { create :organisation, owner: user }
     let!(:assessment) { create :assessment, :self_assessment_launched, organisation: organisation, representative_survey: section.survey }

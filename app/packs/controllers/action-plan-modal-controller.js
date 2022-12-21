@@ -85,7 +85,7 @@ export default class extends Controller {
     if(!this.formTarget.checkValidity()) { return; }
 
     event.preventDefault();
-    
+
     const formData = new FormData(this.formTarget);
 
     // Modify button so that it is in the "pending" state
@@ -112,7 +112,7 @@ export default class extends Controller {
           setTimeout(() => location.reload(), 1000);
         } else {
           alert("Something went wrong. Please try updating your action plan again.");
-          
+
           this.submitTarget.disabled = false;
           this.submitTarget.classList.replace('grey', 'black');
           this.submitTarget.classList.remove('cursor-default');
@@ -122,6 +122,5 @@ export default class extends Controller {
       1000,
       response
     )
-
   }
 }

@@ -14,6 +14,10 @@ Sidekiq::Testing.fake!
 
 require 'capybara-screenshot/rspec'
 
+# To allow CSS and Javascript to be loaded when we use save_and_open_page, the
+# development server must be running at localhost:5000 as specified below.
+Capybara.asset_host = 'http://localhost:5000'
+
 Capybara.javascript_driver = :selenium_chrome_headless
 
 # Click on labels if the input is hidden; easy way of dealing with our swanky
@@ -24,6 +28,9 @@ Capybara.automatic_label_click = true
 if ENV['LOAD_CHROME_BROWSER']
   Capybara.javascript_driver = :selenium_chrome
 end
+
+# the port number will always be the same in percy
+Capybara.server_port = 3001
 
 class JavaScriptError < StandardError; end
 

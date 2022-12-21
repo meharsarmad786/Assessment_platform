@@ -8,12 +8,9 @@ class OrganisationsController < ApplicationController
   # For organisation owners this is a chance to tell us a bit about their
   # organisation and some other information (e.g. whether they are female led).
   def edit
-    if @organisation.business?
-      @industries = Industry.names
-    else
-      @educational_setting_types = EducationalSettingType.names
-    end
-    render "organisations/#{@organisation.organisation_type}/edit"
+    @countries = Country.all
+    @educational_setting_types = EducationalSettingType.names
+    render 'organisations/edit'
   end
 
   # Simultaneously updates the organisation with its 'about' information, and
@@ -27,12 +24,8 @@ class OrganisationsController < ApplicationController
     else
       flash.now[:alert] = 'Please complete all the fields'
       # We need these in order to show the :edit template.
-      if @organisation.business?
-        @industries = Industry.names
-      else
-        @educational_setting_types = EducationalSettingType.names
-      end
-      render "organisations/#{@organisation.organisation_type}/edit"
+      @educational_setting_types = EducationalSettingType.names
+      render 'organisations/edit'
     end
   end
 
@@ -70,7 +63,7 @@ class OrganisationsController < ApplicationController
 
   def organisation_params
     params.require(:organisation).permit(
-      :industry, :reason_for_signup, :urn, :educational_setting_type, :website,
+      :reason_for_signup, :urn, :educational_setting_type, :website,
       :cluster_chain_or_mat, :student_body_makeup, :owner_is_senior,
       :represented_organisation
     )
@@ -78,9 +71,9 @@ class OrganisationsController < ApplicationController
 
   def assessment_params
     params.require(:assessment).permit(
-      :gender_pay_gap, :female_led, :equal_leadership, :equal_management,
-      :age_phase, :students_on_role, :full_time_staff, :part_time_staff,
-      :focusing_on_whole_setting, :cluster_is_using_gec,
+      :country_id, :gender_pay_gap, :female_led, :equal_leadership,
+      :equal_management, :age_phase, :students_on_role, :full_time_staff,
+      :part_time_staff, :focusing_on_whole_setting, :cluster_is_using_gec,
       :existing_equalities_policy
     )
   end

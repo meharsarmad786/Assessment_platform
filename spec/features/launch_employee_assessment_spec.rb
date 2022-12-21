@@ -1,9 +1,8 @@
 require 'rails_helper'
 
-RSpec.describe 'Launching the employee assessment', type: :feature do
+RSpec.describe 'Launching the employee assessment', js: true, type: :feature do
   context 'as an organisation owner' do
-    let!(:section) { FactoryBot.create :section, :business_representative, :with_questions }
-
+    let!(:section) { FactoryBot.create :section, :representative, :with_questions }
     let(:assessment) { FactoryBot.create :assessment, :self_assessment_launched }
     let(:submission) { FactoryBot.create :submission, :representative, assessment: assessment }
     let(:user) { submission.result.user }
@@ -25,8 +24,17 @@ RSpec.describe 'Launching the employee assessment', type: :feature do
 
     context 'after completing my organisation profile' do
       before do
+        assessment.update!(
+          country: create(:country)
+        )
         assessment.organisation.update!(
-          industry: Industry.names.sample,
+          urn: '1234',
+          educational_setting_type: 'Primary',
+          website: 'www.example.com',
+          cluster_chain_or_mat: 'no',
+          student_body_makeup: 'mixed_sex',
+          represented_organisation: FFaker::Company.name,
+          owner_is_senior: true,
           reason_for_signup: 'I love the GEC'
         )
       end
@@ -47,7 +55,7 @@ RSpec.describe 'Launching the employee assessment', type: :feature do
         it 'I can launch an assessment' do
           visit root_path
           click_link 'Launch Assessment'
-          expect(page).to have_content 'You have launched your employee assessments'
+          expect(page).to have_content 'You have launched your staff assessments'
         end
       end
     end

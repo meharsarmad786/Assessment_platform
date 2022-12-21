@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe 'Viewing employee results', type: :feature, js: true do
+RSpec.describe 'Viewing staff results', type: :feature, js: true do
   # Create an answer to a self-assessment so we can progress the assessment
   # through all the stages.
   let!(:answer) { create :answer, :progress }
@@ -10,10 +10,10 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
   let(:organisation) { create :organisation, :complete_with_info }
   let(:user) { organisation.owner }
 
-  # Add some locations for filtering later.
+  # Add some settings for filtering later.
   let!(:location_1) { create :location, :with_representative, name: 'London', assessment: assessment }
   let!(:location_2) { create :location, name: 'Glasgow', assessment: assessment }
-  # Get the rep for the locations.
+  # Get the rep for the settings.
   let!(:rep) do
     rep = location_1.representative
     rep.update!(confirmed_at: Time.now)
@@ -33,7 +33,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
   before do
     # The user must be the organisation owner for that assessment.
     assessment.update!(organisation: organisation)
-    # The assessment is in the employee assessment state
+    # The assessment is in the staff assessment state
     assessment.transition_to! :setting_up
     assessment.transition_to! :self_assessment_launched
     answer.submission.update!(submitted_at: Time.now)
@@ -94,6 +94,53 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
     visit '/'
   end
 
+  context 'Mixpanel tracks ' do
+    before do
+      sign_in_and_otp rep.reload
+      visit '/'
+    end
+
+    it 'tracks a view results event with Mixpanel' do
+      expect do
+        click_link(title: 'View full employee results')
+        expect(page).to have_content 'Your staff are finished.'
+      end.to change {
+        $tracker_log.length
+      }.by 4
+    end
+
+    it 'sends Mixpanel right data' do
+      click_link(title: 'View full employee results')
+      expect(page).to have_content 'Your staff are finished.'
+
+      # Check the event and its properties are correct
+      parsed_event_message = parse_mixpanel_message(:event)
+      expect(parsed_event_message['data']['event']).to eq('View results')
+      parsed_event_message_details = parsed_event_message['data']['properties']
+      expect(parsed_event_message_details.dig('distinct_id')).to eq("user-#{rep.id}")
+      expect(parsed_event_message_details.dig('User role')).to eq('Representative')
+      expect(parsed_event_message_details.dig('$email')).to eq(rep.email)
+      expect(parsed_event_message_details.dig('Results type')).to eq('Employee assessment')
+      expect(parsed_event_message_details.dig('Organisation name')).to eq(user.organisation.name)
+
+      # Check whether profile properties are right
+      # 1. Check first time results were viewed - (set_once)
+      parsed_profile_message = parse_mixpanel_message(:profile_update, '$set_once')
+      expect(parsed_profile_message['data']['$set_once'].dig('First results viewed').to_date).to eq(Date.current)
+
+      # 2. Check number of times the results were viewed - (increment)
+      parsed_profile_message = parse_mixpanel_message(:profile_update, '$add')
+      expect(parsed_profile_message['data']['$add'].dig('Number of results viewed')).to eq(1)
+
+      # 3. Check the rest of people properties - (set)
+      parsed_profile_message = parse_mixpanel_message(:profile_update, '"$set"')
+      parsed_profile_message_details = parsed_profile_message['data']['$set']
+      expect(parsed_profile_message_details.dig('$email')).to eq(rep.email)
+      expect(parsed_profile_message_details.dig('Last results viewed').to_date).to eq(Date.current)
+      expect(parsed_profile_message_details.dig('User role')).to eq('Representative')
+    end
+  end
+
   context 'as a rep' do
     before do
       sign_in_and_otp rep.reload
@@ -101,7 +148,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
       click_link(title: 'View full employee results')
     end
 
-    it 'only shows one locations results' do
+    it 'only shows one settings results' do
       resize_to 1920, 1200 do
         expect(page).to have_content location_1.name
 
@@ -123,13 +170,13 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
         # Wait for it to load
         expect(page).to_not have_text 'Loading...'
 
-        # Expect the demographic results to scoped to location
+        # Expect the demographic results to scoped to settings
         within "#test-question-#{likert_answer_2.question.id}-demodata" do
           expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-0-0')
         end
 
-        # Comments are scoped to location
-        find('.text-center', text: 'Employee comments (1)').click
+        # Comments are scoped to setting
+        find('.text-center', text: 'Staff comments (1)').click
         expect(page).to have_content(comment_1)
         expect(page).to_not have_content(comment_2)
 
@@ -167,13 +214,13 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
         # Wait for it to load
         expect(page).to_not have_text 'Loading...'
 
-        # Expect the demographic results to scoped to location
+        # Expect the demographic results to scoped to settings
         within "#test-question-#{likert_answer_2.question.id}-demodata" do
           expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-100-100')
         end
 
-        # Comments are scoped to location
-        find('.text-center', text: 'Employee comments (1)').click
+        # Comments are scoped to settings
+        find('.text-center', text: 'Staff comments (1)').click
         expect(page).to have_content(comment_2)
         expect(page).to_not have_content(comment_1)
 
@@ -191,7 +238,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
       end
     end
 
-    it 'filtered results are scoped to the correct location' do
+    it 'filtered results are scoped to the correct settings' do
       resize_to 1920, 1200 do
         # Open the section
         find("#expand-section-#{likert_answer_2.question.section.number}-question-scores").click
@@ -203,7 +250,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
         # Wait for it to load
         expect(page).to_not have_text 'Loading...'
 
-        # Expect the demographic results to scoped to location
+        # Expect the demographic results to scoped to settings
         within "#test-question-#{likert_answer_2.question.id}-demodata" do
           # Check the gender filter
           find('label', text: 'Gender').click
@@ -227,7 +274,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
         # Close the lickert section
         find("#expand-section-#{likert_answer_2.question.section.number}-question-scores").click
 
-        # Change location
+        # Change settings
         click_button location_1.name
         click_link location_2.name
         expect(page).to_not have_text location_1.name
@@ -242,7 +289,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
         # Wait for it to load
         expect(page).to_not have_text 'Loading...'
 
-        # Expect the demographic results to scoped to location
+        # Expect the demographic results to scoped to settings
         within "#test-question-#{likert_answer_2.question.id}-demodata" do
           # Check the gender filter
           find('label', text: 'Gender').click

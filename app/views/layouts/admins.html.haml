@@ -1,14 +1,16 @@
 - content_for :content do
   .bg-white.shadow.mb-10.-mt-7
     .container.flex.justify-center.items-center.items-stretch
-      = render 'application/admin_link', text: 'View Users', path: admins_users_path
-      = render 'application/admin_link', text: 'View Surveys', path: admins_surveys_path
+      = render 'application/admin_link', text: 'Users', path: admins_users_path
+      = render 'application/admin_link', text: 'Organisations', path: admins_organisations_path
+      = render 'application/admin_link', text: 'Surveys', path: admins_surveys_path
+      = render 'application/admin_link', text: 'Countries', path: admins_countries_path
       = render 'application/admin_link', text: t('admin_access.sign_out'), path: destroy_admin_session_path, link_to_args: {method: :delete}
 
   = yield
 
 - content_for :stylesheets do
-  = stylesheet_packs_with_chunks_tag 'admin', 'data-turbolinks-track': 'reload'
+  = stylesheet_pack_tag 'admin', 'data-turbolinks-track': 'reload'
   = stylesheet_link_tag 'admin'
 
 = render template: "layouts/application"

@@ -75,6 +75,104 @@ RSpec.feature 'Admin access', type: :feature do
         visit admins_users_path
         expect(page).to have_content 'You cannot visit the Admin page while impersonating a User.'
       end
+
+      context "Mixpanel does not track impersonated user's actions:" do
+        let(:dashboard_school_resource_title) { 'TEST Dashboard - Education resource' }
+
+        before do
+          click_button('Actions', id: "actions-for-user-#{user3.id}")
+          click_button(id: "test-impersonate-user-#{user3.id}")
+          expect(page).to have_content 'You are in Admin mode.'
+          expect(page).to have_content "You (#{admin.email}) are signed in as #{user3.email}"
+        end
+
+        it 'viewing self assessment results' do
+          expect { click_link 'View full results' }.to change { $tracker_log.length }.by 0
+        end
+
+        it 'viewing resources' do
+          visit resources_path
+          resource_link = all("##{dashboard_school_resource_title.parameterize}").first
+          expect { resource_link.click }.to change { $tracker_log.length }.by 0
+        end
+
+        context 'with an assessment in the :employee_assessment_processed state' do
+          let!(:answer) { create(:answer, :likert) }
+          let!(:action_plan_item) { create :action_plan_item, organisation: user3.organisation }
+          before do
+            assessment = user3.organisation.assessments.last
+            assessment.transition_to! :employee_assessment_launched
+
+            answer.submission.update!(assessment: assessment, submitted_at: Time.now)
+            answer.answer_value.update!(chosen_option: :agree)
+            answer.question.section.update(survey: assessment.employee_survey)
+            visit root_path
+            close_assessment!
+          end
+
+          it 'viewing employee results' do
+            expect {
+              click_link(title: 'View full employee results')
+            }.to change { $tracker_log.length }.by 0
+          end
+
+          it 'downloading gec grade' do
+            expect(page).to_not have_content("You can now display your GEC Membership Mark for #{Date.today.year}")
+            expect(page).to have_content("You have been awarded GOLD for #{Date.today.year}")
+            click_link 'Your Mark explained'
+
+            expect {
+              within('#gold-mark-test') { click_link 'Download Assets' }
+            }.to change { $tracker_log.length }.by 0
+          end
+
+          it 'adding action plan item', js: true do
+            visit action_plan_path
+            expect(page).to have_content 'Your Progress'
+            expect(page).to have_button 'Add custom item'
+            # Open the modal
+            click_button 'Add custom item'
+            expect(page).to have_css('.modal')
+
+            # Fill in additional details
+            expect do
+              within '.modal' do
+                fill_in 'action_plan_item[due_date]', with: Date.tomorrow
+                select 'High', from: 'action_plan_item[severity]'
+                select 'Education', from: 'action_plan_item[category]'
+                fill_in 'action_plan_item[title]', with: 'Title'
+                fill_in 'action_plan_item[notes]', with: 'notes'
+                click_button 'Add to plan'
+              end
+
+              expect(page).not_to have_css('.modal')
+              expect(page).to have_text 'Title'
+            end.to change { $tracker_log.length }.by 0
+          end
+
+          it 'marking action plan item as complete/incomplete' do
+            visit action_plan_path
+            expect(page).to have_content action_plan_item.title
+
+            expect {
+              click_button("#{action_plan_item.id}-mark-completed", match: :first)
+              expect(page).to have_text 'Item updated'
+            }.to change {
+              $tracker_log.length
+            }.by 0
+
+            visit '/action_plan?active_tab=1'
+            expect(page).to have_content action_plan_item.title
+
+            expect {
+              click_button("#{action_plan_item.id}-mark-incomplete", match: :first)
+              expect(page).to have_text 'Item updated'
+            }.to change {
+              $tracker_log.length
+            }.by 0
+          end
+        end
+      end
     end
   end
 

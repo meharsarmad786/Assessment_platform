@@ -1,14 +1,14 @@
 = render 'dashboard/utility/card_container', classes: "#{local_assigns[:active] ? 'bg-gradient-blue' : 'grey'}" do
-  %h2.title.text-2xl.md:text-3xl Launch #{employee_name_for(@organisation).capitalize} Assessment
+  %h2.title.text-2xl.md:text-3xl Launch Staff Assessment
   - if local_assigns[:active]
     %p.mb-8.text-black
       You've completed your Self Assessment. Now you can send your
-      #{pluralized_employee_name_for(@organisation)} theirs!
+      staff theirs!
   - else
     %p.mb-8.text-black
-      You will be able to launch your #{employee_name_for(@organisation).capitalize} Assessment once you have
+      You will be able to launch your Staff Assessment once you have
       completed your Self Assessment.
-    
+
   .text-center.md:text-left
     - if local_assigns[:active]
       = link_to launch_employee_assessments_assessment_path(@assessment), method: :post, class: 'button white shadow-emboss-light-bg' do

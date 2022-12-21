@@ -95,6 +95,15 @@ class EmployeeAssessment < Result
 
   belongs_to :employee
 
+  # Returns which country this submission is for. It'll either be the lsubmission's location or the whole assessment location.
+  def country
+    if submission.location.present?
+      submission.location.country
+    else
+      submission.assessment.country
+    end
+  end
+
   def survey_type
     :employee
   end
@@ -189,6 +198,10 @@ class EmployeeAssessment < Result
           :never_lower, :currently_lower, :previously_lower, :prefer_not_to_say
         ]
       }.with_indifferent_access
+    end
+
+    def optional_v2_demographics
+      %w(disability_declared identifies_disability_as pregnancy single_parent)
     end
   end
 end

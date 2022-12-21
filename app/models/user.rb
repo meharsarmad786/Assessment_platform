@@ -28,7 +28,8 @@ class User < ApplicationRecord
 
   has_many :action_plan_items,
     inverse_of: :created_by,
-    foreign_key: :created_by_id
+    foreign_key: :created_by_id,
+    dependent: :destroy
 
   def assoc_with_another_org?(other_org)
     organisation != other_org
@@ -76,6 +77,11 @@ class User < ApplicationRecord
 
   def non_owner_rep?
     owner_of.nil? && representative_for.any?
+  end
+
+  # We cannot delete a user that is an owner of an organisation or a representative for a location.
+  def deletable?
+    !(owner_of.present? || representative_for.any?)
   end
 
   def type

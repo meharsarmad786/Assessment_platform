@@ -1,0 +1,19 @@
+.w-full.mb-5
+  %h1.title.large Edit organisation
+  .bg-white.border.rounded-lg.p-5
+    = form_with(url: admins_organisation_path(@organisation), model: @organisation) do |form|
+      - if @organisation.errors.any?
+        %div
+          %h2= "#{pluralize(@organisation.errors.count, "error")} prohibited this organisation from being saved:"
+
+          %ul
+            - @organisation.errors.each do |error|
+              %li.text-red= error.full_message
+
+      .field
+        = form.label :owner_id, class: 'form-label'
+        %p.text-sm.text-red.ml-2.mb-1 Important: Updating the owner will bump the current owner to a permitted viewer.
+        = form.select :owner_id, options_from_collection_for_select(@organisation.users, 'id', 'email', @organisation.owner.id), {}, class: 'form-field'
+
+      .text-right
+        = form.submit 'Update', class: 'button green mt-6', data: { confirm: 'Are you sure you want to change the owner?' }

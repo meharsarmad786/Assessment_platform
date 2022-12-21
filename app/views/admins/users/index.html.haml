@@ -17,14 +17,14 @@
         %tr
           %td.p-1= user.email
           %td.p-1= t(".#{user.type.to_s}")
-          %td.p-1= user.owner_of&.name
+          %td.p-1= user.organisation&.name
           %td.p-1= user.representative_for&.map(&:name)&.join(', ')
           %td.p-1
             - if user.owner_of&.current_assessment
               = user.owner_of.current_assessment.current_state.humanize
           %td.p-1.flex.justify-end{ 'data-controller': 'admin-actions', 'data-admin-actions-target': 'dropdownToggle' }
             .relative.inline-block.text-left
-              %button.button.purple.flex.gap-x-2{ 'data-action': 'click->admin-actions#openDropdown click@window->admin-actions#handleClick' }
+              %button.button.purple.flex.gap-x-2{ 'data-action': 'click->admin-actions#openDropdown click@window->admin-actions#handleClick', id: "actions-for-user-#{user.id}"}
                 Actions
                 .transition.duration-500{ 'data-admin-actions-target': 'chevron' }
                   = render 'icons/chevron_down'
@@ -32,9 +32,11 @@
                 .origin-top-right.absolute.z-10.right-0.w-56.rounded-md.shadow-lg.bg-white.ring-1.ring-black.ring-opacity-5.focus:outline-none
                   .py-1
                     = button_to 'Impersonate', impersonate_user_path(user), class: dropdown_button_class(is_disabled: false), id: "test-impersonate-user-#{user.id}"
+                    = button_to 'Edit user', edit_admins_user_path(user), method: :get, class: dropdown_button_class(is_disabled: false)
                     = button_to 'Reset 2FA', reset_2fa_for_user_path(user, q: @query_params), method: :delete, class: dropdown_button_class(is_disabled: false), data: { confirm: "Are you sure you want to reset this user's 2FA?\nThis cannot be undone." }
                     - if user.current_assessment
                       = button_to 'Skip payment step', assessment_skip_payment_path(id: user.current_assessment, q: @query_params), class: dropdown_button_class(is_disabled: user.current_assessment.paid?), disabled: user.current_assessment.paid?, data: { confirm: 'Are you sure?' }
                     = button_to 'Resend Invite', resend_self_assessment_invite_path(user, q: @query_params), class: dropdown_button_class(is_disabled: !user.unaccepted_rep?), disabled: !user.unaccepted_rep?, data: { confirm: 'This will invalidate the existing invitation and send a new invite email for each location the representative is associated with. Are you sure?' }
+                    = button_to 'Delete', admins_user_path(user), method: :delete, class: dropdown_button_class(is_disabled: !user.deletable?), disabled: !user.deletable?, data: { confirm: 'Are you sure?' }
 
   = paginate @users

@@ -1,4 +1,4 @@
-# Handle employees signing in (via magic link)
+# Handle employees signing in (via magic link) to the library
 class Employees::LibrarySessionsController < ApplicationController
   include ::MagicLinks::Validation
   # Make sure we don't try and verify some kind of rep/admin with OTP;
@@ -19,6 +19,8 @@ class Employees::LibrarySessionsController < ApplicationController
     employee = organisation.employees.find_or_create_by!(email: email.strip.downcase)
     # Sign 'em in
     sign_in_employee(employee, remember: true)
+
+    MixpanelTracker.track_sign_in(employee, request.remote_ip)
 
     redirect_to resources_path
   end

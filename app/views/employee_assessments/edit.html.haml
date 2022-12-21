@@ -20,7 +20,9 @@
       = f.hidden_field :sex
 
       -# Render the survey view for the correct demographics_version
-      = render @demographics_version, form: f
+      = render @demographics_version,
+        form: f,
+        hidden_demographics: @employee_assessment.country.hidden_demographics
 
       = render 'components/submit_button' do
         Confirm and submit assessment

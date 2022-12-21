@@ -1,10 +1,9 @@
 = render 'dashboard/utility/card_container', classes: 'blue' do
   %p.text-xl.lg:text-2xl.mb-5.font-bold.leading-tight.text-yellow-dark
-    Grant your #{pluralized_employee_name_for @organisation} access to the GEC Library!
+    Grant your staff access to the GEC Library!
 
   .mt-3
     .font-bold.text-black
-      Share this link with your
-      = pluralized_employee_name_for @organisation
+      Share this link with your staff
     .mt-2
       = render 'dashboard/utility/copyable_magic_link', url: @new_library_magic_link

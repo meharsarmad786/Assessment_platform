@@ -1,22 +1,20 @@
 class DashboardController < ApplicationController
   def show
     # sections for sample
-    most_recent_survey = Survey.representative.business.order(created_at: :desc).first
+    most_recent_survey = Survey.representative.order(created_at: :desc).first
     @self_assessments_sections = if most_recent_survey
       most_recent_survey.sections.order(number: :asc)
     else
       Section.none
     end
-
     begin
       # TODO: these could be just sample resources, or they could be a preview
       # of the actual resources for this user. Check which we want to use for
       # sample resources (e.g. for not logged-in, or not organisation-owner users)
-      @resources = Resource.sample('Business')
-    rescue Graphlient::Errors::FaradayServerError => e
+      @resources = Resource.sample('Education')
+    rescue Graphlient::Errors::FaradayServerError, Graphlient::Errors::ConnectionFailedError => e
       Rollbar.warn e
       @resources = []
-      @resources_error = 'Failed to load resources'
     end
 
     # Show a sample dashboard if the user isn't signed in
@@ -40,7 +38,7 @@ class DashboardController < ApplicationController
       if @assessment.in_state? :employee_assessment_processed
         @self_assessments = @assessment.self_assessments.submitted.where(user: current_user)
         @self_assessment_overview = SelfAssessmentOverview.new @self_assessments, @assessment
-        @self_assessments_sections = @assessment.representative_survey.sections
+        @self_assessments_sections = @assessment.representative_survey.sections.order(number: :asc)
 
         load_employee_assessment_sections!
         load_employee_assessment_results!
@@ -52,7 +50,7 @@ class DashboardController < ApplicationController
       if current_user.incomplete_self_assessments.empty?
         @self_assessments = @assessment.self_assessments.submitted.where(user: current_user)
         @self_assessment_overview = SelfAssessmentOverview.new @self_assessments, @assessment
-        @self_assessments_sections = @assessment.representative_survey.sections
+        @self_assessments_sections = @assessment.representative_survey.sections.order(number: :asc)
 
         render 'dashboard/representatives/self_assessment_complete'
         return
@@ -74,7 +72,11 @@ class DashboardController < ApplicationController
       @assessment = @organisation.current_assessment
 
       load_employee_assessment_sections!
-      load_education_data! if @organisation.school?
+      begin
+        load_education_data!
+      rescue Graphlient::Errors::ConnectionFailedError
+        @resources = []
+      end
 
       unless @assessment
         flash.now[:alert] = "Sorry, there's no assessment to view yet"
@@ -93,22 +95,28 @@ class DashboardController < ApplicationController
     Rails.logger.info '[Dashboard] User is an organisation owner'
     @organisation = current_user.owner_of
     @assessment = @organisation&.current_assessment
-    @new_library_magic_link = new_library_magic_link_url(@organisation)
 
     if !@organisation || !@assessment
       # User is in an invalid state; you can't be a user without an
       # organisation and assessment; they get created on sign-up
       handle_invalid_state!
+      return
     end
+
+    @new_library_magic_link = new_library_magic_link_url(@organisation)
 
     if @assessment.in_state? :unpaid
       render 'dashboard/owners/assessment_unpaid' and return
     end
 
-    # We already fetch some resources above for the logged-out sample, but at
-    # this point we may need to fetch a different sample if the user has a school
-    # type organisation.
-    load_education_data! if @organisation.school?
+    begin
+      # We already fetch some resources above for the logged-out sample, but at
+      # this point we may need to fetch a different sample if the user has a school
+      # type organisation.
+      load_education_data!
+    rescue Graphlient::Errors::ConnectionFailedError
+      @resources = []
+    end
 
     # Handle the various states of assessment progress
     if respond_to?(@assessment.current_state, true)
@@ -182,13 +190,13 @@ class DashboardController < ApplicationController
 
   def load_employee_assessment_sections!
     # scope sections to the assessment survey and organisation type
+    # will remove line 201once we renove org type from surveys
     if @assessment.present?
       @employee_assessments_sections = Section.employee.joins(:survey)
         .where(survey: { id: @assessment.employee_survey })
         .order(number: :asc)
     else
       most_recent_survey = Survey.employee
-        .where(organisation_type: @organisation.organisation_type)
         .order(created_at: :desc).first
       @employee_assessments_sections = if most_recent_survey
         most_recent_survey.sections.order(number: :asc)
@@ -202,7 +210,7 @@ class DashboardController < ApplicationController
     @self_assessments = @assessment.self_assessments.submitted
     @self_assessment_overview = SelfAssessmentOverview.new @self_assessments, @assessment
     # Overload the sample sections with the real ones for this assessment
-    @self_assessments_sections = @assessment.representative_survey.sections
+    @self_assessments_sections = @assessment.representative_survey.sections.order(number: :asc)
   end
 
   def load_employee_assessment_results!
@@ -218,7 +226,7 @@ class DashboardController < ApplicationController
   def load_education_data!
     @resources = Resource.sample('Education')
     # scope sections to the assessment survey
-    most_recent_survey = Survey.representative.school
+    most_recent_survey = Survey.representative
       .order(created_at: :desc).first
 
     # Safety check; especially in tests we don't always have a survey

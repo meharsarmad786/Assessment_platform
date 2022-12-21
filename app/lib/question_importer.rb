@@ -18,33 +18,16 @@ class QuestionImporter
       current_section = nil
       question_section_map = {}
 
-      business_representative = Survey.find_or_initialize_by(
-        name: '2020 Business SA',
-        draft: false,
-        respondent_type: Survey.respondent_types['representative'],
-        organisation_type: Survey.organisation_types['business']
-      )
-      business_representative.save
-      business_employee = Survey.find_or_initialize_by(
-        name: '2020 Business EA',
-        draft: false,
-        respondent_type: Survey.respondent_types['employee'],
-        organisation_type: Survey.organisation_types['business'],
-        demographics_version: 'v1'
-      )
-      business_employee.save
       school_representative = Survey.find_or_initialize_by(
         name: '2020 Education SA',
         draft: false,
         respondent_type: Survey.respondent_types['representative'],
-        organisation_type: Survey.organisation_types['school']
       )
       school_representative.save
       school_employee = Survey.find_or_initialize_by(
         name: '2020 Education EA',
         draft: false,
         respondent_type: Survey.respondent_types['employee'],
-        organisation_type: Survey.organisation_types['school'],
         demographics_version: 'v1'
       )
       school_employee.save
@@ -55,7 +38,7 @@ class QuestionImporter
 
         if !current_section || row['section_number'] != current_section.number
           # Quite important that the sections are all in order in the CSVs...
-          survey = Survey.find_by(respondent_type: row['survey'], organisation_type: Survey.organisation_types[row['organisation_type']])
+          survey = Survey.find_by(respondent_type: row['survey'])
           current_section = Section.find_or_initialize_by(
             survey_id: survey.id,
             number: row['section_number']

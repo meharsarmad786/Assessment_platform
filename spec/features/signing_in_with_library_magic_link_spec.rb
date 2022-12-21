@@ -17,25 +17,85 @@ RSpec.describe 'Signing in with a library magic link' do
       open_email(email)
       visit_in_email('Login to the GEC Library')
       expect(page).to have_text('GEC Library')
-      expect(page).to have_text('TEST Category-1 Dashboard - Business resource')
+      expect(page).to have_text('TEST Category-1 Dashboard - Education resource')
     end
 
-    context 'with an education organisation' do
-      before do
-        organisation.update(organisation_type: 'school')
-      end
+    it 'tracks a sign in event with Mixpanel' do
+      visit new_library_magic_link_path(organisation)
+      fill_in 'email', with: email
+      click_button 'Send me a link'
+      open_email(email)
+      expect {
+        visit_in_email('Login to the GEC Library')
+      }.to change {
+        $tracker_log.length
+      }.by 4
+    end
 
-      it 'works' do
+    it 'sends an event to Mixpanel with the correct data' do
+      visit new_library_magic_link_path(organisation)
+      fill_in 'email', with: email
+      click_button 'Send me a link'
+      open_email(email)
+      visit_in_email('Login to the GEC Library')
+
+      employee = organisation.employees.find_or_create_by!(email: email)
+
+      # Check the event and its properties are correct
+      parsed_event_message = parse_mixpanel_message(:event)
+      expect(parsed_event_message['data']['event']).to eq('Log in')
+      expect(parsed_event_message['data']['properties'].dig('distinct_id')).to eq("employee-#{employee.id}")
+      expect(parsed_event_message['data']['properties'].dig('User role')).to eq('Employee')
+      expect(parsed_event_message['data']['properties'].dig('Organisation name')).to eq(employee.organisation.name)
+
+      # Check whether profile properties are right
+      # 1. Check first login - (set_once)
+      parsed_profile_message = parse_mixpanel_message(:profile_update, '$set_once')
+      expect(parsed_profile_message['data']['$set_once'].dig('First login').to_date).to eq(Date.current)
+
+      # 2. Check number of logins - (increment)
+      parsed_profile_message = parse_mixpanel_message(:profile_update, '$add')
+      expect(parsed_profile_message['data']['$add'].dig('Number of logins')).to eq(1)
+
+      # 3. Check the rest of people properties - (set)
+      parsed_profile_message = parse_mixpanel_message(:profile_update, '"$set"')
+      parsed_profile_message_details = parsed_profile_message['data']['$set']
+      expect(parsed_profile_message_details.dig('$email')).to eq(email)
+      expect(parsed_profile_message_details.dig('Last login').to_date).to eq(Date.current)
+      expect(parsed_profile_message_details.dig('Organisation name')).to eq(organisation.name)
+    end
+
+    it 'Mixpanel receives correct organisation type' do
+      visit new_library_magic_link_path(organisation)
+      fill_in 'email', with: email
+      click_button 'Send me a link'
+      open_email(email)
+      visit_in_email('Login to the GEC Library')
+
+      parsed_profile_message = parse_mixpanel_message(:profile_update, '"$set"')
+    end
+
+    context 'if signed in employee user re-visits the library' do
+      it 'Mixpanel gets sent another event' do
         visit new_library_magic_link_path(organisation)
         fill_in 'email', with: email
         click_button 'Send me a link'
         open_email(email)
-        visit_in_email('Login to the GEC Library')
-        expect(page).to have_text('GEC Library')
-        expect(page).to have_text('TEST Category-1 Dashboard - Education resource')
+
+        # This is the best I could come up with for simulating closing the
+        # browser, i.e. getting rid of the session cookies but keeping the
+        # remember me cookies around.
+        expire_cookies
+
+        # We want to test the link, not the membership expiry.
+        extended_membership = Date.today + 3.years
+        organisation.update!(membership_active_until: extended_membership)
+        expect { visit_in_email('Login to the GEC Library') }.to change {
+          $tracker_log.length
+        }.by 4
       end
 
-      context 'if signed in employee user re-visits the library' do
+      context 'the accessibility period is one year' do
         before do
           visit new_library_magic_link_path(organisation)
           fill_in 'email', with: email
@@ -89,7 +149,7 @@ RSpec.describe 'Signing in with a library magic link' do
         open_email(email)
         visit_in_email('Login to the GEC Library')
         expect(page).to have_text('GEC Library')
-        expect(page).to have_text('TEST Category-1 Dashboard - Business resource')
+        expect(page).to have_text('TEST Category-1 Dashboard - Education resource')
       end
 
       context 'when there is whitespace in the permitted domains' do
@@ -104,7 +164,7 @@ RSpec.describe 'Signing in with a library magic link' do
           open_email(email)
           visit_in_email('Login to the GEC Library')
           expect(page).to have_text('GEC Library')
-          expect(page).to have_text('TEST Category-1 Dashboard - Business resource')
+          expect(page).to have_text('TEST Category-1 Dashboard - Education resource')
         end
       end
 
@@ -121,7 +181,7 @@ RSpec.describe 'Signing in with a library magic link' do
     end
 
     context 'if you take a while to click the link' do
-      it 'shows an error' do
+      it 'shows an error and does not let an employee to sign in' do
         visit new_library_magic_link_path(organisation)
         fill_in 'email', with: email
         click_button 'Send me a link'
@@ -131,8 +191,12 @@ RSpec.describe 'Signing in with a library magic link' do
           expect(page).to have_text('valid or has expired')
         end
 
+        # Make sure MixpanelTracker does not get triggered
+        expect { visit resources_path }.to change {
+          $tracker_log.length
+        }.by 0
+
         # Make sure you also can't get in.
-        visit resources_path
         message = "If you're a member of staff at an organisation/school that " \
                   'uses the GEC, you need a link to access the library; ' \
                   "ask your GEC representative or champion. If you're a GEC user, " \
@@ -158,6 +222,17 @@ RSpec.describe 'Signing in with a library magic link' do
     end
   end
 
+  context 'with an invalid email' do
+    let(:email) { 'some@invalid email' }
+
+    it 'shows an error' do
+      visit new_library_magic_link_path(organisation)
+      fill_in 'email', with: email
+      click_button 'Send me a link'
+      expect(page).to have_text('Please enter a valid email address')
+    end
+  end
+
   context 'with an existing owner' do
     let!(:assessment) { create :assessment, :employee_assessment_launched }
     let!(:organisation) { assessment.organisation }
@@ -174,7 +249,7 @@ RSpec.describe 'Signing in with a library magic link' do
         visit new_library_magic_link_path(organisation)
 
         expect(page).to have_text('You are already signed in.')
-        expect(page).to have_text('TEST Category-1 Dashboard - Business resource')
+        expect(page).to have_text('TEST Category-1 Dashboard - Education resource')
       end
     end
 
@@ -194,7 +269,7 @@ RSpec.describe 'Signing in with a library magic link' do
           fill_in 'user_password', with: user.password
           click_button 'Sign in'
           expect(current_path).to eq resources_path
-          expect(page).to have_text('TEST Category-1 Dashboard - Business resource')
+          expect(page).to have_text('TEST Category-1 Dashboard - Education resource')
         end
       end
 
@@ -227,7 +302,7 @@ RSpec.describe 'Signing in with a library magic link' do
             page.switch_to_window(page.windows[1])
             # Library page
             expect(current_path).to eq resources_path
-            expect(page).to have_text('TEST Category-1 Dashboard - Business resource')
+            expect(page).to have_text('TEST Category-1 Dashboard - Education resource')
           end
         end
       end

@@ -1,5 +1,9 @@
 .title {
   @apply text-black font-bold mb-5 leading-tight;
+
+  &.large {
+    @apply text-xl md:text-2xl lg:text-3xl;
+  }
 }
 
 .button {

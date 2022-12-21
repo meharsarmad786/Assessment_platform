@@ -53,7 +53,7 @@ class Admins::SurveysController < Admins::BaseController
   private
 
   def survey_params
-    params.require(:survey).permit(:name, :organisation_type, :respondent_type, :demographics_version)
+    params.require(:survey).permit(:name, :respondent_type, :demographics_version)
   end
 
   def validate_survey!

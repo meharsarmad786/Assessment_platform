@@ -14,7 +14,6 @@ RSpec.describe 'Admin', type: :feature do
     expect(page).to have_content('New Survey:')
     expect(page).to_not have_button('Publish')
     fill_in('survey_name', with: 'New Survey')
-    select('Business', from: 'survey_organisation_type')
     select('Employee Assessment', from: 'survey_respondent_type')
     select('V1', from: 'survey_demographics_version')
 
@@ -37,7 +36,7 @@ RSpec.describe 'Admin', type: :feature do
   end
 
   context 'when a survey is complete with sections and questions' do
-    let!(:section) { create(:section, :tick, :business_employee, number: 1, survey: survey)}
+    let!(:section) { create(:section, :tick, :employee, number: 1, survey: survey) }
 
     it 'can publish a valid survey' do
       visit edit_admins_survey_path(survey)

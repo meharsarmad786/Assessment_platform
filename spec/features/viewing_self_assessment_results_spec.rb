@@ -1,11 +1,14 @@
+# can be updated for specifically for schools
 require 'rails_helper'
 
 RSpec.describe 'Viewing self assessment results', type: :feature do
+  let!(:organisation) { FactoryBot.create :organisation }
   let!(:answer) { create(:answer, :progress) }
   let(:user) { answer.submission.result.user }
   let!(:assessment) { answer.submission.assessment }
   let(:question) { answer.question }
   let(:survey) { assessment.representative_survey }
+  let(:educational_setting_type) { EducationalSettingType.names.sample }
 
   before do
     # Line the surveys up
@@ -46,13 +49,20 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
       end
 
       context 'after the organisation profile has been completed' do
-        let(:industry) { Industry.names.sample }
+        let!(:country) { create :country }
         let(:gender_pay_gap) { 0 }
         let(:reason_for_signup) { FFaker::Company.catch_phrase }
 
         before do
           click_link 'Complete profile'
-          select industry, from: 'organisation_industry'
+          select country.name
+          fill_in 'organisation_urn', with: '111111'
+          select educational_setting_type, from: 'organisation_educational_setting_type'
+          fill_in 'organisation_website', with: FFaker::Internet.http_url
+          fill_in 'organisation_cluster_chain_or_mat', with: 'No'
+          check 'organisation_owner_is_senior'
+          fill_in 'organisation_represented_organisation', with: FFaker::Company.name
+          choose 'organisation_student_body_makeup_mixed_sex'
           fill_in 'assessment[gender_pay_gap]', with: gender_pay_gap
           fill_in 'organisation[reason_for_signup]', with: reason_for_signup
           click_button 'Confirm'
@@ -134,30 +144,14 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
         end
 
         context 'with a recommended resource for a question' do
-          let(:resource_title) { 'TEST Dashboard - Business resource' }
-          let(:resource_id) { '6402214' }
-          let(:section_number) { question.section.number }
-
-          before do
-            answer.question.update(resource_one: resource_id)
-          end
-
-          it 'can view recommended resources for a question', js: true do
-            click_link 'View full results'
-            find("#expand-section-#{section_number}-question-scores").click
-            find("#expand-#{question.id}").click
-            expect(page).to have_content resource_title
-          end
-
           context 'if the organisation is a school' do
             let(:resource_title) { 'TEST Dashboard - Education resource' }
             let(:resource_id) { '6402216' }
+            let(:section_number) { question.section.number }
 
             before do
               answer.question.update(resource_one: resource_id)
-              answer.question.section.survey.update(organisation_type: :school)
               answer.submission.assessment.organisation.update(
-                organisation_type: :school,
                 urn: '1234',
                 educational_setting_type: EducationalSettingType.names.sample,
                 website: FFaker::Internet.http_url,
@@ -197,6 +191,41 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
             click_link 'View full results'
             expect(page).to have_css('.test-flag')
           end
+        end
+
+        it 'tracks a view results event with Mixpanel' do
+          expect { click_link 'View full results' }.to change {
+            $tracker_log.length
+          }.by 4
+        end
+
+        it 'sends correct data to Mixpanel' do
+          click_link 'View full results'
+
+          # Check the event and its properties are correct
+          parsed_event_message = parse_mixpanel_message(:event)
+          parsed_event_message_details = parsed_event_message['data']['properties']
+          expect(parsed_event_message['data']['event']).to eq('View results')
+          expect(parsed_event_message_details.dig('distinct_id')).to eq("user-#{user.id}")
+          expect(parsed_event_message_details.dig('User role')).to eq('Owner')
+          expect(parsed_event_message_details.dig('Results type')).to eq('Self assessment')
+          expect(parsed_event_message_details.dig('Organisation name')).to eq(user.organisation.name)
+
+          # Check whether profile properties are right
+          # 1. Check first time the results were viewed - (set_once)
+          parsed_profile_message = parse_mixpanel_message(:profile_update, '$set_once')
+          expect(parsed_profile_message['data']['$set_once'].dig('First results viewed').to_date).to eq(Date.current)
+
+          # 2. Check number of times the results were viewed - (increment)
+          parsed_profile_message = parse_mixpanel_message(:profile_update, '$add')
+          expect(parsed_profile_message['data']['$add'].dig('Number of results viewed')).to eq(1)
+
+          # 3. Check the rest of people properties - (set)
+          parsed_profile_message = parse_mixpanel_message(:profile_update, '"$set"')
+          parsed_profile_message_details = parsed_profile_message['data']['$set']
+          expect(parsed_profile_message_details.dig('$email')).to eq(user.email)
+          expect(parsed_profile_message_details.dig('Last results viewed').to_date).to eq(Date.current)
+          expect(parsed_profile_message_details.dig('User role')).to eq('Owner')
         end
       end
     end

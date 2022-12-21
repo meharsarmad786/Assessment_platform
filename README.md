@@ -1,13 +1,61 @@
-# README
+# The GEC assessment platform
+
+## Runbook
+
+[The GEC runbook](https://docs.google.com/document/d/1vU3Zo5PB9k-H_0hVBXquc84-5FbTGpT3z-i-ySf15t4/edit#heading=h.jpbdkgaei5vi)
+
+---
+
+## Pivotal Tracker
+[The GEC Pivotal Tracker](https://www.pivotaltracker.com/n/projects/2452871)
+
+---
+
+## URLs
+| Environment | URL |
+| --- | --- |
+| Local | localhost:5000 |
+| Staging | https://staging.app.thegec.org |
+| Production | https://app.thegec.org |
+
+---
+
+## Deployments
+[The GEC is deployed using Heroku](https://dashboard.heroku.com/teams/the-gec/apps)
+
+### Deploying to a phresh environment
+
+1. Create a new Heroku app in the assessment-platform pipeline
+2. Add the required addons (see `app.json` for a list)
+3. Set up your environment variables as per `app.json`.
+4. Deploy the code!
+5. Run `rails bootstrap` on the new environment to set it up.
+6. Configure the Heroku Scheduler tasks. Copy from another environment; it's
+   the session trimmer. Configure this after first deploy so it correctly
+   uses hobby dynos (if necessary), otherwise it defaults to expensive
+   Standard-1X.
+
+You'll also need to set up a Stripe account, webhook etc.
+
+---
 
 ## Requirements
 
 * Rails 6
-* Ruby 2.7.2
+* Ruby 2.7.6
 * [Stripe CLI](https://stripe.com/docs/stripe-cli)
-* A copy of `config/credentials/development.key`, `config/master.key` and 
+* A copy of `config/credentials/development.key`, `config/master.key` and
   `config/credentials/test.key` from a developer.
 * Chromedriver.
+* Redis (`brew install redis`)
+
+New to the GEC? You may want to watch [the user types lunch & learn][user-types]
+(link requires a Pixie Labs Zoom account) which goes through the signup and how the different user types work
+under the hood.
+
+Note: For context, the GEC codebase used to support Business organisations as well as Schools. Business was split out into the [Powered By Diversity](https://github.com/poweredbydiversity/pbd-assessment-platform) codebase after this video was recorded.
+
+---
 
 ## Getting started
 
@@ -41,6 +89,8 @@ To create a user and set up a organisation.
 rake user:register
 ```
 
+---
+
 ## Creating an admin user
 
 Admins can impersonate representatives and organisation owners allowing them
@@ -51,27 +101,7 @@ To create an admin, locally or in production, run
 rake setup:create_admin
 ```
 
-## Deployment
-
-## Deploy to staging/production
-
-Make a PR from `master` to `staging` or `production` depending on which
-environment you want to deploy to. When you merge it in, after CI passes,
-Heroku will start the deployment.
-
-### Deploying to a phresh environment
-
-1. Create a new Heroku app in the assessment-platform pipeline
-2. Add the required addons (see `app.json` for a list)
-3. Set up your environment variables as per `app.json`.
-4. Deploy the code!
-5. Run `rails bootstrap` on the new environment to set it up.
-6. Configure the Heroku Scheduler tasks. Copy from another environment; it's
-   the session trimmer. Configure this after first deploy so it correctly
-   uses hobby dynos (if necessary), otherwise it defaults to expensive
-   Standard-1X.
-
-You'll also need to set up a Stripe account, webhook etc.
+---
 
 ### Stripe
 
@@ -93,6 +123,20 @@ the Rails credentials for the production/staging environment.
 EDITOR=vim rails credentials:edit
 ```
 
+---
+
+## Mixpanel
+
+We have implemented Mixpanel to track various actions made by app users (e.g. to see which and how different
+features are being used, and the commonalities or trends there).
+To configure Mixpanel tracking in your development environment, you need to add Mixpanel project token to your .env file
+(which can be found in the Global Equality Collective development project settings on Mixpanel website https://eu.mixpanel.com/).
+If you need access to the project, just ask one of the developers to grant you one.
+Once the token is added, you can just use the app as usual and see the data of tracked events and people profiles appearing in real-time
+in the Events and User sections (found in navbar).
+
+---
+
 ## Running the development server
 
 Login to the Stripe CLI using the test account in 1Password, then run:
@@ -110,11 +154,18 @@ Then in a separate terminal run:
 heroku local
 ```
 
+---
+
 ## Running tests
 
 ```
 bin/rspec
 ```
+If changes are made in DatoCMS, and you would like to test them:
+you need to uncomment `app/models/resource.rb:159` and comment out `app/models/resource.rb:160` the first time you test.
+Once tests are passing, undo the changes made in line above.
+
+ ---
 
 ## Committing
 
@@ -125,7 +176,7 @@ rubocop to save us time in the review & testing process.
 You can set up overcommit by running the following commands:
 
 ```sh
-$ bundle install  # (if you haven't already) 
+$ bundle install  # (if you haven't already)
 $ bundle exec overcommit --install
 $ bundle exec overcommit --sign
 ```
@@ -134,3 +185,5 @@ You can configure overcommit using `.overcommit.yml`. If you or another
 developer changes it, you'll need to run `overcommit --sign` again
 after validating the changes (it's a security thing).
 
+
+[user-types]: https://us02web.zoom.us/rec/share/3g8ZPepdkZyoXMIPvh0l3R4_lELSGMd_RO_QmdBTMwlgAq9dypEVEGKvoY9iZW0.txm6NEWdQM60Bef6?startTime=1649073844000

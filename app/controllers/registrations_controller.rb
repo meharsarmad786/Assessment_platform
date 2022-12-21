@@ -1,14 +1,10 @@
 class RegistrationsController < Devise::RegistrationsController
+  after_action :track_sign_up, only: :create
+
   def new
     @num_of_respondents = params[:num_of_respondents].to_i
     @num_of_schools = params[:num_of_schools].to_i
-    @organisation_type = params[:organisation_type]
     @school_type = params[:school_type]
-
-    # In case someone tries to sign up by visiting '/users/sign_up', take them
-    # back to the start. They have to choose what type of organisation they want
-    # to sign up for!
-    redirect_to root_path and return unless @organisation_type.present?
 
     if @num_of_respondents < 1
       # This check is to ensure that someone isn't messing with the query params
@@ -27,7 +23,6 @@ class RegistrationsController < Devise::RegistrationsController
   def create
     @num_of_respondents = params[:num_of_respondents].to_i
     @num_of_schools = params[:num_of_schools].to_i
-    @organisation_type = params[:organisation_type]
     @organisation_name = params[:organisation_name]
     @school_type = params[:school_type]
 
@@ -57,19 +52,24 @@ class RegistrationsController < Devise::RegistrationsController
       # organisation.
       parsed_email = Mail::Address.new(resource.email)
 
-      @organisation = resource.build_owner_of(
+      organisation_params = {
         name: params[:organisation_name],
-        organisation_type: params[:organisation_type],
         permitted_domains: parsed_email.domain,
         membership_active_until: 1.year.from_now,
         school_type: @school_type
-      )
+      }
+
+      if @school_type == 'multi_academy_trust'
+        organisation_params.merge!(has_locations: true)
+      end
+
+      @organisation = resource.build_owner_of(organisation_params)
 
       @organisation.save!
 
       # Get the current two active surveys.
-      active_employee_survey = ActiveSurvey.find_by(respondent_type: :employee, organisation_type: @organisation.organisation_type)
-      active_representative_survey = ActiveSurvey.find_by(respondent_type: :representative, organisation_type: @organisation.organisation_type)
+      active_employee_survey = ActiveSurvey.find_by(respondent_type: :employee)
+      active_representative_survey = ActiveSurvey.find_by(respondent_type: :representative)
 
       @assessment = @organisation.assessments.create!(
         num_of_respondents: @num_of_respondents,
@@ -97,5 +97,12 @@ class RegistrationsController < Devise::RegistrationsController
     # to click before they can get to the next step in the signup journey.
     # We redirect them to an interstitial page in the meantime.
     confirm_email_path
+  end
+
+  # Set up mixpanel tracker for user sign up
+  def track_sign_up
+    if resource.persisted?
+      MixpanelTracker.track_sign_up(resource, request.remote_ip)
+    end
   end
 end
