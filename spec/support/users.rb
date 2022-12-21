@@ -9,12 +9,14 @@ def sign_in_and_otp(user)
 
   sign_in user
   visit '/one_time_password'
+  # wait for page to load
+  expect(page).to have_content('Please enter a one-time password to continue')
   totp = ROTP::TOTP.new(user.otp_secret)
   otp = totp.now
   fill_in 'otp_attempt', with: otp
   click_button 'Verify'
   # Wait for page to submit
-  expect(page).to_not have_button('Verify')
+  expect(page).to have_content('Signed in successfully.')
 end
 
 # Sets up the otp for a user.

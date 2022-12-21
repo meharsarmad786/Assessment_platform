@@ -28,6 +28,8 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
     el = find("#expand-#{employee_answer.question.id}")
     page.scroll_to(el, :center)
     el.click
+    # wait for it to stop loading
+    expect(page).not_to have_text 'Loading...'
   end
 
   context 'creating and adding an action plan item to the list' do
@@ -49,9 +51,11 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
       expect(page).not_to have_selector '.modal'
       expect(page).to have_button('Added to plan', disabled: true)
 
-      # Visit the Action Plan page
-      click_link 'Open menu'
-      click_link 'Action Plan'
+      # Set size so that the action plan link is always visible, otherwise
+      # Capybara might decide it's a mobile and hide it inside a burger menu.
+      resize_to 1920, 2400 do
+        click_link 'Action Plan'
+      end
       find('.summary-arrow').click
 
       # Check for the new
@@ -61,74 +65,64 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
       expect(page).to have_content Date.tomorrow.strftime('%d %b %y')
     end
 
-    context 'Mixpanel receives an event tracking' do
-      before do
-        # Open the modal
-        click_button 'Add to plan'
+    it 'sends an event to Mixpanel with correct data' do
+      # Clear log from previous events
+      $tracker_log = []
 
-        # Fill in additional details
-        within '.modal' do
-          fill_in 'action_plan_item[due_date]', with: Date.tomorrow
-          select 'Low', from: 'action_plan_item[severity]'
-          fill_in 'action_plan_item[notes]', with: notes
-        end
+      # Open the modal
+      click_button 'Add to plan'
+
+      # Fill in additional details
+      within '.modal' do
+        fill_in 'action_plan_item[due_date]', with: Date.tomorrow
+        select 'Low', from: 'action_plan_item[severity]'
+        fill_in 'action_plan_item[notes]', with: notes
       end
 
-      it 'sends an event to Mixpanel' do
-        expect do
-          within '.modal' do
-            click_button 'Add to plan'
-            expect(page).not_to have_button 'Add to plan'
-            expect(page).to have_button('Added to plan', disabled: true)
-          end
-        end.to change { $tracker_log.length }.by 4
-      end
-
-      it 'sends correct data to Mixpanel' do
-        # Clear log from previous events
-        $tracker_log = []
+      expect do
         within '.modal' do
           click_button 'Add to plan'
           expect(page).not_to have_button 'Add to plan'
           expect(page).to have_button('Added to plan', disabled: true)
         end
+      end.to change { $tracker_log.length }.by 4
 
-        user = organisation.owner
-        # Check the event and its properties are correct
-        parsed_event_message = parse_mixpanel_message(:event)
-        expect(parsed_event_message['data']['event']).to eq('Add action plan item')
-        parsed_event_message_details = parsed_event_message['data']['properties']
-        expect(parsed_event_message_details.dig('distinct_id')).to eq("user-#{user.id}")
-        expect(parsed_event_message_details.dig('Item type')).to eq('Suggested')
-        expect(parsed_event_message_details.dig('Deadline').to_date).to eq(Date.tomorrow)
-        expect(parsed_event_message_details.dig('Priority level')).to eq('Low')
-        expect(parsed_event_message_details.dig('Category')).to eq(ActionPlanItem.last.recommendation.category.humanize)
-        expect(parsed_event_message_details.dig('Notes')).to be_truthy
-        expect(parsed_event_message_details.dig('$email')).to eq(user.email)
-        expect(parsed_event_message_details.dig('User role')).to eq(user.type.to_s.humanize)
-        expect(parsed_event_message_details.dig('Organisation name')).to eq(user.organisation.name)
+      user = organisation.owner
+      # Check the event and its properties are correct
+      parsed_event_message = parse_mixpanel_message(:event)
+      expect(parsed_event_message['data']['event']).to eq('Add action plan item')
+      parsed_event_message_details = parsed_event_message['data']['properties']
+      expect(parsed_event_message_details.dig('distinct_id')).to eq("user-#{user.id}")
+      expect(parsed_event_message_details.dig('Item type')).to eq('Suggested')
+      expect(parsed_event_message_details.dig('Deadline').to_date).to eq(Date.tomorrow)
+      expect(parsed_event_message_details.dig('Priority level')).to eq('Low')
+      expect(parsed_event_message_details.dig('Category')).to eq(ActionPlanItem.last.recommendation.category.humanize)
+      expect(parsed_event_message_details.dig('Notes')).to be_truthy
+      expect(parsed_event_message_details.dig('$email')).to eq(user.email)
+      expect(parsed_event_message_details.dig('User role')).to eq(user.type.to_s.humanize)
+      expect(parsed_event_message_details.dig('Organisation name')).to eq(user.organisation.name)
 
-        # Look at profile properties
-        # 1. Check first action plan added date - (set_once)
-        parsed_profile_message = parse_mixpanel_message(:profile_update, '$set_once')
-        expect(parsed_profile_message['data']['$set_once'].dig('First custom item added').to_date).to eq(Date.current)
+      # Look at profile properties
+      # 1. Check first action plan added date - (set_once)
+      parsed_profile_message = parse_mixpanel_message(:profile_update, '$set_once')
+      expect(parsed_profile_message['data']['$set_once'].dig('First custom item added').to_date).to eq(Date.current)
 
-        # 2. Check number of action plan items added - (increment)
-        parsed_profile_message = parse_mixpanel_message(:profile_update, '$add')
-        expect(parsed_profile_message['data']['$add'].dig('Number of custom items added')).to eq(1)
+      # 2. Check number of action plan items added - (increment)
+      parsed_profile_message = parse_mixpanel_message(:profile_update, '$add')
+      expect(parsed_profile_message['data']['$add'].dig('Number of custom items added')).to eq(1)
 
-        # 3. Check the rest of people properties - (set)
-        parsed_profile_message = parse_mixpanel_message(:profile_update, '"$set":')
-        parsed_profile_message_details = parsed_profile_message['data']['$set']
-        expect(parsed_profile_message_details.dig('$email')).to eq(user.email)
-        expect(parsed_profile_message_details.dig('User role')).to eq(user.type.to_s.humanize)
-        expect(parsed_profile_message_details.dig('Last custom item added').to_date).to eq(Date.current)
-      end
+      # 3. Check the rest of people properties - (set)
+      parsed_profile_message = parse_mixpanel_message(:profile_update, '"$set":')
+      parsed_profile_message_details = parsed_profile_message['data']['$set']
+      expect(parsed_profile_message_details.dig('$email')).to eq(user.email)
+      expect(parsed_profile_message_details.dig('User role')).to eq(user.type.to_s.humanize)
+      expect(parsed_profile_message_details.dig('Last custom item added').to_date).to eq(Date.current)
     end
   end
 
-  context 'for a particular recommendation' do
-    before do
+  it 'can be done only once for a particular recommendation' do
+    # set the screen size so that the expand question button can always be found
+    resize_to 1920, 2400 do
       click_button 'Add to plan'
       within '.modal' do
         click_button 'Add to plan'
@@ -142,22 +136,25 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
       find("#expand-section-#{employee_answer.question.section.number}-question-scores")
         .scroll_to(:center)
         .click
-      el = find("#expand-#{employee_answer.question.id}")
-      page.scroll_to(el, :center)
-      el.click
+      question_element = find("#expand-#{employee_answer.question.id}")
+      page.scroll_to(question_element, :center)
+      question_element.click
+      # wait for it to stop loading
+      expect(page).not_to have_text 'Loading...'
     end
 
-    it 'can be done only once' do
-      expect(page).not_to have_text 'Add to plan'
-      expect(page).to have_text 'Added to plan'
-    end
+    expect(page).not_to have_text 'Add to plan'
+    expect(page).to have_text 'Added to plan'
   end
 
   context 'on the action plan page', js: true do
     let(:title) { 'Custom Title' }
     before do
-      click_link 'Open menu'
-      click_link 'Action Plan'
+      # Set size so that the action plan link is always visible, otherwise
+      # Capybara might decide it's a mobile and hide it inside a burger menu.
+      resize_to 1920, 2400 do
+        click_link 'Action Plan'
+      end
     end
 
     it 'can create a custom action plan item' do
@@ -209,73 +206,58 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
       expect(page).to have_content title
     end
 
-    context 'Mixpanel receives an event tracking' do
-      before do
-        # Open the modal
-        click_button 'Add custom item'
-
-        # Fill in additional details
-        within '.modal' do
-          fill_in 'action_plan_item[due_date]', with: Date.tomorrow
-          select 'High', from: 'action_plan_item[severity]'
-          select 'Education', from: 'action_plan_item[category]'
-          fill_in 'action_plan_item[title]', with: title
-          fill_in 'action_plan_item[notes]', with: notes
-        end
+    it 'sends an event to Mixpanel with correct data' do
+      # Clear log from previous events
+      $tracker_log = []
+      # Open the modal
+      click_button 'Add custom item'
+      # Fill in additional details
+      within '.modal' do
+        fill_in 'action_plan_item[due_date]', with: Date.tomorrow
+        select 'High', from: 'action_plan_item[severity]'
+        select 'Education', from: 'action_plan_item[category]'
+        fill_in 'action_plan_item[title]', with: title
+        fill_in 'action_plan_item[notes]', with: notes
       end
 
-      it 'sends an event to Mixpanel' do
-        expect do
-          within '.modal' do
-            click_button 'Add to plan'
-            expect(page).not_to have_button 'Add to plan'
-          end
-
-          expect(page).to have_content title
-        end.to change { $tracker_log.length }.by 4
-      end
-
-      it 'sends correct data to Mixpanel' do
-        # Clear log from previous events
-        $tracker_log = []
+      expect do
         within '.modal' do
           click_button 'Add to plan'
           expect(page).not_to have_button 'Add to plan'
         end
-
         expect(page).to have_content title
+      end.to change { $tracker_log.length }.by 4
 
-        user = organisation.owner
-        # Check the event and its properties are correct
-        parsed_event_message = parse_mixpanel_message(:event)
-        expect(parsed_event_message['data']['event']).to eq('Add action plan item')
-        parsed_event_message_details = parsed_event_message['data']['properties']
-        expect(parsed_event_message_details.dig('distinct_id')).to eq("user-#{user.id}")
-        expect(parsed_event_message_details.dig('Item type')).to eq('Custom')
-        expect(parsed_event_message_details.dig('Deadline').to_date).to eq(Date.tomorrow)
-        expect(parsed_event_message_details.dig('Priority level')).to eq('High')
-        expect(parsed_event_message_details.dig('Category')).to eq('Education')
-        expect(parsed_event_message_details.dig('Notes')).to be_truthy
-        expect(parsed_event_message_details.dig('$email')).to eq(user.email)
-        expect(parsed_event_message_details.dig('User role')).to eq(user.type.to_s.humanize)
-        expect(parsed_event_message_details.dig('Organisation name')).to eq(user.organisation.name)
+      user = organisation.owner
+      # Check the event and its properties are correct
+      parsed_event_message = parse_mixpanel_message(:event)
+      expect(parsed_event_message['data']['event']).to eq('Add action plan item')
+      parsed_event_message_details = parsed_event_message['data']['properties']
+      expect(parsed_event_message_details.dig('distinct_id')).to eq("user-#{user.id}")
+      expect(parsed_event_message_details.dig('Item type')).to eq('Custom')
+      expect(parsed_event_message_details.dig('Deadline').to_date).to eq(Date.tomorrow)
+      expect(parsed_event_message_details.dig('Priority level')).to eq('High')
+      expect(parsed_event_message_details.dig('Category')).to eq('Education')
+      expect(parsed_event_message_details.dig('Notes')).to be_truthy
+      expect(parsed_event_message_details.dig('$email')).to eq(user.email)
+      expect(parsed_event_message_details.dig('User role')).to eq(user.type.to_s.humanize)
+      expect(parsed_event_message_details.dig('Organisation name')).to eq(user.organisation.name)
 
-        # Look at profile properties
-        # 1. Check first action plan added date - (set_once)
-        parsed_profile_message = parse_mixpanel_message(:profile_update, '$set_once')
-        expect(parsed_profile_message['data']['$set_once'].dig('First custom item added').to_date).to eq(Date.current)
+      # Look at profile properties
+      # 1. Check first action plan added date - (set_once)
+      parsed_profile_message = parse_mixpanel_message(:profile_update, '$set_once')
+      expect(parsed_profile_message['data']['$set_once'].dig('First custom item added').to_date).to eq(Date.current)
 
-        # 2. Check number of action plan items added - (increment)
-        parsed_profile_message = parse_mixpanel_message(:profile_update, '$add')
-        expect(parsed_profile_message['data']['$add'].dig('Number of custom items added')).to eq(1)
+      # 2. Check number of action plan items added - (increment)
+      parsed_profile_message = parse_mixpanel_message(:profile_update, '$add')
+      expect(parsed_profile_message['data']['$add'].dig('Number of custom items added')).to eq(1)
 
-        # 3. Check the rest of people properties - (set)
-        parsed_profile_message = parse_mixpanel_message(:profile_update, '"$set":')
-        parsed_profile_message_details = parsed_profile_message['data']['$set']
-        expect(parsed_profile_message_details.dig('$email')).to eq(user.email)
-        expect(parsed_profile_message_details.dig('User role')).to eq(user.type.to_s.humanize)
-        expect(parsed_profile_message_details.dig('Last custom item added').to_date).to eq(Date.current)
-      end
+      # 3. Check the rest of people properties - (set)
+      parsed_profile_message = parse_mixpanel_message(:profile_update, '"$set":')
+      parsed_profile_message_details = parsed_profile_message['data']['$set']
+      expect(parsed_profile_message_details.dig('$email')).to eq(user.email)
+      expect(parsed_profile_message_details.dig('User role')).to eq(user.type.to_s.humanize)
+      expect(parsed_profile_message_details.dig('Last custom item added').to_date).to eq(Date.current)
     end
   end
 
@@ -291,8 +273,11 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
     end
 
     before do
-      click_link 'Open menu'
-      click_link 'Action Plan'
+      # Set size so that the action plan link is always visible, otherwise
+      # Capybara might decide it's a mobile and hide it inside a burger menu.
+      resize_to 1920, 2400 do
+        click_link 'Action Plan'
+      end
     end
 
     it 'can be edited from the action plan page' do
@@ -385,10 +370,16 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
       end
 
       before do
-        expect(page).to have_content action_plan_item.title
-        expect(page).not_to have_content completed_action_plan_item.title
-        expect(page).to have_text 'Completed'
-        find('.text-center', text: 'Completed').click
+        # Set size so that the action plan link is always visible, otherwise
+        # Capybara might decide it's a mobile and hide it inside a burger menu.
+        resize_to 1920, 2400 do
+          # reload page after completed_action_plan_item created
+          click_link 'Action Plan'
+          expect(page).to have_content action_plan_item.title
+          expect(page).not_to have_content completed_action_plan_item.title
+          expect(page).to have_text 'Completed'
+          find('.text-center', text: 'Completed').click
+        end
       end
 
       it 'completed action plan items can only be found in a completed tab' do
@@ -444,8 +435,11 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
     end
 
     before do
-      click_link 'Open menu'
-      click_link 'Action Plan'
+      # Set size so that the action plan link is always visible, otherwise
+      # Capybara might decide it's a mobile and hide it inside a burger menu.
+      resize_to 1920, 2400 do
+        click_link 'Action Plan'
+      end
     end
 
     it 'can be edited from the action plan page by the org owner' do
