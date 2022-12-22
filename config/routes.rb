@@ -145,7 +145,7 @@ Rails.application.routes.draw do
   resources :otp_secrets, only: [:new, :create]
 
   get '/admin', to: redirect('/admins/users')
-  # NOTE: This route is just for Cat.
+
   get '/god', to: redirect('/admins/users')
 
   devise_for :admins, controllers: {
