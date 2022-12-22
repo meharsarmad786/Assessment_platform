@@ -116,9 +116,9 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
 
     it 'I can provide multiple groups' do
       expect(page).to have_content "First let's add the different groups that you'd like to be able to view separately in your results."
-      fill_in placeholder: 'e.g. Marketing', with: 'Finance'
+      fill_in placeholder: 'e.g. Middle management', with: 'Finance'
       click_link 'Add'
-      fill_in placeholder: 'e.g. Marketing', currently_with: '', with: 'Sales'
+      fill_in placeholder: 'e.g. Middle management', currently_with: '', with: 'Sales'
       click_button 'Continue'
       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
       expect(page).to have_content 'Finance'
@@ -127,12 +127,12 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
 
     it 'I cannot provide multiple groups with the same name' do
       expect(page).to have_content "First let's add the different groups that you'd like to be able to view separately in your results."
-      fill_in placeholder: 'e.g. Marketing', with: 'Finance'
+      fill_in placeholder: 'e.g. Middle management', with: 'Finance'
       click_link 'Add'
-      fill_in placeholder: 'e.g. Marketing', currently_with: '', with: 'Finance'
+      fill_in placeholder: 'e.g. Middle management', currently_with: '', with: 'Finance'
       click_button 'Continue'
       expect(page).to have_text("You've provided multiple departments with the same name.")
-      first("input[placeholder='e.g. Marketing']").fill_in with: 'Sales'
+      first("input[placeholder='e.g. Middle management']").fill_in with: 'Sales'
       click_button 'Continue'
       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
       expect(page).to have_text('Finance').once
@@ -140,12 +140,12 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
     end
 
     it 'I can edit a group name' do
-      fill_in placeholder: 'e.g. Marketing', with: 'Finance'
+      fill_in placeholder: 'e.g. Middle management', with: 'Finance'
       click_button 'Continue'
       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
       expect(page).to have_content 'Finance'
       click_link 'Edit'
-      fill_in placeholder: 'e.g. Marketing', with: 'Sales'
+      fill_in placeholder: 'e.g. Middle management', with: 'Sales'
       click_button 'Continue'
       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
       expect(page).to have_content 'Sales'
@@ -159,9 +159,9 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
     end
 
     it 'I can delete a group' do
-      fill_in placeholder: 'e.g. Mini management', with: 'Finance'
+      fill_in placeholder: 'e.g. Middle management', with: 'Finance'
       click_link 'Add'
-      fill_in placeholder: 'e.g. Mini management', currently_with: '', with: 'Sales'
+      fill_in placeholder: 'e.g. Middle management', currently_with: '', with: 'Sales'
       click_button 'Continue'
       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
       expect(page).to have_content 'Finance'
@@ -187,9 +187,9 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
       add_two_locations
       click_button 'Continue'
       expect(page).to have_content "First let's add the different groups that you'd like to be able to view separately in your results."
-      fill_in placeholder: 'e.g. Marketing', with: 'Finance'
+      fill_in placeholder: 'e.g. Middle management', with: 'Finance'
       click_link 'Add'
-      fill_in placeholder: 'e.g. Marketing', currently_with: '', with: 'Sales'
+      fill_in placeholder: 'e.g. Middle management', currently_with: '', with: 'Sales'
       click_button 'Continue'
       add_two_representatives
       click_button 'Final check'
