@@ -6,7 +6,7 @@ RSpec.feature 'ViewingDashboard', type: :feature do
       visit '/'
       expect(page).to have_text 'Ready to jump in?'
       expect(page).to have_text "When you're ready, become a member and we'll help you get started with a Self Assessment"
-      expect(page).to have_link 'Education membership'
+      expect(page).to have_link 'Start Membership'
       # Test that we're getting the resource data from Dato CMS; this could break
       # if anyone changes the content in there.
       expect(page).to have_text 'Category-1 Dashboard - Education resource'
@@ -27,7 +27,7 @@ RSpec.feature 'ViewingDashboard', type: :feature do
     scenario 'you can visit the dashboard' do
       expect(page).to have_text 'Ready to jump in?'
       expect(page).to_not have_text "When you're ready, become a member and we'll help you get started with a Self Assessment"
-      expect(page).to_not have_link 'Education membership'
+      expect(page).to_not have_link 'Start Membership'
     end
 
     scenario 'you can sign out from the dashboard' do

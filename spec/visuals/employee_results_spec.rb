@@ -50,7 +50,7 @@ RSpec.describe 'Employee results', :js, :visual, type: :feature do
   end
 
   scenario 'downloading a mark' do
-    click_link 'Your Mark explained'
+    click_link 'Your Badge explained'
     expect(page).to have_content mark_license_copy
     page.percy_snapshot page, name: RSpec.current_example.description
   end

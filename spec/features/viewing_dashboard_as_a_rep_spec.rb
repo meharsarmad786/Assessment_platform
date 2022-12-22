@@ -21,7 +21,7 @@ RSpec.feature 'Viewing the dashboard as a rep', type: :feature, js: true do
     end
 
     it 'can see the sample resources widget on the dashboard' do
-      expect(page).to have_content 'Your eLearning modules will appear here'
+      expect(page).to have_content 'The GEC Library will appear here'
     end
 
     context 'completing the self assessment' do

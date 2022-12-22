@@ -1,5 +1,4 @@
 module SelfAssessmentsHelper
-  
   # Full class names needed for Tailwind JIT to pick them up.
   CLASS_MAP = {
     yes: {
@@ -23,7 +22,7 @@ module SelfAssessmentsHelper
       text: 'text-blue-score'
     }
   }.with_indifferent_access
-  
+
   # Returns all the classes for a score circle on the representatives page,
   # for an entire section (the summed up number circle)
   def score_classes_for(score, answer)
