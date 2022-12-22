@@ -8,7 +8,7 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
   let(:user) { FactoryBot.create :user, :confirmed }
   let(:organisation) { FactoryBot.create :organisation, :complete_with_info, owner: user }
   let!(:assessment) { FactoryBot.create :assessment, :setting_up }
-  let(:mark_license_copy) { 'You can display your GEC Membership badge and GEC Award, in their original form, on your website and marketing materials.' }
+  let(:mark_license_copy) { 'You can display your GEC Membership Badge and GEC Award, in their original form, on your website and marketing materials.' }
 
   context 'as an organisation owner' do
     before do
