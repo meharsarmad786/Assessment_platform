@@ -38,7 +38,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
     it 'trying to view the results redirects with a nice flash message' do
       visit "/assessments/#{assessment.id}/employee_results"
       expect(page).to have_content 'You cannot view the assessment results. No employees have responded yet.'
-      expect(page).to have_content 'You have launched your staff surveys'
+      expect(page).to have_content 'You have launched your Staff Surveys'
     end
   end
 
@@ -74,7 +74,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
     it 'closing the assessment displays the "Assessment Processing" widget' do
       click_link 'Close Assessment'
-      expect(page).to have_content 'Your staff survey is being processed.'
+      expect(page).to have_content 'Your staff Survey is being processed.'
     end
 
     it 'the results page has the section and question titles', js: true do
