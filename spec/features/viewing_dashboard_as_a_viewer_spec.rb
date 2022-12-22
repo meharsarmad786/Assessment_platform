@@ -103,7 +103,7 @@ RSpec.describe 'Viewing dashboard as a viewer', type: :feature do
             visit '/'
           end
 
-          it 'shows the self assessment and the staff assessment' do
+          it 'shows the self assessment and the staff surveys' do
             expect(page).to have_text 'Here are your Staff results'
             expect(page).to have_text 'Here are your Self Assessment results'
           end
