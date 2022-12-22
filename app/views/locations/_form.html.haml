@@ -5,7 +5,7 @@
 
     -# Country dropdown
     .country-wrapper
-      = collection_select 'location', :country_id, Country.all, :id, :name, {selected: local_assigns[:location]&.country_id, required: true, include_blank: 'Select demographic'}, {name: "locations[#{id}][country_id]", class: ['country', ('text-gray-400' unless local_assigns[:location]&.country_id)], onchange: 'if(this.value===""){this.classList.add("text-gray-400")}else{this.classList.remove("text-gray-400")}'}
+      = collection_select 'location', :country_id, Country.all, :id, :name, {selected: local_assigns[:location]&.country_id, required: true, include_blank: 'Select demographics'}, {name: "locations[#{id}][country_id]", class: ['country', ('text-gray-400' unless local_assigns[:location]&.country_id)], onchange: 'if(this.value===""){this.classList.add("text-gray-400")}else{this.classList.remove("text-gray-400")}'}
       .country-chevron
         = render 'icons/chevron_down'
 
