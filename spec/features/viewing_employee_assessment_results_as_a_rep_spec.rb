@@ -33,7 +33,7 @@ RSpec.describe 'Viewing staff results', type: :feature, js: true do
   before do
     # The user must be the organisation owner for that assessment.
     assessment.update!(organisation: organisation)
-    # The assessment is in the staff survey state
+    # The assessment is in the staff assessment state
     assessment.transition_to! :setting_up
     assessment.transition_to! :self_assessment_launched
     answer.submission.update!(submitted_at: Time.now)
