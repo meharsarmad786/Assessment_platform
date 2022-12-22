@@ -159,9 +159,9 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
     end
 
     it 'I can delete a group' do
-      fill_in placeholder: 'e.g. Marketing', with: 'Finance'
+      fill_in placeholder: 'e.g. Mini management', with: 'Finance'
       click_link 'Add'
-      fill_in placeholder: 'e.g. Marketing', currently_with: '', with: 'Sales'
+      fill_in placeholder: 'e.g. Mini management', currently_with: '', with: 'Sales'
       click_button 'Continue'
       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
       expect(page).to have_content 'Finance'
