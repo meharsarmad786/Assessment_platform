@@ -74,7 +74,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
     it 'closing the assessment displays the "Assessment Processing" widget' do
       click_link 'Close Assessment'
-      expect(page).to have_content 'Your staff Survey is being processed.'
+      expect(page).to have_content 'Your Staff Survey is being processed.'
     end
 
     it 'the results page has the section and question titles', js: true do
