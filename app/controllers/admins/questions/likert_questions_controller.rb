@@ -1,5 +1,5 @@
 # Handles the management of likert questions, which are used in
-# employee/staff assessments.
+# employee/staff surveys.
 module Admins
   module Questions
     class LikertQuestionsController < Admins::BaseController

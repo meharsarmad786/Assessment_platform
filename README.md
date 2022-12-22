@@ -15,8 +15,8 @@
 | Environment | URL |
 | --- | --- |
 | Local | localhost:5000 |
-| Staging | https://staging.app.thegec.org |
-| Production | https://app.thegec.org |
+| Staging | https://staging.app.thegec.education |
+| Production | https://app.thegec.education |
 
 ---
 
@@ -112,7 +112,7 @@ Login to Stripe with the test account in 1Password.
 
 Go to Developers, then Webhooks.
 
-The Staging webhook should be pointing at `https://gec-assessment-staging.herokuapp.com/payments/success_webhook`
+The Staging webhook should be pointing at `https://staging.app.thegec.education/payments/success_webhook`
 
 TODO: We don't have a production environment at the moment, but it will need to
 be configured as well.

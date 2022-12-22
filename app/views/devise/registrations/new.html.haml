@@ -4,8 +4,7 @@
 .max-w-lg.mx-auto.text-center.font-semibold
   %h1.title.text-4xl Great!
   %p
-    Before you can make payment we need to set up your setting's
-    account.
+    Before you can make payment we need to set up your GEC Membership.
 
   .my-6
     = form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: 'devise-form', data: { turbo: false }}) do |f|
@@ -30,10 +29,10 @@
         .flex.items-center
           .mr-4
             I agree to the Global Equality Collective
-            = link_to 'Terms of use', 'https://thegec.org/terms-of-use', target: "_blank", class: 'text-purple-dark hover:underline hover:text-purple-darker'
+            = link_to 'Terms of use', 'https://www.thegec.education/terms', target: "_blank", class: 'text-purple-dark hover:underline hover:text-purple-darker'
             and
             = succeed "." do
-              = link_to 'Privacy Policy', 'https://thegec.org/privacy-policy', target: "_blank", class: 'text-purple-dark hover:underline hover:text-purple-darker'
+              = link_to 'Privacy Policy', 'https://www.thegec.education/privacy-policy', target: "_blank", class: 'text-purple-dark hover:underline hover:text-purple-darker'
           = label_tag :terms_and_privacy do
             .swanky-switch
               = check_box_tag :terms_and_privacy, nil, false, class: 'opacity-0 absolute', required: true
