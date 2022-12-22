@@ -11,7 +11,7 @@ RSpec.describe 'Employee results', :js, :visual, type: :feature do
   # We'll move the assessment so it's owned by this org
   let(:organisation) { create(:organisation, :complete_with_info, owner: user, id: 120) }
   let(:employee_answer) { create(:answer, :likert) }
-  let(:mark_license_copy) { 'You can display your GEC Mark, in its original form, on your website and marketing materials.' }
+  let(:mark_license_copy) { 'You can display your GEC Membership badge and GEC Award, in their original form, on your website and marketing materials.' }
 
   before do
     # The user has the name 'Cat'

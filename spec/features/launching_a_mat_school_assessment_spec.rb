@@ -32,7 +32,7 @@ RSpec.feature 'Launching a school assessment', type: :feature, js: true do
         select country.name
         click_button 'Continue'
         expect(page).to have_content 'Now let\'s think about completing the Self Assessment'
-        expect(page).to have_content 'You can invite champions to complete a Self Assessment for each of your settings. You\'ll be able to see all their answers.'
+        expect(page).to have_content 'You can invite Champions to complete a Self Assessment for each of your settings. You\'ll be able to see all their answers.'
         fill_in placeholder: 'Name', with: 'ABCD'
         fill_in placeholder: 'Email', with: 'absc@mail.com'
         click_button 'Final check'
@@ -56,7 +56,7 @@ RSpec.feature 'Launching a school assessment', type: :feature, js: true do
           fill_in placeholder: 'e.g. Middle management', with: 'Marketing'
           click_button 'Continue'
           expect(page).to have_content 'Now let\'s think about completing the Self Assessment'
-          expect(page).to have_content 'You can invite champions to complete a Self Assessment for each of your settings. You\'ll be able to see all their answers.'
+          expect(page).to have_content 'You can invite Champions to complete a Self Assessment for each of your settings. You\'ll be able to see all their answers.'
           fill_in placeholder: 'Name', with: 'ABCD'
           fill_in placeholder: 'Email', with: 'absc@mail.com'
           click_button 'Final check'
