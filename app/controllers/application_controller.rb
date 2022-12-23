@@ -26,8 +26,6 @@ class ApplicationController < ActionController::Base
     # links if there's also no current user
     return if current_employee && !current_user
 
-    # Can definitely see the training hub
-    @show_training_hub_link = true
     @show_dashboard_link = true
 
     organisation = current_user.organisation
@@ -35,6 +33,13 @@ class ApplicationController < ActionController::Base
     # There are some weird edge cases where a user might have no
     # organisation, particularly some of our tests.
     return unless organisation
+
+    # Can only see training hub once current assessment has been paid for
+    @show_training_hub_link = if organisation.current_assessment.in_state?('unpaid')
+      false
+    else
+      true
+    end
 
     # If org has at least one completed assessment, everything is visible.
     if organisation.assessments.in_state('employee_assessment_processed').any?
