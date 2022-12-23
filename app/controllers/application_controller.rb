@@ -35,7 +35,7 @@ class ApplicationController < ActionController::Base
     return unless organisation
 
     # Can only see training hub once current assessment has been paid for
-    @show_training_hub_link = if organisation.current_assessment.in_state?('unpaid')
+    @show_training_hub_link = if organisation.current_assessment&.in_state?('unpaid')
       false
     else
       true
