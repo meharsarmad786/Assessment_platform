@@ -71,7 +71,7 @@ RSpec.feature 'Adding representatives to an assessment', type: :feature, js: tru
 
         click_button 'Final check'
         expect(page).to have_content "#{email} is associated with another organisation."
-        expect(page).to have_content "Now let's think about completing the Self Assessment"
+        expect(page).to have_content "Now let's think about completing the Self Assessment Survey"
       end
     end
 

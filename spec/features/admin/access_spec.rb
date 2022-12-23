@@ -117,9 +117,9 @@ RSpec.feature 'Admin access', type: :feature do
           end
 
           it 'downloading gec grade' do
-            expect(page).to_not have_content("You can now display your GEC Membership Mark for #{Date.today.year}")
+            expect(page).to_not have_content("You can now display your GEC Membership Badge for #{Date.today.year}")
             expect(page).to have_content("You have been awarded GOLD for #{Date.today.year}")
-            click_link 'Your Mark explained'
+            click_link 'Your Badge explained'
 
             expect {
               within('#gold-mark-test') { click_link 'Download Assets' }

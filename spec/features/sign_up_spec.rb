@@ -18,7 +18,7 @@ RSpec.describe 'Signup', type: :feature do
   context 'previewing costs', js: true do
     before do
       visit '/'
-      click_link 'Education membership'
+      click_link 'Start Membership'
     end
 
     it 'works for a state school' do
@@ -72,7 +72,7 @@ RSpec.describe 'Signup', type: :feature do
   context 'as a school', js: true do
     before do
       visit '/'
-      click_link 'Education membership'
+      click_link 'Start Membership'
       fill_in 'num_of_respondents', with: 25
       click_link 'Calculate'
       click_button 'Continue'
@@ -133,7 +133,7 @@ RSpec.describe 'Signup', type: :feature do
     end
     before do
       visit '/'
-      click_link 'Education membership'
+      click_link 'Start Membership'
       choose('Multi-academy trust (MAT)/ LAs')
       fill_in 'num_of_schools', with: number_of_trusts
       fill_in 'num_of_respondents', with: 2
@@ -205,7 +205,7 @@ RSpec.describe 'Signup', type: :feature do
 
     before do
       visit '/'
-      click_link 'Education membership'
+      click_link 'Start Membership'
       choose('A Non-Maintained/ International School')
       fill_in 'num_of_schools', with: number_of_trusts
       fill_in 'num_of_respondents', with: 25
