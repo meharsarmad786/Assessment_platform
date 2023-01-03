@@ -81,16 +81,16 @@ class StaffSurveysController < ApplicationController
   private
 
   def staff_survey_params
-    params.require(:staff_surveys).permit(StaffSurveys::ALL_DEMOGRAPHICS)
+    params.require(:staff_survey).permit(StaffSurvey::ALL_DEMOGRAPHICS)
   end
 
   def fields_all_present?
     case @assessment.employee_survey.demographics_version
     when 'v1'
-      fields = StaffSurveys.demographics_by_version('v1').keys
+      fields = StaffSurvey.demographics_by_version('v1').keys
     when 'v2'
       # All demos minus optional ones
-      fields = StaffSurveys.demographics_by_version('v2').keys - StaffSurveys.optional_v2_demographics
+      fields = StaffSurvey.demographics_by_version('v2').keys - StaffSurveys.optional_v2_demographics
     else
       raise 'Unknown demographics version'
     end
@@ -134,6 +134,6 @@ class StaffSurveysController < ApplicationController
 
   def load_demographics
     @demographics_version = @assessment.employee_survey.demographics_version
-    @demographics = StaffSurveys.demographics_by_version(@demographics_version)
+    @demographics = StaffSurvey.demographics_by_version(@demographics_version)
   end
 end
