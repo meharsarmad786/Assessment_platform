@@ -46,7 +46,7 @@ class StaffSurveysController < ApplicationController
       s.assessment = @assessment
     end
 
-    redirect_to staff_assessment_section_path(staff_assessment, @section.number)
+    redirect_to staff_survey_section_path(staff_assessment, @section.number)
   end
 
   def edit; end
