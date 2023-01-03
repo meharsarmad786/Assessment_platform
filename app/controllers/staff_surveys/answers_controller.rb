@@ -1,5 +1,5 @@
 # Handles answers to the Employee Assessment questions.
-class EmployeeAssessments::AnswersController < ApplicationController
+class StaffSurveys::AnswersController < ApplicationController
   before_action :authenticate_employee!, :find_employee_assessment_and_submission!,
     :ensure_assessment_launched!
 
@@ -114,7 +114,7 @@ class EmployeeAssessments::AnswersController < ApplicationController
   end
 
   def find_employee_assessment_and_submission!
-    @employee_assessment = current_employee.employee_assessments.find params[:employee_assessment_id]
+    @employee_assessment = current_employee.staff_surveys.find params[:employee_assessment_id]
     @submission = @employee_assessment.submission
   end
 

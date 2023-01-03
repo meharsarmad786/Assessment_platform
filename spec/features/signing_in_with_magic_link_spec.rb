@@ -95,7 +95,7 @@ RSpec.describe 'Signing in with a magic link' do
           # an assessment, so this test is a lil' limited for catching edge
           # cases, but we were under a bit of time pressure
           Employee.find_by(email: email)
-            .employee_assessments.first
+            .staff_surveys.first
             .submission.update(submitted_at: Time.now)
         end
 
@@ -112,10 +112,10 @@ RSpec.describe 'Signing in with a magic link' do
           }.from(1)
         end
 
-        context "by directly re-visiting /employee_assessments/start" do
+        context "by directly re-visiting /staff_surveys/start" do
           it 'should show the user a error message' do
             expect {
-              visit landing_page_employee_assessments_path
+              visit landing_page_staff_surveys_path
               click_link "Let's do this!"
               expect(page).to have_text("An assessment has already been submitted for that email address.")
             }.to_not change {

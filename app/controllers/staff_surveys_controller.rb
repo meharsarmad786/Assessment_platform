@@ -2,9 +2,9 @@
 # employee signs up. Once they've completed the assessment, they are asked to
 # provide some demographic details and the assessment is then decoupled from the
 # employee to safeguard their anonymity.
-class EmployeeAssessmentsController < ApplicationController
+class StaffSurveysController < ApplicationController
   before_action :authenticate_employee!, :find_assessment_and_organisation, :find_first_section
-  before_action :find_employee_assessment, :load_demographics, only: [:edit, :update]
+  before_action :find_staff_survey, :load_demographics, only: [:edit, :update]
   before_action :find_departments, :find_locations, except: [:edit, :update]
 
   # Landing page for employees that have just clicked their magic link.
@@ -13,7 +13,7 @@ class EmployeeAssessmentsController < ApplicationController
   # Only employees who must give their location and/or department will see this
   # page.
   def new
-    @employee_assessment = current_employee.employee_assessments.new
+    @staff_survey = current_employee.staff_surveys.new
 
     # 🌈
     render layout: 'rainbow'
@@ -29,7 +29,7 @@ class EmployeeAssessmentsController < ApplicationController
       return
     end
 
-    employee_assessment = current_employee.employee_assessments.create!
+    staff_assessment = current_employee.staff_surveys.create!
 
     if params[:location_id].present?
       location = @locations.find params[:location_id]
@@ -40,13 +40,13 @@ class EmployeeAssessmentsController < ApplicationController
     end
 
     Submission.create! do |s|
-      s.result = employee_assessment
+      s.result = staff_assessment
       s.location = location
       s.department = department
       s.assessment = @assessment
     end
 
-    redirect_to employee_assessment_section_path(employee_assessment, @section.number)
+    redirect_to staff_assessment_section_path(staff_assessment, @section.number)
   end
 
   def edit; end
@@ -55,7 +55,7 @@ class EmployeeAssessmentsController < ApplicationController
   # as well as marking the submission as submitted.
   def update
     # Assign so we don't lose progress
-    @employee_assessment.attributes = employee_assessment_params
+    @staff_survey.attributes = staff_survey_params
 
     unless fields_all_present?
       flash.now[:alert] = 'Please complete all the questions'
@@ -64,41 +64,41 @@ class EmployeeAssessmentsController < ApplicationController
     end
 
     ActiveRecord::Base.transaction do
-      @employee_assessment.update!(employee_assessment_params)
+      @staff_survey.update!(staff_survey_params)
 
       # Mark the submission as submitted
-      @employee_assessment.submission.update!(submitted_at: Time.now)
+      @staff_survey.submission.update!(submitted_at: Time.now)
     end
 
     redirect_to thank_you_path
 
   rescue ActiveRecord::RecordInvalid => e
-    Rollbar.error e, "Error submitting employee assessment #{@employee_assessment.id}"
+    Rollbar.error e, "Error submitting employee assessment #{@staff_survey.id}"
     flash.now[:alert] = 'Oops! Something went wrong submitting your assessment. Please try again.'
     render :edit
   end
 
   private
 
-  def employee_assessment_params
-    params.require(:employee_assessment).permit(EmployeeAssessment::ALL_DEMOGRAPHICS)
+  def staff_survey_params
+    params.require(:staff_surveys).permit(StaffSurveys::ALL_DEMOGRAPHICS)
   end
 
   def fields_all_present?
     case @assessment.employee_survey.demographics_version
     when 'v1'
-      fields = EmployeeAssessment.demographics_by_version('v1').keys
+      fields = StaffSurveys.demographics_by_version('v1').keys
     when 'v2'
       # All demos minus optional ones
-      fields = EmployeeAssessment.demographics_by_version('v2').keys - EmployeeAssessment.optional_v2_demographics
+      fields = StaffSurveys.demographics_by_version('v2').keys - StaffSurveys.optional_v2_demographics
     else
       raise 'Unknown demographics version'
     end
-    fields.all? { |param| employee_assessment_params[param].present? }
+    fields.all? { |param| staff_survey_params[param].present? }
   end
 
-  def find_employee_assessment
-    @employee_assessment = current_employee.employee_assessments.find params[:id]
+  def find_staff_survey
+    @staff_survey = current_employee.staff_surveys.find params[:id]
   end
 
   def find_assessment_and_organisation
@@ -123,7 +123,7 @@ class EmployeeAssessmentsController < ApplicationController
 
   def find_first_section
     # Find the earliest section
-    @section = Section.employee.where(survey: @assessment.employee_survey)
+    @section = Section.employee.where(survey: @assessment.staff_surveys)
       .order(number: :asc)
       .first
 
@@ -134,6 +134,6 @@ class EmployeeAssessmentsController < ApplicationController
 
   def load_demographics
     @demographics_version = @assessment.employee_survey.demographics_version
-    @demographics = EmployeeAssessment.demographics_by_version(@demographics_version)
+    @demographics = StaffSurveys.demographics_by_version(@demographics_version)
   end
 end

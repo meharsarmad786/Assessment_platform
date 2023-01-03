@@ -112,7 +112,7 @@ RSpec.describe ComparisonQuery, type: :model do
       expect(comparisons.last.label).to eq('2022')
     end
 
-    it 'should return true for responded with employee_assessments available' do
+    it 'should return true for responded with staff_surveys available' do
       expect(comparisons.last.responded?).to be(true)
     end
 

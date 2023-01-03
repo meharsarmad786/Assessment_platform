@@ -9,7 +9,7 @@
 
 - content_for :bottom_content do
   .text-center.text-lg.lg:text-xl
-    = form_with url: employee_assessments_path, data: { turbo: false } do |f|
+    = form_with url: staff_surveys_path, data: { turbo: false } do |f|
 
       - if @locations.any?
         .my-3

@@ -38,7 +38,7 @@ RSpec.describe "Automating account creation" do
 
     xit "submits assessments for employees (but not working in CI)" do
       expect { Rake::Task["setup:complete_employee_surveys"].execute }
-        .to change { assessment.employee_assessments.count }.from(0).to(count)
+        .to change { assessment.staff_surveys.count }.from(0).to(count)
     end
   end
 end

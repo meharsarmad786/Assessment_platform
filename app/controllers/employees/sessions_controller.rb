@@ -32,7 +32,7 @@ class Employees::SessionsController < ApplicationController
         redirect_to root_url, alert: 'An assessment has already been submitted for that email address.'
       else
         # Get cracking!
-        redirect_to landing_page_employee_assessments_path
+        redirect_to landing_page_staff_surveys_path
       end
       return
     end

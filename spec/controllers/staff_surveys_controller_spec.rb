@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe EmployeeAssessmentsController do
+RSpec.describe StaffSurveysController do
   let(:employee) { FactoryBot.create :employee }
 
   context 'submitting an employee assessment' do
@@ -28,7 +28,7 @@ RSpec.describe EmployeeAssessmentsController do
         employee.organisation.current_assessment.employee_survey = section.survey
 
         sign_in employee
-        allow_any_instance_of(EmployeeAssessment)
+        allow_any_instance_of(StaffSurvey)
           .to receive(:update!)
           .and_raise(ActiveRecord::RecordInvalid)
       end

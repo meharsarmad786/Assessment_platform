@@ -8,7 +8,7 @@ task get_demographic_data: :environment do
   # get demographic versions
   demographics_version = org_assessment.employee_survey.demographics_version
   # set demographics
-  demographics = EmployeeAssessment.demographics_by_version(demographics_version)
+  demographics = StaffSurvey.demographics_by_version(demographics_version)
   # create a new hash and remove values. this is to count number of each demographic
   org_demos = demographics.deep_transform_values { 0 }
   # get the survey for the assessment

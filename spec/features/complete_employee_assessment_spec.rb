@@ -225,7 +225,7 @@ RSpec.describe 'Completing the Employee Assessment' do
                 # Check the new demographics actually save; we had a bug where
                 # they didn't. Bit of an ugly check but saves closing the
                 # assessment and checking results.
-                expect(EmployeeAssessment.last.socio_economic_status).to eq('never_lower')
+                expect(StaffSurvey.last.socio_economic_status).to eq('never_lower')
               end
 
               it 'can fill in optional demographics', js: true do
@@ -246,10 +246,10 @@ RSpec.describe 'Completing the Employee Assessment' do
                 expect(page).to have_content "Thank you,\nyou did it!"
 
                 ## Checking optional ones actually came through
-                expect(EmployeeAssessment.last.disability_declared).to eq('yes')
-                expect(EmployeeAssessment.last.identifies_disability_as).to eq('physical')
-                expect(EmployeeAssessment.last.single_parent).to eq('yes')
-                expect(EmployeeAssessment.last.pregnancy).to eq('yes')
+                expect(StaffSurvey.last.disability_declared).to eq('yes')
+                expect(StaffSurvey.last.identifies_disability_as).to eq('physical')
+                expect(StaffSurvey.last.single_parent).to eq('yes')
+                expect(StaffSurvey.last.pregnancy).to eq('yes')
               end
 
               describe 'hidden demographics' do
@@ -257,8 +257,8 @@ RSpec.describe 'Completing the Employee Assessment' do
                 # where just _one_ demographic, if hidden, didn't work properly.
                 # So this will help us catch anything like that.
                 let(:hidden_demographics) do
-                  EmployeeAssessment.demographics_by_version('v2').keys -
-                    EmployeeAssessment.optional_v2_demographics
+                  StaffSurvey.demographics_by_version('v2').keys -
+                    StaffSurvey.optional_v2_demographics
                 end
 
                 let(:country) { create :country, hidden_demographics: hidden_demographics }
@@ -274,7 +274,7 @@ RSpec.describe 'Completing the Employee Assessment' do
                     click_button 'Confirm and submit assessment'
                     expect(page).to have_text 'Thank you, you did it!'
 
-                    assessment = EmployeeAssessment.last
+                    assessment = StaffSurvey.last
 
                     hidden_demographics.each do |demo|
                       expect(assessment.send(demo)).to eq('prefer_not_to_say')
@@ -287,7 +287,7 @@ RSpec.describe 'Completing the Employee Assessment' do
 
                   before do
                     # Being a bit sneaky here.
-                    EmployeeAssessment.last.submission.update(location: location)
+                    StaffSurvey.last.submission.update(location: location)
 
                     # Refresh
                     visit current_path
@@ -297,7 +297,7 @@ RSpec.describe 'Completing the Employee Assessment' do
                     click_button 'Confirm and submit assessment'
                     expect(page).to have_text 'Thank you, you did it!'
 
-                    assessment = EmployeeAssessment.last
+                    assessment = StaffSurvey.last
 
                     hidden_demographics.each do |demo|
                       expect(assessment.send(demo)).to eq('prefer_not_to_say')

@@ -1,5 +1,5 @@
 # Responsible for handling survey sections within Employee Assessments.
-class EmployeeAssessments::SectionsController < ApplicationController
+class StaffSurveys::SectionsController < ApplicationController
   layout 'assessments'
 
   before_action :authenticate_employee!, :find_employee_assessment_and_submission!,
@@ -77,8 +77,8 @@ class EmployeeAssessments::SectionsController < ApplicationController
   private
 
   def find_employee_assessment_and_submission!
-    @employee_assessment = current_employee.employee_assessments.find params[:employee_assessment_id]
-    @submission = @employee_assessment.submission
+    @staff_survey = current_employee.staff_surveys.find params[:staff_survey_id]
+    @submission = @staff_survey.submission
   end
 
   def ensure_assessment_launched!
