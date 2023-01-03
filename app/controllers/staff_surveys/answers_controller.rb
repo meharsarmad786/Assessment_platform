@@ -114,7 +114,7 @@ class StaffSurveys::AnswersController < ApplicationController
   end
 
   def find_employee_assessment_and_submission!
-    @employee_assessment = current_employee.staff_surveys.find params[:employee_assessment_id]
+    @employee_assessment = current_employee.staff_surveys.find params[:staff_survey_id]
     @submission = @employee_assessment.submission
   end
 
