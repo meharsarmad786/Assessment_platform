@@ -90,7 +90,7 @@ class StaffSurveysController < ApplicationController
       fields = StaffSurvey.demographics_by_version('v1').keys
     when 'v2'
       # All demos minus optional ones
-      fields = StaffSurvey.demographics_by_version('v2').keys - StaffSurveys.optional_v2_demographics
+      fields = StaffSurvey.demographics_by_version('v2').keys - StaffSurvey.optional_v2_demographics
     else
       raise 'Unknown demographics version'
     end

@@ -163,7 +163,7 @@ RSpec.describe 'Completing the Employee Assessment' do
           end
 
           scenario 'they must fill in all the personal details to finish' do
-            choose 'employee_assessment_gender_man'
+            choose 'staff_survey_gender_man'
             click_button 'Confirm and submit assessment'
             expect(page).to_not have_content 'Thank you, you did it!'
             expect(page).to have_content 'Please complete all the questions'
@@ -172,14 +172,14 @@ RSpec.describe 'Completing the Employee Assessment' do
           context 'completing their personal details' do
             context 'for a 2020 survey' do
               before do
-                choose 'employee_assessment_sex_man'
-                choose 'employee_assessment_gender_man'
-                choose 'employee_assessment_ethnic_group_white_british'
-                choose 'employee_assessment_sexuality_lgbq'
-                choose 'employee_assessment_religion_hindu'
-                choose 'employee_assessment_parental_status_carer'
-                choose 'employee_assessment_disability_no'
-                choose 'employee_assessment_belief_in_equal_opportunities_yes'
+                choose 'staff_survey_sex_man'
+                choose 'staff_survey_gender_man'
+                choose 'staff_survey_ethnic_group_white_british'
+                choose 'staff_survey_sexuality_lgbq'
+                choose 'staff_survey_religion_hindu'
+                choose 'staff_survey_parental_status_carer'
+                choose 'staff_survey_disability_no'
+                choose 'staff_survey_belief_in_equal_opportunities_yes'
               end
 
               it 'shows them a thank you page' do
@@ -209,17 +209,17 @@ RSpec.describe 'Completing the Employee Assessment' do
               # We only validate required client side, so make it a JS test
               # to catch any issues with that.
               it 'can fill in all required demographics (skipping optional ones)', js: true do
-                choose 'employee_assessment_sex_intersex'
-                choose 'employee_assessment_gender_matches_assignment_at_birth'
-                choose 'employee_assessment_sexuality_none'
-                choose 'employee_assessment_ethnic_group_indigenous'
-                choose 'employee_assessment_disability_no'
-                choose 'employee_assessment_religion_sikh'
-                choose 'employee_assessment_parental_status_parent_or_guardian'
-                choose 'employee_assessment_single_parent_yes'
-                choose 'employee_assessment_pregnancy_yes'
-                choose 'employee_assessment_age_20_39'
-                choose 'employee_assessment_socio_economic_status_never_lower'
+                choose 'staff_survey_sex_intersex'
+                choose 'staff_survey_gender_matches_assignment_at_birth'
+                choose 'staff_survey_sexuality_none'
+                choose 'staff_survey_ethnic_group_indigenous'
+                choose 'staff_survey_disability_no'
+                choose 'staff_survey_religion_sikh'
+                choose 'staff_survey_parental_status_parent_or_guardian'
+                choose 'staff_survey_single_parent_yes'
+                choose 'staff_survey_pregnancy_yes'
+                choose 'staff_survey_age_20_39'
+                choose 'staff_survey_socio_economic_status_never_lower'
                 click_button 'Confirm and submit assessment'
                 expect(page).to have_content "Thank you,\nyou did it!"
                 # Check the new demographics actually save; we had a bug where
@@ -229,19 +229,19 @@ RSpec.describe 'Completing the Employee Assessment' do
               end
 
               it 'can fill in optional demographics', js: true do
-                choose 'employee_assessment_sex_intersex'
-                choose 'employee_assessment_gender_matches_assignment_at_birth'
-                choose 'employee_assessment_sexuality_none'
-                choose 'employee_assessment_ethnic_group_indigenous'
-                choose 'employee_assessment_disability_yes'
-                choose 'employee_assessment_disability_declared_yes'
-                choose 'employee_assessment_identifies_disability_as_physical'
-                choose 'employee_assessment_religion_sikh'
-                choose 'employee_assessment_parental_status_parent_or_guardian'
-                choose 'employee_assessment_single_parent_yes'
-                choose 'employee_assessment_pregnancy_yes'
-                choose 'employee_assessment_age_20_39'
-                choose 'employee_assessment_socio_economic_status_never_lower'
+                choose 'staff_survey_sex_intersex'
+                choose 'staff_survey_gender_matches_assignment_at_birth'
+                choose 'staff_survey_sexuality_none'
+                choose 'staff_survey_ethnic_group_indigenous'
+                choose 'staff_survey_disability_yes'
+                choose 'staff_survey_disability_declared_yes'
+                choose 'staff_survey_identifies_disability_as_physical'
+                choose 'staff_survey_religion_sikh'
+                choose 'staff_survey_parental_status_parent_or_guardian'
+                choose 'staff_survey_single_parent_yes'
+                choose 'staff_survey_pregnancy_yes'
+                choose 'staff_survey_age_20_39'
+                choose 'staff_survey_socio_economic_status_never_lower'
                 click_button 'Confirm and submit assessment'
                 expect(page).to have_content "Thank you,\nyou did it!"
 

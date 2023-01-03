@@ -149,7 +149,7 @@ RSpec.describe 'Signing in with a magic link' do
         end
 
         # Make sure you also can't get in.
-        visit new_employee_assessment_path
+        visit new_staff_survey_path
         expect(page).to have_text("You must be signed in as an employee")
       end
     end
