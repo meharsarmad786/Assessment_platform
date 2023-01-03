@@ -123,7 +123,7 @@ class StaffSurveysController < ApplicationController
 
   def find_first_section
     # Find the earliest section
-    @section = Section.employee.where(survey: @assessment.staff_surveys)
+    @section = Section.employee.where(survey: @assessment.employee_survey)
       .order(number: :asc)
       .first
 
