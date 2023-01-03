@@ -5,11 +5,11 @@ RSpec.describe StaffSurveysController do
 
   context 'submitting an employee assessment' do
     let!(:section) { FactoryBot.create :section, :employee }
-    let!(:employee_assessment) { FactoryBot.create :employee_assessment, employee: employee }
+    let!(:staff_survey) { FactoryBot.create :staff_survey, employee: employee }
     let(:params) do
       {
-        id: employee_assessment.id,
-        employee_assessment: {
+        id: staff_survey.id,
+        staff_survey: {
           sex: 'prefer_not_to_say',
           gender: 'prefer_not_to_say',
           ethnic_group: 'prefer_not_to_say',
