@@ -1,3 +1,7 @@
+# Until 2022 December this codebase was used to serve both business and education organisations.
+# But now the time has come to keep them separate and the GEC is now focused on educational organisations..
+# Therefore we need to remove all data related the business side. Therefore despite the code using
+# employee_assessment, on the frontend it will show staff_survey
 class AssessmentStateMachine
   include Statesman::Machine
 
