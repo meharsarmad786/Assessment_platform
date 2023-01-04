@@ -109,7 +109,7 @@ RSpec.describe ComparisonQuery, type: :model do
     end
 
     it 'should have data_for_question' do
-      expect(comparisons.last.label).to eq(Time.now.year)
+      expect(comparisons.last.label).to eq(Time.now.year.to_s)
     end
 
     it 'should return true for responded with staff_surveys available' do
