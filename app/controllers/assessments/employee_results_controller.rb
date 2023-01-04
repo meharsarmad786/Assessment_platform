@@ -15,7 +15,7 @@ class Assessments::EmployeeResultsController < ApplicationController
   def index
     # Redirect the user if their employees have not responded.
     if @assessment.staff_surveys.none?
-      flash[:alert] = 'You cannot view the assessment results. No employees '\
+      flash[:alert] = 'You cannot view the survey results. No staff'\
                       'have responded yet.'
       redirect_to root_path
       return
