@@ -5,7 +5,7 @@ module Utilities
     def self.call
       puts 'Starting'
 
-      puts 'Gathering all Employyee Assessments'
+      puts 'Gathering all Employee Assessments'
       employee_assessments = Submission.where(result_type: 'EmployeeAssessment')
       puts 'Changing result type to StaffSurvey'
       employee_assessments.update(result_type: 'StaffSurvey')
