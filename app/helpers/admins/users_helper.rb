@@ -1,7 +1,7 @@
 module Admins::UsersHelper
   def display_assessment_state(current_state)
     case current_state
-    when 'employee_assessment_launced'
+    when 'employee_assessment_launched'
       'Staff Survey launched'
     when 'employee_assessment_processed'
       'Staff Survey processed'
