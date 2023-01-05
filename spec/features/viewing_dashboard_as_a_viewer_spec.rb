@@ -36,9 +36,9 @@ RSpec.describe 'Viewing dashboard as a viewer', type: :feature do
       context 'before the self assessment is complete' do
         it 'shows the sample results' do
           expect(page).to have_text 'Your results will appear here once you '\
-                                    'have closed the assessments'
+                                    'have closed the surveys'
           expect(page).to have_text 'Your results will appear here once you '\
-                                    'have completed your assessments'
+                                    'have completed your surveys'
         end
       end
 
@@ -61,7 +61,7 @@ RSpec.describe 'Viewing dashboard as a viewer', type: :feature do
 
         it 'shows the self assessment and the employee assessment placeholder' do
           expect(page).to have_text 'Your results will appear here once you have '\
-                                    'closed the assessments'
+                                    'closed the surveys'
           expect(page).to have_text 'Here are your Self Assessment results'
         end
 
