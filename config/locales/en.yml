@@ -349,7 +349,7 @@ en:
     label:
       assessment:
         age_phase: What age phase is your organisation/setting?
-        cluster_is_using_gec: Are you part of a cluster of schools, Trust or LA who are using the GEC App this year?
+        cluster_is_using_gec: Are you part of a cluster of schools, Trust or LA who are using the GEC Platform this year?
         equal_leadership:
           school: This setting's leadership is gender equal (50/50 m/f) or roughly gender equal (60/40 m/f).
         equal_management:
