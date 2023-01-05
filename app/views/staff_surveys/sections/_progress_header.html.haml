@@ -3,7 +3,7 @@
   .flex-grow.md:flex.justify-between.items-center
     - (total_sections).each do |section|
       %div.section-number-nav-item
-        = link_to employee_assessment_section_path(@employee_assessment, section.number) do
+        = link_to staff_survey_section_path(@staff_survey, section.number) do
           - if @submission.has_completed(section)
             = render 'components/survey_section_number', classes: "bg-#{colours[section.number][:background]}" do
               = inline_svg_tag "icons/gec-mark.svg", class: "object-scale-down h-4 md:h-5 lg:h-6 fill-current text-#{colours[section.number][:icon]}"

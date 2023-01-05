@@ -26,7 +26,7 @@ class DemographicsData
     def i18n_labels
       all_labels = label_keys.map do |label_key|
         key = label_key.pluralize # 'genders'
-        demographic_group = EmployeeAssessment.send(key) # {"man"=>0, "woman"=>1, "trans_man"=>2, "trans_woman"=>3, "non_binary"=>4, "prefer_not_to_say"=>5, "matches_assignment_at_birth"=>6, "none"=>8}
+        demographic_group = StaffSurvey.send(key) # {"man"=>0, "woman"=>1, "trans_man"=>2, "trans_woman"=>3, "non_binary"=>4, "prefer_not_to_say"=>5, "matches_assignment_at_birth"=>6, "none"=>8}
         value = @data[label_key] # 0
         demographic = demographic_group.key(value) # "man"
         next unless demographic.present? # some enums were removed so some old data will not have a translation.
@@ -55,7 +55,7 @@ class DemographicsData
     # If the row contains data for that key it returns the raw label (before translation).
     def get_label(label_key)
       key = label_key.pluralize # 'genders'
-      demographic_group = EmployeeAssessment.send(key) # {"man"=>0, "woman"=>1, "trans_man"=>2, "trans_woman"=>3, "non_binary"=>4, "prefer_not_to_say"=>5, "matches_assignment_at_birth"=>6, "none"=>8}
+      demographic_group = StaffSurvey.send(key) # {"man"=>0, "woman"=>1, "trans_man"=>2, "trans_woman"=>3, "non_binary"=>4, "prefer_not_to_say"=>5, "matches_assignment_at_birth"=>6, "none"=>8}
       value = @data[label_key] # 0
       demographic_group.key(value) # "man"
     end

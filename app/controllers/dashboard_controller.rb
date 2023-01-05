@@ -161,7 +161,7 @@ class DashboardController < ApplicationController
     load_self_assessment_results!
     load_employee_assessment_sections!
 
-    @percentage_employees_submitted = @assessment.employee_assessments.submitted.count / @assessment.num_of_respondents.to_f
+    @percentage_employees_submitted = @assessment.staff_surveys.submitted.count / @assessment.num_of_respondents.to_f
 
     @launch_date = @assessment.last_transition.created_at
     @new_magic_link_url = new_magic_link_url(current_user.owner_of)

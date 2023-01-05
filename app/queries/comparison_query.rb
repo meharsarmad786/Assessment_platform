@@ -59,7 +59,7 @@ class ComparisonQuery
     end
 
     def responded?
-      assessment.employee_assessments.any?
+      assessment.staff_surveys.any?
     end
 
     def as_demographic_data_for(question, demographic_filters = [])

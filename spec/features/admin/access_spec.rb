@@ -42,7 +42,7 @@ RSpec.feature 'Admin access', type: :feature do
         click_button(id: "test-impersonate-user-#{user3.id}")
         expect(page).to have_content 'You are in Admin mode.'
         expect(page).to have_content "You (#{admin.email}) are signed in as #{user3.email}"
-        href = launch_employee_assessments_assessment_path(user3.owner_of.current_assessment)
+        href = launch_staff_surveys_assessment_path(user3.owner_of.current_assessment)
         expect(page).to have_link('Launch Assessment', href: href)
       end
 
@@ -52,7 +52,7 @@ RSpec.feature 'Admin access', type: :feature do
         click_link 'Visit dashboard'
         click_button(id: "test-impersonate-user-#{user3.id}")
         expect(page).to have_content "You (#{admin.email}) are signed in as #{user3.email}"
-        href = launch_employee_assessments_assessment_path(user3.owner_of.current_assessment)
+        href = launch_staff_surveys_assessment_path(user3.owner_of.current_assessment)
         expect(page).to have_link('Launch Assessment', href: href)
         click_link 'Stop impersonating this user'
         expect(page).to_not have_content "You (#{admin.email}) are signed in as #{user3.email}"

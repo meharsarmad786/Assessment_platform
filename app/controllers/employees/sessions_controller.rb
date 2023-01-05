@@ -32,7 +32,7 @@ class Employees::SessionsController < ApplicationController
         redirect_to root_url, alert: 'An assessment has already been submitted for that email address.'
       else
         # Get cracking!
-        redirect_to landing_page_employee_assessments_path
+        redirect_to landing_page_staff_surveys_path
       end
       return
     end
@@ -40,13 +40,13 @@ class Employees::SessionsController < ApplicationController
     # If the assessment is complete, but not submitted, they just need to enter
     # their demographic info
     if assessment.is_completed?
-      redirect_to edit_employee_assessment_path(assessment)
+      redirect_to edit_staff_survey_path(assessment)
       return
     end
 
     # What's the first incomplete section?
     section = assessment.first_incomplete_section
     # Fairly sure there must be one? Redirect them there.
-    redirect_to employee_assessment_section_path(assessment, section.number)
+    redirect_to staff_survey_section_path(assessment, section.number)
   end
 end

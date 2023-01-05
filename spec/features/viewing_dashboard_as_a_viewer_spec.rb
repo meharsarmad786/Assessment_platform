@@ -81,7 +81,7 @@ RSpec.describe 'Viewing dashboard as a viewer', type: :feature do
           # Regression test; employee assessments were wrongly being used to
           # decide whether to show a rep the CTA to complete their assessment
           context "with an incomplete employee assessment for the rep's location" do
-            let!(:employee_assessment) { create :employee_assessment }
+            let!(:employee_assessment) { create :staff_survey }
 
             before do
               assessment.transition_to! :employee_assessment_launched

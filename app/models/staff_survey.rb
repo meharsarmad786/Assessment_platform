@@ -1,4 +1,4 @@
-class EmployeeAssessment < Result
+class StaffSurvey < Result
   enum sex: {
     man: 0, woman: 1, prefer_not_to_say: 2, intersex: 3, trans_man: 4,
     trans_woman: 5, not_listed: 6, none: 7
@@ -112,7 +112,7 @@ class EmployeeAssessment < Result
     def demographics_by_version(version)
       filtered_enums = {}
       send(version).each do |key, values|
-        filtered_enums[key] = EmployeeAssessment.send(key.pluralize).slice(*values)
+        filtered_enums[key] = StaffSurvey.send(key.pluralize).slice(*values)
       end
       filtered_enums.with_indifferent_access
     end

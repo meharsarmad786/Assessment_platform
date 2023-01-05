@@ -15,14 +15,14 @@
       too specific with your demographic information.
 
   .bg-white.rounded-sm.shadow-results.my-4.lg:my-8.px-1.md:px-4.pt-4.md:pt-5.lg:pt-6.pb-6.md:pb-8.lg:pb-12
-    = form_with model: @employee_assessment, url: employee_assessment_path(@employee_assessment), method: :patch, data: { turbo: false } do |f|
+    = form_with model: @staff_survey, url: staff_survey_path(@staff_survey), method: :patch, data: { turbo: false } do |f|
       -# This is so that the params submitted are never empty, even if the user submits an empty form.
       = f.hidden_field :sex
 
       -# Render the survey view for the correct demographics_version
       = render @demographics_version,
         form: f,
-        hidden_demographics: @employee_assessment.country.hidden_demographics
+        hidden_demographics: @staff_survey.country.hidden_demographics
 
       = render 'components/submit_button' do
         Confirm and submit assessment

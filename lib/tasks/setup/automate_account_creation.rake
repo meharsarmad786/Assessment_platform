@@ -112,7 +112,7 @@ namespace :setup do
 
         # Make their assessment and submission (this task doesn't support
         # departments)
-        employee_assessment = employee.employee_assessments.create!
+        employee_assessment = employee.staff_surveys.create!
         submission = Submission.create! do |s|
           s.result = employee_assessment
           s.location = location
@@ -169,7 +169,7 @@ namespace :setup do
 
   def answer_v1_demographics!(employee_assessment)
     # A lot easier than answering v2 ones; no optional demographics!
-    demographics = EmployeeAssessment.demographics_by_version 'v1'
+    demographics = StaffSurvey.demographics_by_version 'v1'
     demographics.each do |demographic, options|
       # Pick a random answer
       option = options.keys.sample
@@ -182,7 +182,7 @@ namespace :setup do
     answer_disability_related_demographics = false
     answer_single_parent_demographic = false
 
-    demographics = EmployeeAssessment.demographics_by_version 'v2'
+    demographics = StaffSurvey.demographics_by_version 'v2'
     demographics.each do |demographic, options|
       # Skip optional demographics if we didn't answer in a way that means
       # we'd be shown them
@@ -195,7 +195,7 @@ namespace :setup do
 
       # If we've answered in a way that unfolds another demographic question,
       # save that so when we get to it we will answer it. This relies on
-      # EmployeeAssessment#v2 returning demographics in the order they are
+      # StaffSurvey#v2 returning demographics in the order they are
       # answered.
       if demographic == 'disability' && ['yes', 'additional_needs', 'both'].include?(option)
         answer_disability_related_demographics = true
