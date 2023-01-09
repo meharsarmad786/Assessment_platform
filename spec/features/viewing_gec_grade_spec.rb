@@ -3,12 +3,12 @@ require 'active_support/testing/time_helpers'
 include ActiveSupport::Testing::TimeHelpers
 
 RSpec.describe 'Viewing GEC mark', type: :feature do
-  let!(:section) { FactoryBot.create(:section, :business_representative, :with_questions, number: 1, survey: assessment.representative_survey) }
-  let!(:section_2) { FactoryBot.create(:section, :business_representative, :with_questions, number: 2, survey: assessment.representative_survey) }
+  let!(:section) { FactoryBot.create(:section, :representative, :with_questions, number: 1, survey: assessment.representative_survey) }
+  let!(:section_2) { FactoryBot.create(:section, :representative, :with_questions, number: 2, survey: assessment.representative_survey) }
   let(:user) { FactoryBot.create :user, :confirmed }
   let(:organisation) { FactoryBot.create :organisation, :complete_with_info, owner: user }
   let!(:assessment) { FactoryBot.create :assessment, :setting_up }
-  let(:mark_license_copy) { 'You can display your GEC Mark, in its original form, on your website and marketing materials.' }
+  let(:mark_license_copy) { 'You can display your GEC Membership Badge and GEC Award, in their original form, on your website and marketing materials.' }
 
   context 'as an organisation owner' do
     before do
@@ -21,7 +21,7 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
         visit '/'
       end
       it 'the dashboard shows the placeholder mark widget' do
-        expect(page).to have_content('Your GEC Mark will appear here')
+        expect(page).to have_content('Your GEC Badge will appear here')
         expect(page).to_not have_content mark_license_copy
       end
     end
@@ -34,18 +34,18 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
       end
 
       it 'the dashboard shows the Membership widget' do
-        expect(page).to_not have_content('Your GEC mark will appear here')
-        expect(page).to have_content("You can now display your GEC Membership Mark for #{Date.today.year}")
+        expect(page).to_not have_content('Your GEC Badge will appear here')
+        expect(page).to have_content("You can now display your GEC Membership Badge for #{Date.today.year}")
       end
 
       it 'the user can visit the Mark information page and download assets' do
-        click_link 'Your Mark explained'
+        click_link 'Your Badge explained'
         expect(page).to have_content mark_license_copy
         click_link 'Download Assets'
       end
 
       it 'sends an event to mixpanel with the mark type' do
-        click_link 'Your Mark explained'
+        click_link 'Your Badge explained'
 
         expect {
           click_link 'Download Assets'
@@ -56,12 +56,11 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
         expect(parsed_event_message['data']['properties'].dig('distinct_id')).to eq("user-#{user.id}")
         expect(parsed_event_message['data']['properties'].dig('Mark type')).to eq('Member')
         expect(parsed_event_message['data']['properties'].dig('Organisation name')).to eq(user.organisation.name)
-        expect(parsed_event_message['data']['properties'].dig('Organisation type')).to eq(user.organisation.organisation_type.capitalize)
       end
 
       it 'with the last year assessment, the user can visit the Mark information page but cannot download their official member badge' do
         assessment.state_machine.last_transition.update(created_at: 1.year.ago)
-        click_link 'Your Mark explained'
+        click_link 'Your Badge explained'
         expect(page).to have_content mark_license_copy
         expect(page).to_not have_link 'Download Assets', href: official_member_assessment_path(assessment)
       end
@@ -76,18 +75,18 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
       end
 
       it 'the dashboard shows the Membership widget' do
-        expect(page).to_not have_content('Your GEC Mark will appear here')
-        expect(page).to have_content("You can now display your GEC Membership Mark for #{Date.today.year}")
+        expect(page).to_not have_content('Your GEC Badge will appear here')
+        expect(page).to have_content("You can now display your GEC Membership Badge for #{Date.today.year}")
       end
 
       it 'the user can visit the Mark information page and download assets' do
-        click_link 'Your Mark explained'
+        click_link 'Your Badge explained'
         expect(page).to have_content mark_license_copy
         click_link 'Download Assets'
       end
 
       it 'sends an event to mixpanel with the mark type' do
-        click_link 'Your Mark explained'
+        click_link 'Your Badge explained'
 
         expect {
           click_link 'Download Assets'
@@ -98,7 +97,6 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
         expect(parsed_event_message['data']['properties'].dig('distinct_id')).to eq("user-#{user.id}")
         expect(parsed_event_message['data']['properties'].dig('Mark type')).to eq('Member')
         expect(parsed_event_message['data']['properties'].dig('Organisation name')).to eq(user.organisation.name)
-        expect(parsed_event_message['data']['properties'].dig('Organisation type')).to eq(user.organisation.organisation_type.capitalize)
       end
     end
 
@@ -120,12 +118,12 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
         end
 
         it 'the dashboard shows the GEC GOLD widget' do
-          expect(page).to_not have_content("You can now display your GEC Membership Mark for #{Date.today.year}")
+          expect(page).to_not have_content("You can now display your GEC Membership Badge for #{Date.today.year}")
           expect(page).to have_content("You have been awarded GOLD for #{Date.today.year}")
         end
 
         it 'the user can visit the Mark information page and download assets' do
-          click_link 'Your Mark explained'
+          click_link 'Your Badge explained'
           expect(page).to have_content mark_license_copy
           within('#default-mark-test') do
             expect(page).to have_link 'Download Assets'
@@ -134,7 +132,7 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
         end
 
         it 'sends an event to mixpanel with the mark type' do
-          click_link 'Your Mark explained'
+          click_link 'Your Badge explained'
 
           expect {
             within('#gold-mark-test') { click_link 'Download Assets' }
@@ -145,12 +143,11 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
           expect(parsed_event_message['data']['properties'].dig('distinct_id')).to eq("user-#{user.id}")
           expect(parsed_event_message['data']['properties'].dig('Mark type')).to eq('Gold')
           expect(parsed_event_message['data']['properties'].dig('Organisation name')).to eq(user.organisation.name)
-          expect(parsed_event_message['data']['properties'].dig('Organisation type')).to eq(user.organisation.organisation_type.capitalize)
         end
 
         it 'gold mark badge cannot be downloaded if the assessment was closed and processed earlier than this year' do
           assessment.state_machine.last_transition.update(created_at: 1.year.ago)
-          click_link 'Your Mark explained'
+          click_link 'Your Badge explained'
           expect(page).to have_content mark_license_copy
           within('#default-mark-test') do
             expect(page).to_not have_link(nil, { href: gold_assessment_path(assessment) })
@@ -179,12 +176,12 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
         end
 
         it 'the dashboard shows the GEC SILVER widget' do
-          expect(page).to_not have_content("You can now display your GEC Membership Mark for #{Date.today.year}")
+          expect(page).to_not have_content("You can now display your GEC Membership Badge for #{Date.today.year}")
           expect(page).to have_content("You have been awarded SILVER for #{Date.today.year}")
         end
 
-        it 'the user can visit the Mark information page and download assets' do
-          click_link 'Your Mark explained'
+        it 'the user can visit the Badge information page and download assets' do
+          click_link 'Your Badge explained'
           expect(page).to have_content mark_license_copy
           within('#default-mark-test') do
             expect(page).to have_link 'Download Assets'
@@ -192,8 +189,8 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
           within('#silver-mark-test') { click_link 'Download Assets' }
         end
 
-        it 'sends an event to mixpanel with the mark type' do
-          click_link 'Your Mark explained'
+        it 'sends an event to mixpanel with the badge type' do
+          click_link 'Your Badge explained'
 
           expect {
             within('#silver-mark-test') { click_link 'Download Assets' }
@@ -204,12 +201,11 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
           expect(parsed_event_message['data']['properties'].dig('distinct_id')).to eq("user-#{user.id}")
           expect(parsed_event_message['data']['properties'].dig('Mark type')).to eq('Silver')
           expect(parsed_event_message['data']['properties'].dig('Organisation name')).to eq(user.organisation.name)
-          expect(parsed_event_message['data']['properties'].dig('Organisation type')).to eq(user.organisation.organisation_type.capitalize)
         end
 
         it 'silver mark badge cannot be downloaded if the assessment was closed and processed earlier than this year' do
           assessment.state_machine.last_transition.update(created_at: 1.year.ago)
-          click_link 'Your Mark explained'
+          click_link 'Your Badge explained'
           expect(page).to have_content mark_license_copy
           within('#default-mark-test') do
             expect(page).to_not have_link(nil, { href: silver_assessment_path(assessment) })
@@ -236,12 +232,12 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
         end
 
         it 'the dashboard shows the GEC BRONZE widget' do
-          expect(page).to_not have_content("You can now display your GEC Membership Mark for #{Date.today.year}")
+          expect(page).to_not have_content("You can now display your GEC Membership Badge for #{Date.today.year}")
           expect(page).to have_content("You have been awarded BRONZE for #{Date.today.year}")
         end
 
         it 'the user can visit the Mark information page and download assets' do
-          click_link 'Your Mark explained'
+          click_link 'Your Badge explained'
           expect(page).to have_content mark_license_copy
           within('#default-mark-test') do
             expect(page).to have_link 'Download Assets'
@@ -250,7 +246,7 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
         end
 
         it 'sends an event to mixpanel with the mark type' do
-          click_link 'Your Mark explained'
+          click_link 'Your Badge explained'
 
           expect {
             within('#bronze-mark-test') { click_link 'Download Assets' }
@@ -261,12 +257,11 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
           expect(parsed_event_message['data']['properties'].dig('distinct_id')).to eq("user-#{user.id}")
           expect(parsed_event_message['data']['properties'].dig('Mark type')).to eq('Bronze')
           expect(parsed_event_message['data']['properties'].dig('Organisation name')).to eq(user.organisation.name)
-          expect(parsed_event_message['data']['properties'].dig('Organisation type')).to eq(user.organisation.organisation_type.capitalize)
         end
 
         it 'bronze mark badge cannot be downloaded if the assessment was closed and processed earlier than this year' do
           assessment.state_machine.last_transition.update(created_at: 1.year.ago)
-          click_link 'Your Mark explained'
+          click_link 'Your Badge explained'
           expect(page).to have_content mark_license_copy
           within('#default-mark-test') do
             expect(page).to_not have_link(nil, { href: bronze_assessment_path(assessment) })
@@ -290,17 +285,17 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
         end
 
         it 'the dashboard shows the Membership widget' do
-          expect(page).to have_content("You can now display your GEC Membership Mark for #{Date.today.year}")
+          expect(page).to have_content("You can now display your GEC Membership Badge for #{Date.today.year}")
         end
 
         it 'the user can visit the Mark information page and download assets' do
-          click_link 'Your Mark explained'
+          click_link 'Your Badge explained'
           expect(page).to have_content mark_license_copy
           click_link 'Download Assets'
         end
 
         it 'sends an event to mixpanel with the mark type' do
-          click_link 'Your Mark explained'
+          click_link 'Your Badge explained'
 
           expect {
             click_link 'Download Assets'
@@ -311,7 +306,6 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
           expect(parsed_event_message['data']['properties'].dig('distinct_id')).to eq("user-#{user.id}")
           expect(parsed_event_message['data']['properties'].dig('Mark type')).to eq('Member')
           expect(parsed_event_message['data']['properties'].dig('Organisation name')).to eq(user.organisation.name)
-          expect(parsed_event_message['data']['properties'].dig('Organisation type')).to eq(user.organisation.organisation_type.capitalize)
         end
       end
 
@@ -347,10 +341,10 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
           end
 
           it 'does not let downloading assets' do
-            click_link 'Your Mark explained'
+            click_link 'Your Badge explained'
             expect(page).to have_content mark_license_copy
             expect(page).to_not have_link 'Download Assets', href: official_member_assessment_path(old_assessment)
-            expect(page).to_not have_content("You can now display your GEC Membership Mark for #{Date.today.year}")
+            expect(page).to_not have_content("You can now display your GEC Membership Badge for #{Date.today.year}")
             expect(page).to_not have_content("You have been awarded GOLD for #{Date.today.year}")
           end
 
@@ -378,14 +372,14 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
             end
 
             it 'shows only latest assessment results' do
-              click_link 'Your Mark explained'
+              click_link 'Your Badge explained'
               expect(page).to have_content mark_license_copy
               expect(page).to_not have_content("You have been awarded GOLD for #{Date.today.year}")
               expect(page).to_not have_content("You have been awarded SILVER for #{Date.today.year}")
             end
 
             it 'lets download the new assessments assets' do
-              click_link 'Your Mark explained'
+              click_link 'Your Badge explained'
               expect(page).to have_link 'Download Assets', href: official_member_assessment_path(new_assessment)
             end
 

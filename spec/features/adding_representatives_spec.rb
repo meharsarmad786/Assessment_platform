@@ -10,20 +10,10 @@ RSpec.feature 'Adding representatives to an assessment', type: :feature, js: tru
   before do
     sign_in_and_otp user
     visit edit_assessment_path(assessment)
-    locations_checkbox = page.find('.swanky-switch', match: :first)
-    locations_checkbox.click
-    click_button 'Continue'
-    fill_in placeholder: 'e.g. London', with: city
-    select country.name
     click_button 'Continue'
   end
 
   context 'if I choose to complete just one assessment for the whole organisation' do
-    before do
-      page.find('#test-representatives-no').click
-      click_button 'Final check'
-    end
-
     it 'I can visit the Final check page' do
       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
     end
@@ -40,7 +30,12 @@ RSpec.feature 'Adding representatives to an assessment', type: :feature, js: tru
     let(:location) { user.reload.owner_of.assessments.first.locations.first }
 
     before do
-      page.find('#test-representatives-yes').click
+      organisation.update!(has_locations: true)
+      visit edit_assessment_path(assessment)
+      click_button 'Continue'
+      fill_in placeholder: 'e.g. Setting name', with: city
+      select country.name
+      click_button 'Continue'
     end
 
     it 'works' do
@@ -76,7 +71,7 @@ RSpec.feature 'Adding representatives to an assessment', type: :feature, js: tru
 
         click_button 'Final check'
         expect(page).to have_content "#{email} is associated with another organisation."
-        expect(page).to have_content "Now let's think about completing the Self Assessment"
+        expect(page).to have_content "Now let's think about completing the Self Assessment Survey"
       end
     end
 
@@ -117,18 +112,20 @@ RSpec.feature 'Adding representatives to an assessment', type: :feature, js: tru
         expect(page).to have_content new_name
         expect(page).to have_content new_email
       end
-
-      it 'can decide to remove the reps I added' do
-        page.find('#test-representatives-no').click
-        click_button 'Final check'
-        expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
-        expect(page).to_not have_content name
-        expect(page).to_not have_content email
-      end
     end
 
     context 'launching the assessment' do
       before do
+        organisation.update(
+          urn: '1234',
+          educational_setting_type: 'Primary',
+          website: 'www.example.com',
+          cluster_chain_or_mat: 'yes',
+          student_body_makeup: 'mixed_sex',
+          represented_organisation: FFaker::Company.name,
+          owner_is_senior: true,
+          reason_for_signup: 'I love the GEC')
+
         fill_in "locations[#{location.id}][name]", with: name
         fill_in "locations[#{location.id}][email]", with: email
         click_button 'Final check'
@@ -145,13 +142,13 @@ RSpec.feature 'Adding representatives to an assessment', type: :feature, js: tru
       end
 
       it 'I can see the representatives and locations widget on the dashboard' do
-        expect(page).to have_content 'Here you can see how your representatives are getting on with completing the Self Assessment.'
+        expect(page).to have_content 'Here you can see how your champions are getting on with completing the Self Assessment.'
         expect(page).to have_content name
         expect(page).to have_content location.name
-        expect(page).to have_content "1\nRepresentative has been invited to complete the assessment"
-        expect(page).to have_content "0\nRepresentatives have completed the assessment and submitted their answers"
-        expect(page).to have_content "0\nRepresentatives are still in progress with their assessment"
-        expect(page).to have_content "1\nRepresentative is still yet to start the assessment"
+        expect(page).to have_content "1\nChampion has been invited to complete the assessment"
+        expect(page).to have_content "0\nChampions have completed the assessment and submitted their answers"
+        expect(page).to have_content "0\nChampions are still in progress with their assessment"
+        expect(page).to have_content "1\nChampion is still yet to start the assessment"
       end
 
       context 'representatives are invited to confirm their email address' do
@@ -192,7 +189,6 @@ RSpec.feature 'Adding representatives to an assessment', type: :feature, js: tru
           expect(parsed_event_message_properties.dig('$email')).to eq(email)
           expect(parsed_event_message_properties.dig('User role')).to eq('Representative')
           expect(parsed_event_message_properties.dig('Organisation name')).to eq(representative.organisation.name)
-          expect(parsed_event_message_properties.dig('Organisation type')).to eq(representative.organisation.organisation_type.capitalize)
         end
       end
     end

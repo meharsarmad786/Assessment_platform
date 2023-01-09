@@ -68,7 +68,6 @@ RSpec.describe 'Managing organisation viewers', type: :feature do
             expect(parsed_event_message['data']['properties'].dig('distinct_id')).to eq("user-#{permitted_viewer.id}")
             expect(parsed_event_message['data']['properties'].dig('User role')).to eq('Viewer')
             expect(parsed_event_message['data']['properties'].dig('Organisation name')).to eq(permitted_viewer.organisation.name)
-            expect(parsed_event_message['data']['properties'].dig('Organisation type')).to eq(permitted_viewer.organisation.organisation_type.capitalize)
           end
         end
       end

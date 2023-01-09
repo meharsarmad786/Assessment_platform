@@ -12,7 +12,7 @@ RSpec.describe AssessmentsController do
     context '#start' do
       it 'works for multi academy trust' do
         organisation = assessment.organisation
-        organisation.update(permitted_domains: 'original.com', organisation_type: 'school', school_type: 'multi_academy_trust')
+        organisation.update(permitted_domains: 'original.com', school_type: 'multi_academy_trust')
 
         get :start, params: { id: assessment.id }
         expect(response).to redirect_to(edit_assessment_path(assessment))
@@ -20,13 +20,8 @@ RSpec.describe AssessmentsController do
 
       it 'works for a school' do
         organisation = assessment.organisation
-        organisation.update(organisation_type: 'school', school_type: 'state_school')
+        organisation.update(school_type: 'state_school')
 
-        get :start, params: { id: assessment.id }
-        expect(response).to redirect_to(edit_assessment_path(assessment))
-      end
-
-      it 'works for a business' do
         get :start, params: { id: assessment.id }
         expect(response).to redirect_to(edit_assessment_path(assessment))
       end
@@ -81,9 +76,9 @@ RSpec.describe AssessmentsController do
     end
   end
 
-  context '#close_employee_assessments' do
-    let!(:employee_assessment) do
-      create(:employee_assessment, {
+  context '#close_staff_surveys' do
+    let!(:staff_survey) do
+      create(:staff_survey, {
         gender: :man,
         sex: :man,
         ethnic_group: :white_british,
@@ -98,24 +93,24 @@ RSpec.describe AssessmentsController do
     let!(:user) { assessment.organisation.owner }
 
     before do
-      employee_assessment.submission.update!(assessment: assessment)
+     staff_survey.submission.update!(assessment: assessment)
       sign_in user
     end
 
-    it 'nils all the demographic data for the employee_assessments' do
+    it 'nils all the demographic data for the staff_surveys' do
       expect do
         Sidekiq::Testing.inline! do
-          post :close_employee_assessments, params: { id: assessment.id }
+          post :close_staff_surveys, params: { id: assessment.id }
         end
-        employee_assessment.reload
-      end.to change { employee_assessment.gender }.from('man').to(nil)
-        .and change { employee_assessment.sex }.from('man').to(nil)
-        .and change { employee_assessment.ethnic_group }.from('white_british').to(nil)
-        .and change { employee_assessment.sexuality }.from('heterosexual').to(nil)
-        .and change { employee_assessment.religion }.from('christian').to(nil)
-        .and change { employee_assessment.parental_status }.from('parent').to(nil)
-        .and change { employee_assessment.disability }.from('no').to(nil)
-        .and change { employee_assessment.belief_in_equal_opportunities }.from('yes').to(nil)
+       staff_survey.reload
+      end.to change {staff_survey.gender }.from('man').to(nil)
+        .and change {staff_survey.sex }.from('man').to(nil)
+        .and change {staff_survey.ethnic_group }.from('white_british').to(nil)
+        .and change {staff_survey.sexuality }.from('heterosexual').to(nil)
+        .and change {staff_survey.religion }.from('christian').to(nil)
+        .and change {staff_survey.parental_status }.from('parent').to(nil)
+        .and change {staff_survey.disability }.from('no').to(nil)
+        .and change {staff_survey.belief_in_equal_opportunities }.from('yes').to(nil)
     end
   end
 end

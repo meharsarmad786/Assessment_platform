@@ -74,8 +74,8 @@ RSpec.describe ComparisonQuery, type: :model do
     comparisons = ComparisonQuery.for(organisation, filters)
 
     expect(comparisons.length).to eq(2)
-    expect(comparisons.first.assessment.created_at.year).to eq(2021)
-    expect(comparisons.last.assessment.created_at.year).to eq(2022)
+    expect(comparisons.first.assessment.created_at.year).to eq(Time.now.year - 1)
+    expect(comparisons.last.assessment.created_at.year).to eq(Time.now.year)
   end
 
   it 'should create comparisons ordered by assessment year' do
@@ -85,8 +85,8 @@ RSpec.describe ComparisonQuery, type: :model do
     ]
     comparisons = ComparisonQuery.for(organisation, filters)
 
-    expect(comparisons.first.assessment.created_at.year).to eq(2021)
-    expect(comparisons.last.assessment.created_at.year).to eq(2022)
+    expect(comparisons.first.assessment.created_at.year).to eq(Time.now.year - 1)
+    expect(comparisons.last.assessment.created_at.year).to eq(Time.now.year)
   end
 
   context 'a comparison' do
@@ -109,10 +109,10 @@ RSpec.describe ComparisonQuery, type: :model do
     end
 
     it 'should have data_for_question' do
-      expect(comparisons.last.label).to eq('2022')
+      expect(comparisons.last.label).to eq(Time.now.year.to_s)
     end
 
-    it 'should return true for responded with employee_assessments available' do
+    it 'should return true for responded with staff_surveys available' do
       expect(comparisons.last.responded?).to be(true)
     end
 

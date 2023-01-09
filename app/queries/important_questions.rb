@@ -4,7 +4,7 @@
 class ImportantQuestions
   # TODO: Maybe pull this elsewhere when we add new demographics, especially
   # as it's needed elsewhere
-  ALL_DEMOGRAPHICS = EmployeeAssessment::FILTERABLE_DEMOGRAPHICS
+  ALL_DEMOGRAPHICS = StaffSurvey::FILTERABLE_DEMOGRAPHICS
   THRESHOLD = 30
 
   # Wrapper around result row

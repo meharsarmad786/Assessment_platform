@@ -3,7 +3,7 @@ require 'rails_helper'
 RSpec.feature 'Viewing the dashboard as a rep', type: :feature, js: true do
   context 'as a logged in rep' do
     let(:user) { create(:user, :confirmed) }
-    let!(:section) { create(:section, :business_representative, number: 1) }
+    let!(:section) { create(:section, :representative, number: 1) }
     let!(:question) { create :question, :progress, section: section }
     let!(:organisation) { create :organisation, owner: user }
     let!(:assessment) { create :assessment, :self_assessment_launched, organisation: organisation, representative_survey: section.survey }
@@ -21,7 +21,7 @@ RSpec.feature 'Viewing the dashboard as a rep', type: :feature, js: true do
     end
 
     it 'can see the sample resources widget on the dashboard' do
-      expect(page).to have_content 'Your eLearning modules will appear here'
+      expect(page).to have_content 'GEC Library'
     end
 
     context 'completing the self assessment' do
@@ -49,7 +49,7 @@ RSpec.feature 'Viewing the dashboard as a rep', type: :feature, js: true do
 
         it 'rep can view resources page' do
           click_link 'View all resources'
-          expect(page).to have_content 'TEST Dashboard - Business resource'
+          expect(page).to have_content 'TEST Dashboard - Education resource'
         end
       end
     end

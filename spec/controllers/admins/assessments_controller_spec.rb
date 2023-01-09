@@ -21,7 +21,7 @@ RSpec.describe Admins::AssessmentsController do
 
       it 'updates multi academy trusts when skipping payment' do
         organisation = assessment.organisation
-        organisation.update!(permitted_domains: 'original.com', organisation_type: 'school', school_type: 'multi_academy_trust')
+        organisation.update!(permitted_domains: 'original.com', school_type: 'multi_academy_trust')
 
         post :skip_payment, params: { id: assessment.id }
 

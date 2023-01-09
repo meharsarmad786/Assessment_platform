@@ -1,7 +1,8 @@
 require 'rails_helper'
 
 RSpec.describe "Editing an organisation's permitted domains", type: :feature do
-  let(:assessment) { FactoryBot.create :assessment, :setting_up }
+  let!(:organisation) { FactoryBot.create :organisation }
+  let(:assessment) { FactoryBot.create :assessment, :setting_up, organisation: organisation }
   let(:new_domain) { FFaker::Internet.domain_name }
 
   before do

@@ -6,7 +6,7 @@ RSpec.describe 'Answering unfolding questions' do
     let(:assessment) { create(:assessment, :employee_assessment_launched) }
     let(:survey) { assessment.employee_survey }
     let(:organisation) { assessment.organisation }
-    let!(:section) { create(:section, :business_employee, :with_questions, number: 1, survey: survey) }
+    let!(:section) { create(:section, :employee, :with_questions, number: 1, survey: survey) }
 
     it 'shows unfolding questions if negative answer selected' do
       section.questions.second.update!(parent_question_id: section.questions.first.id)

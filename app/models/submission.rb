@@ -2,7 +2,7 @@
 class Submission < ApplicationRecord
   belongs_to :assessment
   belongs_to :result, polymorphic: true
-  validates :result_type, inclusion: {in: ['SelfAssessment', 'EmployeeAssessment']}
+  validates :result_type, inclusion: {in: ['SelfAssessment', 'StaffSurvey']}
 
   has_many :answers, dependent: :destroy
 
@@ -19,7 +19,7 @@ class Submission < ApplicationRecord
     sections = case result_type
     when 'SelfAssessment'
       Section.representative.where(survey: assessment.representative_survey)
-    when 'EmployeeAssessment'
+    when 'StaffSurvey'
       Section.employee.where(survey: assessment.employee_survey)
     end
     # Order them by number
@@ -46,12 +46,11 @@ class Submission < ApplicationRecord
   #checks whether all questions in the SURVEY were answered
   def is_completed?
     respondent_type = Survey.respondent_types[survey_type]
-    organisation_type = Survey.organisation_types[assessment.organisation_type]
 
     total_questions = Question.
       joins(section: :survey).
-      where(survey: { id: assessment.surveys.pluck(:id), respondent_type: respondent_type, organisation_type: organisation_type }).
-      required.count
+      where(survey: { id: assessment.surveys.pluck(:id), respondent_type: respondent_type })
+      .required.count
 
     total_questions == self.answers.joins(:question).
       where(questions: {required: true}).count

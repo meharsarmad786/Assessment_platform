@@ -33,10 +33,6 @@ namespace :user do
     organisation_name = $stdin.gets.strip!
     abort "\nError: name required" unless organisation_name.present?
 
-    $stdout.print 'Enter 0 for Business or 1 for School '
-    organisation_type = $stdin.gets.strip!
-    abort "\nError: invalid response" unless ['0', '1'].include? organisation_type
-
     $stdout.print 'Enter the number of respondents '
     response = $stdin.gets.strip!
     num_respondents = response.to_i
@@ -47,7 +43,6 @@ namespace :user do
 
     organisation = user.build_owner_of(
       name: organisation_name,
-      organisation_type: organisation_type.to_i,
       permitted_domains: parsed_email.domain,
       membership_active_until: 1.year.from_now)
 
@@ -57,23 +52,14 @@ namespace :user do
       abort "\nCould not create Organisation: \n#{organisation.errors.full_messages}"
     end
 
-    empl_survey = ActiveSurvey.find_by(respondent_type: :representative, organisation_type: organisation_type.to_i).survey
-    rep_survey = ActiveSurvey.find_by(respondent_type: :employee, organisation_type: organisation_type.to_i).survey
+    rep_survey = ActiveSurvey.find_by(respondent_type: :representative).survey
+    empl_survey = ActiveSurvey.find_by(respondent_type: :employee).survey
     assessment = organisation.assessments.new(num_of_respondents: num_respondents, representative_survey: rep_survey, employee_survey: empl_survey)
 
     if assessment.save
       puts 'Assessment created.'
     else
       abort "\nCould not create Assessment: \n#{assessment.errors.full_messages}"
-    end
-
-    rep_assessment_survey = assessment.assessment_surveys.new(survey_id: rep_survey.id, respondent_type: rep_survey.respondent_type)
-    emp_assessment_survey = assessment.assessment_surveys.new(survey_id: empl_survey.id, respondent_type: empl_survey.respondent_type)
-
-    if rep_assessment_survey.save && emp_assessment_survey.save
-      puts 'Assessment Surveys created.'
-    else
-      abort "\nCould not create Assessment surveys: \n#{rep_assessment_survey.errors.full_messages}. \n#{emp_assessment_survey.errors.full_messages}"
     end
 
     $stdout.print "\nWould you like to bypass the stripe payment? (no to test stripe or any key to bypass) "
@@ -134,23 +120,17 @@ def complete_organisation_profile(organisation, assessment)
   puts 'Created Sales and Marketing departments'
 
   assessment.transition_to! :self_assessment_launched
-  if organisation.organisation_type == 'business'
-    # business
-    organisation.update!(
-      industry: 'Banking',
-      reason_for_signup: 'Lorem ipsum'
-    )
-  else
-    # school
-    organisation.update!(
-      reason_for_signup: 'Lorem ipsum',
-      urn: '1234',
-      educational_setting_type: 'Primary',
-      website: 'www.example.com',
-      cluster_chain_or_mat: 'Lorem ipsum',
-      student_body_makeup: 'mixed_sex'
-    )
-  end
+
+  organisation.update!(
+    urn: '1234',
+    educational_setting_type: 'Primary',
+    website: 'www.example.com',
+    cluster_chain_or_mat: 'no',
+    student_body_makeup: 'mixed_sex',
+    represented_organisation: organisation.name,
+    owner_is_senior: true,
+    reason_for_signup: 'Lorem ipsum'
+  )
 
   assessment.update(
     gender_pay_gap: '2',

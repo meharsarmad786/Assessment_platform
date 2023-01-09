@@ -1,5 +1,5 @@
 # Handles the management of likert questions, which are used in
-# employee/staff assessments.
+# employee/staff surveys.
 module Admins
   module Questions
     class LikertQuestionsController < Admins::BaseController
@@ -133,7 +133,6 @@ module Admins
         @surveys = Survey.where("created_at < ?", @survey.created_at)
           .where(
             respondent_type: @survey.respondent_type,
-            organisation_type: @survey.organisation_type,
             draft: false,
           )
       end

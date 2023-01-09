@@ -1,7 +1,7 @@
 class DashboardController < ApplicationController
   def show
     # sections for sample
-    most_recent_survey = Survey.representative.business.order(created_at: :desc).first
+    most_recent_survey = Survey.representative.order(created_at: :desc).first
     @self_assessments_sections = if most_recent_survey
       most_recent_survey.sections.order(number: :asc)
     else
@@ -11,7 +11,7 @@ class DashboardController < ApplicationController
       # TODO: these could be just sample resources, or they could be a preview
       # of the actual resources for this user. Check which we want to use for
       # sample resources (e.g. for not logged-in, or not organisation-owner users)
-      @resources = Resource.sample('Business')
+      @resources = Resource.sample('Education')
     rescue Graphlient::Errors::FaradayServerError, Graphlient::Errors::ConnectionFailedError => e
       Rollbar.warn e
       @resources = []
@@ -73,7 +73,7 @@ class DashboardController < ApplicationController
 
       load_employee_assessment_sections!
       begin
-        load_education_data! if @organisation.school?
+        load_education_data!
       rescue Graphlient::Errors::ConnectionFailedError
         @resources = []
       end
@@ -113,7 +113,7 @@ class DashboardController < ApplicationController
       # We already fetch some resources above for the logged-out sample, but at
       # this point we may need to fetch a different sample if the user has a school
       # type organisation.
-      load_education_data! if @organisation.school?
+      load_education_data!
     rescue Graphlient::Errors::ConnectionFailedError
       @resources = []
     end
@@ -161,7 +161,7 @@ class DashboardController < ApplicationController
     load_self_assessment_results!
     load_employee_assessment_sections!
 
-    @percentage_employees_submitted = @assessment.employee_assessments.submitted.count / @assessment.num_of_respondents.to_f
+    @percentage_employees_submitted = @assessment.staff_surveys.submitted.count / @assessment.num_of_respondents.to_f
 
     @launch_date = @assessment.last_transition.created_at
     @new_magic_link_url = new_magic_link_url(current_user.owner_of)
@@ -190,13 +190,13 @@ class DashboardController < ApplicationController
 
   def load_employee_assessment_sections!
     # scope sections to the assessment survey and organisation type
+    # will remove line 201once we renove org type from surveys
     if @assessment.present?
       @employee_assessments_sections = Section.employee.joins(:survey)
         .where(survey: { id: @assessment.employee_survey })
         .order(number: :asc)
     else
       most_recent_survey = Survey.employee
-        .where(organisation_type: @organisation.organisation_type)
         .order(created_at: :desc).first
       @employee_assessments_sections = if most_recent_survey
         most_recent_survey.sections.order(number: :asc)
@@ -226,7 +226,7 @@ class DashboardController < ApplicationController
   def load_education_data!
     @resources = Resource.sample('Education')
     # scope sections to the assessment survey
-    most_recent_survey = Survey.representative.school
+    most_recent_survey = Survey.representative
       .order(created_at: :desc).first
 
     # Safety check; especially in tests we don't always have a survey

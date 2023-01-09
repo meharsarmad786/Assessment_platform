@@ -35,7 +35,7 @@ RSpec.describe Assessments::RepresentativesController do
 
   it 'can add permitted domains to multi_academy_trust' do
     organisation = assessment.organisation
-    organisation.update(organisation_type: 'school', school_type: 'multi_academy_trust')
+    organisation.update(school_type: 'multi_academy_trust')
 
     post :create, params: {
       assessment_id: assessment.id,
@@ -51,7 +51,7 @@ RSpec.describe Assessments::RepresentativesController do
   it 'does not duplicate permitted domains' do
     location_2 = FactoryBot.create :location, assessment: assessment
     organisation = assessment.organisation
-    organisation.update(permitted_domains: 'original.com', organisation_type: 'school', school_type: 'multi_academy_trust')
+    organisation.update(permitted_domains: 'original.com', school_type: 'multi_academy_trust')
 
     post :create, params: {
       assessment_id: assessment.id,

@@ -25,8 +25,7 @@ module Assessments
         @important_questions = ImportantQuestions.new @assessment
         @achievement_questions = AchievementQuestions.new @assessment
 
-        resource_type = @organisation.school? ? 'Education' : 'Business'
-        @resources = Resource.all(resource_type).for_question(@question)
+        @resources = Resource.all('Education').for_question(@question)
         set_locations_and_location!
         set_departments_and_department!
         @demographics_data = DemographicsData.all(@assessment, @question, location: @location, department: @department)

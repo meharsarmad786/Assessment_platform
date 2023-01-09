@@ -6,11 +6,9 @@ RSpec.describe 'Completing the Employee Assessment' do
   context 'with a new employee' do
     let(:email) { FFaker::Internet.email }
     let(:assessment) { create(:assessment, :employee_assessment_launched) }
-    let(:school_assessment) { create(:assessment, :employee_assessment_launched) }
     let(:organisation) { assessment.organisation }
-    let!(:section) { FactoryBot.create(:section, :business_employee, :with_questions, number: 1, survey: assessment.employee_survey) }
+    let!(:section) { FactoryBot.create(:section, :employee, :with_questions, number: 1, survey: assessment.employee_survey) }
     let!(:section_2) { FactoryBot.create(:section, :with_questions, number: 2, survey: section.survey) }
-    let!(:school_section) { FactoryBot.create :section, :school_employee, :with_questions, number: 1, survey: school_assessment.employee_survey }
 
     # DB setup order is important in these tests, but the starting journey is
     # the same.
@@ -31,56 +29,55 @@ RSpec.describe 'Completing the Employee Assessment' do
     # be a really good feature test.
     #
     # Please don't ask me to do that.
-    context 'if the organisation has a location' do
+    context 'if the organisation has a settings' do
       let!(:location) { create(:location, assessment: assessment) }
 
       before { get_started }
 
-      scenario 'the user is prompted to choose a location' do
-        expect(page).to have_text('please choose your location')
+      scenario 'the user is prompted to choose a setting' do
+        expect(page).to have_text('please choose your setting')
 
-        select location.name, from: 'location'
+        select location.name, from: 'location_id'
         click_button 'Start assessment'
         expect(page).to have_content section.questions.first.title
       end
 
-      scenario 'the user can choose not to submit a location' do
-        expect(page).to have_text('please choose your location')
+      scenario 'the user can choose not to submit a setting' do
+        expect(page).to have_text('please choose your setting')
         click_button 'Start assessment'
         expect(page).to have_content section.questions.first.title
       end
     end
 
-    context 'if the organisation has a department' do
+    context 'if the organisation has a group' do
       let!(:department) { create(:department, assessment: assessment) }
 
       before { get_started }
 
       scenario 'the user is prompted to choose a department' do
-        expect(page).to have_text('please choose your department')
+        expect(page).to have_text('please choose your group')
 
-        select department.name, from: 'department'
+        select department.name, from: 'department_id'
         click_button 'Start assessment'
         expect(page).to have_content section.questions.first.title
       end
 
-      scenario 'the user can choose not to submit a department' do
-        expect(page).to have_text('please choose your department')
+      scenario 'the user can choose not to submit a group' do
+        expect(page).to have_text('please choose your group')
         click_button 'Start assessment'
         expect(page).to have_content section.questions.first.title
       end
     end
 
-    context 'if the organisation is a school' do
+    context 'shows the correct questions' do
       before do
-        school_assessment.organisation.update(organisation_type: :school)
-        get_started(school_assessment.organisation)
+        get_started(assessment.organisation)
       end
 
-      it 'shows the employee the correct questions' do
-        expect(page).to have_content school_section.questions.first.title
-        expect(page).to have_content school_section.lead
-        expect(page).to_not have_content section.lead
+      it 'it works' do
+        expect(page).to have_content section.questions.first.title
+        expect(page).to have_content section.lead
+        expect(page).to_not have_content section_2.lead
       end
     end
 
@@ -166,7 +163,7 @@ RSpec.describe 'Completing the Employee Assessment' do
           end
 
           scenario 'they must fill in all the personal details to finish' do
-            choose 'employee_assessment_gender_man'
+            choose 'staff_survey_gender_man'
             click_button 'Confirm and submit assessment'
             expect(page).to_not have_content 'Thank you, you did it!'
             expect(page).to have_content 'Please complete all the questions'
@@ -175,14 +172,14 @@ RSpec.describe 'Completing the Employee Assessment' do
           context 'completing their personal details' do
             context 'for a 2020 survey' do
               before do
-                choose 'employee_assessment_sex_man'
-                choose 'employee_assessment_gender_man'
-                choose 'employee_assessment_ethnic_group_white_british'
-                choose 'employee_assessment_sexuality_lgbq'
-                choose 'employee_assessment_religion_hindu'
-                choose 'employee_assessment_parental_status_carer'
-                choose 'employee_assessment_disability_no'
-                choose 'employee_assessment_belief_in_equal_opportunities_yes'
+                choose 'staff_survey_sex_man'
+                choose 'staff_survey_gender_man'
+                choose 'staff_survey_ethnic_group_white_british'
+                choose 'staff_survey_sexuality_lgbq'
+                choose 'staff_survey_religion_hindu'
+                choose 'staff_survey_parental_status_carer'
+                choose 'staff_survey_disability_no'
+                choose 'staff_survey_belief_in_equal_opportunities_yes'
               end
 
               it 'shows them a thank you page' do
@@ -212,56 +209,56 @@ RSpec.describe 'Completing the Employee Assessment' do
               # We only validate required client side, so make it a JS test
               # to catch any issues with that.
               it 'can fill in all required demographics (skipping optional ones)', js: true do
-                choose 'employee_assessment_sex_intersex'
-                choose 'employee_assessment_gender_matches_assignment_at_birth'
-                choose 'employee_assessment_sexuality_none'
-                choose 'employee_assessment_ethnic_group_indigenous'
-                choose 'employee_assessment_disability_no'
-                choose 'employee_assessment_religion_sikh'
-                choose 'employee_assessment_parental_status_parent_or_guardian'
-                choose 'employee_assessment_single_parent_yes'
-                choose 'employee_assessment_pregnancy_yes'
-                choose 'employee_assessment_age_20_39'
-                choose 'employee_assessment_socio_economic_status_never_lower'
+                choose 'staff_survey_sex_intersex'
+                choose 'staff_survey_gender_matches_assignment_at_birth'
+                choose 'staff_survey_sexuality_none'
+                choose 'staff_survey_ethnic_group_indigenous'
+                choose 'staff_survey_disability_no'
+                choose 'staff_survey_religion_sikh'
+                choose 'staff_survey_parental_status_parent_or_guardian'
+                choose 'staff_survey_single_parent_yes'
+                choose 'staff_survey_pregnancy_yes'
+                choose 'staff_survey_age_20_39'
+                choose 'staff_survey_socio_economic_status_never_lower'
                 click_button 'Confirm and submit assessment'
                 expect(page).to have_content "Thank you,\nyou did it!"
                 # Check the new demographics actually save; we had a bug where
                 # they didn't. Bit of an ugly check but saves closing the
                 # assessment and checking results.
-                expect(EmployeeAssessment.last.socio_economic_status).to eq('never_lower')
+                expect(StaffSurvey.last.socio_economic_status).to eq('never_lower')
               end
 
               it 'can fill in optional demographics', js: true do
-                choose 'employee_assessment_sex_intersex'
-                choose 'employee_assessment_gender_matches_assignment_at_birth'
-                choose 'employee_assessment_sexuality_none'
-                choose 'employee_assessment_ethnic_group_indigenous'
-                choose 'employee_assessment_disability_yes'
-                choose 'employee_assessment_disability_declared_yes'
-                choose 'employee_assessment_identifies_disability_as_physical'
-                choose 'employee_assessment_religion_sikh'
-                choose 'employee_assessment_parental_status_parent_or_guardian'
-                choose 'employee_assessment_single_parent_yes'
-                choose 'employee_assessment_pregnancy_yes'
-                choose 'employee_assessment_age_20_39'
-                choose 'employee_assessment_socio_economic_status_never_lower'
+                choose 'staff_survey_sex_intersex'
+                choose 'staff_survey_gender_matches_assignment_at_birth'
+                choose 'staff_survey_sexuality_none'
+                choose 'staff_survey_ethnic_group_indigenous'
+                choose 'staff_survey_disability_yes'
+                choose 'staff_survey_disability_declared_yes'
+                choose 'staff_survey_identifies_disability_as_physical'
+                choose 'staff_survey_religion_sikh'
+                choose 'staff_survey_parental_status_parent_or_guardian'
+                choose 'staff_survey_single_parent_yes'
+                choose 'staff_survey_pregnancy_yes'
+                choose 'staff_survey_age_20_39'
+                choose 'staff_survey_socio_economic_status_never_lower'
                 click_button 'Confirm and submit assessment'
                 expect(page).to have_content "Thank you,\nyou did it!"
 
                 ## Checking optional ones actually came through
-                expect(EmployeeAssessment.last.disability_declared).to eq('yes')
-                expect(EmployeeAssessment.last.identifies_disability_as).to eq('physical')
-                expect(EmployeeAssessment.last.single_parent).to eq('yes')
-                expect(EmployeeAssessment.last.pregnancy).to eq('yes')
+                expect(StaffSurvey.last.disability_declared).to eq('yes')
+                expect(StaffSurvey.last.identifies_disability_as).to eq('physical')
+                expect(StaffSurvey.last.single_parent).to eq('yes')
+                expect(StaffSurvey.last.pregnancy).to eq('yes')
               end
 
-              describe 'hidden demographics', focus: true do
+              describe 'hidden demographics' do
                 # Hide them _all_. This may seem extreme but we had an issue
                 # where just _one_ demographic, if hidden, didn't work properly.
                 # So this will help us catch anything like that.
                 let(:hidden_demographics) do
-                  EmployeeAssessment.demographics_by_version('v2').keys -
-                    EmployeeAssessment.optional_v2_demographics
+                  StaffSurvey.demographics_by_version('v2').keys -
+                    StaffSurvey.optional_v2_demographics
                 end
 
                 let(:country) { create :country, hidden_demographics: hidden_demographics }
@@ -277,7 +274,7 @@ RSpec.describe 'Completing the Employee Assessment' do
                     click_button 'Confirm and submit assessment'
                     expect(page).to have_text 'Thank you, you did it!'
 
-                    assessment = EmployeeAssessment.last
+                    assessment = StaffSurvey.last
 
                     hidden_demographics.each do |demo|
                       expect(assessment.send(demo)).to eq('prefer_not_to_say')
@@ -290,7 +287,7 @@ RSpec.describe 'Completing the Employee Assessment' do
 
                   before do
                     # Being a bit sneaky here.
-                    EmployeeAssessment.last.submission.update(location: location)
+                    StaffSurvey.last.submission.update(location: location)
 
                     # Refresh
                     visit current_path
@@ -300,7 +297,7 @@ RSpec.describe 'Completing the Employee Assessment' do
                     click_button 'Confirm and submit assessment'
                     expect(page).to have_text 'Thank you, you did it!'
 
-                    assessment = EmployeeAssessment.last
+                    assessment = StaffSurvey.last
 
                     hidden_demographics.each do |demo|
                       expect(assessment.send(demo)).to eq('prefer_not_to_say')

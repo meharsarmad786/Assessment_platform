@@ -31,11 +31,11 @@ class DemographicsData
   # Builds an instance of DemographicsData by fetching and filtering all the
   # demographic data for an assessment and question.
   def initialize(assessment, question, location, department, filters)
-    sanitized_filters = (filters & EmployeeAssessment::ALL_DEMOGRAPHICS.map(&:to_s)) || []
+    sanitized_filters = (filters & StaffSurvey::ALL_DEMOGRAPHICS.map(&:to_s)) || []
     @rows = []
     @assessment = assessment
     @question = question
-    demographics = sanitized_filters.present? ? sanitized_filters : EmployeeAssessment::ALL_DEMOGRAPHICS
+    demographics = sanitized_filters.present? ? sanitized_filters : StaffSurvey::ALL_DEMOGRAPHICS
     grouping_sets = sanitized_filters.present? ? filtered_groupings(demographics) : default_groupings
 
     return self unless aggregated_answers_present?(assessment, question)
@@ -149,7 +149,7 @@ class DemographicsData
   end
 
   def default_groupings
-    demographics = EmployeeAssessment::ALL_DEMOGRAPHICS
+    demographics = StaffSurvey::ALL_DEMOGRAPHICS
     demographics.map { |demographic| "(#{demographic})" }.join(',')
   end
 

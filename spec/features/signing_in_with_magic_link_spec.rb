@@ -4,7 +4,7 @@ RSpec.describe 'Signing in with a magic link' do
   include ActiveSupport::Testing::TimeHelpers
 
   # So we can load the first section of the questionnaire.
-  let!(:section) { FactoryBot.create :section, :business_employee, number: 1, survey: assessment.employee_survey}
+  let!(:section) { FactoryBot.create :section, :employee, number: 1, survey: assessment.employee_survey }
 
   let!(:assessment) { create(:assessment, :employee_assessment_launched) }
   let(:organisation) { assessment.organisation }
@@ -26,13 +26,8 @@ RSpec.describe 'Signing in with a magic link' do
       expect(page).to have_button('Continue')
     end
 
-    context 'with an education organisation' do
-      let!(:school_section) { FactoryBot.create :section, :school_employee, number: 1}
-      let!(:assessment_survey) { AssessmentSurvey.create(assessment: assessment, survey: school_section.survey, respondent_type: school_section.survey.respondent_type) }
-
-      before do
-        organisation.update(organisation_type: 'school')
-      end
+    context 'with an survey' do
+      let!(:assessment_survey) { AssessmentSurvey.create(assessment: assessment, survey: section.survey, respondent_type: section.survey.respondent_type) }
 
       it 'works' do
         visit new_magic_link_path(organisation)
@@ -100,7 +95,7 @@ RSpec.describe 'Signing in with a magic link' do
           # an assessment, so this test is a lil' limited for catching edge
           # cases, but we were under a bit of time pressure
           Employee.find_by(email: email)
-            .employee_assessments.first
+            .staff_surveys.first
             .submission.update(submitted_at: Time.now)
         end
 
@@ -117,10 +112,10 @@ RSpec.describe 'Signing in with a magic link' do
           }.from(1)
         end
 
-        context "by directly re-visiting /employee_assessments/start" do
+        context "by directly re-visiting /staff_surveys/start" do
           it 'should show the user a error message' do
             expect {
-              visit landing_page_employee_assessments_path
+              visit landing_page_staff_surveys_path
               click_link "Let's do this!"
               expect(page).to have_text("An assessment has already been submitted for that email address.")
             }.to_not change {
@@ -154,7 +149,7 @@ RSpec.describe 'Signing in with a magic link' do
         end
 
         # Make sure you also can't get in.
-        visit new_employee_assessment_path
+        visit new_staff_survey_path
         expect(page).to have_text("You must be signed in as an employee")
       end
     end

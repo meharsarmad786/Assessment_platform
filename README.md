@@ -15,8 +15,8 @@
 | Environment | URL |
 | --- | --- |
 | Local | localhost:5000 |
-| Staging | https://staging.app.thegec.org |
-| Production | https://app.thegec.org |
+| Staging | https://staging.app.thegec.education |
+| Production | https://app.thegec.education |
 
 ---
 
@@ -50,9 +50,10 @@ You'll also need to set up a Stripe account, webhook etc.
 * Redis (`brew install redis`)
 
 New to the GEC? You may want to watch [the user types lunch & learn][user-types]
-(link requires a Pixie Labs Zoom account) which goes through the signup 
-journey for businesses and education, and how the different user types work
+(link requires a Pixie Labs Zoom account) which goes through the signup and how the different user types work
 under the hood.
+
+Note: For context, the GEC codebase used to support Business organisations as well as Schools. Business was split out into the [Powered By Diversity](https://github.com/poweredbydiversity/pbd-assessment-platform) codebase after this video was recorded.
 
 ---
 
@@ -111,7 +112,7 @@ Login to Stripe with the test account in 1Password.
 
 Go to Developers, then Webhooks.
 
-The Staging webhook should be pointing at `https://gec-assessment-staging.herokuapp.com/payments/success_webhook`
+The Staging webhook should be pointing at `https://staging.app.thegec.education/payments/success_webhook`
 
 TODO: We don't have a production environment at the moment, but it will need to
 be configured as well.

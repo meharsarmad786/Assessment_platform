@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.feature 'Launching a school assessment', type: :feature, js: true do
   let(:user) { FactoryBot.create :user, :confirmed }
-  let!(:organisation) { FactoryBot.create :organisation, :school, owner: user, school_type: 'multi_academy_trust', has_locations: true }
+  let!(:organisation) { FactoryBot.create :organisation, owner: user, school_type: 'multi_academy_trust', has_locations: true }
   let!(:assessment) { FactoryBot.create :assessment, :setting_up, organisation: organisation }
   let!(:country) { create :country }
 
@@ -32,7 +32,7 @@ RSpec.feature 'Launching a school assessment', type: :feature, js: true do
         select country.name
         click_button 'Continue'
         expect(page).to have_content 'Now let\'s think about completing the Self Assessment'
-        expect(page).to have_content 'You can invite champions to complete a Self Assessment for each of your settings. You\'ll be able to see all their answers.'
+        expect(page).to have_content 'You can invite Champions to complete a Self Assessment for each of your settings. You\'ll be able to see all their answers.'
         fill_in placeholder: 'Name', with: 'ABCD'
         fill_in placeholder: 'Email', with: 'absc@mail.com'
         click_button 'Final check'
@@ -53,10 +53,10 @@ RSpec.feature 'Launching a school assessment', type: :feature, js: true do
           select country.name
           click_button 'Continue'
           expect(page).to have_content 'First let\'s add the different groups that you\'d like to be able to view separately in your results.'
-          fill_in placeholder: 'e.g. Marketing', with: 'Marketing'
+          fill_in placeholder: 'e.g. Middle management', with: 'Marketing'
           click_button 'Continue'
           expect(page).to have_content 'Now let\'s think about completing the Self Assessment'
-          expect(page).to have_content 'You can invite champions to complete a Self Assessment for each of your settings. You\'ll be able to see all their answers.'
+          expect(page).to have_content 'You can invite Champions to complete a Self Assessment for each of your settings. You\'ll be able to see all their answers.'
           fill_in placeholder: 'Name', with: 'ABCD'
           fill_in placeholder: 'Email', with: 'absc@mail.com'
           click_button 'Final check'
