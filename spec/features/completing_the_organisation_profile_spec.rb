@@ -1,7 +1,6 @@
 require 'rails_helper'
 
 RSpec.describe 'Completing the organisation profile', type: :feature do
-  let(:gender_pay_gap) { 0 }
   let(:reason_for_signup) { FFaker::Company.catch_phrase }
   let!(:country) { create :country }
 
@@ -32,7 +31,6 @@ RSpec.describe 'Completing the organisation profile', type: :feature do
       choose 'organisation_student_body_makeup_mixed_sex'
       fill_in 'organisation[reason_for_signup]', with: reason_for_signup
 
-      fill_in 'assessment[gender_pay_gap]', with: gender_pay_gap
       fill_in 'assessment_age_phase', with: 'Key Stage 4'
       fill_in 'assessment_students_on_role', with: rand(1000)
       fill_in 'assessment_full_time_staff', with: rand(1000)

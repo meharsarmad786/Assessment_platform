@@ -71,7 +71,7 @@ class OrganisationsController < ApplicationController
 
   def assessment_params
     params.require(:assessment).permit(
-      :country_id, :gender_pay_gap, :female_led, :equal_leadership,
+      :country_id, :female_led, :equal_leadership,
       :equal_management, :age_phase, :students_on_role, :full_time_staff,
       :part_time_staff, :focusing_on_whole_setting, :cluster_is_using_gec,
       :existing_equalities_policy

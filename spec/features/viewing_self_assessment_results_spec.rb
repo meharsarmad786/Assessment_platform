@@ -50,7 +50,6 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
 
       context 'after the organisation profile has been completed' do
         let!(:country) { create :country }
-        let(:gender_pay_gap) { 0 }
         let(:reason_for_signup) { FFaker::Company.catch_phrase }
 
         before do
@@ -63,7 +62,6 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
           check 'organisation_owner_is_senior'
           fill_in 'organisation_represented_organisation', with: FFaker::Company.name
           choose 'organisation_student_body_makeup_mixed_sex'
-          fill_in 'assessment[gender_pay_gap]', with: gender_pay_gap
           fill_in 'organisation[reason_for_signup]', with: reason_for_signup
           click_button 'Confirm'
         end
