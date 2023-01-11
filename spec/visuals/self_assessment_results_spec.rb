@@ -47,7 +47,6 @@ RSpec.describe 'Self assessment results', :js, :visual, type: :feature do
 
     # Fill in company profile so we can get to results
     click_link 'Complete profile'
-    fill_in 'organisation[urn]', with: '1234'
     select country.name
 
     fill_in 'organisation_urn', with: '111111'

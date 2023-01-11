@@ -54,7 +54,6 @@ en:
     attributes:
       organisation:
         cluster_chain_or_mat: Cluster, chain of organisations or MAT
-        urn: URN
         owner_is_senior: "GEC Champion:"
       question:
         help: Help text
@@ -372,7 +371,6 @@ en:
         explainer_represented_organisation: An organisation is a Multi Academy Trust or umbrella organisation like a local authority or a cluster of schools.
         owner_is_senior: I am a senior-level, named representative with responsibility for the Global Equality Collective commitments (GEC Champion)
         student_body_makeup: Is your student body mixed or single-sex?
-        urn: What is your URN?
         reason_for_signup:
           school: Why has this educational organisation signed up to the GEC?
         website: What is your setting's website address?

@@ -28,7 +28,6 @@ RSpec.describe 'Launching the employee assessment', js: true, type: :feature do
           country: create(:country)
         )
         assessment.organisation.update!(
-          urn: '1234',
           educational_setting_type: 'Primary',
           website: 'www.example.com',
           cluster_chain_or_mat: 'no',

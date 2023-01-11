@@ -63,7 +63,7 @@ class OrganisationsController < ApplicationController
 
   def organisation_params
     params.require(:organisation).permit(
-      :reason_for_signup, :urn, :educational_setting_type, :website,
+      :reason_for_signup, :educational_setting_type, :website,
       :cluster_chain_or_mat, :student_body_makeup, :owner_is_senior,
       :represented_organisation
     )

@@ -152,7 +152,6 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
             before do
               answer.question.update(resource_one: resource_id)
               answer.submission.assessment.organisation.update(
-                urn: '1234',
                 educational_setting_type: EducationalSettingType.names.sample,
                 website: FFaker::Internet.http_url,
                 cluster_chain_or_mat: 'no',

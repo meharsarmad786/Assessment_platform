@@ -15,8 +15,6 @@
             .dropdown-container
               = assessment_form.collection_select :country_id, Country.all, :id, :name, { selected: @assessment.country_id || '', disabled: '', prompt: 'Select demographics'}, { required: true, class: "bg-transparent h-full w-full py-2 px-1 md:px-4 text-left" }
 
-        = render 'form_text_field', form: organisation_form, field: :urn
-
         = render 'form_checkbox', form: organisation_form, field: :owner_is_senior, required_asterisk: true
 
         = render 'form_text_field_with_helper', form: organisation_form, field: :represented_organisation, help: t('helpers.label.organisation.explainer_represented_organisation')
