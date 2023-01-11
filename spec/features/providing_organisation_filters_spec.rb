@@ -10,6 +10,7 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
   let!(:country) { create :country }
 
   let(:organisation_name) { FFaker::Company.name }
+  let(:gender_pay_gap) { 0 }
   let(:reason_for_signup) { FFaker::Company.catch_phrase }
   let(:location) { user.reload.owner_of.assessments.first.locations.first }
   let(:location2) { user.reload.owner_of.assessments.first.locations.second }

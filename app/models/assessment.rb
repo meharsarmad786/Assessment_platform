@@ -30,6 +30,8 @@ class Assessment < ApplicationRecord
 
   delegate :transition_to!, :transition_to, :current_state, :in_state?, :last_transition, to: :state_machine
 
+  validates :gender_pay_gap, numericality: true, allow_nil: true
+
   # Assessments must have two surveys
   validates :representative_survey, :employee_survey, presence: true
 
@@ -45,7 +47,7 @@ class Assessment < ApplicationRecord
   def additional_information_complete?
     country_required = locations.none?
     !(
-      (country_required && country.blank?) || age_phase.blank? ||
+      (country_required && country.blank?) || gender_pay_gap.blank? || age_phase.blank? ||
       students_on_role.blank? || full_time_staff.blank? ||
       part_time_staff.blank? || cluster_is_using_gec.nil? ||
       existing_equalities_policy.nil? || focusing_on_whole_setting.blank?

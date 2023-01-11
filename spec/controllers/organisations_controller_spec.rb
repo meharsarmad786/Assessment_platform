@@ -15,6 +15,7 @@ RSpec.describe OrganisationsController do
         reason_for_signup: reason_for_signup
       },
       assessment: {
+        gender_pay_gap: 10
       }
     }
   end

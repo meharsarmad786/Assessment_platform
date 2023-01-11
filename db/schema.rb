@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2023_01_11_113905) do
+ActiveRecord::Schema.define(version: 2023_01_11_112334) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -163,6 +163,7 @@ ActiveRecord::Schema.define(version: 2023_01_11_113905) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.integer "num_of_respondents"
+    t.integer "gender_pay_gap"
     t.boolean "female_led"
     t.boolean "equal_leadership"
     t.boolean "equal_management"

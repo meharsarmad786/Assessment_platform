@@ -132,6 +132,7 @@ def complete_organisation_profile(organisation, assessment)
   )
 
   assessment.update(
+    gender_pay_gap: '2',
     equal_leadership: '1',
     equal_management: '1'
   )

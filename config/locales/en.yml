@@ -356,11 +356,13 @@ en:
         equal_management:
           school: This setting's management is gender equal (50/50 m/f) or roughly gender equal (60/40 m/f).
         existing_equalities_policy: Do you have an existing Equalities policy?
+        explainer_gender_pay_gap: Your gender pay gap is the percentage difference between the average hourly earnings of the males and females in your organisation.
         explainer_part_time_staff: Please answer 'whole school' or the key stages, year groups or classes you will be focussing on.
         explainer_students_on_role: This is either for your individual setting if you are signing up as one setting or for your cluster of educational settings.
         female_led: This organisation is female led i.e. it has female CEO(s) or female founder(s)
         focusing_on_whole_setting: Will you be focusing on a whole setting approach or not this year?
         full_time_staff: Number of full-time staff
+        gender_pay_gap: What is your gender pay gap?
         part_time_staff: Number of part-time staff
         students_on_role: Number of students on role?
         country: What country is the organisation in?

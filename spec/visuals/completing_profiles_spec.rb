@@ -1,6 +1,7 @@
 require 'rails_helper'
 
 RSpec.describe 'Completing profiles', :js, :visual, type: :feature do
+  let(:gender_pay_gap) { 0 }
   let(:reason_for_signup) { FFaker::Company.catch_phrase }
 
   context 'as a school admin' do
