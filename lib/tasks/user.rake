@@ -122,7 +122,6 @@ def complete_organisation_profile(organisation, assessment)
   assessment.transition_to! :self_assessment_launched
 
   organisation.update!(
-    urn: '1234',
     educational_setting_type: 'Primary',
     website: 'www.example.com',
     cluster_chain_or_mat: 'no',

@@ -117,7 +117,6 @@ RSpec.feature 'Adding representatives to an assessment', type: :feature, js: tru
     context 'launching the assessment' do
       before do
         organisation.update(
-          urn: '1234',
           educational_setting_type: 'Primary',
           website: 'www.example.com',
           cluster_chain_or_mat: 'yes',

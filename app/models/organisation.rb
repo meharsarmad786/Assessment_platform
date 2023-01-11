@@ -13,7 +13,7 @@ class Organisation < ApplicationRecord
   has_many :action_plan_items, dependent: :destroy
 
   validates :name, presence: true
-  validates :reason_for_signup, :educational_setting_type, :urn, :website, :cluster_chain_or_mat, :student_body_makeup, :reason_for_signup, :represented_organisation, presence: true, allow_nil: true
+  validates :reason_for_signup, :educational_setting_type, :website, :cluster_chain_or_mat, :student_body_makeup, :reason_for_signup, :represented_organisation, presence: true, allow_nil: true
   validates :owner_is_senior, inclusion: { in: [true, nil] }
 
   validates :permitted_domains, presence: true
@@ -63,8 +63,12 @@ class Organisation < ApplicationRecord
 
   def about_information_complete?
     [
-      urn, educational_setting_type, website, cluster_chain_or_mat,
-      student_body_makeup, reason_for_signup, represented_organisation
+      educational_setting_type,
+      website,
+      cluster_chain_or_mat,
+      student_body_makeup,
+      reason_for_signup,
+      represented_organisation
     ].all?(&:present?) && !!owner_is_senior
   end
 

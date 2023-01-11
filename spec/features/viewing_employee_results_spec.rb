@@ -149,7 +149,6 @@ RSpec.describe 'Viewing employee results', type: :feature do
       before do
         close_assessment!
         employee_answer.submission.assessment.organisation.update(
-          urn: '1234',
           educational_setting_type: EducationalSettingType.names.sample,
           website: FFaker::Internet.http_url,
           cluster_chain_or_mat: 'no',

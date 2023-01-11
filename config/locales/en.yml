@@ -52,9 +52,10 @@ en:
 
   activerecord:
     attributes:
+      location:
+        country_id: Selected demographics
       organisation:
         cluster_chain_or_mat: Cluster, chain of organisations or MAT
-        urn: URN
         owner_is_senior: "GEC Champion:"
       question:
         help: Help text
@@ -354,7 +355,7 @@ en:
           school: This setting's leadership is gender equal (50/50 m/f) or roughly gender equal (60/40 m/f).
         equal_management:
           school: This setting's management is gender equal (50/50 m/f) or roughly gender equal (60/40 m/f).
-        existing_equalities_policy: Do you have an existing Equalities policy?
+        existing_equalities_policy: Do you have an existing diversity and inclusion policy?
         explainer_gender_pay_gap: Your gender pay gap is the percentage difference between the average hourly earnings of the males and females in your organisation.
         explainer_part_time_staff: Please answer 'whole school' or the key stages, year groups or classes you will be focussing on.
         explainer_students_on_role: This is either for your individual setting if you are signing up as one setting or for your cluster of educational settings.
@@ -372,7 +373,6 @@ en:
         explainer_represented_organisation: An organisation is a Multi Academy Trust or umbrella organisation like a local authority or a cluster of schools.
         owner_is_senior: I am a senior-level, named representative with responsibility for the Global Equality Collective commitments (GEC Champion)
         student_body_makeup: Is your student body mixed or single-sex?
-        urn: What is your URN?
         reason_for_signup:
           school: Why has this educational organisation signed up to the GEC?
         website: What is your setting's website address?
