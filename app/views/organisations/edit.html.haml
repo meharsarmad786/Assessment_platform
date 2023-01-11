@@ -11,7 +11,7 @@
         -# Only render the country field if the assessment has no locations
         - unless @assessment.locations.any?
           = render 'form_field' do
-            = render 'form_field_label', form: organisation_form, field: :country
+            = render 'form_field_label', form: organisation_form, field: :country, label: t("activerecord.attributes.#{Location.model_name.i18n_key}.country_id")
             .dropdown-container
               = assessment_form.collection_select :country_id, Country.all, :id, :name, { selected: @assessment.country_id || '', disabled: '', prompt: 'Select demographics'}, { required: true, class: "bg-transparent h-full w-full py-2 px-1 md:px-4 text-left" }
 
