@@ -11,7 +11,6 @@ RSpec.describe 'Using the save button', type: :feature do
       # Get some stuff set up to save time
       assessment.organisation.update({
         name: FFaker::Company.name,
-        urn: '1234',
         educational_setting_type: 'Primary',
         website: 'www.example.com',
         cluster_chain_or_mat: 'no',

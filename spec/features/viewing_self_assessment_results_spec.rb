@@ -56,7 +56,6 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
         before do
           click_link 'Complete profile'
           select country.name
-          fill_in 'organisation_urn', with: '111111'
           select educational_setting_type, from: 'organisation_educational_setting_type'
           fill_in 'organisation_website', with: FFaker::Internet.http_url
           fill_in 'organisation_cluster_chain_or_mat', with: 'No'
@@ -152,7 +151,6 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
             before do
               answer.question.update(resource_one: resource_id)
               answer.submission.assessment.organisation.update(
-                urn: '1234',
                 educational_setting_type: EducationalSettingType.names.sample,
                 website: FFaker::Internet.http_url,
                 cluster_chain_or_mat: 'no',

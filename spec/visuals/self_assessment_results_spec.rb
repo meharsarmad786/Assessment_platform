@@ -47,10 +47,8 @@ RSpec.describe 'Self assessment results', :js, :visual, type: :feature do
 
     # Fill in company profile so we can get to results
     click_link 'Complete profile'
-    fill_in 'organisation[urn]', with: '1234'
     select country.name
 
-    fill_in 'organisation_urn', with: '111111'
     select educational_setting_type, from: 'organisation_educational_setting_type'
     fill_in 'organisation_website', with: FFaker::Internet.http_url
     fill_in 'organisation_cluster_chain_or_mat', with: 'No'
