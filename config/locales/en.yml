@@ -53,7 +53,7 @@ en:
   activerecord:
     attributes:
       location:
-        country_id: Selected demographics
+        country_id: Demographics
       organisation:
         cluster_chain_or_mat: Cluster, chain of organisations or MAT
         owner_is_senior: "GEC Champion:"
