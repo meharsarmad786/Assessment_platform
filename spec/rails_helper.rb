@@ -32,6 +32,8 @@ end
 # the port number will always be the same in percy
 Capybara.server_port = 3001
 
+Capybara.default_max_wait_time = 10
+
 class JavaScriptError < StandardError; end
 
 Dir[Rails.root.join('spec', 'support', '**', '*.rb')].sort.each { |f| require f }
