@@ -53,39 +53,4 @@ class StudentSurvey < Result
   def survey_type
     :student
   end
-
-  class << self
-    def student_demographics_v1
-      @student_demographics_v1 ||= {
-        sex: [
-          :boy, :girl, :intersex, :prefer_not_to_say, :not_listed, :none
-        ],
-        ethnic_group: [
-          :other_arab, :asian_or_asian_british, :black_african_caribbean_or_black_british, :indigenous, :mixed_other,
-          :white_any, :other_other, :prefer_not_to_say
-        ],
-        disability: [
-          :yes, :no, :prefer_not_to_say, :additional_needs, :both
-        ],
-        identifies_disability_as: [
-          :physical, :invisible, :chronic, :neurodivergence, :learning, :mental_health, :other, :prefer_not_to_say
-        ],
-        religion: [
-          :none, :muslim, :hindu, :buddhist, :christian, :jewish, :prefer_not_to_say, :other, :sikh
-        ],
-        age_group: [
-          :group_a, :group_b, :group_c, :group_d, :group_e, :group_f, :prefer_not_to_say, :group_g
-        ],
-        parental_status: [
-          :carer, :none, :prefer_not_to_say, :parent_or_guardian
-        ],
-        single_parent: [
-          :yes, :no, :prefer_not_to_say
-        ],
-        socio_economic_status: [
-          :never_lower, :currently_lower, :previously_lower, :prefer_not_to_say
-        ]
-      }.with_indifferent_access
-    end
-  end
 end
