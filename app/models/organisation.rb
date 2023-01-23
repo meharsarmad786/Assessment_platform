@@ -5,6 +5,7 @@ class Organisation < ApplicationRecord
 
   has_many :assessments, dependent: :destroy
   has_many :employees, dependent: :destroy
+  has_many :students, dependent: :destroy
   has_one :current_assessment,
     ->(organisation) { organisation.assessments.order(created_at: :desc) },
     class_name: 'Assessment'
