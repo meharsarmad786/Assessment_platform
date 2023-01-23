@@ -94,4 +94,17 @@ RSpec.describe OrganisationsController do
       end
     end
   end
+
+  context 'requesting student surveys for an organisation' do
+    context 'as a non-organisation owner' do
+      before do
+        sign_in user
+      end
+
+      it 'does not allow requesting student surveys' do
+        post :student_survey_request, params: { id: organisation.id }
+        expect(flash.alert).to include('You do not have permission to do that')
+      end
+    end
+  end
 end

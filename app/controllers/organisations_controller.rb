@@ -47,6 +47,10 @@ class OrganisationsController < ApplicationController
     redirect_to root_path and return
   end
 
+  def student_survey_request
+    SupportMailer.request_student_survey(@organisation.id).deliver_later
+  end
+
   private
 
   def find_organisation_and_assessment
