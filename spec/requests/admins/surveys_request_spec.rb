@@ -25,7 +25,7 @@ RSpec.describe 'Surveys', type: :request do
   describe 'POST #create' do
     context 'when given correct params' do
       it 'can create a new survey by save' do
-        post admins_surveys_path, :params => {
+        post admins_surveys_path, params: {
           survey: {
             name: 'My Survey',
             respondent_type: 'employee',
@@ -37,7 +37,7 @@ RSpec.describe 'Surveys', type: :request do
       end
 
       it 'can create a new survey by save' do
-        post admins_surveys_path, :params => {
+        post admins_surveys_path, params: {
           survey: {
             name: 'My Survey',
             respondent_type: 'employee',
@@ -50,7 +50,7 @@ RSpec.describe 'Surveys', type: :request do
       end
 
       it 'cannot publish a new survey by publish' do
-        post admins_surveys_path, :params => {
+        post admins_surveys_path, params: {
           survey: {
             name: 'My Survey',
             respondent_type: 'employee',
@@ -68,7 +68,6 @@ RSpec.describe 'Surveys', type: :request do
           survey: {
             name: '',
             respondent_type: 'employee',
-            demographics_version: 'v1'
           }
         }
         expect(response.body).to include('Name can&#39;t be blank')
@@ -80,19 +79,6 @@ RSpec.describe 'Surveys', type: :request do
             survey: {
               name: 'My Survey',
               respondent_type: 'wrong',
-              demographics_version: 'v1'
-            }
-          }
-        }.to raise_error(ArgumentError)
-      end
-
-      it 'fails to create new survey' do
-        expect {
-          post admins_surveys_path, params: {
-            survey: {
-              name: 'My Survey',
-              respondent_type: 'employee',
-              demographics_version: 'wrong'
             }
           }
         }.to raise_error(ArgumentError)
@@ -172,7 +158,7 @@ RSpec.describe 'Surveys', type: :request do
       get admins_survey_path(survey)
 
       expect(response.body).to include('Your survey currently has no sections.')
-      expect(response.body).to include('Education', 'Employee Assessment', 'Draft')
+      expect(response.body).to include('Education', 'Employee Survey', 'Draft')
       expect(response.body).to include('Add new section')
     end
   end
