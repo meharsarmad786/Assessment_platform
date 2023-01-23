@@ -4,7 +4,7 @@
 #   - student survey results
 
 # Models that inherit from Result must define a survey_type method
-# Gotcha: survey_type needs to match the values of our respondent_type enum
+# Gotcha: survey_type needs to match one of the values of our respondent_type enum
 #         See is_completed? in Submission.rb.
 class Result < ApplicationRecord
   self.abstract_class = true

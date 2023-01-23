@@ -3,10 +3,11 @@ class Section < ApplicationRecord
   has_many :questions, dependent: :destroy
   has_many :answers, through: :questions
 
-  # Title is displayed for admins and in the dashboard & results but not to respondents
+  # Title is displayed for in the dashboard & results
   validates :title, presence: true
-  # Lead is what is displayed to the respondent
+  # Lead is displayed to the respondent
   validates :lead, presence: true
+
   validates :number, presence: true, numericality: { only_integer: true }
   validates_uniqueness_of :number, scope: :survey
   validates :duration, presence: true, numericality: true, allow_nil: true

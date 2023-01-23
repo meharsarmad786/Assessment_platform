@@ -50,8 +50,6 @@ class StudentSurvey < Result
   # questions as important.
   FILTERABLE_DEMOGRAPHICS = ALL_DEMOGRAPHICS - [:identifies_disability_as]
 
-  # Gotcha: survey_type needs to match the values of our respondent_type enum
-  #         See is_completed? in Submission.rb.
   def survey_type
     :student
   end
