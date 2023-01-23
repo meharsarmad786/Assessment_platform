@@ -11,6 +11,15 @@
         = render 'application/header_link', text: 'Staff Results', path: assessment_employee_results_path(current_user.organisation.most_recent_employee_assessment), args: nil
       - if @show_self_assessment_results_link
         = render 'application/header_link', text: 'Self Assessment Results', path: assessment_self_assessment_results_path(current_user.organisation.most_recent_self_assessment), args: nil
+
+      = link_to '#', class: 'flex flex-col justify-center mt-[-2px]', data: { confirm: "Would you like someone to contact you to get access to the student assessment module?" } do
+        .flex.flex-col.text-center
+          = inline_svg_tag("icons/lock-solid.svg", class: "h-4")
+          %div
+            Student Results
+          .text-xs
+            New! Click to find out more
+
       - if @show_action_plan_link
         = render 'application/header_link', text: 'Action Plan', path: action_plan_path, args: nil
       - if @show_training_hub_link
