@@ -16,7 +16,7 @@ class Admins::SurveysController < Admins::BaseController
     # Default the demographic version to v2 for employees
     # Other respondent types don't need a demographics_version.
     #
-    # TODO: remove the demographics_version column if it's always v2 now
+    # TODO: remove the demographics_version column when it's safe to do & if it's always going to be v2
     demographics_version = survey_params[:respondent_type] == 'employee' ? 'v2' : nil
 
     @survey = Survey.new(survey_params.merge(demographics_version: demographics_version))
