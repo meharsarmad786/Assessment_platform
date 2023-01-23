@@ -14,13 +14,13 @@ RSpec.describe 'Admin', type: :feature do
     expect(page).to have_content('New Survey:')
     expect(page).to_not have_button('Publish')
     fill_in('survey_name', with: 'New Survey')
-    select('Employee Assessment', from: 'survey_respondent_type')
-    select('V1', from: 'survey_demographics_version')
+    select('Employee Survey', from: 'survey_respondent_type')
 
     click_on('Save')
 
     expect(page.current_path).to eq(admins_survey_path(Survey.last))
     expect(Survey.last.draft?).to eq true
+    expect(Survey.last.demographics_version).to eq 'v2'
   end
 
   context 'with a section' do
