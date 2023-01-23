@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2023_01_23_100629) do
+ActiveRecord::Schema.define(version: 2023_01_23_102227) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -342,6 +342,13 @@ ActiveRecord::Schema.define(version: 2023_01_23_100629) do
     t.index ["employee_id"], name: "index_staff_surveys_on_employee_id"
   end
 
+  create_table "students", force: :cascade do |t|
+    t.bigint "organisation_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["organisation_id"], name: "index_students_on_organisation_id"
+  end
+
   create_table "submissions", force: :cascade do |t|
     t.datetime "submitted_at"
     t.integer "result_id"
@@ -435,6 +442,7 @@ ActiveRecord::Schema.define(version: 2023_01_23_100629) do
   add_foreign_key "sections", "surveys"
   add_foreign_key "self_assessments", "users"
   add_foreign_key "staff_surveys", "employees"
+  add_foreign_key "students", "organisations"
   add_foreign_key "submissions", "departments"
   add_foreign_key "submissions", "locations"
   add_foreign_key "users", "organisations", column: "viewable_organisation_id"
