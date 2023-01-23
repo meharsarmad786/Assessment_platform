@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2023_01_23_102227) do
+ActiveRecord::Schema.define(version: 2023_01_23_115626) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -342,6 +342,22 @@ ActiveRecord::Schema.define(version: 2023_01_23_102227) do
     t.index ["employee_id"], name: "index_staff_surveys_on_employee_id"
   end
 
+  create_table "student_surveys", force: :cascade do |t|
+    t.bigint "student_id", null: false
+    t.integer "sex"
+    t.integer "ethnic_group"
+    t.integer "disability"
+    t.integer "identifies_disability_as"
+    t.integer "religion"
+    t.integer "age_group"
+    t.integer "parental_status"
+    t.integer "single_parent"
+    t.integer "socio_economic_status"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["student_id"], name: "index_student_surveys_on_student_id"
+  end
+
   create_table "students", force: :cascade do |t|
     t.bigint "organisation_id", null: false
     t.datetime "created_at", precision: 6, null: false
@@ -442,6 +458,7 @@ ActiveRecord::Schema.define(version: 2023_01_23_102227) do
   add_foreign_key "sections", "surveys"
   add_foreign_key "self_assessments", "users"
   add_foreign_key "staff_surveys", "employees"
+  add_foreign_key "student_surveys", "students"
   add_foreign_key "students", "organisations"
   add_foreign_key "submissions", "departments"
   add_foreign_key "submissions", "locations"
