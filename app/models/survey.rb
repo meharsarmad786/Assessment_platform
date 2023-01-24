@@ -15,4 +15,10 @@ class Survey < ApplicationRecord
   validates :name, :respondent_type, presence: true
   validates :demographics_version, presence: true,
     if: proc { |s| s.employee? }
+
+  def activate!
+    active_survey ||= build_active_survey
+    active_survey.respondent_type = respondent_type
+    active_survey.save
+  end
 end
