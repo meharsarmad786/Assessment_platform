@@ -95,6 +95,7 @@ RSpec.describe OrganisationsController do
     end
   end
 
+  # POST '/organisations/:id/student_survey_request'
   context 'requesting student surveys for an organisation' do
     context 'as a non-organisation owner' do
       before do
@@ -104,6 +105,29 @@ RSpec.describe OrganisationsController do
       it 'does not allow requesting student surveys' do
         post :student_survey_request, params: { id: organisation.id }
         expect(flash.alert).to include('You do not have permission to do that')
+      end
+    end
+
+    context 'as an organisation owner' do
+      before do
+        organisation.update(owner: user)
+        sign_in user
+      end
+
+      context 'allows requesting student surveys' do
+        it 'shows a confirmation message' do
+          message = 'Thanks for registering your interest in student surveys. One of our team will be in touch soon!'
+          post :student_survey_request, params: { id: organisation.id }
+          expect(flash.notice).to eq(message)
+        end
+
+        it 'sends an email' do
+          expect do
+            perform_enqueued_jobs do
+              post :student_survey_request, params: { id: organisation.id }
+            end
+          end.to change { ActionMailer::Base.deliveries.size }.by(1)
+        end
       end
     end
   end
