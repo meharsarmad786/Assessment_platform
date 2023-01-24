@@ -20,7 +20,7 @@ RSpec.describe Survey, type: :model do
   end
 
   context 'a staff survey' do
-    let(:survey) { build :survey, :staff }
+    let(:survey) { build :survey, :employee }
 
     it 'is valid' do
       expect(survey).to be_valid

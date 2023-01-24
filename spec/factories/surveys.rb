@@ -9,7 +9,7 @@ FactoryBot.define do
       demographics_version { nil }
     end
 
-    trait :staff do
+    trait :employee do
       respondent_type { :employee }
     end
 
