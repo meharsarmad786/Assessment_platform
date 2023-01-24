@@ -15,7 +15,7 @@
       - if current_user
         = link_to student_survey_request_organisation_path(current_user.organisation), method: :post, class: 'flex flex-col justify-center mt-[-2px] test-student-surveys', data: { confirm: "Would you like someone to contact you to get access to the student assessment module?" } do
           .flex.flex-col.text-center
-            = inline_svg_tag("icons/lock-solid.svg", class: "h-4")
+            = inline_svg_tag("icons/lock-black.svg", class: "h-4 m-auto")
             %div
               Student Results
             .text-xs
