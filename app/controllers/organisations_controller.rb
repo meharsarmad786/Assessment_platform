@@ -48,6 +48,8 @@ class OrganisationsController < ApplicationController
   end
 
   def student_survey_request
+    return if @organisation.student_surveys_enabled_at
+
     SupportMailer.request_student_survey(@organisation.id).deliver_later
     flash[:notice] = 'Thanks for registering your interest in student surveys. One of our team will be in touch soon!'
     redirect_to root_path and return
