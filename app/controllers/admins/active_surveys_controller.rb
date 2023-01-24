@@ -15,13 +15,15 @@ class Admins::ActiveSurveysController < Admins::BaseController
   end
 
   # PATCH/PUT /admins/active_surveys/update_all
-  # Update all 2 active surveys.
+  # Update all active surveys.
   def update_all
-    active_surveys = [@active_representative, @active_employee, @active_student]
-    @active_representative.survey_id = active_survey_params[:active_education_representative]
-    @active_employee.survey_id = active_survey_params[:active_education_employee]
-    @active_student.survey_id = active_survey_params[:active_education_student]
+    # set the selected survey from params as the active survey for the correct types
+    @active_representative.survey_id = active_survey_params[:active_representative]
+    @active_employee.survey_id = active_survey_params[:active_employee]
+    @active_student.survey_id = active_survey_params[:active_student]
 
+    # validate and save all
+    active_surveys = [@active_representative, @active_employee, @active_student]
     if active_surveys.any?(&:invalid?)
       flash[:alert] = 'Oops, something went wrong. Please try again'
     else
@@ -44,9 +46,9 @@ class Admins::ActiveSurveysController < Admins::BaseController
   # Only allow a list of trusted parameters through.
   def active_survey_params
     params.permit(
-      :active_education_representative,
-      :active_education_employee,
-      :active_education_student
+      :active_representative,
+      :active_employee,
+      :active_student
     )
   end
 end
