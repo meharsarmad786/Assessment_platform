@@ -22,7 +22,6 @@
   -# Organisation has finished employee assessments
   -# Link enabled and can be active in navigation
   -# TODO: Add link path when we have Student Results page
-  -# example: nic+1240@thegec.org
 - elsif current_user.organisation.current_assessment.current_state == 'employee_assessment_processed'
   .lg:hidden
     = render 'mobile_link', text: 'Student Results', path: "#"
@@ -34,7 +33,6 @@
   -# Organisation has not finished their employee assessments
   -# Link displayed in grey and disabled
   -# TODO: Add link path when we have Student Results page
-  -# example: nic+1125@thegec.org
 - else
   .lg:hidden.py-5.block.text-grey-2.tracking-tighter{ class: 'text-[22px]'}
     = link_to_if false, 'Student Results'
