@@ -1,7 +1,8 @@
 -# Organisation has not enabled student surveys
-- if !current_user.organisation.student_surveys_enabled_at
+-# This link is only for organisation owners
+- if !current_user.organisation.student_surveys_enabled_at && current_user.type == :owner
   .lg:hidden
-    = link_to student_survey_request_organisation_path(current_user.organisation), method: :post, class: 'text-[22px] text-grey-3 tracking-tighter', data: { confirm: "Would you like someone to contact you to get access to the student assessment module?" } do
+    = link_to student_survey_request_organisation_path(current_user.organisation), method: :post, class: 'text-[22px] text-grey-3 tracking-tighter test-student-surveys', data: { confirm: "Would you like someone to contact you to get access to the student assessment module?" } do
       .flex.flex-col
         %div
           = inline_svg_tag("icons/lock-white.svg", class: "h-4 w-4 rounded-md text-center inline")
@@ -32,6 +33,7 @@
   -# Organisation has enabled their student surveys
   -# Organisation has not finished their employee assessments
   -# Link displayed in grey and disabled
+  -# (link_to_if helper can disable a link instead given the condition does not pass)
   -# TODO: Add link path when we have Student Results page
 - else
   .lg:hidden.py-5.block.text-grey-2.tracking-tighter{ class: 'text-[22px]'}
