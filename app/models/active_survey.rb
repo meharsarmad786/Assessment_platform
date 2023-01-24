@@ -1,6 +1,6 @@
 # Surveys can be marked as 'Active' when they are no longer draft.
 # Active surveys are the ones currently in use and should not be edited unless for typos.
-# There should only be one active survey per respondent_type
+# There should only be one active survey per respondent_type.
 class ActiveSurvey < ApplicationRecord
   belongs_to :survey
 

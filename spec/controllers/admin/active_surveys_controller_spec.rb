@@ -39,6 +39,19 @@ RSpec.describe Admins::ActiveSurveysController do
         }
         expect(flash.now[:alert]).to include('Oops, something went wrong. Please try again')
       end
+
+      it 'cannot set a survey to the wrong respondent type' do
+        expect {
+          patch :update_all, params: {
+            active_representative: employee_survey.id,
+            active_employee: student_survey.id,
+            active_student: representative_survey.id,
+          }
+        }.to_not change {
+          ActiveSurvey.count
+        }
+        expect(flash.now[:alert]).to include('Oops, something went wrong. Please try again')
+      end
     end
 
     context 'with active surveys already set' do
