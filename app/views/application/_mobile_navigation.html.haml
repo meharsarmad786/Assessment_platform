@@ -15,13 +15,7 @@
       = render 'application/mobile_link', text: 'Self Assessment', path: assessment_self_assessment_results_path(current_user.organisation.most_recent_self_assessment)
 
     - if current_user
-      = link_to student_survey_request_organisation_path(current_user.organisation), method: :post, class: 'text-[22px] text-grey-3 tracking-tighter', data: { confirm: "Would you like someone to contact you to get access to the student assessment module?" } do
-        .flex.flex-col
-          %div
-            = inline_svg_tag("icons/lock-white.svg", class: "h-4 w-4 rounded-md text-center inline")
-            Student Results
-          .text-xs
-            New! Click to find out more
+      = render 'application/student_results_link'
 
     - if @show_action_plan_link
       = render 'application/mobile_link', text: 'Action Plan', path: action_plan_path

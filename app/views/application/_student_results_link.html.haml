@@ -1,0 +1,38 @@
+-# If organisation has not enabled their student surveys
+- if !current_user.organisation.student_surveys_enabled_at
+  -# - pp 'I AM HERE'
+  .md:hidden
+    = link_to student_survey_request_organisation_path(current_user.organisation), method: :post, class: 'text-[22px] text-grey-3 tracking-tighter', data: { confirm: "Would you like someone to contact you to get access to the student assessment module?" } do
+      .flex.flex-col
+        %div
+          = inline_svg_tag("icons/lock-white.svg", class: "h-4 w-4 rounded-md text-center inline")
+          Student Results
+        .text-xs
+          New! Click to find out more
+
+  .hidden.md:flex
+    = link_to student_survey_request_organisation_path(current_user.organisation), method: :post, class: 'flex flex-col justify-center mt-[-2px] test-student-surveys', data: { confirm: "Would you like someone to contact you to get access to the student assessment module?" } do
+      .flex.flex-col.text-center
+        = inline_svg_tag("icons/lock-black.svg", class: "h-4 m-auto")
+        %div
+          Student Results
+        .text-xs
+          New! Click to find out more
+
+  -# Organisation has enabled their student surveys
+  -# Organisation has finished their employee assessments
+  -# example: nic+1240@thegec.org
+- elsif current_user.organisation.current_assessment.current_state == 'employee_assessment_processed'
+  .md:hidden
+    = render 'mobile_link', text: 'Student Results', path: "/"
+
+  .hidden.md:flex
+    = render 'header_link', text: 'Student Results', path: "/", args: nil
+
+  -# example: nic+1125@thegec.org
+- else
+  .md:hidden.py-5.block.text-grey-2.tracking-tighter{ class: 'text-[22px]'}
+    = link_to 'Student Results', "#"
+
+  .hidden.md:flex.flex-col.justify-center.border-t-4.text-grey-2{class: current_page?('#') ? "border-black" : 'border-transparent'}
+    = link_to 'Student Results', "#"

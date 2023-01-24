@@ -13,13 +13,7 @@
         = render 'application/header_link', text: 'Self Assessment Results', path: assessment_self_assessment_results_path(current_user.organisation.most_recent_self_assessment), args: nil
 
       - if current_user
-        = link_to student_survey_request_organisation_path(current_user.organisation), method: :post, class: 'flex flex-col justify-center mt-[-2px] test-student-surveys', data: { confirm: "Would you like someone to contact you to get access to the student assessment module?" } do
-          .flex.flex-col.text-center
-            = inline_svg_tag("icons/lock-black.svg", class: "h-4 m-auto")
-            %div
-              Student Results
-            .text-xs
-              New! Click to find out more
+        = render 'application/student_results_link'
 
       - if @show_action_plan_link
         = render 'application/header_link', text: 'Action Plan', path: action_plan_path, args: nil
