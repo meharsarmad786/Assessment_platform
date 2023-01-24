@@ -67,7 +67,7 @@ class RegistrationsController < Devise::RegistrationsController
 
       @organisation.save!
 
-      # Get the current two active surveys.
+      # Get the current active surveys for Staff and Reps.
       active_employee_survey = ActiveSurvey.find_by(respondent_type: :employee)
       active_representative_survey = ActiveSurvey.find_by(respondent_type: :representative)
 
