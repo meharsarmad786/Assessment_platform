@@ -12,7 +12,7 @@ class Survey < ApplicationRecord
 
   validates :name, :respondent_type, presence: true
   validates :demographics_version, presence: true,
-    if: Proc.new { |s| s.employee? }
+    if: proc { |s| s.employee? }
 
   def activate!
     active_survey ||= build_active_survey
