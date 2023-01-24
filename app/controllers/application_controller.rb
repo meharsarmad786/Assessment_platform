@@ -2,7 +2,6 @@ class ApplicationController < ActionController::Base
   include Devise::Controllers::Rememberable
   before_action :authenticate_with_balrog! if ENV['BALROG']
   before_action :authenticate_with_otp!
-  before_action :find_organisation!
   before_action :decide_available_navbar_items
   protect_from_forgery prepend: true
 
@@ -31,17 +30,20 @@ class ApplicationController < ActionController::Base
 
     # There are some weird edge cases where a user might have no
     # organisation, particularly some of our tests.
-    return unless @organisation
+
+    organisation = current_user.organisation
+
+    return unless organisation
 
     # Can only see training hub once current assessment has been paid for
-    @show_training_hub_link = if @organisation.current_assessment&.in_state?('unpaid')
+    @show_training_hub_link = if organisation.current_assessment&.in_state?('unpaid')
       false
     else
       true
     end
 
     # If org has at least one completed assessment, everything is visible.
-    if @organisation.assessments.in_state('employee_assessment_processed').any?
+    if organisation.assessments.in_state('employee_assessment_processed').any?
       @show_employee_results_link = true
       @show_self_assessment_results_link = true
       @show_action_plan_link = true
@@ -50,7 +52,7 @@ class ApplicationController < ActionController::Base
 
     # If org has at least one completed assessment with a self-assessment,
     # that's visible
-    if @organisation.assessments.in_state('self_assessment_closed', 'employee_assessment_launched', 'employee_assessment_closed').any?
+    if organisation.assessments.in_state('self_assessment_closed', 'employee_assessment_launched', 'employee_assessment_closed').any?
       @show_self_assessment_results_link = true
     end
   end
@@ -106,9 +108,5 @@ class ApplicationController < ActionController::Base
 
   def ensure_assessment_is_paid!
     redirect_to root_path if @assessment.in_state? :unpaid
-  end
-
-  def find_organisation!
-    @organisation = current_user.organisation
   end
 end
