@@ -134,7 +134,16 @@ def complete_organisation_profile(organisation, assessment)
   assessment.update(
     gender_pay_gap: '2',
     equal_leadership: '1',
-    equal_management: '1'
+    equal_management: '1',
+    female_led: '1',
+    num_of_schools: '2',
+    age_phase: 'x',
+    students_on_role: '200',
+    full_time_staff: '10',
+    part_time_staff: '4',
+    focusing_on_whole_setting: 'x',
+    cluster_is_using_gec: '0',
+    existing_equalities_policy: '0'
   )
 
   puts "\nOrganisation profile updated."
