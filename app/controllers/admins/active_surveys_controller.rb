@@ -23,27 +23,26 @@ class Admins::ActiveSurveysController < Admins::BaseController
     if active_surveys.any?(&:invalid?)
       flash[:alert] = 'Oops, something went wrong. Please try again'
     else
-      active_surveys.each { |active_survey| active_survey.save }
+      active_surveys.each(&:save)
       flash[:notice] = 'Updated active surveys'
     end
 
-    return redirect_to admins_active_surveys_path
+    redirect_to admins_active_surveys_path
   end
 
   private
 
-    # Find the 2 active surveys or initialize them.
-    def set_active_surveys
-      active_surveys = ActiveSurvey.all
-      @active_representative = ActiveSurvey.find_or_initialize_by(respondent_type: :representative)
-      @active_employee = ActiveSurvey.find_or_initialize_by(respondent_type: :employee)
-    end
+  # Find or initialize the active surveys.
+  def set_active_surveys
+    @active_representative = ActiveSurvey.find_or_initialize_by(respondent_type: :representative)
+    @active_employee = ActiveSurvey.find_or_initialize_by(respondent_type: :employee)
+  end
 
-    # Only allow a list of trusted parameters through.
-    def active_survey_params
-      params.permit(
-        :active_education_representative,
-        :active_education_employee,
-      )
-    end
+  # Only allow a list of trusted parameters through.
+  def active_survey_params
+    params.permit(
+      :active_education_representative,
+      :active_education_employee,
+    )
+  end
 end
