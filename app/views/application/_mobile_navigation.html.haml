@@ -14,7 +14,7 @@
     - if @show_self_assessment_results_link
       = render 'application/mobile_link', text: 'Self Assessment', path: assessment_self_assessment_results_path(current_user.organisation.most_recent_self_assessment)
 
-    = link_to '#', class: 'text-[22px] text-grey-3 tracking-tighter', data: { confirm: "Would you like someone to contact you to get access to the student assessment module?" } do
+    = link_to student_survey_request_organisation_path(current_user.organisation), method: :post, class: 'text-[22px] text-grey-3 tracking-tighter', data: { confirm: "Would you like someone to contact you to get access to the student assessment module?" } do
       .flex.flex-col
         = inline_svg_tag("icons/lock-solid.svg", class: "h-4 w-4 rounded-md bg-white text-center")
         %div
