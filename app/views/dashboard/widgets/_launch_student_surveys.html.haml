@@ -1,7 +1,7 @@
 - if @assessment.student_surveys_enabled?
   - if @assessment.student_surveys_launched?
     %div
-      - if @percentage_submitted > 0
+      - if @percentage_submitted && @percentage_submitted > 0
         = render 'dashboard/widgets/student_surveys/engagement_thermometer',
           engagement_as_percent: @percentage_submitted,
           launch_date: @launch_date,
