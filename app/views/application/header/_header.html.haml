@@ -6,19 +6,19 @@
     -# Desktop centre links
     .hidden.lg:flex.gap-8.font-semibold.antialiased.items-stretch
       - if @show_dashboard_link
-        = render 'application/header_link', text: 'Dashboard', path: "/", args: nil
+        = render 'application/header/links/header', text: 'Dashboard', path: "/", args: nil
       - if @show_employee_results_link
-        = render 'application/header_link', text: 'Staff Results', path: assessment_employee_results_path(current_user.organisation.most_recent_employee_assessment), args: nil
+        = render 'application/header/links/header', text: 'Staff Results', path: assessment_employee_results_path(current_user.organisation.most_recent_employee_assessment), args: nil
       - if @show_self_assessment_results_link
-        = render 'application/header_link', text: 'Self Assessment Results', path: assessment_self_assessment_results_path(current_user.organisation.most_recent_self_assessment), args: nil
+        = render 'application/header/links/header', text: 'Self Assessment Results', path: assessment_self_assessment_results_path(current_user.organisation.most_recent_self_assessment), args: nil
 
       - if current_user
-        = render 'application/student_results_link'
+        = render 'application/header/links/student_results'
 
       - if @show_action_plan_link
-        = render 'application/header_link', text: 'Action Plan', path: action_plan_path, args: nil
+        = render 'application/header/links/header', text: 'Action Plan', path: action_plan_path, args: nil
       - if @show_training_hub_link
-        = render 'application/header_link', text: 'GEC Library', path: resources_path, args: ({target: '_blank'})
+        = render 'application/header/links/header', text: 'GEC Library', path: resources_path, args: ({target: '_blank'})
 
     -# Desktop RHS icons
     .hidden.lg:flex.gap-6.my-5.items-center
