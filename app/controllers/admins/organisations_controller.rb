@@ -41,7 +41,10 @@ class Admins::OrganisationsController < Admins::BaseController
     # if the owner is being updated then make the original owner a permitted viewer before updating the owner.
     ActiveRecord::Base.transaction do
       original_owner.update!(viewable_organisation_id: @organisation.id)
-      @organisation.update!(owner: new_owner)
+      @organisation.update!(
+        owner: new_owner,
+        student_surveys_enabled_at: student_surveys_enabled_at
+      )
 
       # if the new owner hasn't accepted to be the representative,
       # we want to confirm their email and resend a password reset intructions email.
@@ -62,7 +65,13 @@ class Admins::OrganisationsController < Admins::BaseController
     @organisation = Organisation.find(params[:id])
   end
 
+  def student_surveys_enabled_at
+    if organisation_params[:student_surveys_enabled] == '1'
+      Time.now
+    end
+  end
+
   def organisation_params
-    params.require(:organisation).permit(:owner_id)
+    params.require(:organisation).permit(:owner_id, :student_surveys_enabled)
   end
 end
