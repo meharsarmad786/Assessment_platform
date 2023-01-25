@@ -38,6 +38,10 @@ class Organisation < ApplicationRecord
     current_assessment&.departments || Department.none
   end
 
+  def mat?
+    school_type == 'multi_academy_trust'
+  end
+
   def most_recent_employee_assessment
     assessments
       .in_state('employee_assessment_processed')

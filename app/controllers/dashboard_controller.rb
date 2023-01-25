@@ -43,6 +43,10 @@ class DashboardController < ApplicationController
         load_employee_assessment_sections!
         load_employee_assessment_results!
 
+        if @organisation.student_surveys_enabled_at
+          load_student_surveys!
+        end
+
         render 'dashboard/representatives/employee_assessment_processed'
         return
       end
@@ -118,7 +122,8 @@ class DashboardController < ApplicationController
       @resources = []
     end
 
-    # Handle the various states of assessment progress
+    # Handle showing the widgets based on the state of the assessment
+    # Widgets defined below.
     if respond_to?(@assessment.current_state, true)
       send(@assessment.current_state)
     end
@@ -161,7 +166,7 @@ class DashboardController < ApplicationController
     load_self_assessment_results!
     load_employee_assessment_sections!
 
-    @percentage_employees_submitted = @assessment.staff_surveys.submitted.count / @assessment.num_of_respondents.to_f
+    @percentage_submitted = @assessment.staff_surveys.submitted.count / @assessment.num_of_respondents.to_f
 
     @launch_date = @assessment.last_transition.created_at
     @new_magic_link_url = new_magic_link_url(current_user.owner_of)
@@ -185,12 +190,23 @@ class DashboardController < ApplicationController
     load_employee_assessment_sections!
     load_employee_assessment_results!
 
+    if @organisation.student_surveys_enabled_at
+      load_student_surveys!
+    end
+
     render 'dashboard/owners/employee_assessment_processed'
   end
 
+  def load_student_surveys!
+    # TODO: percentage_submitted
+    @percentage_submitted = 1
+    @launch_date = @organisation.student_surveys_enabled_at
+    # TODO: location as a param
+    @new_magic_link_url = new_magic_link_url(@organisation)
+  end
+
   def load_employee_assessment_sections!
-    # scope sections to the assessment survey and organisation type
-    # will remove line 201once we renove org type from surveys
+    # scope sections to the assessment survey
     if @assessment.present?
       @employee_assessments_sections = Section.employee.joins(:survey)
         .where(survey: { id: @assessment.employee_survey })

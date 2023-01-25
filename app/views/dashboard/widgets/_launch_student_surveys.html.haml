@@ -1,0 +1,9 @@
+%div
+  - if @percentage_submitted > 0
+    = render 'dashboard/widgets/student_surveys/engagement_thermometer',
+      engagement_as_percent: @percentage_submitted,
+      launch_date: @launch_date,
+      magic_link_url: @new_magic_link_url
+  - else
+    = render 'dashboard/widgets/student_surveys/engagement_thermometer_sample',
+      magic_link_url: @new_magic_link_url

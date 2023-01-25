@@ -1,0 +1,26 @@
+= render 'dashboard/utility/card_container', classes: 'yellow' do
+  .flex
+    .mr-5
+      %h2.title.text-3xl.lg:text-5xl.text-purple-dark Great!
+      %p.text-xl.lg:text-2xl.mb-5.font-bold.leading-tight
+        You have launched your Student Surveys
+      .text-black.lg:mb-2.lg:mb-4
+        Once your students
+        have started their surveys you will see the engagement statistics
+        here on your dashboard.
+
+      .md:hidden.lg:block.mt-3
+        .font-bold.text-black
+          Share this link with your students
+        .mt-2
+          = render 'dashboard/utility/copyable_magic_link', url: magic_link_url
+
+    .rounded-full.shadow-inner.ml-5.md:ml-0
+      .rounded-full.bg-black.bg-opacity-5.h-full.w-full.flex
+        .rounded-full.h-16.w-16.bg-white.self-end
+
+  .hidden.md:block.lg:hidden
+    .font-bold.text-black.mt-2.md:mt-4
+      Share this link with your students
+    .mt-2
+      = render 'dashboard/utility/copyable_magic_link', url: magic_link_url
