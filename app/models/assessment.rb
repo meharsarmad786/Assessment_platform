@@ -35,6 +35,11 @@ class Assessment < ApplicationRecord
   # Assessments must have two surveys
   validates :representative_survey, :employee_survey, presence: true
 
+  validates :student_survey_state, inclusion: {
+    in: %w(launched closed),
+    allow_blank: true
+  }
+
   scope :completed, -> {
     joins(:assessment_transitions)
       .where(assessment_transitions: { to_state: 'employee_assessment_processed' })
@@ -52,6 +57,15 @@ class Assessment < ApplicationRecord
       part_time_staff.blank? || cluster_is_using_gec.nil? ||
       existing_equalities_policy.nil? || focusing_on_whole_setting.blank?
     )
+  end
+
+  # Is this student survey able to launch?
+  def student_surveys_enabled?
+    organisation.student_surveys_enabled_at.present? && current_state == 'employee_assessment_processed'
+  end
+
+  def student_surveys_launched?
+    student_surveys_enabled?
   end
 
   # Check whether all the self-assessments have been submitted for this
