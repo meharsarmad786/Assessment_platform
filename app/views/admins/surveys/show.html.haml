@@ -31,10 +31,10 @@
 
       - if @survey.draft?
         .text-right
-          - if @survey.representative?
-            = link_to t('.new_progress_question'), new_admins_section_progress_question_path(section), class: 'button green'
           = link_to t('.new_tick_question'), new_admins_section_tick_question_path(section), class: 'button green'
-          - if @survey.employee? || @survey.student?
+          - if @survey.progress_questions_enabled?
+            = link_to t('.new_progress_question'), new_admins_section_progress_question_path(section), class: 'button green'
+          - if @survey.likert_questions_enabled?
             = link_to t('.new_likert_question'), new_admins_section_likert_question_path(section), class: 'button green'
 
   - if @sections.empty?
