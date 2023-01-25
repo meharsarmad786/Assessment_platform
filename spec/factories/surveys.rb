@@ -15,6 +15,7 @@ FactoryBot.define do
 
     trait :student do
       respondent_type { :student }
+      demographics_version { nil }
     end
 
     trait :published do
