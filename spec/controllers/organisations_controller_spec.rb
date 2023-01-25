@@ -122,12 +122,24 @@ RSpec.describe OrganisationsController do
             expect(flash.notice).to eq(message)
           end
 
-          it 'sends an email' do
+          it 'sends a correct email' do
+            expect(organisation.student_surveys_enabled_at).to eq(nil)
+
             expect do
               perform_enqueued_jobs do
                 post :student_survey_request, params: { id: organisation.id }
               end
             end.to change { ActionMailer::Base.deliveries.size }.by(1)
+
+            email = ActionMailer::Base.deliveries.last
+            # check the recipient
+            # Unless the app is running in Production, this email is sent to dev@pixielabs.io
+            expect(email.to).to include('dev@pixielabs.io')
+            # check the subject
+            expect(email.subject).to eq("#{organisation.name} is interested in purchasing student surveys")
+            # check the body
+            expect(email.body.to_s).to include("#{organisation.name} is interested in purchasing student surveys to add to their existing staff survey description")
+            expect(email.body.to_s).to include("Please reach out to #{organisation.owner.email} for more information")
           end
         end
 
