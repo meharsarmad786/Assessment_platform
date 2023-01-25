@@ -5,15 +5,15 @@
     = link_to student_survey_request_organisation_path(current_user.organisation), method: :post, class: 'text-[22px] text-grey-3 tracking-tighter test-student-surveys', data: { confirm: "Would you like someone to contact you to get access to the student assessment module?" } do
       .flex.flex-col
         %div
-          = inline_svg_tag("icons/lock-white.svg", class: "h-4 w-4 rounded-md text-center inline")
+          = inline_svg_tag("icons/lock-chameleon.svg", class: "h-4 w-4 rounded-md text-center inline grey-2")
           Student Results
         .text-xs
           New! Click to find out more
 
   .hidden.lg:flex
-    = link_to student_survey_request_organisation_path(current_user.organisation), method: :post, class: 'flex flex-col justify-center mt-[-2px] test-student-surveys', data: { confirm: "Would you like someone to contact you to get access to the student assessment module?" } do
+    = link_to student_survey_request_organisation_path(current_user.organisation), method: :post, class: 'flex flex-col justify-center mt-[-2px] text-grey-2 test-student-surveys', data: { confirm: "Would you like someone to contact you to get access to the student assessment module?" } do
       .flex.flex-col.text-center
-        = inline_svg_tag("icons/lock-black.svg", class: "h-4 m-auto")
+        = inline_svg_tag("icons/lock-chameleon.svg", class: "h-4 m-auto")
         %div
           Student Results
         .text-xs
