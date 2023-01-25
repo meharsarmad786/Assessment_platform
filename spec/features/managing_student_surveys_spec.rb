@@ -15,7 +15,7 @@ RSpec.describe 'Managing student surveys', type: :feature, js: true do
       resize_to 1920, 1200 do
         visit '/'
 
-        expect(page).to_not have_css('a', class: 'test-student-surveys')
+        expect(page).to_not have_link('Student Surveys')
       end
     end
   end
