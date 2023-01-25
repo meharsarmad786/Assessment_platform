@@ -9,18 +9,34 @@
         have started their surveys you will see the engagement statistics
         here on your dashboard.
 
-      .md:hidden.lg:block.mt-3
-        .font-bold.text-black
-          Share this link with your students
-        .mt-2
-          = render 'dashboard/utility/copyable_magic_link', url: magic_link_url
+      -# On Desktop
+      -# Multi Academy Trust Owners
+      - if @organisation.mat? && current_user.owner_of?(@organisation)
+        .md:hidden.lg:block.mt-3
+          .text-black.mt-4.text-sm
+            Please contact your school champions to find and share the setting-specific survey URL's from their dashboard.
+      - else
+        -# Multi Academy Trust Champions & other Schools (not MATs) Owners
+        .md:hidden.lg:block.mt-3
+          .font-bold.text-black
+            Share this link with your students
+          .mt-2
+            = render 'dashboard/utility/copyable_magic_link', url: magic_link_url
 
     .rounded-full.shadow-inner.ml-5.md:ml-0
       .rounded-full.bg-black.bg-opacity-5.h-full.w-full.flex
         .rounded-full.h-16.w-16.bg-white.self-end
 
-  .hidden.md:block.lg:hidden
-    .font-bold.text-black.mt-2.md:mt-4
-      Share this link with your students
-    .mt-2
-      = render 'dashboard/utility/copyable_magic_link', url: magic_link_url
+  -# On Desktop
+  -# Multi Academy Trust Owners
+  - if @organisation.mat? && current_user.owner_of?(@organisation)
+    .hidden.md:block.lg:hidden
+      .text-black.mt-4.text-sm
+        Please contact your school champions to find and share the setting-specific survey URL's from their dashboard.
+  - else
+    -# Multi Academy Trust Champions & other Schools (not MATs) Owners
+    .hidden.md:block.lg:hidden
+      .font-bold.text-black.mt-2.md:mt-4
+        Share this link with your students
+      .mt-2
+        = render 'dashboard/utility/copyable_magic_link', url: magic_link_url
