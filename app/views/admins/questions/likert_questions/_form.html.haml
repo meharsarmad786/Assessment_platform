@@ -45,7 +45,7 @@
     = f.check_box :has_comments
     Has comments
 
-- if @question.likert? && @surveys.any?
+- if @question.likert? && @surveys.any? && @survey.employee?
   .field
     = label_tag :old_question_survey, class: 'form-label' do
       Mapped to survey
