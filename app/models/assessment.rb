@@ -56,7 +56,7 @@ class Assessment < ApplicationRecord
   end
 
   def student_surveys_enabled?
-    organisation.student_surveys_enabled_at.present?
+    organisation.student_surveys_enabled?
   end
 
   def staff_assessment_completed?

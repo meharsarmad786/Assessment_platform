@@ -16,7 +16,7 @@
         = form.select :owner_id, options_from_collection_for_select(@organisation.users, 'id', 'email', @organisation.owner.id), {}, class: 'form-field'
       .field
         = form.label :student_surveys_enabled, class: 'form-label' do
-          = form.check_box :student_surveys_enabled, checked: @organisation.student_surveys_enabled_at.present?
+          = form.check_box :student_surveys_enabled, checked: @organisation.student_surveys_enabled?
           %span.text-sm.font-extralight.antialiased Student Surveys Enabled
 
       .text-right

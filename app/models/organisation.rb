@@ -38,6 +38,10 @@ class Organisation < ApplicationRecord
     current_assessment&.departments || Department.none
   end
 
+  def student_surveys_enabled?
+    student_surveys_enabled_at.present?
+  end
+
   def mat?
     school_type == 'multi_academy_trust'
   end

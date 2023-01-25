@@ -43,7 +43,7 @@ class DashboardController < ApplicationController
         load_employee_assessment_sections!
         load_employee_assessment_results!
 
-        if @organisation.student_surveys_enabled_at
+        if @organisation.student_surveys_enabled?
           load_student_surveys!
         end
 
