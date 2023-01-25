@@ -116,6 +116,14 @@ class AssessmentsController < ApplicationController
     redirect_to root_path
   end
 
+  def launch_student_surveys
+    if @assessment.update(student_survey_state: 'launched')
+      redirect_to root_path
+    else
+      redirect_to root_path, alert: @assessment.errors.full_messages.first
+    end
+  end
+
   # Transitions the assessment to an `employee_assessment_closed` state
   def close_staff_surveys
     # Redirect the user if their employees have not responded.
