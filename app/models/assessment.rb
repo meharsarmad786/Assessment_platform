@@ -71,7 +71,7 @@ class Assessment < ApplicationRecord
   end
 
   def student_surveys_launched?
-    student_surveys_enabled?
+    student_surveys_enabled? && student_survey_state == 'launched'
   end
 
   # Check whether all the self-assessments have been submitted for this
