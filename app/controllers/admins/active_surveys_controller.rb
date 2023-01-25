@@ -11,15 +11,19 @@ class Admins::ActiveSurveysController < Admins::BaseController
     available_surveys = Survey.where(draft: false)
     @representative_surveys = available_surveys.representative
     @employee_surveys = available_surveys.employee
+    @student_surveys = available_surveys.student
   end
 
   # PATCH/PUT /admins/active_surveys/update_all
-  # Update all 2 active surveys.
+  # Update all active surveys.
   def update_all
-    active_surveys = [@active_representative, @active_employee]
-    @active_representative.survey_id = active_survey_params[:active_education_representative]
-    @active_employee.survey_id = active_survey_params[:active_education_employee]
+    # set the selected survey from params as the active survey for the correct types
+    @active_representative.survey_id = active_survey_params[:active_representative]
+    @active_employee.survey_id = active_survey_params[:active_employee]
+    @active_student.survey_id = active_survey_params[:active_student]
 
+    # validate and save all
+    active_surveys = [@active_representative, @active_employee, @active_student]
     if active_surveys.any?(&:invalid?)
       flash[:alert] = 'Oops, something went wrong. Please try again'
     else
@@ -36,13 +40,15 @@ class Admins::ActiveSurveysController < Admins::BaseController
   def set_active_surveys
     @active_representative = ActiveSurvey.find_or_initialize_by(respondent_type: :representative)
     @active_employee = ActiveSurvey.find_or_initialize_by(respondent_type: :employee)
+    @active_student = ActiveSurvey.find_or_initialize_by(respondent_type: :student)
   end
 
   # Only allow a list of trusted parameters through.
   def active_survey_params
     params.permit(
-      :active_education_representative,
-      :active_education_employee,
+      :active_representative,
+      :active_employee,
+      :active_student
     )
   end
 end
