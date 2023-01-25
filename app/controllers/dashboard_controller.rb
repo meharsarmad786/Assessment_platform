@@ -204,7 +204,8 @@ class DashboardController < ApplicationController
     # In the view if this is nil then we don't show the completion rate.
     @percentage_submitted = total_number_students.nil? ? nil : number_submitted_surveys / total_number_students.to_f
     @launch_date = @assessment.student_survey_launched_at
-    # TODO: location as a param
+
+    # TODO: magic link with location
     @new_magic_link_url = new_magic_link_url(@organisation)
   end
 
