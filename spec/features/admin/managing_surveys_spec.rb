@@ -19,6 +19,8 @@ RSpec.describe 'Admin', type: :feature do
     click_on('Save')
 
     expect(page.current_path).to eq(admins_survey_path(Survey.last))
+    expect(page).to_not have_button('Add new tickbox question')
+    expect(page).to_not have_button('Add new likert question')
     expect(Survey.last.draft?).to eq true
     expect(Survey.last.demographics_version).to eq 'v2'
   end
