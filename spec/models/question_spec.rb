@@ -129,7 +129,7 @@ RSpec.describe Question, type: :model do
         )
 
         @assessment = Assessment.first
-        # Make sure the questions are all part of the employee survey
+        # Make sure the questions are all part of the staff survey
         Section.update_all(survey_id: @assessment.employee_survey.id)
 
         @visible_question = Question.first

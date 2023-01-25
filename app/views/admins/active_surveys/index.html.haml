@@ -6,7 +6,7 @@
       = f.select :active_representative,
         options_for_select(option_text_and_values(@representative_surveys), @active_representative.survey_id), { prompt: "Select a survey" }, { required: true, class: "bg-transparent h-full w-full py-2 px-1 md:px-4 text-left" }
 
-      %h2.text-base.md:text-lg.font-semibold.my-4 Active employee survey
+      %h2.text-base.md:text-lg.font-semibold.my-4 Active staff survey
       = f.select :active_employee,
         options_for_select(option_text_and_values(@employee_surveys), @active_employee.survey_id), { prompt: "Select a survey" }, { required: true, class: "bg-transparent h-full w-full py-2 px-1 md:px-4 text-left" }
 
