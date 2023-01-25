@@ -199,7 +199,7 @@ class DashboardController < ApplicationController
 
   def load_student_surveys!
     # TODO: percentage_submitted
-    @percentage_submitted = 0
+    @percentage_submitted = 1
     @launch_date = @organisation.student_surveys_enabled_at
     # TODO: location as a param
     @new_magic_link_url = new_magic_link_url(@organisation)

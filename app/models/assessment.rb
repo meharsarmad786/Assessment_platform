@@ -65,9 +65,18 @@ class Assessment < ApplicationRecord
     )
   end
 
-  # Is this student survey able to launch?
   def student_surveys_enabled?
-    organisation.student_surveys_enabled_at.present? && current_state == 'employee_assessment_processed'
+    organisation.student_surveys_enabled_at.present?
+  end
+
+  def staff_assessment_completed?
+    current_state == 'employee_assessment_processed'
+  end
+
+  def student_surveys_launchable?
+    student_surveys_enabled? &&
+    staff_assessment_completed? &&
+    student_survey_state.nil?
   end
 
   def student_surveys_launched?

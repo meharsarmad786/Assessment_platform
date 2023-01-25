@@ -1,18 +1,27 @@
-- if @assessment.student_surveys_launched?
-  %div
-    - if @percentage_submitted > 0
-      = render 'dashboard/widgets/student_surveys/engagement_thermometer',
-        engagement_as_percent: @percentage_submitted,
-        launch_date: @launch_date,
-        magic_link_url: @new_magic_link_url
-    - else
-      = render 'dashboard/widgets/student_surveys/engagement_thermometer_sample',
-        magic_link_url: @new_magic_link_url
+- if @assessment.student_surveys_enabled?
+  - if @assessment.student_surveys_launched?
+    %div
+      - if @percentage_submitted > 0
+        = render 'dashboard/widgets/student_surveys/engagement_thermometer',
+          engagement_as_percent: @percentage_submitted,
+          launch_date: @launch_date,
+          magic_link_url: @new_magic_link_url
+      - else
+        = render 'dashboard/widgets/student_surveys/engagement_thermometer_sample',
+          magic_link_url: @new_magic_link_url
 
-- else
-  %div
-    = render 'dashboard/utility/card_container', classes: "#{local_assigns[:active] ? 'bg-gradient-blue' : 'grey'}" do
-      %h2.title.text-2xl.md:text-3xl Launch Student Survey
-      .text-center.md:text-left
-        = link_to launch_student_surveys_assessment_path(@assessment), method: :post, class: 'button white shadow-emboss-light-bg' do
-          Launch Assessment
+  - else
+    %div
+      = render 'dashboard/utility/card_container', classes: "#{@assessment.student_surveys_launchable? ? 'bg-gradient-blue' : 'grey'}" do
+        %h2.title.text-2xl.md:text-3xl Launch Student Survey
+        - if @assessment.student_surveys_launchable?
+          .text-center.md:text-left
+            = link_to launch_student_surveys_assessment_path(@assessment), method: :post, class: 'button white shadow-emboss-light-bg' do
+              Launch Assessment
+        - else
+          %p.mb-8.text-black
+            You will be able to launch your Student Survey once you have
+            closed your Staff Assessments.
+          .text-center.md:text-left
+            %button.button.white.capitalize.opacity-50{disabled: true}
+              Launch Assessment
