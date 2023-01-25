@@ -23,6 +23,6 @@ class SurveyEditor
   end
 
   def can_add_tick_questions?
-    @survey.employee? || @survey.student?
+    true
   end
 end
