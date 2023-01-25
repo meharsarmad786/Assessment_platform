@@ -23,7 +23,7 @@
   -# Organisation has finished employee assessments
   -# Link enabled and can be active in navigation
   -# TODO: Add link path when we have Student Results page
-- elsif current_user.organisation.current_assessment.current_state == 'employee_assessment_processed'
+- elsif current_user.organisation.current_assessment&.current_state == 'employee_assessment_processed'
   .lg:hidden
     = render 'mobile_link', text: 'Student Results', path: "#"
 
