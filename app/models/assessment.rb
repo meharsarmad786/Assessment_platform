@@ -35,17 +35,6 @@ class Assessment < ApplicationRecord
   # Assessments must have two surveys
   validates :representative_survey, :employee_survey, presence: true
 
-  # This state is for tracking the state of student surveys. I chose not to extend the state_machine
-  # because a lot of logic is hanging on the final state being employee_assessment_processed
-  # and I don't have time to check each one and refactor. We can potentially transition to using
-  # that state_machine for students as well.
-  # student_survey_state will be nil until launched, it remains launched while in progress and then
-  # finally closed. Please feel free to extend these states if required team!
-  validates :student_survey_state, inclusion: {
-    in: %w(launched closed),
-    allow_blank: true
-  }
-
   scope :completed, -> {
     joins(:assessment_transitions)
       .where(assessment_transitions: { to_state: 'employee_assessment_processed' })
@@ -76,11 +65,15 @@ class Assessment < ApplicationRecord
   def student_surveys_launchable?
     student_surveys_enabled? &&
     staff_assessment_completed? &&
-    student_survey_state.nil?
+    !student_surveys_launched?
   end
 
   def student_surveys_launched?
-    student_surveys_enabled? && student_survey_state == 'launched'
+    student_survey_launched_at.present?
+  end
+
+  def student_surveys_closed?
+    student_survey_closed_at.present?
   end
 
   # Check whether all the self-assessments have been submitted for this

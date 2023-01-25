@@ -117,7 +117,7 @@ class AssessmentsController < ApplicationController
   end
 
   def launch_student_surveys
-    if @assessment.update(student_survey_state: 'launched')
+    if @assessment.update(student_survey_launched_at: Time.current)
       redirect_to root_path
     else
       redirect_to root_path, alert: @assessment.errors.full_messages.first
