@@ -16,6 +16,7 @@ class Assessment < ApplicationRecord
   has_many :submissions, dependent: :destroy
   has_many :self_assessments, through: :submissions, source: :result, source_type: 'SelfAssessment'
   has_many :staff_surveys, through: :submissions, source: :result, source_type: 'StaffSurvey'
+  has_many :student_surveys, through: :submissions, source: :result, source_type: 'StudentSurvey'
   has_many :aggregated_answers, dependent: :destroy
 
   # If an assessment has no locations it can have a country associated with it.

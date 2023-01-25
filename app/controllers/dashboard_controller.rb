@@ -198,8 +198,13 @@ class DashboardController < ApplicationController
   end
 
   def load_student_surveys!
-    # TODO: percentage_submitted
-    @percentage_submitted = 1
+    number_submitted_surveys = 1#@assessment.student_surveys.submitted.count
+    total_number_students = @assessment.students_on_role
+    # students_on_role is not a required field, even if I make it required now we
+    # need to handle it being nil for old assessments.
+    # TODO: if a new column gets added for number of students that is required then we
+    # can update this logic. For example when we do the new purchase screen for student surveys.
+    @percentage_submitted = total_number_students.nil? ? nil : number_submitted_surveys / total_number_students
     @launch_date = @assessment.student_survey_launched_at
     # TODO: location as a param
     @new_magic_link_url = new_magic_link_url(@organisation)
