@@ -28,11 +28,10 @@ class ApplicationController < ActionController::Base
 
     @show_dashboard_link = true
 
-    # There are some weird edge cases where a user might have no
-    # organisation, particularly some of our tests.
-
     organisation = current_user.organisation
 
+    # There are some weird edge cases where a user might have no
+    # organisation, particularly some of our tests.
     return unless organisation
 
     # Can only see training hub once current assessment has been paid for

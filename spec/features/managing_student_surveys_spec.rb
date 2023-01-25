@@ -10,6 +10,8 @@ RSpec.describe 'Managing student surveys', type: :feature, js: true do
     end
 
     it 'Student Results link is not displayed' do
+      # We have two navbars: one for desktop and another for mobile (a burger menu).
+      # Here we're just making sure that we see a desktop layout.
       resize_to 1920, 1200 do
         visit '/'
 
@@ -25,6 +27,8 @@ RSpec.describe 'Managing student surveys', type: :feature, js: true do
 
     context 'and when Student Surveys are not enabled' do
       it 'can request by clicking a link and send an email to the GEC' do
+        # We have two navbars: one for desktop and another for mobile (a burger menu).
+        # Here we're just making sure that we see a desktop layout.
         resize_to 1920, 1200 do
           visit '/'
 
@@ -56,6 +60,8 @@ RSpec.describe 'Managing student surveys', type: :feature, js: true do
       end
 
       it 'clicking a Student Results link is disabled' do
+        # We have two navbars: one for desktop and another for mobile (a burger menu).
+        # Here we're just making sure that we see a desktop layout.
         resize_to 1920, 1200 do
           visit '/'
 
@@ -73,6 +79,8 @@ RSpec.describe 'Managing student surveys', type: :feature, js: true do
       end
 
       it 'Student Results link is enabled' do
+        # We have two navbars: one for desktop and another for mobile (a burger menu).
+        # Here we're just making sure that we see a desktop layout.
         resize_to 1920, 1200 do
           visit '/'
 
