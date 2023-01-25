@@ -4,16 +4,16 @@
 
   %body.bg-grey-library-bg
     .relative.min-h-screen.text-1xl
-      = render 'application/flash'
+      = render 'application/header/flash'
       .md:flex
         - if @only_show_top_nav
           .grid.grid-row-1
-            = render 'application/library_top_nav'
+            = render 'application/header/library_top_nav'
             = yield
         - else
           -# Mobile nav
           .md:hidden
-            = render 'application/library_top_nav'
+            = render 'application/header/library_top_nav'
           -# Side nav
           = render 'application/library_side_nav'
           = yield
