@@ -81,7 +81,7 @@ class StaffSurveysController < ApplicationController
   private
 
   def staff_survey_params
-    params.require(:staff_survey).permit(StaffSurvey::ALL_DEMOGRAPHICS)
+    params.require(:staff_survey).permit(StaffSurvey.all_demographics)
   end
 
   def fields_all_present?

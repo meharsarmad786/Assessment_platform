@@ -2,9 +2,6 @@
 # important and because at least one demographic scored > x% negative for
 # that question (or the question overall was > x% negative).
 class ImportantQuestions
-  # TODO: Maybe pull this elsewhere when we add new demographics, especially
-  # as it's needed elsewhere
-  ALL_DEMOGRAPHICS = StaffSurvey::FILTERABLE_DEMOGRAPHICS
   THRESHOLD = 30
 
   # Wrapper around result row
@@ -14,14 +11,15 @@ class ImportantQuestions
     end
 
     def question_id
-      @row["question_id"]
+      @row['question_id']
     end
   end
 
   attr_reader :demographic_results, :overall_results
 
-  def initialize(assessment)
+  def initialize(assessment, demographics)
     @assessment = assessment
+    @demographics = demographics
     @demographic_results = demographic_results!
     @overall_results = overall_results!
   end
@@ -135,7 +133,7 @@ class ImportantQuestions
         negative_answers AS (
           SELECT
             question_id,
-            #{ALL_DEMOGRAPHICS.join(", ")},
+            #{@demographics.join(", ")},
             SUM(num_of_responses) AS negative
 
           FROM aggregated_answers
@@ -156,7 +154,7 @@ class ImportantQuestions
         not_negative_answers AS (
           SELECT
             question_id,
-            #{ALL_DEMOGRAPHICS.join(", ")},
+            #{@demographics.join(", ")},
             SUM(num_of_responses) AS not_negative
 
           FROM aggregated_answers
@@ -210,7 +208,7 @@ class ImportantQuestions
   end
 
   def demographics_join_clause
-    ALL_DEMOGRAPHICS.map { |d| demographic_join_phrase(d) }.join(" AND ")
+    @demographics.map { |d| demographic_join_phrase(d) }.join(' AND ')
   end
 
   # Note the use of NULL-safe `IS NOT DISTINCT FROM` because we specifically
@@ -221,7 +219,7 @@ class ImportantQuestions
 
   # Generate the GROUPING SETS clause
   def grouping_sets_clause
-    "GROUPING SETS (#{ALL_DEMOGRAPHICS.map { |d| "(#{d})" }.join(",")})".freeze
+    "GROUPING SETS (#{@demographics.map { |d| "(#{d})" }.join(",")})".freeze
   end
 
   # Snippet of SQL that refers to the demographics we don't want to group

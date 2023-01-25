@@ -6,9 +6,12 @@ module Assessments::ResultsConcern
     before_action :ensure_assessment_is_paid!
     before_action :find_completed_assessments!, only: :index
     after_action :track_view_results, only: :index
+
+    # This logs a _lot_. Until we reduce the SQL, silence the SQL.
     around_action :silence_logs
   end
 
+  # Redirect the user if the participants of have not responded.
   def redirect_if_no_responses_to_surveys(surveys)
     if surveys.none?
       flash[:alert] = 'You cannot view the survey results. No staff '\
@@ -36,9 +39,9 @@ module Assessments::ResultsConcern
     @aggregated_answers = AggregatedAnswer.where assessment_id: @assessment.id
   end
 
-  def set_demographics_data
+  def set_demographics_data(demographics)
     question = @aggregated_answers.limit(1).first.question
-    @demographics_data = DemographicsData.all(@assessment, question, department: @department, location: @location)
+    @demographics_data = DemographicsData.all(@assessment, question, demographics, department: @department, location: @location)
     @top_3_bottom_3_enabled = @demographics_data.count >= Rails.configuration.minimum_granularity
   end
 
@@ -46,9 +49,9 @@ module Assessments::ResultsConcern
     @sections = @assessment.employee_survey.sections.order(number: :asc)
   end
 
-  def set_important_and_achievement_questions
-    @important_questions = ImportantQuestions.new @assessment
-    @achievement_questions = AchievementQuestions.new @assessment
+  def set_important_and_achievement_questions(demographics)
+    @important_questions = ImportantQuestions.new @assessment, demographics
+    @achievement_questions = AchievementQuestions.new @assessment, demographics
   end
 
   def set_self_assessment_overview

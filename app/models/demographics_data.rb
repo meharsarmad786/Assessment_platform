@@ -11,9 +11,16 @@ class DemographicsData
   attr_reader :rows, :assessment
 
   # Intializes an instance of DemographicsData and returns the rows.
-  def self.all(assessment, question, options = {})
+  def self.all(assessment, question, selected_demographics, options = {})
     filters = options[:filters] || []
-    new(assessment, question, options[:location], options[:department], filters)
+    new(
+      assessment: assessment,
+      question: question,
+      selected_demographics: selected_demographics,
+      location: options[:location],
+      department: options[:department],
+      filters: filters
+    )
   end
 
   # Pass a demographic object, which you can get from another row by calling
@@ -30,13 +37,20 @@ class DemographicsData
   # NOTE: You probably want DemographicsData.all().
   # Builds an instance of DemographicsData by fetching and filtering all the
   # demographic data for an assessment and question.
-  def initialize(assessment, question, location, department, filters)
-    sanitized_filters = (filters & StaffSurvey::ALL_DEMOGRAPHICS.map(&:to_s)) || []
+  def initialize(
+    assessment:,
+    question:,
+    selected_demographics:,
+    location:,
+    department:,
+    filters:
+  )
+    sanitized_filters = (filters & selected_demographics.map(&:to_s)) || []
     @rows = []
     @assessment = assessment
     @question = question
-    demographics = sanitized_filters.present? ? sanitized_filters : StaffSurvey::ALL_DEMOGRAPHICS
-    grouping_sets = sanitized_filters.present? ? filtered_groupings(demographics) : default_groupings
+    demographics = sanitized_filters.present? ? sanitized_filters : selected_demographics
+    grouping_sets = sanitized_filters.present? ? filtered_groupings(demographics) : default_groupings(selected_demographics)
 
     return self unless aggregated_answers_present?(assessment, question)
     query = <<-SQL.squish
@@ -148,8 +162,7 @@ class DemographicsData
     row.label_keys.length == filters.length
   end
 
-  def default_groupings
-    demographics = StaffSurvey::ALL_DEMOGRAPHICS
+  def default_groupings(demographics)
     demographics.map { |demographic| "(#{demographic})" }.join(',')
   end
 

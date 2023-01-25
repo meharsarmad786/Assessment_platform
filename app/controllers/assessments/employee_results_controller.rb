@@ -8,9 +8,15 @@ class Assessments::EmployeeResultsController < ApplicationController
     set_action_plan_variables
     set_location_and_department
     set_aggregated_answers
-    set_demographics_data
+    set_demographics_data(demographics)
     set_sections
-    set_important_and_achievement_questions
+    set_important_and_achievement_questions(demographics)
     set_self_assessment_overview
+  end
+
+  private
+
+  def demographics
+    StaffSurvey.demographics_filterable
   end
 end
