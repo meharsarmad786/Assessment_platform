@@ -34,7 +34,7 @@ RSpec.describe Admins::OrganisationsController do
     describe '#update' do
       context "when updating an organisations's owner" do
         it 'works' do
-          patch :update, params: { id: organisation.id, organisation: { owner_id: representative.id } }
+          patch :update, params: { id: organisation.id, organisation: { owner_id: representative.id, student_surveys_enabled: '0' } }
 
           expect(response).to redirect_to(admins_organisations_path)
           expect(flash[:notice]).to eq('Organisation was successfully updated.')
@@ -68,7 +68,7 @@ RSpec.describe Admins::OrganisationsController do
 
         it 'if a new owner is a representative that has not accepted their position yet then their email is confirmed, and instructions to reset their password are sent' do
           ActionMailer::Base.deliveries.clear
-          patch :update, params: { id: organisation.id, organisation: { owner_id: representative.id } }
+          patch :update, params: { id: organisation.id, organisation: { owner_id: representative.id, student_surveys_enabled: '0' } }
 
           expect(response).to redirect_to(admins_organisations_path)
           expect(organisation.reload.owner.confirmed?).to_not eq(nil)
@@ -82,6 +82,32 @@ RSpec.describe Admins::OrganisationsController do
           last_email = ActionMailer::Base.deliveries.last
           expect(last_email.subject).to eq('Reset password instructions')
           expect(last_email.to).to include(representative.email)
+        end
+      end
+
+      context "when updating an organisation's student_surveys_enabled_at" do
+        before do
+          travel_to Time.now
+        end
+
+        it 'converts "1" to Time.now' do
+          patch :update, params: { id: organisation.id, organisation: { owner_id: representative.id, student_surveys_enabled: '1' } }
+
+          expect(response).to redirect_to(admins_organisations_path)
+          expect(flash[:notice]).to eq('Organisation was successfully updated.')
+          expect(organisation.reload.student_surveys_enabled_at).to eq(Time.now)
+        end
+
+        it 'converts "0" to nil' do
+          patch :update, params: { id: organisation.id, organisation: { owner_id: representative.id, student_surveys_enabled: '0' } }
+
+          expect(response).to redirect_to(admins_organisations_path)
+          expect(flash[:notice]).to eq('Organisation was successfully updated.')
+          expect(organisation.reload.student_surveys_enabled_at).to be_nil
+        end
+
+        after do
+          travel_back
         end
       end
     end
@@ -114,7 +140,7 @@ RSpec.describe Admins::OrganisationsController do
     describe '#update' do
       context "when updating an organisations's owner" do
         it 'does not work' do
-          patch :update, params: { id: organisation.id, organisation: { owner_id: representative.id } }
+          patch :update, params: { id: organisation.id, organisation: { owner_id: representative.id, student_surveys_enabled: '0' } }
 
           expect(response).to redirect_to new_admin_session_url
           expect(flash[:alert]).to eq('You need to sign in or sign up before continuing.')
