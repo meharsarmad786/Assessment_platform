@@ -34,7 +34,7 @@ RSpec.describe Admins::OrganisationsController do
     describe '#update' do
       context "when updating an organisations's owner" do
         it 'works' do
-          patch :update, params: { id: organisation.id, organisation: { owner_id: representative.id, student_surveys_enabled: '0' } }
+          patch :update, params: { id: organisation.id, organisation: { owner_id: representative.id } }
 
           expect(response).to redirect_to(admins_organisations_path)
           expect(flash[:notice]).to eq('Organisation was successfully updated.')
@@ -68,7 +68,7 @@ RSpec.describe Admins::OrganisationsController do
 
         it 'if a new owner is a representative that has not accepted their position yet then their email is confirmed, and instructions to reset their password are sent' do
           ActionMailer::Base.deliveries.clear
-          patch :update, params: { id: organisation.id, organisation: { owner_id: representative.id, student_surveys_enabled: '0' } }
+          patch :update, params: { id: organisation.id, organisation: { owner_id: representative.id } }
 
           expect(response).to redirect_to(admins_organisations_path)
           expect(organisation.reload.owner.confirmed?).to_not eq(nil)
@@ -90,20 +90,107 @@ RSpec.describe Admins::OrganisationsController do
           travel_to Time.now
         end
 
-        it 'converts "1" to Time.now' do
-          patch :update, params: { id: organisation.id, organisation: { owner_id: representative.id, student_surveys_enabled: '1' } }
+        describe 'when student_surveys_enabled is set to 1' do
+          it 'expects a students_on_role greater than 0' do
+            patch :update, params: {
+              id: organisation.id,
+              organisation: {
+                owner_id: representative.id,
+                student_surveys_enabled: '1',
+                students_on_role: '10' # only relevant test parameter
+              }
+            }
+            expect(response).to redirect_to(admins_organisations_path)
+            expect(flash[:notice]).to eq('Organisation was successfully updated.')
+            expect(organisation.reload.students_on_role).to eq(10)
+          end
 
-          expect(response).to redirect_to(admins_organisations_path)
-          expect(flash[:notice]).to eq('Organisation was successfully updated.')
-          expect(organisation.reload.student_surveys_enabled_at).to eq(Time.now)
+          it 'expects a students_on_role greater than 0' do
+            patch :update, params: {
+              id: organisation.id,
+              organisation: {
+                owner_id: representative.id,
+                student_surveys_enabled: '1',
+                students_on_role: '-10' # only relevant test parameter
+              }
+            }
+            expect(response).to render_template(:edit)
+            expect(flash[:error]).to eq('Invalid input for students_on_role')
+          end
+
+          it 'expects a students_on_role greater than 0' do
+            patch :update, params: {
+              id: organisation.id,
+              organisation: {
+                owner_id: representative.id,
+                student_surveys_enabled: '1',
+                students_on_role: '-10' # only relevant test parameter
+              }
+            }
+            expect(response).to render_template(:edit)
+            expect(flash[:error]).to eq('Invalid input for students_on_role')
+          end
+
+          describe 'student_surveys_enabled is converted to a time when other parameters are fine' do
+            it 'converts "1" to Time.now' do
+              patch :update, params: {
+                id: organisation.id,
+                organisation: {
+                  owner_id: representative.id,
+                  student_surveys_enabled: '1', # only relevant test parameter
+                  students_on_role: '1'
+                }
+              }
+
+              expect(response).to redirect_to(admins_organisations_path)
+              expect(flash[:notice]).to eq('Organisation was successfully updated.')
+              expect(organisation.reload.student_surveys_enabled_at).to eq(Time.now)
+            end
+
+            it 'converts "0" to nil' do
+              patch :update, params: {
+                id: organisation.id,
+                organisation: {
+                  owner_id: representative.id,
+                  student_surveys_enabled: '0', # only relevant test parameter
+                  students_on_role: '1'
+                }
+              }
+
+              expect(response).to redirect_to(admins_organisations_path)
+              expect(flash[:notice]).to eq('Organisation was successfully updated.')
+              expect(organisation.reload.student_surveys_enabled_at).to be_nil
+            end
+          end
         end
 
-        it 'converts "0" to nil' do
-          patch :update, params: { id: organisation.id, organisation: { owner_id: representative.id, student_surveys_enabled: '0' } }
+        describe 'when student_surveys_enabled is set to 0' do
+          it 'does not expect a students_on_role' do
+            patch :update, params: {
+              id: organisation.id,
+              organisation: {
+                owner_id: representative.id,
+                student_surveys_enabled: '0' # only relevant test parameter
+              }
+            }
+            expect(response).to redirect_to(admins_organisations_path)
+            expect(flash[:notice]).to eq('Organisation was successfully updated.')
+            expect(organisation.reload.students_on_role).to be_nil
+          end
 
-          expect(response).to redirect_to(admins_organisations_path)
-          expect(flash[:notice]).to eq('Organisation was successfully updated.')
-          expect(organisation.reload.student_surveys_enabled_at).to be_nil
+          it 'does not update students_on_role' do
+            patch :update, params: {
+              id: organisation.id,
+              organisation: {
+                owner_id: representative.id,
+                student_surveys_enabled: '0', # only relevant test parameters
+                students_on_role: '10' # only relevant test parameters
+              }
+            }
+            expect(response).to redirect_to(admins_organisations_path)
+            expect(flash[:notice]).to eq('Organisation was successfully updated.')
+            expect(organisation.reload.students_on_role).to be_nil
+          end
         end
 
         after do
@@ -140,7 +227,7 @@ RSpec.describe Admins::OrganisationsController do
     describe '#update' do
       context "when updating an organisations's owner" do
         it 'does not work' do
-          patch :update, params: { id: organisation.id, organisation: { owner_id: representative.id, student_surveys_enabled: '0' } }
+          patch :update, params: { id: organisation.id, organisation: { owner_id: representative.id } }
 
           expect(response).to redirect_to new_admin_session_url
           expect(flash[:alert]).to eq('You need to sign in or sign up before continuing.')
