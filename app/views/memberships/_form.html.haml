@@ -26,11 +26,11 @@
   .mb-8.grid.sm:grid-cols-2
     .radio.col-span-2.mb-2
       %label
-        %input{name: "school_type", type: "radio", value: "state_school", checked: (school_type == nil || school_type == 'state_school')}
+        %input{name: "wants_student_surveys", type: "radio", value: 'true', checked: (wants_student_surveys == nil || wants_student_surveys == true)}
         Staff & Students
     .radio.col-span-2.mb-2
       %label
-        %input{name: "school_type", type: "radio", value: "non_maintained_school", data: {target: 'membership-school-cost.nonMaintainedSchool'}, checked: school_type == 'non_maintained_school'}
+        %input{name: "wants_student_surveys", type: "radio", value: 'false', checked: wants_student_surveys == false}
         Staff Only
 
   .grid.md:grid-cols-2.gap-32.text-lg.font-semibold.mb-2.lg:mb-3.leading-tight

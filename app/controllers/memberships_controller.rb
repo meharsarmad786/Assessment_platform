@@ -12,6 +12,7 @@ class MembershipsController < ApplicationController
   def create
     respondents_string = params[:num_of_respondents]
     school_type = params[:school_type]
+    wants_student_surveys = params[:wants_student_surveys]
     num_of_schools = params[:num_of_schools]
 
     if not_integer?(respondents_string)
@@ -26,7 +27,7 @@ class MembershipsController < ApplicationController
       redirect_to new_membership_path
       return
     end
-    redirect_to new_user_registration_path(num_of_respondents: respondents, school_type: school_type, num_of_schools: num_of_schools)
+    redirect_to new_user_registration_path(num_of_respondents: respondents, school_type: school_type, wants_student_surveys: wants_student_surveys, num_of_schools: num_of_schools)
   end
 
   def renew_create
