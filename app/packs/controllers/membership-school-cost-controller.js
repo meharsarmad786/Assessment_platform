@@ -3,7 +3,7 @@ import { Controller } from "stimulus"
 export default class extends Controller {
   static targets = ['form', "totalCost", "numberOfEmployees", "numberOfStudents", "staffAndStudents", "staffOnly", "costPerEmployee",
     'minNumOfEmployees', 'minNumOfTrusts',
-    'submitButton', 'multiAcademyTrust', 'numberOfTrusts', 'nonMaintainedSchool', "numberOfStudentsBlock"]
+    'submitButton', 'multiAcademyTrust', 'numberOfTrusts', 'nonMaintainedSchool', "numberOfStudentsBlock", 'whatsIncludedStaffAndStudents', 'whatsIncludedStaffOnly']
 
   // When a user clicks the calculate cost button, a request is made to
   // the server for the price and then the page is updated with the response.
@@ -53,8 +53,13 @@ export default class extends Controller {
 
     if (this.staffOnlyTarget.checked == 1) {
       this.numberOfStudentsBlockTargets.forEach((el) => el.classList.add('hidden'));
-      }
-      this.numberOfStudentsTarget.classList.add('hidden');
+      // What's included
+      this.whatsIncludedStaffAndStudentsTargets.forEach((el) => el.classList.add('hidden'));
+      this.whatsIncludedStaffOnlyTargets.forEach((el) => el.classList.remove('hidden'));
+    }
+    this.numberOfStudentsTarget.classList.add('hidden');
+    this.whatsIncludedStaffAndStudentsTarget.add('hidden');
+    this.whatsIncludedStaffOnlyTarget.remove('hidden');
   }
 
   async showStudentStuff(event) {
@@ -62,8 +67,13 @@ export default class extends Controller {
 
     if (this.staffAndStudentsTarget.checked == 1) {
       this.numberOfStudentsBlockTargets.forEach((el) => el.classList.remove('hidden'));
+      // What's included
+      this.whatsIncludedStaffAndStudentsTargets.forEach((el) => el.classList.remove('hidden'));
+      this.whatsIncludedStaffOnlyTargets.forEach((el) => el.classList.add('hidden'));
     }
     this.numberOfStudentsTarget.classList.remove('hidden');
+    this.whatsIncludedStaffAndStudentsTarget.remove('hidden');
+    this.whatsIncludedStaffOnlyTarget.add('hidden');
   }
 
   // Takes pence and converts it to pounds.
