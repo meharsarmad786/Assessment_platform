@@ -15,6 +15,7 @@ class Admins::OrganisationsController < Admins::BaseController
 
   # GET admins/organisations/:id/edit
   def edit
+    @students_on_role = @organisation.current_assessment.students_on_role
   end
 
   # PATCH/PUT admins/organisations/:id
@@ -43,8 +44,17 @@ class Admins::OrganisationsController < Admins::BaseController
       original_owner.update!(viewable_organisation_id: @organisation.id)
       @organisation.update!(
         owner: new_owner,
-        student_surveys_enabled_at: student_surveys_enabled_at
+        student_surveys_enabled_at: student_surveys_enabled_at,
       )
+
+      if student_surveys_enabled_at.present?
+        @organisation.current_assessment.transaction do
+          @organisation.current_assessment.update!(students_on_role: organisation_params[:students_on_role].to_i)
+        rescue ActiveRecord::RecordInvalid => e
+          @organisation.errors.add(:base, e.message)
+          raise ActiveRecord::RecordInvalid
+        end
+      end
 
       # if the new owner hasn't accepted to be the representative,
       # we want to confirm their email and resend a password reset intructions email.
@@ -72,6 +82,10 @@ class Admins::OrganisationsController < Admins::BaseController
   end
 
   def organisation_params
-    params.require(:organisation).permit(:owner_id, :student_surveys_enabled)
+    params.require(:organisation).permit(
+      :owner_id,
+      :student_surveys_enabled,
+      :students_on_role
+    )
   end
 end
