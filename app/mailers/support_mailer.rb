@@ -17,7 +17,7 @@ class SupportMailer < ApplicationMailer
     @organisation = Organisation.find organisation_id
     # In production we want to send the email to Gem at the GEC.
     # In all other cases we want to send the email to dev@pixielabs.io
-    email = Rails.env.production? ? 'office@thegec.org' : 'dev@pixielabs.io'
+    email = Rails.env.production? ? 'office@thegec.org' : 'josh@pixielabs.io'
 
     mail(
       to: email,
