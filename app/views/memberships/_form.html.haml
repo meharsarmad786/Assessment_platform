@@ -26,11 +26,11 @@
   .mb-8.grid.sm:grid-cols-2
     .radio.col-span-2.mb-2
       %label
-        %input{name: "wants_student_surveys", type: "radio", value: 'true', checked: (wants_student_surveys == nil || wants_student_surveys == true)}
+        %input{name: "wants_student_surveys", type: "radio", value: 'true', checked: (wants_student_surveys == nil || wants_student_surveys == true), data: {action: "membership-school-cost#showStudentStuff", target: 'membership-school-cost.staffAndStudents'}}
         Staff & Students
     .radio.col-span-2.mb-2
       %label
-        %input{name: "wants_student_surveys", type: "radio", value: 'false', checked: wants_student_surveys == false}
+        %input{name: "wants_student_surveys", type: "radio", value: 'false', checked: wants_student_surveys == false, data: {action: "membership-school-cost#hideStudentStuff", target: 'membership-school-cost.staffOnly'}}
         Staff Only
 
   .grid.md:grid-cols-2.gap-32.text-lg.font-semibold.mb-2.lg:mb-3.leading-tight
@@ -55,6 +55,19 @@
     .hidden.md:block
       .text-sm.hidden.text-red.leading-tight{ data: {target: 'membership-school-cost.minNumOfEmployees'}}
         Number of staff must be 1 or more
+
+  -# Another row for student survey price
+  .hidden.md:grid.md:grid-cols-3.md:gap-x-6.gap-y-2.text-2xl.md:text-4xl.md:px-12.mb-8
+    = number_field_tag :students_on_role, nil, required: true, min: 1, placeholder: "e.g. 10", data: {target: 'membership-school-cost.numberOfStudentsBlock'}, class: "rounded-md bg-white shadow-inner py-2 text-center font-number mb-3 md:mb-0 w-2/3 md:w-full"
+
+    = link_to "#", data: {action: "membership-school-cost#calculateStudentCost", target: 'membership-school-cost.numberOfStudentsBlock'}, class: 'button bg-purple-dark px-4 text-base text-white mb-3 md:mb-0' do
+      .block.h-full.w-full.flex.items-center.justify-center.px-2.py-1.md:p-0
+        .my-auto
+          Calculate
+          = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
+
+    .rounded-md.bg-white.shadow-inner.py-2.inline-block.text-center.font-number.text-gray-500.my-2.md:my-0{ class: "w-2/3 md:w-full", data: {target: 'membership-school-cost.numberOfStudentsBlock'}}
+      £
 
   = render 'whats_included'
 

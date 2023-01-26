@@ -1,9 +1,9 @@
 import { Controller } from "stimulus"
 
 export default class extends Controller {
-  static targets = ['form', "totalCost", "numberOfEmployees", "costPerEmployee",
-    'minNumOfEmployees', 'minNumOfEmployees', 'minNumOfTrusts',
-    'submitButton', 'multiAcademyTrust', 'numberOfTrusts', 'nonMaintainedSchool']
+  static targets = ['form', "totalCost", "numberOfEmployees", "numberOfStudents", "staffAndStudents", "staffOnly", "costPerEmployee",
+    'minNumOfEmployees', 'minNumOfTrusts',
+    'submitButton', 'multiAcademyTrust', 'numberOfTrusts', 'nonMaintainedSchool', "numberOfStudentsBlock"]
 
   // When a user clicks the calculate cost button, a request is made to
   // the server for the price and then the page is updated with the response.
@@ -46,6 +46,24 @@ export default class extends Controller {
     this.totalCostTarget.innerHTML = `£${this._convertPenceToPounds(parsedReponse.cost)}`;
     // Enable the submit button
     this._enableSubmitButton();
+  }
+
+  async hideStudentStuff(event) {
+    event.preventDefault();
+
+    if (this.staffOnlyTarget.checked == 1) {
+      this.numberOfStudentsBlockTargets.forEach((el) => el.classList.add('hidden'));
+      }
+      this.numberOfStudentsTarget.classList.add('hidden');
+  }
+
+  async showStudentStuff(event) {
+    event.preventDefault();
+
+    if (this.staffAndStudentsTarget.checked == 1) {
+      this.numberOfStudentsBlockTargets.forEach((el) => el.classList.remove('hidden'));
+    }
+    this.numberOfStudentsTarget.classList.remove('hidden');
   }
 
   // Takes pence and converts it to pounds.
