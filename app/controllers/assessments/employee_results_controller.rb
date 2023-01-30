@@ -1,10 +1,10 @@
 # Handles showing the results to the employee assessment to the owner.
 class Assessments::EmployeeResultsController < ApplicationController
-  include Assessments::ResultsConcern
   include HasFilterableParams
+  include Assessments::ResultsConcern
 
   def index
-    redirect_if_no_responses_to_surveys(@assessment.staff_surveys)
+    return if redirect_if_no_responses_to_surveys(@assessment.staff_surveys)
     set_action_plan_variables
     set_location_and_department
     set_aggregated_answers

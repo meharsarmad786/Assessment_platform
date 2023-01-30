@@ -16,7 +16,7 @@ module Assessments::ResultsConcern
     if surveys.none?
       flash[:alert] = 'You cannot view the survey results. No staff '\
                       'have responded yet.'
-      redirect_to root_path
+      redirect_to root_path and return true
     end
   end
 
