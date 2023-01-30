@@ -5,12 +5,13 @@
         = render 'dashboard/widgets/student_surveys/engagement_thermometer',
           engagement_as_percent: @percentage_submitted,
           launch_date: @launch_date,
-          magic_link_url: @new_magic_link_url
+          locations: @locations
+
       - else
         = render 'dashboard/widgets/student_surveys/engagement_thermometer_sample',
-          magic_link_url: @new_magic_link_url
+          locations: @locations
 
-  - else
+  - elsif current_user.owner_of?(@assessment.organisation)
     %div
       = render 'dashboard/utility/card_container', classes: "#{@assessment.student_surveys_launchable? ? 'bg-gradient-blue' : 'grey'}" do
         %h2.title.text-2xl.md:text-3xl Launch Student Survey

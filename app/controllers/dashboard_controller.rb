@@ -205,8 +205,9 @@ class DashboardController < ApplicationController
     @percentage_submitted = total_number_students.nil? ? nil : number_submitted_surveys / total_number_students.to_f
     @launch_date = @assessment.student_survey_launched_at
 
-    # TODO: magic link with location
-    @new_magic_link_url = new_magic_link_url(@organisation)
+    # if the current user is a rep then we need to generate a link for each of their locations
+    # and send the location_id as a query param
+    @locations = current_user.representative_for
   end
 
   def load_employee_assessment_sections!
