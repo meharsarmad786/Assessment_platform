@@ -3,6 +3,7 @@ module PriceCalculator
   # All constants are in pence
   SCHOOL_COST = 450 * 100 # Default school cost
   NON_MAINTAINED_SCHOOL_COST = 900 * 100 # Default school cost
+  STUDENT_SURVEY_COST = 350 * 100 # Default Student Survey cost per trust for MATs / per organisation
 
   # This method returns the cost for a GEC membership.
   # Takes an integer for the number_of_trusts at the organisation and string for school_type.
@@ -13,6 +14,14 @@ module PriceCalculator
       NON_MAINTAINED_SCHOOL_COST
     else
       SCHOOL_COST
+    end
+  end
+
+  def self.student_survey_cost(number_of_trusts, school_type)
+    if school_type == 'multi_academy_trust'
+      STUDENT_SURVEY_COST * number_of_trusts
+    else
+      STUDENT_SURVEY_COST
     end
   end
 end

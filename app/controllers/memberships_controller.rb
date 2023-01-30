@@ -71,6 +71,13 @@ class MembershipsController < ApplicationController
     render json: { cost: cost }
   end
 
+  def calculate_student_survey_cost
+    number_of_trusts = params[:num_of_schools].to_i
+    school_type = params[:school_type]
+    cost = PriceCalculator.student_survey_cost(number_of_trusts, school_type)
+    render json: { cost: cost }
+  end
+
   private
 
   # Checks to see if the String argument is not an integer

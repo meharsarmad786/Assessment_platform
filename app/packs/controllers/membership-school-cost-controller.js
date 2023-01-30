@@ -55,8 +55,23 @@ export default class extends Controller {
 
     if (this.numberOfStudentsInputTarget.input !== null ) {
       const numberOfStudentsValue = this.numberOfStudentsInputTarget.value;
-      console.log(numberOfStudentsValue);
     }
+
+    // Fetch the cost of the student surveys
+    const response = await fetch('/memberships/calculate_student_survey_cost.json', {
+      method: 'POST',
+      headers: {
+        'X-CSRF-Token': Rails.csrfToken()
+      },
+      body: new FormData(this.formTarget)
+    });
+    const parsedResponse = await response.json();
+
+    // Update the Student Surveys cost
+    this.numberOfStudentsCostTarget.classList.remove('text-gray-500');
+    this.numberOfStudentsCostTarget.innerHTML = `£${this._convertPenceToPounds(parsedResponse.cost)}`;
+    // Enable the submit button
+    this._enableSubmitButton();
   }
 
   async hideStudentStuff(event) {
