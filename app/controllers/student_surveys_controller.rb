@@ -7,6 +7,10 @@ class StudentSurveysController < ApplicationController
   # with them by their teacher generated from the owner/champion's dashboard
   # when launching the student survey.
   def landing_page
+    # TODO: when the student clicks 'Let's go! we need to create the student,
+    # student survey & submission (with location if present).
+    # See staff_surveys_controller #create for similar logic.
+    # (maybe this action should be new instead of landing_page thinking about it..?)
   end
 
   private
