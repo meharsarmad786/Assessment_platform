@@ -228,16 +228,16 @@ namespace :setup do
     chosen_options = question.options.each_with_object({}) do |option, acc|
       acc[option] = rand(2)
     end
-    answer.answer_value = TickValue.create!(options: chosen_options)
+    answer.answer_value = AnswerValueCreators::AnswerValueCreator.new(question, { 'options' => chosen_options }, answer).call
     answer
   end
 
   def answer_likert_question!(answer, question)
     case question.response_type
     when 'likert'
-      answer.answer_value = LikertValue.create!(chosen_option: rand(5))
+      answer.answer_value = AnswerValueCreators::AnswerValueCreator.new(question, { 'value' => rand(5) }, answer).call
     when 'likert_na'
-      answer.answer_value = LikertNaValue.create!(chosen_option: rand(6))
+      answer.answer_value = AnswerValueCreators::AnswerValueCreator.new(question, { 'value' => rand(6) }, answer).call
     end
     answer
   end
