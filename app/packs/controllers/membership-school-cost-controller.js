@@ -5,7 +5,7 @@ export default class extends Controller {
     'staffOnly', 'costPerEmployee', 'minNumOfEmployees', 'minNumOfTrusts',
     'submitButton', 'multiAcademyTrust', 'numberOfTrusts', 'nonMaintainedSchool',
     'numberOfStudentsInput', 'numberOfStudentsButton', 'numberOfStudentsCost',
-    'whatsIncludedStaffAndStudents', 'whatsIncludedStaffOnly']
+    'numberOfStudentsRow', 'whatsIncludedStaffAndStudents', 'whatsIncludedStaffOnly']
 
   // When a user clicks the calculate cost button, a request is made to
   // the server for the price and then the page is updated with the response.
@@ -74,31 +74,27 @@ export default class extends Controller {
     this._enableSubmitButton();
   }
 
-  async hideStudentStuff(event) {
+  async hideStudentRow(event) {
     event.preventDefault();
 
     if (this.staffOnlyTarget.checked == 1) {
       this.whatsIncludedStaffAndStudentsTargets.forEach((el) => el.classList.add('hidden'));
       this.whatsIncludedStaffOnlyTargets.forEach((el) => el.classList.remove('hidden'));
+      this.numberOfStudentsRowTargets.forEach((el) => el.classList.add('hidden'));
     }
-    this.numberOfStudentsInputTarget.classList.add('hidden');
-    this.numberOfStudentsButtonTarget.classList.add('hidden');
-    this.numberOfStudentsCostTarget.classList.add('hidden');
 
     this.whatsIncludedStaffAndStudentsTarget.classList.add('hidden');
     this.whatsIncludedStaffOnlyTarget.classList.remove('hidden');
   }
 
-  async showStudentStuff(event) {
+  async showStudentRow(event) {
     event.preventDefault();
 
     if (this.staffAndStudentsTarget.checked == 1) {
       this.whatsIncludedStaffAndStudentsTargets.forEach((el) => el.classList.remove('hidden'));
       this.whatsIncludedStaffOnlyTargets.forEach((el) => el.classList.add('hidden'));
+      this.numberOfStudentsRowTargets.forEach((el) => el.classList.remove('hidden'));
     }
-    this.numberOfStudentsInputTarget.classList.remove('hidden');
-    this.numberOfStudentsButtonTarget.classList.remove('hidden');
-    this.numberOfStudentsCostTarget.classList.remove('hidden');
 
     this.whatsIncludedStaffAndStudentsTarget.classList.remove('hidden');
     this.whatsIncludedStaffOnlyTarget.classList.add('hidden');
