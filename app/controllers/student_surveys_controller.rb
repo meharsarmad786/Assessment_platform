@@ -4,8 +4,10 @@ class StudentSurveysController < ApplicationController
     :find_location, only: [:landing_page]
 
   # Landing page for students that have just clicked the url shared
-  # with them by their teacher generated from the owner/champion's dashboard
+  # with them by their teacher - generated on the owner/champion's dashboard
   # when launching the student survey.
+  #
+  # GET organisation_student_surveys_start_url
   def landing_page
     # TODO: when the student clicks 'Let's go! we need to create the student,
     # student survey & submission (with location if present).
