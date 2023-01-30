@@ -68,7 +68,7 @@ module Assessments
 
         def find_demographics_data!
           @filters = params[:filters].present? ? params[:filters].split(',').uniq : []
-          @demographics_data = DemographicsData.all(@assessment, @question, filters: @filters)
+          @demographics_data = DemographicsData.all(@assessment, @question, StaffSurvey.all_demographics, filters: @filters)
         end
       end
     end
