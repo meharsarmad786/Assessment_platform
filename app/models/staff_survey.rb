@@ -1,28 +1,30 @@
 class StaffSurvey < Result
-  enum sex: {
+  include Demographics
+
+  demographic_enum sex: {
     man: 0, woman: 1, prefer_not_to_say: 2, intersex: 3, trans_man: 4,
     trans_woman: 5, not_listed: 6, none: 7
   }, _prefix: true
-  enum gender: {
+  demographic_enum gender: {
     man: 0, woman: 1, trans_man: 2, trans_woman: 3, non_binary: 4,
     prefer_not_to_say: 5, matches_assignment_at_birth: 6, none: 8
   }, _prefix: true
-  enum sexuality: {
+  demographic_enum sexuality: {
     lgbq: 0, heterosexual: 1, prefer_not_to_say: 2, none: 4
   }, _prefix: true
-  enum religion: {
+  demographic_enum religion: {
     none: 0, muslim: 1, hindu: 2, buddhist: 3, christian: 4, jewish: 5,
     prefer_not_to_say: 6, other: 7, sikh: 8
   }, _prefix: true
-  enum parental_status: {
+  demographic_enum parental_status: {
     parent: 0, carer: 1, guardian: 2, none: 3,
     prefer_not_to_say: 4, parent_or_guardian: 5
   }, _prefix: true
-  enum disability: { yes: 0, no: 1, prefer_not_to_say: 2, additional_needs: 3, both: 4 }, _prefix: true
-  enum belief_in_equal_opportunities: {
+  demographic_enum disability: { yes: 0, no: 1, prefer_not_to_say: 2, additional_needs: 3, both: 4 }, _prefix: true
+  demographic_enum belief_in_equal_opportunities: {
     yes: 0, no: 1, prefer_not_to_say: 2
   }, _prefix: true
-  enum ethnic_group: {
+  demographic_enum ethnic_group: {
     white_british: 0,
     white_irish: 1,
     white_traveller: 2,
@@ -49,49 +51,26 @@ class StaffSurvey < Result
   }, _prefix: true
 
   # New for V2
-  enum disability_declared: { yes: 0, no: 1, prefer_not_to_say: 2 },
+  demographic_enum disability_declared: { yes: 0, no: 1, prefer_not_to_say: 2 },
     _prefix: true
-  enum identifies_disability_as: {
+  demographic_enum identifies_disability_as: {
     physical: 0, invisible: 1, chronic: 2, neurodivergence: 3, learning: 4,
     mental_health: 5, other: 6, prefer_not_to_say: 7
   }, _prefix: true
-  enum age: {
+  demographic_enum age: {
     "16_19": 0, "20_39": 1, "30_39": 2, "40_49": 3, "50_59": 4,
     "60_plus": 5, prefer_not_to_say: 6
   }, _prefix: true
-  enum single_parent: { yes: 0, no: 1, prefer_not_to_say: 2 },
+  demographic_enum single_parent: { yes: 0, no: 1, prefer_not_to_say: 2 },
     _prefix: true
-  enum pregnancy: { yes: 0, no: 1, prefer_not_to_say: 2 },
+  demographic_enum pregnancy: { yes: 0, no: 1, prefer_not_to_say: 2 },
     _prefix: true
-  enum socio_economic_status: {
+  demographic_enum socio_economic_status: {
     never_lower: 0, currently_lower: 1, previously_lower: 2,
     prefer_not_to_say: 3
   }, _prefix: true
 
-  # Useful for constructing big SQL queries with all the demographics
-  ALL_DEMOGRAPHICS = [
-    :gender,
-    :sex,
-    :ethnic_group,
-    :sexuality,
-    :religion,
-    :parental_status,
-    :disability,
-    :belief_in_equal_opportunities,
-
-    :disability_declared,
-    :identifies_disability_as,
-    :age,
-    :single_parent,
-    :pregnancy,
-    :socio_economic_status
-  ]
-
-  # Useful for knowing what demographics can be filtered, e.g. for flagging
-  # questions as important. Note that because we still support old filtering,
-  # 'belief_in_equal_opportunities' is still a filterable demographic, but
-  # should be removed once we stop supporting old filtering.
-  FILTERABLE_DEMOGRAPHICS = ALL_DEMOGRAPHICS - [:disability_declared, :identifies_disability_as]
+  demographics_unfilterable! :disability_declared, :identifies_disability_as
 
   belongs_to :employee
 

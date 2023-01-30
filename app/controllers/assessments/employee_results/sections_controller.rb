@@ -6,8 +6,8 @@ module Assessments
       before_action :load_section, :load_aggregated_answers
 
       def show
-        @important_questions = ImportantQuestions.new @assessment
-        @achievement_questions = AchievementQuestions.new @assessment
+        @important_questions = ImportantQuestions.new @assessment, StaffSurvey.demographics_filterable
+        @achievement_questions = AchievementQuestions.new @assessment, StaffSurvey.demographics_filterable
 
         render layout: false
       end
