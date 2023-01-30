@@ -35,19 +35,14 @@ class Assessment < ApplicationRecord
   # Assessments must have two surveys
   validates :representative_survey, :employee_survey, presence: true
 
-  validate :students_on_role_validation
-  validates_numericality_of :students_on_role, greater_than: 0
+  validates_numericality_of :students_on_role, greater_than: 0, if: proc { |assessment|
+    assessment.organisation&.student_surveys_enabled?
+  }
 
   scope :completed, -> {
     joins(:assessment_transitions)
       .where(assessment_transitions: { to_state: 'employee_assessment_processed' })
   }
-
-  def students_on_role_validation
-    unless organisation&.student_surveys_enabled?
-      errors.add(:students_on_role, 'should be greater than 0 when the organisation has student surveys enabled')
-    end
-  end
 
   def state_machine
     @state_machine ||= AssessmentStateMachine.new(self, transition_class: AssessmentTransition)

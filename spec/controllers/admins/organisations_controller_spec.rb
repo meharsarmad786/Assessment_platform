@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.describe Admins::OrganisationsController do
   let!(:admin) { create :admin }
-  let!(:assessment) { create :assessment }
+  let!(:assessment) { create :assessment, students_on_role: nil }
   let!(:organisation) { assessment.organisation }
   let!(:location) { create :location, :with_representative, assessment: assessment }
   let!(:representative) { location.representative }
@@ -102,7 +102,7 @@ RSpec.describe Admins::OrganisationsController do
             }
             expect(response).to redirect_to(admins_organisations_path)
             expect(flash[:notice]).to eq('Organisation was successfully updated.')
-            expect(organisation.reload.students_on_role).to eq(10)
+            expect(organisation.reload.current_assessment.reload.students_on_role).to eq(10)
           end
 
           it 'expects a students_on_role greater than 0' do
@@ -114,8 +114,7 @@ RSpec.describe Admins::OrganisationsController do
                 students_on_role: '-10' # only relevant test parameter
               }
             }
-            expect(response).to render_template(:edit)
-            expect(flash[:error]).to eq('Invalid input for students_on_role')
+            expect(response).to have_http_status(422)
           end
 
           it 'expects a students_on_role greater than 0' do
@@ -127,8 +126,7 @@ RSpec.describe Admins::OrganisationsController do
                 students_on_role: '-10' # only relevant test parameter
               }
             }
-            expect(response).to render_template(:edit)
-            expect(flash[:error]).to eq('Invalid input for students_on_role')
+            expect(response).to have_http_status(422)
           end
 
           describe 'student_surveys_enabled is converted to a time when other parameters are fine' do
@@ -175,7 +173,7 @@ RSpec.describe Admins::OrganisationsController do
             }
             expect(response).to redirect_to(admins_organisations_path)
             expect(flash[:notice]).to eq('Organisation was successfully updated.')
-            expect(organisation.reload.students_on_role).to be_nil
+            expect(organisation.reload.current_assessment.reload.students_on_role).to be_nil
           end
 
           it 'does not update students_on_role' do
@@ -189,7 +187,7 @@ RSpec.describe Admins::OrganisationsController do
             }
             expect(response).to redirect_to(admins_organisations_path)
             expect(flash[:notice]).to eq('Organisation was successfully updated.')
-            expect(organisation.reload.students_on_role).to be_nil
+            expect(organisation.reload.current_assessment.reload.students_on_role).to be_nil
           end
         end
 
