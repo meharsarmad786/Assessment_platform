@@ -33,7 +33,53 @@
         %input{name: "wants_student_surveys", type: "radio", value: 'false', checked: wants_student_surveys == false, data: {action: "membership-school-cost#hideStudentRow", target: 'membership-school-cost.staffOnly'}}
         Staff Only
 
-  .grid.md:grid-cols-4.gap-5.text-lg.mb-2.lg:mb-3.leading-tight
+  -# MOBILE: Staff & Student Surveys
+  .grid.grid-cols-2.md:hidden.gap-5.text-lg.mb-2.leading-tight
+    .col-span-1
+      %div
+        .font-semibold Number of Staff
+        .text-sm Flat rate fee of £450 x
+        %span.italic.text-sm n
+        %span.text-sm settings
+
+      = number_field_tag :num_of_respondents, nil, required: true, min: 1, placeholder: "e.g. 10", data: {target: 'membership-school-cost.numberOfEmployees'}, class: "rounded-md bg-white shadow-inner py-2 text-center font-number mb-3 md:mb-0 w-2/3 md:w-full"
+      .md:hidden
+        .text-base.hidden.text-red.leading-tight{ data: {target: 'membership-school-cost.minNumOfEmployees'}}
+          Number of staff must be 1 or more
+
+    .col-span-1{data: { target: 'membership-school-cost.numberOfStudentsMobileInput' }}
+      %div
+        .font-semibold Number of Students
+        .text-sm Flat rate fee of £350 x
+        %span.italic.text-sm n
+        %span.text-sm settings
+
+      = number_field_tag :students_on_role, nil, required: true, min: 1, placeholder: "e.g. 10", data: { target: 'membership-school-cost.numberOfStudentsInput' }, class: "rounded-md bg-white shadow-inner py-2 text-center font-number mb-3 md:mb-0 w-2/3 md:w-full"
+      .md:hidden
+        .text-base.hidden.text-red.leading-tight{ data: {target: 'membership-school-cost.minNumOfEmployees'}}
+          Number of staff must be 1 or more
+
+    -# Student and Staff calculate button
+    = link_to "#", data: {action: "membership-school-cost#calculateStudentCost", target: 'membership-school-cost.mobileStaffAndStudentsCalculateButton'}, class: 'col-span-2 button mx-auto bg-purple-dark px-4 text-base text-white mb-3 w-2/3' do
+      .block.h-full.w-full.flex.items-center.justify-center.px-2.py-1.md:p-0
+        .my-auto
+          Calculate
+          = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
+
+    -# Staff only calculate button
+    = link_to "#", data: {action: "membership-school-cost#calculateCost", target: 'membership-school-cost.mobileStaffOnlyCalculateButton'}, class: 'hidden col-span-2 button bg-purple-dark px-4 text-base text-white mb-3 w-2/3' do
+      .block.h-full.w-full.flex.items-center.justify-center.px-2.py-1.md:p-0
+        .my-auto
+          Calculate
+          = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
+
+    .col-span-1.rounded-md.bg-white.shadow-inner.py-2.inline-block.text-center.font-number.text-gray-500.my-2.md:my-0{ class: "w-2/3 md:w-full", data: {target: 'membership-school-cost.totalCost'}}
+      £
+    .col-span-1.rounded-md.bg-white.shadow-inner.py-2.inline-block.text-center.font-number.text-gray-500.my-2.md:my-0{ class: "w-2/3", data: {target: 'membership-school-cost.totalStudentCostMobile'}}
+      £
+
+  -# DESKTOP: Staff only
+  .hidden.md:grid.md:grid-cols-4.gap-5.text-lg.mb-2.lg:mb-3.leading-tight
     .md:col-span-1
       .font-semibold Number of Staff
       .text-sm Flat rate fee of £450 x
@@ -43,23 +89,24 @@
       .md:grid.md:grid-cols-3.md:gap-x-6.gap-y-2.text-2xl.md:text-4xl.md:px-auto.mb-8
         = number_field_tag :num_of_respondents, nil, required: true, min: 1, placeholder: "e.g. 10", data: {target: 'membership-school-cost.numberOfEmployees'}, class: "rounded-md bg-white shadow-inner py-2 text-center font-number mb-3 md:mb-0 w-2/3 md:w-full"
 
-        .md:hidden.mb-2
-          .text-base.hidden.text-red.leading-tight{ data: {target: 'membership-school-cost.minNumOfEmployees'}}
-            Number of staff must be 1 or more
+        -# .md:hidden.mb-2
+        -#   .text-base.hidden.text-red.leading-tight{ data: {target: 'membership-school-cost.minNumOfEmployees'}}
+        -#     Number of staff must be 1 or more
 
         = link_to "#", data: {action: "membership-school-cost#calculateCost"}, class: 'button bg-purple-dark px-4 text-base text-white mb-3 md:mb-0' do
           .block.h-full.w-full.flex.items-center.justify-center.px-2.py-1.md:p-0
             .my-auto
               Calculate
               = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
-        .text-lg.font-semibold.mx-4.md:hidden The total cost for a year's membership is just:
+
+        .text-lg.font-semibold.md:hidden The total cost for a year's membership is just:
         .rounded-md.bg-white.shadow-inner.py-2.inline-block.text-center.font-number.text-gray-500.my-2.md:my-0{ class: "w-2/3 md:w-full", data: {target: 'membership-school-cost.totalCost'}}
           £
         .hidden.md:block
           .text-sm.hidden.text-red.leading-tight{ data: {target: 'membership-school-cost.minNumOfEmployees'}}
             Number of staff must be 1 or more
 
-  -# A row for Student Survey price calculation
+  -# DESKTOP: Staff & Student Surveys
   .grid.md:grid-cols-4.gap-5.text-lg.mb-2.lg:mb-3.leading-tight{{data: { target: 'membership-school-cost.numberOfStudentsRow' }}}
     .hidden.md:block.md:col-span-1
       .font-semibold Number of Students

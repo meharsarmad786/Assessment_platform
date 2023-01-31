@@ -5,7 +5,8 @@ export default class extends Controller {
     'staffOnly', 'costPerEmployee', 'minNumOfEmployees', 'minNumOfTrusts',
     'submitButton', 'multiAcademyTrust', 'numberOfTrusts', 'nonMaintainedSchool',
     'numberOfStudentsInput', 'numberOfStudentsButton', 'numberOfStudentsCost',
-    'numberOfStudentsRow', 'whatsIncludedStaffAndStudents', 'whatsIncludedStaffOnly']
+    'numberOfStudentsRow', 'whatsIncludedStaffAndStudents', 'whatsIncludedStaffOnly',
+    'mobileStaffOnlyCalculateButton', 'mobileStaffAndStudentsCalculateButton', 'numberOfStudentsMobileInput', 'totalStudentCostMobile']
 
   // When a user clicks the calculate cost button, a request is made to
   // the server for the price and then the page is updated with the response.
@@ -81,10 +82,14 @@ export default class extends Controller {
       this.whatsIncludedStaffAndStudentsTargets.forEach((el) => el.classList.add('hidden'));
       this.whatsIncludedStaffOnlyTargets.forEach((el) => el.classList.remove('hidden'));
       this.numberOfStudentsRowTargets.forEach((el) => el.classList.add('hidden'));
+      // mobile
+      this.mobileStaffAndStudentsCalculateButtonTargets.forEach((el) => el.classList.add('hidden'));
+      this.mobileStaffOnlyCalculateButtonTargets.forEach((el) => el.classList.remove('hidden'));
+      this.numberOfStudentsMobileInputTargets.forEach((el) => el.classList.add('hidden'));
     }
-
     this.whatsIncludedStaffAndStudentsTarget.classList.add('hidden');
     this.whatsIncludedStaffOnlyTarget.classList.remove('hidden');
+    this.totalStudentCostMobileTarget.classList.add('hidden');
   }
 
   async showStudentRow(event) {
@@ -94,10 +99,15 @@ export default class extends Controller {
       this.whatsIncludedStaffAndStudentsTargets.forEach((el) => el.classList.remove('hidden'));
       this.whatsIncludedStaffOnlyTargets.forEach((el) => el.classList.add('hidden'));
       this.numberOfStudentsRowTargets.forEach((el) => el.classList.remove('hidden'));
+      // mobile
+      this.mobileStaffAndStudentsCalculateButtonTargets.forEach((el) => el.classList.remove('hidden'));
+      this.mobileStaffOnlyCalculateButtonTargets.forEach((el) => el.classList.add('hidden'));
+      this.numberOfStudentsMobileInputTargets.forEach((el) => el.classList.remove('hidden'));
+      this.totalStudentCostMobileTargets.forEach((el) => el.classList.remove('hidden'));
     }
-
     this.whatsIncludedStaffAndStudentsTarget.classList.remove('hidden');
     this.whatsIncludedStaffOnlyTarget.classList.add('hidden');
+    this.calculateCostMobileTarget.classList.add('mx-auto');
   }
 
   // Takes pence and converts it to pounds.
