@@ -1,0 +1,30 @@
+.mobile-navigation.fixed.lg:hidden.w-72.bg-grey-cta.h-screen.right-0.top-0.z-20.text-white.transform.transform-gpu.translate-x-full.transition-transform{data: {mobile_navigation_target: 'menu'}}
+  -# Background image
+  .opacity-5.absolute.bottom-2.w-full.-z-1
+    = inline_svg_tag 'gec-logo-white.svg', class: 'w-full'
+
+  .m-8
+    .text-3xl.mb-10
+      The GEC App
+
+    - if @show_dashboard_link
+      = render 'application/header/links/mobile', text: 'Dashboard', path: "/"
+    - if @show_employee_results_link
+      = render 'application/header/links/mobile', text: 'Staff Results', path: assessment_employee_results_path(current_user.organisation.most_recent_employee_assessment)
+    - if @show_self_assessment_results_link
+      = render 'application/header/links/mobile', text: 'Self Assessment', path: assessment_self_assessment_results_path(current_user.organisation.most_recent_self_assessment)
+
+    - if current_user
+      = render 'application/header/links/student_results'
+
+    - if @show_action_plan_link
+      = render 'application/header/links/mobile', text: 'Action Plan', path: action_plan_path
+    - if @show_training_hub_link
+      = render 'application/header/links/mobile', text: 'GEC Library', path: resources_path, link_to_args: {target: '_blank'}
+
+    - if user_signed_in?
+      = render 'application/header/links/mobile', text: 'Your Account', path: edit_user_registration_path
+      = render 'application/header/links/mobile', text: 'Sign Out', path: destroy_user_session_path, link_to_args: {method: :delete}
+    - else
+      = render 'application/header/links/mobile', text: 'Sign In', path: new_user_session_path
+

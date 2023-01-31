@@ -14,10 +14,15 @@
         = form.label :owner_id, class: 'form-label'
         %p.text-sm.text-red.ml-2.mb-1 Important: Updating the owner will bump the current owner to a permitted viewer.
         = form.select :owner_id, options_from_collection_for_select(@organisation.users, 'id', 'email', @organisation.owner.id), {}, class: 'form-field'
-      .field
-        = form.label :student_surveys_enabled, class: 'form-label' do
-          = form.check_box :student_surveys_enabled, checked: @organisation.student_surveys_enabled?
-          %span.text-sm.font-extralight.antialiased Student Surveys Enabled
+      %div{ data: { controller: 'student-surveys-enabled' } }
+        .field
+          = form.label :student_surveys_enabled, class: 'form-label' do
+            = form.check_box :student_surveys_enabled, { data: { action: 'student-surveys-enabled#toggle' }, checked: @organisation.student_surveys_enabled? }
+            %span.text-sm.font-extralight.antialiased Student surveys add-on enabled
+        .field{ data: { 'student-surveys-enabled-target': 'studentsOnRoleField' }, class: @organisation.student_surveys_enabled? ? nil : 'hidden' }
+          = form.label :students_on_role, class: 'form-label' do
+            Number of students
+          = form.text_field :students_on_role, class: 'form-field', type: 'number', min: 0, required: @organisation.student_surveys_enabled?, data: { 'student-surveys-enabled-target': 'numberOfStudentsInput' }, value: @students_on_role
 
       .text-right
         = form.submit 'Update', class: 'button green mt-6', data: { confirm: 'Are you sure you want to change the owner?' }

@@ -20,7 +20,7 @@
     }
   }
 
-  /* For tickbox questions on employee surveys, I'd like to act like the
+  /* For tickbox questions on staff surveys, I'd like to act like the
      checkbox is being hovered when any of the label is hovered. Not sure if
      this will affect others too? */
   label:hover {

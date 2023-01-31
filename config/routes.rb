@@ -24,6 +24,7 @@ Rails.application.routes.draw do
 
   resources :organisations, only: [:edit, :update] do
     post :data_request, on: :member
+    post :student_survey_request, on: :member
     get '/student_surveys/start', to: 'student_surveys#landing_page'
   end
 

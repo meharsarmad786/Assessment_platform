@@ -94,4 +94,85 @@ RSpec.describe OrganisationsController do
       end
     end
   end
+
+  # POST '/organisations/:id/student_survey_request'
+  context 'requesting student surveys for an organisation' do
+    context 'as a non-organisation owner' do
+      before do
+        sign_in user
+      end
+
+      it 'does not allow requesting student surveys' do
+        post :student_survey_request, params: { id: organisation.id }
+        expect(flash.alert).to include('You do not have permission to do that')
+      end
+    end
+
+    context 'as an organisation owner' do
+      before do
+        organisation.update(owner: user)
+        sign_in user
+      end
+
+      context 'with Student Surveys disabled' do
+        context 'allows requesting for Student Surveys' do
+          it 'shows a confirmation message' do
+            message = 'Thanks for registering your interest in student surveys. One of our team will be in touch soon!'
+            post :student_survey_request, params: { id: organisation.id }
+            expect(flash.notice).to eq(message)
+          end
+
+          it 'sends a correct email' do
+            expect(organisation.student_surveys_enabled_at).to eq(nil)
+
+            expect do
+              perform_enqueued_jobs do
+                post :student_survey_request, params: { id: organisation.id }
+              end
+            end.to change { ActionMailer::Base.deliveries.size }.by(1)
+
+            email = ActionMailer::Base.deliveries.last
+            # check the recipient
+            # Unless the app is running in Production, this email is sent to dev@pixielabs.io
+            expect(email.to).to include('dev@pixielabs.io')
+            # check the subject
+            expect(email.subject).to eq("#{organisation.name} is interested in purchasing student surveys")
+            # check the body
+            expect(email.body.to_s).to include("#{organisation.name} is interested in purchasing student surveys to add to their existing staff survey description")
+            expect(email.body.to_s).to include("Please reach out to #{organisation.owner.email} for more information")
+          end
+
+          context 'with a different recipient' do
+            before do
+              stub_const('ENV', ENV.to_hash.merge('SUPPORT_EMAIL_ADDRESS' => 'support@example.org'))
+            end
+
+            it 'sends to a recipient specified by an environment variable' do
+              expect(organisation.student_surveys_enabled_at).to eq(nil)
+              perform_enqueued_jobs do
+                post :student_survey_request, params: { id: organisation.id }
+              end
+              email = ActionMailer::Base.deliveries.last
+              expect(email.to).to include('support@example.org')
+            end
+          end
+        end
+
+        context 'with Student Surveys enabled' do
+          before do
+            organisation.update(student_surveys_enabled_at: Time.now)
+          end
+
+          it 'returns early and does not send email to the GEC' do
+            expect do
+              perform_enqueued_jobs do
+                post :student_survey_request, params: { id: organisation.id }
+                expect(flash.notice).to eq(nil)
+              end
+            end.to_not change { ActionMailer::Base.deliveries.size }
+          end
+        end
+      end
+    end
+  end
 end

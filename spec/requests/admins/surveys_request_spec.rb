@@ -158,7 +158,7 @@ RSpec.describe 'Surveys', type: :request do
       get admins_survey_path(survey)
 
       expect(response.body).to include('Your survey currently has no sections.')
-      expect(response.body).to include('Education', 'Employee Survey', 'Draft')
+      expect(response.body).to include('Education', 'Staff Survey', 'Draft')
       expect(response.body).to include('Add new section')
     end
   end

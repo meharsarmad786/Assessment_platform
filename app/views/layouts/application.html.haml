@@ -6,15 +6,15 @@
 
     %div{data: {mobile_navigation_target: 'page'}}
 
-      = render 'application/admin_banner'
-      = render 'application/header'
+      = render 'application/header/admin_banner'
+      = render 'application/header/header'
 
       %main.container.mt-8
-        = render 'application/flash'
+        = render 'application/header/flash'
 
         - if content_for?(:content)
           = yield :content
         - else
           = yield
 
-    = render 'application/mobile_navigation'
+    = render 'application/header/mobile_navigation'

@@ -19,6 +19,10 @@ class Organisation < ApplicationRecord
 
   validates :permitted_domains, presence: true
 
+  def student_surveys_enabled?
+    student_surveys_enabled_at.present? && student_surveys_enabled_at <= Time.now
+  end
+
   def users
     owner = User.where(owner_of: self)
     all_users = owner + viewers + current_reps
