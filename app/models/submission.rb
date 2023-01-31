@@ -1,8 +1,8 @@
-# TODO: Plz comment me!
+# TODO: Plz comment me!
 class Submission < ApplicationRecord
   belongs_to :assessment
   belongs_to :result, polymorphic: true
-  validates :result_type, inclusion: {in: ['SelfAssessment', 'StaffSurvey']}
+  validates :result_type, inclusion: { in: ['SelfAssessment', 'StaffSurvey', 'StudentSurvey'] }
 
   has_many :answers, dependent: :destroy
 
@@ -30,29 +30,29 @@ class Submission < ApplicationRecord
     end
   end
 
-  #checks whether all questions in the SECTION were answered
+  # hecks whether all questions in the SECTION were answered
   def has_completed(section)
-    #same as
+    # same as
     # relevant_answers = self.answers.
-    relevant_answers = answers.
-      joins(question: :section).
+    relevant_answers = answers
+      .joins(question: :section)
       # filtering based on REQUIRED QUESTIONS
-      where(sections: {id: section}, questions: {required: true})
+      .where(sections: { id: section }, questions: { required: true })
 
     # filtering based on ANSWERS
     relevant_answers.count == section.questions.required.count
   end
 
-  #checks whether all questions in the SURVEY were answered
+  # checks whether all questions in the SURVEY were answered
   def is_completed?
     respondent_type = Survey.respondent_types[survey_type]
 
-    total_questions = Question.
-      joins(section: :survey).
-      where(survey: { id: assessment.surveys.pluck(:id), respondent_type: respondent_type })
+    total_questions = Question
+      .joins(section: :survey)
+      .where(survey: { id: assessment.surveys.pluck(:id), respondent_type: respondent_type })
       .required.count
 
-    total_questions == self.answers.joins(:question).
-      where(questions: {required: true}).count
+    total_questions == answers.joins(:question)
+      .where(questions: { required: true }).count
   end
 end

@@ -13,5 +13,9 @@ FactoryBot.define do
     trait :employee do
       association :result, factory: :staff_survey
     end
+
+    trait :student do
+      association :result, factory: :student_survey
+    end
   end
 end
