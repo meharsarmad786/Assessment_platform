@@ -10,30 +10,42 @@ export default class extends Controller {
 
   // When a user clicks the calculate cost button, a request is made to
   // the server for the price and then the page is updated with the response.
+
   async calculateCost(event) {
     event.preventDefault();
 
+    const numberOfTrusts = this.numberOfTrustsTarget.value;
     const numberOfEmployees = this.numberOfEmployeesTarget.value;
+    const numberOfStudents = this.numberOfStudentsInputTarget.value;
 
-    // If the user inputs a number less than 1
-    if (this.multiAcademyTrustTarget.checked == 1) {
-      if (this.numberOfTrustsTarget.value < 1 || numberOfEmployees < 1) {
-        this._revealMinNumOfEmployeesMessage();
-        this._hideMinNumOfEmployeesMessage();
-        this._resetStylesForTotalCost();
-        this._disableSubmitButton();
-        return;
-      }
-    } else if (numberOfEmployees < 1) {
-      this._revealMinNumOfEmployeesMessage();
+    if (this._formInvalid(numberOfTrusts, numberOfEmployees, numberOfStudents)) {
+      this._validateMinNumberOfTargets();
       this._hideMinNumOfEmployeesMessage();
       this._resetStylesForTotalCost();
       this._disableSubmitButton();
+
       return;
     }
 
     this._hideMinNumOfEmployeesMessage();
 
+    if (this.staffOnlyTarget.checked == 1) {
+      this.calculateStaffCost(event);
+    }
+    if (this.staffAndStudentsTarget.checked == 1) {
+      this.calculateStudentAndStaffCost(event);
+    }
+    return;
+  }
+
+  // Form is invalid if we're missing any of the values!
+  _formInvalid(numberOfTrusts, numberOfEmployees, numberOfStudents) {
+    return ((this.multiAcademyTrustTarget.checked == 1 && numberOfTrusts < 1) ||
+      (this.staffAndStudentsTarget.checked == 1 && numberOfStudents < 1) ||
+      numberOfEmployees < 1);
+  }
+
+  async calculateStaffCost(event) {
     // Fetch the cost of the membership
     const response = await fetch('/memberships/calculate_cost.json', {
       method: 'POST',
@@ -52,35 +64,6 @@ export default class extends Controller {
   }
 
   async calculateStudentAndStaffCost(event) {
-    event.preventDefault();
-
-    const numberOfEmployees = this.numberOfEmployeesTarget.value;
-    const numberOfStudentsValue = this.numberOfStudentsInputTarget.value;
-
-    if (this.multiAcademyTrustTarget.checked == 1) {
-      if (this.numberOfTrustsTarget.value < 1 || this.numberOfStudentsInputTarget.value < 1 || this.numberOfTrustsTarget.value == null || this.numberOfStudentsInputTarget.value == null) {
-        this._revealMinNumOfEmployeesMessage();
-        this._hideMinNumOfEmployeesMessage();
-        this._resetStylesForTotalCost();
-        this._disableSubmitButton();
-        return;
-      }
-
-    } else if (numberOfEmployees < 1) {
-      this._revealMinNumOfEmployeesMessage();
-      this._hideMinNumOfEmployeesMessage();
-      this._resetStylesForTotalCost();
-      this._disableSubmitButton();
-      return;
-
-    } else if (numberOfStudentsValue < 1) {
-      this._revealMinNumOfEmployeesMessage();
-      this._hideMinNumOfEmployeesMessage();
-      this._resetStylesForTotalCost();
-      this._disableSubmitButton();
-      return;
-    }
-
     // Fetch the cost of the student surveys
     const response = await fetch('/memberships/calculate_student_survey_cost.json', {
       method: 'POST',
@@ -95,11 +78,7 @@ export default class extends Controller {
     this.totalCostTarget.classList.remove('text-gray-400');
     this.totalCostTarget.innerHTML = `£${this._convertPenceToPounds(parsedResponse.staffCost)}`;
 
-    // Update Student Surveys cost for mobile
-    this.totalStudentCostMobileTarget.classList.remove('text-gray-400');
-    this.totalStudentCostMobileTarget.innerHTML = `£${this._convertPenceToPounds(parsedResponse.studentCost)}`;
-
-    // Update Student Surveys cost for desktop
+    // Update Student Surveys cost for desktop & mobile
     this.numberOfStudentsCostTarget.classList.remove('text-gray-400');
     this.numberOfStudentsCostTarget.innerHTML = `£${this._convertPenceToPounds(parsedResponse.studentCost)}`;
 
@@ -152,21 +131,20 @@ export default class extends Controller {
     }
   }
 
-  _revealMinNumOfEmployeesMessage() {
+  _validateMinNumberOfTargets() {
     if (this.numberOfEmployeesTarget.value < 1) {
       this.minNumOfEmployeesTargets.forEach((el) => el.classList.remove('hidden'));
     }
-    if (this.multiAcademyTrustTarget.checked == 1 && this.numberOfTrustsTarget.value < 1 ) {
+    if (this.multiAcademyTrustTarget.checked == 1 && this.numberOfTrustsTarget.value < 1) {
       this.minNumOfTrustsTarget.classList.remove('hidden');
     }
     if (this.staffAndStudentsTarget.checked == 1 && this.numberOfStudentsInputTarget.value < 1) {
-      console.log(this.numberOfStudentsInputTarget.value);
       this.minNumOfStudentsTargets.forEach((el) => el.classList.remove('hidden'));
     }
   }
 
   _hideMinNumOfEmployeesMessage() {
-    if (this.numberOfEmployeesTarget.value > 1) {
+    if (this.numberOfEmployeesTarget.value >= 1) {
       // Number of employees
       this.minNumOfEmployeesTargets.forEach((el) => el.classList.add('hidden'));
     }
@@ -176,9 +154,9 @@ export default class extends Controller {
       this.minNumOfTrustsTarget.classList.add('hidden');
     }
 
-    if (this.staffOnlyTarget.checked != 1 && this.numberOfStudentsInputTarget.value >= 1) {
+    if (this.staffAndStudentsTarget.checked == 1 && this.numberOfStudentsInputTarget.value >= 1) {
       // Number of students
-      this.minNumOfStudentsTarget.classList.add('hidden');
+      this.minNumOfStudentsTargets.forEach((el) => el.classList.add('hidden'));
     }
   }
 
