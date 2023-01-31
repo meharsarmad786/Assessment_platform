@@ -36,7 +36,7 @@
   -# MOBILE: Staff & Student Surveys
   .grid.grid-cols-2.md:hidden.gap-5.text-lg.mb-2.leading-tight
     .col-span-1
-      %div
+      .mb-2
         .font-semibold Number of Staff
         .text-sm Flat rate fee of £450 x
         %span.italic.text-sm n
@@ -48,7 +48,7 @@
           Number of staff must be 1 or more
 
     .col-span-1{data: { target: 'membership-school-cost.numberOfStudentsMobileInput' }}
-      %div
+      .mb-2
         .font-semibold Number of Students
         .text-sm Flat rate fee of £350 x
         %span.italic.text-sm n
@@ -73,9 +73,9 @@
           Calculate
           = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
 
-    .col-span-1.rounded-md.bg-white.shadow-inner.py-2.inline-block.text-center.font-number.text-gray-500.my-2.md:my-0{ class: "w-2/3 md:w-full", data: {target: 'membership-school-cost.totalCost'}}
+    .col-span-1.rounded-md.bg-white.shadow-inner.py-2.inline-block.text-center.font-number.text-gray-400.my-2.md:my-0{ class: "w-2/3 md:w-full", data: {target: 'membership-school-cost.totalCost'}}
       £
-    .col-span-1.rounded-md.bg-white.shadow-inner.py-2.inline-block.text-center.font-number.text-gray-500.my-2.md:my-0{ class: "w-2/3", data: {target: 'membership-school-cost.totalStudentCostMobile'}}
+    .col-span-1.rounded-md.bg-white.shadow-inner.py-2.inline-block.text-center.font-number.text-gray-400.my-2.md:my-0{ class: "w-2/3", data: {target: 'membership-school-cost.totalStudentCostMobile'}}
       £
 
   -# DESKTOP: Staff only
@@ -100,7 +100,7 @@
               = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
 
         .text-lg.font-semibold.md:hidden The total cost for a year's membership is just:
-        .rounded-md.bg-white.shadow-inner.py-2.inline-block.text-center.font-number.text-gray-500.my-2.md:my-0{ class: "w-2/3 md:w-full", data: {target: 'membership-school-cost.totalCost'}}
+        .rounded-md.bg-white.shadow-inner.py-2.inline-block.text-center.font-number.text-gray-400.my-2.md:my-0{ class: "w-2/3 md:w-full", data: {target: 'membership-school-cost.totalCost'}}
           £
         .hidden.md:block
           .text-sm.hidden.text-red.leading-tight{ data: {target: 'membership-school-cost.minNumOfEmployees'}}
@@ -122,7 +122,7 @@
             Calculate
             = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
 
-      .rounded-md.bg-white.shadow-inner.py-2.inline-block.text-center.font-number.text-gray-500.my-2.md:my-0{ class: "w-2/3 md:w-full", data: {target: 'membership-school-cost.numberOfStudentsCost'}}
+      .rounded-md.bg-white.shadow-inner.py-2.inline-block.text-center.font-number.text-gray-400.my-2.md:my-0{ class: "w-2/3 md:w-full", data: {target: 'membership-school-cost.numberOfStudentsCost'}}
         £
 
   = render 'whats_included'
