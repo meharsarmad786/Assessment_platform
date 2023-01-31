@@ -1,19 +1,18 @@
 # Responsible for handling the Student Surveys.
 class StudentSurveysController < ApplicationController
   before_action :find_organisation, :find_assessment, :ensure_student_survey_launched!,
-    :find_location, only: [:landing_page]
+    :find_location, only: [:new]
 
   # Landing page for students that have just clicked the url shared
   # with them by their teacher - generated on the owner/champion's dashboard
   # when launching the student survey.
   #
   # GET organisation_student_surveys_start_url
-  def landing_page
-    # TODO: when the student clicks 'Let's go! we need to create the student,
-    # student survey & submission (with location if present).
-    # See staff_surveys_controller #create for similar logic.
-    # (maybe this action should be new instead of landing_page thinking about it..?)
+  def new
   end
+  # TODO: when the student clicks 'Let's go! we need to create the student,
+  # student survey & submission (with location if present).
+  # See staff_surveys_controller #create for similar logic.
 
   private
 

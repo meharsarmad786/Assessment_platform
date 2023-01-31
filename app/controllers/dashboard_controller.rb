@@ -196,7 +196,8 @@ class DashboardController < ApplicationController
     number_submitted_surveys = @assessment.student_surveys.submitted.count
     total_number_students = @assessment.students_on_role
     # students_on_role is not a required field. Once all work for creating student surveys has been done
-    # in theory it will always have a value at this point, at the time of writing it can still be nil.
+    # in theory students_on_role will always have a value if student surveys are enabled,
+    # at the time of writing it can still be nil.
     # In the view if this is nil then we don't show the completion rate.
     @percentage_submitted = total_number_students.nil? ? nil : number_submitted_surveys / total_number_students.to_f
     @launch_date = @assessment.student_survey_launched_at
