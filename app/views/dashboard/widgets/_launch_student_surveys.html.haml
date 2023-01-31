@@ -18,11 +18,11 @@
         - if @assessment.student_surveys_launchable?
           .text-center.md:text-left
             = link_to launch_student_surveys_assessment_path(@assessment), method: :post, class: 'button white shadow-emboss-light-bg' do
-              Launch Assessment
+              Launch Survey
         - else
           %p.mb-8.text-black
             You will be able to launch your Student Survey once you have
             closed your Staff Assessments.
           .text-center.md:text-left
             %button.button.white.capitalize.opacity-50{disabled: true}
-              Launch Assessment
+              Launch Survey

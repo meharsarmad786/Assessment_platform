@@ -42,9 +42,18 @@
       .text-black.mt-4.text-sm
         Please contact your school champions to find and share the setting-specific survey URL's from their dashboard.
   - else
-    -# Multi Academy Trust Champions & other Schools (not MATs) Owners
-    .hidden.md:block.lg:hidden
-      .font-bold.text-black.mt-2.md:mt-4
-        Share this link with your students
-      .mt-2
-        = render 'dashboard/utility/copyable_magic_link', url: organisation_student_surveys_start_url(@organisation)
+    - if @locations.present?
+      - @locations.each do |location|
+        -# Multi Academy Trust Champions
+        .lg:hidden
+          .text-black.font-semibold.mt-4.text-sm
+            Share this link with your students at #{location.name}
+          .mt-2.text-sm
+            = render 'dashboard/utility/copyable_magic_link', url: organisation_student_surveys_start_url(@organisation, location_id: location.id)
+    - else
+      -# Other School (not MATs) Owners
+      .lg:hidden
+        .text-black.font-semibold.mt-4.text-sm
+          Share this link with your students
+        .mt-2.text-sm
+          = render 'dashboard/utility/copyable_magic_link', url: organisation_student_surveys_start_url(@organisation)

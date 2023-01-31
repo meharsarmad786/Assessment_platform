@@ -16,7 +16,7 @@
           .text-black.mt-4.text-sm
             Please contact your school champions to find and share the setting-specific survey URL's from their dashboard.
       - else
-        -# Multi Academy Trust Champions & other Schools (not MATs) Owners
+        -# Multi Academy Trust Champions
         - if @locations.present?
           - @locations.each do |location|
             .hidden.lg:block
@@ -25,12 +25,12 @@
               .mt-2.text-sm
                 = render 'dashboard/utility/copyable_magic_link', url: organisation_student_surveys_start_url(@organisation, location_id: location.id)
         - else
+          -# other Schools (not MATs) Owners
           .hidden.lg:block
             .text-black.font-semibold.mt-4.text-sm
               Share this link with your students
             .mt-2.text-sm
               = render 'dashboard/utility/copyable_magic_link', url: organisation_student_surveys_start_url(@organisation)
-
 
     %div.lg:mx-auto
       .rounded-full.shadow-inner.bg-black.bg-opacity-5.h-full.w-20.ml-5.flex.relative.overflow-hidden
@@ -43,9 +43,18 @@
       .text-black.mt-4.text-sm
         Please contact your school champions to find and share the setting-specific survey URL's from their dashboard.
   - else
-    -# Multi Academy Trust Champions & Other School (not MATs) Owners
-    .lg:hidden
-      .text-black.font-semibold.mt-4.text-sm
-        Share this link with your students
-      .mt-2.text-sm
-        = render 'dashboard/utility/copyable_magic_link', url: magic_link_url
+    - if @locations.present?
+      - @locations.each do |location|
+        -# Multi Academy Trust Champions
+        .lg:hidden
+          .text-black.font-semibold.mt-4.text-sm
+            Share this link with your students at #{location.name}
+          .mt-2.text-sm
+            = render 'dashboard/utility/copyable_magic_link', url: organisation_student_surveys_start_url(@organisation, location_id: location.id)
+      - else
+        -# Other School (not MATs) Owners
+        .lg:hidden
+          .text-black.font-semibold.mt-4.text-sm
+            Share this link with your students
+          .mt-2.text-sm
+            = render 'dashboard/utility/copyable_magic_link', url: organisation_student_surveys_start_url(@organisation)
