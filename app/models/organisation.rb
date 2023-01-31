@@ -39,7 +39,7 @@ class Organisation < ApplicationRecord
   end
 
   def student_surveys_enabled?
-    student_surveys_enabled_at.present?
+    student_surveys_enabled_at.present? && student_surveys_enabled_at <= Time.now
   end
 
   def mat?
