@@ -144,7 +144,7 @@ RSpec.describe OrganisationsController do
 
           context 'with a different recipient' do
             before do
-              stub_const('ENV', { 'SUPPORT_EMAIL_ADDRESS' => 'support@example.org' })
+              stub_const('ENV', ENV.to_hash.merge('SUPPORT_EMAIL_ADDRESS' => 'support@example.org'))
             end
 
             it 'sends to a recipient specified by an environment variable' do
