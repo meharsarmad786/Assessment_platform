@@ -2,7 +2,7 @@ import { Controller } from "stimulus"
 
 export default class extends Controller {
   static targets = ['form', 'totalCost', 'numberOfEmployees', 'staffAndStudents',
-    'staffOnly', 'costPerEmployee', 'minNumOfEmployees', 'minNumOfTrusts',
+    'staffOnly', 'costPerEmployee', 'minNumOfEmployees', 'minNumOfTrusts', 'minNumOfStudents',
     'submitButton', 'multiAcademyTrust', 'numberOfTrusts', 'nonMaintainedSchool',
     'numberOfStudentsInput', 'numberOfStudentsButton', 'numberOfStudentsCost',
     'numberOfStudentsRow', 'whatsIncludedStaffAndStudents', 'whatsIncludedStaffOnly',
@@ -45,17 +45,40 @@ export default class extends Controller {
     const parsedReponse = await response.json();
 
     // Update the total cost
-    this.totalCostTarget.classList.remove('text-gray-500');
+    this.totalCostTarget.classList.remove('text-gray-400');
     this.totalCostTarget.innerHTML = `£${this._convertPenceToPounds(parsedReponse.cost)}`;
     // Enable the submit button
     this._enableSubmitButton();
   }
 
-  async calculateStudentCost(event) {
+  async calculateStudentAndStaffCost(event) {
     event.preventDefault();
 
-    if (this.numberOfStudentsInputTarget.input !== null ) {
-      const numberOfStudentsValue = this.numberOfStudentsInputTarget.value;
+    const numberOfEmployees = this.numberOfEmployeesTarget.value;
+    const numberOfStudentsValue = this.numberOfStudentsInputTarget.value;
+
+    if (this.multiAcademyTrustTarget.checked == 1) {
+      if (this.numberOfTrustsTarget.value < 1 || this.numberOfStudentsInputTarget.value < 1 || this.numberOfTrustsTarget.value == null || this.numberOfStudentsInputTarget.value == null) {
+        this._revealMinNumOfEmployeesMessage();
+        this._hideMinNumOfEmployeesMessage();
+        this._resetStylesForTotalCost();
+        this._disableSubmitButton();
+        return;
+      }
+
+    } else if (numberOfEmployees < 1) {
+      this._revealMinNumOfEmployeesMessage();
+      this._hideMinNumOfEmployeesMessage();
+      this._resetStylesForTotalCost();
+      this._disableSubmitButton();
+      return;
+
+    } else if (numberOfStudentsValue < 1) {
+      this._revealMinNumOfEmployeesMessage();
+      this._hideMinNumOfEmployeesMessage();
+      this._resetStylesForTotalCost();
+      this._disableSubmitButton();
+      return;
     }
 
     // Fetch the cost of the student surveys
@@ -68,9 +91,18 @@ export default class extends Controller {
     });
     const parsedResponse = await response.json();
 
-    // Update the Student Surveys cost
-    this.numberOfStudentsCostTarget.classList.remove('text-gray-500');
-    this.numberOfStudentsCostTarget.innerHTML = `£${this._convertPenceToPounds(parsedResponse.cost)}`;
+    // Update Staff Surveys cost
+    this.totalCostTarget.classList.remove('text-gray-400');
+    this.totalCostTarget.innerHTML = `£${this._convertPenceToPounds(parsedResponse.staffCost)}`;
+
+    // Update Student Surveys cost for mobile
+    this.totalStudentCostMobileTarget.classList.remove('text-gray-400');
+    this.totalStudentCostMobileTarget.innerHTML = `£${this._convertPenceToPounds(parsedResponse.studentCost)}`;
+
+    // Update Student Surveys cost for desktop
+    this.numberOfStudentsCostTarget.classList.remove('text-gray-400');
+    this.numberOfStudentsCostTarget.innerHTML = `£${this._convertPenceToPounds(parsedResponse.studentCost)}`;
+
     // Enable the submit button
     this._enableSubmitButton();
   }
@@ -127,6 +159,10 @@ export default class extends Controller {
     if (this.multiAcademyTrustTarget.checked == 1 && this.numberOfTrustsTarget.value < 1 ) {
       this.minNumOfTrustsTarget.classList.remove('hidden');
     }
+    if (this.staffAndStudentsTarget.checked == 1 && this.numberOfStudentsInputTarget.value < 1) {
+      console.log(this.numberOfStudentsInputTarget.value);
+      this.minNumOfStudentsTargets.forEach((el) => el.classList.remove('hidden'));
+    }
   }
 
   _hideMinNumOfEmployeesMessage() {
@@ -138,6 +174,11 @@ export default class extends Controller {
     if (this.multiAcademyTrustTarget.checked != 1 || (this.multiAcademyTrustTarget.checked == 1 && this.numberOfTrustsTarget.value >= 1)) {
       // Number of trusts
       this.minNumOfTrustsTarget.classList.add('hidden');
+    }
+
+    if (this.staffOnlyTarget.checked != 1 && this.numberOfStudentsInputTarget.value >= 1) {
+      // Number of students
+      this.minNumOfStudentsTarget.classList.add('hidden');
     }
   }
 
@@ -164,7 +205,7 @@ export default class extends Controller {
   // Reverts the HTML and CSS to the orginal content and styles
   // for the Cost section.
   _resetStylesForTotalCost() {
-    this.totalCostTarget.classList.add('text-gray-500');
+    this.totalCostTarget.classList.add('text-gray-400');
     this.totalCostTarget.innerHTML = '£';
   }
 }

@@ -56,11 +56,11 @@
 
       = number_field_tag :students_on_role, nil, required: true, min: 1, placeholder: "e.g. 10", data: { target: 'membership-school-cost.numberOfStudentsInput' }, class: "rounded-md bg-white shadow-inner py-2 text-center font-number mb-3 md:mb-0 w-2/3 md:w-full"
       .md:hidden
-        .text-base.hidden.text-red.leading-tight{ data: {target: 'membership-school-cost.minNumOfEmployees'}}
-          Number of staff must be 1 or more
+        .text-base.hidden.text-red.leading-tight{ data: {target: 'membership-school-cost.minNumOfStudents'}}
+          Number of students must be 1 or more
 
     -# Student and Staff calculate button
-    = link_to "#", data: {action: "membership-school-cost#calculateStudentCost", target: 'membership-school-cost.mobileStaffAndStudentsCalculateButton'}, class: 'col-span-2 button mx-auto bg-purple-dark px-4 text-base text-white mb-3 w-2/3' do
+    = link_to "#", data: {action: "membership-school-cost#calculateStudentAndStaffCost", target: 'membership-school-cost.mobileStaffAndStudentsCalculateButton'}, class: 'col-span-2 button mx-auto bg-purple-dark px-4 text-base text-white mb-3 w-2/3' do
       .block.h-full.w-full.flex.items-center.justify-center.px-2.py-1.md:p-0
         .my-auto
           Calculate
@@ -89,10 +89,6 @@
       .md:grid.md:grid-cols-3.md:gap-x-6.gap-y-2.text-2xl.md:text-4xl.md:px-auto.mb-8
         = number_field_tag :num_of_respondents, nil, required: true, min: 1, placeholder: "e.g. 10", data: {target: 'membership-school-cost.numberOfEmployees'}, class: "rounded-md bg-white shadow-inner py-2 text-center font-number mb-3 md:mb-0 w-2/3 md:w-full"
 
-        -# .md:hidden.mb-2
-        -#   .text-base.hidden.text-red.leading-tight{ data: {target: 'membership-school-cost.minNumOfEmployees'}}
-        -#     Number of staff must be 1 or more
-
         = link_to "#", data: {action: "membership-school-cost#calculateCost"}, class: 'button bg-purple-dark px-4 text-base text-white mb-3 md:mb-0' do
           .block.h-full.w-full.flex.items-center.justify-center.px-2.py-1.md:p-0
             .my-auto
@@ -103,7 +99,7 @@
         .rounded-md.bg-white.shadow-inner.py-2.inline-block.text-center.font-number.text-gray-400.my-2.md:my-0{ class: "w-2/3 md:w-full", data: {target: 'membership-school-cost.totalCost'}}
           £
         .hidden.md:block
-          .text-sm.hidden.text-red.leading-tight{ data: {target: 'membership-school-cost.minNumOfEmployees'}}
+          .text-sm.text-red.hidden.leading-tight{ data: {target: 'membership-school-cost.minNumOfEmployees'}}
             Number of staff must be 1 or more
 
   -# DESKTOP: Staff & Student Surveys
@@ -116,7 +112,7 @@
     .hidden.md:col-span-3.md:grid.md:grid-cols-3.md:gap-x-6.gap-y-2.text-2xl.md:text-4xl.md:px-auto.mb-8
       = number_field_tag :students_on_role, nil, required: true, min: 1, placeholder: "e.g. 10", data: { target: 'membership-school-cost.numberOfStudentsInput' }, class: "rounded-md bg-white shadow-inner py-2 text-center font-number mb-3 md:mb-0 w-2/3 md:w-full"
 
-      = link_to "#", data: { action: "membership-school-cost#calculateStudentCost", target: 'membership-school-cost.numberOfStudentsButton' }, class: 'button bg-purple-dark px-4 text-base text-white mb-3 md:mb-0' do
+      = link_to "#", data: { action: "membership-school-cost#calculateStudentAndStaffCost", target: 'membership-school-cost.numberOfStudentsButton' }, class: 'button bg-purple-dark px-4 text-base text-white mb-3 md:mb-0' do
         .block.h-full.w-full.flex.items-center.justify-center.px-2.py-1.md:p-0
           .my-auto
             Calculate
@@ -124,6 +120,9 @@
 
       .rounded-md.bg-white.shadow-inner.py-2.inline-block.text-center.font-number.text-gray-400.my-2.md:my-0{ class: "w-2/3 md:w-full", data: {target: 'membership-school-cost.numberOfStudentsCost'}}
         £
+      .hidden.md:block
+        .text-sm.text-red.hidden.leading-tight{ data: {target: 'membership-school-cost.minNumOfStudents'}}
+          Number of students must be 1 or more
 
   = render 'whats_included'
 

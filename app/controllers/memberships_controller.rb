@@ -74,8 +74,12 @@ class MembershipsController < ApplicationController
   def calculate_student_survey_cost
     number_of_trusts = params[:num_of_schools].to_i
     school_type = params[:school_type]
-    cost = PriceCalculator.student_survey_cost(number_of_trusts, school_type)
-    render json: { cost: cost }
+    staff_cost = PriceCalculator.cost(number_of_trusts, school_type)
+    student_cost = PriceCalculator.student_survey_cost(number_of_trusts, school_type)
+    render json: {
+      staffCost: staff_cost,
+      studentCost: student_cost
+    }
   end
 
   private
