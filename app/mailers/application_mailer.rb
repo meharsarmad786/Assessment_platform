@@ -1,4 +1,4 @@
 class ApplicationMailer < ActionMailer::Base
-  default from: ENV['EMAIL_PRODUCTION']
+  default from: 'office@thegec.org'
   layout 'mailer'
 end
