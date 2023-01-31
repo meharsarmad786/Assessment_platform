@@ -141,6 +141,24 @@ RSpec.describe OrganisationsController do
             expect(email.body.to_s).to include("#{organisation.name} is interested in purchasing student surveys to add to their existing staff survey description")
             expect(email.body.to_s).to include("Please reach out to #{organisation.owner.email} for more information")
           end
+
+          context 'with a different recipient' do
+            before do
+              allow(ENV)
+                .to receive(:[])
+                .with('SUPPORT_EMAIL_ADDRESS')
+                .and_return('support@example.org')
+            end
+
+            it 'sends to a recipient specified by an environment variable' do
+              expect(organisation.student_surveys_enabled_at).to eq(nil)
+              perform_enqueued_jobs do
+                post :student_survey_request, params: { id: organisation.id }
+              end
+              email = ActionMailer::Base.deliveries.last
+              expect(email.to).to include('support@example.org')
+            end
+          end
         end
 
         context 'with Student Surveys enabled' do
