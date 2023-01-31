@@ -55,6 +55,18 @@ class Assessment < ApplicationRecord
     )
   end
 
+  def launch_student_survey!
+    if student_surveys_launchable?
+      update(student_survey_launched_at: Time.current)
+    else
+      errors.add(
+        :student_survey_launched_at,
+        'Unable to launch student surveys. Please ensure student surveys are enabled and staff surveys are closed.'
+      )
+      false
+    end
+  end
+
   def student_surveys_enabled?
     organisation.student_surveys_enabled?
   end
@@ -64,17 +76,17 @@ class Assessment < ApplicationRecord
   end
 
   def student_surveys_launchable?
-    student_surveys_enabled? &&
     staff_assessment_completed? &&
+    student_surveys_enabled? &&
     !student_surveys_launched?
   end
 
   def student_surveys_launched?
-    student_survey_launched_at.present?
+    student_survey_launched_at.present? && student_survey_launched_at <= Time.current
   end
 
   def student_surveys_closed?
-    student_survey_closed_at.present?
+    student_survey_closed_at.present? && student_survey_closed_at <= Time.current
   end
 
   # Check whether all the self-assessments have been submitted for this
