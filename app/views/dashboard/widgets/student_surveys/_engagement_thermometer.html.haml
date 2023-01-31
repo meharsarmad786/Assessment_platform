@@ -51,10 +51,10 @@
             Share this link with your students at #{location.name}
           .mt-2.text-sm
             = render 'dashboard/utility/copyable_magic_link', url: organisation_student_surveys_start_url(@organisation, location_id: location.id)
-      - else
-        -# Other School (not MATs) Owners
-        .lg:hidden
-          .text-black.font-semibold.mt-4.text-sm
-            Share this link with your students
-          .mt-2.text-sm
-            = render 'dashboard/utility/copyable_magic_link', url: organisation_student_surveys_start_url(@organisation)
+    - else
+      -# Other School (not MATs) Owners
+      .lg:hidden
+        .text-black.font-semibold.mt-4.text-sm
+          Share this link with your students
+        .mt-2.text-sm
+          = render 'dashboard/utility/copyable_magic_link', url: organisation_student_surveys_start_url(@organisation)

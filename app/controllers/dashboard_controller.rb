@@ -43,9 +43,7 @@ class DashboardController < ApplicationController
         load_employee_assessment_sections!
         load_employee_assessment_results!
 
-        if @organisation.student_surveys_enabled?
-          load_student_surveys!
-        end
+        load_student_surveys! if @organisation.student_surveys_enabled?
 
         render 'dashboard/representatives/employee_assessment_processed'
         return
@@ -189,9 +187,7 @@ class DashboardController < ApplicationController
     load_employee_assessment_sections!
     load_employee_assessment_results!
 
-    if @organisation.student_surveys_enabled?
-      load_student_surveys!
-    end
+    load_student_surveys! if @organisation.student_surveys_enabled?
 
     render 'dashboard/owners/employee_assessment_processed'
   end
