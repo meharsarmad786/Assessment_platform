@@ -5,17 +5,35 @@ class RegistrationsController < Devise::RegistrationsController
     @num_of_respondents = params[:num_of_respondents].to_i
     @num_of_schools = params[:num_of_schools].to_i
     @school_type = params[:school_type]
+    @wants_student_surveys = params[:wants_student_surveys]
+    @students_on_role = params[:students_on_role].to_i
 
+    # These checks are to ensure that someone isn't messing with the query params
     if @num_of_respondents < 1
-      # This check is to ensure that someone isn't messing with the query params
-      flash[:alert] = 'Please enter a number greater than 0 for the number of Employees'
+      flash[:alert] = 'Please enter a number greater than 0 for the number of Staff'
       redirect_to new_membership_path
       return
     end
+
+    unless ['true', 'false'].include? @wants_student_surveys
+      pp @wants_student_surveys
+      flash[:alert] = 'Please select whether you wish to survey your Staff as well as Students or Staff only'
+      redirect_to new_membership_path
+      return
+    end
+
+    # Validate number of students if the Student Survey was selected
+    if ActiveModel::Type::Boolean.new.cast(@wants_student_surveys) && @students_on_role < 1
+      flash[:alert] = 'Please enter a number greater than 0 for the number of Students'
+      redirect_to new_membership_path
+      return
+    end
+
     super
   end
 
   # This method does a lot.
+  # ... Do we have a controller/request spec for it?
   # - It creates a new user.
   # - Then it creates a new organisation for that user.
   # - Finally, it creates a new assessment for that org with the number of
@@ -25,8 +43,8 @@ class RegistrationsController < Devise::RegistrationsController
     @num_of_schools = params[:num_of_schools].to_i
     @organisation_name = params[:organisation_name]
     @school_type = params[:school_type]
-    # add wants_student_surveys here!
-    # add students_on_role here!
+    wants_student_surveys = params[:wants_student_surveys]
+    students_on_role = params[:students_on_role]
 
     ActiveRecord::Base.transaction do
       # A lot of the code below has been lifted out of Devise.
@@ -59,8 +77,12 @@ class RegistrationsController < Devise::RegistrationsController
         permitted_domains: parsed_email.domain,
         membership_active_until: 1.year.from_now,
         school_type: @school_type
-        # save wants_student_surveys here!
       }
+
+      # Activate student surveys for an organisation
+      if ActiveModel::Type::Boolean.new.cast(wants_student_surveys)
+        organisation_params.merge!(student_surveys_enabled_at: Time.now)
+      end
 
       if @school_type == 'multi_academy_trust'
         organisation_params.merge!(has_locations: true)
@@ -78,8 +100,8 @@ class RegistrationsController < Devise::RegistrationsController
         num_of_respondents: @num_of_respondents,
         num_of_schools: @num_of_schools,
         employee_survey: active_employee_survey.survey,
-        representative_survey: active_representative_survey.survey
-        # save students_on_role here!
+        representative_survey: active_representative_survey.survey,
+        students_on_role: students_on_role
       )
     end
 

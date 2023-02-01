@@ -37,7 +37,7 @@ RSpec.describe 'Signup', type: :feature, js: true do
       end
 
       it 'works for a non-maintained/international school' do
-        page.choose('A Non-Maintained/ International School')
+        choose('A Non-Maintained/ International School')
         fill_in 'num_of_respondents', with: 12
         click_link 'Calculate'
         expect(page).to have_content '£900'
@@ -47,7 +47,7 @@ RSpec.describe 'Signup', type: :feature, js: true do
       end
 
       it 'works for a multi academy trust/ LAs' do
-        page.choose('Multi-academy trust (MAT)/ LAs')
+        choose('Multi-academy trust (MAT)/ LAs')
         fill_in 'Number of settings', with: 2
         fill_in 'num_of_respondents', with: 12
         click_link 'Calculate'
@@ -61,7 +61,7 @@ RSpec.describe 'Signup', type: :feature, js: true do
       it "doesn't let me use a weak password" do
         weedy_password = 'thegec'
 
-        visit '/users/sign_up?num_of_respondents=10'
+        visit '/users/sign_up?num_of_respondents=10&wants_student_surveys=false'
         fill_in 'organisation_name', with: organisation_name
         fill_in 'user_email', with: email
         fill_in 'user_password', with: weedy_password
@@ -74,7 +74,7 @@ RSpec.describe 'Signup', type: :feature, js: true do
 
     context 'selecting Student and Staff Surveys' do
       before do
-        page.choose('Staff & Students')
+        choose('Staff & Students')
         expect(page).to have_content 'How much will GEC Membership be?'
       end
 
@@ -95,7 +95,7 @@ RSpec.describe 'Signup', type: :feature, js: true do
       end
 
       it 'works for a non-maintained/international school' do
-        page.choose('A Non-Maintained/ International School')
+        choose('A Non-Maintained/ International School')
         fill_in 'num_of_respondents', with: 12
         fill_in 'students_on_role', with: 12
         click_link 'Calculate'
@@ -112,7 +112,7 @@ RSpec.describe 'Signup', type: :feature, js: true do
       end
 
       it 'works for a multi academy trust/ LAs' do
-        page.choose('Multi-academy trust (MAT)/ LAs')
+        choose('Multi-academy trust (MAT)/ LAs')
         fill_in 'Number of settings', with: 2
         fill_in 'num_of_respondents', with: 12
         fill_in 'students_on_role', with: 12
@@ -133,7 +133,7 @@ RSpec.describe 'Signup', type: :feature, js: true do
       it "doesn't let me use a weak password" do
         weedy_password = 'thegec'
 
-        visit '/users/sign_up?num_of_respondents=10'
+        visit '/users/sign_up?num_of_respondents=10&wants_student_surveys=false'
         fill_in 'organisation_name', with: organisation_name
         fill_in 'user_email', with: email
         fill_in 'user_password', with: weedy_password
