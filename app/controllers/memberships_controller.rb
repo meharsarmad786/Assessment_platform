@@ -11,9 +11,10 @@ class MembershipsController < ApplicationController
 
   def create
     respondents_string = params[:num_of_respondents]
+    students_on_role_string = params[:students_on_role]
     school_type = params[:school_type]
-    wants_student_surveys = params[:wants_student_surveys]
     num_of_schools = params[:num_of_schools]
+    wants_student_surveys = params[:wants_student_surveys]
 
     if not_integer?(respondents_string)
       flash[:alert] = 'The number of staff must be a whole number.'
@@ -27,7 +28,34 @@ class MembershipsController < ApplicationController
       redirect_to new_membership_path
       return
     end
-    redirect_to new_user_registration_path(num_of_respondents: respondents, school_type: school_type, wants_student_surveys: wants_student_surveys, num_of_schools: num_of_schools)
+
+    registration_params = {
+      num_of_respondents: respondents,
+      school_type: school_type,
+      wants_student_surveys: wants_student_surveys,
+      num_of_schools: num_of_schools
+    }
+
+    # If owner selected student surveys as an option
+    # We do an extra validation of students_on_role
+    if ActiveModel::Type::Boolean.new.cast(wants_student_surveys)
+      if not_integer?(students_on_role_string)
+        flash[:alert] = 'The number of students must be a whole number.'
+        redirect_to new_membership_path
+        return
+      end
+
+      students = students_on_role_string.to_i
+      if students < 1
+        flash[:alert] = 'The number of students must be 1 or greater.'
+        redirect_to new_membership_path
+        return
+      end
+
+      registration_params.merge!(students_on_role: students)
+    end
+
+    redirect_to new_user_registration_path(registration_params)
   end
 
   def renew_create
