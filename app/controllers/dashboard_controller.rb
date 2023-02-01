@@ -43,6 +43,8 @@ class DashboardController < ApplicationController
         load_employee_assessment_sections!
         load_employee_assessment_results!
 
+        # We only need to show the student survey widget if the organisation has purchased them
+        # and only once staff surveys are completed (:employee_assessment_processed)
         load_student_surveys! if @organisation.student_surveys_enabled?
 
         render 'dashboard/representatives/employee_assessment_processed'
@@ -120,8 +122,10 @@ class DashboardController < ApplicationController
       @resources = []
     end
 
-    # Handle showing the widgets based on the state of the assessment
-    # Widgets defined below.
+    # Handle showing the correct widgets based on the state of the assessment.
+    # Each method below that matches a state will load the correct variables for the widgets
+    # that we need to display at that point in the assessment.
+    # Each one renders a view that in turn will render the correct widget partials.
     if respond_to?(@assessment.current_state, true)
       send(@assessment.current_state)
     end
@@ -187,6 +191,8 @@ class DashboardController < ApplicationController
     load_employee_assessment_sections!
     load_employee_assessment_results!
 
+    # We only need to show the student survey widget if the organisation has purchased them
+    # and only once staff surveys are completed (:employee_assessment_processed)
     load_student_surveys! if @organisation.student_surveys_enabled?
 
     render 'dashboard/owners/employee_assessment_processed'
@@ -195,9 +201,9 @@ class DashboardController < ApplicationController
   def load_student_surveys!
     number_submitted_surveys = @assessment.student_surveys.submitted.count
     total_number_students = @assessment.students_on_role
-    # students_on_role is not a required field. Once all work for creating student surveys has been done
-    # in theory students_on_role will always have a value if student surveys are enabled,
-    # at the time of writing it can still be nil.
+    # students_on_role is not a required field. In theory students_on_role will always
+    # have a value because an admin will fill it in when they enable student surveys for an organisation.
+    # At the time of writing students_on_role can still be nil so I'm handling it.
     # In the view if this is nil then we don't show the completion rate.
     @percentage_submitted = total_number_students.nil? ? nil : number_submitted_surveys / total_number_students.to_f
     @launch_date = @assessment.student_survey_launched_at
