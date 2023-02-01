@@ -25,6 +25,8 @@ class RegistrationsController < Devise::RegistrationsController
     @num_of_schools = params[:num_of_schools].to_i
     @organisation_name = params[:organisation_name]
     @school_type = params[:school_type]
+    # add wants_student_surveys here!
+    # add students_on_role here!
 
     ActiveRecord::Base.transaction do
       # A lot of the code below has been lifted out of Devise.
@@ -57,6 +59,7 @@ class RegistrationsController < Devise::RegistrationsController
         permitted_domains: parsed_email.domain,
         membership_active_until: 1.year.from_now,
         school_type: @school_type
+        # save wants_student_surveys here!
       }
 
       if @school_type == 'multi_academy_trust'
@@ -76,6 +79,7 @@ class RegistrationsController < Devise::RegistrationsController
         num_of_schools: @num_of_schools,
         employee_survey: active_employee_survey.survey,
         representative_survey: active_representative_survey.survey
+        # save students_on_role here!
       )
     end
 
