@@ -106,6 +106,7 @@ export default class extends Controller {
 
     this.numberOfStudentsInputTarget.classList.add('hidden');
     this.numberOfStudentsCostTarget.classList.add('hidden');
+    this.numberOfStudentsInputTarget.required = false;
 
     // Recalculate new total cost (only Staff Survey)
     this.calculateCost(event);
@@ -125,6 +126,7 @@ export default class extends Controller {
 
     this.numberOfStudentsInputTarget.classList.remove('hidden');
     this.numberOfStudentsCostTarget.classList.remove('hidden');
+    this.numberOfStudentsInputTarget.required = true;
 
     // Recalculate new total cost (Staff & Student Surveys)
     this.calculateCost(event);
@@ -142,13 +144,13 @@ export default class extends Controller {
 
   _validateMinNumberOfTargets() {
     if (this.numberOfEmployeesTarget.value < 1) {
-      this.minNumOfEmployeesTargets.forEach((el) => el.classList.remove('hidden'));
+      this.minNumOfEmployeesTarget.classList.remove('hidden');
     }
     if (this.multiAcademyTrustTarget.checked == 1 && this.numberOfTrustsTarget.value < 1) {
       this.minNumOfTrustsTarget.classList.remove('hidden');
     }
     if (this.staffAndStudentsTarget.checked == 1 && this.numberOfStudentsInputTarget.value < 1) {
-      this.minNumOfStudentsTargets.forEach((el) => el.classList.remove('hidden'));
+      this.minNumOfStudentsTarget.classList.remove('hidden');
     }
   }
 
