@@ -1,4 +1,6 @@
-# TODO: Plz comment me!
+# A Submission relates answers to a result (SelfAssessment, StaffSurvey, StudentSurvey) and an assessment.
+# It also ties them to a location and/or a department (optionally as required).
+# Once the respondent chooses to 'submit' their answers we update the submitted_at column.
 class Submission < ApplicationRecord
   belongs_to :assessment
   belongs_to :result, polymorphic: true
@@ -30,7 +32,7 @@ class Submission < ApplicationRecord
     end
   end
 
-  # hecks whether all questions in the SECTION were answered
+  # Checks whether all questions in the SECTION were answered
   def has_completed(section)
     # same as
     # relevant_answers = self.answers.
