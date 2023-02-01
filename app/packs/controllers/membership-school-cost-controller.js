@@ -1,7 +1,7 @@
 import { Controller } from "stimulus"
 
 export default class extends Controller {
-  static targets = ['form', 'numberOfStaffCost', 'numberOfEmployees', 'staffAndStudents',
+  static targets = ['form', 'numberOfStaffCost', 'numberOfEmployees', 'totalCost', 'staffAndStudents',
     'staffOnly', 'costPerEmployee', 'minNumOfEmployees', 'minNumOfTrusts', 'minNumOfStudents',
     'submitButton', 'multiAcademyTrust', 'numberOfTrusts', 'nonMaintainedSchool',
     'numberOfStudentsInput', 'calculateButton', 'numberOfStudentsCost',
@@ -53,11 +53,16 @@ export default class extends Controller {
       },
       body: new FormData(this.formTarget)
     });
-    const parsedReponse = await response.json();
+    const parsedResponse = await response.json();
 
-    // Update the total cost
+    // Update the Staff and total cost
+    console.log(parsedResponse);
+    const cost = this._convertPenceToPounds(parsedResponse.cost);
+
     this.numberOfStaffCostTarget.classList.remove('text-gray-400');
-    this.numberOfStaffCostTarget.innerHTML = `£${this._convertPenceToPounds(parsedReponse.cost)}`;
+    this.numberOfStaffCostTarget.innerHTML = `£${cost}`;
+    this.totalCostTarget.innerHTML = `£${cost}`;
+
     // Enable the submit button
     this._enableSubmitButton();
   }
@@ -77,9 +82,13 @@ export default class extends Controller {
     this.numberOfStaffCostTarget.classList.remove('text-gray-400');
     this.numberOfStaffCostTarget.innerHTML = `£${this._convertPenceToPounds(parsedResponse.staffCost)}`;
 
-    // Update Student Surveys cost for desktop & mobile
+    // Update Student Surveys cost
     this.numberOfStudentsCostTarget.classList.remove('text-gray-400');
     this.numberOfStudentsCostTarget.innerHTML = `£${this._convertPenceToPounds(parsedResponse.studentCost)}`;
+
+    // Update total cost
+    const totalCost = this._convertPenceToPounds(parsedResponse.staffCost + parsedResponse.studentCost)
+    this.totalCostTarget.innerHTML = `£${totalCost}`;
 
     // Enable the submit button
     this._enableSubmitButton();
