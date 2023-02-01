@@ -1,7 +1,7 @@
 import { Controller } from "stimulus"
 
 export default class extends Controller {
-  static targets = ['form', 'totalCost', 'numberOfEmployees', 'staffAndStudents',
+  static targets = ['form', 'numberOfStaffCost', 'numberOfEmployees', 'staffAndStudents',
     'staffOnly', 'costPerEmployee', 'minNumOfEmployees', 'minNumOfTrusts', 'minNumOfStudents',
     'submitButton', 'multiAcademyTrust', 'numberOfTrusts', 'nonMaintainedSchool',
     'numberOfStudentsInput', 'calculateButton', 'numberOfStudentsCost',
@@ -56,8 +56,8 @@ export default class extends Controller {
     const parsedReponse = await response.json();
 
     // Update the total cost
-    this.totalCostTarget.classList.remove('text-gray-400');
-    this.totalCostTarget.innerHTML = `£${this._convertPenceToPounds(parsedReponse.cost)}`;
+    this.numberOfStaffCostTarget.classList.remove('text-gray-400');
+    this.numberOfStaffCostTarget.innerHTML = `£${this._convertPenceToPounds(parsedReponse.cost)}`;
     // Enable the submit button
     this._enableSubmitButton();
   }
@@ -74,8 +74,8 @@ export default class extends Controller {
     const parsedResponse = await response.json();
 
     // Update Staff Surveys cost
-    this.totalCostTarget.classList.remove('text-gray-400');
-    this.totalCostTarget.innerHTML = `£${this._convertPenceToPounds(parsedResponse.staffCost)}`;
+    this.numberOfStaffCostTarget.classList.remove('text-gray-400');
+    this.numberOfStaffCostTarget.innerHTML = `£${this._convertPenceToPounds(parsedResponse.staffCost)}`;
 
     // Update Student Surveys cost for desktop & mobile
     this.numberOfStudentsCostTarget.classList.remove('text-gray-400');
@@ -179,7 +179,7 @@ export default class extends Controller {
   // Reverts the HTML and CSS to the orginal content and styles
   // for the Cost section.
   _resetStylesForTotalCost() {
-    this.totalCostTarget.classList.add('text-gray-400');
-    this.totalCostTarget.innerHTML = '£';
+    this.numberOfStaffCostTarget.classList.add('text-gray-400');
+    this.numberOfStaffCostTarget.innerHTML = '£';
   }
 }
