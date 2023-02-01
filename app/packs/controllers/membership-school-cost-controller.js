@@ -56,9 +56,7 @@ export default class extends Controller {
     const parsedResponse = await response.json();
 
     // Update the Staff and total cost
-    console.log(parsedResponse);
     const cost = this._convertPenceToPounds(parsedResponse.cost);
-
     this.numberOfStaffCostTarget.classList.remove('text-gray-400');
     this.numberOfStaffCostTarget.innerHTML = `£${cost}`;
     this.totalCostTarget.innerHTML = `£${cost}`;
@@ -108,6 +106,9 @@ export default class extends Controller {
 
     this.numberOfStudentsInputTarget.classList.add('hidden');
     this.numberOfStudentsCostTarget.classList.add('hidden');
+
+    // Recalculate new total cost (only Staff Survey)
+    this.calculateCost(event);
   }
 
   async showStudentRow(event) {
@@ -124,6 +125,9 @@ export default class extends Controller {
 
     this.numberOfStudentsInputTarget.classList.remove('hidden');
     this.numberOfStudentsCostTarget.classList.remove('hidden');
+
+    // Recalculate new total cost (Staff & Student Surveys)
+    this.calculateCost(event);
   }
 
   // Takes pence and converts it to pounds.
@@ -159,7 +163,7 @@ export default class extends Controller {
       this.minNumOfTrustsTarget.classList.add('hidden');
     }
 
-    if (this.staffAndStudentsTarget.checked == 1 && this.numberOfStudentsInputTarget.value >= 1) {
+    if (this.staffAndStudentsTarget.checked != 1 || this.numberOfStudentsInputTarget.value >= 1) {
       // Number of students
       this.minNumOfStudentsTargets.forEach((el) => el.classList.add('hidden'));
     }
