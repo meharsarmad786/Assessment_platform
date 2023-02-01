@@ -4,9 +4,8 @@ export default class extends Controller {
   static targets = ['form', 'totalCost', 'numberOfEmployees', 'staffAndStudents',
     'staffOnly', 'costPerEmployee', 'minNumOfEmployees', 'minNumOfTrusts', 'minNumOfStudents',
     'submitButton', 'multiAcademyTrust', 'numberOfTrusts', 'nonMaintainedSchool',
-    'numberOfStudentsInput', 'numberOfStudentsButton', 'numberOfStudentsCost',
-    'numberOfStudentsRow', 'whatsIncludedStaffAndStudents', 'whatsIncludedStaffOnly',
-    'mobileStaffOnlyCalculateButton', 'mobileStaffAndStudentsCalculateButton', 'numberOfStudentsMobileInput', 'totalStudentCostMobile']
+    'numberOfStudentsInput', 'calculateButton', 'numberOfStudentsCost',
+    'numberOfStudentsRow', 'whatsIncludedStaffAndStudents', 'whatsIncludedStaffOnly', 'numberOfStudentsMobileInput', 'totalStudentCostMobile', 'numberOfStudentsLabel', 'numberOfStaffLabel']
 
   // When a user clicks the calculate cost button, a request is made to
   // the server for the price and then the page is updated with the response.
@@ -92,15 +91,14 @@ export default class extends Controller {
     if (this.staffOnlyTarget.checked == 1) {
       this.whatsIncludedStaffAndStudentsTargets.forEach((el) => el.classList.add('hidden'));
       this.whatsIncludedStaffOnlyTargets.forEach((el) => el.classList.remove('hidden'));
-      this.numberOfStudentsRowTargets.forEach((el) => el.classList.add('hidden'));
-      // mobile
-      this.mobileStaffAndStudentsCalculateButtonTargets.forEach((el) => el.classList.add('hidden'));
-      this.mobileStaffOnlyCalculateButtonTargets.forEach((el) => el.classList.remove('hidden'));
-      this.numberOfStudentsMobileInputTargets.forEach((el) => el.classList.add('hidden'));
+      this.numberOfStudentsLabelTargets.forEach((el) => el.classList.add('hidden'));
+      this.numberOfStaffLabelTargets.forEach((el) => el.classList.add('text-left'));
     }
     this.whatsIncludedStaffAndStudentsTarget.classList.add('hidden');
     this.whatsIncludedStaffOnlyTarget.classList.remove('hidden');
-    this.totalStudentCostMobileTarget.classList.add('hidden');
+
+    this.numberOfStudentsInputTarget.classList.add('hidden');
+    this.numberOfStudentsCostTarget.classList.add('hidden');
   }
 
   async showStudentRow(event) {
@@ -110,15 +108,13 @@ export default class extends Controller {
       this.whatsIncludedStaffAndStudentsTargets.forEach((el) => el.classList.remove('hidden'));
       this.whatsIncludedStaffOnlyTargets.forEach((el) => el.classList.add('hidden'));
       this.numberOfStudentsRowTargets.forEach((el) => el.classList.remove('hidden'));
-      // mobile
-      this.mobileStaffAndStudentsCalculateButtonTargets.forEach((el) => el.classList.remove('hidden'));
-      this.mobileStaffOnlyCalculateButtonTargets.forEach((el) => el.classList.add('hidden'));
-      this.numberOfStudentsMobileInputTargets.forEach((el) => el.classList.remove('hidden'));
-      this.totalStudentCostMobileTargets.forEach((el) => el.classList.remove('hidden'));
+      this.numberOfStudentsLabelTargets.forEach((el) => el.classList.remove('hidden'));
     }
     this.whatsIncludedStaffAndStudentsTarget.classList.remove('hidden');
     this.whatsIncludedStaffOnlyTarget.classList.add('hidden');
-    this.calculateCostMobileTarget.classList.add('mx-auto');
+
+    this.numberOfStudentsInputTarget.classList.remove('hidden');
+    this.numberOfStudentsCostTarget.classList.remove('hidden');
   }
 
   // Takes pence and converts it to pounds.
