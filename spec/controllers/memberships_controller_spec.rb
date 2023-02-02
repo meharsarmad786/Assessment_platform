@@ -1,18 +1,18 @@
 require 'rails_helper'
 
-RSpec.describe MembershipsController do
+RSpec.describe MembershipsController, type: :controller do
   describe 'POST #create' do
     context 'number of staff validation' do
       context 'if not a number' do
         let(:params) { { num_of_respondents: 'Not a number' } }
 
         it 'shows a helpful flash message' do
-          patch :create, params: params
+          post :create, params: params
           expect(flash[:alert]).to include('The number of staff must be a whole number.')
         end
 
         it 'shows redirect to the new_membership_path' do
-          patch :create, params: params
+          post :create, params: params
           expect(response).to redirect_to(new_membership_path)
         end
       end
@@ -21,12 +21,12 @@ RSpec.describe MembershipsController do
         let(:params) { { num_of_respondents: 0 } }
 
         it 'shows a helpful flash message' do
-          patch :create, params: params
+          post :create, params: params
           expect(flash[:alert]).to include('The number of staff must be 1 or greater')
         end
 
         it 'shows redirect to the new_membership_path' do
-          patch :create, params: params
+          post :create, params: params
           expect(response).to redirect_to(new_membership_path)
         end
       end
@@ -43,13 +43,13 @@ RSpec.describe MembershipsController do
         }
 
         it 'there is no validation for it' do
-          patch :create, params: params
+          post :create, params: params
 
           expect(flash[:alert]).to eq nil
         end
 
         it 'the number of students is not passed on further down to registrations controller' do
-          patch :create, params: params
+          post :create, params: params
 
           params_without_number_of_students = {
             wants_student_surveys: 'false',
@@ -71,12 +71,12 @@ RSpec.describe MembershipsController do
           }
 
           it 'shows a helpful flash message' do
-            patch :create, params: params
+            post :create, params: params
             expect(flash[:alert]).to include('The number of students must be a whole number.')
           end
 
           it 'shows redirect to the new_membership_path' do
-            patch :create, params: params
+            post :create, params: params
             expect(response).to redirect_to(new_membership_path)
           end
         end
@@ -91,12 +91,12 @@ RSpec.describe MembershipsController do
           }
 
           it 'shows a helpful flash message' do
-            patch :create, params: params
+            post :create, params: params
             expect(flash[:alert]).to include('The number of students must be 1 or greater')
           end
 
           it 'shows redirect to the new_membership_path' do
-            patch :create, params: params
+            post :create, params: params
             expect(response).to redirect_to(new_membership_path)
           end
         end
@@ -111,7 +111,7 @@ RSpec.describe MembershipsController do
           }
 
           it 'redirects to the new_user_registration_path and includes number of students in the params' do
-            patch :create, params: params
+            post :create, params: params
             expect(response).to redirect_to(new_user_registration_path(params))
           end
         end
@@ -120,6 +120,149 @@ RSpec.describe MembershipsController do
   end
 
   describe 'POST #renew_create' do
-    # TODO: amend MembershipsController#renew_create
+    let(:organisation) { create :organisation }
+    let(:representative_survey) { create(:survey, :representative) }
+    let(:staff_survey) { create(:survey, :employee) }
+    let!(:representative_active_survey) { ActiveSurvey.create(survey: representative_survey, respondent_type: :representative) }
+    let!(:staff_active_survey) { ActiveSurvey.create(survey: staff_survey, respondent_type: :employee) }
+
+    context 'number of staff validation' do
+      context 'if not a number' do
+        let(:params) { { num_of_respondents: 'Not a number', organisation_id: organisation.id } }
+
+        it 'shows a helpful flash message' do
+          post :renew_create, params: params
+          expect(flash[:alert]).to include('The number of staff must be a whole number.')
+        end
+
+        it 'shows redirect to the new_membership_path' do
+          post :renew_create, params: params
+          expect(response).to redirect_to(renew_membership_path)
+        end
+      end
+
+      context 'if not a positive number' do
+        let(:params) { { num_of_respondents: 0, organisation_id: organisation.id } }
+
+        it 'shows a helpful flash message' do
+          post :renew_create, params: params
+          expect(flash[:alert]).to include('The number of staff must be 1 or greater')
+        end
+
+        it 'shows redirect to the new_membership_path' do
+          post :renew_create, params: params
+          expect(response).to redirect_to(renew_membership_path)
+        end
+      end
+    end
+
+    context 'number of students validation' do
+      context 'if student surveys have been selected' do
+        context 'if not a number' do
+          let(:params) {
+            {
+              wants_student_surveys: 'true',
+              students_on_role: 'Not a number',
+              num_of_respondents: '1',
+              organisation_id: organisation.id
+            }
+          }
+
+          it 'shows a helpful flash message' do
+            post :renew_create, params: params
+            expect(flash[:alert]).to include('The number of students must be a whole number.')
+          end
+
+          it 'shows redirect to the new_membership_path' do
+            post :renew_create, params: params
+            expect(response).to redirect_to(renew_membership_path)
+          end
+        end
+
+        context 'if not a positive number' do
+          let(:params) {
+            {
+              wants_student_surveys: 'true',
+              students_on_role: '0',
+              num_of_respondents: '1',
+              organisation_id: organisation.id
+            }
+          }
+
+          it 'shows a helpful flash message' do
+            post :renew_create, params: params
+            expect(flash[:alert]).to include('The number of students must be 1 or greater')
+          end
+
+          it 'shows redirect to the new_membership_path' do
+            post :renew_create, params: params
+            expect(response).to redirect_to(renew_membership_path)
+          end
+        end
+      end
+
+      context 'if student surveys have not been selected' do
+        let(:params) {
+          {
+            wants_student_surveys: 'false',
+            students_on_role: 'Not a number',
+            num_of_respondents: '1',
+            organisation_id: organisation.id
+          }
+        }
+
+        it 'there is no validation for it' do
+          post :renew_create, params: params
+
+          expect(flash[:alert]).to eq nil
+        end
+      end
+    end
+
+    context 'without student surveys selected' do
+      let(:params) {
+        {
+          wants_student_surveys: 'false',
+          students_on_role: 'Not a number',
+          num_of_respondents: '1',
+          organisation_id: organisation.id
+        }
+      }
+
+      it 'the organisation does not get a student_surveys_enabled_at timestamp' do
+        expect do
+          post :renew_create, params: params
+        end.not_to change { organisation.reload.student_surveys_enabled_at }
+        expect(organisation.student_surveys_enabled_at).to eq nil
+      end
+
+      it 'the assessment does not save a students_on_role value' do
+        post :renew_create, params: params
+        expect(organisation.reload.assessments.last.students_on_role).to eq nil
+      end
+    end
+
+    context 'with student surveys selected' do
+      let(:params) {
+        {
+          wants_student_surveys: 'true',
+          students_on_role: '1',
+          num_of_respondents: '1',
+          organisation_id: organisation.id
+        }
+      }
+
+      it 'the organisation gets a student_surveys_enabled_at timestamp' do
+        expect do
+          post :renew_create, params: params
+        end.to change { organisation.reload.student_surveys_enabled_at }
+        expect(organisation.student_surveys_enabled_at).to_not eq nil
+      end
+
+      it 'the assessment gets a students_on_role value' do
+        post :renew_create, params: params
+        expect(organisation.reload.assessments.last.students_on_role).to eq 1
+      end
+    end
   end
 end

@@ -62,6 +62,8 @@ class MembershipsController < ApplicationController
     @organisation = Organisation.find_by(id: params[:organisation_id])
 
     respondents_string = params[:num_of_respondents]
+    students_on_role_string = params[:students_on_role]
+    wants_student_surveys = params[:wants_student_surveys]
 
     if not_integer?(respondents_string)
       flash[:alert] = 'The number of staff must be a whole number.'
@@ -71,7 +73,7 @@ class MembershipsController < ApplicationController
 
     respondents = respondents_string.to_i
     if respondents < 1
-      flash[:alert] = 'The number of staff must be a whole number.'
+      flash[:alert] = 'The number of staff must be 1 or greater.'
       redirect_to renew_membership_path
       return
     end
@@ -80,13 +82,38 @@ class MembershipsController < ApplicationController
     active_employee_survey = ActiveSurvey.find_by(respondent_type: :employee)
     active_representative_survey = ActiveSurvey.find_by(respondent_type: :representative)
 
-    @assessment = @organisation.assessments.create!(
-      num_of_respondents: respondents_string.to_i,
+    assessment_params = {
+      num_of_respondents: respondents,
       employee_survey: active_employee_survey.survey,
       representative_survey: active_representative_survey.survey
-    )
+    }
+
+    # If owner selected student surveys as an option
+    # We do an extra validations for students_on_role
+    wants_student_surveys_boolean = ActiveModel::Type::Boolean.new.cast(wants_student_surveys)
+    if wants_student_surveys_boolean
+      if not_integer?(students_on_role_string)
+        flash[:alert] = 'The number of students must be a whole number.'
+        return redirect_to renew_membership_path
+      end
+
+      students = students_on_role_string.to_i
+      if students < 1
+        flash[:alert] = 'The number of students must be 1 or greater.'
+        return redirect_to renew_membership_path
+      end
+
+      assessment_params.merge!(students_on_role: students)
+    end
+
+    @assessment = @organisation.assessments.create!(assessment_params)
     new_membership_date = @organisation.membership_active_until < Date.today ? 1.year.from_now : (@organisation.membership_active_until + 1.year)
-    @organisation.update!(membership_active_until: new_membership_date)
+
+    organisation_update_params = { membership_active_until: new_membership_date }
+
+    # Activate new membership and enable student surveys if selected
+    organisation_update_params.merge!(student_surveys_enabled_at: Time.now) if wants_student_surveys_boolean
+    @organisation.update!(organisation_update_params)
 
     redirect_to new_payment_path
   end
