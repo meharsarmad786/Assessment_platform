@@ -2,15 +2,22 @@ class RegistrationsController < Devise::RegistrationsController
   after_action :track_sign_up, only: :create
 
   def new
-    @num_of_respondents = params[:num_of_respondents].to_i
+    respondents_string = params[:num_of_respondents]
     @num_of_schools = params[:num_of_schools].to_i
     @school_type = params[:school_type]
     @wants_student_surveys = ActiveModel::Type::Boolean.new.cast(params[:wants_student_surveys])
-    @students_on_role = params[:students_on_role].to_i
+    students_on_role_string = params[:students_on_role]
 
     # These checks are to ensure that someone isn't messing with the query params
+    if not_integer?(respondents_string)
+      flash[:alert] = 'The number of staff must be a whole number.'
+      redirect_to new_membership_path
+      return
+    end
+
+    @num_of_respondents = respondents_string.to_i
     if @num_of_respondents < 1
-      flash[:alert] = 'Please enter a number greater than 0 for the number of Staff'
+      flash[:alert] = 'The number of staff must be 1 or greater.'
       redirect_to new_membership_path
       return
     end
@@ -20,6 +27,21 @@ class RegistrationsController < Devise::RegistrationsController
       flash[:alert] = 'Please select whether you wish to survey your Staff as well as Students or Staff only'
       redirect_to new_membership_path
       return
+    end
+
+    if @wants_student_surveys
+      if not_integer?(students_on_role_string)
+        flash[:alert] = 'The number of students must be a whole number.'
+        redirect_to new_membership_path
+        return
+      end
+
+      @students_on_role = students_on_role_string.to_i
+      if @students_on_role < 1
+        flash[:alert] = 'The number of students must be 1 or greater.'
+        redirect_to new_membership_path
+        return
+      end
     end
 
     # Validate number of students if the Student Survey was selected
@@ -127,5 +149,10 @@ class RegistrationsController < Devise::RegistrationsController
     if resource.persisted?
       MixpanelTracker.track_sign_up(resource, request.remote_ip)
     end
+  end
+
+  # Checks to see if the String argument is not an integer
+  def not_integer?(str)
+    str.to_i.to_s != str
   end
 end
