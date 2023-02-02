@@ -1,15 +1,47 @@
 require 'rails_helper'
 
 RSpec.describe Organisation, type: :model do
-  it 'is valid' do
-    new_organisation = FactoryBot.build :organisation
-    expect(new_organisation).to be_valid
+  context 'a school' do
+    let(:school) { FactoryBot.build :organisation }
+
+    it 'is valid' do
+      expect(school).to be_valid
+    end
+
+    it 'is not a mat' do
+      expect(school.mat?).to be false
+    end
+
+    it 'does not have student_surveys_enabled?' do
+      expect(school.student_surveys_enabled?).to be false
+    end
+  end
+
+  context 'a multi academy trust' do
+    let(:multi_academy_trust) { FactoryBot.build :organisation, :multi_academy_trust }
+
+    it 'is valid' do
+      expect(multi_academy_trust).to be_valid
+    end
+
+    it 'is a mat' do
+      expect(multi_academy_trust.mat?).to be true
+    end
+
+    it 'does not have student_surveys_enabled?' do
+      expect(multi_academy_trust.student_surveys_enabled?).to be false
+    end
   end
 
   context 'with student surveys enabled' do
+    school_with_student_surveys = FactoryBot.build :organisation, :with_student_surveys_enabled
+
     it 'is valid' do
-      new_organisation = FactoryBot.build :organisation, :with_student_surveys_enabled
-      expect(new_organisation).to be_valid
+      expect(school_with_student_surveys).to be_valid
+    end
+
+    it 'has student_surveys_enabled?' do
+      expect(school_with_student_surveys.student_surveys_enabled?).to be true
     end
   end
 end

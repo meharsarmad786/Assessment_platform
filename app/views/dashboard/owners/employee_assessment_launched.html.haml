@@ -1,6 +1,6 @@
 %div
-  - if @percentage_employees_submitted > 0
-    = render 'dashboard/widgets/staff_survey_launched/engagement_thermometer', engagement_as_percent: @percentage_employees_submitted, launch_date: @launch_date, magic_link_url: @new_magic_link_url
+  - if @percentage_submitted > 0
+    = render 'dashboard/widgets/staff_survey_launched/engagement_thermometer', engagement_as_percent: @percentage_submitted, launch_date: @launch_date, magic_link_url: @new_magic_link_url
     = render 'dashboard/widgets/staff_survey_launched/responses_per_department'
     = render 'dashboard/widgets/actions/close_employee_assessment'
   - else
@@ -9,7 +9,7 @@
 
 %div
   = render 'dashboard/widgets/staff_survey_launched/responses_per_location'
-  - if @percentage_employees_submitted == 0
+  - if @percentage_submitted == 0
     = render 'dashboard/widgets/staff_survey_launched/engagement_thermometer_sample', magic_link_url: @new_magic_link_url
   - else
     = render 'dashboard/widgets/staff_survey_launched/results_sample'

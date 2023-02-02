@@ -1,0 +1,59 @@
+= render 'dashboard/utility/card_container', classes: 'yellow' do
+  .flex
+    .mr-5
+      %h2.title.text-3xl.lg:text-5xl.text-purple-dark Great!
+      %p.text-xl.lg:text-2xl.mb-5.font-bold.leading-tight
+        You have launched your Student Surveys
+      .text-black.lg:mb-2.lg:mb-4
+        Once your students
+        have started their surveys you will see the engagement statistics
+        here on your dashboard.
+
+      -# On Desktop
+      -# Multi Academy Trust Owners
+      - if @organisation.mat? && current_user.owner_of?(@organisation)
+        .md:hidden.lg:block.mt-3
+          .text-black.mt-4.text-sm
+            Please contact your school champions to find and share the setting-specific survey URL's from their dashboard.
+      - else
+        -# Multi Academy Trust Champions & other Schools (not MATs) Owners
+        - if @locations.present?
+          - @locations.each do |location|
+            .hidden.lg:block
+              .text-black.font-semibold.mt-4.text-sm
+                Share this link with your students at #{location.name}
+              .mt-2.text-sm
+                = render 'dashboard/utility/copyable_magic_link', url: organisation_student_surveys_start_url(@organisation, location_id: location.id)
+        - else
+          .hidden.lg:block
+            .text-black.font-semibold.mt-4.text-sm
+              Share this link with your students
+            .mt-2.text-sm
+              = render 'dashboard/utility/copyable_magic_link', url: organisation_student_surveys_start_url(@organisation)
+
+    .rounded-full.shadow-inner.ml-5.md:ml-0
+      .rounded-full.bg-black.bg-opacity-5.h-full.w-full.flex
+        .rounded-full.h-16.w-16.bg-white.self-end
+
+  -# On Desktop
+  -# Multi Academy Trust Owners
+  - if @organisation.mat? && current_user.owner_of?(@organisation)
+    .hidden.md:block.lg:hidden
+      .text-black.mt-4.text-sm
+        Please contact your school champions to find and share the setting-specific survey URL's from their dashboard.
+  - else
+    - if @locations.present?
+      - @locations.each do |location|
+        -# Multi Academy Trust Champions
+        .lg:hidden
+          .text-black.font-semibold.mt-4.text-sm
+            Share this link with your students at #{location.name}
+          .mt-2.text-sm
+            = render 'dashboard/utility/copyable_magic_link', url: organisation_student_surveys_start_url(@organisation, location_id: location.id)
+    - else
+      -# Other School (not MATs) Owners
+      .lg:hidden
+        .text-black.font-semibold.mt-4.text-sm
+          Share this link with your students
+        .mt-2.text-sm
+          = render 'dashboard/utility/copyable_magic_link', url: organisation_student_surveys_start_url(@organisation)

@@ -16,6 +16,7 @@ class Assessment < ApplicationRecord
   has_many :submissions, dependent: :destroy
   has_many :self_assessments, through: :submissions, source: :result, source_type: 'SelfAssessment'
   has_many :staff_surveys, through: :submissions, source: :result, source_type: 'StaffSurvey'
+  has_many :student_surveys, through: :submissions, source: :result, source_type: 'StudentSurvey'
   has_many :aggregated_answers, dependent: :destroy
 
   # If an assessment has no locations it can have a country associated with it.
@@ -56,6 +57,40 @@ class Assessment < ApplicationRecord
       part_time_staff.blank? || cluster_is_using_gec.nil? ||
       existing_equalities_policy.nil? || focusing_on_whole_setting.blank?
     )
+  end
+
+  def launch_student_survey!
+    if student_surveys_launchable?
+      update(student_survey_launched_at: Time.current)
+    else
+      errors.add(
+        :student_survey_launched_at,
+        'Unable to launch student surveys. Please ensure student surveys are enabled and staff surveys are closed.'
+      )
+      false
+    end
+  end
+
+  def student_surveys_enabled?
+    organisation.student_surveys_enabled?
+  end
+
+  def staff_assessment_completed?
+    current_state == 'employee_assessment_processed'
+  end
+
+  def student_surveys_launchable?
+    staff_assessment_completed? &&
+    student_surveys_enabled? &&
+    !student_surveys_launched?
+  end
+
+  def student_surveys_launched?
+    student_survey_launched_at.present? && student_survey_launched_at <= Time.current
+  end
+
+  def student_surveys_closed?
+    student_survey_closed_at.present? && student_survey_closed_at <= Time.current
   end
 
   # Check whether all the self-assessments have been submitted for this

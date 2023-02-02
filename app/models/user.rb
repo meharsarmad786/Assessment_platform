@@ -31,6 +31,10 @@ class User < ApplicationRecord
     foreign_key: :created_by_id,
     dependent: :destroy
 
+  def owner_of?(organisation)
+    owner_of && owner_of == organisation
+  end
+
   def assoc_with_another_org?(other_org)
     organisation != other_org
   end
