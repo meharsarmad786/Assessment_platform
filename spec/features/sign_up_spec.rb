@@ -147,8 +147,10 @@ RSpec.describe 'Signup', type: :feature, js: true do
   end
 
   context 'as a State/ Maintained School' do
+    # These tests are very chunky, I'll remove the with "Staff Surveys Only"
+    # And test it for another organisation type
     context 'with Staff Surveys only selected' do
-      before do
+      it 'setting up and payment journey is smooth' do
         visit '/'
         click_link 'Start Membership'
         choose('Staff Only')
@@ -162,185 +164,22 @@ RSpec.describe 'Signup', type: :feature, js: true do
         fill_in 'user_password_confirmation', with: password
         check('terms_and_privacy', allow_label_click: true)
         expect { click_button 'Send confirmation' }.to change { AssessmentSurvey.count }.from(0).to(ActiveSurvey.count)
-      end
-
-      it 'shows the awaiting confirmation page' do
         expect(page).to have_content 'A message with a confirmation link has been sent to your email address. Please follow the link to activate your account'
         expect(current_path).to eq confirm_email_path
-      end
-
-      context 'having confirmed my email' do
-        before do
-          open_email(email)
-          visit_in_email 'Confirm my account'
-        end
-
-        it 'takes you to the OTP setup page' do
-          expect(page).to have_content('Upgrade your security')
-        end
-
-        context 'with 2FA set up' do
-          before do
-            expect(page).to have_content('Upgrade your security')
-            setup_otp
-          end
-
-          it 'accepts payment through stripe Checkout portal' do
-            expect(page).to have_css('#ProductSummary-totalAmount', text: '£450', wait: 15)
-            expect(page).to have_content(email)
-            mock_stripe_checkout
-            expect(page).to have_content('Thank you for your payment', wait: 15)
-          end
-
-          it 'takes me straight to the edit assessment page' do
-            mock_stripe_checkout
-            expect(page).to have_content 'We want to display your results in a way that makes sense for your setting.'
-          end
-        end
-      end
-    end
-
-    context 'with Staff and Student Surveys selected' do
-      let(:number_of_trusts) { nil }
-      let(:student_surveys_selected) { true }
-      let(:expected_price) do
-        format(
-          '%.2f',
-          PriceCalculator
-            .total_cost(number_of_trusts, 'state_school', student_surveys_selected)
-            .fdiv(100)
-        )
-      end
-
-      before do
-        visit '/'
-        click_link 'Start Membership'
-        choose('Staff & Students')
-        fill_in 'num_of_respondents', with: 25
-        fill_in 'students_on_role', with: 12
-        click_link 'Calculate'
-        click_button 'Continue'
-        expect(page).to have_text 'Great!'
-        fill_in 'organisation_name', with: FFaker::Education.school
-        fill_in 'user_email', with: email
-        fill_in 'user_password', with: password
-        fill_in 'user_password_confirmation', with: password
-        check('terms_and_privacy', allow_label_click: true)
-        expect { click_button 'Send confirmation' }.to change { AssessmentSurvey.count }.from(0).to(ActiveSurvey.count)
-      end
-
-      it 'shows the awaiting confirmation page' do
-        expect(page).to have_content 'A message with a confirmation link has been sent to your email address. Please follow the link to activate your account'
-        expect(current_path).to eq confirm_email_path
-      end
-
-      context 'having confirmed my email' do
-        before do
-          open_email(email)
-          visit_in_email 'Confirm my account'
-        end
-
-        it 'takes you to the OTP setup page' do
-          expect(page).to have_content('Upgrade your security')
-        end
-
-        context 'with 2FA set up' do
-          before do
-            expect(page).to have_content('Upgrade your security')
-            setup_otp
-          end
-
-          it 'accepts payment through stripe Checkout portal' do
-            expect(page).to have_css('#ProductSummary-totalAmount', text: expected_price, wait: 15)
-            expect(page).to have_content(email)
-            mock_stripe_checkout
-            expect(page).to have_content('Thank you for your payment', wait: 15)
-          end
-
-          it 'takes me straight to the edit assessment page' do
-            mock_stripe_checkout
-            expect(page).to have_content 'We want to display your results in a way that makes sense for your setting.'
-          end
-        end
+        open_email(email)
+        visit_in_email 'Confirm my account'
+        expect(page).to have_content('Upgrade your security')
+        setup_otp
+        expect(page).to have_css('#ProductSummary-totalAmount', text: '£450', wait: 15)
+        expect(page).to have_content(email)
+        mock_stripe_checkout
+        expect(page).to have_content('Thank you for your payment', wait: 15)
+        expect(page).to have_content 'We want to display your results in a way that makes sense for your setting.'
       end
     end
   end
 
   context 'as a Multi Trust Academy school' do
-    context 'with Staff Surveys only selected' do
-      let!(:number_of_trusts) { 2 }
-      let(:student_surveys_selected) { false }
-      let!(:expected_price) do
-        format(
-          '%.2f',
-          PriceCalculator
-            .total_cost(number_of_trusts, 'multi_academy_trust', student_surveys_selected)
-            .fdiv(100)
-        )
-      end
-
-      before do
-        visit '/'
-        click_link 'Start Membership'
-        choose('Multi-academy trust (MAT)/ LAs')
-        choose('Staff Only')
-        fill_in 'num_of_schools', with: number_of_trusts
-        fill_in 'num_of_respondents', with: 2
-        click_link 'Calculate'
-        click_button 'Continue'
-        expect(page).to have_content 'Great!'
-        fill_in 'organisation_name', with: FFaker::Education.school
-        fill_in 'user_email', with: email
-        fill_in 'user_password', with: password
-        fill_in 'user_password_confirmation', with: password
-        check('terms_and_privacy', allow_label_click: true)
-        expect { click_button 'Send confirmation' }.to change { AssessmentSurvey.count }.from(0).to(ActiveSurvey.count)
-      end
-
-      it 'shows the awaiting confirmation page' do
-        expect(page).to have_content 'A message with a confirmation link has been sent to your email address. Please follow the link to activate your account'
-        expect(current_path).to eq confirm_email_path
-      end
-
-      context 'having confirmed my email' do
-        before do
-          open_email(email)
-          visit_in_email 'Confirm my account'
-        end
-
-        it 'takes you to the OTP setup page' do
-          expect(page).to have_content('Upgrade your security')
-        end
-
-        context 'with 2FA set up' do
-          before do
-            expect(page).to have_content('Upgrade your security')
-            setup_otp
-          end
-
-          it 'accepts payment through stripe Checkout portal' do
-            expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{expected_price}", wait: 15)
-            expect(page).to have_content(email)
-            mock_stripe_checkout
-            expect(page).to have_content('Thank you for your payment', wait: 15)
-          end
-
-          context 'after payment' do
-            before do
-              visit new_payment_path
-              expect(page).to have_css('#ProductSummary-totalAmount', text: "£#{expected_price}", wait: 15)
-              expect(page).to have_content(email)
-              mock_stripe_checkout
-            end
-
-            it 'takes me to edit assessment page' do
-              expect(page).to have_content 'We want to display your results in a way that makes sense for your setting.'
-            end
-          end
-        end
-      end
-    end
-
     context 'with Staff & Student Surveys selected' do
       let!(:number_of_trusts) { 2 }
       let(:student_surveys_selected) { true }
@@ -353,7 +192,7 @@ RSpec.describe 'Signup', type: :feature, js: true do
         )
       end
 
-      before do
+      it 'payment journey is smooth' do
         visit '/'
         click_link 'Start Membership'
         choose('Multi-academy trust (MAT)/ LAs')
@@ -371,127 +210,24 @@ RSpec.describe 'Signup', type: :feature, js: true do
         fill_in 'user_password_confirmation', with: password
         check('terms_and_privacy', allow_label_click: true)
         expect { click_button 'Send confirmation' }.to change { AssessmentSurvey.count }.from(0).to(ActiveSurvey.count)
-      end
-
-      it 'shows the awaiting confirmation page' do
         expect(page).to have_content 'A message with a confirmation link has been sent to your email address. Please follow the link to activate your account'
         expect(current_path).to eq confirm_email_path
-      end
-
-      context 'having confirmed my email' do
-        before do
-          open_email(email)
-          visit_in_email 'Confirm my account'
-        end
-
-        it 'takes you to the OTP setup page' do
-          expect(page).to have_content('Upgrade your security')
-        end
-
-        context 'with 2FA set up' do
-          before do
-            expect(page).to have_content('Upgrade your security')
-            setup_otp
-          end
-
-          it 'accepts payment through stripe Checkout portal' do
-            expect(page).to have_css('#ProductSummary-totalAmount', text: number_to_currency(expected_price, unit: '£').to_s, wait: 15)
-            expect(page).to have_content(email)
-            mock_stripe_checkout
-            expect(page).to have_content('Thank you for your payment', wait: 15)
-          end
-
-          context 'after payment' do
-            before do
-              visit new_payment_path
-              expect(page).to have_css('#ProductSummary-totalAmount', text: number_to_currency(expected_price, unit: '£').to_s, wait: 15)
-              expect(page).to have_content(email)
-              mock_stripe_checkout
-            end
-
-            it 'takes me to edit assessment page' do
-              expect(page).to have_content 'We want to display your results in a way that makes sense for your setting.'
-            end
-          end
-        end
+        open_email(email)
+        visit_in_email 'Confirm my account'
+        expect(page).to have_content('Upgrade your security')
+        setup_otp
+        expect(page).to have_css('#ProductSummary-totalAmount', text: number_to_currency(expected_price, unit: '£').to_s, wait: 15)
+        expect(page).to have_content(email)
+        mock_stripe_checkout
+        expect(page).to have_content('Thank you for your payment', wait: 15)
+        expect(page).to have_content 'We want to display your results in a way that makes sense for your setting.'
       end
     end
   end
 
   context 'as an international school' do
-    context 'with Staff Surveys only selected' do
-      let!(:number_of_trusts) { 2 }
-      let(:student_surveys_selected) { false }
-      let!(:expected_price) do
-        format(
-          '%.2f',
-          PriceCalculator
-            .total_cost(number_of_trusts, 'non_maintained_school', student_surveys_selected)
-            .fdiv(100)
-        )
-      end
-
-      before do
-        visit '/'
-        click_link 'Start Membership'
-        choose('A Non-Maintained/ International School')
-        choose('Staff Only')
-        fill_in 'num_of_schools', with: number_of_trusts
-        fill_in 'num_of_respondents', with: 25
-        click_link 'Calculate'
-        click_button 'Continue'
-        expect(page).to have_content 'Great!'
-        fill_in 'organisation_name', with: FFaker::Education.school
-        fill_in 'user_email', with: email
-        fill_in 'user_password', with: password
-        fill_in 'user_password_confirmation', with: password
-        check('terms_and_privacy', allow_label_click: true)
-        expect { click_button 'Send confirmation' }.to change { AssessmentSurvey.count }.from(0).to(ActiveSurvey.count)
-      end
-
-      it 'shows the awaiting confirmation page' do
-        expect(page).to have_content 'A message with a confirmation link has been sent to your email address. Please follow the link to activate your account'
-        expect(current_path).to eq confirm_email_path
-      end
-
-      context 'having confirmed my email' do
-        before do
-          open_email(email)
-          visit_in_email 'Confirm my account'
-        end
-
-        it 'takes you to the OTP setup page' do
-          expect(page).to have_content('Upgrade your security')
-        end
-
-        context 'with 2FA set up' do
-          before do
-            expect(page).to have_content('Upgrade your security')
-            setup_otp
-          end
-
-          it 'accepts payment through stripe Checkout portal' do
-            expect(page).to have_css('#ProductSummary-totalAmount', text: number_to_currency(expected_price, unit: '£').to_s, wait: 15)
-            expect(page).to have_content(email)
-            mock_stripe_checkout
-            expect(page).to have_content('Thank you for your payment', wait: 15)
-          end
-
-          context 'after payment' do
-            before do
-              expect(page).to have_css('#ProductSummary-totalAmount', text: number_to_currency(expected_price, unit: '£').to_s, wait: 15)
-              expect(page).to have_content(email)
-              mock_stripe_checkout
-            end
-
-            it 'takes me to edit assessment page' do
-              expect(page).to have_content 'We want to display your results in a way that makes sense for your setting.'
-            end
-          end
-        end
-      end
-    end
-
+    # These tests are very chunky, I'll remove the with "Staff Surveys Only"
+    # And test it for another organisation type
     context 'with Staff & Student Surveys selected' do
       let!(:number_of_trusts) { 2 }
       let(:student_surveys_selected) { true }
@@ -504,7 +240,7 @@ RSpec.describe 'Signup', type: :feature, js: true do
         )
       end
 
-      before do
+      it 'payment journey is smooth' do
         visit '/'
         click_link 'Start Membership'
         choose('A Non-Maintained/ International School')
@@ -521,48 +257,17 @@ RSpec.describe 'Signup', type: :feature, js: true do
         fill_in 'user_password_confirmation', with: password
         check('terms_and_privacy', allow_label_click: true)
         expect { click_button 'Send confirmation' }.to change { AssessmentSurvey.count }.from(0).to(ActiveSurvey.count)
-      end
-
-      it 'shows the awaiting confirmation page' do
         expect(page).to have_content 'A message with a confirmation link has been sent to your email address. Please follow the link to activate your account'
         expect(current_path).to eq confirm_email_path
-      end
-
-      context 'having confirmed my email' do
-        before do
-          open_email(email)
-          visit_in_email 'Confirm my account'
-        end
-
-        it 'takes you to the OTP setup page' do
-          expect(page).to have_content('Upgrade your security')
-        end
-
-        context 'with 2FA set up' do
-          before do
-            expect(page).to have_content('Upgrade your security')
-            setup_otp
-          end
-
-          it 'accepts payment through stripe Checkout portal' do
-            expect(page).to have_css('#ProductSummary-totalAmount', text: number_to_currency(expected_price, unit: '£').to_s, wait: 15)
-            expect(page).to have_content(email)
-            mock_stripe_checkout
-            expect(page).to have_content('Thank you for your payment', wait: 15)
-          end
-
-          context 'after payment' do
-            before do
-              expect(page).to have_css('#ProductSummary-totalAmount', text: number_to_currency(expected_price, unit: '£').to_s, wait: 15)
-              expect(page).to have_content(email)
-              mock_stripe_checkout
-            end
-
-            it 'takes me to edit assessment page' do
-              expect(page).to have_content 'We want to display your results in a way that makes sense for your setting.'
-            end
-          end
-        end
+        open_email(email)
+        visit_in_email 'Confirm my account'
+        expect(page).to have_content('Upgrade your security')
+        setup_otp
+        expect(page).to have_css('#ProductSummary-totalAmount', text: number_to_currency(expected_price, unit: '£').to_s, wait: 15)
+        expect(page).to have_content(email)
+        mock_stripe_checkout
+        expect(page).to have_content('Thank you for your payment', wait: 15)
+        expect(page).to have_content 'We want to display your results in a way that makes sense for your setting.'
       end
     end
   end
