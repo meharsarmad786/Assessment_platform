@@ -14,7 +14,7 @@ class MembershipsController < ApplicationController
     students_on_role_string = params[:students_on_role]
     school_type = params[:school_type]
     num_of_schools = params[:num_of_schools]
-    wants_student_surveys = params[:wants_student_surveys]
+    wants_student_surveys = ActiveModel::Type::Boolean.new.cast(params[:wants_student_surveys])
 
     if not_integer?(respondents_string)
       flash[:alert] = 'The number of staff must be a whole number.'
@@ -38,7 +38,7 @@ class MembershipsController < ApplicationController
 
     # If owner selected student surveys as an option
     # We do an extra validation of students_on_role
-    if ActiveModel::Type::Boolean.new.cast(wants_student_surveys)
+    if wants_student_surveys
       if not_integer?(students_on_role_string)
         flash[:alert] = 'The number of students must be a whole number.'
         redirect_to new_membership_path
@@ -63,7 +63,7 @@ class MembershipsController < ApplicationController
 
     respondents_string = params[:num_of_respondents]
     students_on_role_string = params[:students_on_role]
-    wants_student_surveys = params[:wants_student_surveys]
+    wants_student_surveys = ActiveModel::Type::Boolean.new.cast(params[:wants_student_surveys])
 
     if not_integer?(respondents_string)
       flash[:alert] = 'The number of staff must be a whole number.'
@@ -90,8 +90,7 @@ class MembershipsController < ApplicationController
 
     # If owner selected student surveys as an option
     # We do an extra validations for students_on_role
-    wants_student_surveys_boolean = ActiveModel::Type::Boolean.new.cast(wants_student_surveys)
-    if wants_student_surveys_boolean
+    if wants_student_surveys
       if not_integer?(students_on_role_string)
         flash[:alert] = 'The number of students must be a whole number.'
         return redirect_to renew_membership_path
@@ -112,7 +111,7 @@ class MembershipsController < ApplicationController
     organisation_update_params = { membership_active_until: new_membership_date }
 
     # Activate new membership and enable student surveys if selected
-    organisation_update_params.merge!(student_surveys_enabled_at: Time.now) if wants_student_surveys_boolean
+    organisation_update_params.merge!(student_surveys_enabled_at: Time.now) if wants_student_surveys
     @organisation.update!(organisation_update_params)
 
     redirect_to new_payment_path

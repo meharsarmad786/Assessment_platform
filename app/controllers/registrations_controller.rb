@@ -5,7 +5,7 @@ class RegistrationsController < Devise::RegistrationsController
     @num_of_respondents = params[:num_of_respondents].to_i
     @num_of_schools = params[:num_of_schools].to_i
     @school_type = params[:school_type]
-    @wants_student_surveys = params[:wants_student_surveys]
+    @wants_student_surveys = ActiveModel::Type::Boolean.new.cast(params[:wants_student_surveys])
     @students_on_role = params[:students_on_role].to_i
 
     # These checks are to ensure that someone isn't messing with the query params
@@ -15,15 +15,15 @@ class RegistrationsController < Devise::RegistrationsController
       return
     end
 
-    unless ['true', 'false'].include? @wants_student_surveys
-      pp @wants_student_surveys
+    # Validate if a value is not a boolean
+    if @wants_student_surveys.nil?
       flash[:alert] = 'Please select whether you wish to survey your Staff as well as Students or Staff only'
       redirect_to new_membership_path
       return
     end
 
     # Validate number of students if the Student Survey was selected
-    if ActiveModel::Type::Boolean.new.cast(@wants_student_surveys) && @students_on_role < 1
+    if @wants_student_surveys && @students_on_role < 1
       flash[:alert] = 'Please enter a number greater than 0 for the number of Students'
       redirect_to new_membership_path
       return
@@ -43,7 +43,7 @@ class RegistrationsController < Devise::RegistrationsController
     @num_of_schools = params[:num_of_schools].to_i
     @organisation_name = params[:organisation_name]
     @school_type = params[:school_type]
-    wants_student_surveys = params[:wants_student_surveys]
+    wants_student_surveys = ActiveModel::Type::Boolean.new.cast(params[:wants_student_surveys])
     students_on_role = params[:students_on_role]
 
     ActiveRecord::Base.transaction do
@@ -80,16 +80,13 @@ class RegistrationsController < Devise::RegistrationsController
       }
 
       # Activate student surveys for an organisation
-      if ActiveModel::Type::Boolean.new.cast(wants_student_surveys)
-        organisation_params.merge!(student_surveys_enabled_at: Time.now)
-      end
+      organisation_params.merge!(student_surveys_enabled_at: Time.now) if wants_student_surveys
 
       if @school_type == 'multi_academy_trust'
         organisation_params.merge!(has_locations: true)
       end
 
       @organisation = resource.build_owner_of(organisation_params)
-
       @organisation.save!
 
       # Get the current active surveys for Staff and Reps.
