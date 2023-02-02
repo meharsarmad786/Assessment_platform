@@ -46,7 +46,7 @@ export default class extends Controller {
 
   async calculateStaffCost(event) {
     // Fetch the cost of the membership
-    const response = await fetch('/memberships/calculate_cost.json', {
+    const response = await fetch('/memberships/calculate_staff_survey_cost.json', {
       method: 'POST',
       headers: {
         'X-CSRF-Token': Rails.csrfToken()
@@ -67,7 +67,7 @@ export default class extends Controller {
 
   async calculateStudentAndStaffCost(event) {
     // Fetch the cost of the student surveys
-    const response = await fetch('/memberships/calculate_student_survey_cost.json', {
+    const response = await fetch('/memberships/calculate_staff_and_student_survey_cost.json', {
       method: 'POST',
       headers: {
         'X-CSRF-Token': Rails.csrfToken()
