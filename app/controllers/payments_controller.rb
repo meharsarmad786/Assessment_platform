@@ -10,8 +10,7 @@ class PaymentsController < ApplicationController
   # Creates a Checkout session in Stripe and renders the `new` page which
   # immediately redirects users to a Stripe checkout page.
   def create_checkout_session
-    # The cost calculation has to be amended here for staff & student survey selection
-    cost = PriceCalculator.cost(@assessment.num_of_schools, @assessment.organisation.school_type)
+    cost = PriceCalculator.total_cost(@assessment.num_of_schools, @assessment.organisation.school_type, @assessment.organisation.student_surveys_enabled_at)
 
     line_item = {
       price_data: {
