@@ -111,9 +111,18 @@ module Development
       end
     end
 
+    def assessment_survey
+      case @survey_response_type
+      when SURVEY_RESPONSE_TYPE_STAFF
+        @assessment.employee_survey
+      when SURVEY_RESPONSE_TYPE_STUDENT
+        @assessment.student_survey
+      end
+    end
+
     def answer_survey_questions_for_submission!(submission)
       # For each section...
-      @assessment.employee_survey.sections.each do |section|
+      assessment_survey.sections.each do |section|
         # Get all top-level questions (we'll answer child questions depending
         # on our random answer)
         section.questions.roots.each do |question|

@@ -54,7 +54,14 @@ namespace :user do
 
     rep_survey = ActiveSurvey.find_by(respondent_type: :representative).survey
     empl_survey = ActiveSurvey.find_by(respondent_type: :employee).survey
-    assessment = organisation.assessments.new(num_of_respondents: num_respondents, representative_survey: rep_survey, employee_survey: empl_survey)
+    student_survey = ActiveSurvey.find_by(respondent_type: :student).survey
+
+    assessment = organisation.assessments.new(
+      num_of_respondents: num_respondents,
+      representative_survey: rep_survey,
+      employee_survey: empl_survey,
+      student_survey: student_survey
+    )
 
     if assessment.save
       puts 'Assessment created.'
