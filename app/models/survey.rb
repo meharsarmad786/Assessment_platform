@@ -6,6 +6,7 @@ class Survey < ApplicationRecord
   has_many :sections, dependent: :destroy
   has_many :questions, through: :sections, dependent: :destroy
   has_one :active_survey, dependent: :destroy
+  has_many :aggregated_answers, through: :questions
 
   # Gotcha: These need to match the survey_type on any model inheriting from Result
   #         See is_completed? in Submission.rb.
