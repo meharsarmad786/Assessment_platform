@@ -6,6 +6,7 @@ class AggregatedAnswer < ApplicationRecord
   belongs_to :question
   belongs_to :location, optional: true
   belongs_to :department, optional: true
+  has_one :survey, through: :question
 
   def self.comments
     where.not(comments: nil)
