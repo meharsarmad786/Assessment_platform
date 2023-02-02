@@ -35,9 +35,9 @@ module Development
 
       case @survey_response_type
       when SURVEY_RESPONSE_TYPE_STAFF
-        raise 'Assessment in the wrong state' unless @assessment.in_state?  :employee_assessment_launched
+        raise 'Assessment in the wrong state' unless @assessment.in_state? :employee_assessment_launched
       when SURVEY_RESPONSE_TYPE_STUDENT
-        raise 'Assessment in the wrong state' unless @assessment.in_state?  :student_assessment_launched
+        raise 'Assessment in the wrong state' unless @assessment.student_surveys_launched?
       end
 
       raise "Tell me which LOCATION (this rake task doesn't support accounts with no locations)" unless location.present?
@@ -177,7 +177,7 @@ module Development
       when SURVEY_RESPONSE_TYPE_STUDENT
         demographics = StudentSurvey.all_demographics
         demographics.each do |demographic|
-          survey[demographic] = StudentSurvey.send(demographic.pluralize).values.sample
+          survey[demographic] = StudentSurvey.send(demographic.to_s.pluralize).values.sample
         end
       end
     end

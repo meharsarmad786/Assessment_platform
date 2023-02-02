@@ -15,6 +15,7 @@ FactoryBot.define do
       after(:create) do |user, _|
         assessment = create :assessment, :setting_up
         create :location, assessment: assessment, representative: user
+        user.confirm
       end
     end
   end

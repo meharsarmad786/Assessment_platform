@@ -25,6 +25,7 @@ Rails.application.routes.draw do
   resources :organisations, only: [:edit, :update] do
     post :data_request, on: :member
     post :student_survey_request, on: :member
+    get '/student_surveys/start', to: 'student_surveys#new'
   end
 
   resources :viewers, only: [:index] do
@@ -42,6 +43,7 @@ Rails.application.routes.draw do
       get  'start'
       post 'launch'
       post 'launch_staff_surveys'
+      post 'launch_student_surveys'
       post 'close_staff_surveys'
       get  'mark_information'
       %w[gold silver official_member bronze].each do |asset|
