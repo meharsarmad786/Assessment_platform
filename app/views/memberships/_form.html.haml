@@ -33,6 +33,13 @@
         %input{name: "wants_student_surveys", type: "radio", value: 'false', checked: wants_student_surveys == false, data: {action: "membership-school-cost#hideStudentRow", target: 'membership-school-cost.staffOnly'}}
         Staff Only
 
+  -# Validation errors
+  %ul{ class: 'mx-auto md:w-2/3' }
+    %li.text-base.hidden.text-red.leading-tight{ data: {target: 'membership-school-cost.minNumOfEmployees'}}
+      \- Number of staff must be 1 or more
+    %li.text-base.hidden.text-red.leading-tight{ data: {target: 'membership-school-cost.minNumOfStudents'}}
+      \- Number of students must be 1 or more
+
   .flex.flex-col.md:flex-row.md:justify-between
     .mb-2.mr-4.flex.flex-row.justify-evenly.md:flex-col{ class: 'md:w-1/3' }
       .text-center.md:text-right{ data: { target: 'membership-school-cost.numberOfStaffLabel'} }
@@ -50,14 +57,8 @@
       .flex.justify-evenly.md:flex-col{ class: 'md:w-1/3' }
         .text-center
           = number_field_tag :num_of_respondents, nil, required: true, min: 1, placeholder: "e.g. 10", data: {target: 'membership-school-cost.numberOfEmployees'}, class: "rounded-md bg-white shadow-inner py-2 text-center font-number mx-auto mb-3 md:mb-0 w-4/5 md:w-full"
-          %div{ class: 'mx-auto w-2/3'}
-            .text-base.hidden.text-red.leading-tight{ data: {target: 'membership-school-cost.minNumOfEmployees'}}
-              Number of staff must be 1 or more
         .text-center
           = number_field_tag :students_on_role, nil, required: true, min: 1, placeholder: "e.g. 10", data: { target: 'membership-school-cost.numberOfStudentsInput' }, class: "rounded-md bg-white shadow-inner py-2 text-center font-number mx-auto mb-3 md:mb-0 w-4/5 md:w-full"
-          %div{ class: 'mx-auto w-2/3'}
-            .text-base.hidden.text-red.leading-tight{ data: {target: 'membership-school-cost.minNumOfStudents'}}
-              Number of students must be 1 or more
       -# calculate button
       %div{ class: 'm-auto md:mx-2' }
         = link_to "#", data: {action: "membership-school-cost#calculateCost", target: 'membership-school-cost.calculateButton'}, class: 'col-span-2 button mx-auto bg-purple-dark px-4 text-base text-white mb-3' do
