@@ -10,21 +10,14 @@ class ProcessStudentSurveyWorker
   def perform(assessment_id)
     @assessment = Assessment.find assessment_id
 
-    ActiveRecord::Base.transation do
+    ActiveRecord::Base.transaction do
       aggregate_likert_answers!
       aggregate_likert_na_answers!
       aggregate_tick_answers!
 
-      # nullify all the demographic data for the assessment's student surveys
-      # for anonymity
-      nullifying_hash = {
-        employee_id: nil
-      }
-      StudentSurvey.all_demographics.each_with_object(nullifying_hash) do |d, h|
-        h[d] = nil
-      end
-      @assessment.student_surveys.update_all nullifying_hash
-      # ... then close the student survey
+      # nullify assessment's student surveys demographic data for anonymity
+      @assessment.student_surveys.update_all(nullifying_hash)
+      # ...then close the student survey
       @assessment.update!(student_survey_closed_at: Time.current)
     end
   end
@@ -255,5 +248,16 @@ class ProcessStudentSurveyWorker
   # All demographic columns with commas in between.
   def demographics_str
     @demographics_str ||= StudentSurvey.all_demographics.join(', ')
+  end
+
+  # Hash of attributes to nullify on the student surveys
+  def nullifying_hash
+    # first nullify the student_id
+    null_attributes_hash = { student_id: nil }
+    # then nullify all of the demographic columns
+    StudentSurvey.all_demographics.each_with_object(null_attributes_hash) do |d, h|
+      h[d] = nil
+    end
+    null_attributes_hash
   end
 end
