@@ -8,6 +8,9 @@ class AggregatedAnswer < ApplicationRecord
   belongs_to :department, optional: true
   has_one :survey, through: :question
 
+  scope :staff, -> { joins(:survey).where(survey: { respondent_type: :employee }) }
+  scope :student, -> { joins(:survey).where(survey: { respondent_type: :student }) }
+
   def self.comments
     where.not(comments: nil)
       .pluck('comments')
