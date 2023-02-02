@@ -1,3 +1,9 @@
+# This worker takes an assessment id and will process the staff survey
+# for that assessment. We aggregate all of the answers and create
+# AggregatedAnswers using the demographic data.
+# This worker is very similar to the ProcessStudentSurveyWorker which does the
+# same but for student surveys.
+# TODO: Can we refactor these 2 workers to share methods?
 class ProcessAssessmentWorker
   include Sidekiq::Worker
 
@@ -11,13 +17,7 @@ class ProcessAssessmentWorker
       aggregate_likert_na_answers!
       aggregate_tick_answers!
       AssessmentMarker.new(@assessment.id).mark!
-      # nil all the demographic data
-      nullifying_hash = {
-        employee_id: nil
-      }
-      StaffSurvey.all_demographics.each_with_object(nullifying_hash) do |d, h|
-        h[d] = nil
-      end
+
       @assessment.staff_surveys.update_all nullifying_hash
       # ... then change the state of the assessment
       @assessment.transition_to! :employee_assessment_processed
@@ -250,5 +250,16 @@ class ProcessAssessmentWorker
   # All demographic columns with commas in between.
   def demographics_str
     @demographics_str ||= StaffSurvey.all_demographics.join(', ')
+  end
+
+  # Hash of attributes to nullify on the staff surveys
+  def nullifying_hash
+    # first nullify the employee_id
+    null_attributes_hash = { employee_id: nil }
+    # then nullify all of the demographic columns
+    StaffSurvey.all_demographics.each_with_object(null_attributes_hash) do |d, h|
+      h[d] = nil
+    end
+    null_attributes_hash
   end
 end

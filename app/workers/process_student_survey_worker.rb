@@ -3,7 +3,7 @@
 # AggregatedAnswers using the demographic data.
 # This worker is very similar to the ProcessAssessmentWorker which does the
 # same but for staff surveys.
-# TODO: I think I can refactor these to re-use some of the same methods.
+# TODO: Can we refactor these 2 workers to share methods?
 class ProcessStudentSurveyWorker
   include Sidekiq::Worker
 
