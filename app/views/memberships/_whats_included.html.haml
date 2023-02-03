@@ -1,7 +1,23 @@
 .bg-grey-medium-bg.rounded-sm.text-left.py-4.px-6
   .font-medium.mb-2 What's included:
-  .flex.flex-wrap.flex-row
+
+  -# When Staff & Students Surveys are selected for membership
+  .flex.flex-wrap.flex-row{data: {target: 'membership-school-cost.whatsIncludedStaffAndStudents'}}
+    .flex.flex-col{class: 'w-full md:w-1/2'}
+      = render 'bullet_point', text: 'Intuitive dashboard'
+      = render 'bullet_point', text: '1 x Staff Survey for all of your teams'
+      = render 'bullet_point', text: 'Easy to view, immediate qualitative and quantitative data'
+      = render 'bullet_point', text: 'Advanced bespoke intersectional demographic analytical filters'
+      = render 'bullet_point', text: '1 x Student Survey for all of your students'
     .flex.flex-col{class: 'w-full md:w-1/2' }
+      = render 'bullet_point', text: 'Fully customisable digital Action Plan for leaders'
+      = render 'bullet_point', text: 'Built-in QAed recommendations by the GEC for every step'
+      = render 'bullet_point', text: '12 months access to the GEC Library'
+      = render 'bullet_point', text: 'Members-only Champion Network, plus early access to our GEC events & webinars'
+
+  -# When Staff Only Surveys are selected for membership
+  .hidden.flex.flex-wrap.flex-row{data: {target: 'membership-school-cost.whatsIncludedStaffOnly'}}
+    .flex.flex-col{class: 'w-full md:w-1/2'}
       = render 'bullet_point', text: 'Intuitive dashboard'
       = render 'bullet_point', text: '1 x Staff Survey for all of your teams'
       = render 'bullet_point', text: 'Easy to view, immediate qualitative and quantitative data'
