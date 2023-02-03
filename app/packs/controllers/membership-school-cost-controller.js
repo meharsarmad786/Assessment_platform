@@ -50,6 +50,7 @@ export default class extends Controller {
 
   onClickSurveyingChoiceRadioButtonStaffAndStudents(event) {
     event.preventDefault();
+    this.hideErrors();
     this.resetNumberOfStaff();
     this.resetNumberOfStudents();
     this.showStudentSection();
@@ -59,6 +60,7 @@ export default class extends Controller {
 
   onClickSurveyingChoiceRadioButtonStaffOnly(event) {
     event.preventDefault();
+    this.hideErrors();
     this.resetNumberOfStaff();
     this.resetNumberOfStudents();
     this.hideStudentSection();
