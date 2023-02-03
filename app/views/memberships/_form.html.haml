@@ -5,15 +5,15 @@
     -# ----------------------------------------------------------------
     .radio.col-span-2.mb-2
       %label
-        %input{name: "school_type", type: "radio", value: "state_school", checked: (school_type == nil || school_type == 'state_school')}
+        %input{ name: "school_type", type: "radio", value: "state_school", checked: (school_type == nil || school_type == 'state_school'), data: { target: 'membership-school-cost.stateSchool', action: 'membership-school-cost#onClickStateSchool' } }
         A State/ Maintained School
     .radio.col-span-2.mb-2
       %label
-        %input{name: "school_type", type: "radio", value: "non_maintained_school", data: {target: 'membership-school-cost.nonMaintainedSchool'}, checked: school_type == 'non_maintained_school'}
+        %input{name: "school_type", type: "radio", value: "non_maintained_school", data: {target: 'membership-school-cost.nonMaintainedSchool', action: 'membership-school-cost#onClickNonMaintainedSchool'}, checked: school_type == 'non_maintained_school'}
         A Non-Maintained/ International School
     .radio.mb-2
       %label
-        %input{name: "school_type", type: "radio", value: "multi_academy_trust", data: {target: 'membership-school-cost.multiAcademyTrust'}, checked: school_type == 'multi_academy_trust'}
+        %input{name: "school_type", type: "radio", value: "multi_academy_trust", data: {target: 'membership-school-cost.multiAcademyTrust', action: 'membership-school-cost#onClickMultiAcademyTrust'}, checked: school_type == 'multi_academy_trust'}
         Multi-academy trust (MAT)/ LAs
 
     -# ----------------------------------------------------------------
@@ -23,7 +23,7 @@
       = form.number_field :num_of_schools, placeholder: "Number of settings",  data: {target: 'membership-school-cost.numberOfTrusts'}, class: "ml-5 rounded-md bg-white shadow-inner py-2 inline-block text-center font-number text-gray-500"
 
       .text-sm.hidden.text-red{ data: {target: 'membership-school-cost.minNumOfTrusts'}}
-        Number of settings must be 1 or more
+        \- Number of settings must be 1 or more
 
   .max-w-lg.lg:max-w-xl.mx-auto.text-center
     .text-xl.md:text-2xl.lg:text-3xl.font-bold.leading-tight.mb-2
@@ -63,13 +63,19 @@
       -# Staff
       .text-center.md:text-right{ data: { target: 'membership-school-cost.labelContainerStaff'} }
         .font-semibold Number of Staff
-        .text-sm Flat rate fee of £450 x
+        .text-sm Flat rate fee of
+        %span{ class: 'text-sm', data: { target: 'membership-school-cost.maintainedSchoolCost' } } £450
+        %span{ class: 'text-sm hidden', data: { target: 'membership-school-cost.nonMaintainedSchoolCost' } } £900
+        %span x
         %span.italic.text-sm n
         %span.text-sm settings
       -# Students
       .text-center.md:text-right{ data: { target: 'membership-school-cost.labelContainerStudents'} }
         .font-semibold Number of Students
-        .text-sm Flat rate fee of £350 x
+        .text-sm Flat rate fee of
+        %span{ class: 'text-sm', data: { target: 'membership-school-cost.maintainedStudentSurveyCost' } } £350
+        %span{ class: 'text-sm hidden', data: { target: 'membership-school-cost.nonMaintainedStudentSurveyCost' } } £700
+        %span x
         %span.italic.text-sm n
         %span.text-sm settings
     .flex.flex-col.md:flex-row{ class: 'md:w-2/3' }

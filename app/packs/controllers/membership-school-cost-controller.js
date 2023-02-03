@@ -5,6 +5,7 @@ export default class extends Controller {
     'form',
 
     // School Type Section
+    'stateSchool',
     'nonMaintainedSchool',
     'multiAcademyTrust',
 
@@ -20,14 +21,20 @@ export default class extends Controller {
     'errorsContainerStaff',
     'errorsContainerStudent',
 
-    // Enrolment Number Section - Staff
+    // Labels for Enrollments
     'labelContainerStaff',
+    'labelContainerStudents',
+    'maintainedSchoolCost',
+    'nonMaintainedSchoolCost',
+    'maintainedStudentSurveyCost',
+    'nonMaintainedStudentSurveyCost',
+
+    // Enrolment Number Section - Staff
     'enrolmentNumberContainerStaff',
     'enrolmentNumberInputStaff',
     'enrolmentCostContainerStaff',
 
     // Enrolment Number Section - Students
-    'labelContainerStudents',
     'enrolmentNumberContainerStudents',
     'enrolmentNumberInputStudents',
     'enrolmentCostContainerStudents',
@@ -48,24 +55,62 @@ export default class extends Controller {
     'submitButton',
   ]
 
+  onClickStateSchool(event) {
+    event.preventDefault();
+    this.toggleNonMaintainedSchoolPrice(false);
+    this.hideAllErrors();
+    this.resetAllNumbers();
+    this.disableSubmitButton();
+  };
+
+  onClickNonMaintainedSchool(event) {
+    event.preventDefault();
+    this.toggleNonMaintainedSchoolPrice(true);
+    this.hideAllErrors();
+    this.resetAllNumbers();
+    this.disableSubmitButton();
+  };
+
+  onClickMultiAcademyTrust(event) {
+    event.preventDefault();
+    this.toggleNonMaintainedSchoolPrice(false);
+    this.hideAllErrors();
+    this.resetAllNumbers();
+    this.disableSubmitButton();
+  };
+
+  // Non Maintained / International Schools pay double the price per subscription than the
+  // Maintained schools / each MAT setting
+  toggleNonMaintainedSchoolPrice(nonMaintainedSchool) {
+    if (nonMaintainedSchool) {
+      this.nonMaintainedSchoolCostTarget.classList.remove('hidden');
+      this.maintainedSchoolCostTarget.classList.add('hidden');
+
+      this.nonMaintainedStudentSurveyCostTarget.classList.remove('hidden');
+      this.maintainedStudentSurveyCostTarget.classList.add('hidden');
+    } else {
+      this.nonMaintainedSchoolCostTarget.classList.add('hidden');
+      this.maintainedSchoolCostTarget.classList.remove('hidden');
+
+      this.nonMaintainedStudentSurveyCostTarget.classList.add('hidden');
+      this.maintainedStudentSurveyCostTarget.classList.remove('hidden');
+    }
+  };
+
   onClickSurveyingChoiceRadioButtonStaffAndStudents(event) {
     event.preventDefault();
-    this.hideErrors();
-    this.resetNumberOfStaff();
-    this.resetNumberOfStudents();
+    this.hideAllErrors();
+    this.resetAllNumbers();
     this.showStudentSection();
-    this.resetStylesForCost();
     this.disableSubmitButton();
     this.showStudentSurveyBulletPoint();
   };
 
   onClickSurveyingChoiceRadioButtonStaffOnly(event) {
     event.preventDefault();
-    this.hideErrors();
-    this.resetNumberOfStaff();
-    this.resetNumberOfStudents();
+    this.hideAllErrors();
+    this.resetAllNumbers();
     this.hideStudentSection();
-    this.resetStylesForCost();
     this.disableSubmitButton();
     this.hideStudentSurveyBulletPoint();
   };
@@ -121,7 +166,7 @@ export default class extends Controller {
     }
 
     return formValid;
-  }
+  };
 
   toggleMatError(showError) {
     if (showError === true) {
@@ -147,10 +192,21 @@ export default class extends Controller {
     }
   };
 
-  hideErrors() {
+  hideAllErrors() {
     this.errorsContainerStaffTarget.classList.add('hidden');
     this.errorsContainerStudentTarget.classList.add('hidden');
     this.minNumOfTrustsTarget.classList.add('hidden');
+  };
+
+  resetAllNumbers() {
+    this.resetStylesForCost();
+    this.resetNumberOfTrusts();
+    this.resetNumberOfStudents();
+    this.resetNumberOfStaff();
+  };
+
+  resetNumberOfTrusts() {
+    this.numberOfTrustsTarget.value = null;
   };
 
   resetNumberOfStaff() {
