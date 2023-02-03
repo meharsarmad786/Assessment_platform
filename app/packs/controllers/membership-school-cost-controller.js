@@ -56,6 +56,7 @@ export default class extends Controller {
     this.showStudentSection();
     this.resetStylesForCost();
     this.disableSubmitButton();
+    this.showStudentSurveyBulletPoint();
   };
 
   onClickSurveyingChoiceRadioButtonStaffOnly(event) {
@@ -66,6 +67,7 @@ export default class extends Controller {
     this.hideStudentSection();
     this.resetStylesForCost();
     this.disableSubmitButton();
+    this.hideStudentSurveyBulletPoint();
   };
 
   // When a user clicks the calculate cost button, a request is made to
@@ -159,6 +161,14 @@ export default class extends Controller {
     this.enrolmentNumberInputStudentsTarget.value = null;
   };
 
+  hideStudentSection() {
+    this.toggleStudentSection(false);
+  };
+
+  showStudentSection() {
+    this.toggleStudentSection(true);
+  };
+
   toggleStudentSection(showStudentSection){
     if (showStudentSection === true) {
       this.labelContainerStudentsTarget.classList.remove('hidden');
@@ -173,13 +183,26 @@ export default class extends Controller {
     }
   };
 
-  hideStudentSection() {
-    this.toggleStudentSection(false);
+  // For What's included section
+  // ------------------------------
+  hideStudentSurveyBulletPoint() {
+    this.toggleStudentSurveyBulletPoint(false);
   };
 
-  showStudentSection() {
-    this.toggleStudentSection(true);
+  showStudentSurveyBulletPoint() {
+    this.toggleStudentSurveyBulletPoint(true);
   };
+
+  toggleStudentSurveyBulletPoint(showStudentSurveyBulletPoint) {
+    if (showStudentSurveyBulletPoint) {
+      this.whatsIncludedStaffAndStudentsTargets.forEach((el) => el.classList.remove('hidden'));
+      this.whatsIncludedStaffOnlyTargets.forEach((el) => el.classList.add('hidden'));
+    } else {
+      this.whatsIncludedStaffAndStudentsTargets.forEach((el) => el.classList.add('hidden'));
+      this.whatsIncludedStaffOnlyTargets.forEach((el) => el.classList.remove('hidden'));
+    }
+  }
+  // ------------------------------
 
   async calculateStaffCost() {
     // Fetch the cost of the membership
