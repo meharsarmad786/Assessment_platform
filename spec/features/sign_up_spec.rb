@@ -101,15 +101,15 @@ RSpec.describe 'Signup', type: :feature, js: true do
         fill_in 'students_on_role', with: 12
         click_link 'Calculate'
         expect(page).to have_content '£900'
-        expect(page).to have_content '£350'
-        expect(page).to have_content '£1250'
+        expect(page).to have_content '£700'
+        expect(page).to have_content '£1600'
 
         fill_in 'num_of_respondents', with: 120
         fill_in 'students_on_role', with: 120
         click_link 'Calculate'
         expect(page).to have_content '£900'
-        expect(page).to have_content '£350'
-        expect(page).to have_content '£1250'
+        expect(page).to have_content '£700'
+        expect(page).to have_content '£1600'
       end
 
       it 'works for a multi academy trust/ LAs' do

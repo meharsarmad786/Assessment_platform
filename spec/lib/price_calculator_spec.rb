@@ -38,7 +38,7 @@ RSpec.describe 'PriceCalculator', type: :unit do
       it 'if school is a non maintained school' do
         calculated_price = PriceCalculator.student_survey_cost(number_of_trusts, 'non_maintained_school')
         #  price in pennies
-        expect(calculated_price).to eq(35000)
+        expect(calculated_price).to eq(70000)
       end
 
       it 'if school is a multi academy trust' do
@@ -63,7 +63,7 @@ RSpec.describe 'PriceCalculator', type: :unit do
       it 'if school is a non maintained school' do
         calculated_price = PriceCalculator.total_cost(number_of_trusts, 'non_maintained_school', student_surveys_enabled)
         #  price in pennies
-        expect(calculated_price).to eq(125000)
+        expect(calculated_price).to eq(160000)
       end
 
       it 'if school is a multi academy trust' do
