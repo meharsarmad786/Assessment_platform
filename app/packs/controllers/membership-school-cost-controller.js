@@ -4,17 +4,17 @@ export default class extends Controller {
   static targets = [
     'costPerEmployee',
     'form',
-    'minNumOfEmployees',
-    'minNumOfStudents',
+
+    // for MAT error
     'minNumOfTrusts',
+    // for MAT radio button
     'multiAcademyTrust',
+    // for MAT number input
+    'numberOfTrusts',
+
     'nonMaintainedSchool',
     'numberOfStaffCost',
     'numberOfStudentsCost',
-
-    'numberOfStudentsMobileInput',
-    'numberOfStudentsRow',
-    'numberOfTrusts',
 
     // Surveying Choice Section
     'surveyingChoiceRadioButtonStaffAndStudents',
@@ -52,6 +52,8 @@ export default class extends Controller {
     this.resetNumberOfStaff();
     this.resetNumberOfStudents();
     this.showStudentSection();
+    this.resetStylesForCost();
+    this.disableSubmitButton();
   };
 
   onClickSurveyingChoiceRadioButtonStaffOnly(event) {
@@ -59,6 +61,8 @@ export default class extends Controller {
     this.resetNumberOfStaff();
     this.resetNumberOfStudents();
     this.hideStudentSection();
+    this.resetStylesForCost();
+    this.disableSubmitButton();
   };
 
   onInputEnrolmentNumberInputStaff() {
@@ -69,8 +73,76 @@ export default class extends Controller {
     this.hideErrors();
   };
 
+  // When a user clicks the calculate cost button, a request is made to
+  // the server for the price and then the page is updated with the response.
   onClickCalculateCostButton(event) {
+    event.preventDefault();
 
+    const numberOfTrusts = this.numberOfTrustsTarget.value;
+    const numberOfEmployees = this.enrolmentNumberInputStaffTarget.value;
+    const numberOfStudents = this.enrolmentNumberInputStudentsTarget.value;
+
+    // Show errors and return if form is invalid
+    if (!this.validateForm(numberOfTrusts, numberOfEmployees, numberOfStudents)) { return; }
+
+    if (this.surveyingChoiceRadioButtonStaffOnlyTarget.checked == 1) {
+      this.calculateStaffCost(event);
+    }
+    if (this.surveyingChoiceRadioButtonStaffAndStudentsTarget.checked == 1) {
+      this.calculateStudentAndStaffCost(event);
+    }
+    return;
+  };
+
+  // Form is invalid if we're missing any of the values!
+  validateForm(numberOfTrusts, numberOfEmployees, numberOfStudents) {
+    let formValid = true;
+    if (this.multiAcademyTrustTarget.checked == 1 && numberOfTrusts < 1) {
+      this.toggleMatError(true);
+      formValid = false;
+    } else {
+      this.toggleMatError(false);
+    }
+
+    if (this.surveyingChoiceRadioButtonStaffAndStudentsTarget.checked == 1 && numberOfStudents < 1) {
+      this.toggleStudentError(true);
+      formValid = false;
+    } else {
+      this.toggleStudentError(false);
+    }
+
+    if (numberOfEmployees < 1) {
+      this.toggleStaffError(true);
+      formValid = false;
+    } else {
+      this.toggleStaffError(false);
+    }
+
+    return formValid;
+  }
+
+  toggleMatError(showError) {
+    if (showError === true) {
+      this.minNumOfTrustsTarget.classList.remove('hidden');
+    } else {
+      this.minNumOfTrustsTarget.classList.add('hidden');
+    }
+  };
+
+  toggleStaffError(showError) {
+    if (showError === true) {
+      this.errorsContainerStaffTarget.classList.remove('hidden');
+    } else {
+      this.errorsContainerStaffTarget.classList.add('hidden');
+    }
+  };
+
+  toggleStudentError(showError) {
+    if (showError === true) {
+      this.errorsContainerStudentTarget.classList.remove('hidden');
+    } else {
+      this.errorsContainerStudentTarget.classList.add('hidden');
+    }
   };
 
   showErrors() {
@@ -85,18 +157,20 @@ export default class extends Controller {
     if (showErrors === true) {
       this.errorsContainerStaffTarget.classList.remove('hidden');
       this.errorsContainerStudentTarget.classList.remove('hidden');
+      this.minNumOfTrustsTarget.classList.remove('hidden');
     } else {
       this.errorsContainerStaffTarget.classList.add('hidden');
       this.errorsContainerStudentTarget.classList.add('hidden');
+      this.minNumOfTrustsTarget.classList.add('hidden');
     }
   };
 
   resetNumberOfStaff() {
-    this.enrolmentNumberInputStaffTarget.value = undefined;
+    this.enrolmentNumberInputStaffTarget.value = null;
   };
 
   resetNumberOfStudents() {
-    this.enrolmentNumberInputStudentsTarget.value = undefined;
+    this.enrolmentNumberInputStudentsTarget.value = null;
   };
 
   toggleStudentSection(showStudentSection){
@@ -104,10 +178,12 @@ export default class extends Controller {
       this.labelContainerStudentsTarget.classList.remove('hidden');
       this.enrolmentNumberContainerStudentsTarget.classList.remove('hidden');
       this.enrolmentCostContainerStudentsTarget.classList.remove('hidden');
+      this.enrolmentNumberInputStudentsTarget.required = true;
     } else {
       this.labelContainerStudentsTarget.classList.add('hidden');
       this.enrolmentNumberContainerStudentsTarget.classList.add('hidden');
       this.enrolmentCostContainerStudentsTarget.classList.add('hidden');
+      this.enrolmentNumberInputStudentsTarget.required = false;
     }
   };
 
@@ -119,168 +195,7 @@ export default class extends Controller {
     this.toggleStudentSection(true);
   };
 
-  toggleNumberOfStudentsSection(showStudentSection){
-
-  };
-
-  onCalculateButtonClick() {
-
-    // check if MAT is selected, validation show/hide
-
-    // check which radio button is selected
-    // if staff only
-    // remove required field from student number input
-    // hide validation error for students
-    // validate staff number input
-    // calculate staff staff cost
-    // calculate total
-
-    // if staff and students
-    // both fields are required
-    // validate both input fields
-    // calculate total
-
-
-
-    // calculate on for staff
-
-    this.validateNumOfStaff();
-    this.validateNumOfStudents();
-    this.validateNumOfTrusts();
-  }
-
-  // onClickSurveyingChoiceRadioButtonStaffOnly() {
-  //   this.toggleStaffError(false);
-  //   this.toggleStudentRow();
-  //   this.calculateStaffCost();
-  // }
-
-  // onClickSurveyingChoiceRadioButtonStaffAndStudents() {
-  //   // if validateNumOfStudents is false
-  // }
-
-  validateNumOfStaff() {
-    return this.numberOfEmployeesTarget.value < 1;
-  }
-
-  validateNumOfStudents() {
-    if (this.staffAndStudentsTarget.checked == 1 && this.enrolmentNumberInputStudentsTarget.value < 1) {
-      this.minNumOfStudentsTarget.classList.remove('hidden');
-    }
-  }
-
-  validateNumOfTrusts() {
-    if (this.multiAcademyTrustTarget.checked == 1 && this.numberOfTrustsTarget.value < 1) {
-      this.minNumOfTrustsTarget.classList.remove('hidden');
-    }
-  }
-
-  toggleStaffError(boolean) {
-    if (boolean) {
-      this.minNumOfEmployeesTarget.classList.remove('hidden');
-    } else {
-      this.minNumOfEmployeesTarget.classList.add('hidden');
-    }
-  }
-
-  toggleStudentsError(valid) {
-    if (valid) {
-      this.minNumOfEmployeesTarget.classList.remove('hidden');
-    } else {
-      this.minNumOfEmployeesTarget.classList.add('hidden');
-    }
-  }
-
-  toggleStudentError(valid) {
-    if (valid) {
-      this.minNumOfStudentsTargetTarget.classList.remove('hidden');
-    } else {
-      this.minNumOfStudentsTargetTarget.classList.add('hidden');
-    }
-  }
-
-  toggleTrustError(valid) {
-    if (valid) {
-      this.minNumOfTrustsTargetTarget.classList.remove('hidden');
-    } else {
-      this.minNumOfTrustsTargetTarget.classList.add('hidden');
-    }
-  }
-
-  toggleStudentRow() {
-    if (this.staffOnlyTarget.checked == 1) {
-      this.whatsIncludedStaffAndStudentsTargets.forEach((el) => el.classList.add('hidden'));
-      this.whatsIncludedStaffOnlyTargets.forEach((el) => el.classList.remove('hidden'));
-      this.numberOfStudentsLabelTargets.forEach((el) => el.classList.add('hidden'));
-      this.numberOfStaffLabelTargets.forEach((el) => el.classList.add('text-left'));
-      this.whatsIncludedStaffAndStudentsTarget.classList.add('hidden');
-      this.whatsIncludedStaffOnlyTarget.classList.remove('hidden');
-
-      this.enrolmentNumberInputStudentsTarget.classList.add('hidden');
-      this.numberOfStudentsCostTarget.classList.add('hidden');
-      this.enrolmentNumberInputStudentsTarget.required = false;
-    } else if (this.staffAndStudentsTarget.checked == 1) {
-      this.whatsIncludedStaffAndStudentsTargets.forEach((el) => el.classList.remove('hidden'));
-      this.whatsIncludedStaffOnlyTargets.forEach((el) => el.classList.add('hidden'));
-      this.numberOfStudentsRowTargets.forEach((el) => el.classList.remove('hidden'));
-      this.numberOfStudentsLabelTargets.forEach((el) => el.classList.remove('hidden'));
-      this.whatsIncludedStaffAndStudentsTarget.classList.remove('hidden');
-      this.whatsIncludedStaffOnlyTarget.classList.add('hidden');
-
-      this.enrolmentNumberInputStudentsTarget.classList.remove('hidden');
-      this.numberOfStudentsCostTarget.classList.remove('hidden');
-      this.enrolmentNumberInputStudentsTarget.required = true;
-    }
-  }
-
-
-
-
-
-
-
-
-
-
-
-
-  // When a user clicks the calculate cost button, a request is made to
-  // the server for the price and then the page is updated with the response.
-  async calculateCost(event) {
-    event.preventDefault();
-
-    const numberOfTrusts = this.numberOfTrustsTarget.value;
-    const numberOfEmployees = this.numberOfEmployeesTarget.value;
-    const numberOfStudents = this.enrolmentNumberInputStudentsTarget.value;
-
-    if (this._formInvalid(numberOfTrusts, numberOfEmployees, numberOfStudents)) {
-      this._validateMinNumberOfTargets();
-      this._hideMinNumOfEmployeesMessage();
-      this._resetStylesForTotalCost();
-      this._disableSubmitButton();
-
-      return;
-    }
-
-    this._hideMinNumOfEmployeesMessage();
-
-    if (this.staffOnlyTarget.checked == 1) {
-      this.calculateStaffCost(event);
-    }
-    if (this.staffAndStudentsTarget.checked == 1) {
-      this.calculateStudentAndStaffCost(event);
-    }
-    return;
-  }
-
-  // Form is invalid if we're missing any of the values!
-  _formInvalid(numberOfTrusts, numberOfEmployees, numberOfStudents) {
-    return ((this.multiAcademyTrustTarget.checked == 1 && numberOfTrusts < 1) ||
-      (this.staffAndStudentsTarget.checked == 1 && numberOfStudents < 1) ||
-      numberOfEmployees < 1);
-  }
-
-  async calculateStaffCost(event) {
+  async calculateStaffCost() {
     // Fetch the cost of the membership
     const response = await fetch('/memberships/calculate_staff_survey_cost.json', {
       method: 'POST',
@@ -301,7 +216,7 @@ export default class extends Controller {
     this._enableSubmitButton();
   }
 
-  async calculateStudentAndStaffCost(event) {
+  async calculateStudentAndStaffCost() {
     // Fetch the cost of the student surveys
     const response = await fetch('/memberships/calculate_staff_and_student_survey_cost.json', {
       method: 'POST',
@@ -328,46 +243,6 @@ export default class extends Controller {
     this._enableSubmitButton();
   }
 
-  async hideStudentRow(event) {
-    event.preventDefault();
-
-    if (this.staffOnlyTarget.checked == 1) {
-      this.whatsIncludedStaffAndStudentsTargets.forEach((el) => el.classList.add('hidden'));
-      this.whatsIncludedStaffOnlyTargets.forEach((el) => el.classList.remove('hidden'));
-      this.numberOfStudentsLabelTargets.forEach((el) => el.classList.add('hidden'));
-      this.numberOfStaffLabelTargets.forEach((el) => el.classList.add('text-left'));
-    }
-    this.whatsIncludedStaffAndStudentsTarget.classList.add('hidden');
-    this.whatsIncludedStaffOnlyTarget.classList.remove('hidden');
-
-    this.enrolmentNumberInputStudentsTarget.classList.add('hidden');
-    this.numberOfStudentsCostTarget.classList.add('hidden');
-    this.enrolmentNumberInputStudentsTarget.required = false;
-
-    // Recalculate new total cost (only Staff Survey)
-    this.calculateCost(event);
-  }
-
-  async showStudentRow(event) {
-    event.preventDefault();
-
-    if (this.staffAndStudentsTarget.checked == 1) {
-      this.whatsIncludedStaffAndStudentsTargets.forEach((el) => el.classList.remove('hidden'));
-      this.whatsIncludedStaffOnlyTargets.forEach((el) => el.classList.add('hidden'));
-      this.numberOfStudentsRowTargets.forEach((el) => el.classList.remove('hidden'));
-      this.numberOfStudentsLabelTargets.forEach((el) => el.classList.remove('hidden'));
-    }
-    this.whatsIncludedStaffAndStudentsTarget.classList.remove('hidden');
-    this.whatsIncludedStaffOnlyTarget.classList.add('hidden');
-
-    this.enrolmentNumberInputStudentsTarget.classList.remove('hidden');
-    this.numberOfStudentsCostTarget.classList.remove('hidden');
-    this.enrolmentNumberInputStudentsTarget.required = true;
-
-    // Recalculate new total cost (Staff & Student Surveys)
-    this.calculateCost(event);
-  }
-
   // Takes pence and converts it to pounds.
   // If the pounds value is a integer, then it returns the value as an integer.
   _convertPenceToPounds(costInPence) {
@@ -390,23 +265,6 @@ export default class extends Controller {
     }
   }
 
-  _hideMinNumOfEmployeesMessage() {
-    if (this.numberOfEmployeesTarget.value >= 1) {
-      // Number of employees
-      this.minNumOfEmployeesTargets.forEach((el) => el.classList.add('hidden'));
-    }
-
-    if (this.multiAcademyTrustTarget.checked != 1 || (this.multiAcademyTrustTarget.checked == 1 && this.numberOfTrustsTarget.value >= 1)) {
-      // Number of trusts
-      this.minNumOfTrustsTarget.classList.add('hidden');
-    }
-
-    if (this.staffAndStudentsTarget.checked != 1 || this.enrolmentNumberInputStudentsTarget.value >= 1) {
-      // Number of students
-      this.minNumOfStudentsTargets.forEach((el) => el.classList.add('hidden'));
-    }
-  }
-
   _enableSubmitButton() {
     const button = this.submitButtonTarget;
     // Enable the button
@@ -417,7 +275,7 @@ export default class extends Controller {
     classList.add('green');
   }
 
-  _disableSubmitButton() {
+  disableSubmitButton() {
     const button = this.submitButtonTarget;
     // Disabled the button
     button.disabled = true;
@@ -429,8 +287,16 @@ export default class extends Controller {
 
   // Reverts the HTML and CSS to the orginal content and styles
   // for the Cost section.
-  _resetStylesForTotalCost() {
+  resetStylesForCost() {
+    // For Staff Cost
     this.numberOfStaffCostTarget.classList.add('text-gray-400');
     this.numberOfStaffCostTarget.innerHTML = '£';
+
+    // For Student cost
+    this.numberOfStudentsCostTarget.classList.add('text-gray-400');
+    this.numberOfStudentsCostTarget.innerHTML = '£';
+
+    // For total cost
+    this.totalCostTarget.innerHTML = '';
   }
 }
