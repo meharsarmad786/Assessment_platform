@@ -1,11 +1,127 @@
 import { Controller } from "stimulus"
 
 export default class extends Controller {
-  static targets = ['form', 'numberOfStaffCost', 'numberOfEmployees', 'totalCost', 'staffAndStudents',
-    'staffOnly', 'costPerEmployee', 'minNumOfEmployees', 'minNumOfTrusts', 'minNumOfStudents',
-    'submitButton', 'multiAcademyTrust', 'numberOfTrusts', 'nonMaintainedSchool',
-    'numberOfStudentsInput', 'calculateButton', 'numberOfStudentsCost',
-    'numberOfStudentsRow', 'whatsIncludedStaffAndStudents', 'whatsIncludedStaffOnly', 'numberOfStudentsMobileInput', 'totalStudentCostMobile', 'numberOfStudentsLabel', 'numberOfStaffLabel']
+  static targets = [
+    'costPerEmployee',
+    'form',
+    'minNumOfEmployees',
+    'minNumOfStudents',
+    'minNumOfTrusts',
+    'multiAcademyTrust',
+    'nonMaintainedSchool',
+    'numberOfStaffCost',
+    'numberOfStudentsCost',
+
+    'numberOfStudentsMobileInput',
+    'numberOfStudentsRow',
+    'numberOfTrusts',
+
+    // Surveying Choice Section
+    'surveyingChoiceRadioButtonStaffAndStudents',
+    'surveyingChoiceRadioButtonStaffOnly',
+
+    // Errors Section
+    'errorsContainerStaff',
+    'errorsContainerStudent',
+
+    // Enrolment Number Section - Staff
+    'labelContainerStaff',
+    'enrolmentNumberContainerStaff',
+    'enrolmentNumberInputStaff',
+    'enrolmentCostContainerStaff',
+
+    // Calculate
+    'calculateCostButton',
+
+    // Enrolment Number Section - Students
+    'labelContainerStudents',
+    'enrolmentNumberContainerStudents',
+    'enrolmentNumberInputStudents',
+    'enrolmentCostContainerStudents',
+
+    'submitButton',
+    'totalCost',
+    'totalStudentCostMobile',
+    'whatsIncludedStaffAndStudents',
+    'whatsIncludedStaffOnly',
+
+  ]
+
+  onClickSurveyingChoiceRadioButtonStaffAndStudents(event) {
+    event.preventDefault();
+    this.resetNumberOfStaff();
+    this.resetNumberOfStudents();
+    this.showStudentSection();
+  };
+
+  onClickSurveyingChoiceRadioButtonStaffOnly(event) {
+    event.preventDefault();
+    this.resetNumberOfStaff();
+    this.resetNumberOfStudents();
+    this.hideStudentSection();
+  };
+
+  onInputEnrolmentNumberInputStaff() {
+    this.hideErrors();
+  };
+
+  onInputEnrolmentNumberInputStudents() {
+    this.hideErrors();
+  };
+
+  onClickCalculateCostButton(event) {
+
+  };
+
+  showErrors() {
+    this.toggleErrors(true);
+  };
+
+  hideErrors() {
+    this.toggleErrors(false);
+  };
+
+  toggleErrors(showErrors) {
+    if (showErrors === true) {
+      this.errorsContainerStaffTarget.classList.remove('hidden');
+      this.errorsContainerStudentTarget.classList.remove('hidden');
+    } else {
+      this.errorsContainerStaffTarget.classList.add('hidden');
+      this.errorsContainerStudentTarget.classList.add('hidden');
+    }
+  };
+
+  resetNumberOfStaff() {
+    this.enrolmentNumberInputStaffTarget.value = undefined;
+  };
+
+  resetNumberOfStudents() {
+    this.enrolmentNumberInputStudentsTarget.value = undefined;
+  };
+
+  toggleStudentSection(showStudentSection){
+    if (showStudentSection === true) {
+      this.labelContainerStudentsTarget.classList.remove('hidden');
+      this.enrolmentNumberContainerStudentsTarget.classList.remove('hidden');
+      this.enrolmentCostContainerStudentsTarget.classList.remove('hidden');
+    } else {
+      this.labelContainerStudentsTarget.classList.add('hidden');
+      this.enrolmentNumberContainerStudentsTarget.classList.add('hidden');
+      this.enrolmentCostContainerStudentsTarget.classList.add('hidden');
+    }
+  };
+
+  hideStudentSection() {
+    this.toggleStudentSection(false);
+  };
+
+  showStudentSection() {
+    this.toggleStudentSection(true);
+  };
+
+  toggleNumberOfStudentsSection(showStudentSection){
+
+  };
 
   onCalculateButtonClick() {
 
@@ -33,22 +149,22 @@ export default class extends Controller {
     this.validateNumOfTrusts();
   }
 
-  onStaffOnlyRadioButtonClick() {
-    this.toggleStaffError(false);
-    this.toggleStudentRow();
-    this.calculateStaffCost();
-  }
+  // onClickSurveyingChoiceRadioButtonStaffOnly() {
+  //   this.toggleStaffError(false);
+  //   this.toggleStudentRow();
+  //   this.calculateStaffCost();
+  // }
 
-  onStaffAndStudentsRadioButtonClick() {
-    // if validateNumOfStudents is false
-  }
+  // onClickSurveyingChoiceRadioButtonStaffAndStudents() {
+  //   // if validateNumOfStudents is false
+  // }
 
   validateNumOfStaff() {
     return this.numberOfEmployeesTarget.value < 1;
   }
 
   validateNumOfStudents() {
-    if (this.staffAndStudentsTarget.checked == 1 && this.numberOfStudentsInputTarget.value < 1) {
+    if (this.staffAndStudentsTarget.checked == 1 && this.enrolmentNumberInputStudentsTarget.value < 1) {
       this.minNumOfStudentsTarget.classList.remove('hidden');
     }
   }
@@ -100,9 +216,9 @@ export default class extends Controller {
       this.whatsIncludedStaffAndStudentsTarget.classList.add('hidden');
       this.whatsIncludedStaffOnlyTarget.classList.remove('hidden');
 
-      this.numberOfStudentsInputTarget.classList.add('hidden');
+      this.enrolmentNumberInputStudentsTarget.classList.add('hidden');
       this.numberOfStudentsCostTarget.classList.add('hidden');
-      this.numberOfStudentsInputTarget.required = false;
+      this.enrolmentNumberInputStudentsTarget.required = false;
     } else if (this.staffAndStudentsTarget.checked == 1) {
       this.whatsIncludedStaffAndStudentsTargets.forEach((el) => el.classList.remove('hidden'));
       this.whatsIncludedStaffOnlyTargets.forEach((el) => el.classList.add('hidden'));
@@ -111,9 +227,9 @@ export default class extends Controller {
       this.whatsIncludedStaffAndStudentsTarget.classList.remove('hidden');
       this.whatsIncludedStaffOnlyTarget.classList.add('hidden');
 
-      this.numberOfStudentsInputTarget.classList.remove('hidden');
+      this.enrolmentNumberInputStudentsTarget.classList.remove('hidden');
       this.numberOfStudentsCostTarget.classList.remove('hidden');
-      this.numberOfStudentsInputTarget.required = true;
+      this.enrolmentNumberInputStudentsTarget.required = true;
     }
   }
 
@@ -135,7 +251,7 @@ export default class extends Controller {
 
     const numberOfTrusts = this.numberOfTrustsTarget.value;
     const numberOfEmployees = this.numberOfEmployeesTarget.value;
-    const numberOfStudents = this.numberOfStudentsInputTarget.value;
+    const numberOfStudents = this.enrolmentNumberInputStudentsTarget.value;
 
     if (this._formInvalid(numberOfTrusts, numberOfEmployees, numberOfStudents)) {
       this._validateMinNumberOfTargets();
@@ -224,9 +340,9 @@ export default class extends Controller {
     this.whatsIncludedStaffAndStudentsTarget.classList.add('hidden');
     this.whatsIncludedStaffOnlyTarget.classList.remove('hidden');
 
-    this.numberOfStudentsInputTarget.classList.add('hidden');
+    this.enrolmentNumberInputStudentsTarget.classList.add('hidden');
     this.numberOfStudentsCostTarget.classList.add('hidden');
-    this.numberOfStudentsInputTarget.required = false;
+    this.enrolmentNumberInputStudentsTarget.required = false;
 
     // Recalculate new total cost (only Staff Survey)
     this.calculateCost(event);
@@ -244,9 +360,9 @@ export default class extends Controller {
     this.whatsIncludedStaffAndStudentsTarget.classList.remove('hidden');
     this.whatsIncludedStaffOnlyTarget.classList.add('hidden');
 
-    this.numberOfStudentsInputTarget.classList.remove('hidden');
+    this.enrolmentNumberInputStudentsTarget.classList.remove('hidden');
     this.numberOfStudentsCostTarget.classList.remove('hidden');
-    this.numberOfStudentsInputTarget.required = true;
+    this.enrolmentNumberInputStudentsTarget.required = true;
 
     // Recalculate new total cost (Staff & Student Surveys)
     this.calculateCost(event);
@@ -269,7 +385,7 @@ export default class extends Controller {
     if (this.multiAcademyTrustTarget.checked == 1 && this.numberOfTrustsTarget.value < 1) {
       this.minNumOfTrustsTarget.classList.remove('hidden');
     }
-    if (this.staffAndStudentsTarget.checked == 1 && this.numberOfStudentsInputTarget.value < 1) {
+    if (this.staffAndStudentsTarget.checked == 1 && this.enrolmentNumberInputStudentsTarget.value < 1) {
       this.minNumOfStudentsTarget.classList.remove('hidden');
     }
   }
@@ -285,7 +401,7 @@ export default class extends Controller {
       this.minNumOfTrustsTarget.classList.add('hidden');
     }
 
-    if (this.staffAndStudentsTarget.checked != 1 || this.numberOfStudentsInputTarget.value >= 1) {
+    if (this.staffAndStudentsTarget.checked != 1 || this.enrolmentNumberInputStudentsTarget.value >= 1) {
       // Number of students
       this.minNumOfStudentsTargets.forEach((el) => el.classList.add('hidden'));
     }

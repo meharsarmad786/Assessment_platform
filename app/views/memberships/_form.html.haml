@@ -23,58 +23,94 @@
     .text-xl.md:text-2xl.lg:text-3xl.font-bold.leading-tight.mb-2
       Who will you be surveying?
 
+  -# ----------------------------------------------------------------
+  -# Surveying Choice Section
+  -# ----------------------------------------------------------------
   .mb-8.grid.sm:grid-cols-2
+    -# Staff & Students
     .radio.col-span-2.mb-2
       %label
-        %input{name: "wants_student_surveys", type: "radio", value: 'true', checked: (wants_student_surveys == nil || wants_student_surveys == true), data: {action: "membership-school-cost#showStudentRow", target: 'membership-school-cost.staffAndStudents'}}
+        %input{name: "wants_student_surveys", type: "radio", value: 'true', checked: (wants_student_surveys == nil || wants_student_surveys == true), data: {action: "membership-school-cost#onClickSurveyingChoiceRadioButtonStaffAndStudents", target: 'membership-school-cost.surveyingChoiceRadioButtonStaffAndStudents'}}
         Staff & Students
+    -# Staff Only
     .radio.col-span-2.mb-2
       %label
-        %input{name: "wants_student_surveys", type: "radio", value: 'false', checked: wants_student_surveys == false, data: {action: "membership-school-cost#hideStudentRow", target: 'membership-school-cost.staffOnly'}}
+        %input{name: "wants_student_surveys", type: "radio", value: 'false', checked: wants_student_surveys == false, data: {action: "membership-school-cost#onClickSurveyingChoiceRadioButtonStaffOnly", target: 'membership-school-cost.surveyingChoiceRadioButtonStaffOnly'}}
         Staff Only
 
-  -# Validation errors
+
+  -# ----------------------------------------------------------------
+  -# Errors
+  -# ----------------------------------------------------------------
   %ul{ class: 'mx-auto md:w-2/3' }
-    %li.text-base.hidden.text-red.leading-tight{ data: {target: 'membership-school-cost.minNumOfEmployees'}}
+    %li.text-base.hidden.text-red.leading-tight{ data: {target: 'membership-school-cost.errorsContainerStaff'}}
       \- Number of staff must be 1 or more
-    %li.text-base.hidden.text-red.leading-tight{ data: {target: 'membership-school-cost.minNumOfStudents'}}
+    %li.text-base.hidden.text-red.leading-tight{ data: {target: 'membership-school-cost.errorsContainerStudent'}}
       \- Number of students must be 1 or more
 
-  -# Labels
+
+
+
   .flex.flex-col.md:flex-row.md:justify-between
+    -# ----------------------------------------------------------------
+    -# Labels For Enrolments
+    -# ----------------------------------------------------------------
     .mb-2.mr-4.flex.flex-row.justify-evenly.md:flex-col{ class: 'md:w-1/3' }
-      .text-center.md:text-right{ data: { target: 'membership-school-cost.numberOfStaffLabel'} }
+      -# Staff
+      .text-center.md:text-right{ data: { target: 'membership-school-cost.labelContainerStaff'} }
         .font-semibold Number of Staff
         .text-sm Flat rate fee of £450 x
         %span.italic.text-sm n
         %span.text-sm settings
-      .text-center.md:text-right{ data: { target: 'membership-school-cost.numberOfStudentsLabel'} }
+      -# Students
+      .text-center.md:text-right{ data: { target: 'membership-school-cost.labelContainerStudents'} }
         .font-semibold Number of Students
         .text-sm Flat rate fee of £350 x
         %span.italic.text-sm n
         %span.text-sm settings
     .flex.flex-col.md:flex-row{ class: 'md:w-2/3' }
-      -# number input
+
+
+      -# ----------------------------------------------------------------
+      -# Enrolment Number
+      -# ----------------------------------------------------------------
       .flex.justify-evenly.md:flex-col{ class: 'md:w-1/3' }
-        .text-center
-          = number_field_tag :num_of_respondents, nil, required: true, min: 1, placeholder: "e.g. 10", data: {target: 'membership-school-cost.numberOfEmployees'}, class: "rounded-md bg-white shadow-inner py-2 text-center font-number mx-auto mb-3 md:mb-0 w-4/5 md:w-full"
-        .text-center
-          = number_field_tag :students_on_role, nil, required: true, min: 1, placeholder: "e.g. 10", data: { target: 'membership-school-cost.numberOfStudentsInput' }, class: "rounded-md bg-white shadow-inner py-2 text-center font-number mx-auto mb-3 md:mb-0 w-4/5 md:w-full"
-      -# calculate button
+        -# Staff
+        .text-center{ data: { target: 'membership-school-cost.enrolmentNumberContainerStaff' } }
+          = number_field_tag :num_of_respondents, nil, required: true, min: 1, placeholder: "e.g. 10", data: { action: 'membership-school-cost.onInputEnrolmentNumberInputStaff', target: 'membership-school-cost.enrolmentNumberInputStaff'}, class: "rounded-md bg-white shadow-inner py-2 text-center font-number mx-auto mb-3 md:mb-0 w-4/5 md:w-full"
+        -# Students
+        .text-center{ data: { target: 'membership-school-cost.enrolmentNumberContainerStudents' } }
+          = number_field_tag :students_on_role, nil, required: true, min: 1, placeholder: "e.g. 10", data: { action: 'membership-school-cost.onInputEnrolmentNumberInputStudents', target: 'membership-school-cost.enrolmentNumberInputStudents' }, class: "rounded-md bg-white shadow-inner py-2 text-center font-number mx-auto mb-3 md:mb-0 w-4/5 md:w-full"
+      
+      
+      -# ----------------------------------------------------------------
+      -# Calculate
+      -# ----------------------------------------------------------------
       %div{ class: 'm-auto md:mx-2' }
-        = link_to "#", data: {action: "membership-school-cost#calculateCost", target: 'membership-school-cost.calculateButton'}, class: 'col-span-2 button mx-auto bg-purple-dark px-4 text-base text-white mb-3' do
+        = link_to "#", data: {action: "membership-school-cost#onClickCalculateCostButton", target: 'membership-school-cost.calculateCostButton'}, class: 'col-span-2 button mx-auto bg-purple-dark px-4 text-base text-white mb-3' do
           .block.h-full.w-full.flex.items-center.justify-center.px-2.py-1.md:p-0
             .my-auto
               Calculate
               = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
-      -# cost
+
+
+
+      -# ----------------------------------------------------------------
+      -# Enrolment Cost
+      -# ----------------------------------------------------------------
       .mb-2.flex.flex-row.justify-evenly.md:flex-col{ class: 'md:w-1/3' }
-        %div{ class: 'w-1/3 md:w-full' }
+        -# Staff
+        %div{ class: 'w-1/3 md:w-full', data: { target: 'membership-school-cost.enrolmentCostContainerStaff' } }
           .rounded-md.bg-white.shadow-inner.py-2.inline-block.text-center.font-number.text-gray-400.my-2.md:my-0{ class: "w-full", data: {target: 'membership-school-cost.numberOfStaffCost'}}
             £
-        %div{ class: 'w-1/3 md:w-full' }
+        -# Students
+        %div{ class: 'w-1/3 md:w-full', data: { target: 'membership-school-cost.enrolmentCostContainerStudents' } }
           .rounded-md.bg-white.shadow-inner.py-2.inline-block.text-center.font-number.text-gray-400.my-2.md:my-0{ class: "w-full", data: {target: 'membership-school-cost.numberOfStudentsCost'}}
             £
+
+
+
+
   .mb-8.text-center.font-semibold
     Total cost:
     %span{ data: { target: 'membership-school-cost.totalCost' } }
