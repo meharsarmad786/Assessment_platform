@@ -86,8 +86,26 @@ RSpec.describe Admins::OrganisationsController do
       end
 
       context "when updating an organisation's student_surveys_enabled_at" do
+        let!(:student_survey) { FactoryBot.create(:survey, :student) }
+        let!(:active_student_survey) { ActiveSurvey.create(survey: student_survey, respondent_type: student_survey.respondent_type) }
+
         before do
           travel_to Time.now
+        end
+        # felt like I needed a sanity check!
+        it 'does not send the owner an email if the owner is unchanged' do
+          ActionMailer::Base.deliveries.clear
+
+          expect {
+            patch :update, params: {
+              id: organisation.id,
+              organisation: {
+                owner_id: owner.id,
+                student_surveys_enabled: '1',
+                students_on_role: '10'
+              }
+            }
+          }.not_to change { ActionMailer::Base.deliveries.size }
         end
 
         describe 'when student_surveys_enabled is set to 1' do

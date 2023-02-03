@@ -49,7 +49,12 @@ class Admins::OrganisationsController < Admins::BaseController
 
       if student_surveys_enabled_at.present?
         @organisation.current_assessment.transaction do
-          @organisation.current_assessment.update!(students_on_role: organisation_params[:students_on_role]&.to_i)
+          active_student_survey = ActiveSurvey.find_by(respondent_type: :student)
+
+          @organisation.current_assessment.update!(
+            student_survey: active_student_survey.survey,
+            students_on_role: organisation_params[:students_on_role]&.to_i
+          )
         rescue ActiveRecord::RecordInvalid => e
           @organisation.errors.add(:base, e.message)
           raise ActiveRecord::RecordInvalid

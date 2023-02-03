@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2023_01_25_141725) do
+ActiveRecord::Schema.define(version: 2023_02_02_142422) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -116,6 +116,7 @@ ActiveRecord::Schema.define(version: 2023_01_25_141725) do
     t.integer "single_parent"
     t.integer "pregnancy"
     t.integer "socio_economic_status"
+    t.integer "age_group"
     t.index ["assessment_id"], name: "index_aggregated_answers_on_assessment_id"
     t.index ["department_id"], name: "index_aggregated_answers_on_department_id"
     t.index ["location_id"], name: "index_aggregated_answers_on_location_id"
@@ -345,7 +346,7 @@ ActiveRecord::Schema.define(version: 2023_01_25_141725) do
   end
 
   create_table "student_surveys", force: :cascade do |t|
-    t.bigint "student_id", null: false
+    t.bigint "student_id"
     t.integer "sex"
     t.integer "ethnic_group"
     t.integer "disability"

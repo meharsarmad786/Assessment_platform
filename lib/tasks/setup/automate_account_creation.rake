@@ -73,6 +73,8 @@ namespace :setup do
     end
   end
 
+  # example:
+  # rails setup:complete_employee_surveys COUNT=20 OWNER_EMAIL=owner@example.com LOCATION=London EMAIL_PREFIX=london
   desc 'Automatically complete a bunch of employee surveys'
   task complete_employee_surveys: :environment do
     Development::SurveyResponsesGenerator.new(
@@ -87,6 +89,8 @@ namespace :setup do
     abort e.message
   end
 
+  # example:
+  # rails setup:complete_student_surveys COUNT=20 OWNER_EMAIL=owner@example.com LOCATION=London EMAIL_PREFIX=london
   desc 'Automatically complete a bunch of student surveys'
   task complete_student_surveys: :environment do
     Development::SurveyResponsesGenerator.new(
