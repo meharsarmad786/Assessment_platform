@@ -9,6 +9,9 @@ class ProcessStudentSurveyWorker
 
   def perform(assessment_id)
     @assessment = Assessment.find assessment_id
+    raise 'Student surveys not enabled' unless @assessment.student_surveys_enabled?
+    raise 'Student surveys not launched' unless @assessment.student_surveys_launched?
+    raise 'Student surveys already closed' if @assessment.student_surveys_closed?
 
     ActiveRecord::Base.transaction do
       aggregate_likert_answers!
