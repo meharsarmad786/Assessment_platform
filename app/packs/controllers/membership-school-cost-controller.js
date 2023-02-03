@@ -7,9 +7,129 @@ export default class extends Controller {
     'numberOfStudentsInput', 'calculateButton', 'numberOfStudentsCost',
     'numberOfStudentsRow', 'whatsIncludedStaffAndStudents', 'whatsIncludedStaffOnly', 'numberOfStudentsMobileInput', 'totalStudentCostMobile', 'numberOfStudentsLabel', 'numberOfStaffLabel']
 
+  onCalculateButtonClick() {
+
+    // check if MAT is selected, validation show/hide
+
+    // check which radio button is selected
+    // if staff only
+    // remove required field from student number input
+    // hide validation error for students
+    // validate staff number input
+    // calculate staff staff cost
+    // calculate total
+
+    // if staff and students
+    // both fields are required
+    // validate both input fields
+    // calculate total
+
+
+
+    // calculate on for staff
+
+    this.validateNumOfStaff();
+    this.validateNumOfStudents();
+    this.validateNumOfTrusts();
+  }
+
+  onStaffOnlyRadioButtonClick() {
+    this.toggleStaffError(false);
+    this.toggleStudentRow();
+    this.calculateStaffCost();
+  }
+
+  onStaffAndStudentsRadioButtonClick() {
+    // if validateNumOfStudents is false
+  }
+
+  validateNumOfStaff() {
+    return this.numberOfEmployeesTarget.value < 1;
+  }
+
+  validateNumOfStudents() {
+    if (this.staffAndStudentsTarget.checked == 1 && this.numberOfStudentsInputTarget.value < 1) {
+      this.minNumOfStudentsTarget.classList.remove('hidden');
+    }
+  }
+
+  validateNumOfTrusts() {
+    if (this.multiAcademyTrustTarget.checked == 1 && this.numberOfTrustsTarget.value < 1) {
+      this.minNumOfTrustsTarget.classList.remove('hidden');
+    }
+  }
+
+  toggleStaffError(boolean) {
+    if (boolean) {
+      this.minNumOfEmployeesTarget.classList.remove('hidden');
+    } else {
+      this.minNumOfEmployeesTarget.classList.add('hidden');
+    }
+  }
+
+  toggleStudentsError(valid) {
+    if (valid) {
+      this.minNumOfEmployeesTarget.classList.remove('hidden');
+    } else {
+      this.minNumOfEmployeesTarget.classList.add('hidden');
+    }
+  }
+
+  toggleStudentError(valid) {
+    if (valid) {
+      this.minNumOfStudentsTargetTarget.classList.remove('hidden');
+    } else {
+      this.minNumOfStudentsTargetTarget.classList.add('hidden');
+    }
+  }
+
+  toggleTrustError(valid) {
+    if (valid) {
+      this.minNumOfTrustsTargetTarget.classList.remove('hidden');
+    } else {
+      this.minNumOfTrustsTargetTarget.classList.add('hidden');
+    }
+  }
+
+  toggleStudentRow() {
+    if (this.staffOnlyTarget.checked == 1) {
+      this.whatsIncludedStaffAndStudentsTargets.forEach((el) => el.classList.add('hidden'));
+      this.whatsIncludedStaffOnlyTargets.forEach((el) => el.classList.remove('hidden'));
+      this.numberOfStudentsLabelTargets.forEach((el) => el.classList.add('hidden'));
+      this.numberOfStaffLabelTargets.forEach((el) => el.classList.add('text-left'));
+      this.whatsIncludedStaffAndStudentsTarget.classList.add('hidden');
+      this.whatsIncludedStaffOnlyTarget.classList.remove('hidden');
+
+      this.numberOfStudentsInputTarget.classList.add('hidden');
+      this.numberOfStudentsCostTarget.classList.add('hidden');
+      this.numberOfStudentsInputTarget.required = false;
+    } else if (this.staffAndStudentsTarget.checked == 1) {
+      this.whatsIncludedStaffAndStudentsTargets.forEach((el) => el.classList.remove('hidden'));
+      this.whatsIncludedStaffOnlyTargets.forEach((el) => el.classList.add('hidden'));
+      this.numberOfStudentsRowTargets.forEach((el) => el.classList.remove('hidden'));
+      this.numberOfStudentsLabelTargets.forEach((el) => el.classList.remove('hidden'));
+      this.whatsIncludedStaffAndStudentsTarget.classList.remove('hidden');
+      this.whatsIncludedStaffOnlyTarget.classList.add('hidden');
+
+      this.numberOfStudentsInputTarget.classList.remove('hidden');
+      this.numberOfStudentsCostTarget.classList.remove('hidden');
+      this.numberOfStudentsInputTarget.required = true;
+    }
+  }
+
+
+
+
+
+
+
+
+
+
+
+
   // When a user clicks the calculate cost button, a request is made to
   // the server for the price and then the page is updated with the response.
-
   async calculateCost(event) {
     event.preventDefault();
 
