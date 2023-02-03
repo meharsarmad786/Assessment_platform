@@ -2,19 +2,15 @@ import { Controller } from "stimulus"
 
 export default class extends Controller {
   static targets = [
-    'costPerEmployee',
     'form',
 
-    // for MAT error
-    'minNumOfTrusts',
-    // for MAT radio button
-    'multiAcademyTrust',
-    // for MAT number input
-    'numberOfTrusts',
-
+    // School Type Section
     'nonMaintainedSchool',
-    'numberOfStaffCost',
-    'numberOfStudentsCost',
+    'multiAcademyTrust',
+
+    // MAT Number and Error
+    'numberOfTrusts',
+    'minNumOfTrusts',
 
     // Surveying Choice Section
     'surveyingChoiceRadioButtonStaffAndStudents',
@@ -30,21 +26,26 @@ export default class extends Controller {
     'enrolmentNumberInputStaff',
     'enrolmentCostContainerStaff',
 
-    // Calculate
-    'calculateCostButton',
-
     // Enrolment Number Section - Students
     'labelContainerStudents',
     'enrolmentNumberContainerStudents',
     'enrolmentNumberInputStudents',
     'enrolmentCostContainerStudents',
 
-    'submitButton',
+    // Calculate
+    'calculateCostButton',
+
+    // Enrollment Cost
+    'numberOfStaffCost',
+    'numberOfStudentsCost',
+
     'totalCost',
-    'totalStudentCostMobile',
+
+    // These are in "what's included" partial
     'whatsIncludedStaffAndStudents',
     'whatsIncludedStaffOnly',
 
+    'submitButton',
   ]
 
   onClickSurveyingChoiceRadioButtonStaffAndStudents(event) {
@@ -65,25 +66,17 @@ export default class extends Controller {
     this.disableSubmitButton();
   };
 
-  onInputEnrolmentNumberInputStaff() {
-    this.hideErrors();
-  };
-
-  onInputEnrolmentNumberInputStudents() {
-    this.hideErrors();
-  };
-
   // When a user clicks the calculate cost button, a request is made to
   // the server for the price and then the page is updated with the response.
   onClickCalculateCostButton(event) {
     event.preventDefault();
 
     const numberOfTrusts = this.numberOfTrustsTarget.value;
-    const numberOfEmployees = this.enrolmentNumberInputStaffTarget.value;
+    const numberOfStaff = this.enrolmentNumberInputStaffTarget.value;
     const numberOfStudents = this.enrolmentNumberInputStudentsTarget.value;
 
     // Show errors and return if form is invalid
-    if (!this.validateForm(numberOfTrusts, numberOfEmployees, numberOfStudents)) { return; }
+    if (!this.validateForm(numberOfTrusts, numberOfStaff, numberOfStudents)) { return; }
 
     if (this.surveyingChoiceRadioButtonStaffOnlyTarget.checked == 1) {
       this.calculateStaffCost(event);
@@ -94,9 +87,12 @@ export default class extends Controller {
     return;
   };
 
-  // Form is invalid if we're missing any of the values!
-  validateForm(numberOfTrusts, numberOfEmployees, numberOfStudents) {
+  // Returns false if we're missing any of the required values
+  // True otherwise
+  validateForm(numberOfTrusts, numberOfStaff, numberOfStudents) {
     let formValid = true;
+
+    // Number of Trusts valid?
     if (this.multiAcademyTrustTarget.checked == 1 && numberOfTrusts < 1) {
       this.toggleMatError(true);
       formValid = false;
@@ -104,6 +100,7 @@ export default class extends Controller {
       this.toggleMatError(false);
     }
 
+    // Number of Students valid?
     if (this.surveyingChoiceRadioButtonStaffAndStudentsTarget.checked == 1 && numberOfStudents < 1) {
       this.toggleStudentError(true);
       formValid = false;
@@ -111,7 +108,8 @@ export default class extends Controller {
       this.toggleStudentError(false);
     }
 
-    if (numberOfEmployees < 1) {
+    // Number of Staff valid?
+    if (numberOfStaff < 1) {
       this.toggleStaffError(true);
       formValid = false;
     } else {
@@ -145,24 +143,10 @@ export default class extends Controller {
     }
   };
 
-  showErrors() {
-    this.toggleErrors(true);
-  };
-
   hideErrors() {
-    this.toggleErrors(false);
-  };
-
-  toggleErrors(showErrors) {
-    if (showErrors === true) {
-      this.errorsContainerStaffTarget.classList.remove('hidden');
-      this.errorsContainerStudentTarget.classList.remove('hidden');
-      this.minNumOfTrustsTarget.classList.remove('hidden');
-    } else {
-      this.errorsContainerStaffTarget.classList.add('hidden');
-      this.errorsContainerStudentTarget.classList.add('hidden');
-      this.minNumOfTrustsTarget.classList.add('hidden');
-    }
+    this.errorsContainerStaffTarget.classList.add('hidden');
+    this.errorsContainerStudentTarget.classList.add('hidden');
+    this.minNumOfTrustsTarget.classList.add('hidden');
   };
 
   resetNumberOfStaff() {
@@ -207,13 +191,13 @@ export default class extends Controller {
     const parsedResponse = await response.json();
 
     // Update the Staff and total cost
-    const cost = this._convertPenceToPounds(parsedResponse.cost);
+    const cost = this.convertPenceToPounds(parsedResponse.cost);
     this.numberOfStaffCostTarget.classList.remove('text-gray-400');
     this.numberOfStaffCostTarget.innerHTML = `£${cost}`;
     this.totalCostTarget.innerHTML = `£${cost}`;
 
     // Enable the submit button
-    this._enableSubmitButton();
+    this.enableSubmitButton();
   }
 
   async calculateStudentAndStaffCost() {
@@ -229,23 +213,23 @@ export default class extends Controller {
 
     // Update Staff Surveys cost
     this.numberOfStaffCostTarget.classList.remove('text-gray-400');
-    this.numberOfStaffCostTarget.innerHTML = `£${this._convertPenceToPounds(parsedResponse.staffCost)}`;
+    this.numberOfStaffCostTarget.innerHTML = `£${this.convertPenceToPounds(parsedResponse.staffCost)}`;
 
     // Update Student Surveys cost
     this.numberOfStudentsCostTarget.classList.remove('text-gray-400');
-    this.numberOfStudentsCostTarget.innerHTML = `£${this._convertPenceToPounds(parsedResponse.studentCost)}`;
+    this.numberOfStudentsCostTarget.innerHTML = `£${this.convertPenceToPounds(parsedResponse.studentCost)}`;
 
     // Update total cost
-    const totalCost = this._convertPenceToPounds(parsedResponse.staffCost + parsedResponse.studentCost)
+    const totalCost = this.convertPenceToPounds(parsedResponse.staffCost + parsedResponse.studentCost)
     this.totalCostTarget.innerHTML = `£${totalCost}`;
 
     // Enable the submit button
-    this._enableSubmitButton();
+    this.enableSubmitButton();
   }
 
   // Takes pence and converts it to pounds.
   // If the pounds value is a integer, then it returns the value as an integer.
-  _convertPenceToPounds(costInPence) {
+  convertPenceToPounds(costInPence) {
     if (costInPence % 100 == 0) {
       return costInPence / 100;
     } else {
@@ -253,19 +237,7 @@ export default class extends Controller {
     }
   }
 
-  _validateMinNumberOfTargets() {
-    if (this.numberOfEmployeesTarget.value < 1) {
-      this.minNumOfEmployeesTarget.classList.remove('hidden');
-    }
-    if (this.multiAcademyTrustTarget.checked == 1 && this.numberOfTrustsTarget.value < 1) {
-      this.minNumOfTrustsTarget.classList.remove('hidden');
-    }
-    if (this.staffAndStudentsTarget.checked == 1 && this.enrolmentNumberInputStudentsTarget.value < 1) {
-      this.minNumOfStudentsTarget.classList.remove('hidden');
-    }
-  }
-
-  _enableSubmitButton() {
+  enableSubmitButton() {
     const button = this.submitButtonTarget;
     // Enable the button
     button.disabled = false;
