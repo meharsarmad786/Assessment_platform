@@ -73,6 +73,18 @@ class Assessment < ApplicationRecord
     end
   end
 
+  def close_student_survey!
+    if student_surveys_launched? && student_surveys.count > 0
+      update(student_survey_closed_at: Time.current)
+    else
+      errors.add(
+        :student_survey_closed_at,
+        'Unable to close student surveys. Please ensure student surveys are launched and students have responded.'
+      )
+      false
+    end
+  end
+
   def student_surveys_enabled?
     organisation.student_surveys_enabled?
   end
