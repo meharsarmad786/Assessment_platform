@@ -3,7 +3,7 @@
     = render 'dashboard/utility/card_container' do
       %h2.title.text-2xl.md:text-3xl Finished?
       %p.font-medium.text-grey-text.lg:text-lg
-        Once your student have completed and submitted their assessments, hit 'Close Assessment' to view the full results.
+        Once your students have completed and submitted their assessments, hit 'Close Assessment' to view the full results.
 
       = link_to close_student_surveys_assessment_path(@assessment), method: :post, class: 'button red mt-8 lg:text-base' do
         Close Assessment
