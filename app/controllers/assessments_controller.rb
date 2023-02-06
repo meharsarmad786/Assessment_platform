@@ -153,7 +153,7 @@ class AssessmentsController < ApplicationController
       redirect_to root_path
       return
     end
-
+    @assessment.close_student_survey!
     ProcessStudentSurveyWorker.perform_async(@assessment.id)
     redirect_to root_path
   rescue => e
