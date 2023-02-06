@@ -81,6 +81,7 @@ export default class extends Controller {
 
   // Non Maintained / International Schools pay double the price per subscription than the
   // Maintained schools / each MAT setting
+  // This function is to toggle the price in the "Labels for Enrolments"
   toggleNonMaintainedSchoolPrice(nonMaintainedSchool) {
     if (nonMaintainedSchool) {
       this.nonMaintainedSchoolCostTarget.classList.remove('hidden');
