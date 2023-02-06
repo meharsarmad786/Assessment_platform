@@ -1,11 +1,16 @@
 # Handles price calculations
 module PriceCalculator
   # All constants are in pence
-  SCHOOL_COST = 450 * 100 # Default school cost for A State/ Maintained School OR for each trust of Multi-academy trust (MAT)/ LAs
-  NON_MAINTAINED_SCHOOL_COST = 900 * 100 # Default school cost for Non-Maintained/ International School
 
-  STUDENT_SURVEY_COST = 350 * 100 # Default Student Survey cost for A State/ Maintained School OR for each trust of Multi-academy trust (MAT)/ LAs
-  NON_MAINTAINED_SCHOOL_STUDENT_SURVEY_COST = 700 * 100 # Default Student Survey cost for Non-Maintained/ International School
+  # Default school cost for A State/ Maintained School OR for each trust of Multi-academy trust (MAT)/ LAs
+  SCHOOL_COST = 450 * 100
+  # Default school cost for Non-Maintained/ International School
+  NON_MAINTAINED_SCHOOL_COST = 900 * 100
+
+  # Default Student Survey cost for A State/ Maintained School OR for each trust of Multi-academy trust (MAT)/ LAs
+  STUDENT_SURVEY_COST = 350 * 100
+  # Default Student Survey cost for Non-Maintained/ International School
+  NON_MAINTAINED_SCHOOL_STUDENT_SURVEY_COST = 700 * 100
 
   # This method returns the cost for a GEC membership.
   # Takes an integer for the number_of_trusts at the organisation and string for school_type.
