@@ -6,10 +6,13 @@ RSpec.describe 'Signup', type: :feature, js: true do
   let(:password) { FFaker::Internet.password(15) }
   let(:organisation_name) { FFaker::Company.name }
 
-  let!(:employee_survey) { FactoryBot.create(:survey, :employee) }
-  let!(:rep_survey) { FactoryBot.create(:survey, :representative) }
+  let(:employee_survey) { FactoryBot.create(:survey, :employee, :published) }
+  let(:rep_survey) { FactoryBot.create(:survey, :representative, :published) }
+  let(:student_survey) { FactoryBot.create(:survey, :student, :published) }
+
   let!(:employee_active_survey) { ActiveSurvey.create(survey: employee_survey, respondent_type: employee_survey.respondent_type) }
   let!(:rep_active_survey) { ActiveSurvey.create(survey: rep_survey, respondent_type: rep_survey.respondent_type) }
+  let!(:student_active_survey) { ActiveSurvey.create(survey: student_survey, respondent_type: student_survey.respondent_type) }
 
   let(:mock_stripe_checkout) do
     Assessment.last.transition_to! :setting_up
@@ -163,7 +166,18 @@ RSpec.describe 'Signup', type: :feature, js: true do
         fill_in 'user_password', with: password
         fill_in 'user_password_confirmation', with: password
         check('terms_and_privacy', allow_label_click: true)
-        expect { click_button 'Send confirmation' }.to change { AssessmentSurvey.count }.from(0).to(ActiveSurvey.count)
+
+        # There is no AssessmentSurvey with student respondent type created
+        expect { click_button 'Send confirmation' }
+          .to change { AssessmentSurvey.count }
+          .from(0)
+          .to(
+            ActiveSurvey
+              .where
+              .not(respondent_type: :student)
+              .count
+          )
+
         expect(page).to have_content 'A message with a confirmation link has been sent to your email address. Please follow the link to activate your account'
         expect(current_path).to eq confirm_email_path
         open_email(email)
