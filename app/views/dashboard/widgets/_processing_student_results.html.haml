@@ -1,0 +1,5 @@
+- if @assessment.student_surveys_enabled?
+  - if @assessment.student_surveys_closed? && !@assessment.student_surveys_processed?
+    = render 'dashboard/utility/card_container' do
+      %h2.title.text-lg= "Your Student Survey is being processed."
+      %h2.text-md Check back here in a couple of minutes.

@@ -107,6 +107,10 @@ class Assessment < ApplicationRecord
     student_survey_closed_at.present? && student_survey_closed_at <= Time.current
   end
 
+  def student_surveys_processed?
+    student_survey_processed_at.present? && student_survey_processed_at <= Time.current
+  end
+
   # Check whether all the self-assessments have been submitted for this
   # assessment. If there are no reps, then there should only be one
   # self-assessment for the entire organisation. Otherwise there should be one

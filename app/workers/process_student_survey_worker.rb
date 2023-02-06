@@ -21,7 +21,7 @@ class ProcessStudentSurveyWorker
       # nullify assessment's student surveys demographic data for anonymity
       @assessment.student_surveys.update_all(nullifying_hash)
       # ...then close the student survey
-      @assessment.update!(student_survey_closed_at: Time.current)
+      @assessment.update! student_survey_processed_at: Time.now
     end
   end
 
