@@ -146,6 +146,23 @@ class AssessmentsController < ApplicationController
     redirect_to root_path
   end
 
+  def close_student_surveys
+    # Redirect the user if their students have not responded.
+    if @assessment.student_surveys.none?
+      flash[:alert] = 'You cannot close the assessment. No students have responded yet.'
+      redirect_to root_path
+      return
+    end
+
+    ProcessStudentSurveyWorker.perform_async(@assessment.id)
+    redirect_to root_path
+  rescue => e
+    Rollbar.error e, "Error closing assessment #{@assessment.id}"
+    flash[:alert] = 'Oops, something went wrong. Please try again.'
+
+    redirect_to root_path
+  end
+
   # Page for users to download Assessment Mark assets
   def mark_information; end
 
