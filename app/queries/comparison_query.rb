@@ -10,10 +10,11 @@ class ComparisonQuery
       @location = filters[:location]
       @department = filters[:department]
       @assessment = filters[:assessment]
+      @aggregated_answers_scope = filters[:aggregated_answers_scope]
     end
 
     def aggregated_answers
-      @aggregated_answers ||= AggregatedAnswer.where(@filters)
+      @aggregated_answers ||= AggregatedAnswer.send(@aggregated_answers_scope).where(@filters)
     end
 
     def data_for_section(section)
@@ -62,11 +63,12 @@ class ComparisonQuery
       assessment.staff_surveys.any?
     end
 
-    def as_demographic_data_for(question, demographic_filters = [])
+    def as_demographic_data_for(question, demographic_filters = [], aggregated_answers_scope:)
       options = {
         department: department,
         location: location,
-        filters: demographic_filters
+        filters: demographic_filters,
+        aggregated_answers_scope: aggregated_answers_scope
       }
 
       # Is the question part of our assessment? If not, assume we want old
@@ -85,8 +87,8 @@ class ComparisonQuery
   # comparison_options should be an array of { location, department, assessment }
   #
   # This is a bit overly abstracted but will probably be useful
-  def self.for(organisation, comparison_options)
-    comparisons = comparison_options.map { |comparison_option| Comparison.new organisation, comparison_option }
+  def self.for(organisation, comparison_options, aggregated_answers_scope:)
+    comparisons = comparison_options.map { |comparison_option| Comparison.new organisation, comparison_option, aggregated_answers_scope: aggregated_answers_scope }
     comparisons.sort_by { |comparison| comparison.assessment.created_at }
   end
 end
