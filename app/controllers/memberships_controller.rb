@@ -81,6 +81,7 @@ class MembershipsController < ApplicationController
     # Get the current active surveys for Staff and Reps.
     active_employee_survey = ActiveSurvey.find_by(respondent_type: :employee)
     active_representative_survey = ActiveSurvey.find_by(respondent_type: :representative)
+    active_student_survey = ActiveSurvey.find_by(respondent_type: :student)
 
     assessment_params = {
       num_of_respondents: respondents,
@@ -102,7 +103,12 @@ class MembershipsController < ApplicationController
         return redirect_to renew_membership_path
       end
 
-      assessment_params.merge!(students_on_role: students)
+      # Specify number of students that will take the Student Survey
+      # and set an active one for an assessment
+      assessment_params.merge!(
+        students_on_role: students,
+        student_survey: active_student_survey.survey
+      )
     end
 
     @assessment = @organisation.assessments.create!(assessment_params)

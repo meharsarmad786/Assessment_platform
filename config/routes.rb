@@ -28,6 +28,8 @@ Rails.application.routes.draw do
     get '/student_surveys/start', to: 'student_surveys#new'
   end
 
+  resources :student_surveys, only: [:create]
+
   resources :viewers, only: [:index] do
     post :bulk_update, on: :collection
   end
