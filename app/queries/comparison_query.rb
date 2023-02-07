@@ -3,14 +3,14 @@ class ComparisonQuery
   class Comparison
     attr_reader :organisation, :filters, :location, :department, :assessment
 
-    def initialize(organisation, filters = {})
+    def initialize(organisation, aggregated_answers_scope:, filters: filters = {})
       @organisation = organisation
       @filters = filters
 
       @location = filters[:location]
       @department = filters[:department]
       @assessment = filters[:assessment]
-      @aggregated_answers_scope = filters[:aggregated_answers_scope]
+      @aggregated_answers_scope = aggregated_answers_scope
     end
 
     def aggregated_answers
@@ -87,8 +87,8 @@ class ComparisonQuery
   # comparison_options should be an array of { location, department, assessment }
   #
   # This is a bit overly abstracted but will probably be useful
-  def self.for(organisation, comparison_options, aggregated_answers_scope:)
-    comparisons = comparison_options.map { |comparison_option| Comparison.new organisation, comparison_option, aggregated_answers_scope: aggregated_answers_scope }
+  def self.for(organisation, aggregated_answers_scope:, comparison_options:)
+    comparisons = comparison_options.map { |comparison_option| Comparison.new organisation, filters: comparison_option, aggregated_answers_scope: aggregated_answers_scope }
     comparisons.sort_by { |comparison| comparison.assessment.created_at }
   end
 end

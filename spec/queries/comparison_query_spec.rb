@@ -71,7 +71,7 @@ RSpec.describe ComparisonQuery, type: :model do
       { assessment: previous_assessment },
       { assessment: assessment }
     ]
-    comparisons = ComparisonQuery.for(organisation, filters, aggregated_answers_scope: :staff)
+    comparisons = ComparisonQuery.for(organisation, aggregated_answers_scope: :staff, comparison_options: filters)
 
     expect(comparisons.length).to eq(2)
     expect(comparisons.first.assessment.created_at.year).to eq(Time.now.year - 1)
@@ -83,7 +83,7 @@ RSpec.describe ComparisonQuery, type: :model do
       { assessment: assessment },
       { assessment: previous_assessment }
     ]
-    comparisons = ComparisonQuery.for(organisation, filters, aggregated_answers_scope: :staff)
+    comparisons = ComparisonQuery.for(organisation, aggregated_answers_scope: :staff, comparison_options: filters)
 
     expect(comparisons.first.assessment.created_at.year).to eq(Time.now.year - 1)
     expect(comparisons.last.assessment.created_at.year).to eq(Time.now.year)
@@ -91,7 +91,7 @@ RSpec.describe ComparisonQuery, type: :model do
 
   context 'a comparison' do
     let!(:filters) { [{ assessment: previous_assessment }, { assessment: assessment }] }
-    let!(:comparisons) { ComparisonQuery.for(organisation, filters, aggregated_answers_scope: :staff) }
+    let!(:comparisons) { ComparisonQuery.for(organisation, aggregated_answers_scope: :staff, comparison_options: filters) }
 
     it 'should have aggregated_answers' do
       expect(comparisons.last.aggregated_answers.length).to eq(1)

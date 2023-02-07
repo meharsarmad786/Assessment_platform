@@ -41,7 +41,14 @@ module Assessments::ResultsConcern
 
   def set_demographics_data(demographics, aggregated_answers_scope:)
     question = @aggregated_answers.limit(1).first.question
-    @demographics_data = DemographicsData.all(@assessment, question, demographics, department: @department, location: @location, aggregated_answers_scope: aggregated_answers_scope)
+    @demographics_data = DemographicsData.all(
+      @assessment,
+      question,
+      demographics,
+      department: @department,
+      location: @location,
+      aggregated_answers_scope: aggregated_answers_scope
+    )
     @top_3_bottom_3_enabled = @demographics_data.count >= Rails.configuration.minimum_granularity
   end
 

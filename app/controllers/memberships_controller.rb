@@ -81,13 +81,11 @@ class MembershipsController < ApplicationController
     # Get the current active surveys for Staff and Reps.
     active_employee_survey = ActiveSurvey.find_by(respondent_type: :employee)
     active_representative_survey = ActiveSurvey.find_by(respondent_type: :representative)
-    active_student_survey = ActiveSurvey.find_by(respondent_type: :student)
 
     assessment_params = {
       num_of_respondents: respondents,
       employee_survey: active_employee_survey.survey,
-      representative_survey: active_representative_survey.survey,
-      student_survey: active_student_survey.survey
+      representative_survey: active_representative_survey.survey
     }
 
     # If owner selected student surveys as an option
