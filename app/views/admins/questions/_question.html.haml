@@ -61,7 +61,7 @@
 
         = render 'child_question_modal', question: question
 
-      - if @survey.employee?
+      - if @survey.employee? || @survey.student?
         = link_to 'View recommendations', admins_question_recommendations_path(question), class: 'button black'
       -#
         A bit repetitive but reads better than trying to do it within the
