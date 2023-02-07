@@ -1,5 +1,5 @@
 module Assessments
-  module EmployeeResults
+  module SurveyResults
     module Comparisons
       class QuestionsController < BaseController
         before_action :find_question!, :find_demographics_data!, only: [:filter_demographics]

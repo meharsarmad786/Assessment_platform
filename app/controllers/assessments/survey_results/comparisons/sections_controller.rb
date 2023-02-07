@@ -1,5 +1,5 @@
 module Assessments
-  module EmployeeResults
+  module SurveyResults
     module Comparisons
       class SectionsController < BaseController
         include HasFilterableParams

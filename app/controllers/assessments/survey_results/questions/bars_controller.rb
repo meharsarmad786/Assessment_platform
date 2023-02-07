@@ -1,5 +1,5 @@
 module Assessments
-  module EmployeeResults
+  module SurveyResults
     module Questions
       # Needs the same data as QuestionsController but just displays bars
       class BarsController < QuestionsController

@@ -1,5 +1,5 @@
 module Assessments
-  module EmployeeResults
+  module SurveyResults
     module Comparisons
       # Base controller for other comparison controllers. Loads the
       # @comparisons query object, makes sure the user has access to the

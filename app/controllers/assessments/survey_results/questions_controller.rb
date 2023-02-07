@@ -1,6 +1,6 @@
 # For rendering the details of a question (with AJAX)
 module Assessments
-  module EmployeeResults
+  module SurveyResults
     class QuestionsController < BaseController
       include HasFilterableParams
 

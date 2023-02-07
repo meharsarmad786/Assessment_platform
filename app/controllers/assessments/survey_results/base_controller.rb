@@ -1,5 +1,5 @@
 module Assessments
-  module EmployeeResults
+  module SurveyResults
     class BaseController < ApplicationController
       include HasFilterableParams
 

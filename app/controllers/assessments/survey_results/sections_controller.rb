@@ -1,6 +1,6 @@
 # For rendering a section (via a turbo-frame)
 module Assessments
-  module EmployeeResults
+  module SurveyResults
     class SectionsController < BaseController
       include HasFilterableParams
       before_action :load_section, :load_aggregated_answers

@@ -1,5 +1,5 @@
 module Assessments
-  module EmployeeResults
+  module SurveyResults
     module Comparisons
       class AssessmentsController < BaseController
         # Show the user an assessment comparison (year on year)
