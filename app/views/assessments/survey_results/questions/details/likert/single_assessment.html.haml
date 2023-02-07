@@ -31,7 +31,7 @@
             - else
               .p-6 There are no comments for this question.
           .hidden.fade-in{ data: { demographics: { target: 'dataContainer' }, tabs: { target: 'panel' } } }
-            = render 'assessments/employee_results/questions/demographics_data_single',
+            = render 'assessments/survey_results/questions/demographics_data_single',
                      demographics_data: @demographics_data,
                      comparison_type: 'single',
                      selected_filters: ['all']
@@ -59,7 +59,7 @@
           %h3.font-semibold.text-2xl.my-5
             Demographic breakdown
           .fade-in{ data: { demographics: { target: 'dataContainer' } } }
-            = render 'assessments/employee_results/questions/demographics_data_single', comparison_type: 'single', selected_filters: ['all']
+            = render 'assessments/survey_results/questions/demographics_data_single', comparison_type: 'single', selected_filters: ['all']
 
     - if (@question.recommendations.none? && @question.has_recommended_resources?)
       .p-2.md:px-4.md:bg-white
@@ -68,4 +68,4 @@
             = render 'assessments/shared/results/recommended_resources', resources: @resources
 
     - if @recommendations.any?
-      = render 'assessments/employee_results/recommendations', recommendations: @recommendations
+      = render 'assessments/survey_results/recommendations', recommendations: @recommendations

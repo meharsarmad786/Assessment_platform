@@ -32,11 +32,11 @@ module Assessments
         @top_3_bottom_3_enabled = @demographics_data.count >= Rails.configuration.minimum_granularity
 
         if @question.likert? || @question.likert_na?
-          render 'assessments/employee_results/questions/details/likert/single_assessment', layout: false
+          render 'assessments/survey_results/questions/details/likert/single_assessment', layout: false
         elsif @question.tick?
           # Construct the table data
           @table = TickboxPivotTable.new @aggregated_answers
-          render 'assessments/employee_results/questions/details/tick', layout: false
+          render 'assessments/survey_results/questions/details/tick', layout: false
         end
       end
 

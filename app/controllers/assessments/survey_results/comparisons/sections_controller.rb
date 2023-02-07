@@ -7,7 +7,7 @@ module Assessments
         def show
           @section = Section.find params[:id]
 
-          render 'assessments/employee_results/sections/show'
+          render 'assessments/survey_results/sections/show'
         end
       end
     end

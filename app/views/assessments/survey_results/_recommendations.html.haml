@@ -14,7 +14,7 @@
           }
           .bg-grey-main-bg.p-4.rounded-lg
             .flex.justify-end
-              = render 'assessments/employee_results/category_tag', category: rec.category
+              = render 'assessments/survey_results/category_tag', category: rec.category
             .text-2xl.font-semibold.my-2.border-l-8.pl-2{ class: category_border_colour(rec.category) }
               = rec.title
             .relative
@@ -33,4 +33,4 @@
                   target: 'action-plan-modal.openModal'
                 }
               } Add to plan
-          = render 'assessments/employee_results/add_action_plan_item_modal', rec: rec
+          = render 'assessments/survey_results/add_action_plan_item_modal', rec: rec

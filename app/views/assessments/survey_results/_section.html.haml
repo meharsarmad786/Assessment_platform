@@ -10,7 +10,7 @@
           = section.title
 
       - if local_assigns[:comparison]
-        = render "assessments/employee_results/comparisons/section_scores", section: section
+        = render "assessments/survey_results/comparisons/section_scores", section: section
       - else
         .flex.items-center.justify-between.w-full.lg:w-auto.flex-grow
           .w-32.flex-none.md:flex.lg:w-auto
@@ -26,7 +26,7 @@
   .hidden{ data: { results: { target: 'details' } } }
     - if local_assigns[:comparison]
       %turbo-frame{ id: "section_responses", src: assessment_comparisons_section_path(@assessment, section, comparison_params), loading: 'lazy' }
-        = render 'assessments/employee_results/fetching_results'
+        = render 'assessments/survey_results/fetching_results'
     - else
       %turbo-frame{ id: "section_responses", src: assessment_section_path(@assessment, section, filterable_params), loading: 'lazy' }
-        = render 'assessments/employee_results/fetching_results'
+        = render 'assessments/survey_results/fetching_results'

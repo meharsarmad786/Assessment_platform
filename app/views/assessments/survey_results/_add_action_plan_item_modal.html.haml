@@ -1,10 +1,10 @@
-= render 'assessments/employee_results/action_plan_item_modal/wrapper' do
+= render 'assessments/survey_results/action_plan_item_modal/wrapper' do
   = form_with model: ActionPlanItem.new, data: { target: 'action-plan-modal.form' } do |f|
     .modal.relative.max-w-5xl.p-4
       - if local_assigns[:custom]
-        = render "assessments/employee_results/action_plan_item_modal/custom_title", f: f
+        = render "assessments/survey_results/action_plan_item_modal/custom_title", f: f
       - else
-        = render "assessments/employee_results/action_plan_item_modal/recommendation_data", rec: rec, f: f
+        = render "assessments/survey_results/action_plan_item_modal/recommendation_data", rec: rec, f: f
 
       .grid.grid-cols-1.gap-x-4{ class: "#{local_assigns[:custom] ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}" }
         %div

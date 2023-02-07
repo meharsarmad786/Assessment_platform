@@ -30,7 +30,7 @@ module Assessments
             SQL
             .limit(3)
 
-          render 'assessments/employee_results/questions/details/likert/two_assessments', layout: false
+          render 'assessments/survey_results/questions/details/likert/two_assessments', layout: false
         end
 
         # Used for filtering the top 3/ bottom 3 demographics results - via

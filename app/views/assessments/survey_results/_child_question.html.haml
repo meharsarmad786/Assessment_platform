@@ -1,9 +1,9 @@
 - if question.likert? || question.likert_na?
-  = render 'assessments/employee_results/questions/overview/likert',
+  = render 'assessments/survey_results/questions/overview/likert',
     question: question,
     section: section,
     comparison: local_assigns[:comparison]
 - if question.tick?
-  = render 'assessments/employee_results/questions/overview/tick',
+  = render 'assessments/survey_results/questions/overview/tick',
     question: question,
     section: section

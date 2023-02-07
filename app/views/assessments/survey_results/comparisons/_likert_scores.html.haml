@@ -7,7 +7,7 @@
         - ColourBar::Summary.with_answers(comparison.data_for_question(question)).tap do |bar|
           - if bar.has_data?
             .flex-1
-              = render 'assessments/employee_results/score_bar/bar', colour_bar: bar
+              = render 'assessments/survey_results/score_bar/bar', colour_bar: bar
           - else
             .flex-1.flex.items-center.text-xs.md:text-base
               Comparison not available.

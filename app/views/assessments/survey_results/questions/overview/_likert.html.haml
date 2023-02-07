@@ -19,14 +19,14 @@
         .flex.items-center.justify-end.w-full.lg:w-auto.flex-grow
           .md:mr-4.w-24.flex.justify-start.lg:w-auto
             - if !@comparison && @important_questions&.includes?(question)
-              = render 'assessments/employee_results/flag', flag_type: 'important'
+              = render 'assessments/survey_results/flag', flag_type: 'important'
             - if !@comparison && @achievement_questions&.includes?(question)
-              = render 'assessments/employee_results/flag', flag_type: 'achievement'
+              = render 'assessments/survey_results/flag', flag_type: 'achievement'
 
           .test-scores.flex.flex-grow.justify-end.lg:flex-grow-0
             - if local_assigns[:comparison]
               -# TODO: Be lazy
-              = render 'assessments/employee_results/comparisons/likert_scores', question: question
+              = render 'assessments/survey_results/comparisons/likert_scores', question: question
             - else
               .w-full.md:w-64.2xl:w-80
                 = turbo_frame_tag "question-bar-#{question.id}",
@@ -50,14 +50,14 @@
        in any of the comparisons.
     - question.child_questions.order(number: :asc).each do |child_question|
       - if @comparisons.any?{ |c| c.data_for_question(child_question).any? }
-        = render 'assessments/employee_results/child_question',
+        = render 'assessments/survey_results/child_question',
           question: child_question,
           section: section,
           comparison: local_assigns[:comparison]
 
   - else
     - question.child_questions.order(number: :asc).with_minimum_response_counts_for(@aggregated_answers).each do |child_question|
-      = render 'assessments/employee_results/child_question',
+      = render 'assessments/survey_results/child_question',
         question: child_question,
         section: section,
         comparision: local_assigns[:comparison]

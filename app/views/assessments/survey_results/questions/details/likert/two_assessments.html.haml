@@ -26,4 +26,4 @@
           sets: @comparisons.map { |comparison| comparison.as_demographic_data_for(@question, @filters) }
 
     - if @recommendations.any?
-      = render 'assessments/employee_results/recommendations', recommendations: @recommendations
+      = render 'assessments/survey_results/recommendations', recommendations: @recommendations
