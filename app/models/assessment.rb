@@ -87,7 +87,7 @@ class Assessment < ApplicationRecord
   def close_student_survey!
     if student_surveys_launched? && student_surveys.submitted.any?
       update(student_survey_closed_at: Time.current)
-      ProcessStudentSurveyWorker.perform_async(@assessment.id)
+      ProcessStudentSurveyWorker.perform_async(id)
     else
       errors.add(
         :student_survey_closed_at,
