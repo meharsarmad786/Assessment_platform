@@ -5,7 +5,6 @@ module Assessments::ResultsConcern
     before_action :authenticate_user!, :find_organisation!, :find_assessment!
     before_action :ensure_assessment_is_paid!
     before_action :find_completed_assessments!, only: :index
-    after_action :track_view_results, only: :index
 
     # This logs a _lot_. Until we reduce the SQL, silence the SQL.
     around_action :silence_logs
@@ -51,8 +50,8 @@ module Assessments::ResultsConcern
     @top_3_bottom_3_enabled = @demographics_data.count >= Rails.configuration.minimum_granularity
   end
 
-  def set_sections
-    @sections = @assessment.employee_survey.sections.order(number: :asc)
+  def find_sections!(survey)
+    @sections = survey.sections.order(number: :asc)
   end
 
   def setup_important_and_achievement_questions!(demographics, aggregated_answers_scope:)
@@ -96,9 +95,5 @@ module Assessments::ResultsConcern
   def silence_logs
     logger.debug 'Supressing noisy SQL logs...'
     ActiveRecord::Base.logger.silence { yield }
-  end
-
-  def track_view_results
-    MixpanelTracker.track_view_results(current_user, 'Employee assessment', request.remote_ip) unless current_admin
   end
 end
