@@ -8,10 +8,10 @@
       %p.font-semibold.py-1.md:py-2.flex-grow.pr-2.text-xs.md:text-sm.lg:text-base.leading-tight #{section.number}. #{section.title}
       .flex-shrink.flex.justify-between.items-center
         = turbo_frame_tag "preview-bar-section-#{section.id}",
-          src: preview_assessment_section_bar_path(@assessment, 'staff', section),
+          src: preview_assessment_section_bar_path(@assessment, @survey_type, section),
           loading: 'lazy'
 
 
-  = link_to assessment_survey_results_path(@assessment, 'staff'), title: 'View full employee results', class: 'button black mt-8 text-md' do
+  = link_to assessment_survey_results_path(@assessment, @survey_type), title: 'View full employee results', class: 'button black mt-8 text-md' do
     View full results
     = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")

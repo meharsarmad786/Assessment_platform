@@ -13,7 +13,7 @@
             active_assessment_year_value: @assessment.created_at.year,
             assessment_value: @assessment.id,
             comparison_value: 'comparison',
-            url_value: assessment_comparisons_question_filter_demographics_url(@assessment, 'staff', @question, comparison_params)
+            url_value: assessment_comparisons_question_filter_demographics_url(@assessment, @survey_type, @question, comparison_params)
           }
         }
       }

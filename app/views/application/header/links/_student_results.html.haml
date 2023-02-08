@@ -22,10 +22,10 @@
   -# TODO: Add link path when we have Student Results page
 - elsif current_user.organisation.current_assessment&.current_state == 'employee_assessment_processed'
   .lg:hidden
-    = render 'application/header/links/mobile', text: 'Student Results', path: assessment_student_results_path(current_user.organisation.current_assessment)
+    = render 'application/header/links/mobile', text: 'Student Results', path: assessment_survey_results_url(current_user.organisation.current_assessment, :student)
 
   .hidden.lg:flex
-    = render 'application/header/links/header', text: 'Student Results', path: assessment_student_results_path(current_user.organisation.current_assessment), args: nil
+    = render 'application/header/links/header', text: 'Student Results', path: assessment_survey_results_url(current_user.organisation.current_assessment, :student), args: nil
 
   -# Organisation has enabled their student surveys
   -# Organisation has not finished their employee assessments
