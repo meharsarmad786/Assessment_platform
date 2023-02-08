@@ -22,14 +22,18 @@ module Assessments
 
         def load_comparison_sets
           if params[:compare]
-            @comparisons = ComparisonQuery.for(@organisation, comparison_filters)
+            @comparisons = ComparisonQuery.for(@organisation, aggregated_answers_scope: :staff, comparison_options: comparison_filters)
           else
             # Default to current year & previous year
             assessments = @completed_assessments.last(2)
-            @comparisons = ComparisonQuery.for(@organisation, [
-              { assessment: assessments[0] },
-              { assessment: assessments[1] }
-            ])
+            @comparisons = ComparisonQuery.for(
+              @organisation,
+              aggregated_answers_scope: :staff,
+              comparison_options: [
+                { assessment: assessments[0] },
+                { assessment: assessments[1] }
+              ]
+            )
           end
 
           # For the sake of simplicity (e.g. ensure_assessment_is_paid!) we treat

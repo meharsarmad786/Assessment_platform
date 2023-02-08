@@ -29,7 +29,7 @@ RSpec.describe ProcessStudentSurveyWorker, type: :worker do
         # decouples the result from the student
         .and change { answer.submission.result.reload.student_id }.to(nil)
         # closes the student survey
-        .and change { Assessment.find(assessment.id).student_survey_closed_at }.from(nil)
+        .and change { Assessment.find(assessment.id).student_survey_processed_at }.from(nil)
     end
 
     context 'with multiple answers' do
@@ -77,7 +77,7 @@ RSpec.describe ProcessStudentSurveyWorker, type: :worker do
             expect { subject.perform(assessment.id) }
               .to raise_exception(RuntimeError, 'Student surveys not enabled')
               .and avoid_changing { AggregatedAnswer.student.count }
-              .and avoid_changing { assessment.reload.student_survey_closed_at }
+              .and avoid_changing { assessment.reload.student_survey_processed_at }
           end
         end
 
@@ -90,20 +90,20 @@ RSpec.describe ProcessStudentSurveyWorker, type: :worker do
             expect { subject.perform(assessment.id) }
               .to raise_exception(RuntimeError, 'Student surveys not launched')
               .and avoid_changing { AggregatedAnswer.student.count }
-              .and avoid_changing { assessment.reload.student_survey_closed_at }
+              .and avoid_changing { assessment.reload.student_survey_processed_at }
           end
         end
 
-        context 'with student surveys already closed' do
+        context 'with student surveys already processed' do
           before do
-            assessment.update(student_survey_closed_at: Time.current)
+            assessment.update(student_survey_processed_at: Time.current)
           end
 
           it 'raises an error and does not perform' do
             expect { subject.perform(assessment.id) }
-              .to raise_exception(RuntimeError, 'Student surveys already closed')
+              .to raise_exception(RuntimeError, 'Student surveys already processed')
               .and avoid_changing { AggregatedAnswer.student.count }
-              .and avoid_changing { assessment.reload.student_survey_closed_at }
+              .and avoid_changing { assessment.reload.student_survey_processed_at }
           end
         end
       end

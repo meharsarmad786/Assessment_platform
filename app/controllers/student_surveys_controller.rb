@@ -8,11 +8,12 @@ class StudentSurveysController < ApplicationController
   # when launching the student survey.
   #
   # GET organisation_student_surveys_start_url
-  def new
-  end
+  def new; end
+
   # TODO: when the student clicks 'Let's go! we need to create the student,
   # student survey & submission (with location if present).
   # See staff_surveys_controller #create for similar logic.
+  def create; end
 
   private
 

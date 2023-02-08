@@ -251,6 +251,8 @@ RSpec.describe MembershipsController, type: :controller do
           organisation_id: organisation.id
         }
       }
+      let(:student_survey) { create :survey, :student, :published }
+      let!(:active_student_survey) { ActiveSurvey.create(survey: student_survey, respondent_type: :student) }
 
       it 'the organisation gets a student_surveys_enabled_at timestamp' do
         expect do
@@ -262,6 +264,11 @@ RSpec.describe MembershipsController, type: :controller do
       it 'the assessment gets a students_on_role value' do
         post :renew_create, params: params
         expect(organisation.reload.assessments.last.students_on_role).to eq 1
+      end
+
+      it 'the assessment has a Student Survey' do
+        post :renew_create, params: params
+        expect(organisation.reload.assessments.last.student_survey).to eq active_student_survey.survey
       end
     end
   end

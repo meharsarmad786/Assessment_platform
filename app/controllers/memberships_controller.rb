@@ -86,8 +86,7 @@ class MembershipsController < ApplicationController
     assessment_params = {
       num_of_respondents: respondents,
       employee_survey: active_employee_survey.survey,
-      representative_survey: active_representative_survey.survey,
-      student_survey: active_student_survey.survey
+      representative_survey: active_representative_survey.survey
     }
 
     # If owner selected student surveys as an option
@@ -104,7 +103,12 @@ class MembershipsController < ApplicationController
         return redirect_to renew_membership_path
       end
 
-      assessment_params.merge!(students_on_role: students)
+      # Specify number of students that will take the Student Survey
+      # and set an active one for an assessment
+      assessment_params.merge!(
+        students_on_role: students,
+        student_survey: active_student_survey.survey
+      )
     end
 
     @assessment = @organisation.assessments.create!(assessment_params)
