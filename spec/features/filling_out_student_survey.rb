@@ -20,11 +20,71 @@ RSpec.describe 'Filling out student survey', js: true, type: :feature do
           sign_out owner
         end
 
-        it 'student can see a welcome page' do
+        it 'students can see a welcome page' do
           visit "/organisations/#{organisation.id}/student_surveys/start"
 
           expect(page).to have_content('Welcome!')
           expect(page).to have_content('Congratulations! You have been invited to answer the GEC Student Survey')
+        end
+
+        context 'when filling out student survey' do
+          let(:section) { FactoryBot.create(:section, :student, :with_questions, number: 1) }
+          let!(:section_2) { FactoryBot.create(:section, :student, :with_questions, number: 2, survey: section.survey) }
+
+          context 'students see the correct questions' do
+            before do
+              assessment.student_survey = section.survey
+              visit "/organisations/#{organisation.id}/student_surveys/start"
+              click_link "Let's go!"
+            end
+
+            it 'it works' do
+              expect(page).to have_content section.questions.first.title
+              expect(page).to have_content section.lead
+              expect(page).to_not have_content section_2.lead
+            end
+
+            context 'when a question has some help text' do
+              let(:help_text) { FFaker::Lorem.phrase }
+
+              before do
+                section.questions.first.update(help: help_text)
+                visit "/organisations/#{organisation.id}/student_surveys/start"
+                click_link "Let's go!"
+              end
+
+              it 'can view the help text' do
+                expect(page).to have_content section.questions.first.title
+                find("#test-help-#{section.questions.first.id}").click
+                expect(page).to have_content help_text
+              end
+
+              context 'using the navigation to go to a different section' do
+                context 'when not all questions are answered for the current section' do
+                  before do
+                    expect(page).to have_content section.lead
+                    click_button 'Continue'
+                  end
+
+                  it 'they are prompted to complete all the questions first' do
+                    expect(page).to have_content 'Please complete all the questions'
+                  end
+                end
+              end
+
+              context 'when all questions are answered for the current section' do
+                before do
+                  expect(page).to have_content section.lead
+                  complete_student_survey_section(section)
+                  click_button 'Continue'
+                end
+
+                it 'they are taken to the next section' do
+                  expect(page).to have_content section_2.lead
+                end
+              end
+            end
+          end
         end
       end
     end
