@@ -69,7 +69,7 @@ class DemographicsData
 
     # A comma-separated string of the translated labels.
     def i18n_label
-      I18n.t("assessments.employee_results.demographics_breakdown.labels.#{@label_key}.#{@label}")
+      I18n.t("assessments.survey_results.demographics_breakdown.labels.#{@label_key}.#{@label}")
     end
 
     # Param is needed in a row but is unused here.

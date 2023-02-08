@@ -74,7 +74,7 @@ namespace :setup do
   end
 
   # example:
-  # rails setup:complete_employee_surveys COUNT=20 OWNER_EMAIL=owner@example.com LOCATION=London EMAIL_PREFIX=london
+  # rails setup:complete_employee_surveys COUNT=20 OWNER_EMAIL=philip+matadmin@pixielabs.io LOCATION=one EMAIL_PREFIX=one
   desc 'Automatically complete a bunch of employee surveys'
   task complete_employee_surveys: :environment do
     Development::SurveyResponsesGenerator.new(

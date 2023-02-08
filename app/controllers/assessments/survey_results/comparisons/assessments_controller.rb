@@ -22,7 +22,7 @@ module Assessments
             @categories = @organisation.action_plan_summary_categories
           end
 
-          render 'assessments/survey_results/index'
+          render 'assessments/employee_results/index'
         end
       end
     end

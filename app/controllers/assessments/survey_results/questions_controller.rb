@@ -48,7 +48,7 @@ module Assessments
       end
 
       # Used for filtering the demographics results of a single assessment - via demographics-controller.js
-      # GET /assessments/:assessment_id/employee_results/questions/:question_id/filter_demographics
+      # GET /assessments/:assessment_id/survey_results/questions/:question_id/filter_demographics
       def filter_demographics
         @question = Question.find(params[:question_id])
         @section = @question.section
