@@ -11,11 +11,11 @@
   .flex.flex-wrap.justify-between.p-4.md:p-0
     .text-2xl.font-semibold.mb-2
       Full Report
-    = render 'assessments/shared/dropdowns', 
+    = render 'assessments/shared/dropdowns',
       assessment: @assessment,
       locations: @filterable_by_location ? @locations : nil,
       completed_assessments: @completed_assessments,
-      path_helper: :assessment_self_assessment_results_path
+      survey_type: :self_assessment
 
   - @sections.each do |section|
     = render 'section', section: section

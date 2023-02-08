@@ -168,18 +168,18 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
     complete_assessment(organisation, assessment_1, rep_answer_1, [employee_answer_2020_a, employee_answer_2020_b])
     complete_assessment(organisation, assessment_2, rep_answer_2, [employee_answer_2021_a, employee_answer_2021_b])
 
-    visit "/assessments/#{assessment_2.id}/employee_results"
+    visit "/assessments/#{assessment_2.id}/survey_results/staff"
   end
 
   it 'can toggle between previous results' do
     expect(page).to have_content current_section_title
     click_button assessment_2.created_at.year.to_s
     click_link assessment_1.created_at.year.to_s
-    expect(current_path).to eq "/assessments/#{assessment_1.id}/employee_results"
+    expect(current_path).to eq "/assessments/#{assessment_1.id}/survey_results/staff"
     expect(page).to have_content year_old_section_title
     click_button assessment_1.created_at.year.to_s
     click_link assessment_2.created_at.year.to_s
-    expect(current_path).to eq "/assessments/#{assessment_2.id}/employee_results"
+    expect(current_path).to eq "/assessments/#{assessment_2.id}/survey_results/staff"
     expect(page).to have_content current_section_title
   end
 
@@ -191,7 +191,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
         click_button assessment_2.created_at.year.to_s
         click_link 'Year-on-year'
 
-        expect(current_path).to eq "/assessments/#{assessment_2.id}/employee_results/comparisons"
+        expect(current_path).to eq "/assessments/#{assessment_2.id}/survey_results/staff/comparisons"
         expect(page).to have_css('.comparison-score-bar-area')
 
         # Expand section
@@ -342,7 +342,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
 
       it 'shows a message section & question level' do
         resize_to 1_920, 1200 do
-          visit "/assessments/#{assessment_2.id}/employee_results/comparisons"
+          visit "/assessments/#{assessment_2.id}/survey_results/staff/comparisons"
           within "#test-section-number-#{question_2021.section.id}-0" do
             expect(page).to have_content('Comparison not available.')
             expect(page).to_not have_css('.test-colour-bar', visible: :hidden)

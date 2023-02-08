@@ -1,10 +1,20 @@
 .flex.gap-3
   - if completed_assessments.count > 1
-    = render 'assessments/shared/previous_assessments_dropdown',
-             local_assigns.slice(:path_helper, :completed_assessments)
+    = render 'assessments/shared/custom_dropdown', dropdown_button_copy: assessment_dropdown_copy do
+      - completed_assessments.each do |assessment|
+        = link_to assessment.created_at.year, dropdown_assessment_year_path(assessment, survey_type), {class: year_styles(assessment) }
+      - if render_year_on_year?(completed_assessments)
+        = link_to "Year-on-year", comparison_assessment_survey_results_path(@assessment.id, survey_type), { class: comparison_styles }
+
   - if local_assigns[:locations]&.any?
-    = render 'assessments/shared/change_location_dropdown',
-             local_assigns.slice(:locations, :assessment, :path_helper)
+    = render 'assessments/shared/custom_dropdown', dropdown_button_copy: selected_dropdown_copy(@location, default: 'All Locations') do
+      - if current_user.owner_of == assessment.organisation
+        = link_to "All Locations", dropdown_locations_path(survey_type), class: combined_location_styles
+      - locations.each do |location|
+        = link_to location.name, dropdown_filtered_locations_path(survey_type, filterable_params.merge(location: location.id)), class: highlighted_option_styles(location, currently_selected: @location)
+
   - if local_assigns[:departments]&.any?
-    = render 'assessments/shared/change_department_dropdown',
-             local_assigns.slice(:departments, :assessment, :path_helper)
+    = render 'assessments/shared/custom_dropdown', dropdown_button_copy: selected_dropdown_copy(@department, default: "All Groups") do
+      = link_to "All Groups", dropdown_departments_path(survey_type, filterable_params.merge(department: nil)), class: dropdown_option_styles(@department.nil?)
+      - departments.each do |department|
+        = link_to department.name, dropdown_departments_path(survey_type, filterable_params.merge(department: department.id)), class: highlighted_option_styles(department, currently_selected: @department)

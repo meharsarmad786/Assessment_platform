@@ -10,7 +10,7 @@ RSpec.describe Assessments::SurveyResults::Comparisons::QuestionsController do
     it 'denies access to filter_demographics' do
       sign_in unauthorised_user
 
-      get :filter_demographics, params: { assessment_id: assessment.id, question_id: question.id }
+      get :filter_demographics, params: { assessment_id: assessment.id, survey_type: 'staff', question_id: question.id }
       expect(flash[:alert]).to include 'You must be signed in as the owner or viewer of an organisation in order to view assessment results'
       expect(response).to redirect_to(root_path)
     end

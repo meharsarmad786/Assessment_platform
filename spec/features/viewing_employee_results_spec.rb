@@ -36,7 +36,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
     end
 
     it 'trying to view the results redirects with a nice flash message' do
-      visit "/assessments/#{assessment.id}/employee_results"
+      visit "/assessments/#{assessment.id}/survey_results/staff"
       expect(page).to have_content 'You cannot view the survey results, there are no responses yet.'
       expect(page).to have_content 'You have launched your Staff Surveys'
     end
@@ -132,7 +132,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
         end
 
         # Visit the Results page
-        visit "/assessments/#{assessment.id}/employee_results"
+        visit "/assessments/#{assessment.id}/survey_results/staff"
         colour_ratios_on_results_page = find_colour_ratios
 
         # Visit the dashboard
@@ -165,7 +165,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
           employee_answer.question.update(resource_one: resource_id)
           employee_answer.question.update(why_important: why_important)
           employee_answer.question.update(resource_one: resource_id)
-          visit "/assessments/#{assessment.id}/employee_results"
+          visit "/assessments/#{assessment.id}/survey_results/staff"
         end
 
         it 'can view recommended resources for a question' do
@@ -203,7 +203,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
       context 'for a question without resources' do
         before do
-          visit "/assessments/#{assessment.id}/employee_results"
+          visit "/assessments/#{assessment.id}/survey_results/staff"
           expect(page).to have_content 'Your staff are finished'
           find("#expand-section-#{section_number}-question-scores").click
           el = find("#expand-#{employee_answer.question.id}")
@@ -235,7 +235,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
         before do
           employee_answer.question.update(resource_one: resource_id)
-          visit "/assessments/#{assessment.id}/employee_results"
+          visit "/assessments/#{assessment.id}/survey_results/staff"
         end
 
         it 'can only view the recommendations not the resources', js: true do
@@ -260,7 +260,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
         it 'does not show the question', js: true do
           close_assessment!
-          visit "/assessments/#{assessment.id}/employee_results"
+          visit "/assessments/#{assessment.id}/survey_results/staff"
           find("#expand-section-#{section_number}-question-scores").click
           # Wait for it to load
           expect(page).to have_text employee_answer.question.title
@@ -291,7 +291,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
         context 'if there are not enough answers' do
           it 'does not show the question' do
             close_assessment!
-            visit "/assessments/#{assessment.id}/employee_results"
+            visit "/assessments/#{assessment.id}/survey_results/staff"
             find("#expand-section-#{section_number}-question-scores").click
             # Wait for it to load
             expect(page).to have_text employee_answer.question.title
@@ -307,7 +307,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
           it 'does show the question' do
             close_assessment!
-            visit "/assessments/#{assessment.id}/employee_results"
+            visit "/assessments/#{assessment.id}/survey_results/staff"
             find("#expand-section-#{section_number}-question-scores").click
             # Wait for it to load
             expect(page).to have_text employee_answer.question.title
@@ -330,7 +330,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
           Rails.configuration.minimum_granularity = 6
           close_assessment!
-          visit "/assessments/#{assessment.id}/employee_results"
+          visit "/assessments/#{assessment.id}/survey_results/staff"
         end
 
         after do
@@ -358,7 +358,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
           before do
             employee_answer.answer_value.update!(chosen_option: 0)
             close_assessment!
-            visit "/assessments/#{assessment.id}/employee_results"
+            visit "/assessments/#{assessment.id}/survey_results/staff"
           end
 
           it 'shows a flag for the section, with a number' do
@@ -385,7 +385,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
             employee_answer.question.update reverse_score: true
             employee_answer.answer_value.update!(chosen_option: 4)
             close_assessment!
-            visit "/assessments/#{assessment.id}/employee_results"
+            visit "/assessments/#{assessment.id}/survey_results/staff"
           end
 
           it 'shows a flag for the section, with a number' do
@@ -413,7 +413,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
           before do
             employee_answer.answer_value.update!(chosen_option: 4)
             close_assessment!
-            visit "/assessments/#{assessment.id}/employee_results"
+            visit "/assessments/#{assessment.id}/survey_results/staff"
           end
 
           it 'does not show a flag' do
@@ -426,7 +426,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
             employee_answer.question.update reverse_score: true
             employee_answer.answer_value.update!(chosen_option: 0)
             close_assessment!
-            visit "/assessments/#{assessment.id}/employee_results"
+            visit "/assessments/#{assessment.id}/survey_results/staff"
           end
 
           it 'does not show a flag' do
@@ -451,7 +451,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
         employee_answer.submission.result.update(demographic_data)
         employee_answer2.submission.result.update(demographic_data)
         close_assessment!
-        visit "/assessments/#{assessment.id}/employee_results"
+        visit "/assessments/#{assessment.id}/survey_results/staff"
       end
     end
   end

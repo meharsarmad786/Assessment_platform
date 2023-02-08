@@ -8,7 +8,7 @@
       - if @show_dashboard_link
         = render 'application/header/links/header', text: 'Dashboard', path: "/", args: nil
       - if @show_employee_results_link
-        = render 'application/header/links/header', text: 'Staff Results', path: assessment_employee_results_path(current_user.organisation.most_recent_employee_assessment), args: nil
+        = render 'application/header/links/header', text: 'Staff Results', path: assessment_survey_results_url(current_user.organisation.most_recent_employee_assessment.id, 'staff'), args: nil
       - if @show_self_assessment_results_link
         = render 'application/header/links/header', text: 'Self Assessment Results', path: assessment_self_assessment_results_path(current_user.organisation.most_recent_self_assessment), args: nil
 

@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe Assessments::EmployeeResultsController do
+RSpec.describe Assessments::SurveyResultsController do
   let!(:answer) { create(:answer, :likert) }
   let!(:question) { answer.question }
   let!(:assessment) { answer.submission.assessment }
@@ -24,7 +24,7 @@ RSpec.describe Assessments::EmployeeResultsController do
     it 'denies access to index' do
       sign_in unauthorised_user
 
-      get :index, params: { assessment_id: assessment.id }
+      get :index, params: { assessment_id: assessment.id, survey_type: 'staff' }
       expect(flash[:alert]).to include 'must be signed in as the owner of an organisation'
       expect(response).to redirect_to(root_path)
     end
@@ -36,14 +36,14 @@ RSpec.describe Assessments::EmployeeResultsController do
     it 'does not work' do
       sign_in assessment_2.organisation.owner
 
-      expect { get :index, params: { assessment_id: assessment.id } }.to raise_error(ActiveRecord::RecordNotFound)
+      expect { get :index, params: { assessment_id: assessment.id, survey_type: 'staff' } }.to raise_error(ActiveRecord::RecordNotFound)
     end
   end
 
   context 'authorised user' do
     it 'successfully shows index' do
       sign_in assessment.organisation.owner
-      get :index, params: { assessment_id: assessment.id }
+      get :index, params: { assessment_id: assessment.id, survey_type: 'staff' }
 
       expect(response).to be_successful
     end

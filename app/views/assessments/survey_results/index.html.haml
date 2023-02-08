@@ -38,7 +38,7 @@
              departments: @departments,
              assessment: @assessment,
              completed_assessments: @completed_assessments,
-             path_helper: :assessment_employee_results_path
+             survey_type: :staff
 
   - @sections.each do |section|
     = render 'assessments/survey_results/section', section: section, comparison: @comparison
