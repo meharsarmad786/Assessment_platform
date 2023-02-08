@@ -54,7 +54,7 @@ Rails.application.routes.draw do
       end
     end
     resources :representatives, only: [:new, :create], module: 'assessments'
-    resources :survey_results, only: :index, module: 'assessments' do
+    resources :survey_results, only: :index, module: 'assessments', path: 'survey_results/:survey_type' do
       collection do
         namespace 'comparisons', module: 'survey_results/comparisons' do
           resources :sections, only: [:show]
