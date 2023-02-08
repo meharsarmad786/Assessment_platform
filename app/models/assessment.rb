@@ -74,7 +74,7 @@ class Assessment < ApplicationRecord
   end
 
   def close_student_survey!
-    if student_surveys_launched? && student_surveys.count > 0
+    if student_surveys_launched? && student_surveys.submitted.any?
       update(student_survey_closed_at: Time.current)
     else
       errors.add(
