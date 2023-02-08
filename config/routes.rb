@@ -54,6 +54,37 @@ Rails.application.routes.draw do
       end
     end
     resources :representatives, only: [:new, :create], module: 'assessments'
+    resources :student_results, only: :index, module: 'assessments' do
+      collection do
+        namespace 'comparisons', module: 'survey_results/comparisons' do
+          resources :sections, only: [:show]
+          resources :questions, only: [:show] do
+            get 'filter_demographics', to: 'questions#filter_demographics', as: :student_filter_demographics
+          end
+        end
+
+        get 'comparisons', to: 'survey_results/comparisons/assessments#show', as: :student_comparison
+        # We're pretty nastily nested here (Rails recommends no more than 3
+        # deep). We could unpeel it into individual routes, if this gets
+        # confusing.
+        resources :sections, module: 'survey_results', only: [:show] do
+          member do
+            resource :bar, module: 'sections', only: :show, as: 'student_section_bar' do
+              collection { get :preview }
+            end
+          end
+        end
+
+        resources :questions, module: 'survey_results', only: [:show] do
+          get 'filter_demographics', to: 'questions#filter_demographics', as: :student_filter_demographics
+
+          member do
+            resource :bar, only: :show, module: 'questions', as: 'student_question_bar'
+          end
+        end
+      end
+    end
+
     resources :employee_results, only: :index, module: 'assessments' do
       collection do
         namespace 'comparisons', module: 'survey_results/comparisons' do
@@ -84,6 +115,7 @@ Rails.application.routes.draw do
         end
       end
     end
+
     resources :self_assessment_results, only: :index, module: 'assessments'
   end
 

@@ -14,8 +14,7 @@ module Assessments::ResultsConcern
   # Redirect the user if the participants of have not responded.
   def redirect_if_no_responses_to_surveys(surveys)
     if surveys.none?
-      flash[:alert] = 'You cannot view the survey results. No staff '\
-                      'have responded yet.'
+      flash[:alert] = 'You cannot view the survey results, there are no responses yet.'
       redirect_to root_path and return true
     end
   end
@@ -35,7 +34,7 @@ module Assessments::ResultsConcern
     set_departments_and_department!
   end
 
-  def set_aggregated_answers(aggregated_answers_scope:)
+  def find_aggregated_answers!(aggregated_answers_scope:)
     @aggregated_answers = AggregatedAnswer.send(aggregated_answers_scope).where assessment_id: @assessment.id
   end
 
@@ -56,7 +55,7 @@ module Assessments::ResultsConcern
     @sections = @assessment.employee_survey.sections.order(number: :asc)
   end
 
-  def set_important_and_achievement_questions(demographics)
+  def setup_important_and_achievement_questions!(demographics)
     @important_questions = ImportantQuestions.new @assessment, demographics
     @achievement_questions = AchievementQuestions.new @assessment, demographics
   end
