@@ -28,6 +28,8 @@ class StudentSurveysController < ApplicationController
     redirect_to student_survey_section_path(student_survey, @section.number)
   end
 
+  def edit; end
+
   private
 
   def find_organisation

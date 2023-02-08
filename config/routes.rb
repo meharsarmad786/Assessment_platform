@@ -28,8 +28,9 @@ Rails.application.routes.draw do
     get '/student_surveys/start', to: 'student_surveys#new'
   end
 
-  resources :student_surveys, only: [:create] do
+  resources :student_surveys, only: [:create, :edit] do
     resources :sections, only: [:show], param: :number, module: 'student_surveys'
+    resources :answers, only: [:create], module: 'student_surveys'
   end
 
   resources :viewers, only: [:index] do
