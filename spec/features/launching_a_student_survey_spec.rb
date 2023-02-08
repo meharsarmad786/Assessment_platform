@@ -28,7 +28,7 @@ RSpec.describe 'Launching the student survey', js: true, type: :feature do
         context 'with student surveys launched and student survey submissions' do
           before do
             submission = FactoryBot.create(:submission, :student, :submitted, assessment: assessment)
-            FactoryBot.create(:answer, :progress, submission: submission)
+            FactoryBot.create_list(:answer, 3, :student_tick, submission: submission)
 
             assessment.launch_student_survey!
           end
@@ -51,6 +51,19 @@ RSpec.describe 'Launching the student survey', js: true, type: :feature do
 
             expect(page).to have_content('Your Student Survey is being processed')
             expect(page).not_to have_content('Close Survey')
+
+            tries = 0
+            begin
+              visit root_path
+              expect(page).to have_content('Here are your Student results')
+              break
+            rescue RSpec::Expectations::ExpectationNotMetError
+              tries += 1
+              if tries == 3
+                raise
+              end
+              retry
+            end
           end
         end
       end
