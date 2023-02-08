@@ -17,9 +17,10 @@ class ImportantQuestions
 
   attr_reader :demographic_results, :overall_results
 
-  def initialize(assessment, demographics)
+  def initialize(assessment, demographics, aggregated_answers_scope:)
     @assessment = assessment
     @demographics = demographics
+    @aggregated_answers_scope = aggregated_answers_scope
     @demographic_results = demographic_results!
     @overall_results = overall_results!
   end
@@ -46,6 +47,17 @@ class ImportantQuestions
 
   private
 
+  def respondent_type_num
+    case @aggregated_answers_scope
+    when :staff
+      0
+    when :student
+      2
+    else
+      Rollbar.error('Invalid scope for AggregatedAnswer', @aggregated_answers_scope)
+    end
+  end
+
   # Find all instances of a question where > x% of people responded negatively.
   # This is needed on top of demographic results because small demographic sets
   # under our threshold are excluded from demographic_results.
@@ -58,7 +70,10 @@ class ImportantQuestions
             SUM(num_of_responses) AS negative
           FROM aggregated_answers
             INNER JOIN questions q ON aggregated_answers.question_id = q.id
+            JOIN sections ON q.section_id = sections.id
+            JOIN surveys ON sections.survey_id = surveys.id
           WHERE assessment_id = #{@assessment.id}
+            AND surveys.respondent_type = #{respondent_type_num}
             /* Only likert/l+na questions */
             AND q.response_type IN (0, 3)
             /* Handle reverse scores */
@@ -76,7 +91,10 @@ class ImportantQuestions
             SUM(num_of_responses) AS not_negative
           FROM aggregated_answers
             INNER JOIN questions q ON aggregated_answers.question_id = q.id
+            JOIN sections ON q.section_id = sections.id
+            JOIN surveys ON sections.survey_id = surveys.id
           WHERE assessment_id = #{@assessment.id}
+            AND surveys.respondent_type = #{respondent_type_num}
             AND q.response_type IN (0, 3)
             AND CASE
                   WHEN q.reverse_score IS FALSE THEN
@@ -138,7 +156,10 @@ class ImportantQuestions
 
           FROM aggregated_answers
             INNER JOIN questions q ON aggregated_answers.question_id = q.id
+            JOIN sections ON q.section_id = sections.id
+            JOIN surveys ON sections.survey_id = surveys.id
           WHERE assessment_id = #{@assessment.id}
+            AND surveys.respondent_type = #{respondent_type_num}
             /* Only likert/l+na questions */
             AND q.response_type IN (0, 3)
             /* Handle reverse scores */
@@ -159,7 +180,10 @@ class ImportantQuestions
 
           FROM aggregated_answers
             INNER JOIN questions q ON aggregated_answers.question_id = q.id
+            JOIN sections ON q.section_id = sections.id
+            JOIN surveys ON sections.survey_id = surveys.id
           WHERE assessment_id = #{@assessment.id}
+            AND surveys.respondent_type = #{respondent_type_num}
             AND q.response_type IN (0, 3)
             AND CASE
                   WHEN q.reverse_score IS FALSE THEN
@@ -224,15 +248,31 @@ class ImportantQuestions
 
   # Snippet of SQL that refers to the demographics we don't want to group
   # up e.g. 'prefer not to say'.
+  # TODO: stop hardcoding these in this file.
   def excluded_demographics(table)
-    <<~SQL.squish.freeze
-      ((#{table}.gender IS NULL OR #{table}.gender != 5)
-      AND (#{table}.sex IS NULL OR #{table}.sex != 2)
-      AND (#{table}.sexuality IS NULL OR #{table}.sexuality != 2)
-      AND (#{table}.religion IS NULL OR #{table}.religion != 6)
-      AND (#{table}.parental_status IS NULL OR #{table}.parental_status != 4)
-      AND (#{table}.disability IS NULL OR #{table}.disability != 2)
-      AND (#{table}.ethnic_group IS NULL OR #{table}.ethnic_group != 18))
-    SQL
+    case @aggregated_answers_scope
+    when :staff
+      <<~SQL.squish.freeze
+        ((#{table}.gender IS NULL OR #{table}.gender != 5)
+        AND (#{table}.sex IS NULL OR #{table}.sex != 2)
+        AND (#{table}.sexuality IS NULL OR #{table}.sexuality != 2)
+        AND (#{table}.religion IS NULL OR #{table}.religion != 6)
+        AND (#{table}.parental_status IS NULL OR #{table}.parental_status != 4)
+        AND (#{table}.disability IS NULL OR #{table}.disability != 2)
+        AND (#{table}.ethnic_group IS NULL OR #{table}.ethnic_group != 18))
+      SQL
+    when :student
+      <<~SQL.squish.freeze
+        ((#{table}.sex IS NULL OR #{table}.sex != 3)
+        AND (#{table}.ethnic_group IS NULL OR #{table}.ethnic_group != 7)
+        AND (#{table}.disability IS NULL OR #{table}.disability != 2)
+        AND (#{table}.religion IS NULL OR #{table}.religion != 6)
+        AND (#{table}.age_group IS NULL OR #{table}.age_group != 6)
+        AND (#{table}.parental_status IS NULL OR #{table}.parental_status != 2)
+        AND (#{table}.socio_economic_status IS NULL OR #{table}.socio_economic_status != 3))
+      SQL
+    else
+      Rollbar.error('Invalid scope for AggregatedAnswer', @aggregated_answers_scope)
+    end
   end
 end

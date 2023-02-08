@@ -55,9 +55,9 @@ module Assessments::ResultsConcern
     @sections = @assessment.employee_survey.sections.order(number: :asc)
   end
 
-  def setup_important_and_achievement_questions!(demographics)
-    @important_questions = ImportantQuestions.new @assessment, demographics
-    @achievement_questions = AchievementQuestions.new @assessment, demographics
+  def setup_important_and_achievement_questions!(demographics, aggregated_answers_scope:)
+    @important_questions = ImportantQuestions.new(@assessment, demographics, aggregated_answers_scope: aggregated_answers_scope)
+    @achievement_questions = AchievementQuestions.new(@assessment, demographics)
   end
 
   def set_self_assessment_overview

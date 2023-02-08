@@ -10,7 +10,7 @@ class Assessments::StudentResultsController < ApplicationController
     find_aggregated_answers!(aggregated_answers_scope: :student)
     set_demographics_data(demographics, aggregated_answers_scope: :student)
     set_sections
-    setup_important_and_achievement_questions!(demographics)
+    setup_important_and_achievement_questions!(demographics, aggregated_answers_scope: :student)
     set_self_assessment_overview
   end
 
