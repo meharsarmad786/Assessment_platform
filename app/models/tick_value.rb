@@ -14,7 +14,7 @@ class TickValue < AnswerValue
     # of this, but I'm gonna keep running with it for now, might be able to
     # make this a bit neater.
     options = question.options.each_with_object({}) do |option, acc|
-      acc[option] = answer_params_options&.include?(option) ? 1 : 0
+      acc[option] = answer_params_options&.include?(option) && answer_params_options[option].to_i == 1 ? 1 : 0
     end
 
     new(options: options)
