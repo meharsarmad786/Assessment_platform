@@ -154,7 +154,6 @@ class AssessmentsController < ApplicationController
       return
     end
     @assessment.close_student_survey!
-    ProcessStudentSurveyWorker.perform_async(@assessment.id)
     redirect_to root_path
   rescue => e
     Rollbar.error e, "Error closing assessment #{@assessment.id}"
