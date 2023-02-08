@@ -32,7 +32,7 @@ RSpec.describe 'Viewing tickbox answers', js: true do
 
   it 'works' do
     close_assessment!
-    visit "/assessments/#{assessment.id}/survey_results"
+    visit "/assessments/#{assessment.id}/survey_results/staff"
     find("#expand-section-#{question.section.number}-question-scores").click
     el = find("#expand-#{question.id}")
     page.scroll_to(el, :center)
@@ -56,7 +56,7 @@ RSpec.describe 'Viewing tickbox answers', js: true do
 
       # setting a fixed size so that the question_element does not get pushed out of the view.
       resize_to 1920, 2400 do
-        visit "/assessments/#{assessment.id}/survey_results"
+        visit "/assessments/#{assessment.id}/survey_results/staff"
         section_element = find("#expand-section-#{question.section.number}-question-scores")
         section_element.click
         page.scroll_to(section_element, :center)
@@ -120,7 +120,7 @@ RSpec.describe 'Viewing tickbox answers', js: true do
           submitted_at: Time.now
         )
         close_assessment!
-        visit "/assessments/#{assessment.id}/survey_results"
+        visit "/assessments/#{assessment.id}/survey_results/staff"
       end
     end
   end

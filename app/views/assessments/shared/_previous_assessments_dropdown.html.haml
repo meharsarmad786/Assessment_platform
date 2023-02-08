@@ -1,5 +1,0 @@
-= render 'assessments/shared/custom_dropdown', dropdown_button_copy: assessment_dropdown_copy do
-  - completed_assessments.each do |assessment|
-    = link_to assessment.created_at.year, send(path_helper, assessment.id, 'staff'), {class: year_styles(assessment) }
-  - if render_year_on_year?(completed_assessments)
-    = link_to "Year-on-year", comparison_assessment_survey_results_path(@assessment.id, 'staff'), { class: comparison_styles }

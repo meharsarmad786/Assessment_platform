@@ -10,7 +10,7 @@ RSpec.describe Assessments::SurveyResults::QuestionsController do
     it 'denies access to filter_demographics' do
       sign_in unauthorised_user
 
-      get :filter_demographics, params: { assessment_id: assessment.id, question_id: question.id }
+      get :filter_demographics, params: { assessment_id: assessment.id, survey_type: 'staff', question_id: question.id }
       expect(flash[:alert]).to include 'must be signed in as the owner of an organisation'
       expect(response).to redirect_to(root_path)
     end
@@ -32,7 +32,7 @@ RSpec.describe Assessments::SurveyResults::QuestionsController do
       sign_in assessment.organisation.owner
 
       # act
-      get :filter_demographics, params: { assessment_id: assessment.id, question_id: question.id }
+      get :filter_demographics, params: { assessment_id: assessment.id, survey_type: 'staff', question_id: question.id }
 
       # assert
       expect(response).to be_successful
