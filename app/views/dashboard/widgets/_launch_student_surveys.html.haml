@@ -1,4 +1,4 @@
-- if @assessment.student_surveys_enabled?
+- if @assessment.student_surveys_enabled? && !@assessment.student_surveys_processed?
   - if @assessment.student_surveys_launched?
     %div
       - if @percentage_submitted && @percentage_submitted > 0
