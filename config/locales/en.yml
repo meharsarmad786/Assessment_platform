@@ -91,7 +91,7 @@ en:
             age: Age
             parental_status: Parent / Carer
             socio_economic_status: Socio-Econ. Status
-    employee_results:
+    survey_results:
       flag:
         important_tooltip: This question had a least one demographic with a significant negative response.
         achievement_tooltip: For this question, all demographic groups had 100% positive responses.
