@@ -6,7 +6,7 @@ module Assessments
       # assessments they're looking at, handles any custom comparison filtering
       # etc.
       class BaseController < ApplicationController
-        before_action :authenticate_user!, :find_organisation!, :find_completed_assessments!,
+        before_action :authenticate_user!, :find_survey_type!, :find_organisation!, :find_completed_assessments!,
           :load_comparison_sets, :ensure_assessment_is_paid!, :set_comparison!
 
         private
@@ -64,6 +64,15 @@ module Assessments
 
         def set_comparison!
           @comparison = true
+        end
+
+        # allow list
+        def find_survey_type!
+          @survey_type = if params[:survey_type] == 'staff'
+            :staff
+          elsif params[:survey_type] == 'student'
+            :student
+          end
         end
       end
     end
