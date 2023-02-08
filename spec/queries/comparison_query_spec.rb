@@ -94,8 +94,8 @@ RSpec.describe ComparisonQuery, type: :model do
     let!(:comparisons) { ComparisonQuery.for(organisation, aggregated_answers_scope: :staff, comparison_options: filters) }
 
     it 'should have aggregated_answers' do
-      expect(comparisons.last.aggregated_answers.length).to eq(1)
-      expect(comparisons.last.aggregated_answers.first.religion).to eq(1)
+      expect(comparisons.last.aggregated_answers.staff.length).to eq(1)
+      expect(comparisons.last.aggregated_answers.staff.first.religion).to eq(1)
     end
 
     it 'should have data_for_section' do

@@ -19,6 +19,7 @@ module Assessments
       # shown due to fewer than 6 results. This is pretty painful...
       def load_aggregated_answers
         @aggregated_answers = @assessment.aggregated_answers
+          .staff
           .joins(:question)
           .where(questions: { section_id: @section })
 

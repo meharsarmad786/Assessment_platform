@@ -85,7 +85,7 @@ module Assessments
       end
 
       def load_aggregated_answers
-        @aggregated_answers = @assessment.aggregated_answers.where(question: @question)
+        @aggregated_answers = @assessment.aggregated_answers.staff.where(question: @question)
 
         filter_by_location!
         filter_by_department!
