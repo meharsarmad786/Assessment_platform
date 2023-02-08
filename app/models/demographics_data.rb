@@ -17,6 +17,7 @@ class DemographicsData
       assessment: assessment,
       question: question,
       selected_demographics: selected_demographics,
+      aggregated_answers_scope: options[:aggregated_answers_scope],
       location: options[:location],
       department: options[:department],
       filters: filters
@@ -41,10 +42,17 @@ class DemographicsData
     assessment:,
     question:,
     selected_demographics:,
+    aggregated_answers_scope:,
     location:,
     department:,
     filters:
   )
+    if aggregated_answers_scope && AggregatedAnswer::SCOPES.include?(aggregated_answers_scope)
+      @aggregated_answers_scope = aggregated_answers_scope
+    else
+      Rollbar.error('Invalid scope for AggregatedAnswer', aggregated_answers_scope)
+    end
+
     sanitized_filters = (filters & selected_demographics.map(&:to_s)) || []
     @rows = []
     @assessment = assessment
@@ -123,7 +131,7 @@ class DemographicsData
     # exist
     return false unless assessment && question
 
-    AggregatedAnswer.where(assessment_id: assessment.id, question_id: question.id).exists?
+    AggregatedAnswer.send(@aggregated_answers_scope).where(assessment_id: assessment.id, question_id: question.id).exists?
   end
 
   def too_small?(row)

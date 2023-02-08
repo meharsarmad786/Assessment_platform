@@ -71,7 +71,7 @@ RSpec.describe ComparisonQuery, type: :model do
       { assessment: previous_assessment },
       { assessment: assessment }
     ]
-    comparisons = ComparisonQuery.for(organisation, filters)
+    comparisons = ComparisonQuery.for(organisation, aggregated_answers_scope: :staff, comparison_options: filters)
 
     expect(comparisons.length).to eq(2)
     expect(comparisons.first.assessment.created_at.year).to eq(Time.now.year - 1)
@@ -83,7 +83,7 @@ RSpec.describe ComparisonQuery, type: :model do
       { assessment: assessment },
       { assessment: previous_assessment }
     ]
-    comparisons = ComparisonQuery.for(organisation, filters)
+    comparisons = ComparisonQuery.for(organisation, aggregated_answers_scope: :staff, comparison_options: filters)
 
     expect(comparisons.first.assessment.created_at.year).to eq(Time.now.year - 1)
     expect(comparisons.last.assessment.created_at.year).to eq(Time.now.year)
@@ -91,11 +91,11 @@ RSpec.describe ComparisonQuery, type: :model do
 
   context 'a comparison' do
     let!(:filters) { [{ assessment: previous_assessment }, { assessment: assessment }] }
-    let!(:comparisons) { ComparisonQuery.for(organisation, filters) }
+    let!(:comparisons) { ComparisonQuery.for(organisation, aggregated_answers_scope: :staff, comparison_options: filters) }
 
     it 'should have aggregated_answers' do
-      expect(comparisons.last.aggregated_answers.length).to eq(1)
-      expect(comparisons.last.aggregated_answers.first.religion).to eq(1)
+      expect(comparisons.last.aggregated_answers.staff.length).to eq(1)
+      expect(comparisons.last.aggregated_answers.staff.first.religion).to eq(1)
     end
 
     it 'should have data_for_section' do
@@ -117,7 +117,7 @@ RSpec.describe ComparisonQuery, type: :model do
     end
 
     it 'should return as_demographic_data_for question' do
-      demographics_data = comparisons.last.as_demographic_data_for(question)
+      demographics_data = comparisons.last.as_demographic_data_for(question, aggregated_answers_scope: :staff)
 
       expect(demographics_data.rows.map(&:i18n_label)).to include(
         '30 - 39', 'All racially marginalised groups', 'Asian', 'Cisgender',

@@ -28,7 +28,14 @@ module Assessments
         @resources = Resource.all('Education').for_question(@question)
         set_locations_and_location!
         set_departments_and_department!
-        @demographics_data = DemographicsData.all(@assessment, @question, StaffSurvey.all_demographics, location: @location, department: @department)
+        @demographics_data = DemographicsData.all(
+          @assessment,
+          @question,
+          StaffSurvey.all_demographics,
+          location: @location,
+          department: @department,
+          aggregated_answers_scope: :staff
+        )
         @top_3_bottom_3_enabled = @demographics_data.count >= Rails.configuration.minimum_granularity
 
         if @question.likert? || @question.likert_na?
@@ -48,7 +55,15 @@ module Assessments
         @filters = params[:filters].present? ? params[:filters].split(',').uniq : []
         set_locations_and_location!
         set_departments_and_department!
-        @demographics_data = DemographicsData.all(@assessment, @question, StaffSurvey.all_demographics, location: @location, department: @department, filters: @filters)
+        @demographics_data = DemographicsData.all(
+          @assessment,
+          @question,
+          StaffSurvey.all_demographics,
+          location: @location,
+          department: @department,
+          aggregated_answers_scope: :staff,
+          filters: @filters
+        )
         @top_3_bottom_3_enabled = @demographics_data.count >= Rails.configuration.minimum_granularity
 
         begin
@@ -70,7 +85,7 @@ module Assessments
       end
 
       def load_aggregated_answers
-        @aggregated_answers = @assessment.aggregated_answers.where(question: @question)
+        @aggregated_answers = @assessment.aggregated_answers.staff.where(question: @question)
 
         filter_by_location!
         filter_by_department!

@@ -35,13 +35,20 @@ module Assessments::ResultsConcern
     set_departments_and_department!
   end
 
-  def set_aggregated_answers
-    @aggregated_answers = AggregatedAnswer.where assessment_id: @assessment.id
+  def set_aggregated_answers(aggregated_answers_scope:)
+    @aggregated_answers = AggregatedAnswer.send(aggregated_answers_scope).where assessment_id: @assessment.id
   end
 
-  def set_demographics_data(demographics)
+  def set_demographics_data(demographics, aggregated_answers_scope:)
     question = @aggregated_answers.limit(1).first.question
-    @demographics_data = DemographicsData.all(@assessment, question, demographics, department: @department, location: @location)
+    @demographics_data = DemographicsData.all(
+      @assessment,
+      question,
+      demographics,
+      department: @department,
+      location: @location,
+      aggregated_answers_scope: aggregated_answers_scope
+    )
     @top_3_bottom_3_enabled = @demographics_data.count >= Rails.configuration.minimum_granularity
   end
 
