@@ -14,7 +14,7 @@ end
 # Safe way to trigger assessment closure. Assumes you're on the dashboard
 def close_assessment!
   Sidekiq::Testing.inline! do
-    click_link 'Close Assessment'
+    click_link 'Close Survey'
     # Wait for page to transition whilst still running Sidekiq inline.
     expect(page).to have_link 'View full employee results'
   end
