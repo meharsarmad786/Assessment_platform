@@ -3,7 +3,7 @@ module Assessments
   module SurveyResults
     class SectionsController < BaseController
       include HasFilterableParams
-      before_action :find_survey_type!, :load_section, :load_aggregated_answers
+      before_action :load_section, :load_aggregated_answers
 
       def show
         @important_questions = ImportantQuestions.new(@assessment, demographics, aggregated_answers_scope: @survey_type)
@@ -19,7 +19,7 @@ module Assessments
       # shown due to fewer than 6 results. This is pretty painful...
       def load_aggregated_answers
         @aggregated_answers = @assessment.aggregated_answers
-          .staff
+          .send(@survey_type)
           .joins(:question)
           .where(questions: { section_id: @section })
 
@@ -29,15 +29,6 @@ module Assessments
 
       def load_section
         @section = Section.find params[:id]
-      end
-
-      # allow list
-      def find_survey_type!
-        @survey_type = if params[:survey_type] == 'staff'
-          :staff
-        elsif params[:survey_type] == 'student'
-          :student
-        end
       end
 
       def demographics

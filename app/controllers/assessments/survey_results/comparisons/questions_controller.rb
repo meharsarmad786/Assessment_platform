@@ -2,7 +2,6 @@ module Assessments
   module SurveyResults
     module Comparisons
       class QuestionsController < BaseController
-        before_action :find_survey_type!
         before_action :find_question!, :find_demographics_data!, only: [:filter_demographics]
 
         def show
@@ -76,15 +75,6 @@ module Assessments
             filters: @filters,
             aggregated_answers_scope: @survey_type
           )
-        end
-
-        # allow list
-        def find_survey_type!
-          @survey_type = if params[:survey_type] == 'staff'
-            :staff
-          elsif params[:survey_type] == 'student'
-            :student
-          end
         end
 
         def all_demographics

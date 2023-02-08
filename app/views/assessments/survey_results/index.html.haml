@@ -1,6 +1,6 @@
 .md:flex.justify-between.mb-8
   %div
-    %h1.title.text-base.md:text-3xl.mb-0.md:mb-2 Hey #{current_user.name}! Your staff are finished.
+    %h1.title.text-base.md:text-3xl.mb-0.md:mb-2 Hey #{current_user.name}! Your #{pluralise_survey_type(@survey_type)} are finished.
     %p.text-xs.md:text-lg.leading-tight Take a detailed look at their responses
 
   %div.my-2
