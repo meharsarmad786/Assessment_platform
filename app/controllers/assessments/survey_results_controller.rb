@@ -1,5 +1,5 @@
 # Handles showing the results to the employee assessment to the owner.
-class Assessments::EmployeeResultsController < ApplicationController
+class Assessments::SurveyResultsController < ApplicationController
   include HasFilterableParams
   include Assessments::ResultsConcern
 

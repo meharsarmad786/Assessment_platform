@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe Assessments::EmployeeResultsController do
+RSpec.describe Assessments::SurveyResultsController do
   let!(:answer) { create(:answer, :likert) }
   let!(:question) { answer.question }
   let!(:assessment) { answer.submission.assessment }

@@ -3,7 +3,7 @@ module DropdownHelper
   # in the dropdown.
   def year_styles(assessment)
     highlight_year = @assessment.id == assessment.id &&
-        !current_page?(comparison_assessment_employee_results_path)
+        !current_page?(comparison_assessment_survey_results_path)
 
     dropdown_option_styles(highlight_year)
   end
@@ -11,7 +11,7 @@ module DropdownHelper
   # Returns the appropriate styles for the year-on-year option
   # in the dropdown.
   def comparison_styles
-    highlight_year_on_year = current_page?(comparison_assessment_employee_results_path)
+    highlight_year_on_year = current_page?(comparison_assessment_survey_results_path)
 
     dropdown_option_styles(highlight_year_on_year)
   end
@@ -33,7 +33,7 @@ module DropdownHelper
 
   # Returns the correct copy for button that opens the dropdown.
   def assessment_dropdown_copy
-    if current_page?(comparison_assessment_employee_results_path)
+    if current_page?(comparison_assessment_survey_results_path)
       'Year-on-year'
     else
       @assessment.created_at.year
@@ -49,8 +49,8 @@ module DropdownHelper
   # Returns a bool.
   def render_year_on_year?(completed_assessments)
     completed_assessments.count > 1 && (
-      current_page?(assessment_employee_results_path) ||
-        current_page?(comparison_assessment_employee_results_path)
+      current_page?(assessment_survey_results_path) ||
+        current_page?(comparison_assessment_survey_results_path)
     )
   end
 

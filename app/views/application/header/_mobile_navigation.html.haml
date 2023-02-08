@@ -10,7 +10,7 @@
     - if @show_dashboard_link
       = render 'application/header/links/mobile', text: 'Dashboard', path: "/"
     - if @show_employee_results_link
-      = render 'application/header/links/mobile', text: 'Staff Results', path: assessment_employee_results_path(current_user.organisation.most_recent_employee_assessment)
+      = render 'application/header/links/mobile', text: 'Staff Results', path: assessment_survey_results_path(current_user.organisation.most_recent_employee_assessment)
     - if @show_self_assessment_results_link
       = render 'application/header/links/mobile', text: 'Self Assessment', path: assessment_self_assessment_results_path(current_user.organisation.most_recent_self_assessment)
 
@@ -27,4 +27,3 @@
       = render 'application/header/links/mobile', text: 'Sign Out', path: destroy_user_session_path, link_to_args: {method: :delete}
     - else
       = render 'application/header/links/mobile', text: 'Sign In', path: new_user_session_path
-
