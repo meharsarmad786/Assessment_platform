@@ -45,12 +45,12 @@ RSpec.describe 'Launching the student survey', js: true, type: :feature do
             visit root_path
 
             expect(page).to have_content('Finished?')
-            expect(page).to have_content("Once your students have completed and submitted their assessments, hit 'Close Assessment' to view the full results")
+            expect(page).to have_content("Once your students have completed and submitted their assessments, hit 'Close Survey' to view the full results")
 
-            click_link 'Close Assessment'
+            click_link 'Close Survey'
 
             expect(page).to have_content('Your Student Survey is being processed')
-            expect(page).not_to have_content('Close Assessment')
+            expect(page).not_to have_content('Close Survey')
           end
         end
       end

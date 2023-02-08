@@ -61,6 +61,11 @@ class Assessment < ApplicationRecord
     )
   end
 
+  # Public: Launch the student survey.
+  #
+  # Only launches if launchable (see related method).
+  #
+  # Returns false if failing initial conditions, or otherwise returns outcome of the record update.
   def launch_student_survey!
     if student_surveys_launchable?
       update(student_survey_launched_at: Time.current)
@@ -73,9 +78,16 @@ class Assessment < ApplicationRecord
     end
   end
 
+  # Public: Close the student survey.
+  #
+  # Only closes if launched and if students have submitted any responses.
+  # It also triggers a background job to transform student's responses into aggregated responses.
+  #
+  # Returns false if failing initial conditions, or otherwise returns outcome of ProcessStudentSurveyWorker.perform_async.
   def close_student_survey!
-    if student_surveys_launched? && student_surveys.count > 0
+    if student_surveys_launched? && student_surveys.submitted.any?
       update(student_survey_closed_at: Time.current)
+      ProcessStudentSurveyWorker.perform_async(@assessment.id)
     else
       errors.add(
         :student_survey_closed_at,
@@ -85,6 +97,9 @@ class Assessment < ApplicationRecord
     end
   end
 
+  # Public: Determine if a student survey has been enabled against the organisation.
+  #
+  # Returns a boolean to represent whether a student survey has been enabled.
   def student_surveys_enabled?
     organisation.student_surveys_enabled?
   end
@@ -93,20 +108,36 @@ class Assessment < ApplicationRecord
     current_state == 'employee_assessment_processed'
   end
 
+  # Public: Determine if a student survey can be launched:
+  #
+  # * If the assessment for staff has been completed.
+  # * If student surveys are enabled against the organisation.
+  # * If the student survey has not already been launched.
+  #
+  # Returns a boolean to represent the above conditions.
   def student_surveys_launchable?
     staff_assessment_completed? &&
     student_surveys_enabled? &&
     !student_surveys_launched?
   end
 
+  # Public: Determine if a student survey has been launched.
+  #
+  # Returns a boolean to represent whether a student survey has been launched.
   def student_surveys_launched?
     student_survey_launched_at.present? && student_survey_launched_at <= Time.current
   end
 
+  # Public: Determine if a student survey has been closed.
+  #
+  # Returns a boolean to represent whether a student survey has been closed.
   def student_surveys_closed?
     student_survey_closed_at.present? && student_survey_closed_at <= Time.current
   end
 
+  # Public: Determine if a student survey has been processed.
+  #
+  # Returns a boolean to represent whether a student survey has been processed.
   def student_surveys_processed?
     student_survey_processed_at.present? && student_survey_processed_at <= Time.current
   end
