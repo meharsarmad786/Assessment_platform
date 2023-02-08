@@ -148,13 +148,12 @@ class AssessmentsController < ApplicationController
 
   def close_student_surveys
     # Redirect the user if their students have not responded.
-    if @assessment.student_surveys.none?
+    if @assessment.student_surveys.submitted.none?
       flash[:alert] = 'You cannot close the assessment. No students have responded yet.'
       redirect_to root_path
       return
     end
     @assessment.close_student_survey!
-    ProcessStudentSurveyWorker.perform_async(@assessment.id)
     redirect_to root_path
   rescue => e
     Rollbar.error e, "Error closing assessment #{@assessment.id}"

@@ -68,12 +68,12 @@ RSpec.describe 'Viewing employee results', type: :feature do
       visit '/'
     end
 
-    it 'shows the Close assessment widget' do
-      expect(page).to have_content 'Close Assessment'
+    it 'shows the Close survey widget' do
+      expect(page).to have_content 'Close Survey'
     end
 
     it 'closing the assessment displays the "Assessment Processing" widget' do
-      click_link 'Close Assessment'
+      click_link 'Close Survey'
       expect(page).to have_content 'Your Staff Survey is being processed.'
     end
 
@@ -107,10 +107,10 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
       it 'the user is redirected to the dashboard with an error message' do
         Sidekiq::Testing.inline! do
-          click_link 'Close Assessment'
+          click_link 'Close Survey'
           expect(page).to have_content 'Oops, something went wrong. Please try again.'
         end
-        expect(page).to have_content 'Close Assessment'
+        expect(page).to have_content 'Close Survey'
       end
     end
 

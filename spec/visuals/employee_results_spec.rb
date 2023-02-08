@@ -44,7 +44,7 @@ RSpec.describe 'Employee results', :js, :visual, type: :feature do
     visit '/'
 
     Sidekiq::Testing.inline! do
-      click_link 'Close Assessment'
+      click_link 'Close Survey'
       visit '/'
     end
   end
