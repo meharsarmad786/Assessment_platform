@@ -5,7 +5,7 @@ class DemographicsData
     'gender', 'religion', 'sex', 'ethnic_group', 'sexuality',
     'parental_status', 'disability', 'belief_in_equal_opportunities',
     'disability_declared', 'identifies_disability_as', 'age',
-    'single_parent', 'pregnancy', 'socio_economic_status'
+    'single_parent', 'pregnancy', 'socio_economic_status', 'age_group'
   ].freeze
 
   attr_reader :rows, :assessment
@@ -97,7 +97,7 @@ class DemographicsData
     # This query has potential to take too long with multiple possible demographic combinations.
     # If we notice issues we can limit the number of filters that can be applied at once.
     all_rows = ActiveRecord::Base.connection.exec_query(query)
-      .map { |r| Row.new(r.compact_blank) }
+      .map { |r| Row.new(r.compact_blank, @aggregated_answers_scope) }
 
     # A side effect of grouping sets is that we end up with some data values where there is no key that
     # matches the demographic data. This code removes those data points.
@@ -107,9 +107,9 @@ class DemographicsData
       includes_key && !ignored?(row) && valid_combination?(row, sanitized_filters)
     end
 
-    # Calculate groupings if using V2 demographics unless there's more than 1 filter selected.
+    # Calculate groupings if using V2 or student demographics unless there's more than 1 filter selected.
     # Groups can't handle being combined with other demographics yet.
-    if assessment.employee_survey.v2_demographics? && sanitized_filters.length <= 1
+    if calculate_groupings?(assessment, sanitized_filters)
       groups = Group.from_data @rows
       # And place them in @rows.
       @rows = (@rows + groups)
@@ -126,12 +126,23 @@ class DemographicsData
     @rows.sort!
   end
 
+  def calculate_groupings?(assessment, sanitized_filters)
+    if @aggregated_answers_scope == :staff
+      assessment.employee_survey.v2_demographics? && sanitized_filters.length <= 1
+    elsif @aggregated_answers_scope == :student
+      sanitized_filters.length <= 1
+    else
+      false
+    end
+  end
+
   def aggregated_answers_present?(assessment, question)
     # We can't find demographics data for a question / assessment that doesn't
     # exist
     return false unless assessment && question
 
-    AggregatedAnswer.send(@aggregated_answers_scope).where(assessment_id: assessment.id, question_id: question.id).exists?
+    AggregatedAnswer.send(@aggregated_answers_scope)
+      .where(assessment_id: assessment.id, question_id: question.id).exists?
   end
 
   def too_small?(row)

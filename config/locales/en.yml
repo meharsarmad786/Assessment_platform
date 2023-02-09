@@ -103,6 +103,16 @@ en:
             intersex: Intersex
             trans_man: Trans men
             trans_woman: Trans women
+            girl: Girl
+            boy: Boy
+          age_group:
+            group_a: Early Years
+            group_b: KS1
+            group_c: KS2
+            group_d: KS3
+            group_e: KS4
+            group_f: KS5
+            group_g: 18+
           gender:
             man: Men
             woman: Woman
