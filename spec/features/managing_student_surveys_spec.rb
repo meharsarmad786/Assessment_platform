@@ -42,7 +42,7 @@ RSpec.describe 'Managing student surveys', type: :feature, js: true do
 
     context 'when Student Surveys are enabled but Staff Assessment is not processed' do
       before do
-        assessment.organisation.update(student_surveys_enabled_at: Time.now)
+        assessment.organisation.enable_student_surveys!
       end
 
       it 'clicking a Student Results link is disabled' do
@@ -59,7 +59,7 @@ RSpec.describe 'Managing student surveys', type: :feature, js: true do
 
     context 'when Student Surveys are enabled and Staff Assessment is processed' do
       before do
-        assessment.organisation.update(student_surveys_enabled_at: Time.now)
+        assessment.organisation.enable_student_surveys!
         assessment.transition_to! :employee_assessment_closed
         assessment.transition_to! :employee_assessment_processed
       end

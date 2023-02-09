@@ -11,7 +11,7 @@ class ProcessStudentSurveyWorker
     @assessment = Assessment.find assessment_id
     raise 'Student surveys not enabled' unless @assessment.student_surveys_enabled?
     raise 'Student surveys not launched' unless @assessment.student_surveys_launched?
-    raise 'Student surveys already closed' if @assessment.student_surveys_closed?
+    raise 'Student surveys already processed' if @assessment.student_surveys_processed?
 
     ActiveRecord::Base.transaction do
       aggregate_likert_answers!
@@ -21,7 +21,7 @@ class ProcessStudentSurveyWorker
       # nullify assessment's student surveys demographic data for anonymity
       @assessment.student_surveys.update_all(nullifying_hash)
       # ...then close the student survey
-      @assessment.update!(student_survey_closed_at: Time.current)
+      @assessment.update! student_survey_processed_at: Time.now
     end
   end
 

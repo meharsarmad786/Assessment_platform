@@ -63,8 +63,8 @@ module ApplicationHelper
     t "#{key}.#{suffix}", default: key.to_sym
   end
 
-  def meets_minimum_granularity(assessment, question)
-    aggregated_answers = AggregatedAnswer.where(assessment: assessment, question: question)
+  def meets_minimum_granularity(assessment, question, aggregated_answers_scope:)
+    aggregated_answers = AggregatedAnswer.send(aggregated_answers_scope).where(assessment: assessment, question: question)
     return false unless aggregated_answers.present?
 
     # Sum number of responses

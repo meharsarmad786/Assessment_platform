@@ -160,7 +160,7 @@ RSpec.describe OrganisationsController do
 
         context 'with Student Surveys enabled' do
           before do
-            organisation.update(student_surveys_enabled_at: Time.now)
+            organisation.enable_student_surveys!
           end
 
           it 'returns early and does not send email to the GEC' do

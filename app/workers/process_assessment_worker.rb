@@ -11,7 +11,7 @@ class ProcessAssessmentWorker
     @assessment = Assessment.find assessment_id
     ActiveRecord::Base.transaction do
       # Clear 'em out, in case this is being run twice for some reason
-      @assessment.aggregated_answers.delete_all
+      @assessment.aggregated_answers.staff.delete_all
 
       aggregate_likert_answers!
       aggregate_likert_na_answers!

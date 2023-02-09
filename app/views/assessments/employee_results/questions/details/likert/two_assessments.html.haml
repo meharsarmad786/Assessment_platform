@@ -23,7 +23,7 @@
           comparison_type: 'comparison',
           selected_filters: @filters || [],
           labels: @comparisons.map(&:label),
-          sets: @comparisons.map { |comparison| comparison.as_demographic_data_for(@question, @filters) }
+          sets: @comparisons.map { |comparison| comparison.as_demographic_data_for(@question, @filters, aggregated_answers_scope: :staff) }
 
     - if @recommendations.any?
       = render 'assessments/employee_results/recommendations', recommendations: @recommendations

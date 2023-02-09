@@ -7,8 +7,8 @@ class Assessments::EmployeeResultsController < ApplicationController
     return if redirect_if_no_responses_to_surveys(@assessment.staff_surveys)
     set_action_plan_variables
     set_location_and_department
-    set_aggregated_answers
-    set_demographics_data(demographics)
+    set_aggregated_answers(aggregated_answers_scope: :staff)
+    set_demographics_data(demographics, aggregated_answers_scope: :staff)
     set_sections
     set_important_and_achievement_questions(demographics)
     set_self_assessment_overview

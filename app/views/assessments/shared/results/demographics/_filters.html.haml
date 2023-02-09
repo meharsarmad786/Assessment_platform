@@ -1,4 +1,4 @@
-- if meets_minimum_granularity(assessment, question)
+- if meets_minimum_granularity(assessment, question, aggregated_answers_scope: :staff)
   %ul.checkbox-tags.text-xs.font-semibold
     - demographics_for_version = StaffSurvey.filterable_demographics_by_version(question.section.survey.demographics_version)
     %li

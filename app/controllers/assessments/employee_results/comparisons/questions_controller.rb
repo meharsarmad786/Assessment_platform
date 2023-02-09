@@ -42,7 +42,7 @@ module Assessments
 
           begin
             @labels = @comparisons.map(&:label)
-            @sets = @comparisons.map { |comparison| comparison.as_demographic_data_for(@question, @filters) }
+            @sets = @comparisons.map { |comparison| comparison.as_demographic_data_for(@question, @filters, aggregated_answers_scope: :staff) }
             @anchor_set = @sets.find { |set| set.assessment == @assessment }
 
             render partial: 'demographics_data_comparison', locals: {
@@ -68,7 +68,13 @@ module Assessments
 
         def find_demographics_data!
           @filters = params[:filters].present? ? params[:filters].split(',').uniq : []
-          @demographics_data = DemographicsData.all(@assessment, @question, StaffSurvey.all_demographics, filters: @filters)
+          @demographics_data = DemographicsData.all(
+            @assessment,
+            @question,
+            StaffSurvey.all_demographics,
+            filters: @filters,
+            aggregated_answers_scope: :staff
+          )
         end
       end
     end

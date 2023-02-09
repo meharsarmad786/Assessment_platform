@@ -61,8 +61,8 @@
         = link_to 'New child question', '#', data: {action: 'click->modal#toggle'}, class: 'button black'
 
         = render 'child_question_modal', question: question
-      -# TODO: include student survey questions here?
-      - if @survey.employee?
+
+      - if @survey.employee? || @survey.student?
         = link_to 'View recommendations', admins_question_recommendations_path(question), class: 'button black'
       -#
         A bit repetitive but reads better than trying to do it within the

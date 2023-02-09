@@ -3,6 +3,9 @@ task get_demographic_data: :environment do
   org_id = ENV.fetch('ORG_ID')
   org = Organisation.find_by!(id: org_id)
 
+  abort 'Set an AGGREGATED_ANSWERS_SCOPE as staff or student.' unless AggregatedAnswer::SCOPES.map(&:to_s).include? ENV.fetch('AGGREGATED_ANSWERS_SCOPE')
+  aggregated_answers_scope = ENV.fetch('AGGREGATED_ANSWERS_SCOPE')
+
   # get org assessment
   org_assessment = org.current_assessment
   # get demographic versions
@@ -16,7 +19,7 @@ task get_demographic_data: :environment do
   # Get the first question
   question = survey.questions.first
   # get the aggregated answers for the assessment
-  aggregated_answers = AggregatedAnswer.where(assessment_id: org_assessment.id)
+  aggregated_answers = AggregatedAnswer.send(aggregated_answers_scope).where(assessment_id: org_assessment.id)
   # get the aggregated answers for the first question
   first_question_answers = aggregated_answers.where(question: question)
   # find the total number of resonses
