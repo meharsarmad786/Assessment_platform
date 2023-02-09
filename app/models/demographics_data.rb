@@ -105,7 +105,7 @@ class DemographicsData
     # Calculate groupings if using V2 or student demographics unless there's more than 1 filter selected.
     # Groups can't handle being combined with other demographics yet.
     if calculate_groupings?(assessment, sanitized_filters)
-      groups = Group.from_data @rows
+      groups = Group.from_data(@rows, @aggregated_answers_scope)
       # And place them in @rows.
       @rows = (@rows + groups)
     end
@@ -156,6 +156,7 @@ class DemographicsData
 
     # These demographic groups ignore the label - 'none'.
     ignore_none_label_for_these_keys = ['sex', 'gender', 'sexuality']
+    ignore_none_label_for_these_keys << 'identifies_disability_as' if @aggregated_answers_scope == :student
     return true if row.label_keys.any? { |key| ignore_none_label_for_these_keys.include?(key) && row.get_label(key) == 'none' }
 
     false

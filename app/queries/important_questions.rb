@@ -265,7 +265,6 @@ class ImportantQuestions
       <<~SQL.squish.freeze
         ((#{table}.sex IS NULL OR #{table}.sex != 3)
         AND (#{table}.ethnic_group IS NULL OR #{table}.ethnic_group != 7)
-        AND (#{table}.disability IS NULL OR #{table}.disability != 2)
         AND (#{table}.religion IS NULL OR #{table}.religion != 6)
         AND (#{table}.age_group IS NULL OR #{table}.age_group != 6)
         AND (#{table}.parental_status IS NULL OR #{table}.parental_status != 2)

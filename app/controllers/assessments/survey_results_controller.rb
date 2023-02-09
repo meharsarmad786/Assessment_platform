@@ -14,7 +14,10 @@ class Assessments::SurveyResultsController < ApplicationController
     return if redirect_if_no_responses_to_surveys
 
     set_action_plan_variables
-    set_location_and_department
+    set_locations_and_location!
+    # Student surveys don't currently support groups (departments)
+    set_departments_and_department! unless @survey_type == 'student'
+
     find_aggregated_answers!(aggregated_answers_scope: @survey_type)
     set_demographics_data(demographics, aggregated_answers_scope: @survey_type)
 
@@ -91,11 +94,6 @@ class Assessments::SurveyResultsController < ApplicationController
       @action_plan_items = @organisation.action_plan_items
       @categories = @organisation.action_plan_summary_categories
     end
-  end
-
-  def set_location_and_department
-    set_locations_and_location!
-    set_departments_and_department!
   end
 
   def find_aggregated_answers!(aggregated_answers_scope:)

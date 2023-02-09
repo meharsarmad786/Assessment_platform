@@ -45,7 +45,7 @@ class DemographicsData
         demographic = demo_group.key(value) # "man"
         next unless demographic.present? # some enums were removed so some old data will not have a translation.
 
-        I18n.t("assessments.survey_results.demographics_breakdown.labels.#{label_key}.#{demographic}")
+        I18n.t("assessments.survey_results.demographics_breakdown.#{@survey_type}.#{label_key}.#{demographic}")
       end
       all_labels.compact
     end

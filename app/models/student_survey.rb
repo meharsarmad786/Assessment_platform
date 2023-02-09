@@ -10,9 +10,6 @@ class StudentSurvey < Result
     other_arab: 0, asian_or_asian_british: 1, black_african_caribbean_or_black_british: 2,
     indigenous: 3, mixed_other: 4, white_any: 5, other_other: 6, prefer_not_to_say: 7
   }, _prefix: true
-  demographic_enum disability: {
-    yes: 0, no: 1, prefer_not_to_say: 2, additional_needs: 3, both: 4
-  }, _prefix: true
   demographic_enum identifies_disability_as: {
     physical: 0, invisible: 1, chronic: 2, neurodivergence: 3, learning: 4,
     mental_health: 5, other: 6, prefer_not_to_say: 7
