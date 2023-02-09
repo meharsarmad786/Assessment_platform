@@ -1,12 +1,7 @@
 # Filters out unwanted demographics and sorts the demographic data from worst performing to best.
 # Data is stored as a collection of DemographicsData::Rows
 class DemographicsData
-  DEMOGRAPHIC_NAMES = [
-    'gender', 'religion', 'sex', 'ethnic_group', 'sexuality',
-    'parental_status', 'disability', 'belief_in_equal_opportunities',
-    'disability_declared', 'identifies_disability_as', 'age',
-    'single_parent', 'pregnancy', 'socio_economic_status', 'age_group'
-  ].freeze
+  DEMOGRAPHIC_NAMES = (StaffSurvey.all_demographics | StudentSurvey.all_demographics).map(&:to_s).freeze
 
   attr_reader :rows, :assessment
 
