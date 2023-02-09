@@ -1,4 +1,4 @@
-- if (question.survey.employee? && question.has_comments?)
+- if (question.has_comments? && !question.survey.representative?)
   .md:px-3
     %p
       Let us know if there's anything you would like to add to this
