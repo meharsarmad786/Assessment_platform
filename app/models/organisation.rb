@@ -27,6 +27,10 @@ class Organisation < ApplicationRecord
     update!(student_surveys_enabled_at: Time.now)
   end
 
+  def disable_student_surveys!
+    update!(student_surveys_enabled_at: nil)
+  end
+
   def users
     owner = User.where(owner_of: self)
     all_users = owner + viewers + current_reps
