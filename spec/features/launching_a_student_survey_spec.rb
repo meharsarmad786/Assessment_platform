@@ -40,6 +40,20 @@ RSpec.describe 'Launching the student survey', js: true, type: :feature do
             expect(page).to have_content('10%')
           end
 
+          it 'can close the student survey and see the processing widget output' do
+            # reload the page
+            visit root_path
+
+            expect(page).to have_content('Finished?')
+            expect(page).to have_content("Once your students have completed and submitted their assessments, hit 'Close Survey' to view the full results")
+
+            expect(ProcessStudentSurveyWorker).to receive(:perform_async).with(assessment.id)
+            click_link 'Close Survey'
+
+            expect(page).to have_content('Your Student Survey is being processed')
+            expect(page).not_to have_content('Close Survey')
+          end
+
           it 'can close the student survey' do
             # reload the page
             visit root_path
@@ -47,22 +61,10 @@ RSpec.describe 'Launching the student survey', js: true, type: :feature do
             expect(page).to have_content('Finished?')
             expect(page).to have_content("Once your students have completed and submitted their assessments, hit 'Close Survey' to view the full results")
 
-            click_link 'Close Survey'
+            Sidekiq::Testing.inline! do
+              click_link 'Close Survey'
 
-            expect(page).to have_content('Your Student Survey is being processed')
-            expect(page).not_to have_content('Close Survey')
-
-            tries = 0
-            begin
-              visit root_path
               expect(page).to have_content('Here are your Student results')
-              break
-            rescue RSpec::Expectations::ExpectationNotMetError
-              tries += 1
-              if tries == 3
-                raise
-              end
-              retry
             end
           end
         end
