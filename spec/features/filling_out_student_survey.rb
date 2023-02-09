@@ -69,6 +69,27 @@ RSpec.describe 'Filling out student survey', js: true, type: :feature do
                   it 'they are prompted to complete all the questions first' do
                     expect(page).to have_content 'Please complete all the questions'
                   end
+
+                  context 'using navigation to go to a different section' do
+                    before do
+                      click_link '2'
+                    end
+
+                    it 'works' do
+                      expect(page).to have_content section_2.lead
+                    end
+
+                    context 'if the user completes the final section' do
+                      before do
+                        complete_student_survey_section(section_2)
+                        click_button 'Continue'
+                      end
+
+                      it 'takes them back to the first incomplete section' do
+                        expect(page).to have_content section.lead
+                      end
+                    end
+                  end
                 end
               end
 
