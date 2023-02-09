@@ -56,12 +56,12 @@
             %span Commentable
 
     .flex.items-center.gap-x-2{data: {controller: 'modal'}}
-      - if @survey.employee? && @survey.draft? && !question.parent_question.present? && (question.likert? || question.likert_na?)
+      - if @survey_editor.add_child_question?(question)
         = link_to 'New child question', '#', data: {action: 'click->modal#toggle'}, class: 'button black'
 
         = render 'child_question_modal', question: question
 
-      - if @survey.employee?
+      - if @survey_editor.can_add_recommendations?
         = link_to 'View recommendations', admins_question_recommendations_path(question), class: 'button black'
       -#
         A bit repetitive but reads better than trying to do it within the
