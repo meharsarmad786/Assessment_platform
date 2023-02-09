@@ -5,7 +5,7 @@
         - demographics.each do |row|
           = render 'assessments/shared/results/demographics/label', row: row, class: 'test-all-demographics-label'
           .col-span-2
-            = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar::Bar.new(row.colour_bar_percentages)
+            = render 'assessments/survey_results/score_bar/bar', colour_bar: ColourBar::Bar.new(row.colour_bar_percentages)
 
     - unless @top_3_bottom_3_enabled
       .bg-orange-light-pastel.border.border-orange-severity.rounded.my-5.py-3.space-y-2.px-6.md:shadow-sm.lg:px-8

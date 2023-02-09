@@ -1,0 +1,13 @@
+.comparison-score-bar-area
+  .grid.grid-cols-2.gap-6
+    - @comparisons.each_with_index do |comparison, index|
+      .w-full.flex.items{ id: "test-section-number-#{section.id}-#{index}" }
+        .flex-none.my-auto.mr-4.font-semibold.text-xs.md:text-base
+          = comparison.label
+        - ColourBar::Summary.with_answers(comparison.data_for_section(section)).tap do |bar|
+          - if bar.has_data?
+            .flex-1
+              = render 'assessments/survey_results/score_bar/bar', colour_bar: bar, height: 'h-10'
+          - else
+            .flex-1.flex.items-center.text-xs.md:text-base
+              Comparison not available.

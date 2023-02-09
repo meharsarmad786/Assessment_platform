@@ -1,0 +1,29 @@
+= turbo_frame_tag "question-show-#{@question.id}" do
+  .rounded-b.px-4.py-2.lg:px-8.lg:py-8
+    -# Wrap the content in another border, but only on desktop
+    .lg:bg-white.lg:px-8.lg:py-4.lg:rounded
+      -# Header only shows on desktop
+      %h2.hidden.lg:block.text-xl.font-semibold.mt-4.mb-8
+        Question results breakdown
+      -# And the results are nested _again_, but only on desktop
+      %div{
+        data: {
+          controller: 'demographics',
+          demographics: {
+            active_assessment_year_value: @assessment.created_at.year,
+            assessment_value: @assessment.id,
+            comparison_value: 'comparison',
+            url_value: assessment_comparisons_question_filter_demographics_url(@assessment, 'staff', @question, comparison_params)
+          }
+        }
+      }
+        = render 'demographics_data_comparison',
+          all_tab: 'false',
+          active_year: @assessment.created_at.year.to_s,
+          comparison_type: 'comparison',
+          selected_filters: @filters || [],
+          labels: @comparisons.map(&:label),
+          sets: @comparisons.map { |comparison| comparison.as_demographic_data_for(@question, @filters, aggregated_answers_scope: :staff) }
+
+    - if @recommendations.any?
+      = render 'assessments/survey_results/recommendations', recommendations: @recommendations

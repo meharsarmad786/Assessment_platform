@@ -54,20 +54,20 @@ Rails.application.routes.draw do
       end
     end
     resources :representatives, only: [:new, :create], module: 'assessments'
-    resources :employee_results, only: :index, module: 'assessments' do
+    resources :survey_results, only: :index, module: 'assessments', path: 'survey_results/:survey_type' do
       collection do
-        namespace 'comparisons', module: 'employee_results/comparisons' do
+        namespace 'comparisons', module: 'survey_results/comparisons' do
           resources :sections, only: [:show]
           resources :questions, only: [:show] do
             get 'filter_demographics', to: 'questions#filter_demographics', as: :filter_demographics
           end
         end
 
-        get 'comparisons', to: 'employee_results/comparisons/assessments#show', as: :comparison
+        get 'comparisons', to: 'survey_results/comparisons/assessments#show', as: :comparison
         # We're pretty nastily nested here (Rails recommends no more than 3
         # deep). We could unpeel it into individual routes, if this gets
         # confusing.
-        resources :sections, module: 'employee_results', only: [:show] do
+        resources :sections, module: 'survey_results', only: [:show] do
           member do
             resource :bar, module: 'sections', only: :show, as: 'section_bar' do
               collection { get :preview }
@@ -75,7 +75,7 @@ Rails.application.routes.draw do
           end
         end
 
-        resources :questions, module: 'employee_results', only: [:show] do
+        resources :questions, module: 'survey_results', only: [:show] do
           get 'filter_demographics', to: 'questions#filter_demographics', as: :filter_demographics
 
           member do
