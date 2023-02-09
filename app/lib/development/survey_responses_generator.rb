@@ -62,6 +62,7 @@ module Development
 
           # Make sure there isn't (weirdly) a submission already
           if participant.has_submitted_for?(@assessment)
+            # Can students get here? if so, they don't have an email...
             raise "#{participant.email} already has a submission for the organisation's assessment"
           end
 
