@@ -45,7 +45,7 @@
     = f.check_box :has_comments
     Has comments
 
-- if @surveys.any? && @question.can_be_mapped?
+- if @surveys.any? && @survey_editor.can_question_be_mapped?(@question)
   .field
     = label_tag :old_question_survey, class: 'form-label' do
       Mapped to survey

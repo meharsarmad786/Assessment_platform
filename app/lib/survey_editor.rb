@@ -25,4 +25,8 @@ class SurveyEditor
   def can_add_tick_questions?
     true
   end
+
+  def can_question_be_mapped?(question)
+    question.likert? && @survey.employee?
+  end
 end

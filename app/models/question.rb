@@ -51,10 +51,6 @@ class Question < ApplicationRecord
     errors.add(:tick, 'can not be important')
   end
 
-  def can_be_mapped?
-    likert? && survey.employee?
-  end
-
   # Check that the old_question has the same response type as the question.
   # Currently we only allow the mapping of likert questions to old likert or
   # likert_na questions.
