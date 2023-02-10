@@ -1,7 +1,7 @@
 class Admins::SurveysController < Admins::BaseController
-  before_action :validate_survey!, only: :update
-  before_action :set_survey, only: [:show, :edit, :update, :validate_survey!]
+  before_action :set_survey, only: [:show, :edit, :update]
   before_action :set_survey_editor, only: [:show, :edit]
+  before_action :validate_survey!, only: :update
 
   # GET admin/surveys or admin/surveys.json
   def index
@@ -9,6 +9,7 @@ class Admins::SurveysController < Admins::BaseController
   end
 
   def new
+    @survey = Survey.new
   end
 
   def create
