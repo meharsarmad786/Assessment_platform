@@ -114,6 +114,62 @@ RSpec.describe 'Viewing student results', type: :feature do
           end
         end
       end
+
+      context 'with multiple recommendations for a question', js: true do
+        let(:section_number) { answer.question.section.number }
+        let!(:recommendation_1) { create :recommendation, question: answer.question, position: 1 }
+        let!(:recommendation_2) { create :recommendation, question: answer.question, position: 2 }
+        let!(:recommendation_3) { create :recommendation, question: answer.question, position: 3 }
+        let!(:recommendation_4) { create :recommendation, question: answer.question, position: 4 }
+
+        context 'for a question without resources' do
+          before do
+            visit "/assessments/#{assessment.id}/survey_results/student"
+            expect(page).to have_content 'Your students are finished'
+            find("#expand-section-#{section_number}-question-scores").click
+            el = find("#expand-#{answer.question.id}")
+            page.scroll_to(el, :center)
+            el.click
+          end
+
+          it 'can view the recommended for a question', js: true do
+            expect(page).to have_content recommendation_1.title
+            expect(page).to have_content recommendation_1.body.to_plain_text
+          end
+
+          it 'only displays the top three recommendations', js: true do
+            expect(page).to have_content recommendation_1.title
+            expect(page).to have_content recommendation_2.title
+            expect(page).to have_content recommendation_3.title
+            expect(page).not_to have_content recommendation_4.title
+          end
+
+          it 'displays the recommendations in postion order', js: true do
+            expect(page) =~ /#{recommendation_1.title}.*#{recommendation_2.title}.*#{recommendation_4.title}/
+          end
+        end
+
+        context 'for a question with resources' do
+          # These live in our test Dato project.
+          let(:resource_title) { 'TEST Dashboard - Education resource' }
+          let(:resource_id) { '6402214' }
+
+          before do
+            answer.question.update(resource_one: resource_id)
+            visit "/assessments/#{assessment.id}/survey_results/student"
+          end
+
+          it 'can only view the recommendations not the resources', js: true do
+            expect(page).to have_content 'Your students are finished'
+            find("#expand-section-#{section_number}-question-scores").click
+            el = find("#expand-#{answer.question.id}")
+            page.scroll_to(el, :center)
+            el.click
+            expect(page).to have_content recommendation_1.title
+            expect(page).not_to have_content resource_title
+          end
+        end
+      end
     end
 
     context 'if something goes wrong when closing the assessment' do
@@ -132,132 +188,72 @@ RSpec.describe 'Viewing student results', type: :feature do
       end
     end
 
-    context 'with a recommendations for a question', js: true do
-      let(:section_number) { answer.question.section.number }
-      let!(:recommendation_1) { create :recommendation, question: answer.question, position: 1 }
-      let!(:recommendation_2) { create :recommendation, question: answer.question, position: 2 }
-      let!(:recommendation_3) { create :recommendation, question: answer.question, position: 3 }
-      let!(:recommendation_4) { create :recommendation, question: answer.question, position: 4 }
+    context 'for a child question', js: true do
+      context 'with no answers' do
+        # Make a new question but don't answer it.
+        let!(:question) do
+          create :question, :likert, section: answer.question.section, parent_question: answer.question
+        end
+        let(:section_number) { question.section.number }
 
-      before do
-        close_student_survey!
-      end
-
-      context 'for a question without resources' do
-        before do
+        it 'does not show the question', js: true do
+          close_student_survey!
           visit "/assessments/#{assessment.id}/survey_results/student"
-          expect(page).to have_content 'Your students are finished'
           find("#expand-section-#{section_number}-question-scores").click
-          el = find("#expand-#{answer.question.id}")
-          page.scroll_to(el, :center)
-          el.click
-        end
-
-        it 'can view the recommended for a question', js: true do
-          expect(page).to have_content recommendation_1.title
-          expect(page).to have_content recommendation_1.body.to_plain_text
-        end
-
-        it 'only displays the top three recommendations', js: true do
-          expect(page).to have_content recommendation_1.title
-          expect(page).to have_content recommendation_2.title
-          expect(page).to have_content recommendation_3.title
-          expect(page).not_to have_content recommendation_4.title
-        end
-
-        it 'displays the recommendations in postion order', js: true do
-          expect(page) =~ /#{recommendation_1.title}.*#{recommendation_2.title}.*#{recommendation_4.title}/
+          # Wait for it to load
+          expect(page).to have_text answer.question.title
+          expect(page).to_not have_text question.title
         end
       end
 
-      context 'for a question with resources' do
-        # These live in our test Dato project.
-        let(:resource_title) { 'TEST Dashboard - Education resource' }
-        let(:resource_id) { '6402214' }
+      context 'with some answers' do
+        let!(:original_minimum_granularity) { Rails.configuration.minimum_granularity }
+        let(:section_number) { answer.question.section.number }
 
         before do
-          answer.question.update(resource_one: resource_id)
-          visit "/assessments/#{assessment.id}/survey_results/student"
+          # Make a new answer for a new question
+          @answer = create :answer, :student_likert
+          @answer.submission.update!(assessment: assessment, submitted_at: Time.now)
+          # Mark that question as a child of another question that already exists
+          @answer.question.update!(
+            parent_question: answer.question,
+            section: answer.question.section
+          )
+          Rails.configuration.minimum_granularity = 1
         end
 
-        it 'can only view the recommendations not the resources', js: true do
-          expect(page).to have_content 'Your students are finished'
-          find("#expand-section-#{section_number}-question-scores").click
-          el = find("#expand-#{answer.question.id}")
-          page.scroll_to(el, :center)
-          el.click
-          expect(page).to have_content recommendation_1.title
-          expect(page).not_to have_content resource_title
+        after do
+          Rails.configuration.minimum_granularity = original_minimum_granularity
+        end
+
+        context 'if there are not enough answers' do
+          it 'does not show the question' do
+            close_student_survey!
+            visit "/assessments/#{assessment.id}/survey_results/student"
+            find("#expand-section-#{section_number}-question-scores").click
+            # Wait for it to load
+            expect(page).to have_text answer.question.title
+            expect(page).to_not have_text @answer.question.title
+          end
+        end
+
+        context 'if there are enough answers' do
+          before do
+            @answer2 = create :answer, :student_likert, question: @answer.question
+            @answer2.submission.update!(assessment: assessment, submitted_at: Time.now)
+          end
+
+          it 'does show the question' do
+            close_student_survey!
+            visit "/assessments/#{assessment.id}/survey_results/student"
+            find("#expand-section-#{section_number}-question-scores").click
+            # Wait for it to load
+            expect(page).to have_text answer.question.title
+            expect(page).to have_text @answer.question.title
+          end
         end
       end
     end
-
-  #   context 'for a child question', js: true do
-  #     context 'with no answers' do
-  #       # Make a new question but don't answer it.
-  #       let!(:question) do
-  #         create :question, :likert, section: answer.question.section, parent_question: answer.question
-  #       end
-  #       let(:section_number) { question.section.number }
-
-  #       it 'does not show the question', js: true do
-  #         close_assessment!
-  #         visit "/assessments/#{assessment.id}/survey_results/student"
-  #         find("#expand-section-#{section_number}-question-scores").click
-  #         # Wait for it to load
-  #         expect(page).to have_text answer.question.title
-  #         expect(page).to_not have_text question.title
-  #       end
-  #     end
-
-  #     context 'with some answers' do
-  #       let!(:original_minimum_granularity) { Rails.configuration.minimum_granularity }
-  #       let(:section_number) { answer.question.section.number }
-
-  #       before do
-  #         # Make a new answer for a new question
-  #         @answer = create :answer, :likert
-  #         @answer.submission.update!(assessment: assessment, submitted_at: Time.now)
-  #         # Mark that question as a child of another question that already exists
-  #         @answer.question.update!(
-  #           parent_question: answer.question,
-  #           section: answer.question.section
-  #         )
-  #         Rails.configuration.minimum_granularity = 1
-  #       end
-
-  #       after do
-  #         Rails.configuration.minimum_granularity = original_minimum_granularity
-  #       end
-
-  #       context 'if there are not enough answers' do
-  #         it 'does not show the question' do
-  #           close_assessment!
-  #           visit "/assessments/#{assessment.id}/survey_results/student"
-  #           find("#expand-section-#{section_number}-question-scores").click
-  #           # Wait for it to load
-  #           expect(page).to have_text answer.question.title
-  #           expect(page).to_not have_text @answer.question.title
-  #         end
-  #       end
-
-  #       context 'if there are enough answers' do
-  #         before do
-  #           @answer2 = create :answer, :likert, question: @answer.question
-  #           @answer2.submission.update!(assessment: assessment, submitted_at: Time.now)
-  #         end
-
-  #         it 'does show the question' do
-  #           close_assessment!
-  #           visit "/assessments/#{assessment.id}/survey_results/student"
-  #           find("#expand-section-#{section_number}-question-scores").click
-  #           # Wait for it to load
-  #           expect(page).to have_text answer.question.title
-  #           expect(page).to have_text @answer.question.title
-  #         end
-  #       end
-  #     end
-  #   end
 
   #   context 'for an important question' do
   #     before do
