@@ -84,7 +84,7 @@ class Assessments::SurveyResultsController < ApplicationController
 
   # Redirect the user if the participants of have not responded.
   def redirect_if_no_responses_to_surveys
-    if @surveys.none?
+    if @surveys.submitted.none?
       flash[:alert] = 'You cannot view the survey results, there are no responses yet.'
       redirect_to root_path and return true
     end
