@@ -156,7 +156,7 @@ class DemographicsData
 
     # These demographic groups ignore the label - 'none'.
     ignore_none_label_for_these_keys = ['sex', 'gender', 'sexuality']
-    ignore_none_label_for_these_keys << 'identifies_disability_as' if @aggregated_answers_scope == :student
+
     return true if row.label_keys.any? { |key| ignore_none_label_for_these_keys.include?(key) && row.get_label(key) == 'none' }
 
     false
