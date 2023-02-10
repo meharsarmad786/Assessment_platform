@@ -23,6 +23,8 @@ class Submission < ApplicationRecord
       Section.representative.where(survey: assessment.representative_survey)
     when 'StaffSurvey'
       Section.employee.where(survey: assessment.employee_survey)
+    when 'StudentSurvey'
+      Section.student.where(survey: assessment.student_survey)
     end
     # Order them by number
     sections.order(number: :asc).find_each do |section|
