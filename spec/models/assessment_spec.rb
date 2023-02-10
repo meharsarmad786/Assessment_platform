@@ -5,6 +5,9 @@ RSpec.describe Assessment, type: :model do
   let(:organisation_with_student_surveys) { create :organisation, student_surveys_enabled_at: Time.current }
   let(:employee_assessment_processed) { create :assessment, :employee_assessment_processed, organisation: organisation_with_student_surveys }
 
+  let(:survey) { create :survey, :student }
+  let!(:active_student_survey) { ActiveSurvey.create(survey: survey, respondent_type: :student) }
+
   it 'is valid' do
     expect(assessment).to be_valid
   end

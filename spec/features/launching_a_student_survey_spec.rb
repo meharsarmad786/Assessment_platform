@@ -1,6 +1,9 @@
 require 'rails_helper'
 
 RSpec.describe 'Launching the student survey', js: true, type: :feature do
+  let(:survey) { create :survey, :student }
+  let!(:active_student_survey) { ActiveSurvey.create(survey: survey, respondent_type: :student) }
+
   context 'MAT with student surveys enabled' do
     let!(:organisation) { create :organisation, :multi_academy_trust, :with_student_surveys_enabled }
 

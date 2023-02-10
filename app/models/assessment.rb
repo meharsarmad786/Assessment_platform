@@ -68,7 +68,11 @@ class Assessment < ApplicationRecord
   # Returns false if failing initial conditions, or otherwise returns outcome of the record update.
   def launch_student_survey!
     if student_surveys_launchable?
-      update(student_survey_launched_at: Time.current)
+      student_survey = ActiveSurvey.find_by(respondent_type: :student).survey
+      update(
+        student_survey_launched_at: Time.current,
+        student_survey: student_survey
+      )
     else
       errors.add(
         :student_survey_launched_at,
