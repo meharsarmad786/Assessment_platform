@@ -63,7 +63,7 @@ module Development
           # Make sure there isn't (weirdly) a submission already
           if participant.has_submitted_for?(@assessment)
             # Can students get here? if so, they don't have an email...
-            raise "#{participant.email} already has a submission for the organisation's assessment"
+            raise "#{participant_ref(participant)} already has a submission for the organisation's assessment"
           end
 
           # Make their assessment and submission (this task doesn't support
@@ -243,6 +243,11 @@ module Development
       return unless rand(200).zero?
 
       answer.comment = comments.sample
+    end
+
+    # Students don't have emails, so we can identify them with their IDs
+    def participant_ref(participant)
+      participant.respond_to? :email ? participant.email : participant.id
     end
   end
 end
