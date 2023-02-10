@@ -17,6 +17,7 @@
           %td.p-1= survey.name
           %td.p-1= "School " + survey.respondent_type
           %td.p-1
+            -# TODO: include student survey questions here or remove demographics version whatsoever
             - if survey.employee?
               = survey.demographics_version
           %td.p-1= survey.draft ? "Draft" : ""

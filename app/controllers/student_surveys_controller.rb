@@ -1,7 +1,8 @@
 # Responsible for handling the Student Surveys.
 class StudentSurveysController < ApplicationController
   before_action :find_organisation, :find_assessment, :ensure_student_survey_launched!,
-    :find_location, only: [:new]
+    :find_location, only: [:new, :create]
+  before_action :find_first_section, only: [:create]
 
   # Landing page for students that have just clicked the url shared
   # with them by their teacher - generated on the owner/champion's dashboard
@@ -10,10 +11,24 @@ class StudentSurveysController < ApplicationController
   # GET organisation_student_surveys_start_url
   def new; end
 
-  # TODO: when the student clicks 'Let's go! we need to create the student,
-  # student survey & submission (with location if present).
-  # See staff_surveys_controller #create for similar logic.
-  def create; end
+  # Creates a student, student survey & submission (with location if present).
+  # Redirects to a section that belongs to a student survey
+  # from the organisation's assessment (nested in a newly created StudentSurvey)
+  def create
+    student = Student.create!(organisation: @organisation)
+
+    student_survey = student.student_surveys.create!
+
+    Submission.create! do |s|
+      s.result = student_survey
+      s.location = @location
+      s.assessment = @assessment
+    end
+
+    redirect_to student_survey_section_path(student_survey, @section.number)
+  end
+
+  def edit; end
 
   private
 
@@ -33,5 +48,16 @@ class StudentSurveysController < ApplicationController
 
   def find_location
     @location = @assessment.locations.find_by(id: params[:location_id])
+  end
+
+  def find_first_section
+    # Find the earliest section
+    @section = Section.student.where(survey: @assessment.student_survey)
+      .order(number: :asc)
+      .first
+
+    unless @section
+      redirect_to root_url, alert: 'Sorry, you cannot complete an assessment at this time'
+    end
   end
 end

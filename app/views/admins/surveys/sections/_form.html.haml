@@ -12,6 +12,7 @@
     = f.label :lead, 'Heading for respondents', class: 'form-label'
     = f.text_field :lead, required: true, class: "form-field"
 
+  -# TODO: include student survey questions here?
   - if f.object.survey.employee?
     .field
       =f.label :duration, 'Section duration in minutes', class: 'form-label'
