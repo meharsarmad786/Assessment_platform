@@ -51,6 +51,7 @@ class Question < ApplicationRecord
     errors.add(:tick, 'can not be important')
   end
 
+  # TODO: include student survey questions
   def can_be_mapped?
     likert? && survey.employee?
   end

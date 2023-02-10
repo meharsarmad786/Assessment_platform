@@ -69,3 +69,11 @@ def complete_assessment(org, assessment, rep_answer, empl_answers)
   visit '/'
   close_assessment!
 end
+
+# Completes a section of a student survey, for feature tests.
+# *Only applicable to likert questions.
+def complete_student_survey_section(section)
+  section.questions.pluck(:id).each do |question_id|
+    page.choose("answers_#{question_id}_value_agree")
+  end
+end
