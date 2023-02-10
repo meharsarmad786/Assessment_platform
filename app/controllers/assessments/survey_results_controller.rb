@@ -5,7 +5,7 @@ class Assessments::SurveyResultsController < ApplicationController
   around_action :silence_logs
 
   before_action :authenticate_user!, :find_organisation!, :find_assessment!, :find_survey_type!,
-    :ensure_assessment_is_paid!, :find_surveys!, :find_survey!, :find_sections!
+    :find_survey_result!, :ensure_assessment_is_paid!, :find_surveys!, :find_survey!, :find_sections!
   before_action :find_completed_assessments!, only: :index
 
   after_action :track_view_results, only: :index
@@ -42,13 +42,17 @@ class Assessments::SurveyResultsController < ApplicationController
     @assessment = @organisation.assessments.find(params[:assessment_id])
   end
 
-  # allow list
   def find_survey_type!
-    @survey_type = if params[:survey_type] == 'staff'
-      :staff
-    elsif params[:survey_type] == 'student'
-      :student
+    if SurveyResult.valid_types.include?(params[:survey_type])
+      # to_sym to align with enums and AggAns scopes
+      @survey_type = params[:survey_type].to_sym
+    else
+      redirect_to root_path, alert: 'Invalid survey type'
     end
+  end
+
+  def find_survey_result!
+    @survey_result = SurveyResult.new(@survey_type)
   end
 
   def find_surveys!

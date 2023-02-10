@@ -6,7 +6,7 @@ module Assessments
       # assessments they're looking at, handles any custom comparison filtering
       # etc.
       class BaseController < ApplicationController
-        before_action :find_survey_type!
+        before_action :find_survey_type!, :find_survey_result!
         before_action :authenticate_user!, :find_organisation!, :find_completed_assessments!, :load_comparison_sets, :ensure_assessment_is_paid!, :set_comparison!
 
         private
@@ -66,13 +66,17 @@ module Assessments
           @comparison = true
         end
 
-        # allow list
         def find_survey_type!
-          @survey_type = if params[:survey_type] == 'staff'
-            :staff
-          elsif params[:survey_type] == 'student'
-            :student
+          if SurveyResult.valid_types.include?(params[:survey_type])
+            # to_sym to align with enums and AggAns scopes
+            @survey_type = params[:survey_type].to_sym
+          else
+            redirect_to root_path, alert: 'Invalid survey type'
           end
+        end
+
+        def find_survey_result!
+          @survey_result = SurveyResult.new(@survey_type)
         end
       end
     end
