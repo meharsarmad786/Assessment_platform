@@ -68,7 +68,7 @@ namespace :setup do
     end
   end
 
-  desc 'Automatically complete a bunch of employee surveys'
+  desc 'Automatically complete a bunch of staff surveys'
   task complete_employee_surveys: :environment do
     abort 'Pass COUNT, the number of surveys you want me to complete automatically' unless ENV['COUNT']&.match(/^\d+$/)
     abort "Tell me which LOCATION (this rake task doesn't support accounts with no locations)" unless ENV['LOCATION'].present?

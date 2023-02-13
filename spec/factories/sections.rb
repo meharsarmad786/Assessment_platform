@@ -14,6 +14,10 @@ FactoryBot.define do
       association(:survey, :employee)
     end
 
+    trait :student do
+      association(:survey, :student)
+    end
+
     trait :tick do
       after :create do |section, _evaluator|
         create_list(:question, 5, :tick, section: section)

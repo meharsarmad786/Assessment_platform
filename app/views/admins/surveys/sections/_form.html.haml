@@ -1,6 +1,6 @@
 - if f.object.errors.any?
   %p.text-red.text-xl There was an issue saving the section
-  %ul 
+  %ul
     - f.object.errors.each do |e|
       %li.text-red= e.full_message
 
@@ -9,7 +9,7 @@
     = f.label :title, class: 'form-label'
     = f.text_field :title, required: true, class: 'form-field'
   .field
-    = f.label :lead, 'Heading for employees', class: 'form-label'
+    = f.label :lead, 'Heading for respondents', class: 'form-label'
     = f.text_field :lead, required: true, class: "form-field"
 
   - if f.object.survey.employee?

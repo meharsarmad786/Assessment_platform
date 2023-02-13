@@ -1,9 +1,9 @@
 class Admins::SurveysController < Admins::BaseController
+  before_action :set_survey, only: [:show, :edit, :update]
   before_action :validate_survey!, only: :update
 
   # GET admin/surveys or admin/surveys.json
   def index
-    # ToDo show which ones are the ActiveSurveys - branch not merged yet
     @surveys = Survey.all.order(created_at: :desc)
   end
 
@@ -12,7 +12,15 @@ class Admins::SurveysController < Admins::BaseController
   end
 
   def create
-    @survey = Survey.new(survey_params)
+    # We used to support v1 and v2 demographics for the 'employee' respondent_type.
+    # Now all staff surveys are created with v2 demographics.
+    # Default the demographic version to v2 for employees
+    # Other respondent types don't need a demographics_version.
+    #
+    # TODO: remove the demographics_version column when it's safe to do & if it's always going to be v2
+    demographics_version = survey_params[:respondent_type] == 'employee' ? 'v2' : nil
+
+    @survey = Survey.new(survey_params.merge(demographics_version: demographics_version))
 
     if @survey.save
       flash[:notice] = 'Survey was successfully created.'
@@ -24,12 +32,9 @@ class Admins::SurveysController < Admins::BaseController
   end
 
   def edit
-    @survey = Survey.find(params[:id])
   end
 
   def update
-    @survey = Survey.find(params[:id])
-
     @survey.draft = false if params[:commit] == 'Publish'
 
     if @survey.update(survey_params)
@@ -43,7 +48,6 @@ class Admins::SurveysController < Admins::BaseController
   end
 
   def show
-    @survey = Survey.find(params[:id])
     @sections = @survey
       .sections
       .includes(questions: :child_questions)
@@ -53,15 +57,16 @@ class Admins::SurveysController < Admins::BaseController
   private
 
   def survey_params
-    params.require(:survey).permit(:name, :respondent_type, :demographics_version)
+    params.require(:survey).permit(:name, :respondent_type)
+  end
+
+  def set_survey
+    @survey ||= Survey.find(params[:id])
   end
 
   def validate_survey!
-    @survey = Survey.find(params[:id])
-
-    if params[:commit] == 'Publish' && @survey.sections.none? # TODO this will need changing to be questions
-      redirect_to edit_admins_survey_path(@survey), flash: {alert: "Please add sections and questions to the survey before it is published."}
-      return
+    if params[:commit] == 'Publish' && @survey.sections.none? # TODO: this will need changing to be questions
+      redirect_to edit_admins_survey_path(@survey), flash: { alert: 'Please add sections and questions to the survey before it is published.' }
     end
   end
 end
