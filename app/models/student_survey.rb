@@ -12,7 +12,7 @@ class StudentSurvey < Result
   }, _prefix: true
   demographic_enum identifies_disability_as: {
     physical: 0, invisible: 1, chronic: 2, neurodivergence: 3, learning: 4,
-    mental_health: 5, other: 6, prefer_not_to_say: 7
+    mental_health: 5, other: 6, prefer_not_to_say: 7, none: 8
   }, _prefix: true
   demographic_enum religion: {
     none: 0, muslim: 1, hindu: 2, buddhist: 3, christian: 4, jewish: 5,
