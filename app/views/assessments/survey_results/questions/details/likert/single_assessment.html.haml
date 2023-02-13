@@ -6,7 +6,7 @@
         active_assessment_year_value: @assessment.created_at.year,
         assessment_value: @assessment.id,
         comparison_value: 'single',
-        url_value: assessment_question_filter_demographics_url(@assessment, 'staff', @question, filterable_params)
+        url_value: assessment_question_filter_demographics_url(@assessment, @survey_type, @question, filterable_params)
       }
     }
   }

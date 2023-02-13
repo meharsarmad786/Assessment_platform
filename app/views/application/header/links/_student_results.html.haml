@@ -1,6 +1,6 @@
 -# Organisation has not enabled student surveys
 -# This link is only for organisation owners
-- if !current_user.organisation.student_surveys_enabled_at && current_user.type == :owner
+- if !current_user.organisation.student_surveys_enabled? && current_user.type == :owner
   .lg:hidden
     = link_to student_survey_request_organisation_path(current_user.organisation), method: :post, class: 'text-[22px] text-grey-3 tracking-tighter test-student-surveys', data: { confirm: "Would you like someone to contact you to get access to the student assessment module?" } do
       = inline_svg_tag("icons/lock-chameleon.svg", class: "h-4 w-4 inline")
@@ -17,24 +17,24 @@
           New! Click to find out more
 
   -# Organisation has enabled student surveys
-  -# Organisation has finished employee assessments
+  -# Student survey has been processed
   -# Link enabled and can be active in navigation
-  -# TODO: Add link path when we have Student Results page
-- elsif current_user.organisation.current_assessment&.current_state == 'employee_assessment_processed'
+- elsif current_user.organisation.current_assessment&.student_surveys_processed?
   .lg:hidden
-    = render 'application/header/links/mobile', text: 'Student Results', path: "#"
+    = render 'application/header/links/mobile', text: 'Student Results', path: assessment_survey_results_url(current_user.organisation.current_assessment, :student)
 
   .hidden.lg:flex
-    = render 'application/header/links/header', text: 'Student Results', path: "#", args: nil
+    = render 'application/header/links/header', text: 'Student Results', path: assessment_survey_results_url(current_user.organisation.current_assessment, :student), args: nil
 
   -# Organisation has enabled their student surveys
   -# Organisation has not finished their employee assessments
   -# Link displayed in grey and disabled
   -# (link_to_if helper can disable a link instead given the condition does not pass)
-  -# TODO: Add link path when we have Student Results page
 - else
+  -# mobile
   .lg:hidden.py-5.block.text-grey-2.tracking-tighter{ class: 'text-[22px]'}
     = link_to_if false, 'Student Results'
 
-  .hidden.lg:flex.items-center.border-t-4.text-grey-2{class: current_page?('#') ? "border-black" : 'border-transparent'}
+  -# desktop
+  .hidden.lg:flex.items-center.border-t-4.text-grey-2{class: current_user.organisation.current_assessment && current_page?(assessment_survey_results_url(current_user.organisation.current_assessment, :student)) ? "border-black" : 'border-transparent'}
     = link_to_if false, 'Student Results'

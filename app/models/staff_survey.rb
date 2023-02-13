@@ -74,6 +74,16 @@ class StaffSurvey < Result
 
   belongs_to :employee
 
+  EXCLUDED_DEMOGRAPHICS = [
+    [:gender, :prefer_not_to_say],
+    [:sex, :prefer_not_to_say],
+    [:sexuality, :prefer_not_to_say],
+    [:religion, :prefer_not_to_say],
+    [:parental_status, :prefer_not_to_say],
+    [:disability, :prefer_not_to_say],
+    [:ethnic_group, :prefer_not_to_say]
+  ].freeze
+
   # Returns which country this submission is for. It'll either be the lsubmission's location or the whole assessment location.
   def country
     if submission.location.present?
@@ -181,6 +191,15 @@ class StaffSurvey < Result
 
     def optional_v2_demographics
       %w(disability_declared identifies_disability_as pregnancy single_parent)
+    end
+
+    # Snippet of SQL that refers to the demographics we don't want to group
+    # up e.g. 'prefer not to say'.
+    def excluded_demographics_sql(table)
+      conditions = EXCLUDED_DEMOGRAPHICS.map do |enum, value|
+        "(#{table}.#{enum} IS NULL OR #{table}.#{enum} != #{send(enum.to_s.pluralize)[value]})"
+      end
+      "(#{conditions.join(" AND ")})"
     end
   end
 end

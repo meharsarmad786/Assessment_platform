@@ -4,7 +4,7 @@ module Assessments
       include HasFilterableParams
 
       before_action :authenticate_user!, :find_organisation!, :load_assessment!,
-        :ensure_assessment_is_paid!
+        :ensure_assessment_is_paid!, :find_survey_type!
 
       private
 
@@ -48,6 +48,15 @@ module Assessments
                           'or a representative of the organisation in order to '\
                           'view assessment results'
           redirect_to root_path
+        end
+      end
+
+      # allow list
+      def find_survey_type!
+        @survey_type = if params[:survey_type] == 'staff'
+          :staff
+        elsif params[:survey_type] == 'student'
+          :student
         end
       end
     end

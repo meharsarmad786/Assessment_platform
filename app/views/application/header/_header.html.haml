@@ -12,7 +12,7 @@
       - if @show_self_assessment_results_link
         = render 'application/header/links/header', text: 'Self Assessment Results', path: assessment_self_assessment_results_path(current_user.organisation.most_recent_self_assessment), args: nil
 
-      - if current_user
+      - if current_user.present?
         = render 'application/header/links/student_results'
 
       - if @show_action_plan_link

@@ -61,6 +61,19 @@ class Assessment < ApplicationRecord
     )
   end
 
+  # Public: Resets a student survey for you to test things.
+  #
+  # Returns nothing.
+  def reset_student_survey!
+    raise 'Not intended for production' unless Rails.env.development?
+
+    update!(student_survey_launched_at: Time.current, student_survey_closed_at: nil, student_survey_processed_at: nil)
+    student_surveys.destroy_all
+    aggregated_answers.student.destroy_all
+
+    nil
+  end
+
   # Public: Launch the student survey.
   #
   # Only launches if launchable (see related method).

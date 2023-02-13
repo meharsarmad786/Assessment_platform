@@ -6,7 +6,7 @@ module Assessments
         def show
           # Redirect the user if their employees have not responded.
           unless @comparisons.all?(&:responded?)
-            flash[:alert] = 'You cannot view the survey results. No staff have responded yet.'
+            flash[:alert] = 'You cannot view the survey results, there are no responses yet.'
             redirect_to root_path
             return
           end

@@ -46,6 +46,8 @@ class DashboardController < ApplicationController
         # We only need to show the student survey widget if the organisation has purchased them
         # and only once staff surveys are completed (:employee_assessment_processed)
         load_student_surveys! if @organisation.student_surveys_enabled?
+        # Load the necessary data for student results if the survey has been launched
+        load_student_survey_sections! if @organisation.student_surveys_enabled? && @assessment.student_surveys_launched?
 
         render 'dashboard/representatives/employee_assessment_processed'
         return
@@ -194,6 +196,8 @@ class DashboardController < ApplicationController
     # We only need to show the student survey widget if the organisation has purchased them
     # and only once staff surveys are completed (:employee_assessment_processed)
     load_student_surveys! if @organisation.student_surveys_enabled?
+    # Load the necessary data for student results if the survey has been launched
+    load_student_survey_sections! if @organisation.student_surveys_enabled? && @assessment.student_surveys_launched?
 
     render 'dashboard/owners/employee_assessment_processed'
   end
@@ -223,6 +227,23 @@ class DashboardController < ApplicationController
       most_recent_survey = Survey.employee
         .order(created_at: :desc).first
       @employee_assessments_sections = if most_recent_survey
+        most_recent_survey.sections.order(number: :asc)
+      else
+        Section.none
+      end
+    end
+  end
+
+  def load_student_survey_sections!
+    # scope sections to the assessment survey
+    if @assessment.present?
+      @student_survey_sections = Section.student.joins(:survey)
+        .where(survey: { id: @assessment.student_survey })
+        .order(number: :asc)
+    else
+      most_recent_survey = Survey.student
+        .order(created_at: :desc).first
+      @student_survey_sections = if most_recent_survey
         most_recent_survey.sections.order(number: :asc)
       else
         Section.none

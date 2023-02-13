@@ -10,9 +10,6 @@ class StudentSurvey < Result
     other_arab: 0, asian_or_asian_british: 1, black_african_caribbean_or_black_british: 2,
     indigenous: 3, mixed_other: 4, white_any: 5, other_other: 6, prefer_not_to_say: 7
   }, _prefix: true
-  demographic_enum disability: {
-    yes: 0, no: 1, prefer_not_to_say: 2, additional_needs: 3, both: 4
-  }, _prefix: true
   demographic_enum identifies_disability_as: {
     physical: 0, invisible: 1, chronic: 2, neurodivergence: 3, learning: 4,
     mental_health: 5, other: 6, prefer_not_to_say: 7
@@ -37,7 +34,25 @@ class StudentSurvey < Result
 
   demographics_unfilterable! :identifies_disability_as
 
+  EXCLUDED_DEMOGRAPHICS = [
+    [:sex, :prefer_not_to_say],
+    [:ethnic_group, :prefer_not_to_say],
+    [:religion, :prefer_not_to_say],
+    [:age_group, :prefer_not_to_say],
+    [:parental_status, :prefer_not_to_say],
+    [:socio_economic_status, :prefer_not_to_say]
+  ].freeze
+
   def survey_type
     :student
+  end
+
+  # Snippet of SQL that refers to the demographics we don't want to group
+  # up e.g. 'prefer not to say'.
+  def self.excluded_demographics_sql(table)
+    conditions = EXCLUDED_DEMOGRAPHICS.map do |enum, value|
+      "(#{table}.#{enum} IS NULL OR #{table}.#{enum} != #{send(enum.to_s.pluralize)[value]})"
+    end
+    "(#{conditions.join(" AND ")})"
   end
 end

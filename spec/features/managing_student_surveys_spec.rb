@@ -64,7 +64,36 @@ RSpec.describe 'Managing student surveys', type: :feature, js: true do
         assessment.transition_to! :employee_assessment_processed
       end
 
-      it 'Student Results link is enabled' do
+      it 'Student Results link is visible but disabled' do
+        # We have two navbars: one for desktop and another for mobile (a burger menu).
+        # Here we're just making sure that we see a desktop layout.
+        resize_to 1920, 1200 do
+          visit '/'
+          disabled_link = find('div', text: 'Student Results', class: 'text-grey-2', visible: true)
+
+          expect(disabled_link).to be_present
+        end
+      end
+    end
+
+    context 'when Student Surveys are enabled and Student Survey is processed' do
+      let!(:assessment) { create :assessment, :employee_assessment_processed }
+      let!(:student_survey) { create :survey, :student }
+      let!(:submission) { create :submission, :student, :submitted, assessment: assessment }
+
+      before do
+        assessment.organisation.enable_student_surveys!
+        assessment.launch_student_survey!
+        visit '/'
+
+        Sidekiq::Testing.inline! do
+          page.click_link('Close Survey')
+          # Wait for page to transition whilst still running Sidekiq inline.
+          expect(page).not_to have_content "Once your students have completed and submitted their assessments, hit 'Close Survey' to view the full results."
+        end
+      end
+
+      it 'Student Results link is visible and enabled' do
         # We have two navbars: one for desktop and another for mobile (a burger menu).
         # Here we're just making sure that we see a desktop layout.
         resize_to 1920, 1200 do

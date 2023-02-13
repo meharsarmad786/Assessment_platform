@@ -33,17 +33,17 @@ module DropdownHelper
 
   # Takes an assessment, and returns the appropriate styles for that option
   # in the dropdown.
-  def year_styles(assessment)
+  def year_styles(assessment, survey_type)
     highlight_year = @assessment.id == assessment.id &&
-        !current_page?(comparison_assessment_survey_results_path(survey_type: 'staff'))
+        !current_page?(comparison_assessment_survey_results_path(survey_type: survey_type))
 
     dropdown_option_styles(highlight_year)
   end
 
   # Returns the appropriate styles for the year-on-year option
   # in the dropdown.
-  def comparison_styles
-    highlight_year_on_year = current_page?(comparison_assessment_survey_results_path(survey_type: 'staff'))
+  def comparison_styles(survey_type)
+    highlight_year_on_year = current_page?(comparison_assessment_survey_results_path(survey_type: survey_type))
 
     dropdown_option_styles(highlight_year_on_year)
   end
@@ -64,8 +64,8 @@ module DropdownHelper
   end
 
   # Returns the correct copy for button that opens the dropdown.
-  def assessment_dropdown_copy
-    if current_page?(comparison_assessment_survey_results_path(survey_type: 'staff'))
+  def assessment_dropdown_copy(survey_type)
+    if current_page?(comparison_assessment_survey_results_path(survey_type: survey_type))
       'Year-on-year'
     else
       @assessment.created_at.year
@@ -81,6 +81,10 @@ module DropdownHelper
   # Returns a bool.
   def render_year_on_year?(completed_assessments)
     completed_assessments.count > 1
+  end
+
+  def supports_groups?(survey_type:)
+    survey_type == :staff
   end
 
   private

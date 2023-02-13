@@ -96,7 +96,7 @@ en:
         important_tooltip: This question had a least one demographic with a significant negative response.
         achievement_tooltip: For this question, all demographic groups had 100% positive responses.
       demographics_breakdown:
-        labels:
+        staff:
           sex:
             man: Men
             woman: Women
@@ -153,7 +153,7 @@ en:
             mixed_white_and_black_caribbean: Mixed White and Black Carribean
             mixed_white_and_black_african: Mixed White and Black African
             mixed_white_and_asian: Mixed White and Asian
-            mixed_other: Mixed ethnicity
+            mixed_other: Mixed or multiple ethnic groups
             asian_indian: Asian Indian
             asian_pakistani: Asian Pakistani
             asian_bangladeshi: Asian Bangladeshi
@@ -185,6 +185,61 @@ en:
             never_lower: Not low SES
             currently_lower: Current low SES
             previously_lower: Previously low SES
+        student:
+          sex:
+            intersex: Intersex
+            girl: Girl
+            boy: Boy
+            not_listed: Something other than above
+            none: Neither a boy or a girl
+          ethnic_group:
+            other_arab: Arab
+            asian_or_asian_british: Asian
+            black_african_caribbean_or_black_british: Black
+            indigenous: Indigenous
+            mixed_other: Mixed or multiple ethnic groups
+            white_any: White
+            other_other: I identify as a race or ethnicity that is not listed here
+            marginalised: Religiously marginalised groups
+          identifies_disability_as:
+            physical: Physical Disability
+            invisible: Invisible Disability
+            chronic: Chronic illness/pain
+            neurodivergence: Neurodivergence
+            learning: Additional learning Needs
+            mental_health: Well-being and mental health needs
+            other: Something else
+            none: No disability/additional needs
+          religion:
+            none: No religion
+            muslim: Muslim
+            hindu: Hindu
+            buddhist: Buddhist
+            christian: Christian
+            jewish: Jewish
+            other: Other religion
+            sikh: Sikh
+            marginalised: Religiously marginalised groups
+          age_group:
+            group_a: Early Years
+            group_b: KS1
+            group_c: KS2
+            group_d: KS3
+            group_e: KS4
+            group_f: KS5
+            group_g: 18+
+          parental_status:
+            carer: Carer
+            none: Not parent nor guardian nor carer
+            parent_or_guardian: Parent / guardian
+            parents_and_carers: Parents, guardians and carers
+          single_parent:
+            'yes': One adult
+            'no': Multiple adults
+          socio_economic_status:
+            never_lower: Not lower SES
+            currently_lower: Current low SES
+            previously_lower: Previously low SES
 
   dashboard:
     champions:
@@ -201,7 +256,7 @@ en:
         one: Champion is still yet to start the assessment
         other: Champions are still yet to start the assessment
 
-  employee_assessment:
+  survey_results:
     belief_in_equal_opportunities:
       'no': 'No'
       prefer_not_to_say: I'd prefer not to say

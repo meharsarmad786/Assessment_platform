@@ -4,6 +4,7 @@ module Assessments
     class QuestionsController < BaseController
       include HasFilterableParams
 
+      before_action :find_survey!
       before_action :load_question, :load_aggregated_answers, only: [:show]
 
       def show
@@ -22,8 +23,8 @@ module Assessments
           SQL
           .limit(3)
 
-        @important_questions = ImportantQuestions.new @assessment, StaffSurvey.demographics_filterable
-        @achievement_questions = AchievementQuestions.new @assessment, StaffSurvey.demographics_filterable
+        @important_questions = ImportantQuestions.new(@assessment, filterable_demographics, aggregated_answers_scope: @survey_type)
+        @achievement_questions = AchievementQuestions.new @assessment, filterable_demographics
 
         @resources = Resource.all('Education').for_question(@question)
         set_locations_and_location!
@@ -31,10 +32,10 @@ module Assessments
         @demographics_data = DemographicsData.all(
           @assessment,
           @question,
-          StaffSurvey.all_demographics,
+          all_demographics,
           location: @location,
           department: @department,
-          aggregated_answers_scope: :staff
+          aggregated_answers_scope: @survey_type
         )
         @top_3_bottom_3_enabled = @demographics_data.count >= Rails.configuration.minimum_granularity
 
@@ -58,10 +59,10 @@ module Assessments
         @demographics_data = DemographicsData.all(
           @assessment,
           @question,
-          StaffSurvey.all_demographics,
+          all_demographics,
           location: @location,
           department: @department,
-          aggregated_answers_scope: :staff,
+          aggregated_answers_scope: @survey_type,
           filters: @filters
         )
         @top_3_bottom_3_enabled = @demographics_data.count >= Rails.configuration.minimum_granularity
@@ -80,15 +81,40 @@ module Assessments
 
       private
 
+      def find_survey!
+        @survey = if @survey_type == :staff
+          @assessment.employee_survey
+        elsif @survey_type == :student
+          @assessment.student_survey
+        end
+      end
+
       def load_question
-        @question = @assessment.employee_survey.questions.find params[:id]
+        @question = @survey.questions.find params[:id]
       end
 
       def load_aggregated_answers
-        @aggregated_answers = @assessment.aggregated_answers.staff.where(question: @question)
+        @aggregated_answers = @assessment.aggregated_answers.send(@survey_type)
+          .where(question: @question)
 
         filter_by_location!
         filter_by_department!
+      end
+
+      def filterable_demographics
+        if @survey_type == :staff
+          StaffSurvey.demographics_filterable
+        elsif @survey_type == :student
+          StudentSurvey.demographics_filterable
+        end
+      end
+
+      def all_demographics
+        if @survey_type == :staff
+          StaffSurvey.all_demographics
+        elsif @survey_type == :student
+          StudentSurvey.all_demographics
+        end
       end
     end
   end
