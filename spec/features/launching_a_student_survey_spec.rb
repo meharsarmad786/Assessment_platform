@@ -25,7 +25,7 @@ RSpec.describe 'Launching the student survey', js: true, type: :feature do
         it 'can launch the student survey' do
           click_link 'Launch Survey'
           expect(page).to have_content('You have launched your Student Surveys')
-          expect(page).to have_content("Please contact your school champions to find and share the setting-specific survey URL's from their dashboard.")
+          expect(page).to have_content("Please contact your champions to find and share the setting-specific survey URL's from their dashboard.")
         end
 
         context 'with student surveys launched and student survey submissions' do

@@ -14,7 +14,7 @@
       - if @organisation.mat? && current_user.owner_of?(@organisation)
         .hidden.lg:block
           .text-black.mt-4.text-sm
-            Please contact your school champions to find and share the setting-specific survey URL's from their dashboard.
+            Please contact your champions to find and share the setting-specific survey URL's from their dashboard.
       - else
         -# Multi Academy Trust Champions
         - if @locations.present?
@@ -41,7 +41,7 @@
   - if @organisation.mat? && current_user.owner_of?(@organisation)
     .lg:hidden
       .text-black.mt-4.text-sm
-        Please contact your school champions to find and share the setting-specific survey URL's from their dashboard.
+        Please contact your champions to find and share the setting-specific survey URL's from their dashboard.
   - else
     - if @locations.present?
       - @locations.each do |location|
