@@ -40,8 +40,8 @@ module Development
         raise 'Assessment in the wrong state' unless @assessment.student_surveys_launched?
       end
 
-      raise "Tell me which LOCATION (this rake task doesn't support accounts with no locations)" unless location.present?
-      @location = @assessment.locations.find_by! name: location
+      raise "Tell me which LOCATION (this rake task doesn't support accounts with no locations)" if @organisation.locations.any? && location.blank?
+      @location = @assessment.locations.find_by_name location
       @dry_run = dry_run == true
     end
 

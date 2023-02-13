@@ -20,6 +20,7 @@ FactoryBot.define do
     before(:create) do |assessment, _|
       assessment.representative_survey ||= FactoryBot.create :survey, :representative
       assessment.employee_survey ||= FactoryBot.create :survey, :employee
+      assessment.student_survey ||= FactoryBot.create :survey, :student
     end
 
     trait :with_student_survey do

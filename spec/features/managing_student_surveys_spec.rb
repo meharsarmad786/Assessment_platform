@@ -79,7 +79,6 @@ RSpec.describe 'Managing student surveys', type: :feature, js: true do
     context 'when Student Surveys are enabled and Student Survey is processed' do
       let!(:assessment) { create :assessment, :employee_assessment_processed }
       let!(:student_survey) { create :survey, :student }
-      let!(:student_assessment_survey) { create :assessment_survey, :student, assessment: assessment, survey: student_survey }
       let!(:submission) { create :submission, :student, :submitted, assessment: assessment }
 
       before do

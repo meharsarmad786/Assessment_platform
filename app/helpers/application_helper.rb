@@ -76,16 +76,6 @@ module ApplicationHelper
     is_disabled ? 'text-grey block px-4 py-2 text-sm bg-white w-full' : 'text-purple-700 block px-4 py-2 text-sm hover:bg-purple-100 hover:text-purple-900 bg-white w-full'
   end
 
-  def pluralise_survey_type(survey_type)
-    if survey_type.to_s == 'staff'
-      'staff'
-    elsif survey_type.to_s == 'student'
-      'students'
-    else
-      'respondents'
-    end
-  end
-
   private
 
   # Rails doesn't sanitise HTTP_REFERER header used in `link_to :back` (it only

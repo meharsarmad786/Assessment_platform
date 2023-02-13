@@ -182,5 +182,19 @@ class StaffSurvey < Result
     def optional_v2_demographics
       %w(disability_declared identifies_disability_as pregnancy single_parent)
     end
+
+    # Snippet of SQL that refers to the demographics we don't want to group
+    # up e.g. 'prefer not to say'.
+    def excluded_demographics_sql(table)
+      <<~SQL.squish.freeze
+        ((#{table}.gender IS NULL OR #{table}.gender != 5)
+        AND (#{table}.sex IS NULL OR #{table}.sex != 2)
+        AND (#{table}.sexuality IS NULL OR #{table}.sexuality != 2)
+        AND (#{table}.religion IS NULL OR #{table}.religion != 6)
+        AND (#{table}.parental_status IS NULL OR #{table}.parental_status != 4)
+        AND (#{table}.disability IS NULL OR #{table}.disability != 2)
+        AND (#{table}.ethnic_group IS NULL OR #{table}.ethnic_group != 18))
+      SQL
+    end
   end
 end
