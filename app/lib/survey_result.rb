@@ -28,6 +28,10 @@ class SurveyResult
     klass.all_demographics
   end
 
+  def supports_groups?
+    survey_type == :staff
+  end
+
   private
 
   def klass

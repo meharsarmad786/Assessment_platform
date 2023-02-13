@@ -35,6 +35,12 @@ RSpec.describe 'SurveyResult', type: :unit do
       end
     end
 
+    describe '#supports_groups?' do
+      it 'returns an array of staff survey demographics' do
+        expect(survey_result.supports_groups?).to be(true)
+      end
+    end
+
     context 'with an assessment' do
       let(:assessment) { create :assessment }
 
@@ -68,6 +74,12 @@ RSpec.describe 'SurveyResult', type: :unit do
         all_demographics = survey_result.all_demographics
 
         expect(all_demographics).to eq(StudentSurvey.all_demographics)
+      end
+    end
+
+    describe '#supports_groups?' do
+      it 'returns an array of staff survey demographics' do
+        expect(survey_result.supports_groups?).to be(false)
       end
     end
 
