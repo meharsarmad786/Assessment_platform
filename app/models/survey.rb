@@ -21,4 +21,8 @@ class Survey < ApplicationRecord
     active_survey.respondent_type = respondent_type
     active_survey.save
   end
+
+  def survey_editor
+    SurveyEditor.new(self)
+  end
 end

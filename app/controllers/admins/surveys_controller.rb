@@ -1,6 +1,5 @@
 class Admins::SurveysController < Admins::BaseController
   before_action :set_survey, only: [:show, :edit, :update]
-  before_action :set_survey_editor, only: [:show, :edit]
   before_action :validate_survey!, only: :update
 
   # GET admin/surveys or admin/surveys.json
@@ -63,10 +62,6 @@ class Admins::SurveysController < Admins::BaseController
 
   def set_survey
     @survey ||= Survey.find(params[:id])
-  end
-
-  def set_survey_editor
-    @survey_editor ||= SurveyEditor.new(@survey)
   end
 
   def validate_survey!
