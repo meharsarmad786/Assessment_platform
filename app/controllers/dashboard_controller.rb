@@ -46,7 +46,8 @@ class DashboardController < ApplicationController
         # We only need to show the student survey widget if the organisation has purchased them
         # and only once staff surveys are completed (:employee_assessment_processed)
         load_student_surveys! if @organisation.student_surveys_enabled?
-        load_student_survey_sections! if @organisation.student_surveys_enabled? && @assessment.student_surveys_processed?
+        # Load the necessary data for student results if the survey has been launched
+        load_student_survey_sections! if @organisation.student_surveys_enabled? && @assessment.student_surveys_launched?
 
         render 'dashboard/representatives/employee_assessment_processed'
         return
@@ -195,7 +196,8 @@ class DashboardController < ApplicationController
     # We only need to show the student survey widget if the organisation has purchased them
     # and only once staff surveys are completed (:employee_assessment_processed)
     load_student_surveys! if @organisation.student_surveys_enabled?
-    load_student_survey_sections! if @organisation.student_surveys_enabled? && @assessment.student_surveys_processed?
+    # Load the necessary data for student results if the survey has been launched
+    load_student_survey_sections! if @organisation.student_surveys_enabled? && @assessment.student_surveys_launched?
 
     render 'dashboard/owners/employee_assessment_processed'
   end
