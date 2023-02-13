@@ -252,28 +252,12 @@ class ImportantQuestions
 
   # Snippet of SQL that refers to the demographics we don't want to group
   # up e.g. 'prefer not to say'.
-  # TODO: stop hardcoding these in this file.
   def excluded_demographics(table)
     case @aggregated_answers_scope
     when :staff
-      <<~SQL.squish.freeze
-        ((#{table}.gender IS NULL OR #{table}.gender != 5)
-        AND (#{table}.sex IS NULL OR #{table}.sex != 2)
-        AND (#{table}.sexuality IS NULL OR #{table}.sexuality != 2)
-        AND (#{table}.religion IS NULL OR #{table}.religion != 6)
-        AND (#{table}.parental_status IS NULL OR #{table}.parental_status != 4)
-        AND (#{table}.disability IS NULL OR #{table}.disability != 2)
-        AND (#{table}.ethnic_group IS NULL OR #{table}.ethnic_group != 18))
-      SQL
+      StaffSurvey.excluded_demographics_sql(table)
     when :student
-      <<~SQL.squish.freeze
-        ((#{table}.sex IS NULL OR #{table}.sex != 3)
-        AND (#{table}.ethnic_group IS NULL OR #{table}.ethnic_group != 7)
-        AND (#{table}.religion IS NULL OR #{table}.religion != 6)
-        AND (#{table}.age_group IS NULL OR #{table}.age_group != 6)
-        AND (#{table}.parental_status IS NULL OR #{table}.parental_status != 2)
-        AND (#{table}.socio_economic_status IS NULL OR #{table}.socio_economic_status != 3))
-      SQL
+      StudentSurvey.excluded_demographics_sql(table)
     else
       Rollbar.error('Invalid scope for AggregatedAnswer', @aggregated_answers_scope)
     end
