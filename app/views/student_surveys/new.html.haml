@@ -17,5 +17,4 @@
   %p.mb-4
     Ready to get started?
 
-  -# TODO: Creating new survey might need some params
-  = link_to "Let's go!", student_surveys_path, method: :post, class: 'button green'
+  = link_to "Let's go!", student_surveys_path(location_id: @location, organisation_id: @organisation), method: :post, class: 'button green'
