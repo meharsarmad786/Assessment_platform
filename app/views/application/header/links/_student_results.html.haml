@@ -33,7 +33,7 @@
 - else
   -# mobile
   .lg:hidden.py-5.block.text-grey-2.tracking-tighter{ class: 'text-[22px]'}
-    = link_to_if false, 'Student me'
+    = link_to_if false, 'Student Results'
 
   -# desktop
   .hidden.lg:flex.items-center.border-t-4.text-grey-2{class: current_user.organisation.current_assessment && current_page?(assessment_survey_results_url(current_user.organisation.current_assessment, :student)) ? "border-black" : 'border-transparent'}
