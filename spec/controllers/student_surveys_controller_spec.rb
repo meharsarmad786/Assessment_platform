@@ -45,7 +45,7 @@ RSpec.describe StudentSurveysController do
         expect do
           post :create, params: {
             location_id: location.id,
-            organisation_id: organisation
+            organisation_id: organisation.id
           }
         end.to change { StudentSurvey.count }.by(1)
 
@@ -57,7 +57,7 @@ RSpec.describe StudentSurveysController do
         expect do
           post :create, params: {
             location_id: location.id,
-            organisation_id: organisation
+            organisation_id: organisation.id
           }
         end.to change { Submission.count }.by(1)
 
@@ -76,7 +76,7 @@ RSpec.describe StudentSurveysController do
       it 'works: redirects to a correct Section and Survey' do
         post :create, params: {
           location_id: nil,
-          organisation_id: organisation
+          organisation_id: organisation.id
         }
 
         student_survey = Student.last.student_surveys.last
@@ -88,7 +88,7 @@ RSpec.describe StudentSurveysController do
         expect do
           post :create, params: {
             location_id: nil,
-            organisation_id: organisation
+            organisation_id: organisation.id
           }
         end.to change { Submission.count }.by(1)
 
