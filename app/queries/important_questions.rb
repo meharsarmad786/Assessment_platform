@@ -47,15 +47,19 @@ class ImportantQuestions
 
   private
 
-  def respondent_type_num
-    case @aggregated_answers_scope
-    when :staff
-      0
-    when :student
-      2
+  def respondent_type
+    scope = @aggregated_answers_scope.to_s
+    if scope == 'staff'
+      'employee'
     else
-      Rollbar.error('Invalid scope for AggregatedAnswer', @aggregated_answers_scope)
+      scope
     end
+  end
+
+  def respondent_type_num
+    Survey.respondent_types[respondent_type]
+  rescue StandardError
+    Rollbar.error('Invalid scope for AggregatedAnswer', @aggregated_answers_scope)
   end
 
   # Find all instances of a question where > x% of people responded negatively.
