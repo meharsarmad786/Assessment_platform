@@ -13,7 +13,7 @@
       - locations.each do |location|
         = link_to location.name, dropdown_filtered_locations_path(survey_type, filterable_params.merge(location: location.id)), class: highlighted_option_styles(location, currently_selected: @location)
 
-  - if survey_type != :student && local_assigns[:departments]&.any?
+  - if supports_groups?(survey_type: survey_type) && local_assigns[:departments]&.any?
     = render 'assessments/shared/custom_dropdown', dropdown_button_copy: selected_dropdown_copy(@department, default: "All Groups") do
       = link_to "All Groups", dropdown_departments_path(survey_type, filterable_params.merge(department: nil)), class: dropdown_option_styles(@department.nil?)
       - departments.each do |department|

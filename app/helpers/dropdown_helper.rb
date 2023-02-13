@@ -83,6 +83,10 @@ module DropdownHelper
     completed_assessments.count > 1
   end
 
+  def supports_groups?(survey_type:)
+    survey_type == :staff
+  end
+
   private
 
   # Takes a condition, and returns the appropriate styles for that option
