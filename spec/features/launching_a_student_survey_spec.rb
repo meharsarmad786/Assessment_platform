@@ -28,7 +28,7 @@ RSpec.describe 'Launching the student survey', js: true, type: :feature do
         context 'with student surveys launched and student survey submissions' do
           before do
             submission = FactoryBot.create(:submission, :student, :submitted, assessment: assessment)
-            FactoryBot.create(:answer, :progress, submission: submission)
+            FactoryBot.create_list(:answer, 3, :student_tick, submission: submission)
 
             assessment.launch_student_survey!
           end
@@ -40,6 +40,20 @@ RSpec.describe 'Launching the student survey', js: true, type: :feature do
             expect(page).to have_content('10%')
           end
 
+          it 'can close the student survey and see the processing widget output' do
+            # reload the page
+            visit root_path
+
+            expect(page).to have_content('Finished?')
+            expect(page).to have_content("Once your students have completed and submitted their assessments, hit 'Close Survey' to view the full results")
+
+            expect(ProcessStudentSurveyWorker).to receive(:perform_async).with(assessment.id)
+            click_link 'Close Survey'
+
+            expect(page).to have_content('Your Student Survey is being processed')
+            expect(page).not_to have_content('Close Survey')
+          end
+
           it 'can close the student survey' do
             # reload the page
             visit root_path
@@ -47,10 +61,11 @@ RSpec.describe 'Launching the student survey', js: true, type: :feature do
             expect(page).to have_content('Finished?')
             expect(page).to have_content("Once your students have completed and submitted their assessments, hit 'Close Survey' to view the full results")
 
-            click_link 'Close Survey'
+            Sidekiq::Testing.inline! do
+              click_link 'Close Survey'
 
-            expect(page).to have_content('Your Student Survey is being processed')
-            expect(page).not_to have_content('Close Survey')
+              expect(page).to have_content('Here are your Student results')
+            end
           end
         end
       end
