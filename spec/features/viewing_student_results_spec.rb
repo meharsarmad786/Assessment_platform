@@ -22,14 +22,12 @@ RSpec.describe 'Viewing student results', type: :feature do
 
     assessment.launch_student_survey!
     assessment.reload
+
+    sign_in_and_otp owner
+    visit '/'
   end
 
   context 'before the students have submitted their responses' do
-    before do
-      sign_in_and_otp owner
-      visit '/'
-    end
-
     it 'trying to view the results redirects with a nice flash message' do
       visit "/assessments/#{assessment.id}/survey_results/student"
       expect(page).to have_content 'You cannot view the survey results, there are no responses yet.'
@@ -39,11 +37,10 @@ RSpec.describe 'Viewing student results', type: :feature do
 
   context 'if the students have submitted their responses' do
     before do
-      # The employees have submitted their responses
+      # The students have submitted their responses
       answer.submission.update!(assessment: assessment, submitted_at: Time.now)
       answer2.submission.update!(assessment: assessment, submitted_at: Time.now)
 
-      sign_in_and_otp owner
       visit '/'
     end
 
@@ -191,9 +188,7 @@ RSpec.describe 'Viewing student results', type: :feature do
     context 'for a child question', js: true do
       context 'with no answers' do
         # Make a new question but don't answer it.
-        let!(:question) do
-          create :question, :likert, section: answer.question.section, parent_question: answer.question
-        end
+        let!(:question) { create :question, :student_likert, section: answer.question.section, parent_question: answer.question }
         let(:section_number) { question.section.number }
 
         it 'does not show the question', js: true do
@@ -255,507 +250,345 @@ RSpec.describe 'Viewing student results', type: :feature do
       end
     end
 
-  #   context 'for an important question' do
-  #     before do
-  #       answer.question.update! important: true
-  #     end
+    context 'for an important question' do
+      before do
+        answer.question.update! important: true
+      end
 
-  #     context 'if we have a minimum threshold hiding demographic results, but overall score was bad' do
-  #       let!(:original_minimum_granularity) { Rails.configuration.minimum_granularity }
-  #       before do
-  #         answer.answer_value.update! chosen_option: 0
-  #         answer2.answer_value.update! chosen_option: 0
+      context 'if we have a minimum threshold hiding demographic results, but overall score was bad' do
+        let!(:original_minimum_granularity) { Rails.configuration.minimum_granularity }
 
-  #         Rails.configuration.minimum_granularity = 6
-  #         close_assessment!
-  #         visit "/assessments/#{assessment.id}/survey_results/student"
-  #       end
+        before do
+          answer.answer_value.update! chosen_option: 0
+          answer2.answer_value.update! chosen_option: 0
+          Rails.configuration.minimum_granularity = 6
+          close_student_survey!
+          visit "/assessments/#{assessment.id}/survey_results/student"
+        end
 
-  #       after do
-  #         Rails.configuration.minimum_granularity = original_minimum_granularity
-  #       end
+        after do
+          Rails.configuration.minimum_granularity = original_minimum_granularity
+        end
 
-  #       it 'shows a flag', js: true do
-  #         within '.test-flag' do
-  #           expect(page).to have_css('svg')
-  #           expect(page).to have_text(1)
-  #         end
-  #         # Expand the section
-  #         find("#expand-section-#{answer.question.section.number}-question-scores").click
-  #         # Check for the flag & tooltip
-  #         within "#test-question-#{answer.question.id}" do
-  #           expect(page).to_not have_text(I18n.t('assessments.survey_results.flag.important_tooltip'))
-  #           find("[data-target='tooltip.trigger']").click
-  #           expect(page).to have_text(I18n.t('assessments.survey_results.flag.important_tooltip'))
-  #         end
-  #       end
-  #     end
+        it 'shows a flag', js: true do
+          within '.test-flag' do
+            expect(page).to have_css('svg')
+            expect(page).to have_text(1)
+          end
 
-  #     context 'if the answer was bad' do
-  #       context 'for a reverse_score: false question' do
-  #         before do
-  #           answer.answer_value.update!(chosen_option: 0)
-  #           close_assessment!
-  #           visit "/assessments/#{assessment.id}/survey_results/student"
-  #         end
+          # Expand the section
+          find("#expand-section-#{answer.question.section.number}-question-scores").click
+          # Check for the flag & tooltip
+          within "#test-question-#{answer.question.id}" do
+            expect(page).to_not have_text(I18n.t('assessments.survey_results.flag.important_tooltip'))
+            find("[data-target='tooltip.trigger']").click
+            expect(page).to have_text(I18n.t('assessments.survey_results.flag.important_tooltip'))
+          end
+        end
+      end
 
-  #         it 'shows a flag for the section, with a number' do
-  #           within '.test-flag' do
-  #             expect(page).to have_css('svg')
-  #             expect(page).to have_text(1)
-  #           end
-  #         end
+      context 'if the answer was bad' do
+        context 'for a reverse_score: false question' do
+          before do
+            answer.answer_value.update!(chosen_option: 0)
+            close_student_survey!
+            visit "/assessments/#{assessment.id}/survey_results/student"
+          end
 
-  #         it 'shows a flag next to the question, which shows a tooltip', js: true do
-  #           # Expand the section
-  #           find("#expand-section-#{answer.question.section.number}-question-scores").click
-  #           # Check for the flag & tooltip
-  #           within "#test-question-#{answer.question.id}" do
-  #             expect(page).to_not have_text(I18n.t('assessments.survey_results.flag.important_tooltip'))
-  #             find("[data-target='tooltip.trigger']").click
-  #             expect(page).to have_text(I18n.t('assessments.survey_results.flag.important_tooltip'))
-  #           end
-  #         end
-  #       end
+          it 'shows a flag for the section, with a number' do
+            within '.test-flag' do
+              expect(page).to have_css('svg')
+              expect(page).to have_text(1)
+            end
+          end
 
-  #       context 'for a reverse_score: true question' do
-  #         before do
-  #           answer.question.update reverse_score: true
-  #           answer.answer_value.update!(chosen_option: 4)
-  #           close_assessment!
-  #           visit "/assessments/#{assessment.id}/survey_results/student"
-  #         end
+          it 'shows a flag next to the question, which shows a tooltip', js: true do
+            # Expand the section
+            find("#expand-section-#{answer.question.section.number}-question-scores").click
+            # Check for the flag & tooltip
+            within "#test-question-#{answer.question.id}" do
+              expect(page).to_not have_text(I18n.t('assessments.survey_results.flag.important_tooltip'))
+              find("[data-target='tooltip.trigger']").click
+              expect(page).to have_text(I18n.t('assessments.survey_results.flag.important_tooltip'))
+            end
+          end
+        end
 
-  #         it 'shows a flag for the section, with a number' do
-  #           within '.test-flag' do
-  #             expect(page).to have_css('svg')
-  #             expect(page).to have_text(1)
-  #           end
-  #         end
+        context 'for a reverse_score: true question' do
+          before do
+            answer.question.update reverse_score: true
+            answer.answer_value.update!(chosen_option: 4)
+            close_student_survey!
+            visit "/assessments/#{assessment.id}/survey_results/student"
+          end
 
-  #         it 'shows a flag next to the question, which shows a tooltip', js: true do
-  #           # Expand the section
-  #           find("#expand-section-#{answer.question.section.number}-question-scores").click
-  #           # Check for the flag & tooltip
-  #           within "#test-question-#{answer.question.id}" do
-  #             expect(page).to_not have_text(I18n.t('assessments.survey_results.flag.important_tooltip'))
-  #             find("[data-target='tooltip.trigger']").click
-  #             expect(page).to have_text(I18n.t('assessments.survey_results.flag.important_tooltip'))
-  #           end
-  #         end
-  #       end
-  #     end
+          it 'shows a flag for the section, with a number' do
+            within '.test-flag' do
+              expect(page).to have_css('svg')
+              expect(page).to have_text(1)
+            end
+          end
 
-  #     context 'if the answer was good' do
-  #       context 'for a reverse_score: false question' do
-  #         before do
-  #           answer.answer_value.update!(chosen_option: 4)
-  #           close_assessment!
-  #           visit "/assessments/#{assessment.id}/survey_results/student"
-  #         end
+          it 'shows a flag next to the question, which shows a tooltip', js: true do
+            # Expand the section
+            find("#expand-section-#{answer.question.section.number}-question-scores").click
+            # Check for the flag & tooltip
+            within "#test-question-#{answer.question.id}" do
+              expect(page).to_not have_text(I18n.t('assessments.survey_results.flag.important_tooltip'))
+              find("[data-target='tooltip.trigger']").click
+              expect(page).to have_text(I18n.t('assessments.survey_results.flag.important_tooltip'))
+            end
+          end
+        end
+      end
 
-  #         it 'does not show a flag' do
-  #           expect(page).to_not have_css('.test-flag')
-  #         end
-  #       end
+      context 'if the answer was good' do
+        context 'for a reverse_score: false question' do
+          before do
+            answer.answer_value.update!(chosen_option: 4)
+            close_student_survey!
+            visit "/assessments/#{assessment.id}/survey_results/student"
+          end
 
-  #       context 'for a reverse_score: true question' do
-  #         before do
-  #           answer.question.update reverse_score: true
-  #           answer.answer_value.update!(chosen_option: 0)
-  #           close_assessment!
-  #           visit "/assessments/#{assessment.id}/survey_results/student"
-  #         end
+          it 'does not show a flag' do
+            expect(page).to_not have_css('.test-flag')
+          end
+        end
 
-  #         it 'does not show a flag' do
-  #           expect(page).to_not have_css('.test-flag')
-  #         end
-  #       end
-  #     end
+        context 'for a reverse_score: true question' do
+          before do
+            answer.question.update reverse_score: true
+            answer.answer_value.update!(chosen_option: 0)
+            close_student_survey!
+            visit "/assessments/#{assessment.id}/survey_results/student"
+          end
+
+          it 'does not show a flag' do
+            expect(page).to_not have_css('.test-flag')
+          end
+        end
+      end
     end
 
-  #   context 'with two similar employees' do
-  #     before do
-  #       demographic_data = {
-  #         gender: :woman,
-  #         sex: :woman,
-  #         ethnic_group: :white_british,
-  #         sexuality: :heterosexual,
-  #         religion: :christian,
-  #         parental_status: :parent,
-  #         disability: :no,
-  #         belief_in_equal_opportunities: :yes
-  #       }
-  #       answer.submission.result.update(demographic_data)
-  #       answer2.submission.result.update(demographic_data)
-  #       close_assessment!
-  #       visit "/assessments/#{assessment.id}/survey_results/student"
-  #     end
-  #   end
-  # end
+    context 'with two similar students' do
+      before do
+        demographic_data = {
+          sex: :girl,
+          ethnic_group: :mixed_other,
+          identifies_disability_as: :neurodivergence,
+          religion: :christian,
+          age_group: :group_d,
+          parental_status: :parent_or_guardian,
+          single_parent: :no,
+          socio_economic_status: :currently_lower
+        }
+        answer.submission.result.update(demographic_data)
+        answer2.submission.result.update(demographic_data)
 
-  # context 'with two dissimilar employees' do
-  #   let!(:answer3) { create(:answer, :likert) }
-  #   let!(:answer4) { create(:answer, :likert, question: answer3.question) }
+        visit '/'
+      end
 
-  #   before do
-  #     assessment.employee_survey = answer3.question.section.survey
+      it 'works' do
+        close_student_survey!
+        visit "/assessments/#{assessment.id}/survey_results/student"
+      end
+    end
+  end
 
-  #     # Pair the self assessment answers with the employee answers.
-  #     # (Representative questions have corresponding employee assessment questions)
-  #     answer3.question.update!(number: answer.question.number)
-  #     answer3.question.section.update!(number: answer.question.section.number)
-  #     answer4.question.update!(number: answer2.question.number)
-  #     answer4.question.section.update!(number: answer2.question.section.number)
+  context 'with two dissimilar students' do
+    before do
+      demographic_data_one = {
+        sex: :girl,
+        ethnic_group: :asian_or_asian_british,
+        identifies_disability_as: :neurodivergence,
+        religion: :christian,
+        age_group: :group_d,
+        parental_status: :parent_or_guardian,
+        single_parent: :no,
+        socio_economic_status: :currently_lower
+      }
 
-  #     # Set the answer values
-  #     answer3.answer_value.update!(chosen_option: :strongly_agree)
-  #     answer4.answer_value.update!(chosen_option: :strongly_disagree)
-  #     answer3.submission.update!(
-  #       assessment: assessment,
-  #       submitted_at: Time.now
-  #     )
-  #     answer4.submission.update!(
-  #       assessment: assessment,
-  #       submitted_at: Time.now
-  #     )
-  #     # Set the employee genders
-  #     answer3.submission.result.update!({
-  #       gender: :woman,
-  #       sex: :woman,
-  #       ethnic_group: :asian_chinese,
-  #       sexuality: :lgbq,
-  #       religion: :muslim,
-  #       parental_status: :carer,
-  #       disability: :yes,
-  #       belief_in_equal_opportunities: :no
-  #     })
-  #     answer4.submission.result.update!({
-  #       gender: :man,
-  #       sex: :man,
-  #       ethnic_group: :white_british,
-  #       sexuality: :heterosexual,
-  #       religion: :christian,
-  #       parental_status: :parent,
-  #       disability: :no,
-  #       belief_in_equal_opportunities: :yes
-  #     })
+      demographic_data_two = {
+        sex: :boy,
+        ethnic_group: :white_any,
+        identifies_disability_as: :physical,
+        religion: :none,
+        age_group: :group_c,
+        parental_status: :prefer_not_to_say,
+        single_parent: :yes,
+        socio_economic_status: :never_lower
+      }
 
-  #     sign_in_and_otp owner
-  #     visit '/'
-  #   end
-  # end
+      answer.submission.result.update(demographic_data_one)
+      answer2.submission.result.update(demographic_data_two)
 
-  # context 'with a reverse_score likert question' do
-  #   context 'with two dissimilar employees' do
-  #     let!(:answer3) { create(:answer, :reverse_likert) }
-  #     let!(:answer4) { create(:answer, :reverse_likert, question: answer3.question) }
-  #     before do
-  #       assessment.employee_survey = answer3.question.section.survey
+      visit '/'
+    end
 
-  #       # Pair the self assessment answers with the employee answers.
-  #       # (Representative questions have corresponding employee assessment questions)
-  #       answer3.question.update!(number: answer.question.number)
-  #       answer3.question.section.update!(number: answer.question.section.number)
-  #       answer4.question.update!(number: answer2.question.number)
-  #       answer4.question.section.update!(number: answer2.question.section.number)
-  #       # Set the answer values
-  #       answer3.answer_value.update!(chosen_option: :strongly_disagree)
-  #       answer4.answer_value.update!(chosen_option: :strongly_agree)
-  #       answer3.submission.update!(
-  #         assessment: assessment,
-  #         submitted_at: Time.now
-  #       )
-  #       answer4.submission.update!(
-  #         assessment: assessment,
-  #         submitted_at: Time.now
-  #       )
-  #       # Set the employee genders
-  #       answer3.submission.result.update!({
-  #         gender: :woman,
-  #         sex: :woman,
-  #         ethnic_group: :asian_chinese,
-  #         sexuality: :lgbq,
-  #         religion: :muslim,
-  #         parental_status: :carer,
-  #         disability: :yes,
-  #         belief_in_equal_opportunities: :no
-  #       })
-  #       answer4.submission.result.update!({
-  #         gender: :man,
-  #         sex: :man,
-  #         ethnic_group: :white_british,
-  #         sexuality: :heterosexual,
-  #         religion: :christian,
-  #         parental_status: :parent,
-  #         disability: :no,
-  #         belief_in_equal_opportunities: :yes
-  #       })
+    it 'works' do
+      close_student_survey!
+      visit "/assessments/#{assessment.id}/survey_results/student"
+    end
+  end
 
-  #       sign_in_and_otp owner
-  #       visit '/'
-  #     end
-  #   end
+  context 'with 7 students' do
+    let!(:answer3) { create(:answer, :student_likert) }
+    let!(:answer4) { create(:answer, :student_likert) }
+    let!(:answer5) { create(:answer, :student_likert) }
+    let!(:answer6) { create(:answer, :student_likert) }
+    let!(:answer7) { create(:answer, :student_likert) }
+    let!(:agree_answers) { [answer, answer2, answer3] }
+    let!(:disagree_answers) { [answer4, answer5, answer6, answer7] }
+    let!(:section) { create :section, survey: survey }
+    let!(:question) { create :question, :student_likert, section: section }
+    let!(:original_minimum_granularity) { Rails.configuration.minimum_granularity }
 
-  #   context 'V2 survey with two dissimilar employees' do
-  #     let!(:answer3) { create(:answer, :reverse_likert) }
-  #     let!(:answer4) { create(:answer, :reverse_likert, question: answer3.question) }
-  #     before do
-  #       assessment.employee_survey = answer3.question.section.survey
-  #       assessment.employee_survey.update!(demographics_version: 'v2')
+    before do
+      agree_answers.each do |answer|
+        # Set the answer values
+        answer.answer_value.update!(chosen_option: :strongly_agree)
+        answer.submission.update!(
+          assessment: assessment,
+          submitted_at: Time.now
+        )
 
-  #       # Pair the self assessment answers with the employee answers.
-  #       # (Representative questions have corresponding employee assessment questions)
-  #       answer3.question.update!(number: answer.question.number)
-  #       answer3.question.section.update!(number: answer.question.section.number)
-  #       answer4.question.update!(number: answer2.question.number)
-  #       answer4.question.section.update!(number: answer2.question.section.number)
-  #       # Set the answer values
-  #       answer3.answer_value.update!(chosen_option: :strongly_disagree)
-  #       answer4.answer_value.update!(chosen_option: :strongly_agree)
-  #       answer3.submission.update!(
-  #         assessment: assessment,
-  #         submitted_at: Time.now
-  #       )
-  #       answer4.submission.update!(
-  #         assessment: assessment,
-  #         submitted_at: Time.now
-  #       )
-  #       answer3.submission.result.update!({
-  #         socio_economic_status: :never_lower,
-  #         pregnancy: :yes
-  #       })
-  #       answer4.submission.result.update!({
-  #         socio_economic_status: :currently_lower,
-  #         pregnancy: :no
-  #       })
+        # Join all the answers up to the same question
+        answer.update!(question: question)
 
-  #       sign_in_and_otp owner
-  #       visit '/'
-  #     end
-  #   end
-  # end
+        # Set the demographics different to the disagreebles
+        answer.submission.result.update!({
+          sex: :girl, # different
+          age_group: :group_e, # different
+          single_parent: :no, # different
+          religion: :christian,
+          ethnic_group: :black_african_caribbean_or_black_british,
+          identifies_disability_as: :learning,
+          parental_status: :parent_or_guardian,
+          socio_economic_status: :previously_lower
+        })
+      end
 
-  # context 'with two dissimilar self assessment submissions' do
-  #   let!(:answer3) { create(:answer, :progress, question: answer.question) }
+      disagree_answers.each do |answer|
+        # Set the answer values
+        answer.answer_value.update!(chosen_option: :strongly_disagree)
+        answer.submission.update!(
+          assessment: assessment,
+          submitted_at: Time.now
+        )
 
-  #   before do
-  #     answer3.question.update!(section_id: answer.question.section.id)
-  #     answer.submission.update!(
-  #       assessment: assessment,
-  #       submitted_at: Time.now
-  #     )
-  #     answer3.submission.update!(
-  #       assessment: assessment,
-  #       submitted_at: Time.now
-  #     )
-  #   end
+        # Join all the answers up to the same question
+        answer.update!(question: question)
 
-  #   context 'and two dissimilar employees' do
-  #     let!(:answer3) { create(:answer, :likert) }
+        # Set the demographics different to the agreebles
+        answer.submission.result.update!({
+          sex: :boy, # different
+          age_group: :group_f, # different
+          single_parent: :yes, # different
+          religion: :christian,
+          ethnic_group: :black_african_caribbean_or_black_british,
+          identifies_disability_as: :learning,
+          parental_status: :parent_or_guardian,
+          socio_economic_status: :previously_lower
+        })
+      end
 
-  #     before do
-  #       assessment.employee_survey = answer3.question.section.survey
+      visit '/'
 
-  #       # Pair the self assessment answers with the employee answers.
-  #       # (Representative questions have corresponding employee assessment questions)
-  #       answer3.question.update!(number: answer.question.number)
-  #       answer3.question.section.update!(number: answer.question.section.number)
+      close_student_survey!
+      visit "/assessments/#{assessment.id}/survey_results/student"
+    end
 
-  #       # Set the answer values
-  #       answer3.answer_value.update!(chosen_option: :strongly_agree)
-  #       answer3.submission.update!(
-  #         assessment: assessment,
-  #         submitted_at: Time.now
-  #       )
+    after do
+      Rails.configuration.minimum_granularity = original_minimum_granularity
+    end
 
-  #       sign_in_and_otp owner
-  #       visit '/'
-  #       close_assessment!
-  #     end
-  #   end
-  # end
+    context 'after clicking on the question', js: true do
+      before do
+        resize_to 1920, 4000 do
+          section_element = find("#expand-section-#{question.section.number}-question-scores")
+          page.scroll_to(section_element, :center)
+          section_element.click
 
-  # context 'with 7 employees' do
-  #   let!(:answer_1) { create(:answer, :likert) }
-  #   let!(:answer_2) { create(:answer, :likert) }
-  #   let!(:answer_3) { create(:answer, :likert) }
-  #   let!(:answer_4) { create(:answer, :likert) }
-  #   let!(:answer_5) { create(:answer, :likert) }
-  #   let!(:answer_6) { create(:answer, :likert) }
-  #   let!(:answer_7) { create(:answer, :likert) }
-  #   let!(:answers) { [answer_1, answer_2, answer_3] }
-  #   let!(:answers) { [answer_4, answer_5, answer_6, answer_7] }
-  #   let!(:question) { answer_1.question }
-  #   let!(:original_minimum_granularity) { Rails.configuration.minimum_granularity }
+          question_element = find("#expand-#{question.id}")
+          page.scroll_to(question_element, :center)
+          question_element.click
 
-  #   before do
-  #     assessment.employee_survey = question.section.survey
-  #     # It's a V2 survey
-  #     assessment.employee_survey.update! demographics_version: 'v2'
-  #     answers.each do |answer|
-  #       # Set the answer values
-  #       answer.answer_value.update!(chosen_option: :strongly_agree)
-  #       answer.submission.update!(
-  #         assessment: assessment,
-  #         submitted_at: Time.now
-  #       )
+          # Wait for it to load
+          expect(page).not_to have_text 'Loading...'
+        end
+      end
 
-  #       # Join all the answers up to the same question
-  #       answer.update!(question: question)
+      it 'should display top 3 and bottom 3 demographics for a question' do
+        expect(page).to have_text('Demographic breakdown')
+        expect(page).to have_text('Groups who responded most negatively:')
+        expect(page).to have_text('Groups who responded most positively:')
+        expect(page).to have_css('.test-bottom-3-label', text: 'Boy')
+        expect(page).to have_css('.test-bottom-3-label', text: 'KS5')
+        expect(page).to have_css('.test-bottom-3-label', text: 'One adult')
+        expect(page).to have_css('.test-top-3-label', text: 'Girl')
+        expect(page).to have_css('.test-top-3-label', text: 'KS4')
+        expect(page).to have_css('.test-top-3-label', text: 'Multiple adults')
+      end
 
-  #       # Set the employee demographics
-  #       # (These are v2 demographics)
-  #       answer.submission.result.update!({
-  #         sex: :woman,
-  #         gender: :matches_assignment_at_birth,
-  #         ethnic_group: :asian_or_asian_british,
-  #         sexuality: :lgbq,
-  #         religion: :christian,
-  #         parental_status: :parent,
-  #         disability: :no,
-  #         age: :'30_39',
-  #         socio_economic_status: :never_lower
-  #       })
-  #     end
+      it 'should display all demographics for a question' do
+        expect(page).to have_text('All demographics')
+        # Open the all demographics tab
+        find('.test-all-demographics-tab-link').click
 
-  #     answers.each do |answer|
-  #       # Set the answer values
-  #       answer.answer_value.update!(chosen_option: :strongly_disagree)
-  #       answer.submission.update!(
-  #         assessment: assessment,
-  #         submitted_at: Time.now
-  #       )
+        visible_labels = all('.test-all-demographics-label', visible: true)
+        expect(visible_labels.length).to eq(12)
+      end
 
-  #       # Join all the answers up to the same question
-  #       answer.update!(question: question)
+      it 'renders all demographics in top 3 / bottom 3 by default' do
+        resize_to 1920, 4000 do
+          # There are multiple on the page hidden, find the one that is not obscured
+          all_checkbox = all('.test-filter-all', obscured: false).first
 
-  #       # Set the employee demographics
-  #       # (as above, are v2)
-  #       answer.submission.result.update!({
-  #         sex: :man,
-  #         gender: :matches_assignment_at_birth,
-  #         ethnic_group: :asian_or_asian_british,
-  #         sexuality: :heterosexual,
-  #         religion: :christian,
-  #         parental_status: :parent,
-  #         disability: :no,
-  #         age: :'30_39',
-  #         socio_economic_status: :never_lower
-  #       })
-  #     end
-  #     sign_in_and_otp owner
-  #     visit '/'
-  #     close_assessment!
-  #     click_link 'View full employee results'
-  #   end
+          expect(all_checkbox.checked?).to be true
+        end
+      end
 
-  #   after do
-  #     Rails.configuration.minimum_granularity = original_minimum_granularity
-  #   end
+      it 'can filter by demographic' do
+        resize_to 1920, 4000 do
+          expect(page).to have_css('.test-bottom-3-label', text: 'Boy')
+          # There are multiple on the page hidden, find the one that is not obscured
+          filter = all('.test-filter-age_group', obscured: false).first
+          filter.click
+          # Should only show age groups now
+          expect(page).not_to have_css('.test-bottom-3-label', text: 'Boy')
+          expect(page).to have_css('.test-bottom-3-label', text: 'KS5')
+          expect(page).to have_css('.test-bottom-3-label', text: 'KS4')
+        end
+      end
 
-  #   it 'should display top 3 and bottom 3 demographics for a question', js: true do
-  #     resize_to 1920, 4000 do
-  #       find("#expand-section-#{question.section.number}-question-scores").click
-  #       find("#expand-#{question.id}").click
+      # To mimic not having enough results without editing the setup again
+      context 'when minimum granularity is 4', js: true do
+        before do
+          Rails.configuration.minimum_granularity = 4
+          # reload
+          visit "/assessments/#{assessment.id}/survey_results/student"
+          # Re-open question
+          resize_to 1920, 4000 do
+            find("#expand-section-#{question.section.number}-question-scores").click
+            find("#expand-#{question.id}").click
+            # Wait for it to load
+            expect(page).not_to have_text 'Loading...'
+          end
+        end
 
-  #       expect(page).to have_text('Demographic breakdown')
-  #       expect(page).to have_text('Groups who responded most negatively:')
-  #       expect(page).to have_text('Groups who responded most positively:')
-  #       # I've also picked a group, here, to try and cover that too.
-  #       expect(page).to have_css('.test-top-3-label', text: 'Parents, guardians and carers')
-  #       expect(page).to have_css('.test-top-3-label', text: 'Women')
-
-  #       expect(page).to have_css('.test-bottom-3-label', text: 'Men')
-  #     end
-  #   end
-
-  #   it 'should display all demographics for a question', js: true do
-  #     resize_to 1920, 4000 do
-  #       find("#expand-section-#{question.section.number}-question-scores").click
-  #       find("#expand-#{question.id}").click
-
-  #       expect(page).to have_text('All demographics')
-  #       find('.test-all-demographics-tab-link').click
-
-  #       expect(page).to have_css('.test-all-demographics-label', text: 'Parents, guardians and carers')
-  #     end
-  #   end
-
-  #   it 'renders all demographics in top 3 / bottom 3 by default', js: true do
-  #     resize_to 1920, 4000 do
-  #       find("#expand-section-#{question.section.number}-question-scores").click
-  #       find("#expand-#{question.id}").click
-
-  #       # Wait for it to load
-  #       expect(page).not_to have_text 'Loading...'
-  #       # There are multiple on the page hidden, find the one that is not obscured
-  #       all = all('.test-filter-all', obscured: false).first
-
-  #       expect(all.checked?).to be true
-  #     end
-  #   end
-
-  #   it 'can filter by demographic', js: true do
-  #     Rails.configuration.minimum_granularity = 6
-  #     resize_to 1920, 4000 do
-  #       find("#expand-section-#{question.section.number}-question-scores").click
-  #       find("#expand-#{question.id}").click
-
-  #       # Wait for it to load
-  #       expect(page).not_to have_text 'Loading...'
-
-  #       expect(page).to have_css('.test-bottom-3-label', text: '30 - 39')
-  #       # There are multiple on the page hidden, find the one that is not obscured
-  #       filter = all('.test-filter-gender', obscured: false).first
-
-  #       filter.click
-  #       # page should have transitioned to all demographics as there are less than 6
-  #       expect(page).to have_css('.test-all-demographics-label', text: 'Cisgender')
-
-  #       # Click All filter
-  #       find('.test-filter-all', obscured: false).click
-
-  #       # Expect to see men again, page should have transitioned back to top 3 bottom 3
-  #       expect(page).to have_css('.test-bottom-3-label', text: '30 - 39')
-  #     end
-  #   end
-
-  #   it 'does not show results below the minimum granularity after filtering by demographics', js: true do
-  #     Rails.configuration.minimum_granularity = 4
-  #     resize_to 1920, 4000 do
-  #       find("#expand-section-#{question.section.number}-question-scores").click
-  #       find("#expand-#{question.id}").click
-
-  #       # Wait for it to load
-  #       expect(page).not_to have_text 'Loading...'
-
-  #       # There are multiple on the page hidden, find the one that is not obscured
-  #       filter = all('.test-filter-sexuality', obscured: false).first
-  #       filter.click
-  #       # should be 3 happy LGBQ+s and 4 unhappy Heterosexuals! expect LGBQ+ to be hidden
-  #       expect(page).not_to have_css('.test-top-3-label', text: 'LGBQ+')
-  #       expect(page).to have_css('.test-all-demographics-label', text: 'Heterosexual')
-  #     end
-  #   end
-
-  #   it 'shows a message if there is no data above the minimum granularity', js: true do
-  #     Rails.configuration.minimum_granularity = 6
-  #     resize_to 1920, 4000 do
-  #       find("#expand-section-#{question.section.number}-question-scores").click
-  #       find("#expand-#{question.id}").click
-
-  #       # Wait for it to load
-  #       expect(page).not_to have_text 'Loading...'
-
-  #       # There are multiple on the page hidden, find the one that is not obscured
-  #       filter = all('.test-filter-sexuality', obscured: false).first
-  #       filter.click
-  #       # should be 3 happy LGBQ+s and 4 unhappy Heterosexuals! expect LGBQ+ to not be hidden
-  #       expect(page).not_to have_css('.test-top-3-label', text: 'LGBQ+')
-  #       expect(page).not_to have_css('.test-bottom-3-label', text: 'Heterosexual')
-  #       expect(page).to have_text('Demographic groups representing fewer than 6 staff cannot be displayed, as to protect their anonymity.')
-  #     end
-  #   end
-  # end
+        it 'does not show results below the minimum granularity after filtering by demographics' do
+          resize_to 1920, 4000 do
+            # There are multiple on the page hidden, find the one that is not obscured
+            filter = all('.test-filter-sex', obscured: false).first
+            filter.click
+            # should be 3 happy girls and 4 unhappy boys expect girls to be hidden because there
+            # are not enough responses from girls
+            expect(page).not_to have_css('.test-top-3-label', text: 'Girl')
+            expect(page).to have_css('.test-all-demographics-label', text: 'Boy')
+            expect(page).to have_text('Not enough demographics to show the top and bottom three.')
+          end
+        end
+      end
+    end
+  end
 end
