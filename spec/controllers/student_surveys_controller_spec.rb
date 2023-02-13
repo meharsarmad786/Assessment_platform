@@ -21,7 +21,7 @@ RSpec.describe StudentSurveysController do
 
       it 'works: redirects to a correct Section and Survey' do
         post :create, params: {
-          location_id: location,
+          location_id: location.id,
           organisation_id: organisation
         }
 
@@ -33,7 +33,7 @@ RSpec.describe StudentSurveysController do
       it 'creates a new Student' do
         expect do
           post :create, params: {
-            location_id: location,
+            location_id: location.id,
             organisation_id: organisation
           }
         end.to change { Student.count }.by(1)
@@ -44,7 +44,7 @@ RSpec.describe StudentSurveysController do
       it 'creates a StudentSurvey associated to a new Student' do
         expect do
           post :create, params: {
-            location_id: location,
+            location_id: location.id,
             organisation_id: organisation
           }
         end.to change { StudentSurvey.count }.by(1)
@@ -56,7 +56,7 @@ RSpec.describe StudentSurveysController do
       it 'creates a Submission with correct StudentSurvey, Location and Assessment' do
         expect do
           post :create, params: {
-            location_id: location,
+            location_id: location.id,
             organisation_id: organisation
           }
         end.to change { Submission.count }.by(1)
