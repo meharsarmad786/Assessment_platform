@@ -65,10 +65,16 @@ class Assessment < ApplicationRecord
   #
   # Only launches if launchable (see related method).
   #
+  # Only associates assessment with a student survey if it hasn't been yet.
+  #
   # Returns false if failing initial conditions, or otherwise returns outcome of the record update.
   def launch_student_survey!
     if student_surveys_launchable?
-      update(student_survey_launched_at: Time.current)
+      update_params = {
+        student_survey_launched_at: Time.current
+      }
+      update_params[:student_survey] = ActiveSurvey.find_by(respondent_type: :student).survey unless student_survey
+      update(update_params)
     else
       errors.add(
         :student_survey_launched_at,

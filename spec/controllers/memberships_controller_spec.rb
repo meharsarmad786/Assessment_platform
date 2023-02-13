@@ -123,8 +123,10 @@ RSpec.describe MembershipsController, type: :controller do
     let(:organisation) { create :organisation }
     let(:representative_survey) { create(:survey, :representative) }
     let(:staff_survey) { create(:survey, :employee) }
+    let(:student_survey) { create :survey, :student, :published }
     let!(:representative_active_survey) { ActiveSurvey.create(survey: representative_survey, respondent_type: :representative) }
     let!(:staff_active_survey) { ActiveSurvey.create(survey: staff_survey, respondent_type: :employee) }
+    let!(:student_active_survey) { ActiveSurvey.create(survey: student_survey, respondent_type: :student) }
 
     context 'number of staff validation' do
       context 'if not a number' do
@@ -240,6 +242,13 @@ RSpec.describe MembershipsController, type: :controller do
         post :renew_create, params: params
         expect(organisation.reload.assessments.last.students_on_role).to eq nil
       end
+
+      it 'the assessment has Representative, Staff and Student Surveys' do
+        post :renew_create, params: params
+        expect(organisation.reload.assessments.last.representative_survey).to eq representative_active_survey.survey
+        expect(organisation.reload.assessments.last.employee_survey).to eq staff_active_survey.survey
+        expect(organisation.reload.assessments.last.student_survey).to eq student_active_survey.survey
+      end
     end
 
     context 'with student surveys selected' do
@@ -251,8 +260,6 @@ RSpec.describe MembershipsController, type: :controller do
           organisation_id: organisation.id
         }
       }
-      let(:student_survey) { create :survey, :student, :published }
-      let!(:active_student_survey) { ActiveSurvey.create(survey: student_survey, respondent_type: :student) }
 
       it 'the organisation gets a student_surveys_enabled_at timestamp' do
         expect do
@@ -266,9 +273,11 @@ RSpec.describe MembershipsController, type: :controller do
         expect(organisation.reload.assessments.last.students_on_role).to eq 1
       end
 
-      it 'the assessment has a Student Survey' do
+      it 'the assessment has Representative, Staff and Student Surveys' do
         post :renew_create, params: params
-        expect(organisation.reload.assessments.last.student_survey).to eq active_student_survey.survey
+        expect(organisation.reload.assessments.last.representative_survey).to eq representative_active_survey.survey
+        expect(organisation.reload.assessments.last.employee_survey).to eq staff_active_survey.survey
+        expect(organisation.reload.assessments.last.student_survey).to eq student_active_survey.survey
       end
     end
   end

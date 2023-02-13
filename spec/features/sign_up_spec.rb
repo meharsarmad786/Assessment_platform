@@ -168,16 +168,7 @@ RSpec.describe 'Signup', type: :feature, js: true do
         check('terms_and_privacy', allow_label_click: true)
 
         # There is no AssessmentSurvey with student respondent type created
-        expect { click_button 'Send confirmation' }
-          .to change { AssessmentSurvey.count }
-          .from(0)
-          .to(
-            ActiveSurvey
-              .where
-              .not(respondent_type: :student)
-              .count
-          )
-
+        expect { click_button 'Send confirmation' }.to change { AssessmentSurvey.count }.from(0).to(ActiveSurvey.count)
         expect(page).to have_content 'A message with a confirmation link has been sent to your email address. Please follow the link to activate your account'
         expect(current_path).to eq confirm_email_path
         open_email(email)
