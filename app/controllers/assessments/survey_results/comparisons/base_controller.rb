@@ -6,8 +6,8 @@ module Assessments
       # assessments they're looking at, handles any custom comparison filtering
       # etc.
       class BaseController < ApplicationController
-        before_action :find_survey_type!, :find_survey_result!
-        before_action :authenticate_user!, :find_organisation!, :find_completed_assessments!, :load_comparison_sets, :ensure_assessment_is_paid!, :set_comparison!
+        before_action :authenticate_user!, :find_organisation!, :find_completed_assessments!, :find_survey_type!,
+          :load_comparison_sets, :find_survey_result!, :ensure_assessment_is_paid!, :set_comparison!
 
         private
 
