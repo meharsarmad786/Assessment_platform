@@ -11,7 +11,7 @@
         = render 'application/header/links/header', text: 'Staff Results', path: assessment_survey_results_url(current_user.organisation.most_recent_employee_assessment.id, 'staff'), args: nil
       - if @show_self_assessment_results_link
         = render 'application/header/links/header', text: 'Self Assessment Results', path: assessment_self_assessment_results_path(current_user.organisation.most_recent_self_assessment), args: nil
-      - if @show_request_student_survey_links
+      - if @show_request_student_survey_link
         = render 'application/header/links/header_with_icon', path: student_survey_request_organisation_path(current_user.organisation), args: ({ method: :post, class: 'flex items-center mt-[-2px] text-grey-2 test-student-surveys', data: { confirm: "Would you like someone to contact you to get access to the student assessment module?" } }) do
           .text-center
             = inline_svg_tag("icons/lock-chameleon.svg", class: "h-4 mx-auto")
@@ -30,9 +30,9 @@
     -# Desktop RHS icons
     .hidden.lg:flex.gap-6.my-5.items-center
       - if user_signed_in?
-        = link_to edit_user_registration_path, title: 'My Account', aria: {label: 'My account'} do
+        = link_to edit_user_registration_path, title: 'My Account', aria: { label: 'My account' } do
           = inline_svg_tag 'icons/profile.svg'
-        = link_to destroy_user_session_path, method: :delete, title: 'Sign Out', aria: {label: 'Sign out'} do
+        = link_to destroy_user_session_path, method: :delete, title: 'Sign Out', aria: { label: 'Sign out' } do
           = inline_svg_tag 'icons/log-out.svg'
       - else
         .flex.flex-col.justify-center
@@ -40,8 +40,8 @@
 
     -# Mobile burger
     .lg:hidden.flex.items-stretch
-      %a.w-14.flex.justify-center.items-center{title: 'Open menu', aria: {label: 'Open menu'}, href: '#', data: {action: 'click->mobile-navigation#toggle'}}
-        %span{data: {mobile_navigation_target: 'openIcon'}}
+      %a.w-14.flex.justify-center.items-center{ title: 'Open menu', aria: { label: 'Open menu' }, href: '#', data: { action: 'click->mobile-navigation#toggle' } }
+        %span{ data: { mobile_navigation_target: 'openIcon' } }
           = inline_svg_tag 'icons/burger.svg'
-        %span.hidden{data: {mobile_navigation_target: 'closeIcon'}}
+        %span.hidden{ data: { mobile_navigation_target: 'closeIcon' } }
           = inline_svg_tag 'icons/close.svg'

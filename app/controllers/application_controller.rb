@@ -35,7 +35,7 @@ class ApplicationController < ActionController::Base
     return unless organisation
 
     # This link is only for organisation owners, they can request student surveys if they are not enabled yet
-    @show_request_student_survey_links = if current_user.owner? && !organisation.student_surveys_enabled?
+    @show_request_student_survey_link = if current_user.owner? && !organisation.student_surveys_enabled?
       true
     else
       false
