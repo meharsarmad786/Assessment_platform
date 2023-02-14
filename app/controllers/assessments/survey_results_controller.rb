@@ -1,11 +1,19 @@
 # Handles showing the results to the employee assessment to the owner.
 class Assessments::SurveyResultsController < ApplicationController
   include HasFilterableParams
+  include HasSurveyResults
   # This logs a _lot_. Until we reduce the SQL, silence the SQL.
   around_action :silence_logs
 
-  before_action :authenticate_user!, :find_organisation!, :find_assessment!,
-    :find_survey_type!, :find_survey_result!, :ensure_assessment_is_paid!, :find_survey!, :find_surveys!, :find_sections!
+  before_action :authenticate_user!
+  before_action :find_organisation!
+  before_action :find_assessment!
+  before_action :find_survey_type!
+  before_action -> { find_survey_result!(@assessment, @survey_type) }
+  before_action :ensure_assessment_is_paid!
+  before_action :find_survey!
+  before_action :find_surveys!
+  before_action :find_sections!
   before_action :find_completed_assessments!, only: :index
 
   after_action :track_view_results, only: :index
@@ -40,19 +48,6 @@ class Assessments::SurveyResultsController < ApplicationController
 
   def find_assessment!
     @assessment = @organisation.assessments.find(params[:assessment_id])
-  end
-
-  def find_survey_type!
-    if SurveyResult.valid_types.include?(params[:survey_type])
-      # to_sym to align with enums and AggAns scopes
-      @survey_type = params[:survey_type].to_sym
-    else
-      redirect_to root_path, alert: 'Invalid survey type'
-    end
-  end
-
-  def find_survey_result!
-    @survey_result = SurveyResult.new(@assessment, @survey_type)
   end
 
   def find_surveys!

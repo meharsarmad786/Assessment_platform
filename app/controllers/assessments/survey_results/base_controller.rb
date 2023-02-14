@@ -2,9 +2,14 @@ module Assessments
   module SurveyResults
     class BaseController < ApplicationController
       include HasFilterableParams
+      include HasSurveyResults
 
-      before_action :authenticate_user!, :find_organisation!, :load_assessment!,
-        :ensure_assessment_is_paid!, :find_survey_type!, :find_survey_result!
+      before_action :authenticate_user!
+      before_action :find_organisation!
+      before_action :load_assessment!
+      before_action :ensure_assessment_is_paid!
+      before_action :find_survey_type!
+      before_action -> { find_survey_result!(@assessment, @survey_type) }
 
       private
 
@@ -49,19 +54,6 @@ module Assessments
                           'view assessment results'
           redirect_to root_path
         end
-      end
-
-      def find_survey_type!
-        if SurveyResult.valid_types.include?(params[:survey_type])
-          # to_sym to align with enums and AggAns scopes
-          @survey_type = params[:survey_type].to_sym
-        else
-          redirect_to root_path, alert: 'Invalid survey type'
-        end
-      end
-
-      def find_survey_result!
-        @survey_result = SurveyResult.new(@assessment, @survey_type)
       end
     end
   end
