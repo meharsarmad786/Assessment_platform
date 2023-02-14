@@ -28,8 +28,7 @@
       = f.check_box :important
       Important
       %p.text-xs.font-normal
-        -# TODO: include student survey questions here?
-        - if f.object.survey.employee?
+        - if f.object.survey.employee? || f.object.survey.student?
           Important questions will be flagged in the results if a demographic
           responds negatively.
         - else

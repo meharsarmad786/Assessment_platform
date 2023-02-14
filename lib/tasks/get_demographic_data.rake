@@ -1,13 +1,25 @@
 desc 'Get demographic data for an organisation. Pass an ORG_ID'
 task get_demographic_data: :environment do
-  org_id = ENV.fetch('ORG_ID')
-  org = Organisation.find_by!(id: org_id)
-
   abort 'Set an AGGREGATED_ANSWERS_SCOPE as staff or student.' unless AggregatedAnswer::SCOPES.map(&:to_s).include? ENV.fetch('AGGREGATED_ANSWERS_SCOPE')
   aggregated_answers_scope = ENV.fetch('AGGREGATED_ANSWERS_SCOPE')
 
-  # get org assessment
-  org_assessment = org.current_assessment
+  org_id = ENV.fetch('ORG_ID')
+  org = Organisation.find_by!(id: org_id)
+
+  # get all available assessments for the organisation
+  assessments = org.assessments
+
+  # if there are many assessments, select one
+  if assessments.count > 0
+    # list the assessment dates and ask for the number they want to process for
+    list_assessments(assessments)
+    # get their choice
+    org_assessment = select_assessment(assessments)
+  else
+    # take the only assessment available
+    org_assessment = assessments.first
+  end
+
   # get demographic versions
   demographics_version = org_assessment.employee_survey.demographics_version
   # set demographics
@@ -48,4 +60,27 @@ task get_demographic_data: :environment do
     end
   end
   puts csv.map(&:to_csv)
+end
+
+private
+
+def list_assessments(assessments)
+  puts 'Assessments:'
+  assessments.each_with_index do |assessment, index|
+    line_output = [
+      "#{index + 1})",
+      "(Date: #{assessment.created_at.strftime("%m/%d/%Y")})",
+      "(State: #{assessment.assessment_transitions.last.to_state.upcase})",
+      "(Respondents: #{assessment.num_of_respondents})"
+    ]
+    puts line_output.join(' ')
+  end
+end
+
+def select_assessment(assessments)
+  puts 'Please select the assessment you would like to get demographic data for (enter the item number):'
+  index = STDIN.gets.to_i - 1
+  assessments[index]
+rescue
+  abort 'Invalid assessment number.'
 end
