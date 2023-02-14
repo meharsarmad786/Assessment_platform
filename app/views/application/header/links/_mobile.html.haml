@@ -1,3 +1,7 @@
 -# Enable by default but allow it to be false if `enabled: false` is passed as a locale
 - is_enabled = defined?(enabled) ? enabled : true
-= link_to_if is_enabled, text, path, class: 'py-5 text-[22px] block text-grey-3 tracking-tighter', **(local_assigns[:link_to_args] || {})
+- if is_enabled
+  = link_to text, path, class: "py-5 text-[22px] block text-grey-3 tracking-tighter", **(local_assigns[:link_to_args] || {})
+- else
+  .py-5.block.text-grey-2{ class: 'text-[22px]'}
+    = text
