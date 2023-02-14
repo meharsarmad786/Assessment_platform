@@ -52,7 +52,7 @@ RSpec.feature 'Launching a school assessment', type: :feature, js: true do
           fill_in placeholder: 'e.g. Setting name', with: 'School 1'
           select country.name
           click_button 'Continue'
-          expect(page).to have_content 'First let\'s add the different groups that you\'d like to be able to view separately in your results.'
+          expect(page).to have_content 'First let\'s add the different staff groups that you\'d like to be able to view separately in your results.'
           fill_in placeholder: 'e.g. Middle management', with: 'Marketing'
           click_button 'Continue'
           expect(page).to have_content 'Now let\'s think about completing the Self Assessment'
