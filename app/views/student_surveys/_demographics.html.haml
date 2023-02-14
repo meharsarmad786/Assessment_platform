@@ -63,6 +63,7 @@
 - else
   .mb-7.lg:mb-10
     = render 'field_label' do
+      = render 'required'
       How many grown ups look after you?
     - @demographics[:single_parent].each do |key, value|
       = render 'radio_button', form: form, field: :single_parent, value: key, label: t("student_survey.single_parent.#{key}"), is_required: false

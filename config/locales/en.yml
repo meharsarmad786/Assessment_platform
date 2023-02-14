@@ -207,7 +207,7 @@ en:
       girl: Girl
       intersex: Intersex
       not_listed: Something other than above
-      none: Neither a boy or a girl
+      none: Neither a boy nor a girl
       prefer_not_to_say: I'd prefer not to say
     ethnic_group:
       other_arab: Arab
@@ -233,10 +233,10 @@ en:
       hindu: Hindu
       jewish: Jewish
       muslim: Muslim
+      sikh: Sikh
       none: No religion
       other: Other religion
       prefer_not_to_say: I'd prefer not to say
-      sikh: Sikh
     age_group:
       group_a: Early Years
       group_b: Key stage 1
@@ -256,9 +256,9 @@ en:
       no: More than one
       prefer_not_to_say: I'd prefer not to say
     socio_economic_status:
-      never_lower: I'm not currently (or previously) at a lower socio-economic status
-      currently_lower: I'm currently at a lower socio-economic status
-      previously_lower: I've previously been at a lower socio-economic status
+      never_lower: I'm not at the bottom of the ladder
+      currently_lower: I think I am at the bottom part of the ladder
+      previously_lower: I think I might have been at the bottom part of the ladder
       prefer_not_to_say: I'd prefer not to say
 
   employee_assessment:
