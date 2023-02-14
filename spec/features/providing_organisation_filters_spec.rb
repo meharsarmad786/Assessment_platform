@@ -115,7 +115,7 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
     end
 
     it 'I can provide multiple groups' do
-      expect(page).to have_content "First let's add the different groups that you'd like to be able to view separately in your results."
+      expect(page).to have_content "First let's add the different staff groups that you'd like to be able to view separately in your results."
       fill_in placeholder: 'e.g. Middle management', with: 'Finance'
       click_link 'Add'
       fill_in placeholder: 'e.g. Middle management', currently_with: '', with: 'Sales'
@@ -126,7 +126,7 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
     end
 
     it 'I cannot provide multiple groups with the same name' do
-      expect(page).to have_content "First let's add the different groups that you'd like to be able to view separately in your results."
+      expect(page).to have_content "First let's add the different staff groups that you'd like to be able to view separately in your results."
       fill_in placeholder: 'e.g. Middle management', with: 'Finance'
       click_link 'Add'
       fill_in placeholder: 'e.g. Middle management', currently_with: '', with: 'Finance'
@@ -152,10 +152,10 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
     end
 
     it "I am told if I don't provide any group" do
-      expect(page).to have_content "First let's add the different groups that you'd like to be able to view separately in your results."
+      expect(page).to have_content "First let's add the different staff groups that you'd like to be able to view separately in your results."
       click_button 'Continue'
       expect(page).to have_content "You wanted to view the results by department, but you haven't added any departments here."
-      expect(page).to have_content "First let's add the different groups that you'd like to be able to view separately in your results."
+      expect(page).to have_content "First let's add the different staff groups that you'd like to be able to view separately in your results."
     end
 
     it 'I can delete a group' do
@@ -186,7 +186,7 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
       expect(page).to have_content "Let's add the different settings that you'd like to be able to view separately in your results."
       add_two_locations
       click_button 'Continue'
-      expect(page).to have_content "First let's add the different groups that you'd like to be able to view separately in your results."
+      expect(page).to have_content "First let's add the different staff groups that you'd like to be able to view separately in your results."
       fill_in placeholder: 'e.g. Middle management', with: 'Finance'
       click_link 'Add'
       fill_in placeholder: 'e.g. Middle management', currently_with: '', with: 'Sales'

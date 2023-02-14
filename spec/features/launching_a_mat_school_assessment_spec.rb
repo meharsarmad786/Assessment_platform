@@ -25,7 +25,7 @@ RSpec.feature 'Launching a school assessment', type: :feature, js: true do
     context 'when school does not have groups' do
       it 'starts an assessment' do
         expect(page).to have_content 'We want to display your results in a way that makes sense for your setting.'
-        expect(page).to have_content 'Do you have different groups that you\'d like to be able to view separately?'
+        expect(page).to have_content 'Do you have different staff groups that you\'d like to be able to view separately?'
         click_button 'Continue'
         expect(page).to have_content 'Let\'s add the different settings that you\'d like to be able to view separately in your results.'
         fill_in placeholder: 'e.g. Setting name', with: 'School 1'
@@ -45,14 +45,14 @@ RSpec.feature 'Launching a school assessment', type: :feature, js: true do
       context 'when school has groups' do
         it 'starts an assessment' do
           expect(page).to have_content 'We want to display your results in a way that makes sense for your setting.'
-          expect(page).to have_content 'Do you have different groups that you\'d like to be able to view separately?'
+          expect(page).to have_content 'Do you have different staff groups that you\'d like to be able to view separately?'
           page.find('.switch').click
           click_button 'Continue'
           expect(page).to have_content 'Let\'s add the different settings that you\'d like to be able to view separately in your results.'
           fill_in placeholder: 'e.g. Setting name', with: 'School 1'
           select country.name
           click_button 'Continue'
-          expect(page).to have_content 'First let\'s add the different groups that you\'d like to be able to view separately in your results.'
+          expect(page).to have_content 'First let\'s add the different staff groups that you\'d like to be able to view separately in your results.'
           fill_in placeholder: 'e.g. Middle management', with: 'Marketing'
           click_button 'Continue'
           expect(page).to have_content 'Now let\'s think about completing the Self Assessment'
