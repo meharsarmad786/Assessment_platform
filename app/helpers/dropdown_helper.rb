@@ -79,12 +79,12 @@ module DropdownHelper
 
   # Method to determine if the year-on-year option should be rendered.
   # Returns a bool.
-  def render_year_on_year?(completed_assessments)
-    completed_assessments.count > 1
+  def render_year_on_year?(survey_type, completed_assessments)
+    survey_type != :self_assessment && completed_assessments.count > 1
   end
 
   def supports_groups?(survey_type:)
-    survey_type == :staff
+    survey_type != :student
   end
 
   private

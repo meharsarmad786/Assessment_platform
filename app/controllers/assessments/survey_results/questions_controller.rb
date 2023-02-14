@@ -82,11 +82,7 @@ module Assessments
       private
 
       def find_survey!
-        @survey = if @survey_type == :staff
-          @assessment.employee_survey
-        elsif @survey_type == :student
-          @assessment.student_survey
-        end
+        @survey = @survey_result.survey
       end
 
       def load_question

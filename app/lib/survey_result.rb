@@ -1,10 +1,17 @@
-# helper methods for the survey results module
+# Public: Helper class to use StaffSurvey or StudentSurveys interchangebly in the results views.
 class SurveyResult
   def self.valid_types
     ['staff', 'student'].freeze
   end
 
-  def initialize(survey_type)
+  attr_reader :assessment
+
+  # Public: Initializes the SurveyResult.
+  #
+  # survey: An instance of either StaffSurvey or StudentSurvey.
+  # assessment: An instance of Assessment.
+  def initialize(assessment, survey_type)
+    @assessment = assessment
     @survey_type = survey_type
   end
 
@@ -12,11 +19,19 @@ class SurveyResult
     @survey_type.to_sym
   end
 
-  def survey(assessment)
+  def survey
     if survey_type == :staff
       assessment.employee_survey
     elsif survey_type == :student
       assessment.student_survey
+    end
+  end
+
+  def surveys
+    if survey_type == :staff
+      assessment.staff_surveys
+    elsif survey_type == :student
+      assessment.student_surveys
     end
   end
 
@@ -28,8 +43,12 @@ class SurveyResult
     klass.all_demographics
   end
 
-  def supports_groups?
-    survey_type == :staff
+  def displayable_filters
+    if survey_type == :staff
+      StaffSurvey.filterable_demographics_by_version(survey.demographics_version)
+    elsif survey_type == :student
+      StudentSurvey.demographics_filterable
+    end
   end
 
   private

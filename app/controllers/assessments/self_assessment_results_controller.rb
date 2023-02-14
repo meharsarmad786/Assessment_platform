@@ -7,8 +7,9 @@ class Assessments::SelfAssessmentResultsController < ApplicationController
   after_action :track_view_results, only: :index
 
   def index
+    @survey = @assessment.representative_survey
     @sections = Section.representative.joins(:survey)
-      .where(survey: { id: @assessment.representative_survey })
+      .where(survey: { id: @survey })
       .order(:number)
     @representatives = @assessment.representatives
     @locations = @assessment.locations

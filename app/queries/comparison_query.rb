@@ -71,12 +71,10 @@ class ComparisonQuery
         aggregated_answers_scope: aggregated_answers_scope
       }
 
-      survey_result = SurveyResult.new(aggregated_answers_scope)
-      survey = survey_result.survey(assessment)
-
       # Is the question part of our assessment? If not, assume we want old
       # question.
-      unless survey.questions.where(id: question.id).exists?
+      survey_result = SurveyResult.new(assessment, aggregated_answers_scope)
+      unless survey_result.survey.questions.where(id: question.id).exists?
         question = question.old_question
       end
 

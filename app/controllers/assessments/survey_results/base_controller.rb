@@ -61,7 +61,7 @@ module Assessments
       end
 
       def find_survey_result!
-        @survey_result = SurveyResult.new(@survey_type)
+        @survey_result = SurveyResult.new(@assessment, @survey_type)
       end
     end
   end

@@ -1,6 +1,8 @@
 require 'rails_helper'
 
 RSpec.describe 'SurveyResult', type: :unit do
+  let!(:assessment) { create :assessment, :with_student_survey }
+
   describe '#self.valid_types' do
     it 'returns array of valid survey result type' do
       valid_types = SurveyResult.valid_types
@@ -11,7 +13,7 @@ RSpec.describe 'SurveyResult', type: :unit do
   end
 
   context 'with a staff survey result' do
-    let(:survey_result) { SurveyResult.new('staff') }
+    let(:survey_result) { SurveyResult.new(assessment, 'staff') }
 
     describe '#survey_type' do
       it 'returns the survey type as a sym' do
@@ -35,25 +37,29 @@ RSpec.describe 'SurveyResult', type: :unit do
       end
     end
 
-    describe '#supports_groups?' do
-      it 'returns an array of staff survey demographics' do
-        expect(survey_result.supports_groups?).to be(true)
+    describe '#survey' do
+      it 'returns the employee survey' do
+        expect(survey_result.survey).to eq(assessment.employee_survey)
       end
     end
 
-    context 'with an assessment' do
-      let(:assessment) { create :assessment }
+    describe '#surveys' do
+      it 'returns the employee survey' do
+        expect(survey_result.surveys).to eq(assessment.staff_surveys)
+      end
+    end
 
-      describe '#survey' do
-        it "assessment's returns the employee survey" do
-          expect(survey_result.survey(assessment)).to eq(assessment.employee_survey)
-        end
+    describe '#displayable_filters' do
+      it 'returns the correct demographics for the filter checkboxes' do
+        expect(survey_result.displayable_filters).to eq(
+          ['sex', 'gender', 'sexuality', 'ethnic_group', 'disability', 'religion', 'parental_status']
+        )
       end
     end
   end
 
   context 'with a student survey result' do
-    let(:survey_result) { SurveyResult.new('student') }
+    let(:survey_result) { SurveyResult.new(assessment, 'student') }
 
     describe '#survey_type' do
       it 'returns the survey type as a sym' do
@@ -77,19 +83,23 @@ RSpec.describe 'SurveyResult', type: :unit do
       end
     end
 
-    describe '#supports_groups?' do
-      it 'returns an array of staff survey demographics' do
-        expect(survey_result.supports_groups?).to be(false)
+    describe '#survey' do
+      it 'returns the student survey' do
+        expect(survey_result.survey).to eq(assessment.student_survey)
       end
     end
 
-    context 'with an assessment' do
-      let(:assessment) { create :assessment, :with_student_survey }
+    describe '#surveys' do
+      it 'returns the student surveys' do
+        expect(survey_result.surveys).to eq(assessment.student_surveys)
+      end
+    end
 
-      describe '#survey' do
-        it "assessment's returns the student survey" do
-          expect(survey_result.survey(assessment)).to eq(assessment.student_survey)
-        end
+    describe '#displayable_filters' do
+      it 'returns the correct demographics for the filter checkboxes' do
+        expect(survey_result.displayable_filters).to eq(
+          [:sex, :ethnic_group, :religion, :age_group, :parental_status, :single_parent, :socio_economic_status]
+        )
       end
     end
   end
