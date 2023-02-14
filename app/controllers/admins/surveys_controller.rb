@@ -1,4 +1,5 @@
 class Admins::SurveysController < Admins::BaseController
+  before_action :set_survey, only: [:show, :edit, :update]
   before_action :validate_survey!, only: :update
 
   # GET admin/surveys or admin/surveys.json
@@ -31,12 +32,9 @@ class Admins::SurveysController < Admins::BaseController
   end
 
   def edit
-    @survey = Survey.find(params[:id])
   end
 
   def update
-    @survey = Survey.find(params[:id])
-
     @survey.draft = false if params[:commit] == 'Publish'
 
     if @survey.update(survey_params)
@@ -50,7 +48,6 @@ class Admins::SurveysController < Admins::BaseController
   end
 
   def show
-    @survey = Survey.find(params[:id])
     @sections = @survey
       .sections
       .includes(questions: :child_questions)
@@ -63,9 +60,11 @@ class Admins::SurveysController < Admins::BaseController
     params.require(:survey).permit(:name, :respondent_type)
   end
 
-  def validate_survey!
-    @survey = Survey.find(params[:id])
+  def set_survey
+    @survey ||= Survey.find(params[:id])
+  end
 
+  def validate_survey!
     if params[:commit] == 'Publish' && @survey.sections.none? # TODO: this will need changing to be questions
       redirect_to edit_admins_survey_path(@survey), flash: { alert: 'Please add sections and questions to the survey before it is published.' }
     end
