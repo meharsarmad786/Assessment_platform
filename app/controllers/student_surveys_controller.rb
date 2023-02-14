@@ -67,6 +67,6 @@ class StudentSurveysController < ApplicationController
   end
 
   def find_student_survey
-    @student_survey = @assessment.student_survey
+    @student_survey = StudentSurvey.find(params[:id])
   end
 end
