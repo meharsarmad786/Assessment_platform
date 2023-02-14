@@ -89,6 +89,7 @@ en:
             disability: Disability / Additional Needs
             religion: Religion
             age: Age
+            age_group: Age Group
             parental_status: Parent / Carer
             socio_economic_status: Socio-Econ. Status
     survey_results:
