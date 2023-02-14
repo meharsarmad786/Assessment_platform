@@ -6,7 +6,7 @@ RSpec.describe ProcessStudentSurveyWorker, type: :worker do
 
   before do
     # ensure student surveys are enabled
-    assessment.organisation.update(student_surveys_enabled_at: Time.current)
+    assessment.organisation.enable_student_surveys!
     # ensure the assessment has the student survey attached
     assessment.update!(student_survey: survey)
     # ensure the assessment is in the correct state to launch student surveys
@@ -18,7 +18,7 @@ RSpec.describe ProcessStudentSurveyWorker, type: :worker do
     assessment.transition_to! :employee_assessment_closed
     assessment.transition_to! :employee_assessment_processed
     # ensure student surveys are launched
-    assessment.update(student_survey_launched_at: Time.current)
+    assessment.launch_student_survey!
   end
 
   context 'when passed an assessment id with the assessment in the correct state' do
