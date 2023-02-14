@@ -34,6 +34,15 @@ class StudentSurvey < Result
 
   demographics_unfilterable! :identifies_disability_as
 
+  # Returns which country this submission is for. It'll either be the submission's location or the whole assessment location.
+  def country
+    if submission.location.present?
+      submission.location.country
+    else
+      submission.assessment.country
+    end
+  end
+
   def survey_type
     :student
   end

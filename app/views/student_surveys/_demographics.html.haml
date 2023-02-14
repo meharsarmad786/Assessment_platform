@@ -1,0 +1,78 @@
+- if hidden_demographics.include? 'sex'
+  = render 'hidden_demographic', form: form, field: :sex
+- else
+  .mb-7.lg:mb-10
+    = render 'field_label' do
+      = render 'required'
+      I was born as a:
+    - @demographics[:sex].each do |key, value|
+      = render 'radio_button', form: form, field: :sex, value: key, label: t("student_survey.sex.#{key}"), is_required: true
+
+- if hidden_demographics.include? 'ethnic_group'
+  = render 'hidden_demographic', form: form, field: :ethnic_group
+- else
+  .mb-7.lg:mb-10
+    = render 'field_label' do
+      = render 'required'
+      My race and ethnicity:
+    - @demographics[:ethnic_group].each do |key, value|
+      = render 'radio_button', form: form, field: :ethnic_group, value: key, label: t("student_survey.ethnic_group.#{key}"), is_required: true
+
+- if hidden_demographics.include? 'disability'
+  = render 'hidden_demographic', form: form, field: :identifies_disability_as
+- else
+  .mb-7.lg:mb-10
+    = render 'field_label' do
+      = render 'required'
+      I need more help due to my:
+    - @demographics[:identifies_disability_as].each do |key, value|
+      = render 'radio_button', form: form, field: :identifies_disability_as, value: key, label: t("student_survey.identifies_disability_as.#{key}"), is_required: true
+
+- if hidden_demographics.include? 'religion'
+  = render 'hidden_demographic', form: form, field: :religion
+- else
+  .mb-7.lg:mb-10
+    = render 'field_label' do
+      = render 'required'
+      My religion:
+    - @demographics[:religion].each do |key, value|
+      = render 'radio_button', form: form, field: :religion, value: key, label:  t("student_survey.religion.#{key}"), is_required: true
+
+- if hidden_demographics.include? 'age'
+  = render 'hidden_demographic', form: form, field: :age_group
+- else
+  .mb-7.lg:mb-10
+    = render 'field_label' do
+      = render 'required'
+      My age:
+    - @demographics[:age_group].each do |key, value|
+      = render 'radio_button', form: form, field: :age, value: key, label: t("student_survey.age_group.#{key}"), is_required: true
+
+- if hidden_demographics.include? 'parental_status'
+  = render 'hidden_demographic', form: form, field: :parental_status
+- else
+  .mb-7.lg:mb-10
+    = render 'field_label' do
+      = render 'required'
+      I live with:
+    - @demographics[:parental_status].each do |key, value|
+      = render 'radio_button', form: form, field: :parental_status, value: key, label: t("student_survey.parental_status.#{key}"), is_required: true
+
+- if hidden_demographics.include? 'single_parent'
+  = render 'hidden_demographic', form: form, field: :single_parent
+- else
+  .mb-7.lg:mb-10
+    = render 'field_label' do
+      How many grown ups look after you?
+    - @demographics[:single_parent].each do |key, value|
+      = render 'radio_button', form: form, field: :single_parent, value: key, label: t("student_survey.single_parent.#{key}"), is_required: false
+
+- if hidden_demographics.include? 'socio_economic_status'
+  = render 'hidden_demographic', form: form, field: :socio_economic_status
+- else
+  .mb-7.lg:mb-10
+    = render 'field_label' do
+      = render 'required'
+      Where am I on my local ladder?
+    - @demographics[:socio_economic_status].each do |key, value|
+      = render 'radio_button', form: form, field: :socio_economic_status, value: key, label:  t("student_survey.socio_economic_status.#{key}"), is_required: true
