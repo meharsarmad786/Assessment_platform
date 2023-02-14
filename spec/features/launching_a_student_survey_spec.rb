@@ -1,6 +1,9 @@
 require 'rails_helper'
 
 RSpec.describe 'Launching the student survey', js: true, type: :feature do
+  let(:survey) { create :survey, :student }
+  let!(:active_student_survey) { ActiveSurvey.create(survey: survey, respondent_type: :student) }
+
   context 'MAT with student surveys enabled' do
     let!(:organisation) { create :organisation, :multi_academy_trust, :with_student_surveys_enabled }
 
@@ -40,6 +43,12 @@ RSpec.describe 'Launching the student survey', js: true, type: :feature do
             expect(page).to have_content('10%')
           end
 
+          it 'displays the result sample' do
+            # reload the page
+            visit root_path
+            expect(page).to have_content('Your results will appear here once you have closed the surveys')
+          end
+
           it 'can close the student survey and see the processing widget output' do
             # reload the page
             visit root_path
@@ -52,6 +61,8 @@ RSpec.describe 'Launching the student survey', js: true, type: :feature do
 
             expect(page).to have_content('Your Student Survey is being processed')
             expect(page).not_to have_content('Close Survey')
+
+            expect(page).not_to have_content('Your results will appear here once you have closed the surveys')
           end
 
           it 'can close the student survey' do

@@ -74,6 +74,16 @@ class StaffSurvey < Result
 
   belongs_to :employee
 
+  EXCLUDED_DEMOGRAPHICS = [
+    [:gender, :prefer_not_to_say],
+    [:sex, :prefer_not_to_say],
+    [:sexuality, :prefer_not_to_say],
+    [:religion, :prefer_not_to_say],
+    [:parental_status, :prefer_not_to_say],
+    [:disability, :prefer_not_to_say],
+    [:ethnic_group, :prefer_not_to_say]
+  ].freeze
+
   # Returns which country this submission is for. It'll either be the lsubmission's location or the whole assessment location.
   def country
     if submission.location.present?
@@ -186,15 +196,10 @@ class StaffSurvey < Result
     # Snippet of SQL that refers to the demographics we don't want to group
     # up e.g. 'prefer not to say'.
     def excluded_demographics_sql(table)
-      <<~SQL.squish.freeze
-        ((#{table}.gender IS NULL OR #{table}.gender != 5)
-        AND (#{table}.sex IS NULL OR #{table}.sex != 2)
-        AND (#{table}.sexuality IS NULL OR #{table}.sexuality != 2)
-        AND (#{table}.religion IS NULL OR #{table}.religion != 6)
-        AND (#{table}.parental_status IS NULL OR #{table}.parental_status != 4)
-        AND (#{table}.disability IS NULL OR #{table}.disability != 2)
-        AND (#{table}.ethnic_group IS NULL OR #{table}.ethnic_group != 18))
-      SQL
+      conditions = EXCLUDED_DEMOGRAPHICS.map do |enum, value|
+        "(#{table}.#{enum} IS NULL OR #{table}.#{enum} != #{send(enum.to_s.pluralize)[value]})"
+      end
+      "(#{conditions.join(" AND ")})"
     end
   end
 end
