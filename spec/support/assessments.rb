@@ -20,6 +20,22 @@ def close_assessment!
   end
 end
 
+def transition_from_setting_up_to_employee_assessment_processed(assessment)
+  assessment.transition_to! :setting_up
+  assessment.transition_to! :self_assessment_launched
+  assessment.transition_to! :self_assessment_closed
+  assessment.transition_to! :employee_assessment_launched
+  assessment.transition_to! :employee_assessment_closed
+  assessment.transition_to! :employee_assessment_processed
+end
+
+def launch_student_survey!(assessment)
+  assessment.organisation.enable_student_surveys!
+  transition_from_setting_up_to_employee_assessment_processed(assessment)
+  assessment.launch_student_survey!
+  assessment.reload
+end
+
 # Safe way to trigger student survey closure. Assumes you're on the dashboard
 def close_student_survey!
   Sidekiq::Testing.inline! do

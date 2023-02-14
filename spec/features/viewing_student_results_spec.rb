@@ -9,19 +9,12 @@ RSpec.describe 'Viewing student results', type: :feature do
   let(:owner) { organisation.owner }
 
   before do
-    assessment.organisation.enable_student_surveys!
+    # Tie the assessment to the correct student survey
+    # Tie the answer2 to the correct student survey
     assessment.update!(student_survey: survey)
     answer2.question.section.update(survey: survey)
 
-    assessment.transition_to! :setting_up
-    assessment.transition_to! :self_assessment_launched
-    assessment.transition_to! :self_assessment_closed
-    assessment.transition_to! :employee_assessment_launched
-    assessment.transition_to! :employee_assessment_closed
-    assessment.transition_to! :employee_assessment_processed
-
-    assessment.launch_student_survey!
-    assessment.reload
+    launch_student_survey!(assessment)
 
     sign_in_and_otp owner
     visit '/'
