@@ -37,4 +37,23 @@ class StudentSurvey < Result
   def survey_type
     :student
   end
+
+  def self.all_demographics_with_choices
+    @choices ||= {}
+
+    all_demographics.each do |demographic|
+      @choices[demographic.to_s] = send(demographic.to_s.pluralize)
+    end
+
+    @choices.with_indifferent_access
+  end
+
+  # Snippet of SQL that refers to the demographics we don't want to group
+  # up e.g. 'prefer not to say'.
+  def self.excluded_demographics_sql(table)
+    conditions = EXCLUDED_DEMOGRAPHICS.map do |enum, value|
+      "(#{table}.#{enum} IS NULL OR #{table}.#{enum} != #{send(enum.to_s.pluralize)[value]})"
+    end
+    "(#{conditions.join(" AND ")})"
+  end
 end

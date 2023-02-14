@@ -55,7 +55,7 @@ class StudentSurveys::AnswersController < ApplicationController
     end
 
     if @submission.is_completed?
-      redirect_to edit_student_survey_path(@student_survey)
+      redirect_to edit_student_survey_path(@student_survey, organisation_id: @submission.assessment.organisation.id)
     else
       # Either go to the next section, or if this one's the last one, go to the
       # first incomplete one.

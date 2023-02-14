@@ -1,8 +1,9 @@
 # Responsible for handling the Student Surveys.
 class StudentSurveysController < ApplicationController
-  before_action :find_organisation, :find_assessment, :ensure_student_survey_launched!,
-    :find_location, only: [:new, :create]
+  before_action :find_organisation, :find_assessment, :ensure_student_survey_launched!, only: [:new, :create, :edit]
   before_action :find_first_section, only: [:create]
+  before_action :find_student_survey, :load_demographics, only: [:edit]
+  before_action :find_location, except: [:edit]
 
   # Landing page for students that have just clicked the url shared
   # with them by their teacher - generated on the owner/champion's dashboard
@@ -59,5 +60,13 @@ class StudentSurveysController < ApplicationController
     unless @section
       redirect_to root_url, alert: 'Sorry, you cannot complete an assessment at this time'
     end
+  end
+
+  def load_demographics
+    @demographics = StudentSurvey.all_demographics_with_choices
+  end
+
+  def find_student_survey
+    @student_survey = @assessment.student_survey
   end
 end
