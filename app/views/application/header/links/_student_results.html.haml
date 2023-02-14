@@ -1,25 +1,7 @@
--# Organisation has not enabled student surveys
--# This link is only for organisation owners
-- if !current_user.organisation.student_surveys_enabled? && current_user.type == :owner
-  .lg:hidden
-    = link_to student_survey_request_organisation_path(current_user.organisation), method: :post, class: 'text-[22px] text-grey-3 tracking-tighter test-student-surveys', data: { confirm: "Would you like someone to contact you to get access to the student assessment module?" } do
-      = inline_svg_tag("icons/lock-chameleon.svg", class: "h-4 w-4 inline")
-      Student Results
-      .text-xs
-        New! Click to find out more
-
-  .hidden.lg:flex
-    = link_to student_survey_request_organisation_path(current_user.organisation), method: :post, class: 'flex items-center mt-[-2px] text-grey-2 test-student-surveys', data: { confirm: "Would you like someone to contact you to get access to the student assessment module?" } do
-      .text-center
-        = inline_svg_tag("icons/lock-chameleon.svg", class: "h-4 mx-auto")
-        Student Results
-        .text-xs
-          New! Click to find out more
-
-  -# Organisation has enabled student surveys
-  -# Student survey has been processed
-  -# Link enabled and can be active in navigation
-- elsif current_user.organisation.current_assessment&.student_surveys_processed?
+-# Organisation has enabled student surveys
+-# Student survey has been processed
+-# Link enabled and can be active in navigation
+- if @show_student_results_link
   .lg:hidden
     = render 'application/header/links/mobile', text: 'Student Results', path: assessment_survey_results_url(current_user.organisation.current_assessment, :student)
 
