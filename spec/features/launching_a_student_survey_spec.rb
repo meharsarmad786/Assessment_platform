@@ -46,7 +46,7 @@ RSpec.describe 'Launching the student survey', js: true, type: :feature do
           it 'displays the result sample' do
             # reload the page
             visit root_path
-            expect(page).to have_content('Your results will appear here once you have closed the surveys')
+            expect(page).to have_content('Your student results will appear here once you have closed the surveys')
           end
 
           it 'can close the student survey and see the processing widget output' do
@@ -62,7 +62,7 @@ RSpec.describe 'Launching the student survey', js: true, type: :feature do
             expect(page).to have_content('Your Student Survey is being processed')
             expect(page).not_to have_content('Close Survey')
 
-            expect(page).not_to have_content('Your results will appear here once you have closed the surveys')
+            expect(page).not_to have_content('Your student results will appear here once you have closed the surveys')
           end
 
           it 'can close the student survey' do
