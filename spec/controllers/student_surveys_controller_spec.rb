@@ -1,10 +1,10 @@
 require 'rails_helper'
 
 RSpec.describe StudentSurveysController do
-  let(:organisation) { create(:organisation, :with_student_surveys_enabled, name: 'test') }
-  let(:survey) { create(:survey, :student) }
+  let!(:organisation) { create(:organisation, :with_student_surveys_enabled, name: 'test') }
+  let!(:survey) { create(:survey, :student) }
   let!(:section) { create(:section, :student, survey: survey) }
-  let(:assessment) { create(:assessment, :employee_assessment_processed, organisation: organisation) }
+  let!(:assessment) { create(:assessment, :employee_assessment_processed, organisation: organisation, student_survey: survey) }
   let!(:active_student_survey) { ActiveSurvey.create(survey: survey, respondent_type: :student) }
 
   describe 'POST #create' do
