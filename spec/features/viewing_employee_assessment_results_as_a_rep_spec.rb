@@ -176,7 +176,7 @@ RSpec.describe 'Viewing staff results', type: :feature, js: true do
         end
 
         # Comments are scoped to setting
-        find('.text-center', text: 'Staff comments (1)').click
+        find('.text-center', text: 'Their comments (1)').click
         expect(page).to have_content(comment_1)
         expect(page).to_not have_content(comment_2)
 
@@ -220,7 +220,7 @@ RSpec.describe 'Viewing staff results', type: :feature, js: true do
         end
 
         # Comments are scoped to settings
-        find('.text-center', text: 'Staff comments (1)').click
+        find('.text-center', text: 'Their comments (1)').click
         expect(page).to have_content(comment_2)
         expect(page).to_not have_content(comment_1)
 

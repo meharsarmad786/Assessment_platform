@@ -64,8 +64,8 @@ RSpec.describe 'Viewing tickbox answers', js: true do
         page.scroll_to(question_element, :center)
         question_element.click
 
-        expect(page).to have_text('Staff comments (1)')
-        find('.text-center', text: 'Staff comments (1)').click
+        expect(page).to have_text('Their comments (1)')
+        find('.text-center', text: 'Their comments (1)').click
         expect(page).to have_content('Hello!!')
       end
     end
