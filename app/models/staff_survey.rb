@@ -74,7 +74,7 @@ class StaffSurvey < Result
 
   belongs_to :employee
 
-  # Returns which country this submission is for. It'll either be the lsubmission's location or the whole assessment location.
+  # Returns which country this submission is for. It'll either be the submission's location or the whole assessment location.
   def country
     if submission.location.present?
       submission.location.country

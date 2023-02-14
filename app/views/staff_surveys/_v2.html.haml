@@ -10,7 +10,7 @@
 
 - if hidden_demographics.include? 'gender'
   = render 'hidden_demographic', form: form, field: :gender
-- else 
+- else
   .mb-7.lg:mb-10
     = render 'field_label' do
       = render 'required'
@@ -47,12 +47,12 @@
         = render 'required'
         Do you consider yourself to have a disability or additional needs?
       - @demographics[:disability].each do |key, value|
-        = render 'radio_button', 
-          form: form, 
-          field: :disability, 
-          value: key, 
-          label: fallback_t("employee_assessment.disability.#{key}", "v2"), 
-          is_required: true, 
+        = render 'radio_button',
+          form: form,
+          field: :disability,
+          value: key,
+          label: fallback_t("employee_assessment.disability.#{key}", "v2"),
+          is_required: true,
           unfold_if_selected: ['yes', 'additional_needs', 'both'].include?(key)
 
     %div{data: {unfolding_demographics_target: 'unfolding'}}
@@ -116,7 +116,7 @@
   Watch out! This logic is different to the other demographics. That's because
   pregnancy is an optional demographic (our only one that isn't also unfolding).
 
-  So in this case we don't need to render a hidden field to mark it as 
+  So in this case we don't need to render a hidden field to mark it as
   prefer_not_to_say, we can just not render it at all.
 - unless hidden_demographics.include? 'pregnancy'
   .mb-7.lg:mb-10
