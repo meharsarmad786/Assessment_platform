@@ -108,6 +108,115 @@ RSpec.describe 'Filling out student survey', js: true, type: :feature do
             end
           end
         end
+
+        context 'when filling out personal details' do
+          # Country is required to determine hidden_demographics
+          let(:country) { create :country }
+          before do
+            assessment.update(country: country)
+            assessment.student_survey = section.survey
+            visit "/organisations/#{organisation.id}/student_surveys/start"
+            click_link "Let's go!"
+            expect(page).to have_content section.lead
+            complete_student_survey_section(section)
+            click_button 'Continue'
+            expect(page).to have_content section_2.lead
+            complete_student_survey_section(section_2)
+            click_button 'Continue'
+          end
+
+          it 'students are asked for some personal details' do
+            expect(page).to have_content 'Before you finish...'
+            expect(page).to have_content 'We know that there is no-one more you-er than you...'
+          end
+
+          # Turned off JavaScript to test a flash message instead of a pop-up
+          it 'students must fill in all personal details', js: false do
+            choose 'student_survey_sex_boy'
+
+            click_button 'Confirm and submit assessment'
+            expect(page).to_not have_content 'Thank you, you did it!'
+            expect(page).to have_content 'Please complete all the question'
+          end
+
+          it 'can fill in all required demographics' do
+            choose 'student_survey_sex_boy'
+            choose 'student_survey_ethnic_group_other_arab'
+            choose 'student_survey_identifies_disability_as_physical'
+            choose 'student_survey_religion_none'
+            choose 'student_survey_age_group_group_a'
+            choose 'student_survey_parental_status_carer'
+            choose 'student_survey_single_parent_yes'
+            choose 'student_survey_socio_economic_status_never_lower'
+
+            click_button 'Confirm and submit assessment'
+            expect(page).to have_content "Thank you,\nyou did it!"
+            # Check the new demographics actually save; we had a bug where
+            # they didn't. Bit of an ugly check but saves closing the
+            # assessment and checking results.
+            expect(StudentSurvey.last.socio_economic_status).to eq('never_lower')
+          end
+
+          describe 'hidden demographics' do
+            # Hide them _all_. This may seem extreme but we had an issue
+            # where just _one_ demographic, if hidden, didn't work properly.
+            # So this will help us catch anything like that.
+            let(:hidden_demographics) {
+              StaffSurvey.demographics_by_version('v2').keys - StaffSurvey.optional_v2_demographics
+            }
+
+            context 'if the assessment is in a country with hidden demographics' do
+              before do
+                country.update(hidden_demographics: hidden_demographics)
+                # Refresh
+                visit current_path
+              end
+
+              it 'lets you submit & marks answers as prefer not to say' do
+                click_button 'Confirm and submit assessment'
+                expect(page).to have_content "Thank you,\nyou did it!"
+
+                student_survey = StudentSurvey.last
+                expect(student_survey.sex).to eq 'prefer_not_to_say'
+                expect(student_survey.ethnic_group).to eq 'prefer_not_to_say'
+                expect(student_survey.identifies_disability_as).to eq 'prefer_not_to_say'
+                expect(student_survey.religion).to eq 'prefer_not_to_say'
+                expect(student_survey.age_group).to eq 'prefer_not_to_say'
+                expect(student_survey.parental_status).to eq 'prefer_not_to_say'
+                expect(student_survey.single_parent).to eq 'prefer_not_to_say'
+                expect(student_survey.socio_economic_status).to eq 'prefer_not_to_say'
+              end
+            end
+
+            context 'if the submission belongs to a location with hidden demographics' do
+              let(:location) { create :location, country: country }
+
+              before do
+                # Being a bit sneaky here.
+                country.update(hidden_demographics: hidden_demographics)
+                StudentSurvey.last.submission.update(location: location)
+
+                # Refresh
+                visit current_path
+              end
+
+              it 'lets you submit & marks answers as prefer not to say' do
+                click_button 'Confirm and submit assessment'
+                expect(page).to have_content "Thank you,\nyou did it!"
+
+                student_survey = StudentSurvey.last
+                expect(student_survey.sex).to eq 'prefer_not_to_say'
+                expect(student_survey.ethnic_group).to eq 'prefer_not_to_say'
+                expect(student_survey.identifies_disability_as).to eq 'prefer_not_to_say'
+                expect(student_survey.religion).to eq 'prefer_not_to_say'
+                expect(student_survey.age_group).to eq 'prefer_not_to_say'
+                expect(student_survey.parental_status).to eq 'prefer_not_to_say'
+                expect(student_survey.single_parent).to eq 'prefer_not_to_say'
+                expect(student_survey.socio_economic_status).to eq 'prefer_not_to_say'
+              end
+            end
+          end
+        end
       end
     end
   end

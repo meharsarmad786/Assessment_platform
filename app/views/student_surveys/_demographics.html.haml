@@ -58,7 +58,7 @@
     - @demographics[:parental_status].each do |key, value|
       = render 'radio_button', form: form, field: :parental_status, value: key, label: t("student_survey.parental_status.#{key}"), is_required: true
 
-- if hidden_demographics.include? 'single_parent'
+- if hidden_demographics.include? 'parental_status'
   = render 'hidden_demographic', form: form, field: :single_parent
 - else
   .mb-7.lg:mb-10
