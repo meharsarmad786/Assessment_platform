@@ -71,6 +71,10 @@ class Organisation < ApplicationRecord
       .first
   end
 
+  def latest_assessment_state
+    current_assessment&.latest_state
+  end
+
   # For friendly landing pages. By putting the ID at the start, it'll always
   # get converted to just an ID when looking up by ID.
   def to_param

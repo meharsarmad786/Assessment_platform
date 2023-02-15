@@ -51,6 +51,22 @@ class Assessment < ApplicationRecord
     @state_machine ||= AssessmentStateMachine.new(self, transition_class: AssessmentTransition)
   end
 
+  def latest_state
+    return current_state if organisation.membership_active_until < Time.current
+    return student_survey_state if current_state == 'employee_assessment_processed' && student_surveys_launched?
+
+    current_state
+  end
+
+  def student_survey_state
+    state = 'student_survey_not_enabled'
+    state = 'student_survey_enabled' if student_surveys_enabled?
+    state = 'student_survey_launched' if student_surveys_launched?
+    state = 'student_survey_closed' if student_surveys_closed?
+    state = 'student_survey_processed' if student_surveys_processed?
+    state
+  end
+
   def additional_information_complete?
     country_required = locations.none?
     !(

@@ -20,8 +20,8 @@
           %td.p-1= user.organisation&.name
           %td.p-1= user.representative_for&.map(&:name)&.join(', ')
           %td.p-1
-            - if user.owner_of&.current_assessment
-              = display_assessment_state(user.owner_of.current_assessment.current_state)
+            - if user.organisation.present?
+              = display_assessment_state(user.organisation.latest_assessment_state)
           %td.p-1.flex.justify-end{ 'data-controller': 'admin-actions', 'data-admin-actions-target': 'dropdownToggle' }
             .relative.inline-block.text-left
               %button.button.purple.flex.gap-x-2{ 'data-action': 'click->admin-actions#openDropdown click@window->admin-actions#handleClick', id: "actions-for-user-#{user.id}"}

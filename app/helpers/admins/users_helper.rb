@@ -7,6 +7,8 @@ module Admins::UsersHelper
       'Staff Survey processed'
     when 'employee_assessment_closed'
       'Staff Survey closed'
+    when 'student_survey_processed'
+      'Both surveys processed'
     else
       current_state.humanize
     end
