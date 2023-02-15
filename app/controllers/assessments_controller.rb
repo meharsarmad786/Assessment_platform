@@ -153,6 +153,7 @@ class AssessmentsController < ApplicationController
       redirect_to root_path
       return
     end
+
     @assessment.close_student_survey!
     redirect_to root_path
   rescue => e

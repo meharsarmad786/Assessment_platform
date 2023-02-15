@@ -6,8 +6,8 @@ module Assessments
       before_action :load_section, :load_aggregated_answers
 
       def show
-        @important_questions = ImportantQuestions.new @assessment, StaffSurvey.demographics_filterable
-        @achievement_questions = AchievementQuestions.new @assessment, StaffSurvey.demographics_filterable
+        @important_questions = ImportantQuestions.new(@assessment, @survey_result.filterable_demographics, aggregated_answers_scope: @survey_type)
+        @achievement_questions = AchievementQuestions.new @assessment, @survey_result.filterable_demographics
 
         render layout: false
       end
@@ -19,7 +19,7 @@ module Assessments
       # shown due to fewer than 6 results. This is pretty painful...
       def load_aggregated_answers
         @aggregated_answers = @assessment.aggregated_answers
-          .staff
+          .send(@survey_type)
           .joins(:question)
           .where(questions: { section_id: @section })
 

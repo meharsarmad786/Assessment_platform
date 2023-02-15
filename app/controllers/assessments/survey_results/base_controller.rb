@@ -2,9 +2,14 @@ module Assessments
   module SurveyResults
     class BaseController < ApplicationController
       include HasFilterableParams
+      include HasSurveyResults
 
-      before_action :authenticate_user!, :find_organisation!, :load_assessment!,
-        :ensure_assessment_is_paid!
+      before_action :authenticate_user!
+      before_action :find_organisation!
+      before_action :load_assessment!
+      before_action :ensure_assessment_is_paid!
+      before_action :find_survey_type!
+      before_action -> { find_survey_result!(@assessment, @survey_type) }
 
       private
 

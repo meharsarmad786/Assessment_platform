@@ -37,7 +37,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
     it 'trying to view the results redirects with a nice flash message' do
       visit "/assessments/#{assessment.id}/survey_results/staff"
-      expect(page).to have_content 'You cannot view the survey results. No staff have responded yet.'
+      expect(page).to have_content 'You cannot view the survey results, there are no responses yet.'
       expect(page).to have_content 'You have launched your Staff Surveys'
     end
   end

@@ -23,29 +23,7 @@ class Survey < ApplicationRecord
     active_survey.save
   end
 
-  def likert_questions_enabled?
-    case respondent_type
-    when 'representative'
-      false
-    when 'employee'
-      true
-    when 'student'
-      true
-    else
-      false
-    end
-  end
-
-  def progress_questions_enabled?
-    case respondent_type
-    when 'representative'
-      true
-    when 'employee'
-      false
-    when 'student'
-      false
-    else
-      false
-    end
+  def survey_editor
+    SurveyEditor.new(self)
   end
 end

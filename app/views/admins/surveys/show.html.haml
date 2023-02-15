@@ -31,10 +31,11 @@
 
       - if @survey.draft?
         .text-right
-          = link_to t('.new_tick_question'), new_admins_section_tick_question_path(section), class: 'button green'
-          - if @survey.progress_questions_enabled?
+          - if @survey.survey_editor.can_add_progress_questions?
             = link_to t('.new_progress_question'), new_admins_section_progress_question_path(section), class: 'button green'
-          - if @survey.likert_questions_enabled?
+          - if @survey.survey_editor.can_add_tick_questions?
+            = link_to t('.new_tick_question'), new_admins_section_tick_question_path(section), class: 'button green'
+          - if @survey.survey_editor.can_add_likert_questions?
             = link_to t('.new_likert_question'), new_admins_section_likert_question_path(section), class: 'button green'
 
   - if @sections.empty?

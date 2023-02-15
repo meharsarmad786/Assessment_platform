@@ -43,6 +43,15 @@ class StudentSurvey < Result
     end
   end
 
+  EXCLUDED_DEMOGRAPHICS = [
+    [:sex, :prefer_not_to_say],
+    [:ethnic_group, :prefer_not_to_say],
+    [:religion, :prefer_not_to_say],
+    [:age_group, :prefer_not_to_say],
+    [:parental_status, :prefer_not_to_say],
+    [:socio_economic_status, :prefer_not_to_say]
+  ].freeze
+
   def survey_type
     :student
   end

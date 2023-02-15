@@ -13,7 +13,7 @@
             active_assessment_year_value: @assessment.created_at.year,
             assessment_value: @assessment.id,
             comparison_value: 'comparison',
-            url_value: assessment_comparisons_question_filter_demographics_url(@assessment, 'staff', @question, comparison_params)
+            url_value: assessment_comparisons_question_filter_demographics_url(@assessment, @survey_type, @question, comparison_params)
           }
         }
       }
@@ -23,7 +23,7 @@
           comparison_type: 'comparison',
           selected_filters: @filters || [],
           labels: @comparisons.map(&:label),
-          sets: @comparisons.map { |comparison| comparison.as_demographic_data_for(@question, @filters, aggregated_answers_scope: :staff) }
+          sets: @comparisons.map { |comparison| comparison.as_demographic_data_for(@question, @filters, aggregated_answers_scope: @survey_type) }
 
     - if @recommendations.any?
       = render 'assessments/survey_results/recommendations', recommendations: @recommendations

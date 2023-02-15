@@ -73,14 +73,15 @@ class ComparisonQuery
 
       # Is the question part of our assessment? If not, assume we want old
       # question.
-      unless assessment.employee_survey.questions.where(id: question.id).exists?
+      survey_result = SurveyResult.new(assessment, aggregated_answers_scope)
+      unless survey_result.survey.questions.where(id: question.id).exists?
         question = question.old_question
       end
 
       # It's possible the old question doesn't exist either e.g. if the question
       # isn't mapped. DemographicsData will handle that for us by returning an
       # empty set of data when we inspect it.
-      DemographicsData.all(assessment, question, StaffSurvey.all_demographics, options)
+      DemographicsData.all(assessment, question, survey_result.all_demographics, options)
     end
   end
 
