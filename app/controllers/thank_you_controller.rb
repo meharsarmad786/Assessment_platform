@@ -4,4 +4,6 @@ class ThankYouController < ApplicationController
   layout 'rainbow'
 
   def show; end
+
+  def show_student; end
 end

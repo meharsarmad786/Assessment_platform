@@ -51,7 +51,7 @@ class StudentSurveysController < ApplicationController
     end
 
     # TODO: this will need a touch
-    redirect_to thank_you_path
+    redirect_to thank_you_student_path
 
   rescue ActiveRecord::RecordInvalid => e
     Rollbar.error e, "Error submitting Student Survey #{@student_survey.id}"

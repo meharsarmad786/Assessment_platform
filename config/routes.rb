@@ -12,6 +12,7 @@ Rails.application.routes.draw do
 
   # Thank you shown after an employee completes their assessment.
   get '/thank_you', to: 'thank_you#show'
+  get '/thank_you_student', to: 'thank_you#show_student', as: :thank_you_student
 
   resources :staff_surveys, only: [:new, :create, :edit, :update] do
     collection do
