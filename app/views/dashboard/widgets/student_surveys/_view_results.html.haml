@@ -1,0 +1,26 @@
+- if @organisation.student_surveys_enabled? && @assessment.student_surveys_launched?
+  - if @assessment.student_surveys_processed?
+    = render 'dashboard/utility/card_container' do
+      %h2.title.text-xl.xl:text-2xl Here are your Student results
+      %p.mb-8.leading-5.text-sm.md:text-base
+        Your Student Survey results
+        are ready to view.
+      - @student_survey_sections.each do |section|
+        .border-dotted.border-b-2.flex.justify-between
+          %p.font-semibold.py-1.md:py-2.flex-grow.pr-2.text-xs.md:text-sm.lg:text-base.leading-tight #{section.number}. #{section.title}
+          .flex-shrink.flex.justify-between.items-center
+            = turbo_frame_tag "preview-bar-section-#{section.id}",
+              src: preview_assessment_section_bar_path(@assessment, 'student', section),
+              loading: 'lazy'
+
+
+      = link_to assessment_survey_results_path(@assessment, 'student'), title: 'View full student results', class: 'button black mt-8 text-md' do
+        View full results
+        = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
+  - elsif !@assessment.student_surveys_closed?
+    = render 'dashboard/utility/card_container', classes: 'out-of-focus' do
+      %h2.font-semibold.text-lg.leading-tight.mb-4
+        Your student results will appear here once you have closed the surveys
+      %ol
+        - @student_survey_sections.limit(5).each_with_index do |section|
+          = render 'dashboard/utility/single_result_sample', number: section.number, title: section.title

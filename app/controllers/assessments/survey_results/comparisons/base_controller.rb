@@ -6,8 +6,15 @@ module Assessments
       # assessments they're looking at, handles any custom comparison filtering
       # etc.
       class BaseController < ApplicationController
-        before_action :authenticate_user!, :find_organisation!, :find_completed_assessments!,
-          :load_comparison_sets, :ensure_assessment_is_paid!, :set_comparison!
+        include HasSurveyResults
+        before_action :authenticate_user!
+        before_action :find_organisation!
+        before_action :find_completed_assessments!
+        before_action :find_survey_type!
+        before_action :load_comparison_sets
+        before_action -> { find_survey_result!(@assessment, @survey_type) }
+        before_action :ensure_assessment_is_paid!
+        before_action :set_comparison!
 
         private
 
@@ -22,13 +29,13 @@ module Assessments
 
         def load_comparison_sets
           if params[:compare]
-            @comparisons = ComparisonQuery.for(@organisation, aggregated_answers_scope: :staff, comparison_options: comparison_filters)
+            @comparisons = ComparisonQuery.for(@organisation, aggregated_answers_scope: @survey_type, comparison_options: comparison_filters)
           else
             # Default to current year & previous year
             assessments = @completed_assessments.last(2)
             @comparisons = ComparisonQuery.for(
               @organisation,
-              aggregated_answers_scope: :staff,
+              aggregated_answers_scope: @survey_type,
               comparison_options: [
                 { assessment: assessments[0] },
                 { assessment: assessments[1] }

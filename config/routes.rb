@@ -87,6 +87,7 @@ Rails.application.routes.draw do
         end
       end
     end
+
     resources :self_assessment_results, only: :index, module: 'assessments'
   end
 

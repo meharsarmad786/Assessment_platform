@@ -11,5 +11,9 @@ FactoryBot.define do
     trait :employee do
       respondent_type { :employee }
     end
+
+    trait :student do
+      respondent_type { :student }
+    end
   end
 end

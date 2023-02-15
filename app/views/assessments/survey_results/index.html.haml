@@ -1,6 +1,6 @@
 .md:flex.justify-between.mb-8
   %div
-    %h1.title.text-base.md:text-3xl.mb-0.md:mb-2 Hey #{current_user.name}! Your staff are finished.
+    %h1.title.text-base.md:text-3xl.mb-0.md:mb-2 Hey #{current_user.name}! Your #{@survey_type.to_s.pluralize} are finished.
     %p.text-xs.md:text-lg.leading-tight Take a detailed look at their responses
 
   %div.my-2
@@ -38,7 +38,7 @@
              departments: @departments,
              assessment: @assessment,
              completed_assessments: @completed_assessments,
-             survey_type: :staff
+             survey_type: @survey_type
 
   - @sections.each do |section|
     = render 'assessments/survey_results/section', section: section, comparison: @comparison

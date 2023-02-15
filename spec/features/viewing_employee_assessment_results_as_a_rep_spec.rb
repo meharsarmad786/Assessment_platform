@@ -120,7 +120,7 @@ RSpec.describe 'Viewing staff results', type: :feature, js: true do
       expect(parsed_event_message_details.dig('distinct_id')).to eq("user-#{rep.id}")
       expect(parsed_event_message_details.dig('User role')).to eq('Representative')
       expect(parsed_event_message_details.dig('$email')).to eq(rep.email)
-      expect(parsed_event_message_details.dig('Results type')).to eq('Employee assessment')
+      expect(parsed_event_message_details.dig('Results type')).to eq('Staff survey')
       expect(parsed_event_message_details.dig('Organisation name')).to eq(user.organisation.name)
 
       # Check whether profile properties are right
@@ -176,7 +176,7 @@ RSpec.describe 'Viewing staff results', type: :feature, js: true do
         end
 
         # Comments are scoped to setting
-        find('.text-center', text: 'Staff comments (1)').click
+        find('.text-center', text: 'Their comments (1)').click
         expect(page).to have_content(comment_1)
         expect(page).to_not have_content(comment_2)
 
@@ -220,7 +220,7 @@ RSpec.describe 'Viewing staff results', type: :feature, js: true do
         end
 
         # Comments are scoped to settings
-        find('.text-center', text: 'Staff comments (1)').click
+        find('.text-center', text: 'Their comments (1)').click
         expect(page).to have_content(comment_2)
         expect(page).to_not have_content(comment_1)
 

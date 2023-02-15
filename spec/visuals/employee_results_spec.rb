@@ -68,11 +68,11 @@ RSpec.describe 'Employee results', :js, :visual, type: :feature do
       find("#expand-section-#{employee_answer.question.section.number}-question-scores").click
       expect(page).to_not have_text 'Fetching results...'
       find("#expand-#{employee_answer.question.id}").click
-      expect(page).to have_text 'Staff comments'
+      expect(page).to have_text 'Their comments'
 
       page.percy_snapshot page, name: 'Viewing staff results with expanded sections'
 
-      find('.text-center', text: 'Staff comments (1)').click
+      find('.text-center', text: 'Their comments (1)').click
       page.percy_snapshot page, name: 'Viewing comments on question results'
 
       find('.text-center', text: 'Why this is important').click

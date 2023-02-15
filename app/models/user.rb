@@ -88,6 +88,10 @@ class User < ApplicationRecord
     !(owner_of.present? || representative_for.any?)
   end
 
+  def owner?
+    type == :owner
+  end
+
   def type
     if owner_of.present?
       :owner

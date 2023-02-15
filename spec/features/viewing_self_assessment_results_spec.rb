@@ -68,7 +68,7 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
         end
 
         it 'can see an overview of the results on the dashboard' do
-          expect(page).not_to have_content 'Your results will appear here'
+          expect(page).not_to have_content 'Your staff results will appear here'
           expect(page).to have_content 'Here are your Self Assessment results'
         end
 

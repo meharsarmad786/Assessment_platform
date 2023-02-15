@@ -138,8 +138,8 @@ RSpec.describe OrganisationsController do
             # check the subject
             expect(email.subject).to eq("#{organisation.name} is interested in purchasing student surveys")
             # check the body
-            expect(email.body.to_s).to include("#{organisation.name} is interested in purchasing student surveys to add to their existing staff survey description")
-            expect(email.body.to_s).to include("Please reach out to #{organisation.owner.email} for more information")
+            expect(email.body.to_s).to include("#{organisation.name} is interested in purchasing student surveys to add to their existing staff survey subscription.")
+            expect(email.body.to_s).to include('Please reach out to the organisation owner to let them know that you have received this request and advise them on next steps.')
           end
 
           context 'with a different recipient' do

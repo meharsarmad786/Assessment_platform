@@ -65,7 +65,7 @@ class StudentSurveysController < ApplicationController
       .order(number: :asc)
       .first
 
-    unless @section
+    unless @section.present?
       redirect_to root_url, alert: 'Sorry, you cannot complete an assessment at this time'
     end
   end

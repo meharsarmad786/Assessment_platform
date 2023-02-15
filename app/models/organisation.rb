@@ -27,6 +27,10 @@ class Organisation < ApplicationRecord
     update!(student_surveys_enabled_at: Time.now)
   end
 
+  def disable_student_surveys!
+    update!(student_surveys_enabled_at: nil)
+  end
+
   def users
     owner = User.where(owner_of: self)
     all_users = owner + viewers + current_reps
@@ -44,10 +48,6 @@ class Organisation < ApplicationRecord
 
   def departments
     current_assessment&.departments || Department.none
-  end
-
-  def student_surveys_enabled?
-    student_surveys_enabled_at.present? && student_surveys_enabled_at <= Time.now
   end
 
   def mat?

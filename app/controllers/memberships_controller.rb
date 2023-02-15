@@ -86,7 +86,8 @@ class MembershipsController < ApplicationController
     assessment_params = {
       num_of_respondents: respondents,
       employee_survey: active_employee_survey.survey,
-      representative_survey: active_representative_survey.survey
+      representative_survey: active_representative_survey.survey,
+      student_survey: active_student_survey.survey
     }
 
     # If owner selected student surveys as an option
@@ -104,10 +105,8 @@ class MembershipsController < ApplicationController
       end
 
       # Specify number of students that will take the Student Survey
-      # and set an active one for an assessment
       assessment_params.merge!(
-        students_on_role: students,
-        student_survey: active_student_survey.survey
+        students_on_role: students
       )
     end
 
