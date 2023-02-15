@@ -10,7 +10,7 @@ module Admins::UsersHelper
     when 'student_survey_processed'
       'Both surveys processed'
     else
-      current_state.humanize
+      current_state&.humanize
     end
   end
 end
