@@ -252,8 +252,8 @@ en:
       parent_or_guardian: A parent or guardian
       prefer_not_to_say: I prefer not to say
     single_parent:
-      yes: One
-      no: More than one
+      "yes": One
+      "no": More than one
       prefer_not_to_say: I'd prefer not to say
     socio_economic_status:
       never_lower: I'm not at the bottom of the ladder
