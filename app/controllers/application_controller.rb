@@ -35,11 +35,7 @@ class ApplicationController < ActionController::Base
     return unless organisation
 
     # This link is only for organisation owners, they can request student surveys if they are not enabled yet
-    @show_request_student_survey_link = if current_user.owner? && !organisation.student_surveys_enabled?
-      true
-    else
-      false
-    end
+    @show_request_student_survey_link = current_user.owner? && !organisation.student_surveys_enabled?
 
     current_assessment = organisation.current_assessment
     # If student surveys are enabled, show link to the results
@@ -48,11 +44,7 @@ class ApplicationController < ActionController::Base
     @student_results_link_enabled = organisation.student_surveys_enabled? && current_assessment&.student_surveys_processed?
 
     # Can only see training hub once current assessment has been paid for
-    @show_training_hub_link = if current_assessment&.in_state?('unpaid')
-      false
-    else
-      true
-    end
+    @show_training_hub_link = current_assessment&.in_state?('unpaid')
 
     # If org has at least one completed assessment, everything is visible.
     if organisation.assessments.in_state('employee_assessment_processed').any?
