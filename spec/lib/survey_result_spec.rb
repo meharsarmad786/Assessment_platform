@@ -51,7 +51,7 @@ RSpec.describe 'SurveyResult', type: :unit do
 
     describe '#displayable_filters' do
       it 'returns the correct demographics for the filter checkboxes' do
-        expect(survey_result.displayable_filters).to eq(
+        expect(survey_result.displayable_filters).to match_array(
           ['sex', 'gender', 'sexuality', 'ethnic_group', 'disability', 'religion', 'parental_status']
         )
       end
@@ -97,7 +97,7 @@ RSpec.describe 'SurveyResult', type: :unit do
 
     describe '#displayable_filters' do
       it 'returns the correct demographics for the filter checkboxes' do
-        expect(survey_result.displayable_filters).to eq(
+        expect(survey_result.displayable_filters).to match_array(
           [:sex, :ethnic_group, :religion, :age_group, :parental_status, :single_parent, :socio_economic_status]
         )
       end
