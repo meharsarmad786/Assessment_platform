@@ -4,7 +4,6 @@ FactoryBot.define do
 
     sex { 0 }
     ethnic_group { 0 }
-    disability { 0 }
     identifies_disability_as { 0 }
     religion { 0 }
     age_group { 0 }

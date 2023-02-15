@@ -1,11 +1,19 @@
 # Handles showing the results to the employee assessment to the owner.
 class Assessments::SurveyResultsController < ApplicationController
   include HasFilterableParams
+  include HasSurveyResults
   # This logs a _lot_. Until we reduce the SQL, silence the SQL.
   around_action :silence_logs
 
-  before_action :authenticate_user!, :find_organisation!, :find_assessment!, :find_survey_type!,
-    :ensure_assessment_is_paid!, :find_surveys!, :find_survey!, :find_sections!
+  before_action :authenticate_user!
+  before_action :find_organisation!
+  before_action :find_assessment!
+  before_action :find_survey_type!
+  before_action -> { find_survey_result!(@assessment, @survey_type) }
+  before_action :ensure_assessment_is_paid!
+  before_action :find_survey!
+  before_action :find_surveys!
+  before_action :find_sections!
   before_action :find_completed_assessments!, only: :index
 
   after_action :track_view_results, only: :index
@@ -19,9 +27,9 @@ class Assessments::SurveyResultsController < ApplicationController
     set_departments_and_department! unless @survey_type == 'student'
 
     find_aggregated_answers!(aggregated_answers_scope: @survey_type)
-    set_demographics_data(demographics, aggregated_answers_scope: @survey_type)
+    set_demographics_data(aggregated_answers_scope: @survey_type)
 
-    setup_important_and_achievement_questions!(demographics, aggregated_answers_scope: @survey_type)
+    setup_important_and_achievement_questions!(aggregated_answers_scope: @survey_type)
     set_self_assessment_overview
   end
 
@@ -42,29 +50,12 @@ class Assessments::SurveyResultsController < ApplicationController
     @assessment = @organisation.assessments.find(params[:assessment_id])
   end
 
-  # allow list
-  def find_survey_type!
-    @survey_type = if params[:survey_type] == 'staff'
-      :staff
-    elsif params[:survey_type] == 'student'
-      :student
-    end
-  end
-
   def find_surveys!
-    @surveys = if @survey_type == :staff
-      @assessment.staff_surveys
-    elsif @survey_type == :student
-      @assessment.student_surveys
-    end
+    @surveys = @survey_result.surveys
   end
 
   def find_survey!
-    @survey = if @survey_type == :staff
-      @assessment.employee_survey
-    elsif @survey_type == :student
-      @assessment.student_survey
-    end
+    @survey = @survey_result.survey
   end
 
   def find_sections!
@@ -100,12 +91,12 @@ class Assessments::SurveyResultsController < ApplicationController
     @aggregated_answers = AggregatedAnswer.send(aggregated_answers_scope).where assessment_id: @assessment.id
   end
 
-  def set_demographics_data(demographics, aggregated_answers_scope:)
+  def set_demographics_data(aggregated_answers_scope:)
     question = @aggregated_answers.limit(1).first.question
     @demographics_data = DemographicsData.all(
       @assessment,
       question,
-      demographics,
+      @survey_result.filterable_demographics,
       department: @department,
       location: @location,
       aggregated_answers_scope: aggregated_answers_scope
@@ -113,9 +104,9 @@ class Assessments::SurveyResultsController < ApplicationController
     @top_3_bottom_3_enabled = @demographics_data.count >= Rails.configuration.minimum_granularity
   end
 
-  def setup_important_and_achievement_questions!(demographics, aggregated_answers_scope:)
-    @important_questions = ImportantQuestions.new(@assessment, demographics, aggregated_answers_scope: aggregated_answers_scope)
-    @achievement_questions = AchievementQuestions.new(@assessment, demographics)
+  def setup_important_and_achievement_questions!(aggregated_answers_scope:)
+    @important_questions = ImportantQuestions.new(@assessment, @survey_result.filterable_demographics, aggregated_answers_scope: aggregated_answers_scope)
+    @achievement_questions = AchievementQuestions.new(@assessment, @survey_result.filterable_demographics)
   end
 
   def set_self_assessment_overview
@@ -129,20 +120,8 @@ class Assessments::SurveyResultsController < ApplicationController
     )
   end
 
-  def demographics
-    if @survey_type == :staff
-      StaffSurvey.demographics_filterable
-    elsif @survey_type == :student
-      StudentSurvey.demographics_filterable
-    end
-  end
-
   def track_view_results
-    if @survey_type == :staff
-      MixpanelTracker.track_view_results(current_user, 'Employee assessment', request.remote_ip) unless current_admin
-    elsif @survey_type == :student
-      MixpanelTracker.track_view_results(current_user, 'Student survey', request.remote_ip) unless current_admin
-    end
+    MixpanelTracker.track_view_results(current_user, "#{@survey_type.to_s.titleize} survey", request.remote_ip) unless current_admin
   end
 
   def silence_logs

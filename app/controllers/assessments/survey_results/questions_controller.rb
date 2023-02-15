@@ -23,8 +23,8 @@ module Assessments
           SQL
           .limit(3)
 
-        @important_questions = ImportantQuestions.new(@assessment, filterable_demographics, aggregated_answers_scope: @survey_type)
-        @achievement_questions = AchievementQuestions.new @assessment, filterable_demographics
+        @important_questions = ImportantQuestions.new(@assessment, @survey_result.filterable_demographics, aggregated_answers_scope: @survey_type)
+        @achievement_questions = AchievementQuestions.new @assessment, @survey_result.filterable_demographics
 
         @resources = Resource.all('Education').for_question(@question)
         set_locations_and_location!
@@ -32,7 +32,7 @@ module Assessments
         @demographics_data = DemographicsData.all(
           @assessment,
           @question,
-          all_demographics,
+          @survey_result.all_demographics,
           location: @location,
           department: @department,
           aggregated_answers_scope: @survey_type
@@ -59,7 +59,7 @@ module Assessments
         @demographics_data = DemographicsData.all(
           @assessment,
           @question,
-          all_demographics,
+          @survey_result.all_demographics,
           location: @location,
           department: @department,
           aggregated_answers_scope: @survey_type,
@@ -82,11 +82,7 @@ module Assessments
       private
 
       def find_survey!
-        @survey = if @survey_type == :staff
-          @assessment.employee_survey
-        elsif @survey_type == :student
-          @assessment.student_survey
-        end
+        @survey = @survey_result.survey
       end
 
       def load_question
@@ -99,22 +95,6 @@ module Assessments
 
         filter_by_location!
         filter_by_department!
-      end
-
-      def filterable_demographics
-        if @survey_type == :staff
-          StaffSurvey.demographics_filterable
-        elsif @survey_type == :student
-          StudentSurvey.demographics_filterable
-        end
-      end
-
-      def all_demographics
-        if @survey_type == :staff
-          StaffSurvey.all_demographics
-        elsif @survey_type == :student
-          StudentSurvey.all_demographics
-        end
       end
     end
   end

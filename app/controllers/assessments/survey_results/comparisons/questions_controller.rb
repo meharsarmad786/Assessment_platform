@@ -71,18 +71,10 @@ module Assessments
           @demographics_data = DemographicsData.all(
             @assessment,
             @question,
-            all_demographics,
+            @survey_result.all_demographics,
             filters: @filters,
             aggregated_answers_scope: @survey_type
           )
-        end
-
-        def all_demographics
-          if @survey_type == :staff
-            StaffSurvey.all_demographics
-          elsif @survey_type == :student
-            StudentSurvey.all_demographics
-          end
         end
       end
     end

@@ -11,8 +11,9 @@ module Assessments
             return
           end
 
+          @survey = @assessment.employee_survey
           # Fetch the sections for the most recent of the two comparisons
-          @sections = @assessment.employee_survey.sections.order(number: :asc)
+          @sections = @survey.sections.order(number: :asc)
 
           if !current_user.owner_of && !current_user.viewable_organisation
             @action_plan_items = @organisation.action_plan_items.where(created_by: current_user)
