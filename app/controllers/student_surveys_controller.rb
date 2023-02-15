@@ -1,8 +1,9 @@
 # Responsible for handling the Student Surveys.
 class StudentSurveysController < ApplicationController
-  before_action :find_organisation, :find_assessment, :ensure_student_survey_launched!, only: [:new, :create, :edit]
-  before_action :find_first_section, only: [:create]
   before_action :find_student_survey, :load_demographics, only: [:edit]
+  before_action :find_organisation, :find_assessment
+  before_action :ensure_student_survey_launched!
+  before_action :find_first_section, only: [:create]
   before_action :find_location, except: [:edit]
 
   # Landing page for students that have just clicked the url shared
@@ -35,8 +36,13 @@ class StudentSurveysController < ApplicationController
 
   private
 
+  # TODO: might want to refactor!
   def find_organisation
-    @organisation = Organisation.find params[:organisation_id]
+    @organisation = if @student_survey
+      @student_survey.submission.assessment.organisation
+    else
+      Organisation.find(params[:organisation_id])
+    end
   end
 
   def find_assessment
