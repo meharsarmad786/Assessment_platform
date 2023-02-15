@@ -46,7 +46,7 @@
       = render 'required'
       My age:
     - @demographics[:age_group].each do |key, value|
-      = render 'radio_button', form: form, field: :age, value: key, label: t("student_survey.age_group.#{key}"), is_required: true
+      = render 'radio_button', form: form, field: :age_group, value: key, label: t("student_survey.age_group.#{key}"), is_required: true
 
 - if hidden_demographics.include? 'parental_status'
   = render 'hidden_demographic', form: form, field: :parental_status
