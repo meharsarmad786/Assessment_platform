@@ -44,7 +44,7 @@ class ApplicationController < ActionController::Base
     @student_results_link_enabled = organisation.student_surveys_enabled? && current_assessment&.student_surveys_processed?
 
     # Can only see training hub once current assessment has been paid for
-    @show_training_hub_link = current_assessment&.in_state?('unpaid')
+    @show_training_hub_link = !current_assessment&.in_state?('unpaid')
 
     # If org has at least one completed assessment, everything is visible.
     if organisation.assessments.in_state('employee_assessment_processed').any?
