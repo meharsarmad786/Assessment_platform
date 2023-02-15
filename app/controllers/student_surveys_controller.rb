@@ -50,7 +50,6 @@ class StudentSurveysController < ApplicationController
       @student_survey.submission.update!(submitted_at: Time.now)
     end
 
-    # TODO: this will need a touch
     redirect_to thank_you_student_path
 
   rescue ActiveRecord::RecordInvalid => e
