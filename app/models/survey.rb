@@ -26,4 +26,10 @@ class Survey < ApplicationRecord
   def survey_editor
     SurveyEditor.new(self)
   end
+
+  def copy!
+    new_survey = self.dup
+    new_survey.draft = true
+    new_survey
+  end
 end

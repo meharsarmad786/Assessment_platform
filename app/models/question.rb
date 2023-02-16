@@ -110,4 +110,49 @@ class Question < ApplicationRecord
       survey.respondent_type
     end
   end
+
+  def deep_copy_to!(new_section)
+    # don't copy child questions twice
+    return if parent_question_id.present?
+
+    new_question = self.dup
+    new_question.section = new_section
+    new_question.save
+
+    # if this question is a parent, copy the child questions
+    if child_questions.any?
+      child_questions.each do |original_child_question|
+        new_child_question = self.dup
+        new_child_question.old_question = nil
+        new_child_question.parent_question = new_question
+        new_child_question.section = new_section
+        new_child_question.save
+
+        # Copy the child question recommendations
+        if original_child_question.recommendations.any?
+          original_child_question.recommendations.each do |original_recommendation|
+            new_recommendation = original_recommendation.copy_to(new_child_question)
+            new_recommendation.save
+          end
+        end
+      end
+    end
+
+    # Copy this question's recommendations
+    if recommendations.any?
+      recommendations.each do |original_recommendation|
+        new_recommendation = original_recommendation.copy_to(new_question)
+        new_recommendation.save
+      end
+    end
+
+    new_question
+  end
+
+  def copy_recommendations_to!(new_question)
+    recommendations.each do |original_recommendation|
+      new_recommendation = original_recommendation.copy_to(new_question)
+      new_recommendation.save
+    end
+  end
 end

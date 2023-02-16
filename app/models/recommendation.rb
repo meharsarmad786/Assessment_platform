@@ -17,4 +17,11 @@ class Recommendation < ApplicationRecord
   def survey_type
     question.survey_type
   end
+
+  def copy_to(new_question)
+    new_recommendation = self.dup
+    new_recommendation.body = body
+    new_recommendation.question = new_question
+    new_recommendation
+  end
 end
