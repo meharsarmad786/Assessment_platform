@@ -45,9 +45,10 @@ RSpec.describe 'Answering tickbox questions' do
 
   context 'as a student', js: true do
     let(:organisation) { create :organisation, :with_student_surveys_enabled }
-    let!(:assessment) { create :assessment, :employee_assessment_processed, organisation: organisation }
+    let!(:assessment) { create :assessment, :employee_assessment_processed, :with_country, organisation: organisation }
     let!(:section) { create(:section, :tick, :student, number: 1) }
     let(:owner) { organisation.owner }
+    let!(:submission) { create :submission, :student, assessment: assessment }
 
     # Active Survey (student) is required for #launch_student_survey!
     let(:survey) { create :survey, :student }

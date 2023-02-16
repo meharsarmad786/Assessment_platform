@@ -62,5 +62,9 @@ FactoryBot.define do
         assessment.transition_to! :employee_assessment_processed
       end
     end
+
+    trait :with_country do
+      country { create(:country) }
+    end
   end
 end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2023_02_02_223426) do
+ActiveRecord::Schema.define(version: 2023_02_13_153100) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -350,7 +350,6 @@ ActiveRecord::Schema.define(version: 2023_02_02_223426) do
     t.bigint "student_id"
     t.integer "sex"
     t.integer "ethnic_group"
-    t.integer "disability"
     t.integer "identifies_disability_as"
     t.integer "religion"
     t.integer "age_group"

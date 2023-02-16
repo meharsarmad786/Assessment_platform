@@ -12,6 +12,7 @@ Rails.application.routes.draw do
 
   # Thank you shown after an employee completes their assessment.
   get '/thank_you', to: 'thank_you#show'
+  get '/thank_you_student', to: 'thank_you#show_student', as: :thank_you_student
 
   resources :staff_surveys, only: [:new, :create, :edit, :update] do
     collection do
@@ -28,7 +29,7 @@ Rails.application.routes.draw do
     get '/student_surveys/start', to: 'student_surveys#new'
   end
 
-  resources :student_surveys, only: [:create, :edit] do
+  resources :student_surveys, only: [:create, :edit, :update] do
     resources :sections, only: [:show], param: :number, module: 'student_surveys'
     resources :answers, only: [:create], module: 'student_surveys'
   end

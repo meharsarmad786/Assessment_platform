@@ -10,7 +10,7 @@ en:
       desktop: Stop impersonating this user
       mobile: Stop impersonating
     user_signed_in: You cannot visit the Admin page while impersonating a User.
-    visit_dashboard : Visit dashboard
+    visit_dashboard: Visit dashboard
     sign_out: Sign out of admin
     manage_active_surveys: Manage Active Surveys
     create_new_survey: Create New Survey
@@ -48,7 +48,7 @@ en:
           updated: "Question updated"
     users:
       index:
-        representative: 'Champion'
+        representative: "Champion"
 
   activerecord:
     attributes:
@@ -68,7 +68,7 @@ en:
         location:
           attributes:
             country:
-              required: 'must be chosen from the list'
+              required: "must be chosen from the list"
 
   assessment:
     shared:
@@ -136,15 +136,15 @@ en:
             # Group
             parents_and_carers: Parents, guardians and carers
           disability:
-            'yes': Disabled
-            'no': Not disabled nor add. needs
+            "yes": Disabled
+            "no": Not disabled nor add. needs
             additional_needs: Additional needs
             both: Both disabled & add. needs
             # Group
             disabled_or_additional_needs: Disabled or additional needs
           belief_in_equal_opportunities:
-            'yes': 'Yes'
-            'no': 'No'
+            "yes": "Yes"
+            "no": "No"
           ethnic_group:
             white_british: White British
             white_irish: White Irish
@@ -177,11 +177,11 @@ en:
             "50_59": 50 - 59
             60_plus: 60+
           single_parent:
-            'yes': Single parents
-            'no': Not single parents
+            "yes": Single parents
+            "no": Not single parents
           pregnancy:
-            'yes': Been pregnant here
-            'no': Not been pregnant here
+            "yes": Been pregnant here
+            "no": Not been pregnant here
           socio_economic_status:
             never_lower: Not low SES
             currently_lower: Current low SES
@@ -257,18 +257,78 @@ en:
         one: Champion is still yet to start the assessment
         other: Champions are still yet to start the assessment
 
+  student_survey:
+    sex:
+      boy: Boy
+      girl: Girl
+      intersex: Intersex
+      not_listed: Something other than above
+      none: Neither a boy nor a girl
+      prefer_not_to_say: I'd prefer not to say
+    ethnic_group:
+      other_arab: Arab
+      asian_or_asian_british: Asian
+      black_african_caribbean_or_black_british: Black
+      indigenous: Indigenous
+      mixed_other: Mixed or multiple ethnic groups
+      white_any: White
+      other_other: I identify as a race or ethnicity that is not listed here
+    identifies_disability_as:
+      physical: Physical disability
+      invisible: Invisible disability
+      chronic: Chronic illness/ pain
+      neurodivergence: Neurodivergence
+      learning: Additional learning needs
+      mental_health: Well-being and mental health needs
+      other: Something else
+      prefer_not_to_say: I'd prefer not to say
+      none: I do not have a disability or additional learning needs
+    religion:
+      buddhist: Buddhist
+      christian: Christian
+      hindu: Hindu
+      jewish: Jewish
+      muslim: Muslim
+      sikh: Sikh
+      none: No religion
+      other: Other religion
+      prefer_not_to_say: I'd prefer not to say
+    age_group:
+      group_a: Early Years
+      group_b: Key stage 1
+      group_c: Key stage 2
+      group_d: Key stage 3
+      group_e: Key stage 4
+      group_f: Key stage 5
+      group_g: 18+
+      prefer_not_to_say: I'd prefer not to say
+    parental_status:
+      carer: A carer
+      none: Someone other than parent, guardian or carer
+      parent_or_guardian: A parent or guardian
+      prefer_not_to_say: I'd prefer not to say
+    single_parent:
+      "yes": One
+      "no": More than one
+      prefer_not_to_say: I'd prefer not to say
+    socio_economic_status:
+      never_lower: I'm not at the bottom of the ladder
+      currently_lower: I think I am at the bottom part of the ladder
+      previously_lower: I think I might have been at the bottom part of the ladder
+      prefer_not_to_say: I'd prefer not to say
+
   survey_results:
     belief_in_equal_opportunities:
-      'no': 'No'
+      "no": "No"
       prefer_not_to_say: I'd prefer not to say
-      'yes': 'Yes'
+      "yes": "Yes"
     disability:
-      'no': 'No'
+      "no": "No"
       prefer_not_to_say: I'd prefer not to say
-      'yes':
-        v1: 'Yes'
-        v2: 'I have a disability'
-      'additional_needs': I have additional needs
+      "yes":
+        v1: "Yes"
+        v2: "I have a disability"
+      "additional_needs": I have additional needs
       both: I have both a disability and additional needs
     ethnic_group:
       groups:
@@ -368,9 +428,9 @@ en:
       none: I don’t identify as having a sexuality or sexual orientation
       prefer_not_to_say: I'd prefer not to say
     disability_declared:
-      'no': 'No'
+      "no": "No"
       prefer_not_to_say: I'd prefer not to say
-      'yes': 'Yes'
+      "yes": "Yes"
     identifies_disability_as:
       physical: Physical Disability
       invisible: Invisible Disability
@@ -389,13 +449,13 @@ en:
       60_plus: 60+
       prefer_not_to_say: I'd prefer not to say
     single_parent:
-      'no': 'No'
+      "no": "No"
       prefer_not_to_say: I'd prefer not to say
-      'yes': 'Yes'
+      "yes": "Yes"
     pregnancy:
-      'no': 'No'
+      "no": "No"
       prefer_not_to_say: I'd prefer not to say
-      'yes': 'Yes'
+      "yes": "Yes"
     socio_economic_status:
       never_lower: I'm not currently (or previously) at a lower socio-economic status
       currently_lower: I'm currently at a lower socio-economic status
@@ -455,8 +515,8 @@ en:
     chosen_option:
       dont_know: I don't know
       in_progress: In progress
-      'no': 'No'
-      'yes': 'Yes'
+      "no": "No"
+      "yes": "Yes"
 
   question:
     response_types:

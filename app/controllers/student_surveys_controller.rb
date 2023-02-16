@@ -1,8 +1,9 @@
 # Responsible for handling the Student Surveys.
 class StudentSurveysController < ApplicationController
-  before_action :find_organisation, :find_assessment, :ensure_student_survey_launched!,
-    :find_location, only: [:new, :create]
+  before_action :load_demographics, :find_student_survey, only: [:edit, :update]
+  before_action :find_organisation, :find_assessment, :ensure_student_survey_launched!
   before_action :find_first_section, only: [:create]
+  before_action :find_location, except: [:edit, :update]
 
   # Landing page for students that have just clicked the url shared
   # with them by their teacher - generated on the owner/champion's dashboard
@@ -30,10 +31,39 @@ class StudentSurveysController < ApplicationController
 
   def edit; end
 
+  def update
+    # Assign so we don't lose progress
+    @student_survey.attributes = student_survey_params
+
+    unless fields_all_present?
+      flash.now[:alert] = 'Please complete all the questions'
+      render :edit
+      return
+    end
+
+    ActiveRecord::Base.transaction do
+      @student_survey.update!(student_survey_params)
+
+      # Mark the submission as submitted
+      @student_survey.submission.update!(submitted_at: Time.now)
+    end
+
+    redirect_to thank_you_student_path
+
+  rescue ActiveRecord::RecordInvalid => e
+    Rollbar.error e, "Error submitting Student Survey #{@student_survey.id}"
+    flash.now[:alert] = 'Oops! Something went wrong submitting your assessment. Please try again.'
+    render :edit
+  end
+
   private
 
   def find_organisation
-    @organisation = Organisation.find params[:organisation_id]
+    @organisation = if @student_survey
+      @student_survey.organisation
+    else
+      Organisation.find(params[:organisation_id])
+    end
   end
 
   def find_assessment
@@ -59,5 +89,22 @@ class StudentSurveysController < ApplicationController
     unless @section.present?
       redirect_to root_url, alert: 'Sorry, you cannot complete an assessment at this time'
     end
+  end
+
+  def find_student_survey
+    @student_survey = StudentSurvey.find(params[:id])
+  end
+
+  def load_demographics
+    @demographics = StudentSurvey.all_demographics_with_choices
+  end
+
+  def student_survey_params
+    params.require(:student_survey).permit(StudentSurvey.all_demographics)
+  end
+
+  def fields_all_present?
+    fields = StudentSurvey.all_demographics
+    fields.all? { |param| student_survey_params[param].present? }
   end
 end
