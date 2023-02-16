@@ -52,7 +52,7 @@ class Assessment < ApplicationRecord
   end
 
   def latest_state
-    return current_state if organisation.membership_active_until < Time.current
+    return '' if organisation.membership_active_until < Time.current
     return student_survey_state if current_state == 'employee_assessment_processed' && student_surveys_launched?
 
     current_state

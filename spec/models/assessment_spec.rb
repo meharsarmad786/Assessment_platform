@@ -69,4 +69,13 @@ RSpec.describe Assessment, type: :model do
 
     expect(assessment_two.latest_state).to eq('student_survey_processed')
   end
+
+  context 'with expired membership' do
+    let(:organisation) { create :organisation, membership_active_until: 1.day.ago }
+    let(:assessment) { create :assessment, :employee_assessment_processed, organisation: organisation }
+
+    it 'resets the latest state' do
+      expect(assessment.latest_state).to eq('')
+    end
+  end
 end
