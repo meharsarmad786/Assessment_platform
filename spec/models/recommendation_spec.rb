@@ -1,21 +1,38 @@
 require 'rails_helper'
 
 RSpec.describe Recommendation, type: :model do
-  context "position cannot be less than 1" do
-    let(:new_question) { create :question, :likert }
-    it 'is not valid' do
-      new_rec = FactoryBot.build :recommendation, question: new_question, position: -1
+  context 'with a staff likert question' do
+    let(:question) { create :question, :likert }
+    let(:recommendation) { build :recommendation, question: question, position: -1 }
 
-      expect(new_rec).not_to be_valid
+    it 'position cannot be less than 1' do
+      expect(recommendation).not_to be_valid
+    end
+
+    describe '#survey_type' do
+      it 'is staff' do
+        expect(recommendation.survey_type).to eq('staff')
+      end
     end
   end
 
-  context "question cannot belong to a Self-assessment" do
-    let(:new_question) { create :question, :progress }
-    it 'is not valid' do
-      new_rec = FactoryBot.build :recommendation, question: new_question
+  context 'with a student likert question' do
+    let(:question) { create :question, :student_likert }
+    let(:recommendation) { build :recommendation, question: question }
 
-      expect(new_rec).not_to be_valid
+    describe '#survey_type' do
+      it 'is student' do
+        expect(recommendation.survey_type).to eq('student')
+      end
+    end
+  end
+
+  context 'with a progress question' do
+    let(:question) { create :question, :progress }
+    let(:recommendation) { build :recommendation, question: question }
+
+    it 'question cannot belong to a Self-assessment' do
+      expect(recommendation).not_to be_valid
     end
   end
 end

@@ -102,4 +102,12 @@ class Question < ApplicationRecord
       "#{section.number}.#{number}"
     end
   end
+
+  def survey_type
+    if survey.respondent_type == 'employee'
+      'staff'
+    else
+      survey.respondent_type
+    end
+  end
 end

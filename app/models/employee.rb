@@ -24,4 +24,12 @@ class Employee < ApplicationRecord
       .where(submissions: { assessment: assessment })
       .count > 0
   end
+
+  def mixpanel_user_role
+    'Employee'
+  end
+
+  def mixpanel_user_id
+    "employee-#{id}"
+  end
 end

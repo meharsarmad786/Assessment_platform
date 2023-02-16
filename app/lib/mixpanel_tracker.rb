@@ -2,8 +2,8 @@
 class MixpanelTracker
   class << self
     def track_sign_up(user, remote_ip)
-      user_id = mixpanel_user_id(user)
-      user_role = mixpanel_user_role(user)
+      user_id = user.mixpanel_user_id
+      user_role = user.mixpanel_user_role
 
       # people properties
       $tracker.people.set(user_id, {
@@ -22,8 +22,8 @@ class MixpanelTracker
     end
 
     def track_sign_in(user, remote_ip)
-      user_id = mixpanel_user_id(user)
-      user_role = mixpanel_user_role(user)
+      user_id = user.mixpanel_user_id
+      user_role = user.mixpanel_user_role
 
       # people properties
       $tracker.people.set_once(user_id, {
@@ -50,8 +50,8 @@ class MixpanelTracker
     end
 
     def track_view_resource(user, resource, resource_type, remote_ip)
-      user_id = mixpanel_user_id(user)
-      user_role = mixpanel_user_role(user)
+      user_id = user.mixpanel_user_id
+      user_role = user.mixpanel_user_role
 
       $tracker.people.set_once(user_id, {
         'First resource viewed': Time.current
@@ -79,8 +79,8 @@ class MixpanelTracker
     end
 
     def track_view_results(user, assessment_type, remote_ip)
-      user_id = mixpanel_user_id(user)
-      user_role = mixpanel_user_role(user)
+      user_id = user.mixpanel_user_id
+      user_role = user.mixpanel_user_role
 
       $tracker.people.set_once(user_id, {
         'First results viewed': Time.current
@@ -104,9 +104,9 @@ class MixpanelTracker
       }, remote_ip)
     end
 
-    def track_add_action_plan_item(user, action_plan_item, item_type, remote_ip)
-      user_id = mixpanel_user_id(user)
-      user_role = mixpanel_user_role(user)
+    def track_add_action_plan_item(user:, action_plan_item:, item_type:, item_source:, remote_ip:)
+      user_id = user.mixpanel_user_id
+      user_role = user.mixpanel_user_role
 
       $tracker.people.set_once(user_id, {
         'First custom item added': Time.current
@@ -124,6 +124,7 @@ class MixpanelTracker
 
       $tracker.track(user_id, 'Add action plan item', {
         'Item type': item_type,
+        'Results source': item_source,
         '$email': user.email,
         'User role': user_role,
         'Deadline': action_plan_item.due_date&.to_date,
@@ -136,7 +137,7 @@ class MixpanelTracker
 
     # Track the mark type that's downloaded: Member | Bronze | Silver | Gold
     def track_download_mark(user, mark_type, remote_ip)
-      user_id = mixpanel_user_id(user)
+      user_id = user.mixpanel_user_id
 
       $tracker.track(user_id, 'Download mark', {
         'Mark type': mark_type,
@@ -145,8 +146,8 @@ class MixpanelTracker
     end
 
     def track_action_plan_item_state(user, action_plan_item, action_plan_item_state, remote_ip)
-      user_id = mixpanel_user_id(user)
-      user_role = mixpanel_user_role(user)
+      user_id = user.mixpanel_user_id
+      user_role = user.mixpanel_user_role
       completed = action_plan_item_state == 'Complete'
       people_properties = {}
 
@@ -178,28 +179,6 @@ class MixpanelTracker
         'Item state': action_plan_item_state,
         'Organisation name': user.organisation.name,
       }, remote_ip)
-    end
-
-    private
-
-    def mixpanel_user_role(user)
-      if user.is_a?(Employee)
-        'Employee'
-      elsif user.is_a?(User)
-        if user.type == :permitted_viewer
-          'Viewer'
-        else
-          user.type.to_s.capitalize
-        end
-      end
-    end
-
-    def mixpanel_user_id(user)
-      if user.is_a?(User)
-        "user-#{user.id}"
-      elsif user.is_a?(Employee)
-        "employee-#{user.id}"
-      end
     end
   end
 end
