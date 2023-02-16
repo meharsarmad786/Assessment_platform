@@ -32,8 +32,8 @@ class Country < ApplicationRecord
 
   # Internal: Ensure all hidden demographics are real demographics.
   def hidden_demographics_are_valid
-    all_demographics = StaffSurvey.all_demographics.map(&:to_s)
-    unless hidden_demographics.all? { |demographic| demographic.in?(all_demographics) }
+    all_demographics = StaffSurvey.all_demographics.keys.map(&:to_s)
+    unless hidden_demographics.all? { |demographic| demographic.in?(all_demographics.keys) }
       errors.add(:hidden_demographics, 'must be a list of valid demographics')
     end
   end

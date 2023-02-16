@@ -36,11 +36,11 @@ class SurveyResult
   end
 
   def filterable_demographics
-    klass.demographics_filterable
+    klass.demographics_filterable.keys
   end
 
   def all_demographics
-    klass.all_demographics
+    klass.all_demographics.keys
   end
 
   private

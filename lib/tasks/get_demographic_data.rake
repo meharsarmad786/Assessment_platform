@@ -21,7 +21,7 @@ task get_demographic_data: :environment do
   end
 
   # set demographics
-  demographics = StaffSurvey.all_demographics.to_choices
+  demographics = StaffSurvey.all_demographics
   # create a new hash and remove values. this is to count number of each demographic
   org_demos = demographics.deep_transform_values { 0 }
   # get the survey for the assessment

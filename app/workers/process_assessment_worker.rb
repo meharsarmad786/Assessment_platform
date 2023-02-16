@@ -233,7 +233,7 @@ class ProcessAssessmentWorker
 
   # A string comparing demographics between table 1 and table 2
   def demographics_equal_between(table_1, table_2)
-    StaffSurvey.all_demographics.map do |demographic|
+    StaffSurvey.all_demographics.keys.map do |demographic|
       "#{table_1}.#{demographic} IS NOT DISTINCT FROM #{table_2}.#{demographic}"
     end.join(' AND ')
   end
@@ -242,14 +242,14 @@ class ProcessAssessmentWorker
   # staff_surveys table.
   def demographics_table_str
     @demographics_table_str =
-      StaffSurvey.all_demographics.map do |demographic|
+      StaffSurvey.all_demographics.keys.map do |demographic|
         "staff_surveys.#{demographic}"
       end.join(', ')
   end
 
   # All demographic columns with commas in between.
   def demographics_str
-    @demographics_str ||= StaffSurvey.all_demographics.join(', ')
+    @demographics_str ||= StaffSurvey.all_demographics.keys.join(', ')
   end
 
   # Hash of attributes to nullify on the staff surveys
@@ -257,7 +257,7 @@ class ProcessAssessmentWorker
     # first nullify the employee_id
     null_attributes_hash = { employee_id: nil }
     # then nullify all of the demographic columns
-    StaffSurvey.all_demographics.each_with_object(null_attributes_hash) do |d, h|
+    StaffSurvey.all_demographics.keys.each_with_object(null_attributes_hash) do |d, h|
       h[d] = nil
     end
     null_attributes_hash

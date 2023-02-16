@@ -96,15 +96,15 @@ class StudentSurveysController < ApplicationController
   end
 
   def load_demographics
-    @demographics = StudentSurvey.all_demographics.to_choices
+    @demographics = StudentSurvey.all_demographics
   end
 
   def student_survey_params
-    params.require(:student_survey).permit(StudentSurvey.all_demographics)
+    params.require(:student_survey).permit(StudentSurvey.all_demographics.keys)
   end
 
   def fields_all_present?
-    fields = StudentSurvey.all_demographics
+    fields = StudentSurvey.all_demographics.keys
     fields.all? { |param| student_survey_params[param].present? }
   end
 end

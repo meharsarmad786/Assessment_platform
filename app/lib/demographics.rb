@@ -1,30 +1,3 @@
-# Public: A custom array class used for storing demographic information and generating choices.
-class DemographicsArray < Array
-  attr_reader :original_class
-
-  # Public: Initializes a new `DemographicsArray` instance.
-  #
-  # original_class - The original class context in which the demographic array was defined.
-  # *args - The initial elements to add to the array.
-  #
-  # Returns a new `DemographicsArray` instance.
-  def initialize(original_class, *args)
-    super(*args)
-    @original_class = original_class
-  end
-
-  # Public: Returns a hash of demographics with choices and their values.
-  def to_choices
-    choices ||= {}
-
-    each do |demographic|
-      choices[demographic.to_s] = original_class.send(demographic.to_s.pluralize)
-    end
-
-    choices.with_indifferent_access
-  end
-end
-
 module Demographics
   extend ActiveSupport::Concern
 
@@ -32,9 +5,11 @@ module Demographics
     class_attribute :demographics
     class_attribute :demographics_unfilterable
     class_attribute :demographics_optional
-    self.demographics = DemographicsArray.new(self)
-    self.demographics_unfilterable = DemographicsArray.new(self)
-    self.demographics_optional = DemographicsArray.new(self)
+    class_attribute :demographics_deprecated
+    self.demographics = {}
+    self.demographics_unfilterable = []
+    self.demographics_optional = []
+    self.demographics_deprecated = {}
   end
 
   class_methods do
@@ -52,8 +27,22 @@ module Demographics
     #
     # See https://github.com/rails/rails/blob/6-1-stable/activerecord/lib/active_record/enum.rb#L158
     def demographic_enum(definitions)
+      # Get the name of the enum.
       name = definitions.keys.first
-      demographics << name
+
+      # Get the hash of demographic choices.
+      choices = definitions.values.first
+
+      # Set the demographics without any deprecated choices.
+      demographics[name] = choices.reject { |key| key.to_s.match(/^_/) }.with_indifferent_access
+
+      # Set the demographics that have been deprecated.
+      demographics_deprecated[name] = choices.reject { |key| key.to_s.match(/^_/).nil? }.transform_keys { |key| key.to_s.sub(/^_/, '').to_sym }.with_indifferent_access
+
+      # Smooth-over the deprecation underscore on any deprecated choices.
+      definitions[name].transform_keys! { |key| key.to_s.sub(/^_/, '').to_sym }
+
+      # Define the enum including the deprecated choices without underscores.
       enum(definitions)
     end
 
@@ -79,7 +68,7 @@ module Demographics
 
     # Returns an array of the demographics that are required
     def demographics_required
-      demographics - demographics_optional
+      demographics.slice(*(demographics.keys - demographics_optional))
     end
 
     # Returns an array of all demographics
@@ -89,7 +78,7 @@ module Demographics
 
     # Returns an array of demographics that can be filtered
     def demographics_filterable
-      all_demographics - demographics_unfilterable
+      all_demographics.slice(*(all_demographics.keys - demographics_unfilterable))
     end
   end
 end

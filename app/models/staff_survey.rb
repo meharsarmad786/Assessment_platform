@@ -15,6 +15,10 @@ class StaffSurvey < Result
     matches_assignment_at_birth: 6,
     non_binary: 4,
     none: 8,
+    _man: 0, # deprecated
+    _woman: 1, # deprecated
+    _trans_man: 2, # deprecated
+    _trans_woman: 3, # deprecated
     prefer_not_to_say: 5
   }, _prefix: true
   demographic_enum sexuality: {
@@ -31,7 +35,22 @@ class StaffSurvey < Result
     mixed_other: 7,
     white_any: 22,
     other_other: 17,
-    prefer_not_to_say: 18
+    _prefer_not_to_say: 18,
+    _white_british: 0,  # deprecated
+    _white_irish: 1,  # deprecated
+    _white_traveller: 2,  # deprecated
+    _white_other: 3,  # deprecated
+    _mixed_white_and_black_caribbean: 4,  # deprecated
+    _mixed_white_and_black_african: 5,  # deprecated
+    _mixed_white_and_asian: 6,  # deprecated
+    _asian_indian: 8,  # deprecated
+    _asian_pakistani: 9,  # deprecated
+    _asian_bangladeshi: 10,  # deprecated
+    _asian_chinese: 11,  # deprecated
+    _asian_other: 12,  # deprecated
+    _black_african: 13,  # deprecated
+    _black_caribbean: 14,  # deprecated
+    _black_other: 15  # deprecated
   }, _prefix: true
   demographic_enum disability: {
     yes: 0,
@@ -79,6 +98,8 @@ class StaffSurvey < Result
     none: 3,
     parent_or_guardian: 5,
     carer: 1,
+    _parent: 0, # deprecated
+    _guardian: 2, # deprecated
     prefer_not_to_say: 4
   }, _prefix: true
   demographic_enum single_parent: {
@@ -96,6 +117,11 @@ class StaffSurvey < Result
     currently_lower: 1,
     previously_lower: 2,
     prefer_not_to_say: 3
+  }, _prefix: true
+  demographic_enum belief_in_equal_opportunities: {
+    _yes: 0, # deprecated
+    _no: 1, # deprecated
+    _prefer_not_to_say: 2 # deprecated
   }, _prefix: true
 
   demographics_unfilterable! :disability_declared, :identifies_disability_as

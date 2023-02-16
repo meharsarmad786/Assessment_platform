@@ -161,7 +161,7 @@ RSpec.describe 'Filling out student survey', js: true, type: :feature do
             # Hide them _all_. This may seem extreme but we had an issue
             # where just _one_ demographic, if hidden, didn't work properly.
             # So this will help us catch anything like that.
-            let(:hidden_demographics) { StaffSurvey.all_demographics }
+            let(:hidden_demographics) { StaffSurvey.all_demographics.keys }
 
             context 'if the assessment is in a country with hidden demographics' do
               before do

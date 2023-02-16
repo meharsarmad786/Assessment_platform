@@ -81,11 +81,11 @@ class StaffSurveysController < ApplicationController
   private
 
   def staff_survey_params
-    params.require(:staff_survey).permit(StaffSurvey.all_demographics)
+    params.require(:staff_survey).permit(StaffSurvey.all_demographics.keys)
   end
 
   def all_required_fields_present?
-    StaffSurvey.demographics_required.all? { |param| staff_survey_params[param].present? }
+    StaffSurvey.demographics_required.keys.all? { |param| staff_survey_params[param].present? }
   end
 
   def find_staff_survey
@@ -124,6 +124,6 @@ class StaffSurveysController < ApplicationController
   end
 
   def load_demographics
-    @demographics = StaffSurvey.all_demographics.to_choices
+    @demographics = StaffSurvey.all_demographics
   end
 end
