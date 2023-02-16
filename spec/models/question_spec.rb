@@ -7,10 +7,16 @@ RSpec.describe Question, type: :model do
   let!(:likert_question) { create :question, :likert }
   let!(:progress_question) { create :question, :progress }
   let!(:tick_question) { create :question, :tick }
+  let!(:student_question) { create :question, :student_likert }
 
   it 'is valid' do
     expect(build(:question, :likert)).to be_valid
     expect(build(:question, :progress)).to be_valid
+  end
+
+  it 'returns the correct survey type' do
+    expect(tick_question.survey_type).to eq('staff')
+    expect(student_question.survey_type).to eq('student')
   end
 
   context 'old_question mappings' do
