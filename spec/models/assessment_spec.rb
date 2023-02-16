@@ -47,4 +47,35 @@ RSpec.describe Assessment, type: :model do
     expect(employee_assessment_processed.student_surveys_launchable?).to be false
     expect(employee_assessment_processed.launch_student_survey!).to be false
   end
+
+  it 'can return the correct latest state' do
+    assessment_two = employee_assessment_processed
+
+    expect(assessment.latest_state).to eq('unpaid')
+    expect(assessment_two.latest_state).to eq('employee_assessment_processed')
+
+    assessment_two.update(student_survey_launched_at: Time.current)
+    assessment_two.reload
+
+    expect(assessment_two.latest_state).to eq('student_survey_launched')
+
+    assessment_two.update(student_survey_closed_at: Time.current)
+    assessment_two.reload
+
+    expect(assessment_two.latest_state).to eq('student_survey_closed')
+
+    assessment_two.update(student_survey_processed_at: Time.current)
+    assessment_two.reload
+
+    expect(assessment_two.latest_state).to eq('student_survey_processed')
+  end
+
+  context 'with expired membership' do
+    let(:organisation) { create :organisation, membership_active_until: 1.day.ago }
+    let(:assessment) { create :assessment, :employee_assessment_processed, organisation: organisation }
+
+    it 'resets the latest state' do
+      expect(assessment.latest_state).to eq('')
+    end
+  end
 end
