@@ -96,7 +96,7 @@ class StudentSurveysController < ApplicationController
   end
 
   def load_demographics
-    @demographics = StudentSurvey.all_demographics_with_choices
+    @demographics = StudentSurvey.all_demographics.to_choices
   end
 
   def student_survey_params
