@@ -204,7 +204,7 @@ RSpec.describe 'Viewing action plan items', type: :feature, js: true do
 
     it 'helpful message is visible' do
       expect(page).to have_text 'Currently there are no items in your action plan.'
-      expect(page).to have_text 'You can add them in the staff results page.'
+      expect(page).to have_text 'You can add them in the staff or student results page.'
     end
   end
 end
