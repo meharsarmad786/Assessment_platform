@@ -2,6 +2,7 @@ class StudentSurvey < Result
   include Demographics
 
   belongs_to :student
+  delegate :organisation, to: :student
 
   demographic_enum sex: {
     boy: 0, girl: 1, intersex: 2, prefer_not_to_say: 3, not_listed: 4, none: 5

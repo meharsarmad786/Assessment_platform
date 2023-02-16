@@ -60,7 +60,7 @@ class StudentSurveysController < ApplicationController
 
   def find_organisation
     @organisation = if @student_survey
-      @student_survey.student.organisation
+      @student_survey.organisation
     else
       Organisation.find(params[:organisation_id])
     end
