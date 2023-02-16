@@ -71,6 +71,7 @@ class StaffSurvey < Result
 
   demographics_unfilterable! :belief_in_equal_opportunities, :disability_declared, :identifies_disability_as
   demographics_optional! :disability_declared,
+    :belief_in_equal_opportunities,
     :identifies_disability_as,
     :pregnancy,
     :single_parent
