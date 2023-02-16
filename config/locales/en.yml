@@ -306,7 +306,7 @@ en:
       carer: A carer
       none: Someone other than parent, guardian or carer
       parent_or_guardian: A parent or guardian
-      prefer_not_to_say: I prefer not to say
+      prefer_not_to_say: I'd prefer not to say
     single_parent:
       "yes": One
       "no": More than one
