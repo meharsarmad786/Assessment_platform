@@ -49,7 +49,6 @@ RSpec.describe StudentSurveysController do
           }
         end.to change { StudentSurvey.count }.by(1)
 
-        # student is related to s
         expect(StudentSurvey.last.student).to eq Student.last
       end
 
@@ -102,6 +101,12 @@ RSpec.describe StudentSurveysController do
   describe 'PATCH #update' do
     let(:student_survey) { create :student_survey }
     let!(:submission) { create :submission, :student, assessment: assessment, result: student_survey }
+    let(:student) { student_survey.student }
+
+    before do
+      student.update(organisation: organisation)
+      student_survey.reload
+    end
 
     let(:params) do
       {
