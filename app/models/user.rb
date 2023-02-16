@@ -112,4 +112,16 @@ class User < ApplicationRecord
   def unaccepted_rep?
     type == :representative && !invitation_accepted?
   end
+
+  def mixpanel_user_role
+    if type == :permitted_viewer
+      'Viewer'
+    else
+      type.to_s.capitalize
+    end
+  end
+
+  def mixpanel_user_id
+    "user-#{id}"
+  end
 end

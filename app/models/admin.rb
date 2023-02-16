@@ -16,4 +16,13 @@ class Admin < ApplicationRecord
   def otp_enabled?
     true
   end
+
+  # I don't think we track admin actions in mixpanel but just in case..
+  def mixpanel_user_role
+    'Admin'
+  end
+
+  def mixpanel_user_id
+    "admin-#{id}"
+  end
 end
