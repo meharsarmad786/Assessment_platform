@@ -25,10 +25,16 @@ module Demographics
     def demographic_enum(definitions)
       name, choices = definitions.first
 
+      # Map an internal understanding of the enum without deprecated choices.
       self.demographics = demographics.merge(name => choices.reject { |key| key.to_s.match?(/^_/) }.with_indifferent_access)
+
+      # Map the deprecated choices of the enum.
       self.demographics_deprecated = demographics_deprecated.merge(name => choices.select { |key| key.to_s.match?(/^_/) }.transform_keys { |key| key.to_s.sub(/^_/, '').to_sym }.with_indifferent_access)
 
+      # Remove leading underscores from all demographic choices.
       definitions[name].transform_keys! { |key| key.to_s.sub(/^_/, '').to_sym }
+
+      # Set the enum.
       enum(definitions)
     end
 
