@@ -145,14 +145,17 @@ class DemographicsData
   # If any of the row's demographics meet one of these conditions we should ignore the whole row.
   def ignored?(row)
     # These demographic groups are ignored in results.
+    # TODO: This is a bit of a hack, we should be able to do something more intelligent here.
     ignored_keys = ['disability_declared', 'identifies_disability_as', 'belief_in_equal_opportunities']
     return true if (row.label_keys & ignored_keys).any?
 
     # These labels are ignored in every demographic group.
+    # TODO: This is a bit of a hack, we should be able to do something more intelligent here.
     ignored_labels = ['prefer_not_to_say', 'not_listed', 'other_other']
     return true if (row.labels & ignored_labels).any?
 
     # These demographic groups ignore the label - 'none'.
+    # TODO: This is a bit of a hack, we should be able to do something more intelligent here.
     ignore_none_label_for_these_keys = ['sex', 'gender', 'sexuality']
 
     return true if row.label_keys.any? { |key| ignore_none_label_for_these_keys.include?(key) && row.get_label(key) == 'none' }
