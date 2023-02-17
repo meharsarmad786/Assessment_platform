@@ -34,7 +34,6 @@ RSpec.describe Survey, type: :model do
 
         expect(duplicate.name).to eq("#{survey.name} - (COPY)")
         expect(duplicate.respondent_type).to eq(survey.respondent_type)
-        expect(duplicate.demographics_version).to eq(survey.demographics_version)
         expect(duplicate.draft).to eq(true)
       end
     end

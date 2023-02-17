@@ -20,7 +20,7 @@ RSpec.describe Question, type: :model do
   end
 
   it 'can be copied to a different section' do
-    survey = Survey.new(name: 'Test survey', respondent_type: 'employee', demographics_version: 'v2')
+    survey = Survey.new(name: 'Test survey', respondent_type: 'employee')
     section = Section.new(survey: survey, title: 'Test section', lead: 'My section', number: 1)
 
     question = create(:question, :likert, :with_child_question, :with_recommendations)
