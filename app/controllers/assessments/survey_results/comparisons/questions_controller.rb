@@ -71,7 +71,7 @@ module Assessments
           @demographics_data = DemographicsData.all(
             @assessment,
             @question,
-            @survey_result.all_demographics.keys,
+            @survey_result.all_demographics,
             filters: @filters,
             aggregated_answers_scope: @survey_type
           )

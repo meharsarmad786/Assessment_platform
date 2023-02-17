@@ -32,7 +32,7 @@ module Assessments
         @demographics_data = DemographicsData.all(
           @assessment,
           @question,
-          @survey_result.all_demographics.keys,
+          @survey_result.all_demographics,
           location: @location,
           department: @department,
           aggregated_answers_scope: @survey_type
@@ -59,7 +59,7 @@ module Assessments
         @demographics_data = DemographicsData.all(
           @assessment,
           @question,
-          @survey_result.all_demographics.keys,
+          @survey_result.all_demographics,
           location: @location,
           department: @department,
           aggregated_answers_scope: @survey_type,
