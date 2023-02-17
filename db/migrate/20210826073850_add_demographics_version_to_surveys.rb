@@ -1,4 +1,6 @@
-class MigrationSurvey < Survey
+class MigrationSurvey < ActiveRecord::Base
+  self.table_name = 'surveys'
+
   enum demographics_version: { v1: 0, v2: 1 }, _suffix: 'demographics'
 
   validates :demographics_version, presence: true,
