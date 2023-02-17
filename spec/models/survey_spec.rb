@@ -32,5 +32,17 @@ RSpec.describe Survey, type: :model do
 
       expect(survey).not_to be_valid
     end
+
+    describe '#copy!' do
+      it 'works' do
+        survey.update(draft: false)
+        duplicate = survey.copy!
+
+        expect(duplicate.name).to eq("#{survey.name} - (COPY)")
+        expect(duplicate.respondent_type).to eq(survey.respondent_type)
+        expect(duplicate.demographics_version).to eq(survey.demographics_version)
+        expect(duplicate.draft).to eq(true)
+      end
+    end
   end
 end

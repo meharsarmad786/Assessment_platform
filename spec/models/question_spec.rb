@@ -19,6 +19,24 @@ RSpec.describe Question, type: :model do
     expect(student_question.survey_type).to eq('student')
   end
 
+  it 'can be copied to a different section' do
+    survey = Survey.new(name: 'Test survey', respondent_type: 'employee', demographics_version: 'v2')
+    section = Section.new(survey: survey, title: 'Test section', lead: 'My section', number: 1)
+
+    question = create(:question, :likert, :with_child_question, :with_recommendations)
+    duplicate = question.deep_copy_to!(section)
+
+    expect(duplicate.title).to eq(question.title)
+    expect(duplicate.section).to eq(section)
+    expect(duplicate.child_questions.first.section).to eq(section)
+    expect(duplicate.child_questions.pluck(:title)).to match_array(question.child_questions.pluck(:title))
+    expect(duplicate.recommendations.pluck(:title)).to match_array(question.recommendations.pluck(:title))
+
+    expect(duplicate.section).to_not eq(question.section)
+    expect(duplicate.child_questions.pluck(:id)).not_to match_array(question.child_questions.pluck(:id))
+    expect(duplicate.recommendations.pluck(:id)).not_to match_array(question.recommendations.pluck(:id))
+  end
+
   context 'old_question mappings' do
     context 'likert -> likert' do
       it 'is valid' do

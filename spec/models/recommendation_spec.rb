@@ -14,6 +14,18 @@ RSpec.describe Recommendation, type: :model do
         expect(recommendation.survey_type).to eq('staff')
       end
     end
+
+    describe '#copy_to' do
+      it 'works' do
+        new_question = create :question, :likert
+        duplicate = recommendation.copy_to(new_question)
+
+        expect(duplicate.title).to eq(recommendation.title)
+        expect(duplicate.question).to eq(new_question)
+        expect(duplicate.body.body).to eq(recommendation.body.body)
+        expect(recommendation.question).to eq(question)
+      end
+    end
   end
 
   context 'with a student likert question' do
