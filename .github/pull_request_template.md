@@ -26,6 +26,5 @@
 - No reps / Multiple reps
 - Self assessment & Employee assessment
 - Single assessment & Multiple assesments
-- V1 & V2 demographics
 - Year-on-year comparison
 - Custom comparison

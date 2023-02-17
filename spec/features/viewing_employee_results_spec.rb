@@ -559,12 +559,11 @@ RSpec.describe 'Viewing employee results', type: :feature do
       end
     end
 
-    context 'V2 survey with two dissimilar employees' do
+    context 'staff survey with two dissimilar employees' do
       let!(:employee_answer3) { create(:answer, :reverse_likert) }
       let!(:employee_answer4) { create(:answer, :reverse_likert, question: employee_answer3.question) }
       before do
         assessment.employee_survey = employee_answer3.question.section.survey
-        assessment.employee_survey.update!(demographics_version: 'v2')
 
         # Pair the self assessment answers with the employee answers.
         # (Representative questions have corresponding employee assessment questions)
@@ -653,8 +652,6 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
     before do
       assessment.employee_survey = question.section.survey
-      # It's a V2 survey
-      assessment.employee_survey.update! demographics_version: 'v2'
       # Pair the self assessment answers with the employee answers.
       # (Representative questions have corresponding employee assessment questions)
       question.update!(number: answer.question.number)
@@ -672,7 +669,6 @@ RSpec.describe 'Viewing employee results', type: :feature do
         answer.update!(question: question)
 
         # Set the employee demographics
-        # (These are v2 demographics)
         answer.submission.result.update!({
           sex: :woman,
           gender: :matches_assignment_at_birth,
@@ -698,7 +694,6 @@ RSpec.describe 'Viewing employee results', type: :feature do
         answer.update!(question: question)
 
         # Set the employee demographics
-        # (as above, are v2)
         answer.submission.result.update!({
           sex: :man,
           gender: :matches_assignment_at_birth,

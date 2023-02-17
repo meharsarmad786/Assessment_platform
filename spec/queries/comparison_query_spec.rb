@@ -17,7 +17,6 @@ RSpec.describe ComparisonQuery, type: :model do
 
     previous_assessment.update(organisation: organisation, created_at: 1.year.ago)
     previous_assessment.employee_survey = previous_question.section.survey
-    previous_assessment.employee_survey.update! demographics_version: 'v2'
 
     previous_assessment.transition_to! :setting_up
     previous_assessment.transition_to! :self_assessment_launched
@@ -40,7 +39,6 @@ RSpec.describe ComparisonQuery, type: :model do
 
     assessment.update(organisation: organisation)
     assessment.employee_survey = question.section.survey
-    assessment.employee_survey.update! demographics_version: 'v2'
 
     assessment.transition_to! :setting_up
     assessment.transition_to! :self_assessment_launched

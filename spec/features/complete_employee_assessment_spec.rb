@@ -170,38 +170,8 @@ RSpec.describe 'Completing the Employee Assessment' do
           end
 
           context 'completing their personal details' do
-            context 'for a 2020 survey' do
+            context 'for a staff survey' do
               before do
-                choose 'staff_survey_sex_man'
-                choose 'staff_survey_gender_man'
-                choose 'staff_survey_ethnic_group_white_british'
-                choose 'staff_survey_sexuality_lgbq'
-                choose 'staff_survey_religion_hindu'
-                choose 'staff_survey_parental_status_carer'
-                choose 'staff_survey_disability_no'
-                choose 'staff_survey_belief_in_equal_opportunities_yes'
-              end
-
-              it 'shows them a thank you page' do
-                click_button 'Confirm and submit assessment'
-                expect(page).to have_content 'Thank you, you did it!'
-              end
-
-              context 'if the assessment is closed before they finish submitting' do
-                before do
-                  assessment.transition_to! :employee_assessment_closed
-                end
-
-                scenario 'they are shown an error message' do
-                  click_button 'Confirm and submit assessment'
-                  expect(page).to have_content 'Sorry, that assessment is unavailable'
-                end
-              end
-            end
-
-            context 'for a 2021 survey' do
-              before do
-                assessment.employee_survey.update(demographics_version: :v2)
                 # refresh the page
                 visit current_path
               end
@@ -256,10 +226,7 @@ RSpec.describe 'Completing the Employee Assessment' do
                 # Hide them _all_. This may seem extreme but we had an issue
                 # where just _one_ demographic, if hidden, didn't work properly.
                 # So this will help us catch anything like that.
-                let(:hidden_demographics) do
-                  StaffSurvey.demographics_by_version('v2').keys -
-                    StaffSurvey.optional_v2_demographics
-                end
+                let(:hidden_demographics) { StaffSurvey.all_demographics }
 
                 let(:country) { create :country, hidden_demographics: hidden_demographics }
 

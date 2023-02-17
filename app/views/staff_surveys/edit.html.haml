@@ -19,10 +19,8 @@
       -# This is so that the params submitted are never empty, even if the user submits an empty form.
       = f.hidden_field :sex
 
-      -# Render the survey view for the correct demographics_version
-      = render @demographics_version,
-        form: f,
-        hidden_demographics: @staff_survey.country.hidden_demographics
+      -# Render the survey view
+      = render 'staff_surveys/form', form: f, hidden_demographics: @staff_survey.country.hidden_demographics
 
       = render 'components/submit_button' do
         Confirm and submit assessment

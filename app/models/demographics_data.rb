@@ -102,9 +102,9 @@ class DemographicsData
       includes_key && !ignored?(row) && valid_combination?(row, sanitized_filters)
     end
 
-    # Calculate groupings if using V2 or student demographics unless there's more than 1 filter selected.
+    # Calculate groupings if using staff or student demographics unless there's more than 1 filter selected.
     # Groups can't handle being combined with other demographics yet.
-    if calculate_groupings?(assessment, sanitized_filters)
+    if calculate_groupings?(sanitized_filters)
       groups = Group.from_data(@rows, @aggregated_answers_scope)
       # And place them in @rows.
       @rows = (@rows + groups)
@@ -121,10 +121,8 @@ class DemographicsData
     @rows.sort!
   end
 
-  def calculate_groupings?(assessment, sanitized_filters)
-    if @aggregated_answers_scope == :staff
-      assessment.employee_survey.v2_demographics? && sanitized_filters.length <= 1
-    elsif @aggregated_answers_scope == :student
+  def calculate_groupings?(sanitized_filters)
+    if [:staff, :student].include? @aggregated_answers_scope
       sanitized_filters.length <= 1
     else
       false

@@ -16,8 +16,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
   let!(:organisation) { create(:organisation, :complete_with_info) }
 
   # I know these variable names won't age well, but the tests should still work
-  # as the years progress... This was also specifically about testing issues to
-  # do with migrating from V1 to V2 which coincided with 2020 and 2021 so...
+  # as the years progress...
   let!(:rep_answer_1) { create(:answer, :progress) }
   let!(:assessment_1) { rep_answer_1.submission.assessment }
   let!(:employee_answer_2020_a) { create(:answer, :likert) }

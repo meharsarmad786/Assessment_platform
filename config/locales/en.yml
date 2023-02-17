@@ -325,10 +325,8 @@ en:
     disability:
       "no": "No"
       prefer_not_to_say: I'd prefer not to say
-      "yes":
-        v1: "Yes"
-        v2: "I have a disability"
-      "additional_needs": I have additional needs
+      'yes': 'I have a disability'
+      'additional_needs': I have additional needs
       both: I have both a disability and additional needs
     ethnic_group:
       groups:
@@ -348,16 +346,12 @@ en:
       black_caribbean: Caribbean
       black_other: Any other Black / African / Caribbean background
       indigenous: Indigenous (including Native American, Alaska Native, Native Hawaiian, Pacific Islander, Aboriginal, First Nations etc)
-      mixed_other:
-        v1: Any other Mixed / Multiple ethnic background
-        v2: Mixed or Multiple ethnic groups
+      mixed_other: Mixed or Multiple ethnic groups
       mixed_white_and_black_caribbean: White and Black Caribbean
       mixed_white_and_black_african: White and Black African
       mixed_white_and_asian: White and Asian
       other_arab: Arab (including Arab British, Arab American etc)
-      other_other:
-        v1: Any other ethnic group
-        v2: I identify as a race or ethnicity that's not listed here
+      other_other: I identify as a race or ethnicity that's not listed here
       prefer_not_to_say: I'd prefer not to say
       white_british: English / Welsh / Scottish / Northern Irish / British
       white_irish: Irish
@@ -367,9 +361,7 @@ en:
     gender:
       man: Man
       matches_assignment_at_birth: My gender identity matches the sex I was assigned at birth
-      non_binary:
-        v1: Gender non-binary or gender non-conforming
-        v2: Non-binary / gender variant
+      non_binary: Non-binary / gender variant
       none: I do not identify as having a gender
       prefer_not_to_say: I'd prefer not to say
       trans_man: Trans-man
@@ -385,13 +377,9 @@ en:
       trans_woman: trans-women
       woman: women
     parental_status:
-      carer:
-        v1: Carer
-        v2: I'm a carer
+      carer: I'm a carer
       guardian: Guardian
-      none:
-        v1: Not a parent
-        v2: I'm not a parent
+      none: I'm not a parent
       parent: Parent
       parent_or_guardian: I'm a parent or guardian
       prefer_not_to_say: I'd prefer not to say
@@ -407,24 +395,16 @@ en:
       sikh: Sikh
     sex:
       intersex: Intersex
-      man:
-        v1: Male
-        v2: Man
+      man: Man
       none: I do not identify as having a sex
       not_listed: I identify my sex as something that isn’t listed here
       prefer_not_to_say: I'd prefer not to say
       trans_man: Trans man
       trans_woman: Trans woman
-      woman:
-        v1: Female
-        v2: Woman
+      woman: Woman
     sexuality:
-      heterosexual:
-        v1: Straight/Heterosexual
-        v2: Heterosexual
-      lgbq:
-        v1: LGBQ+
-        v2: LGBQ+ (Lesbian, Gay, Bisexual, Queer, Pansexual, Asexual+)
+      heterosexual: Heterosexual
+      lgbq: LGBQ+ (Lesbian, Gay, Bisexual, Queer, Pansexual, Asexual+)
       none: I don’t identify as having a sexuality or sexual orientation
       prefer_not_to_say: I'd prefer not to say
     disability_declared:

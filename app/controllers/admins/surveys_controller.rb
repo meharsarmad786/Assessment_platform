@@ -12,15 +12,7 @@ class Admins::SurveysController < Admins::BaseController
   end
 
   def create
-    # We used to support v1 and v2 demographics for the 'employee' respondent_type.
-    # Now all staff surveys are created with v2 demographics.
-    # Default the demographic version to v2 for employees
-    # Other respondent types don't need a demographics_version.
-    #
-    # TODO: remove the demographics_version column when it's safe to do & if it's always going to be v2
-    demographics_version = survey_params[:respondent_type] == 'employee' ? 'v2' : nil
-
-    @survey = Survey.new(survey_params.merge(demographics_version: demographics_version))
+    @survey = Survey.new(survey_params)
 
     if @survey.save
       flash[:notice] = 'Survey was successfully created.'

@@ -22,7 +22,6 @@ RSpec.describe 'Admin', type: :feature do
 
     expect(page.current_path).to eq(admins_survey_path(Survey.last))
     expect(Survey.last.draft?).to eq true
-    expect(Survey.last.demographics_version).to be_nil
 
     click_on('Add new section')
     fill_in('section_title', with: 'New Section')
@@ -48,7 +47,6 @@ RSpec.describe 'Admin', type: :feature do
 
     expect(page.current_path).to eq(admins_survey_path(Survey.last))
     expect(Survey.last.draft?).to eq true
-    expect(Survey.last.demographics_version).to eq 'v2'
 
     click_on('Add new section')
     fill_in('section_title', with: 'New Section')
@@ -74,7 +72,6 @@ RSpec.describe 'Admin', type: :feature do
 
     expect(page.current_path).to eq(admins_survey_path(Survey.last))
     expect(Survey.last.draft?).to eq true
-    expect(Survey.last.demographics_version).to be_nil
 
     click_on('Add new section')
     fill_in('section_title', with: 'New Section')

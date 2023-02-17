@@ -27,12 +27,6 @@ RSpec.describe Survey, type: :model do
       expect(survey.draft).to eq(true)
     end
 
-    it 'is not valid without a demographics_version' do
-      survey.demographics_version = nil
-
-      expect(survey).not_to be_valid
-    end
-
     describe '#copy!' do
       it 'works' do
         survey.update(draft: false)

@@ -59,8 +59,8 @@ module ApplicationHelper
   end
 
   # A fallback-based t() that we use for demographics.
-  def fallback_t(key, suffix)
-    t "#{key}.#{suffix}", default: key.to_sym
+  def fallback_t(key)
+    t key, default: key.to_sym
   end
 
   def meets_minimum_granularity(assessment, question, aggregated_answers_scope:)

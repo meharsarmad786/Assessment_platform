@@ -25,7 +25,6 @@ RSpec.describe DemographicsData, type: :model do
       Rails.configuration.minimum_granularity = 2
 
       assessment.employee_survey = question.section.survey
-      assessment.employee_survey.update! demographics_version: 'v2'
 
       happy_employee_answers.each do |answer|
         answer.update(question: question)
@@ -155,7 +154,6 @@ RSpec.describe DemographicsData, type: :model do
       Rails.configuration.minimum_granularity = 3
 
       assessment.employee_survey = question.section.survey
-      assessment.employee_survey.update! demographics_version: 'v2'
 
       male_employee_answers.each do |answer|
         answer.update(question: question)

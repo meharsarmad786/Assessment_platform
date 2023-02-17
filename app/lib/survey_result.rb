@@ -43,14 +43,6 @@ class SurveyResult
     klass.all_demographics
   end
 
-  def displayable_filters
-    if survey_type == :staff
-      StaffSurvey.filterable_demographics_by_version(survey.demographics_version)
-    elsif survey_type == :student
-      StudentSurvey.demographics_filterable
-    end
-  end
-
   private
 
   def klass

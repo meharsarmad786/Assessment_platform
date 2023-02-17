@@ -1,11 +1,40 @@
+# Public: A custom array class used for storing demographic information and generating choices.
+class DemographicsArray < Array
+  attr_reader :original_class
+
+  # Public: Initializes a new `DemographicsArray` instance.
+  #
+  # original_class - The original class context in which the demographic array was defined.
+  # *args - The initial elements to add to the array.
+  #
+  # Returns a new `DemographicsArray` instance.
+  def initialize(original_class, *args)
+    super(*args)
+    @original_class = original_class
+  end
+
+  # Public: Returns a hash of demographics with choices and their values.
+  def to_choices
+    choices ||= {}
+
+    each do |demographic|
+      choices[demographic.to_s] = original_class.send(demographic.to_s.pluralize)
+    end
+
+    choices.with_indifferent_access
+  end
+end
+
 module Demographics
   extend ActiveSupport::Concern
 
   included do
     class_attribute :demographics
     class_attribute :demographics_unfilterable
-    self.demographics = []
-    self.demographics_unfilterable = []
+    class_attribute :demographics_optional
+    self.demographics = DemographicsArray.new(self)
+    self.demographics_unfilterable = DemographicsArray.new(self)
+    self.demographics_optional = DemographicsArray.new(self)
   end
 
   class_methods do
@@ -38,36 +67,29 @@ module Demographics
       self.demographics_unfilterable = demographics_unfilterable.flatten
     end
 
+    # Add an array of demographics that are considered to be optional
+    #
+    # Example:
+    #   demographics_optional! :age, :religion
+    #
+    # This will mark the :age and :religion demographics as optional
+    def demographics_optional!(*demographics_optional)
+      self.demographics_optional = demographics_optional.flatten
+    end
+
+    # Returns an array of the demographics that are required
+    def demographics_required
+      demographics - demographics_optional
+    end
+
     # Returns an array of all demographics
     def all_demographics
       demographics
     end
 
-    # Returns a hash of all demographics with choices and their values
-    def all_demographics_with_choices
-      choices ||= {}
-
-      all_demographics.each do |demographic|
-        choices[demographic.to_s] = send(demographic.to_s.pluralize)
-      end
-
-      choices.with_indifferent_access
-    end
-
     # Returns an array of demographics that can be filtered
     def demographics_filterable
       all_demographics - demographics_unfilterable
-    end
-
-    # Returns a hash of all demographics that can be filtered with choices and their values
-    def demographics_filterable_with_choices
-      choices ||= {}
-
-      demographics_filterable.each do |demographic|
-        choices[demographic.to_s] = send(demographic.to_s.pluralize)
-      end
-
-      choices.with_indifferent_access
     end
   end
 end

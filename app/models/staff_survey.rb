@@ -50,7 +50,6 @@ class StaffSurvey < Result
     indigenous: 21
   }, _prefix: true
 
-  # New for V2
   demographic_enum disability_declared: { yes: 0, no: 1, prefer_not_to_say: 2 },
     _prefix: true
   demographic_enum identifies_disability_as: {
@@ -70,7 +69,11 @@ class StaffSurvey < Result
     prefer_not_to_say: 3
   }, _prefix: true
 
-  demographics_unfilterable! :disability_declared, :identifies_disability_as
+  demographics_unfilterable! :belief_in_equal_opportunities, :disability_declared, :identifies_disability_as
+  demographics_optional! :disability_declared,
+    :identifies_disability_as,
+    :pregnancy,
+    :single_parent
 
   belongs_to :employee
 
@@ -84,6 +87,15 @@ class StaffSurvey < Result
     [:ethnic_group, :prefer_not_to_say]
   ].freeze
 
+  # Snippet of SQL that refers to the demographics we don't want to group
+  # up e.g. 'prefer not to say'.
+  def self.excluded_demographics_sql(table)
+    conditions = EXCLUDED_DEMOGRAPHICS.map do |enum, value|
+      "(#{table}.#{enum} IS NULL OR #{table}.#{enum} != #{send(enum.to_s.pluralize)[value]})"
+    end
+    "(#{conditions.join(" AND ")})"
+  end
+
   # Returns which country this submission is for. It'll either be the lsubmission's location or the whole assessment location.
   def country
     if submission.location.present?
@@ -95,111 +107,5 @@ class StaffSurvey < Result
 
   def survey_type
     :employee
-  end
-
-  class << self
-    def demographics_by_version(version)
-      filtered_enums = {}
-      send(version).each do |key, values|
-        filtered_enums[key] = StaffSurvey.send(key.pluralize).slice(*values)
-      end
-      filtered_enums.with_indifferent_access
-    end
-
-    def filterable_demographics_by_version(version)
-      case version
-      when 'v1'
-        ['sex', 'gender', 'sexuality', 'ethnic_group', 'disability', 'religion', 'parental_status']
-      when 'v2'
-        ['sex', 'gender', 'sexuality', 'ethnic_group', 'disability', 'religion', 'age', 'parental_status', 'socio_economic_status', 'single_parent', 'pregnancy']
-      else
-        []
-      end
-    end
-
-    def v1
-      @v1 ||= {
-        sex: [:man, :woman, :prefer_not_to_say],
-        gender: [
-          :man, :woman, :trans_man, :trans_woman,
-          :non_binary, :prefer_not_to_say
-        ],
-        sexuality: [:lgbq, :heterosexual, :prefer_not_to_say],
-        religion: [
-          :none, :muslim, :hindu, :buddhist, :christian, :jewish,
-          :other, :prefer_not_to_say
-        ],
-        parental_status: [
-          :parent, :carer, :guardian, :none, :prefer_not_to_say
-        ],
-        disability: [:yes, :no, :prefer_not_to_say],
-        belief_in_equal_opportunities: [:yes, :no, :prefer_not_to_say],
-        ethnic_group: [
-          :white_british, :white_irish, :white_traveller,
-          :white_other, :mixed_white_and_black_caribbean,
-          :mixed_white_and_black_african, :mixed_white_and_asian, :mixed_other,
-          :asian_indian, :asian_pakistani, :asian_bangladeshi, :asian_chinese,
-          :asian_other, :black_african, :black_caribbean, :black_other,
-          :other_arab, :other_other, :prefer_not_to_say
-        ]
-      }.with_indifferent_access
-    end
-
-    def v2
-      @v2 ||= {
-        sex: [
-          :man, :woman, :intersex, :trans_woman, :trans_man,
-          :not_listed, :none, :prefer_not_to_say
-        ],
-        gender: [
-          :matches_assignment_at_birth, :non_binary,
-          :none, :prefer_not_to_say
-        ],
-        sexuality: [
-          :heterosexual, :lgbq, :none, :prefer_not_to_say
-        ],
-        ethnic_group: [
-          :other_arab, :asian_or_asian_british,
-          :black_african_caribbean_or_black_british, :indigenous,
-          :mixed_other, :white_any, :other_other,
-          :prefer_not_to_say
-        ],
-        disability: [:yes, :additional_needs, :both, :no, :prefer_not_to_say],
-        disability_declared: [:yes, :no, :prefer_not_to_say],
-        identifies_disability_as: [
-          :physical, :invisible, :chronic, :neurodivergence, :learning,
-          :mental_health, :other, :prefer_not_to_say
-        ],
-        religion: [
-          :none, :christian, :buddhist, :hindu, :jewish, :muslim, :sikh,
-          :other, :prefer_not_to_say
-        ],
-        age: [
-          :"16_19", :"20_39", :"30_39", :"40_49", :"50_59", :"60_plus",
-          :prefer_not_to_say
-        ],
-        parental_status: [
-          :none, :parent_or_guardian, :carer, :prefer_not_to_say
-        ],
-        single_parent: [:yes, :no, :prefer_not_to_say],
-        pregnancy: [:yes, :no, :prefer_not_to_say],
-        socio_economic_status: [
-          :never_lower, :currently_lower, :previously_lower, :prefer_not_to_say
-        ]
-      }.with_indifferent_access
-    end
-
-    def optional_v2_demographics
-      %w(disability_declared identifies_disability_as pregnancy single_parent)
-    end
-
-    # Snippet of SQL that refers to the demographics we don't want to group
-    # up e.g. 'prefer not to say'.
-    def excluded_demographics_sql(table)
-      conditions = EXCLUDED_DEMOGRAPHICS.map do |enum, value|
-        "(#{table}.#{enum} IS NULL OR #{table}.#{enum} != #{send(enum.to_s.pluralize)[value]})"
-      end
-      "(#{conditions.join(" AND ")})"
-    end
   end
 end

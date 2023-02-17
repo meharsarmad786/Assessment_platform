@@ -16,7 +16,7 @@
     = f.text_field :hidden_demographics_str, id: 'country_hidden_demographics', name: 'country[hidden_demographics]', class: 'form-field'
     %span.text-xs
       Available hidden demographics are:
-      #{(StaffSurvey.demographics_by_version('v2').keys - StaffSurvey.optional_v2_demographics + ['pregnancy']).to_sentence}
+      #{(StaffSurvey.all_demographics | StudentSurvey.all_demographics).to_sentence}
 
 
 .text-right.mt-6
