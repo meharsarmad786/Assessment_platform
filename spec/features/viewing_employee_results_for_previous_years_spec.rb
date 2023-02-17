@@ -246,38 +246,48 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
           expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-100-100')
         end
 
-        # LGBQ+ answered 50:50 both years
-        within '.test-comparison-bar-index-0-sexuality-lgbq' do
-          expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
+        # All racially marginalised groups answered 50% negative in 2021, with no comparable data in 2020
+        within '.test-comparison-bar-index-0-ethnic_group-asian_or_asian_british[data-label="marginalised"]' do
+          expect(page).to have_text 'No comparable data'
         end
-        within '.test-comparison-bar-index-1-sexuality-lgbq' do
+        within '.test-comparison-bar-index-1-ethnic_group-asian_or_asian_british[data-label="marginalised"]' do
           expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
         end
 
-        # Women answered 100% negatively in 2020 and 100% positively in 2021.
-        within '.test-comparison-bar-index-0-sex-woman' do
-          expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-100-100')
+        # Asian answered 50% negative in 2021, with no comparable data in 2020
+        within '.test-comparison-bar-index-0-ethnic_group-asian_or_asian_british[data-label="asian_or_asian_british"]' do
+          expect(page).to have_text 'No comparable data'
         end
-        within '.test-comparison-bar-index-1-sex-woman' do
-          expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-0-0')
+        within '.test-comparison-bar-index-1-ethnic_group-asian_or_asian_british[data-label="asian_or_asian_british"]' do
+          expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
         end
 
         ## Test Top 3 / Bottom 3 (2020)
         click_on "Top 3 / Bottom 3 (#{assessment_1.created_at.year})"
         # As above, but now it's in the bottom 3.
         # Not a perfect test I guess.
-        within '.test-comparison-bar-index-0-sex-woman' do
-          expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-100-100')
-        end
-        within '.test-comparison-bar-index-1-sex-woman' do
-          expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-0-0')
-        end
 
-        # Man (as a gender) isn't in 2021.
-        within '.test-comparison-bar-index-0-gender-man' do
+        # Not parents
+        within '.test-comparison-bar-index-0-parental_status-none' do
           expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
         end
-        within '.test-comparison-bar-index-1-gender-man' do
+        within '.test-comparison-bar-index-1-parental_status-none' do
+          expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
+        end
+
+        # White isn't in 2021.
+        within '.test-comparison-bar-index-0-ethnic_group-white_any' do
+          expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
+        end
+        within '.test-comparison-bar-index-1-ethnic_group-white_any' do
+          expect(page).to have_text 'No comparable data'
+        end
+
+        # Man isn't in 2021.
+        within '.test-comparison-bar-index-0-sex-man' do
+          expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-0-0')
+        end
+        within '.test-comparison-bar-index-1-sex-man' do
           expect(page).to have_text 'No comparable data'
         end
 
@@ -326,10 +336,10 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
 
         click_on "All (#{assessment_1.created_at.year})"
         # Should now see stuff that's just for 2020
-        within '.test-comparison-bar-index-0-gender-man' do
-          expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
+        within '.test-comparison-bar-index-0-sex-man' do
+          expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-0-0')
         end
-        within '.test-comparison-bar-index-1-gender-man' do
+        within '.test-comparison-bar-index-1-sex-man' do
           expect(page).to have_text 'No comparable data'
         end
 
