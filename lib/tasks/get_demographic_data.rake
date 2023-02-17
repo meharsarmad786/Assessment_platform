@@ -51,7 +51,7 @@ task get_demographic_data: :environment do
     answers.each do |answer, count|
       answer_i18n_key_base = "survey_results.#{demographic}.#{answer}"
       csv << [
-        demographic.humanize,
+        demographic.to_s.humanize,
         I18n.t(answer_i18n_key_base, default: answer_i18n_key_base.to_sym),
         count
       ]
