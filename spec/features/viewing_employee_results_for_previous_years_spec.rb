@@ -58,28 +58,30 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
   # 2020 Man (will agree)
   let(:demographic_a) do
     {
-      sex: 0,
-      gender: 0,
-      sexuality: 0,
-      religion: 0,
-      parental_status: 3,
-      disability: 1,
-      belief_in_equal_opportunities: 0,
-      ethnic_group: 0
+      sex: StaffSurvey.sexes[:man],
+      gender: StaffSurvey.genders[:matches_assignment_at_birth],
+      sexuality: StaffSurvey.sexualities[:lgbq],
+      religion: StaffSurvey.religions[:none],
+      parental_status: StaffSurvey.parental_statuses[:none],
+      disability: StaffSurvey.disabilities[:no],
+      socio_economic_status: StaffSurvey.socio_economic_statuses[:never_lower],
+      ethnic_group: StaffSurvey.ethnic_groups[:white_any],
+      age: StaffSurvey.ages[:prefer_not_to_say]
     }
   end
 
   # 2020 Woman (will disagree)
   let(:demographic_b) do
     {
-      sex: 1,
-      gender: 0,
-      sexuality: 0,
-      religion: 0,
-      parental_status: 3,
-      disability: 1,
-      belief_in_equal_opportunities: 0,
-      ethnic_group: 0
+      sex: StaffSurvey.sexes[:woman],
+      gender: StaffSurvey.genders[:matches_assignment_at_birth],
+      sexuality: StaffSurvey.sexualities[:lgbq],
+      religion: StaffSurvey.religions[:none],
+      parental_status: StaffSurvey.parental_statuses[:none],
+      disability: StaffSurvey.disabilities[:no],
+      socio_economic_status: StaffSurvey.socio_economic_statuses[:never_lower],
+      ethnic_group: StaffSurvey.ethnic_groups[:white_any],
+      age: StaffSurvey.ages[:prefer_not_to_say]
     }
   end
 
@@ -88,26 +90,28 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
   # 2021 Woman (will agree)
   let(:demographic_c) do
     {
-      sex: 1,
-      gender: 4,
-      sexuality: 0,
-      religion: 0,
-      parental_status: 3,
-      disability: 1,
-      ethnic_group: 19
+      sex: StaffSurvey.sexes[:woman],
+      gender: StaffSurvey.genders[:non_binary],
+      sexuality: StaffSurvey.sexualities[:lgbq],
+      religion: StaffSurvey.religions[:none],
+      parental_status: StaffSurvey.parental_statuses[:none],
+      disability: StaffSurvey.disabilities[:no],
+      ethnic_group: StaffSurvey.ethnic_groups[:asian_or_asian_british],
+      age: StaffSurvey.ages[:prefer_not_to_say]
     }
   end
 
   # 2021 Intersex (will disagree)
   let(:demographic_d) do
     {
-      sex: 3,
-      gender: 4,
-      sexuality: 0,
-      religion: 0,
-      parental_status: 3,
-      disability: 1,
-      ethnic_group: 19
+      sex: StaffSurvey.sexes[:intersex],
+      gender: StaffSurvey.genders[:non_binary],
+      sexuality: StaffSurvey.sexualities[:lgbq],
+      religion: StaffSurvey.religions[:none],
+      parental_status: StaffSurvey.parental_statuses[:none],
+      disability: StaffSurvey.disabilities[:no],
+      ethnic_group: StaffSurvey.ethnic_groups[:asian_or_asian_british],
+      age: StaffSurvey.ages[:prefer_not_to_say]
     }
   end
 
