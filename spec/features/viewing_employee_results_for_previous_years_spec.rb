@@ -1,9 +1,9 @@
 require 'rails_helper'
 
 RSpec.describe 'Viewing employee results', type: :feature, js: true do
-  # These tests require the year to be 2020.
+  # These tests require the year to be 2021.
   before do
-    travel_to Time.local(2020)
+    travel_to Time.local(2021)
   end
 
   after do
