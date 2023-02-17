@@ -27,7 +27,8 @@ class Survey < ApplicationRecord
   end
 
   def copy!
-    new_survey = self.dup
+    new_survey = dup
+    new_survey.name = name + ' - (COPY)'
     new_survey.draft = true
     new_survey
   end

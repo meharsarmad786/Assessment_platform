@@ -19,7 +19,7 @@ class Recommendation < ApplicationRecord
   end
 
   def copy_to(new_question)
-    new_recommendation = self.dup
+    new_recommendation = dup
     new_recommendation.body = body
     new_recommendation.question = new_question
     new_recommendation
