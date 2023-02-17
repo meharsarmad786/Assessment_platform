@@ -17,7 +17,7 @@ class Section < ApplicationRecord
   scope :student, -> { joins(:survey).where(survey: { respondent_type: 'student' }) }
 
   def copy_to(new_survey)
-    new_section = self.dup
+    new_section = dup
     new_section.survey = new_survey
     new_section
   end
