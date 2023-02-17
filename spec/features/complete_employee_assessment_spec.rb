@@ -226,7 +226,7 @@ RSpec.describe 'Completing the Employee Assessment' do
                 # Hide them _all_. This may seem extreme but we had an issue
                 # where just _one_ demographic, if hidden, didn't work properly.
                 # So this will help us catch anything like that.
-                let(:hidden_demographics) { StaffSurvey.all_demographics.keys }
+                let(:hidden_demographics) { StaffSurvey.demographics_required.keys }
 
                 let(:country) { create :country, hidden_demographics: hidden_demographics }
 
