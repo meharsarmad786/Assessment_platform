@@ -11,27 +11,28 @@ namespace :surveys do
       # NOTE: this task will abort here with a clear error message if Survey is not found.
       original_survey = Survey.find(survey_id)
       new_survey = duplicate!(original_survey)
-
+      #---------------------------------------
+      puts 'New survey ready for editing:'
+      puts new_survey.attributes
+      puts
+      #---------------------------------------
       abort 'Not committing without DRY_RUN=false' unless ENV['DRY_RUN'] == 'false'
     end
   end
 
-  def copy_survey(original_survey)
-    new_survey = original_survey.dup
-    new_survey.draft = true
-    new_survey.save
-    new_survey
-  end
+  private
 
-  def duplicate!(original_survey)
-    new_survey = original_survey.copy!
+  def duplicate!(survey)
+    new_survey = survey.copy!
 
-    original_survey.sections.each do |original_section|
+    survey.sections.each do |original_section|
       new_section = original_section.copy_to(new_survey)
       new_section.save
 
       original_section.questions.each do |original_question|
-        # copy questions and any child questions, and recommendations
+        # don't copy child questions twice.
+        next if original_question.parent_question_id.present?
+        # copy questions, any child questions, and recommendations
         original_question.deep_copy_to!(new_section)
       end
     end
