@@ -122,11 +122,9 @@ class DemographicsData
   end
 
   def calculate_groupings?(sanitized_filters)
-    if [:staff, :student].include? @aggregated_answers_scope
-      sanitized_filters.length <= 1
-    else
-      false
-    end
+    return sanitized_filters.length <= 1 if [:staff, :student].include?(@aggregated_answers_scope)
+
+    false
   end
 
   def aggregated_answers_present?(assessment, question)
