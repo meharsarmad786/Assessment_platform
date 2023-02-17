@@ -128,7 +128,8 @@ class StaffSurvey < Result
   demographics_optional! :disability_declared,
     :identifies_disability_as,
     :pregnancy,
-    :single_parent
+    :single_parent,
+    :belief_in_equal_opportunities
 
   belongs_to :employee
 
