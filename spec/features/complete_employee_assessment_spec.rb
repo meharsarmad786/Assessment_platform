@@ -162,8 +162,9 @@ RSpec.describe 'Completing the Employee Assessment' do
             expect(page).to have_content 'Your organisation wants to see how different groups are affected'
           end
 
+          # TODO: why does this say they must fill in all the personal details to finish but only chooses one?
           scenario 'they must fill in all the personal details to finish' do
-            choose 'staff_survey_gender_man'
+            choose 'staff_survey_gender_matches_assignment_at_birth'
             click_button 'Confirm and submit assessment'
             expect(page).to_not have_content 'Thank you, you did it!'
             expect(page).to have_content 'Please complete all the questions'
