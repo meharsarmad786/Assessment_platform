@@ -36,21 +36,21 @@ class StaffSurvey < Result
     white_any: 22,
     other_other: 17,
     _prefer_not_to_say: 18,
-    _white_british: 0,  # deprecated
-    _white_irish: 1,  # deprecated
-    _white_traveller: 2,  # deprecated
-    _white_other: 3,  # deprecated
-    _mixed_white_and_black_caribbean: 4,  # deprecated
-    _mixed_white_and_black_african: 5,  # deprecated
-    _mixed_white_and_asian: 6,  # deprecated
-    _asian_indian: 8,  # deprecated
-    _asian_pakistani: 9,  # deprecated
-    _asian_bangladeshi: 10,  # deprecated
-    _asian_chinese: 11,  # deprecated
-    _asian_other: 12,  # deprecated
-    _black_african: 13,  # deprecated
-    _black_caribbean: 14,  # deprecated
-    _black_other: 15  # deprecated
+    _white_british: 0, # deprecated
+    _white_irish: 1, # deprecated
+    _white_traveller: 2, # deprecated
+    _white_other: 3, # deprecated
+    _mixed_white_and_black_caribbean: 4, # deprecated
+    _mixed_white_and_black_african: 5, # deprecated
+    _mixed_white_and_asian: 6, # deprecated
+    _asian_indian: 8, # deprecated
+    _asian_pakistani: 9, # deprecated
+    _asian_bangladeshi: 10, # deprecated
+    _asian_chinese: 11, # deprecated
+    _asian_other: 12, # deprecated
+    _black_african: 13, # deprecated
+    _black_caribbean: 14, # deprecated
+    _black_other: 15 # deprecated
   }, _prefix: true
   demographic_enum disability: {
     yes: 0,
@@ -124,7 +124,11 @@ class StaffSurvey < Result
     _prefer_not_to_say: 2 # deprecated
   }, _prefix: true
 
-  demographics_unfilterable! :disability_declared, :identifies_disability_as
+  demographics_unfilterable! :disability_declared,
+    :identifies_disability_as,
+    :belief_in_equal_opportunities,
+    :socio_economic_status
+
   demographics_optional! :disability_declared,
     :identifies_disability_as,
     :pregnancy,
