@@ -10,9 +10,11 @@ class Assessment < ApplicationRecord
   has_many :surveys, through: :assessment_surveys
   has_one :representative_assessment_survey, -> { representative }, class_name: 'AssessmentSurvey'
   has_one :employee_assessment_survey, -> { employee }, class_name: 'AssessmentSurvey'
+  alias_method :staff_assessment_survey, :employee_assessment_survey # TODO: replace employee_assessment_survey with staff_assessment_survey.
   has_one :student_assessment_survey, -> { student }, class_name: 'AssessmentSurvey'
   has_one :representative_survey, through: :representative_assessment_survey, source: :survey, class_name: 'Survey'
   has_one :employee_survey, through: :employee_assessment_survey, source: :survey, class_name: 'Survey'
+  alias_method :staff_survey, :employee_survey # TODO: replace employee_survey with staff_survey.
   has_one :student_survey, through: :student_assessment_survey, source: :survey, class_name: 'Survey'
 
   has_many :submissions, dependent: :destroy

@@ -23,7 +23,7 @@ RSpec.describe 'SurveyResult', type: :unit do
 
     describe '#filterable_demographics' do
       it 'returns an array of filterable staff survey demographics' do
-        filterable_demographics = survey_result.filterable_demographics
+        filterable_demographics = survey_result.demographics_filterable.keys
 
         expect(filterable_demographics).to eq(StaffSurvey.demographics_filterable.keys)
       end
@@ -31,7 +31,7 @@ RSpec.describe 'SurveyResult', type: :unit do
 
     describe '#all_demographics' do
       it 'returns an array of staff survey demographics' do
-        all_demographics = survey_result.all_demographics
+        all_demographics = survey_result.all_demographics.keys
 
         expect(all_demographics).to eq(StaffSurvey.all_demographics.keys)
       end
@@ -61,7 +61,7 @@ RSpec.describe 'SurveyResult', type: :unit do
 
     describe '#filterable_demographics' do
       it 'returns an array of filterable student survey demographics' do
-        filterable_demographics = survey_result.filterable_demographics
+        filterable_demographics = survey_result.demographics_filterable.keys
 
         expect(filterable_demographics).to eq(StudentSurvey.demographics_filterable.keys)
       end
@@ -69,7 +69,7 @@ RSpec.describe 'SurveyResult', type: :unit do
 
     describe '#all_demographics' do
       it 'returns an array of student survey demographics' do
-        all_demographics = survey_result.all_demographics
+        all_demographics = survey_result.all_demographics.keys
 
         expect(all_demographics).to eq(StudentSurvey.all_demographics.keys)
       end
