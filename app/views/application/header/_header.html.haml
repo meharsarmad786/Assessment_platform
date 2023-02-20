@@ -12,7 +12,7 @@
       - if @show_self_assessment_results_link
         = render 'application/header/links/header', text: 'Self Assessment Results', path: assessment_self_assessment_results_path(current_user.organisation.most_recent_self_assessment), args: nil
       - if @show_request_student_survey_link
-        = render 'application/header/links/header_with_icon', path: student_survey_request_organisation_path(current_user.organisation), args: ({ method: :post, class: 'flex items-center mt-[-2px] text-grey-2 test-student-surveys', data: { confirm: "Would you like someone to contact you to get access to the student assessment module?" } }) do
+        = render 'application/header/links/header_with_icon', path: student_survey_request_organisation_path(current_user.organisation), args: ({ method: :post, class: 'flex items-center mt-[-2px] text-grey-2 test-student-surveys', data: { confirm: 'Would you like someone to contact you to get access to GEC Students?' } }) do
           .text-center
             = inline_svg_tag("icons/lock-chameleon.svg", class: "h-4 mx-auto")
             Student Results

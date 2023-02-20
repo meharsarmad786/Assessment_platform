@@ -15,7 +15,7 @@
       = render 'application/header/links/mobile', text: 'Self Assessment', path: assessment_self_assessment_results_path(current_user.organisation.most_recent_self_assessment)
 
     - if @show_request_student_survey_link
-      = render 'application/header/links/header_with_icon', path: student_survey_request_organisation_path(current_user.organisation), args: ({ method: :post, class: 'test-student-surveys', data: { confirm: 'Would you like someone to contact you to get access to the student assessment module?' } }) do
+      = render 'application/header/links/header_with_icon', path: student_survey_request_organisation_path(current_user.organisation), args: ({ method: :post, class: 'test-student-surveys', data: { confirm: 'Would you like someone to contact you to get access to GEC Students?' } }) do
         = inline_svg_tag('icons/lock-chameleon.svg', class: 'h-4 w-4 inline')
         Student Results
         .text-xs
