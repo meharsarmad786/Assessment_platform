@@ -1,7 +1,10 @@
+# Public: Provides a set of helper methods for working with demographic data.
+# None of the accessors include the deprecated demographics besides the demographics_deprecated accessor.
 module Demographics
   extend ActiveSupport::Concern
 
   included do
+    # Public: Class-level attributes for demographics data.
     class_attribute :demographics, default: {}
     class_attribute :demographics_unfilterable, default: []
     class_attribute :demographics_optional, default: []
@@ -9,68 +12,98 @@ module Demographics
   end
 
   class_methods do
-    # Define a new demographic enum with the given name and values.
+    # Public: Define a new demographic enum with the given name and values.
     #
-    # The +name+ argument is the name of the enum and the +values+ argument
-    # is a hash where the keys are the enum keys and the values are the
-    # corresponding integer values.
+    # definitions - The Hash defining the name and values of the demographic enum.
     #
-    # Example:
+    # Examples
+    #
     #   demographic_enum sex: { man: 0, woman: 1 }
+    #   # This will define an enum with the name :sex and the keys :man and :woman
+    #   # with the corresponding values 0 and 1 respectively.
     #
-    # This will define an enum with the name :sex and the keys :man and :woman
-    # with the corresponding values 0 and 1 respectively.
-    #
-    # See https://github.com/rails/rails/blob/6-1-stable/activerecord/lib/active_record/enum.rb#L158
+    # Returns the updated Hash of demographics.
     def demographic_enum(definitions)
       name, choices = definitions.first
 
-      # Map an internal understanding of the enum without deprecated choices.
-      self.demographics = demographics.merge(name => choices.reject { |key| key.to_s.match?(/^_/) }.with_indifferent_access)
+      self.demographics = demographics.merge(name => demographics_active_choices(choices).with_indifferent_access)
+      self.demographics_deprecated = demographics_deprecated.merge(name => demographics_deprecated_choices(choices).with_indifferent_access)
 
-      # Map the deprecated choices of the enum.
-      self.demographics_deprecated = demographics_deprecated.merge(name => choices.select { |key| key.to_s.match?(/^_/) }.transform_keys { |key| key.to_s.sub(/^_/, '').to_sym }.with_indifferent_access)
-
-      # Remove leading underscores from all demographic choices.
       definitions[name].transform_keys! { |key| key.to_s.sub(/^_/, '').to_sym }
 
-      # Set the enum.
       enum(definitions)
     end
 
-    # Add an array of demographics that should not be filterable
+    # Public: Add an array of demographics that should not be filterable.
     #
-    # Example:
+    # demographics_unfilterable - The Array of demographics to be marked as unfilterable.
+    #
+    # Examples
+    #
     #   demographics_unfilterable! :age, :religion
+    #   # This will mark the :age and :religion demographics as unfilterable.
     #
-    # This will mark the :age and :religion demographics as unfilterable
+    # Returns the updated Array of unfilterable demographics.
     def demographics_unfilterable!(*demographics_unfilterable)
       self.demographics_unfilterable = demographics_unfilterable.flatten
     end
 
-    # Add an array of demographics that are considered to be optional
+    # Public: Add an array of demographics that are considered to be optional.
     #
-    # Example:
+    # demographics_optional - The Array of demographics to be marked as optional.
+    #
+    # Examples
+    #
     #   demographics_optional! :age, :religion
+    #   # This will mark the :age and :religion demographics as optional.
     #
-    # This will mark the :age and :religion demographics as optional
+    # Returns the updated Array of optional demographics.
     def demographics_optional!(*demographics_optional)
       self.demographics_optional = demographics_optional.flatten
     end
 
-    # Returns an array of the demographics that are required
+    # Public: Returns the list of demographics that should not be filterable.
+    # This does not include deprecated demographics.
+    #
+    # Returns a Hash of the required demographics, where the keys are the demographic names and the values are the corresponding values.
     def demographics_required
       demographics.except(*demographics_optional)
     end
 
-    # Returns an array of all demographics
+    # Public: Returns the list of all demographics, excluding deprecated ones.
+    #
+    # Returns a Hash of all demographics.
     def all_demographics
       demographics
     end
 
-    # Returns an array of demographics that can be filtered
+    # Public: Returns the list of filterable demographics.
+    #
+    # Returns a Hash of demographics that can be filtered.
     def demographics_filterable
       all_demographics.except(*demographics_unfilterable)
+    end
+
+    private
+
+    # Internal: Filters out deprecated demographic choices
+    #
+    # choices - The Hash of demographic choices.
+    #
+    # Returns a Hash of demographic choices that are not deprecated.
+    def demographics_active_choices(choices)
+      choices.reject { |key| key.to_s.match?(/^_/) }
+    end
+
+    # Internal: Filters out non-deprecated demographic choices.
+    #
+    # choices - The Hash of demographic choices.
+    #
+    # Returns a Hash of demographic choices that are deprecated.
+    def demographics_deprecated_choices(choices)
+      choices.select { |key| key.to_s.match?(/^_/) }
+        # Strip the leading underscores that were only intended for internal use.
+        .transform_keys { |key| key.to_s.sub(/^_/, '').to_sym }
     end
   end
 end
