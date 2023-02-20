@@ -7,6 +7,7 @@ RSpec.describe Question, type: :model do
   let!(:likert_question) { create :question, :likert }
   let!(:progress_question) { create :question, :progress }
   let!(:tick_question) { create :question, :tick }
+  let!(:student_question) { create :question, :student_likert }
 
   it 'is valid' do
     expect(build(:question, :likert)).to be_valid
