@@ -4,7 +4,7 @@ RSpec.describe "When managing question mappings", type: :feature do
   let(:admin) { create :admin, :previously_signed_in }
   let!(:question_1) { create :question, :likert }
   let!(:question_2) { create :question, :likert }
-  let!(:section) { create :section, :business_employee }
+  let!(:section) { create :section, :employee }
   let(:survey) { section.survey }
 
   before do

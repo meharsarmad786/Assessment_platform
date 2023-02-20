@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_08_09_120507) do
+ActiveRecord::Schema.define(version: 2023_01_11_112334) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -73,7 +73,6 @@ ActiveRecord::Schema.define(version: 2022_08_09_120507) do
   create_table "active_surveys", force: :cascade do |t|
     t.bigint "survey_id", null: false
     t.integer "respondent_type", null: false
-    t.integer "organisation_type", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.index ["survey_id"], name: "index_active_surveys_on_survey_id"
@@ -199,27 +198,6 @@ ActiveRecord::Schema.define(version: 2022_08_09_120507) do
     t.index ["assessment_id"], name: "index_departments_on_assessment_id"
   end
 
-  create_table "employee_assessments", force: :cascade do |t|
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.integer "employee_id"
-    t.integer "sex"
-    t.integer "gender"
-    t.integer "sexuality"
-    t.integer "religion"
-    t.integer "parental_status"
-    t.integer "disability"
-    t.integer "belief_in_equal_opportunities"
-    t.integer "ethnic_group"
-    t.integer "disability_declared"
-    t.integer "identifies_disability_as"
-    t.integer "age"
-    t.integer "single_parent"
-    t.integer "pregnancy"
-    t.integer "socio_economic_status"
-    t.index ["employee_id"], name: "index_employee_assessments_on_employee_id"
-  end
-
   create_table "employees", force: :cascade do |t|
     t.bigint "organisation_id", null: false
     t.string "email", null: false
@@ -259,15 +237,12 @@ ActiveRecord::Schema.define(version: 2022_08_09_120507) do
 
   create_table "organisations", force: :cascade do |t|
     t.string "name"
-    t.string "industry"
     t.text "reason_for_signup"
     t.bigint "owner_id"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.boolean "has_locations", default: false
     t.boolean "has_departments"
-    t.integer "organisation_type", null: false
-    t.string "urn"
     t.string "educational_setting_type"
     t.string "website"
     t.string "cluster_chain_or_mat"
@@ -345,6 +320,27 @@ ActiveRecord::Schema.define(version: 2022_08_09_120507) do
     t.index ["updated_at"], name: "index_sessions_on_updated_at"
   end
 
+  create_table "staff_surveys", force: :cascade do |t|
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.integer "employee_id"
+    t.integer "sex"
+    t.integer "gender"
+    t.integer "sexuality"
+    t.integer "religion"
+    t.integer "parental_status"
+    t.integer "disability"
+    t.integer "belief_in_equal_opportunities"
+    t.integer "ethnic_group"
+    t.integer "disability_declared"
+    t.integer "identifies_disability_as"
+    t.integer "age"
+    t.integer "single_parent"
+    t.integer "pregnancy"
+    t.integer "socio_economic_status"
+    t.index ["employee_id"], name: "index_staff_surveys_on_employee_id"
+  end
+
   create_table "submissions", force: :cascade do |t|
     t.datetime "submitted_at"
     t.integer "result_id"
@@ -364,7 +360,6 @@ ActiveRecord::Schema.define(version: 2022_08_09_120507) do
     t.string "name"
     t.boolean "draft", default: true, null: false
     t.integer "respondent_type", null: false
-    t.integer "organisation_type", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.integer "demographics_version"
@@ -429,7 +424,6 @@ ActiveRecord::Schema.define(version: 2022_08_09_120507) do
   add_foreign_key "assessment_surveys", "surveys"
   add_foreign_key "assessment_transitions", "assessments"
   add_foreign_key "departments", "assessments"
-  add_foreign_key "employee_assessments", "employees"
   add_foreign_key "employees", "organisations"
   add_foreign_key "locations", "assessments"
   add_foreign_key "locations", "users", column: "representative_id"
@@ -439,6 +433,7 @@ ActiveRecord::Schema.define(version: 2022_08_09_120507) do
   add_foreign_key "recommendations", "questions"
   add_foreign_key "sections", "surveys"
   add_foreign_key "self_assessments", "users"
+  add_foreign_key "staff_surveys", "employees"
   add_foreign_key "submissions", "departments"
   add_foreign_key "submissions", "locations"
   add_foreign_key "users", "organisations", column: "viewable_organisation_id"

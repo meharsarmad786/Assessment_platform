@@ -36,9 +36,9 @@ RSpec.describe 'Viewing dashboard as a viewer', type: :feature do
       context 'before the self assessment is complete' do
         it 'shows the sample results' do
           expect(page).to have_text 'Your results will appear here once you '\
-                                    'have closed the assessments'
+                                    'have closed the surveys'
           expect(page).to have_text 'Your results will appear here once you '\
-                                    'have completed your assessments'
+                                    'have completed your surveys'
         end
       end
 
@@ -61,7 +61,7 @@ RSpec.describe 'Viewing dashboard as a viewer', type: :feature do
 
         it 'shows the self assessment and the employee assessment placeholder' do
           expect(page).to have_text 'Your results will appear here once you have '\
-                                    'closed the assessments'
+                                    'closed the surveys'
           expect(page).to have_text 'Here are your Self Assessment results'
         end
 
@@ -81,7 +81,7 @@ RSpec.describe 'Viewing dashboard as a viewer', type: :feature do
           # Regression test; employee assessments were wrongly being used to
           # decide whether to show a rep the CTA to complete their assessment
           context "with an incomplete employee assessment for the rep's location" do
-            let!(:employee_assessment) { create :employee_assessment }
+            let!(:employee_assessment) { create :staff_survey }
 
             before do
               assessment.transition_to! :employee_assessment_launched
@@ -95,7 +95,7 @@ RSpec.describe 'Viewing dashboard as a viewer', type: :feature do
           end
         end
 
-        context 'when employee results are processed' do
+        context 'when staff results are processed' do
           before do
             assessment.transition_to! :employee_assessment_launched
             assessment.transition_to! :employee_assessment_closed
@@ -103,8 +103,8 @@ RSpec.describe 'Viewing dashboard as a viewer', type: :feature do
             visit '/'
           end
 
-          it 'shows the self assessment and the employee assessment' do
-            expect(page).to have_text 'Here are your Employee results'
+          it 'shows the self assessment and the staff surveys' do
+            expect(page).to have_text 'Here are your Staff results'
             expect(page).to have_text 'Here are your Self Assessment results'
           end
         end

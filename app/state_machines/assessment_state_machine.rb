@@ -1,3 +1,7 @@
+# Until 2022 December this codebase was used to serve both business and education organisations.
+# But now the time has come to keep them separate and the GEC is now focused on educational organisations..
+# In order to make the code changes as simple and as efficient as possible the state names were kept the same,
+# but employee assessment on the frontend is displayed as staff survey
 class AssessmentStateMachine
   include Statesman::Machine
 

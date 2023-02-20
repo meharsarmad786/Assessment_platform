@@ -8,11 +8,11 @@ class Assessments::SelfAssessmentResultsController < ApplicationController
 
   def index
     @sections = Section.representative.joins(:survey)
-      .where(survey: { id: @assessment.representative_survey, organisation_type: @organisation.organisation_type })
+      .where(survey: { id: @assessment.representative_survey })
       .order(:number)
     @representatives = @assessment.representatives
     @locations = @assessment.locations
-    # An organisation can have locations but still have only one self
+    # An organisation can have settings but still have only one self
     # assessment. If that's the case, the results can't be filtered.
     @filterable_by_location = @locations.any? && @representatives.any?
 
@@ -43,8 +43,7 @@ class Assessments::SelfAssessmentResultsController < ApplicationController
       @self_assessments, @assessment
     )
 
-    resource_type = @organisation.school? ? 'Education' : 'Business'
-    @resources = Resource.all resource_type
+    @resources = Resource.all 'Education'
   end
 
   private

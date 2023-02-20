@@ -1,0 +1,21 @@
+.mb-2.lg:mb-3.flex.justify-between
+  %span.text-xs.leading-3.text-white.text-opacity-50.w-12.flex-shrink.-ml-6.mr-1.hidden.lg:inline-block.self-end Usually takes:
+  .flex-grow.md:flex.justify-between.items-center
+    - (total_sections).each do |section|
+      %div.section-number-nav-item
+        = link_to staff_survey_section_path(@staff_survey, section.number) do
+          - if @submission.has_completed(section)
+            = render 'components/survey_section_number', classes: "bg-#{colours[section.number][:background]}" do
+              = inline_svg_tag "icons/gec-mark.svg", class: "object-scale-down h-4 md:h-5 lg:h-6 fill-current text-#{colours[section.number][:icon]}"
+            .mt-2.lg:mt-3.mx-auto.py-px
+              = inline_svg_tag "icons/small-tick.svg", class: "object-scale-down h-4 lg:h-5 mx-auto"
+
+          - elsif local_assigns[:current_section_number] && section.number == local_assigns[:current_section_number]
+            = render 'components/survey_section_number', classes: "bg-#{colours[section.number][:background]}" do
+              .text-black= section.number
+            .text-xs.text-white.pt-2.lg:pt-3.text-center.capitalize= pluralize(section.duration, 'min')
+
+          - else
+            = render 'components/survey_section_number' do
+              = section.number
+            .text-xs.text-white.pt-2.lg:pt-3.text-center.capitalize= pluralize(section.duration, 'min')

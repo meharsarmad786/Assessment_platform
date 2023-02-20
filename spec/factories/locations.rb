@@ -1,6 +1,10 @@
 FactoryBot.define do
   factory :location do
-    name { FFaker::Address.unique.city }
+    # adding uuid to try and prevent the randomly failing
+    # "Name has already been taken" errors with this factory
+    sequence :name do
+      "#{FFaker::Address.unique.city} #{FFaker::Guid.guid}"
+    end
     assessment
     country
 

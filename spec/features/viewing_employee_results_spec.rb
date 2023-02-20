@@ -37,8 +37,8 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
     it 'trying to view the results redirects with a nice flash message' do
       visit "/assessments/#{assessment.id}/employee_results"
-      expect(page).to have_content 'You cannot view the assessment results. No employees have responded yet.'
-      expect(page).to have_content 'You have launched your employee assessments'
+      expect(page).to have_content 'You cannot view the survey results. No staff have responded yet.'
+      expect(page).to have_content 'You have launched your Staff Surveys'
     end
   end
 
@@ -74,13 +74,13 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
     it 'closing the assessment displays the "Assessment Processing" widget' do
       click_link 'Close Assessment'
-      expect(page).to have_content 'Your employee assessment is being processed.'
+      expect(page).to have_content 'Your Staff Survey is being processed.'
     end
 
     it 'the results page has the section and question titles', js: true do
       close_assessment!
+      expect(page).to have_content 'Here are your Staff results'
       click_link 'View full employee results'
-      expect(page).to have_content 'Here are your Employee results'
       find("#expand-section-#{employee_answer.question.section.number}-question-scores").click
       find("#expand-section-#{employee_answer2.question.section.number}-question-scores").click
 
@@ -120,8 +120,8 @@ RSpec.describe 'Viewing employee results', type: :feature do
       end
 
       it 'the dashboard shows the employee results summary widget' do
-        expect(page).to have_content 'Here are your Employee results'
-        expect(page).to have_content 'Your Employee Assessment results are ready to view.'
+        expect(page).to have_content 'Here are your Staff results'
+        expect(page).to have_content 'Your Staff Survey results are ready to view.'
       end
 
       it 'the dashboard colour bars match the results page', js: true do
@@ -148,39 +148,12 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
       before do
         close_assessment!
-      end
-
-      context 'if the organisation is a business' do
-        # These live in our test Dato project.
-        let(:resource_title) { 'TEST Dashboard - Business resource' }
-        let(:resource_id) { '6402214' }
-        let(:why_important) { 'This is some text to explain why this is important' }
-
-        before do
-          employee_answer.question.update(resource_one: resource_id)
-          employee_answer.question.update(why_important: why_important)
-          visit "/assessments/#{assessment.id}/employee_results"
-        end
-
-        it 'can view recommended resources for a question', js: true do
-          expect(page).to have_content 'Your employees are finished'
-          find("#expand-section-#{section_number}-question-scores").click
-          el = find("#expand-#{employee_answer.question.id}")
-          page.scroll_to(el, :center)
-          el.click
-          expect(page).to have_content resource_title
-        end
-
-        it 'can view Why this is important text block', js: true do
-          resize_to 1920, 1200 do
-            expect(page).to have_content 'Your employees are finished'
-            find("#expand-section-#{section_number}-question-scores").click
-            el = find("#expand-#{employee_answer.question.id}")
-            page.scroll_to(el, :center)
-            el.click
-            expect(page).to have_content why_important
-          end
-        end
+        employee_answer.submission.assessment.organisation.update(
+          educational_setting_type: EducationalSettingType.names.sample,
+          website: FFaker::Internet.http_url,
+          cluster_chain_or_mat: 'no',
+          student_body_makeup: :mixed_sex
+        )
       end
 
       context 'if the organisation is a school', js: true do
@@ -191,16 +164,6 @@ RSpec.describe 'Viewing employee results', type: :feature do
         before do
           employee_answer.question.update(resource_one: resource_id)
           employee_answer.question.update(why_important: why_important)
-          employee_answer.question.section.survey.update(organisation_type: :school)
-          employee_answer.submission.assessment.organisation.update(
-            organisation_type: :school,
-            urn: '1234',
-            educational_setting_type: EducationalSettingType.names.sample,
-            website: FFaker::Internet.http_url,
-            cluster_chain_or_mat: 'no',
-            student_body_makeup: :mixed_sex
-          )
-
           employee_answer.question.update(resource_one: resource_id)
           visit "/assessments/#{assessment.id}/employee_results"
         end
@@ -238,106 +201,51 @@ RSpec.describe 'Viewing employee results', type: :feature do
         close_assessment!
       end
 
-      context 'if the organisation is a business' do
-        context 'for a question without resources' do
-          before do
-            visit "/assessments/#{assessment.id}/employee_results"
-            expect(page).to have_content 'Your employees are finished'
-            find("#expand-section-#{section_number}-question-scores").click
-            el = find("#expand-#{employee_answer.question.id}")
-            page.scroll_to(el, :center)
-            el.click
-          end
-
-          it 'can view the recommended for a question', js: true do
-            expect(page).to have_content recommendation_1.title
-            expect(page).to have_content recommendation_1.body.to_plain_text
-          end
-
-          it 'only displays the top three recommendations', js: true do
-            expect(page).to have_content recommendation_1.title
-            expect(page).to have_content recommendation_2.title
-            expect(page).to have_content recommendation_3.title
-            expect(page).not_to have_content recommendation_4.title
-          end
-
-          it 'displays the recommendations in postion order', js: true do
-            expect(page) =~ /#{recommendation_1.title}.*#{recommendation_2.title}.*#{recommendation_4.title}/
-          end
+      context 'for a question without resources' do
+        before do
+          visit "/assessments/#{assessment.id}/employee_results"
+          expect(page).to have_content 'Your staff are finished'
+          find("#expand-section-#{section_number}-question-scores").click
+          el = find("#expand-#{employee_answer.question.id}")
+          page.scroll_to(el, :center)
+          el.click
         end
 
-        context 'for a question with resources' do
-          # These live in our test Dato project.
-          let(:resource_title) { 'TEST Dashboard - Business resource' }
-          let(:resource_id) { '6402214' }
+        it 'can view the recommended for a question', js: true do
+          expect(page).to have_content recommendation_1.title
+          expect(page).to have_content recommendation_1.body.to_plain_text
+        end
 
-          before do
-            employee_answer.question.update(resource_one: resource_id)
-            visit "/assessments/#{assessment.id}/employee_results"
-          end
+        it 'only displays the top three recommendations', js: true do
+          expect(page).to have_content recommendation_1.title
+          expect(page).to have_content recommendation_2.title
+          expect(page).to have_content recommendation_3.title
+          expect(page).not_to have_content recommendation_4.title
+        end
 
-          it 'can only view the recommendations not the resources', js: true do
-            expect(page).to have_content 'Your employees are finished'
-            find("#expand-section-#{section_number}-question-scores").click
-
-            el = find("#expand-#{employee_answer.question.id}")
-            page.scroll_to(el, :center)
-            el.click
-
-            expect(page).to have_content recommendation_1.title
-            expect(page).not_to have_content resource_title
-          end
+        it 'displays the recommendations in postion order', js: true do
+          expect(page) =~ /#{recommendation_1.title}.*#{recommendation_2.title}.*#{recommendation_4.title}/
         end
       end
 
-      context 'if the organisation is a school', js: true do
+      context 'for a question with resources' do
+        # These live in our test Dato project.
+        let(:resource_title) { 'TEST Dashboard - Education resource' }
+        let(:resource_id) { '6402214' }
+
         before do
-          employee_answer.question.section.survey.update(organisation_type: :school)
-          employee_answer.submission.assessment.organisation.update(
-            organisation_type: :school,
-            urn: '1234',
-            educational_setting_type: EducationalSettingType.names.sample,
-            website: FFaker::Internet.http_url,
-            cluster_chain_or_mat: 'no',
-            student_body_makeup: :mixed_sex
-          )
+          employee_answer.question.update(resource_one: resource_id)
+          visit "/assessments/#{assessment.id}/employee_results"
         end
 
-        context 'for a question without resources' do
-          before do
-            visit "/assessments/#{assessment.id}/employee_results"
-          end
-
-          it 'can view the recommended for a question', js: true do
-            expect(page).to have_content 'Your staff are finished'
-            find("#expand-section-#{section_number}-question-scores").click
-            el = find("#expand-#{employee_answer.question.id}")
-            page.scroll_to(el, :center)
-            el.click
-            expect(page).to have_content recommendation_1.title
-            expect(page).to have_content recommendation_1.body.to_plain_text
-          end
-        end
-
-        context 'for a question with resources' do
-          # These live in our test Dato project.
-          let(:resource_title) { 'TEST Dashboard - Business resource' }
-          let(:resource_id) { '6402214' }
-
-          before do
-            employee_answer.question.update(resource_one: resource_id)
-            visit "/assessments/#{assessment.id}/employee_results"
-          end
-
-          it 'can only view the recommendations not the resources', js: true do
-            expect(page).to have_content 'Your staff are finished'
-            find("#expand-section-#{section_number}-question-scores").click
-            el = find("#expand-#{employee_answer.question.id}")
-            page.scroll_to(el, :center)
-            el.click
-            expect(page).to have_content recommendation_1.title
-            expect(page).not_to have_content resource_title
-          end
+        it 'can only view the recommendations not the resources', js: true do
+          expect(page).to have_content 'Your staff are finished'
+          find("#expand-section-#{section_number}-question-scores").click
+          el = find("#expand-#{employee_answer.question.id}")
+          page.scroll_to(el, :center)
+          el.click
+          expect(page).to have_content recommendation_1.title
+          expect(page).not_to have_content resource_title
         end
       end
     end
@@ -913,7 +821,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
         # should be 3 happy LGBQ+s and 4 unhappy Heterosexuals! expect LGBQ+ to not be hidden
         expect(page).not_to have_css('.test-top-3-label', text: 'LGBQ+')
         expect(page).not_to have_css('.test-bottom-3-label', text: 'Heterosexual')
-        expect(page).to have_text('Demographic groups representing fewer than 6 employees cannot be displayed, as to protect their anonymity.')
+        expect(page).to have_text('Demographic groups representing fewer than 6 staff cannot be displayed, as to protect their anonymity.')
       end
     end
   end

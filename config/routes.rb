@@ -1,9 +1,5 @@
 require 'sidekiq/web'
 
-# In order to force sidekiq to use the rails app's session, we need to disable
-# the Sidekiq's session.
-Sidekiq::Web.disable(:sessions)
-
 Rails.application.routes.draw do
   resources :self_assessments, only: [:new, :create] do
     resources :sections, only: [:show], param: :number, module: 'representatives'
@@ -17,13 +13,13 @@ Rails.application.routes.draw do
   # Thank you shown after an employee completes their assessment.
   get '/thank_you', to: 'thank_you#show'
 
-  resources :employee_assessments, only: [:new, :create, :edit, :update] do
+  resources :staff_surveys, only: [:new, :create, :edit, :update] do
     collection do
       get 'start', action: 'landing_page', as: 'landing_page'
     end
 
-    resources :sections, only: [:show], param: :number, module: 'employee_assessments'
-    resources :answers, only: [:create], module: 'employee_assessments'
+    resources :sections, only: [:show], param: :number, module: 'staff_surveys'
+    resources :answers, only: [:create], module: 'staff_surveys'
   end
 
   resources :organisations, only: [:edit, :update] do
@@ -44,8 +40,8 @@ Rails.application.routes.draw do
     member do
       get  'start'
       post 'launch'
-      post 'launch_employee_assessments'
-      post 'close_employee_assessments'
+      post 'launch_staff_surveys'
+      post 'close_staff_surveys'
       get  'mark_information'
       %w[gold silver official_member bronze].each do |asset|
         get asset, to: "downloads##{asset}"
@@ -87,8 +83,7 @@ Rails.application.routes.draw do
 
   resources :memberships, only: [:new, :create] do
     collection do
-      post :calculate_business_cost
-      post :calculate_school_cost
+      post :calculate_cost
     end
   end
 
@@ -150,7 +145,7 @@ Rails.application.routes.draw do
   resources :otp_secrets, only: [:new, :create]
 
   get '/admin', to: redirect('/admins/users')
-  # NOTE: This route is just for Cat.
+
   get '/god', to: redirect('/admins/users')
 
   devise_for :admins, controllers: {

@@ -4,14 +4,19 @@ RSpec.describe 'Using the save button', type: :feature do
   context 'as a rep/admin' do
     let!(:assessment) { FactoryBot.create :assessment, :self_assessment_launched }
     let(:survey) { assessment.representative_survey }
-    let!(:section) { FactoryBot.create(:section, :business_representative, :with_questions, number: 1, survey: survey) }
+    let!(:section) { FactoryBot.create(:section, :representative, :with_questions, number: 1, survey: survey) }
     let(:user) { FactoryBot.create :user, :confirmed }
 
     it 'saves your progress, brings you back to the section' do
       # Get some stuff set up to save time
       assessment.organisation.update({
         name: FFaker::Company.name,
-        industry: Industry.names.sample,
+        educational_setting_type: 'Primary',
+        website: 'www.example.com',
+        cluster_chain_or_mat: 'no',
+        student_body_makeup: 'mixed_sex',
+        represented_organisation: FFaker::Company.name,
+        owner_is_senior: true,
         reason_for_signup: FFaker::Company.catch_phrase,
         owner: user
       })
@@ -35,7 +40,7 @@ RSpec.describe 'Using the save button', type: :feature do
     let(:assessment) { create(:assessment, :employee_assessment_launched) }
     let(:survey) { assessment.employee_survey }
     let(:organisation) { assessment.organisation }
-    let!(:section) { create(:section, :business_employee, :with_questions, number: 1, survey: survey) }
+    let!(:section) { create(:section, :employee, :with_questions, number: 1, survey: survey) }
 
     it 'saves your progress, brings you back to the section' do
       token = MagicLink.for(email, organisation)

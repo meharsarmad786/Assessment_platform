@@ -10,17 +10,17 @@ class Employee < ApplicationRecord
   # wrote that after we built the GEC).
   devise :rememberable, remember_for: 1.year
 
-  has_many :employee_assessments, dependent: :destroy
+  has_many :staff_surveys, dependent: :destroy
   has_one :current_assessment,
-    -> (employee) { employee.employee_assessments.in_progress.order(created_at: :desc) },
-    class_name: 'EmployeeAssessment'
+    -> (employee) { employee.staff_surveys.in_progress.order(created_at: :desc) },
+    class_name: 'StaffSurvey'
 
   validates_presence_of :email
 
   # Takes an assessment and returns a boolean, for whether the employee has
   # a submission for the assessment.
   def has_submitted_for?(assessment)
-    employee_assessments.includes(:submission)
+    staff_surveys.includes(:submission)
       .where(submissions: { assessment: assessment })
       .count > 0
   end

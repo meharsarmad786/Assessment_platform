@@ -1,11 +1,9 @@
 class Assessment < ApplicationRecord
   belongs_to :organisation
-  delegate :organisation_type, to: :organisation
 
   has_many :locations, dependent: :destroy
   has_many :representatives, through: :locations
 
-  has_many :representatives, through: :locations
   has_many :departments, dependent: :destroy
   has_many :assessment_transitions, autosave: false, dependent: :destroy
   has_many :assessment_surveys, dependent: :destroy
@@ -15,9 +13,9 @@ class Assessment < ApplicationRecord
   has_one :employee_assessment_survey, -> { employee }, class_name: 'AssessmentSurvey'
   has_one :employee_survey, through: :employee_assessment_survey, source: :survey, class_name: 'Survey'
 
-  has_many :submissions
+  has_many :submissions, dependent: :destroy
   has_many :self_assessments, through: :submissions, source: :result, source_type: 'SelfAssessment'
-  has_many :employee_assessments, through: :submissions, source: :result, source_type: 'EmployeeAssessment'
+  has_many :staff_surveys, through: :submissions, source: :result, source_type: 'StaffSurvey'
   has_many :aggregated_answers, dependent: :destroy
 
   # If an assessment has no locations it can have a country associated with it.
@@ -48,18 +46,12 @@ class Assessment < ApplicationRecord
 
   def additional_information_complete?
     country_required = locations.none?
-    case organisation.organisation_type
-    when 'business'
-      !((country_required && country.blank?) || gender_pay_gap.blank? || female_led.nil? ||
-        equal_leadership.nil? || equal_management.nil?)
-    when 'school'
-      !(
-        (country_required && country.blank?) || gender_pay_gap.blank? || age_phase.blank? ||
-        students_on_role.blank? || full_time_staff.blank? ||
-        part_time_staff.blank? || cluster_is_using_gec.nil? ||
-        existing_equalities_policy.nil? || focusing_on_whole_setting.blank?
-      )
-    end
+    !(
+      (country_required && country.blank?) || gender_pay_gap.blank? || age_phase.blank? ||
+      students_on_role.blank? || full_time_staff.blank? ||
+      part_time_staff.blank? || cluster_is_using_gec.nil? ||
+      existing_equalities_policy.nil? || focusing_on_whole_setting.blank?
+    )
   end
 
   # Check whether all the self-assessments have been submitted for this
@@ -111,7 +103,7 @@ class Assessment < ApplicationRecord
   end
 
   # Determines whether the gold, silver or bronze badges are downloadable.
-  # The latest employee/staff assessment must me closed and processed in the current year.
+  # The latest employee/staff assessment must be closed and processed in the current year.
   def employee_assessment_completed_this_year?
     current_state == 'employee_assessment_processed' &&
     state_machine.last_transition.created_at.year == Time.current.year

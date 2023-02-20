@@ -2,7 +2,7 @@ module QuestionsHelper
 
   def flag_percentages_to_sentence(percentages)
     percentages.map do |row|
-      label = t("employee_assessment.groups_of_gender.#{EmployeeAssessment.genders.key(row['gender'].to_i)}")
+      label = t("employee_assessment.groups_of_gender.#{StaffSurvey.genders.key(row['gender'].to_i)}")
       ">30% of #{label}"
     end.to_sentence + " gave a negative response"
   end

@@ -11,7 +11,6 @@ def admin_sign_in_and_otp(admin)
   expect(page).to_not have_button('Verify')
 end
 
-# Creates assessment for a user and migrates to the :self_assessment_closed state
 def create_self_assessment_closed_assessment!(user)
   # Create an answer to a self-assessment so we can progress the assessment
   # through all the stages.

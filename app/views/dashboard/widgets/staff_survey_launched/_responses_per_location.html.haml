@@ -1,0 +1,7 @@
+- if @locations.any?
+  = render 'dashboard/utility/card_container' do
+    %h2.font-semibold.text-xl Staff Survey responses per location:
+    - @locations.each do |location|
+      .flex.justify-between.border-dotted.border-gray.border-b-2
+        .py-2= location.name
+        .py-2= location.submissions.where.not(submitted_at: nil).where.not(result_type: 'SelfAssessment').count

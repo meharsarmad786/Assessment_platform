@@ -2,7 +2,7 @@
   .flex.flex-col
     %h1.title.large= @survey.name
     .text-sm.md:text-lg.font-normal.inline-block.my-4
-      = survey_type_display_name(@survey.organisation_type)
+      Education
       .inline /
       = survey_type_display_name(@survey.respondent_type)
       .inline /
@@ -31,10 +31,11 @@
 
       - if @survey.draft?
         .text-right
-          - if @survey.representative?
+          - if @survey.survey_editor.can_add_progress_questions?
             = link_to t('.new_progress_question'), new_admins_section_progress_question_path(section), class: 'button green'
-          = link_to t('.new_tick_question'), new_admins_section_tick_question_path(section), class: 'button green'
-          - if @survey.employee?
+          - if @survey.survey_editor.can_add_tick_questions?
+            = link_to t('.new_tick_question'), new_admins_section_tick_question_path(section), class: 'button green'
+          - if @survey.survey_editor.can_add_likert_questions?
             = link_to t('.new_likert_question'), new_admins_section_likert_question_path(section), class: 'button green'
 
   - if @sections.empty?

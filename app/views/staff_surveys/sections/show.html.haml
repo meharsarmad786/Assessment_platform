@@ -1,0 +1,24 @@
+- content_for :header_content do
+  = render 'progress_header', total_sections: @sections, current_section_number: @current_section.number
+
+- content_for :section_title do
+  = @current_section.lead
+
+- content_for :questions_content do
+  = form_with url: staff_survey_answers_url, method: "post", data: { turbo: false } do
+    = hidden_field_tag :section_number, @current_section.number
+
+    - @questions.each do |question|
+      - case question.response_type
+      - when 'likert'
+        = render 'likert_question', question: question
+      - when 'likert_na'
+        = render 'likert_na_question', question: question
+      - when 'tick'
+        = render 'components/tick_question', question: question
+
+
+    .flex.justify-between.align-center.mt-5.mb-3.md:my-6
+      = render 'components/save_progress_button'
+      = render 'components/submit_button' do
+        Continue

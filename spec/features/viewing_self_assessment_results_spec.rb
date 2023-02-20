@@ -1,11 +1,14 @@
+# can be updated for specifically for schools
 require 'rails_helper'
 
 RSpec.describe 'Viewing self assessment results', type: :feature do
+  let!(:organisation) { FactoryBot.create :organisation }
   let!(:answer) { create(:answer, :progress) }
   let(:user) { answer.submission.result.user }
   let!(:assessment) { answer.submission.assessment }
   let(:question) { answer.question }
   let(:survey) { assessment.representative_survey }
+  let(:educational_setting_type) { EducationalSettingType.names.sample }
 
   before do
     # Line the surveys up
@@ -46,7 +49,6 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
       end
 
       context 'after the organisation profile has been completed' do
-        let(:industry) { Industry.names.sample }
         let!(:country) { create :country }
         let(:gender_pay_gap) { 0 }
         let(:reason_for_signup) { FFaker::Company.catch_phrase }
@@ -54,7 +56,12 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
         before do
           click_link 'Complete profile'
           select country.name
-          select industry, from: 'organisation_industry'
+          select educational_setting_type, from: 'organisation_educational_setting_type'
+          fill_in 'organisation_website', with: FFaker::Internet.http_url
+          fill_in 'organisation_cluster_chain_or_mat', with: 'No'
+          check 'organisation_owner_is_senior'
+          fill_in 'organisation_represented_organisation', with: FFaker::Company.name
+          choose 'organisation_student_body_makeup_mixed_sex'
           fill_in 'assessment[gender_pay_gap]', with: gender_pay_gap
           fill_in 'organisation[reason_for_signup]', with: reason_for_signup
           click_button 'Confirm'
@@ -136,31 +143,14 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
         end
 
         context 'with a recommended resource for a question' do
-          let(:resource_title) { 'TEST Dashboard - Business resource' }
-          let(:resource_id) { '6402214' }
-          let(:section_number) { question.section.number }
-
-          before do
-            answer.question.update(resource_one: resource_id)
-          end
-
-          it 'can view recommended resources for a question', js: true do
-            click_link 'View full results'
-            find("#expand-section-#{section_number}-question-scores").click
-            find("#expand-#{question.id}").click
-            expect(page).to have_content resource_title
-          end
-
           context 'if the organisation is a school' do
             let(:resource_title) { 'TEST Dashboard - Education resource' }
             let(:resource_id) { '6402216' }
+            let(:section_number) { question.section.number }
 
             before do
               answer.question.update(resource_one: resource_id)
-              answer.question.section.survey.update(organisation_type: :school)
               answer.submission.assessment.organisation.update(
-                organisation_type: :school,
-                urn: '1234',
                 educational_setting_type: EducationalSettingType.names.sample,
                 website: FFaker::Internet.http_url,
                 cluster_chain_or_mat: 'no',
@@ -218,7 +208,6 @@ RSpec.describe 'Viewing self assessment results', type: :feature do
           expect(parsed_event_message_details.dig('User role')).to eq('Owner')
           expect(parsed_event_message_details.dig('Results type')).to eq('Self assessment')
           expect(parsed_event_message_details.dig('Organisation name')).to eq(user.organisation.name)
-          expect(parsed_event_message_details.dig('Organisation type')).to eq(user.organisation.organisation_type.capitalize)
 
           # Check whether profile properties are right
           # 1. Check first time the results were viewed - (set_once)

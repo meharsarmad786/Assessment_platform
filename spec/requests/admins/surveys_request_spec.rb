@@ -25,11 +25,10 @@ RSpec.describe 'Surveys', type: :request do
   describe 'POST #create' do
     context 'when given correct params' do
       it 'can create a new survey by save' do
-        post admins_surveys_path, :params => {
+        post admins_surveys_path, params: {
           survey: {
             name: 'My Survey',
             respondent_type: 'employee',
-            organisation_type: 'business',
             demographics_version: 'v1'
           }
         }
@@ -38,11 +37,10 @@ RSpec.describe 'Surveys', type: :request do
       end
 
       it 'can create a new survey by save' do
-        post admins_surveys_path, :params => {
+        post admins_surveys_path, params: {
           survey: {
             name: 'My Survey',
             respondent_type: 'employee',
-            organisation_type: 'business',
             demographics_version: 'v1'
           },
           commit: 'Save'
@@ -52,11 +50,10 @@ RSpec.describe 'Surveys', type: :request do
       end
 
       it 'cannot publish a new survey by publish' do
-        post admins_surveys_path, :params => {
+        post admins_surveys_path, params: {
           survey: {
             name: 'My Survey',
             respondent_type: 'employee',
-            organisation_type: 'business',
             demographics_version: 'v1'
           },
           commit: 'Publish'
@@ -71,8 +68,6 @@ RSpec.describe 'Surveys', type: :request do
           survey: {
             name: '',
             respondent_type: 'employee',
-            organisation_type: 'business',
-            demographics_version: 'v1'
           }
         }
         expect(response.body).to include('Name can&#39;t be blank')
@@ -84,21 +79,6 @@ RSpec.describe 'Surveys', type: :request do
             survey: {
               name: 'My Survey',
               respondent_type: 'wrong',
-              organisation_type: 'business',
-              demographics_version: 'v1'
-            }
-          }
-        }.to raise_error(ArgumentError)
-      end
-
-      it 'fails to create new survey' do
-        expect {
-          post admins_surveys_path, params: {
-            survey: {
-              name: 'My Survey',
-              respondent_type: 'employee',
-              organisation_type: 'business',
-              demographics_version: 'wrong'
             }
           }
         }.to raise_error(ArgumentError)
@@ -128,7 +108,7 @@ RSpec.describe 'Surveys', type: :request do
       end
 
       context 'when a survey is valid' do
-        let!(:section) { create(:section, :tick, :business_employee, number: 1, survey: survey)}
+        let!(:section) { create(:section, :tick, :employee, number: 1, survey: survey) }
 
         it 'can publish the survey' do
           patch admins_survey_path(survey), params: {
@@ -178,7 +158,7 @@ RSpec.describe 'Surveys', type: :request do
       get admins_survey_path(survey)
 
       expect(response.body).to include('Your survey currently has no sections.')
-      expect(response.body).to include('Business', 'Employee Assessment', 'Draft')
+      expect(response.body).to include('Education', 'Staff Survey', 'Draft')
       expect(response.body).to include('Add new section')
     end
   end

@@ -9,49 +9,46 @@ class Admins::ActiveSurveysController < Admins::BaseController
   # The form posts to admins/active_surveys#update_all.
   def index
     available_surveys = Survey.where(draft: false)
-    @business_representative_surveys = available_surveys.business.representative
-    @business_employee_surveys = available_surveys.business.employee
-    @education_representative_surveys = available_surveys.school.representative
-    @education_employee_surveys = available_surveys.school.employee
+    @representative_surveys = available_surveys.representative
+    @employee_surveys = available_surveys.employee
+    @student_surveys = available_surveys.student
   end
 
   # PATCH/PUT /admins/active_surveys/update_all
-  # Update all 4 active surveys.
+  # Update all active surveys.
   def update_all
-    active_surveys = [@active_business_representative, @active_business_employee, @active_education_representative, @active_education_employee]
-    @active_business_representative.survey_id = active_survey_params[:active_business_representative]
-    @active_business_employee.survey_id = active_survey_params[:active_business_employee]
-    @active_education_representative.survey_id = active_survey_params[:active_education_representative]
-    @active_education_employee.survey_id = active_survey_params[:active_education_employee]
+    # set the selected survey from params as the active survey for the correct types
+    @active_representative.survey_id = active_survey_params[:active_representative]
+    @active_employee.survey_id = active_survey_params[:active_employee]
+    @active_student.survey_id = active_survey_params[:active_student]
 
+    # validate and save all
+    active_surveys = [@active_representative, @active_employee, @active_student]
     if active_surveys.any?(&:invalid?)
       flash[:alert] = 'Oops, something went wrong. Please try again'
     else
-      active_surveys.each { |active_survey| active_survey.save }
+      active_surveys.each(&:save)
       flash[:notice] = 'Updated active surveys'
     end
 
-    return redirect_to admins_active_surveys_path
+    redirect_to admins_active_surveys_path
   end
 
   private
 
-    # Find the 4 active surveys or initialize them.
-    def set_active_surveys
-      active_surveys = ActiveSurvey.all
-      @active_business_representative = ActiveSurvey.find_or_initialize_by(organisation_type: :business, respondent_type: :representative)
-      @active_business_employee = ActiveSurvey.find_or_initialize_by(organisation_type: :business, respondent_type: :employee)
-      @active_education_representative = ActiveSurvey.find_or_initialize_by(organisation_type: :school, respondent_type: :representative)
-      @active_education_employee = ActiveSurvey.find_or_initialize_by(organisation_type: :school, respondent_type: :employee)
-    end
+  # Find or initialize the active surveys.
+  def set_active_surveys
+    @active_representative = ActiveSurvey.find_or_initialize_by(respondent_type: :representative)
+    @active_employee = ActiveSurvey.find_or_initialize_by(respondent_type: :employee)
+    @active_student = ActiveSurvey.find_or_initialize_by(respondent_type: :student)
+  end
 
-    # Only allow a list of trusted parameters through.
-    def active_survey_params
-      params.permit(
-        :active_business_representative,
-        :active_business_employee,
-        :active_education_representative,
-        :active_education_employee,
-      )
-    end
+  # Only allow a list of trusted parameters through.
+  def active_survey_params
+    params.permit(
+      :active_representative,
+      :active_employee,
+      :active_student
+    )
+  end
 end

@@ -2,7 +2,6 @@ FactoryBot.define do
   factory :survey do
     name { FFaker::Company.name }
     respondent_type { :employee }
-    organisation_type { :business }
     demographics_version { :v1 }
 
     trait :representative do
@@ -14,12 +13,9 @@ FactoryBot.define do
       respondent_type { :employee }
     end
 
-    trait :business do
-      organisation_type { :business }
-    end
-
-    trait :school do
-      organisation_type { :school }
+    trait :student do
+      respondent_type { :student }
+      demographics_version { nil }
     end
 
     trait :published do

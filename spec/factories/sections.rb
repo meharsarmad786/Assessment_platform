@@ -6,43 +6,35 @@ FactoryBot.define do
     duration { 5 }
     survey
 
-    # Old traits for compatibility
-    trait :employee_survey do
-      association(:survey, :business, :employee)
+    trait :representative do
+      association(:survey, :representative)
     end
 
-    trait :school_representative do
-      association(:survey, :school, :representative)
+    trait :employee do
+      association(:survey, :employee)
     end
 
-    trait :business_representative do
-      association(:survey, :business, :representative)
-    end
-
-    trait :school_employee do
-      association(:survey, :school, :employee)
-    end
-
-    trait :business_employee do
-      association(:survey, :business, :employee)
+    trait :student do
+      association(:survey, :student)
     end
 
     trait :tick do
-      after :create do |section, evaluator|
+      after :create do |section, _evaluator|
         create_list(:question, 5, :tick, section: section)
       end
     end
 
     trait :with_questions do
-      after :create do |section, evaluator|
+      after :create do |section, _evaluator|
         response_type = section.survey.representative? ? :progress : :likert
         create_list(:question, 5, response_type, section: section)
       end
     end
 
     trait :with_answered_questions do
-      after(:create) do |section, evaluator|
-        FactoryBot.create_list :question, 5, :with_answers, :progress, section: section
+      after(:create) do |section, _evaluator|
+        response_type = section.survey.representative? ? :progress : :likert
+        FactoryBot.create_list :question, 5, :with_answers, response_type, section: section
       end
     end
   end

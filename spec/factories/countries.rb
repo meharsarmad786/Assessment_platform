@@ -1,6 +1,6 @@
 FactoryBot.define do
   factory :country do
-    name { FFaker::Address.country }
+    name { FFaker::Address.unique.country }
     hidden_demographics { [] }
   end
 end

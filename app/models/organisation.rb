@@ -1,7 +1,6 @@
 class Organisation < ApplicationRecord
   belongs_to :owner, class_name: 'User', inverse_of: :owner_of
 
-  enum organisation_type: { business: 0, school: 1 }
   enum student_body_makeup: { mixed_sex: 0, single_sex: 1 }
 
   has_many :assessments, dependent: :destroy
@@ -14,8 +13,7 @@ class Organisation < ApplicationRecord
   has_many :action_plan_items, dependent: :destroy
 
   validates :name, presence: true
-  validates :industry, presence: true, allow_nil: true
-  validates :reason_for_signup, :educational_setting_type, :urn, :website, :cluster_chain_or_mat, :student_body_makeup, :reason_for_signup, :represented_organisation, presence: true, allow_nil: true
+  validates :reason_for_signup, :educational_setting_type, :website, :cluster_chain_or_mat, :student_body_makeup, :reason_for_signup, :represented_organisation, presence: true, allow_nil: true
   validates :owner_is_senior, inclusion: { in: [true, nil] }
 
   validates :permitted_domains, presence: true
@@ -64,15 +62,14 @@ class Organisation < ApplicationRecord
   end
 
   def about_information_complete?
-    case organisation_type
-    when 'business'
-      [industry, reason_for_signup].all?(&:present?)
-    when 'school'
-      [
-        urn, educational_setting_type, website, cluster_chain_or_mat,
-        student_body_makeup, reason_for_signup, represented_organisation
-      ].all?(&:present?) && !!owner_is_senior
-    end
+    [
+      educational_setting_type,
+      website,
+      cluster_chain_or_mat,
+      student_body_makeup,
+      reason_for_signup,
+      represented_organisation
+    ].all?(&:present?) && !!owner_is_senior
   end
 
   # Returns the permitted domains as an array of strings, stripped of whitespace.
@@ -81,7 +78,7 @@ class Organisation < ApplicationRecord
   end
 
   def membership_active?
-    membership_active_until < Date.today
+    membership_active_until > Date.today
   end
 
   def membership_about_to_expire_or_expired?

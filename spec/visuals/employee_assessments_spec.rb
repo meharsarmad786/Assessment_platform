@@ -5,9 +5,8 @@ RSpec.describe 'Employee assessments', :js, :visual, type: :feature do
   let(:email) { FFaker::Internet.email }
   let(:assessment) { create(:assessment, :employee_assessment_launched) }
   let(:organisation) { assessment.organisation }
-  let!(:section) { FactoryBot.create(:section, :business_employee, :with_questions, number: 1) }
-  let!(:section_2) { FactoryBot.create(:section, :business_employee, :with_questions, number: 2, survey: section.survey) }
-  let!(:school_section) { FactoryBot.create :section, :school_employee, :with_questions, number: 1 }
+  let!(:section) { FactoryBot.create(:section, :employee, :with_questions, number: 1) }
+  let!(:section_2) { FactoryBot.create(:section, :employee, :with_questions, number: 2, survey: section.survey) }
   let!(:location) { create(:location, assessment: assessment) }
   let!(:department) { create(:department, assessment: assessment) }
 
@@ -22,10 +21,10 @@ RSpec.describe 'Employee assessments', :js, :visual, type: :feature do
   end
 
   scenario 'is visually consistent' do
-    expect(page).to have_text('please choose your location')
-    page.percy_snapshot page, name: 'When asked for location and department'
-    select location.name, from: 'location'
-    select department.name, from: 'department'
+    expect(page).to have_text('please choose your setting')
+    page.percy_snapshot page, name: 'When asked for setting and group'
+    select location.name, from: 'location_id'
+    select department.name, from: 'department_id'
     click_button 'Start assessment'
 
     expect(page).to have_content section.questions.first.title
@@ -43,17 +42,17 @@ RSpec.describe 'Employee assessments', :js, :visual, type: :feature do
     page.percy_snapshot page, name: 'Asking for personal details'
 
     # Complete details
-    choose 'employee_assessment_sex_man'
-    choose 'employee_assessment_gender_matches_assignment_at_birth'
-    choose 'employee_assessment_sexuality_lgbq'
-    choose 'employee_assessment_ethnic_group_other_arab'
-    choose 'employee_assessment_age_16_19'
+    choose 'staff_survey_sex_man'
+    choose 'staff_survey_gender_matches_assignment_at_birth'
+    choose 'staff_survey_sexuality_lgbq'
+    choose 'staff_survey_ethnic_group_other_arab'
+    choose 'staff_survey_age_16_19'
     # Unfold disability
-    choose 'employee_assessment_disability_yes'
-    choose 'employee_assessment_religion_hindu'
+    choose 'staff_survey_disability_yes'
+    choose 'staff_survey_religion_hindu'
     # Unfold parental status
-    choose 'employee_assessment_parental_status_parent_or_guardian'
-    choose 'employee_assessment_socio_economic_status_never_lower'
+    choose 'staff_survey_parental_status_parent_or_guardian'
+    choose 'staff_survey_socio_economic_status_never_lower'
 
     click_button 'Confirm and submit assessment'
     expect(page).to have_content "Thank you,\nyou did it!"

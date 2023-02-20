@@ -42,7 +42,7 @@ RSpec.feature 'Admin access', type: :feature do
         click_button(id: "test-impersonate-user-#{user3.id}")
         expect(page).to have_content 'You are in Admin mode.'
         expect(page).to have_content "You (#{admin.email}) are signed in as #{user3.email}"
-        href = launch_employee_assessments_assessment_path(user3.owner_of.current_assessment)
+        href = launch_staff_surveys_assessment_path(user3.owner_of.current_assessment)
         expect(page).to have_link('Launch Assessment', href: href)
       end
 
@@ -52,7 +52,7 @@ RSpec.feature 'Admin access', type: :feature do
         click_link 'Visit dashboard'
         click_button(id: "test-impersonate-user-#{user3.id}")
         expect(page).to have_content "You (#{admin.email}) are signed in as #{user3.email}"
-        href = launch_employee_assessments_assessment_path(user3.owner_of.current_assessment)
+        href = launch_staff_surveys_assessment_path(user3.owner_of.current_assessment)
         expect(page).to have_link('Launch Assessment', href: href)
         click_link 'Stop impersonating this user'
         expect(page).to_not have_content "You (#{admin.email}) are signed in as #{user3.email}"
@@ -77,7 +77,7 @@ RSpec.feature 'Admin access', type: :feature do
       end
 
       context "Mixpanel does not track impersonated user's actions:" do
-        let(:dashboard_business_resource_title) { 'TEST Dashboard - Business resource' }
+        let(:dashboard_school_resource_title) { 'TEST Dashboard - Education resource' }
 
         before do
           click_button('Actions', id: "actions-for-user-#{user3.id}")
@@ -92,7 +92,7 @@ RSpec.feature 'Admin access', type: :feature do
 
         it 'viewing resources' do
           visit resources_path
-          resource_link = all("##{dashboard_business_resource_title.parameterize}").first
+          resource_link = all("##{dashboard_school_resource_title.parameterize}").first
           expect { resource_link.click }.to change { $tracker_log.length }.by 0
         end
 
@@ -117,9 +117,9 @@ RSpec.feature 'Admin access', type: :feature do
           end
 
           it 'downloading gec grade' do
-            expect(page).to_not have_content("You can now display your GEC Membership Mark for #{Date.today.year}")
+            expect(page).to_not have_content("You can now display your GEC Membership Badge for #{Date.today.year}")
             expect(page).to have_content("You have been awarded GOLD for #{Date.today.year}")
-            click_link 'Your Mark explained'
+            click_link 'Your Badge explained'
 
             expect {
               within('#gold-mark-test') { click_link 'Download Assets' }

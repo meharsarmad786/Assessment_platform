@@ -1,5 +1,5 @@
-# We might need this...
-# require 'mixpanel-ruby'
+require 'sidekiq'
+Sidekiq.strict_args!(false)
 
 if Rails.env.test?
   $tracker_log = []

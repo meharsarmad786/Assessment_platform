@@ -1,15 +1,14 @@
 .bg-white.shadow
   .container.flex.justify-between.items-center.items-stretch
     = link_to root_path do
-      = image_tag 'gec-logo.png', alt: 'GEC', class: 'h-12 lg:h-14 my-5'
+      = image_tag 'GEC_EDUCATION_LOGO_BLACK.png', alt: 'GEC', class: 'h-12 lg:h-14 my-5'
 
     -# Desktop centre links
     .hidden.lg:flex.gap-8.font-semibold.antialiased.items-stretch
       - if @show_dashboard_link
         = render 'application/header_link', text: 'Dashboard', path: "/", args: nil
       - if @show_employee_results_link
-        - assessment_name = current_user.organisation.organisation_type == 'business' ? 'Employee Results' : 'Staff Results'
-        = render 'application/header_link', text: assessment_name, path: assessment_employee_results_path(current_user.organisation.most_recent_employee_assessment), args: nil
+        = render 'application/header_link', text: 'Staff Results', path: assessment_employee_results_path(current_user.organisation.most_recent_employee_assessment), args: nil
       - if @show_self_assessment_results_link
         = render 'application/header_link', text: 'Self Assessment Results', path: assessment_self_assessment_results_path(current_user.organisation.most_recent_self_assessment), args: nil
       - if @show_action_plan_link

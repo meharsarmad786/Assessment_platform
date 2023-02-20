@@ -1,9 +1,8 @@
 require 'rails_helper'
 
 RSpec.describe 'Filling out a self-assessment', type: :feature do
-  let!(:school_section) { FactoryBot.create(:section, :school_representative, :with_questions, number: 1) }
-  let!(:section) { FactoryBot.create(:section, :business_representative, :with_questions, number: 1) }
-  let!(:section_2) { FactoryBot.create(:section, :business_representative, :with_questions, number: 2, survey: section.survey) }
+  let!(:section) { FactoryBot.create(:section, :representative, :with_questions, number: 1) }
+  let!(:section_2) { FactoryBot.create(:section, :representative, :with_questions, number: 2, survey: section.survey) }
   let(:user) { FactoryBot.create :user, :confirmed }
   let(:organisation) { FactoryBot.create :organisation, :complete_with_info, owner: user }
   let!(:assessment) { FactoryBot.create :assessment, :self_assessment_launched, representative_survey: section.survey }
@@ -23,18 +22,17 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
       visit '/'
     end
 
-    context 'for a school' do
+    context 'shows me the correct questions' do
       before do
-        organisation.update(organisation_type: :school)
-        assessment.representative_survey = school_section.survey
+        assessment.representative_survey = section.survey
         visit '/'
         click_link 'Complete Self Assessment'
       end
 
-      it 'shows me the correct questions' do
-        expect(page).to have_content school_section.questions.first.title
-        expect(page).to have_content school_section.lead
-        expect(page).to_not have_content section.lead
+      it 'it works' do
+        expect(page).to have_content section.questions.first.title
+        expect(page).to have_content section.lead
+        expect(page).to_not have_content section_2.lead
       end
     end
 
@@ -111,7 +109,7 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
     end
 
     context 'with locations' do
-      let!(:locations) { FactoryBot.create_list :location, 5, :with_representative, assessment: assessment }
+      let(:locations) { FactoryBot.create_list :location, 5, :with_representative, assessment: assessment }
 
       context 'as a rep' do
         before do
@@ -126,10 +124,15 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
         context 'if the organisation information is complete' do
           before do
             # Doesn't need a country assigned; we have locations
-            assessment.organisation.update(
-              name: FFaker::Company.name,
-              industry: Industry.names.sample,
-              reason_for_signup: FFaker::Company.catch_phrase)
+            assessment.organisation.update!(
+              educational_setting_type: 'Primary',
+              website: 'www.example.com',
+              cluster_chain_or_mat: 'no',
+              student_body_makeup: 'mixed_sex',
+              represented_organisation: FFaker::Company.name,
+              owner_is_senior: true,
+              reason_for_signup: 'I love the GEC'
+            )
           end
 
           it 'works' do
