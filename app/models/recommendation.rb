@@ -13,4 +13,15 @@ class Recommendation < ApplicationRecord
   def question_cannot_belong_to_a_self_assessment
     errors.add(:question_id, 'cannot belong to a Self-assessment') if question.survey.representative?
   end
+
+  def survey_type
+    question.survey_type
+  end
+
+  def copy_to(new_question)
+    new_recommendation = dup
+    new_recommendation.body = body
+    new_recommendation.question = new_question
+    new_recommendation
+  end
 end

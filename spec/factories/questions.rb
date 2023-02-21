@@ -17,6 +17,18 @@ FactoryBot.define do
       end
     end
 
+    trait :with_child_question do
+      after(:create) do |question, _evaluator|
+        create :question, :likert, parent_question: question, section: question.section, required: false
+      end
+    end
+
+    trait :with_recommendations do
+      after(:create) do |question, _evaluator|
+        create_list :recommendation, 3, question: question
+      end
+    end
+
     # Staff
     trait :likert do
       response_type { :likert }
