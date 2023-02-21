@@ -261,14 +261,14 @@ en:
     sex:
       boy: Boy
       girl: Girl
-      intersex: Intersex
+      intersex: Both a girl and a boy
       not_listed: Something other than above
       none: Neither a boy nor a girl
       prefer_not_to_say: I'd prefer not to say
     ethnic_group:
       other_arab: Arab
       asian_or_asian_british: Asian
-      black_african_caribbean_or_black_british: Black
+      black_african_caribbean_or_black_british: African
       indigenous: Indigenous
       mixed_other: Mixed or multiple ethnic groups
       white_any: White
