@@ -17,6 +17,7 @@
 - [ ] Give an update on Slack - nudge the reviewer, let everyone know what you're going to do next.
 
 ### Things to consider:
+
 There are many different possible & common cases that we need to ensure we have handled when updating the code.
 Particularly when working with the results views there are a number of common cases that will need checking.
 

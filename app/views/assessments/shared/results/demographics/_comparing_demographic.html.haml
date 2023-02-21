@@ -1,6 +1,6 @@
 = render 'assessments/shared/results/demographics/label', row: row
 - sets.each_with_index do |set, index|
-  .fade-in{ class: "test-comparison-bar-index-#{index}-#{row.id}" }
+  .fade-in{ class: "test-comparison-bar-index-#{index}-#{row.id}", data: { label: row.label } }
     - if set == anchor_set
       -# Shortcut because we already have the row; this is the
         data we are comparing with.

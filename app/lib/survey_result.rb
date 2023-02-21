@@ -1,63 +1,61 @@
-# Public: Helper class to use StaffSurvey or StudentSurveys interchangebly in the results views.
 class SurveyResult
+  # Public: Returns the valid survey types for the SurveyResult class.
+  #
+  # Returns an array of strings.
   def self.valid_types
     ['staff', 'student'].freeze
   end
 
-  attr_reader :assessment
+  delegate :demographics_filterable, to: :klass
+  delegate :all_demographics, to: :klass
 
-  # Public: Initializes the SurveyResult.
+  # Public: Initializes a new SurveyResult instance.
   #
-  # survey: An instance of either StaffSurvey or StudentSurvey.
-  # assessment: An instance of Assessment.
+  # assessment - An instance of Assessment.
+  # survey_type - A string or symbol representing the survey type, either staff or student.
+  #
+  # Raises an ArgumentError if the survey_type is not one of the valid types.
+  #
+  # Returns a new SurveyResult instance.
   def initialize(assessment, survey_type)
+    unless self.class.valid_types.include?(survey_type.to_s)
+      valid_types = self.class.valid_types.join(', ')
+      raise ArgumentError, "Invalid survey type: #{survey_type}. Valid types are: #{valid_types}"
+    end
+
     @assessment = assessment
     @survey_type = survey_type
   end
 
+  # Public: Returns the survey type as a symbol.
+  #
+  # Returns a symbol.
   def survey_type
     @survey_type.to_sym
   end
 
+  # Public: Returns the appropriate survey template for the current survey type.
+  #
+  # Returns an instance of a Survey template.
   def survey
-    if survey_type == :staff
-      assessment.employee_survey
-    elsif survey_type == :student
-      assessment.student_survey
-    end
+    assessment.public_send("#{survey_type}_survey")
   end
 
+  # Public: Returns the appropriate survey responses for the current survey type.
+  #
+  # Returns an array of survey response instances.
   def surveys
-    if survey_type == :staff
-      assessment.staff_surveys
-    elsif survey_type == :student
-      assessment.student_surveys
-    end
-  end
-
-  def filterable_demographics
-    klass.demographics_filterable
-  end
-
-  def all_demographics
-    klass.all_demographics
-  end
-
-  def displayable_filters
-    if survey_type == :staff
-      StaffSurvey.filterable_demographics_by_version(survey.demographics_version)
-    elsif survey_type == :student
-      StudentSurvey.demographics_filterable
-    end
+    assessment.public_send("#{survey_type}_surveys")
   end
 
   private
 
+  attr_reader :assessment
+
+  # Internal: Returns the appropriate survey response class for the current survey type.
+  #
+  # Returns the anticipated model for a survey type's responses.
   def klass
-    if survey_type == :staff
-      StaffSurvey
-    elsif survey_type == :student
-      StudentSurvey
-    end
+    "#{survey_type} survey".titleize.gsub(/\s+/, '').constantize
   end
 end

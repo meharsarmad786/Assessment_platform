@@ -1,9 +1,8 @@
 class QuestionImporter
-
   def initialize(file_path)
     @file_path = Rails.root.join(file_path)
 
-    unless File.exists? @file_path
+    unless File.exist? @file_path
       throw "#{@file_path} not found."
     end
 
@@ -27,14 +26,13 @@ class QuestionImporter
       school_employee = Survey.find_or_initialize_by(
         name: '2020 Education EA',
         draft: false,
-        respondent_type: Survey.respondent_types['employee'],
-        demographics_version: 'v1'
+        respondent_type: Survey.respondent_types['employee']
       )
       school_employee.save
 
       CSV.parse(@csv, headers: true).each do |row|
         # Skip the row if the section number is blank
-        next unless row["section_number"]
+        next unless row['section_number']
 
         if !current_section || row['section_number'] != current_section.number
           # Quite important that the sections are all in order in the CSVs...
@@ -52,7 +50,7 @@ class QuestionImporter
           question_section_map[current_section] ||= []
         end
 
-        # Find an existing question with this number
+        #  Find an existing question with this number
         question = current_section.questions.find_or_initialize_by(
           number: row['number']
         )
@@ -80,5 +78,4 @@ class QuestionImporter
       end
     end
   end
-
 end

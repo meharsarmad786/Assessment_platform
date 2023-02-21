@@ -28,8 +28,7 @@ RSpec.describe 'Surveys', type: :request do
         post admins_surveys_path, params: {
           survey: {
             name: 'My Survey',
-            respondent_type: 'employee',
-            demographics_version: 'v1'
+            respondent_type: 'employee'
           }
         }
 
@@ -40,8 +39,7 @@ RSpec.describe 'Surveys', type: :request do
         post admins_surveys_path, params: {
           survey: {
             name: 'My Survey',
-            respondent_type: 'employee',
-            demographics_version: 'v1'
+            respondent_type: 'employee'
           },
           commit: 'Save'
         }
@@ -53,8 +51,7 @@ RSpec.describe 'Surveys', type: :request do
         post admins_surveys_path, params: {
           survey: {
             name: 'My Survey',
-            respondent_type: 'employee',
-            demographics_version: 'v1'
+            respondent_type: 'employee'
           },
           commit: 'Publish'
         }

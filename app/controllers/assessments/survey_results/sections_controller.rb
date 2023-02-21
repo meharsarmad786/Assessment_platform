@@ -6,8 +6,8 @@ module Assessments
       before_action :load_section, :load_aggregated_answers
 
       def show
-        @important_questions = ImportantQuestions.new(@assessment, @survey_result.filterable_demographics, aggregated_answers_scope: @survey_type)
-        @achievement_questions = AchievementQuestions.new @assessment, @survey_result.filterable_demographics
+        @important_questions = ImportantQuestions.new(@assessment, @survey_result.demographics_filterable.keys, aggregated_answers_scope: @survey_type)
+        @achievement_questions = AchievementQuestions.new @assessment, @survey_result.demographics_filterable.keys
 
         render layout: false
       end

@@ -96,7 +96,7 @@ class Assessments::SurveyResultsController < ApplicationController
     @demographics_data = DemographicsData.all(
       @assessment,
       question,
-      @survey_result.filterable_demographics,
+      @survey_result.demographics_filterable.keys,
       department: @department,
       location: @location,
       aggregated_answers_scope: aggregated_answers_scope
@@ -105,8 +105,8 @@ class Assessments::SurveyResultsController < ApplicationController
   end
 
   def setup_important_and_achievement_questions!(aggregated_answers_scope:)
-    @important_questions = ImportantQuestions.new(@assessment, @survey_result.filterable_demographics, aggregated_answers_scope: aggregated_answers_scope)
-    @achievement_questions = AchievementQuestions.new(@assessment, @survey_result.filterable_demographics)
+    @important_questions = ImportantQuestions.new(@assessment, @survey_result.demographics_filterable.keys, aggregated_answers_scope: aggregated_answers_scope)
+    @achievement_questions = AchievementQuestions.new(@assessment, @survey_result.demographics_filterable.keys)
   end
 
   def set_self_assessment_overview

@@ -12,8 +12,6 @@ RSpec.describe 'Employee assessments', :js, :visual, type: :feature do
 
   before do
     assessment.employee_survey = section.survey
-    # We really want to visually test V2 demographics, not V1
-    section.survey.update!(demographics_version: 1)
 
     token = MagicLink.for(email, organisation)
     visit employees_sign_in_path(token: token)

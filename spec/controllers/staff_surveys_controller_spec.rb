@@ -17,6 +17,8 @@ RSpec.describe StaffSurveysController do
           religion: 'prefer_not_to_say',
           parental_status: 'none',
           disability: 'no',
+          age: 'prefer_not_to_say',
+          socio_economic_status: 'prefer_not_to_say',
           belief_in_equal_opportunities: 'yes'
         }
       }

@@ -20,10 +20,8 @@ task get_demographic_data: :environment do
     org_assessment = assessments.first
   end
 
-  # get demographic versions
-  demographics_version = org_assessment.employee_survey.demographics_version
   # set demographics
-  demographics = StaffSurvey.demographics_by_version(demographics_version)
+  demographics = StaffSurvey.all_demographics
   # create a new hash and remove values. this is to count number of each demographic
   org_demos = demographics.deep_transform_values { 0 }
   # get the survey for the assessment
@@ -53,8 +51,8 @@ task get_demographic_data: :environment do
     answers.each do |answer, count|
       answer_i18n_key_base = "survey_results.#{demographic}.#{answer}"
       csv << [
-        demographic.humanize,
-        I18n.t("#{answer_i18n_key_base}.#{demographics_version}", default: answer_i18n_key_base.to_sym),
+        demographic.to_s.humanize,
+        I18n.t(answer_i18n_key_base, default: answer_i18n_key_base.to_sym),
         count
       ]
     end

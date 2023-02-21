@@ -59,7 +59,7 @@ class DemographicsData
 
     # A unique key we can use for each row in the views.
     def id
-      @rows.map(&:id)
+      @rows.map(&:id).join('-')
     end
 
     # An array of all of the translated demographic labels.

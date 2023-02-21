@@ -162,7 +162,7 @@ module Development
         answer_disability_related_demographics = false
         answer_single_parent_demographic = false
 
-        demographics = StaffSurvey.demographics_by_version 'v2'
+        demographics = StaffSurvey.all_demographics
         demographics.each do |demographic, options|
           # Skip optional demographics if we didn't answer in a way that means
           # we'd be shown them
@@ -175,8 +175,8 @@ module Development
 
           # If we've answered in a way that unfolds another demographic question,
           # save that so when we get to it we will answer it. This relies on
-          # StaffSurvey#v2 returning demographics in the order they are
-          # answered.
+          # StaffSurvey#all_demographics returning demographics in
+          # the order they are answered.
           if demographic == 'disability' && ['yes', 'additional_needs', 'both'].include?(option)
             answer_disability_related_demographics = true
           end
@@ -185,7 +185,7 @@ module Development
           end
         end
       when SURVEY_RESPONSE_TYPE_STUDENT
-        demographics = StudentSurvey.all_demographics
+        demographics = StudentSurvey.all_demographics.keys
         demographics.each do |demographic|
           survey[demographic] = StudentSurvey.send(demographic.to_s.pluralize).values.sample
         end

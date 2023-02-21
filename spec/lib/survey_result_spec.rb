@@ -23,17 +23,17 @@ RSpec.describe 'SurveyResult', type: :unit do
 
     describe '#filterable_demographics' do
       it 'returns an array of filterable staff survey demographics' do
-        filterable_demographics = survey_result.filterable_demographics
+        filterable_demographics = survey_result.demographics_filterable.keys
 
-        expect(filterable_demographics).to eq(StaffSurvey.demographics_filterable)
+        expect(filterable_demographics).to eq(StaffSurvey.demographics_filterable.keys)
       end
     end
 
     describe '#all_demographics' do
       it 'returns an array of staff survey demographics' do
-        all_demographics = survey_result.all_demographics
+        all_demographics = survey_result.all_demographics.keys
 
-        expect(all_demographics).to eq(StaffSurvey.all_demographics)
+        expect(all_demographics).to eq(StaffSurvey.all_demographics.keys)
       end
     end
 
@@ -46,14 +46,6 @@ RSpec.describe 'SurveyResult', type: :unit do
     describe '#surveys' do
       it 'returns the employee survey' do
         expect(survey_result.surveys).to eq(assessment.staff_surveys)
-      end
-    end
-
-    describe '#displayable_filters' do
-      it 'returns the correct demographics for the filter checkboxes' do
-        expect(survey_result.displayable_filters).to match_array(
-          ['sex', 'gender', 'sexuality', 'ethnic_group', 'disability', 'religion', 'parental_status']
-        )
       end
     end
   end
@@ -69,17 +61,17 @@ RSpec.describe 'SurveyResult', type: :unit do
 
     describe '#filterable_demographics' do
       it 'returns an array of filterable student survey demographics' do
-        filterable_demographics = survey_result.filterable_demographics
+        filterable_demographics = survey_result.demographics_filterable.keys
 
-        expect(filterable_demographics).to eq(StudentSurvey.demographics_filterable)
+        expect(filterable_demographics).to eq(StudentSurvey.demographics_filterable.keys)
       end
     end
 
     describe '#all_demographics' do
       it 'returns an array of student survey demographics' do
-        all_demographics = survey_result.all_demographics
+        all_demographics = survey_result.all_demographics.keys
 
-        expect(all_demographics).to eq(StudentSurvey.all_demographics)
+        expect(all_demographics).to eq(StudentSurvey.all_demographics.keys)
       end
     end
 
@@ -92,14 +84,6 @@ RSpec.describe 'SurveyResult', type: :unit do
     describe '#surveys' do
       it 'returns the student surveys' do
         expect(survey_result.surveys).to eq(assessment.student_surveys)
-      end
-    end
-
-    describe '#displayable_filters' do
-      it 'returns the correct demographics for the filter checkboxes' do
-        expect(survey_result.displayable_filters).to match_array(
-          [:sex, :ethnic_group, :religion, :age_group, :parental_status, :single_parent, :socio_economic_status]
-        )
       end
     end
   end

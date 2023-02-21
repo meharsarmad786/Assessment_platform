@@ -4,7 +4,7 @@
 class ActiveSurvey < ApplicationRecord
   belongs_to :survey
 
-  enum respondent_type: { employee: 0, representative: 1, student: 2 }
+  enum respondent_type: RespondentType.to_enum
   validates :respondent_type, presence: true, uniqueness: true
   validate :respondent_type_matches_survey
 

@@ -1,7 +1,7 @@
 # Filters out unwanted demographics and sorts the demographic data from worst performing to best.
 # Data is stored as a collection of DemographicsData::Rows
 class DemographicsData
-  DEMOGRAPHIC_NAMES = (StaffSurvey.all_demographics | StudentSurvey.all_demographics).map(&:to_s).freeze
+  DEMOGRAPHIC_NAMES = (StaffSurvey.all_demographics.keys | StudentSurvey.all_demographics.keys).map(&:to_s).freeze
 
   attr_reader :rows, :assessment
 
@@ -102,9 +102,9 @@ class DemographicsData
       includes_key && !ignored?(row) && valid_combination?(row, sanitized_filters)
     end
 
-    # Calculate groupings if using V2 or student demographics unless there's more than 1 filter selected.
+    # Calculate groupings if using staff or student demographics unless there's more than 1 filter selected.
     # Groups can't handle being combined with other demographics yet.
-    if calculate_groupings?(assessment, sanitized_filters)
+    if calculate_groupings?(sanitized_filters)
       groups = Group.from_data(@rows, @aggregated_answers_scope)
       # And place them in @rows.
       @rows = (@rows + groups)
@@ -121,14 +121,10 @@ class DemographicsData
     @rows.sort!
   end
 
-  def calculate_groupings?(assessment, sanitized_filters)
-    if @aggregated_answers_scope == :staff
-      assessment.employee_survey.v2_demographics? && sanitized_filters.length <= 1
-    elsif @aggregated_answers_scope == :student
-      sanitized_filters.length <= 1
-    else
-      false
-    end
+  def calculate_groupings?(sanitized_filters)
+    return sanitized_filters.length <= 1 if [:staff, :student].include?(@aggregated_answers_scope)
+
+    false
   end
 
   def aggregated_answers_present?(assessment, question)
@@ -147,14 +143,17 @@ class DemographicsData
   # If any of the row's demographics meet one of these conditions we should ignore the whole row.
   def ignored?(row)
     # These demographic groups are ignored in results.
+    # TODO: This is a bit of a hack, we should be able to do something more intelligent here.
     ignored_keys = ['disability_declared', 'identifies_disability_as', 'belief_in_equal_opportunities']
     return true if (row.label_keys & ignored_keys).any?
 
     # These labels are ignored in every demographic group.
+    # TODO: This is a bit of a hack, we should be able to do something more intelligent here.
     ignored_labels = ['prefer_not_to_say', 'not_listed', 'other_other']
     return true if (row.labels & ignored_labels).any?
 
     # These demographic groups ignore the label - 'none'.
+    # TODO: This is a bit of a hack, we should be able to do something more intelligent here.
     ignore_none_label_for_these_keys = ['sex', 'gender', 'sexuality']
 
     return true if row.label_keys.any? { |key| ignore_none_label_for_these_keys.include?(key) && row.get_label(key) == 'none' }

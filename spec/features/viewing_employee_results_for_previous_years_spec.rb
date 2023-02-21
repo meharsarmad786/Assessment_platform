@@ -1,9 +1,9 @@
 require 'rails_helper'
 
 RSpec.describe 'Viewing employee results', type: :feature, js: true do
-  # These tests require the year to be 2020.
+  # These tests require the year to be 2021.
   before do
-    travel_to Time.local(2020)
+    travel_to Time.local(2021)
   end
 
   after do
@@ -16,8 +16,7 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
   let!(:organisation) { create(:organisation, :complete_with_info) }
 
   # I know these variable names won't age well, but the tests should still work
-  # as the years progress... This was also specifically about testing issues to
-  # do with migrating from V1 to V2 which coincided with 2020 and 2021 so...
+  # as the years progress...
   let!(:rep_answer_1) { create(:answer, :progress) }
   let!(:assessment_1) { rep_answer_1.submission.assessment }
   let!(:employee_answer_2020_a) { create(:answer, :likert) }
@@ -59,28 +58,30 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
   # 2020 Man (will agree)
   let(:demographic_a) do
     {
-      sex: 0,
-      gender: 0,
-      sexuality: 0,
-      religion: 0,
-      parental_status: 3,
-      disability: 1,
-      belief_in_equal_opportunities: 0,
-      ethnic_group: 0
+      sex: StaffSurvey.sexes[:man],
+      gender: StaffSurvey.genders[:matches_assignment_at_birth],
+      sexuality: StaffSurvey.sexualities[:lgbq],
+      religion: StaffSurvey.religions[:none],
+      parental_status: StaffSurvey.parental_statuses[:none],
+      disability: StaffSurvey.disabilities[:no],
+      socio_economic_status: StaffSurvey.socio_economic_statuses[:never_lower],
+      ethnic_group: StaffSurvey.ethnic_groups[:white_any],
+      age: StaffSurvey.ages[:prefer_not_to_say]
     }
   end
 
   # 2020 Woman (will disagree)
   let(:demographic_b) do
     {
-      sex: 1,
-      gender: 0,
-      sexuality: 0,
-      religion: 0,
-      parental_status: 3,
-      disability: 1,
-      belief_in_equal_opportunities: 0,
-      ethnic_group: 0
+      sex: StaffSurvey.sexes[:woman],
+      gender: StaffSurvey.genders[:matches_assignment_at_birth],
+      sexuality: StaffSurvey.sexualities[:lgbq],
+      religion: StaffSurvey.religions[:none],
+      parental_status: StaffSurvey.parental_statuses[:none],
+      disability: StaffSurvey.disabilities[:no],
+      socio_economic_status: StaffSurvey.socio_economic_statuses[:never_lower],
+      ethnic_group: StaffSurvey.ethnic_groups[:white_any],
+      age: StaffSurvey.ages[:prefer_not_to_say]
     }
   end
 
@@ -89,26 +90,28 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
   # 2021 Woman (will agree)
   let(:demographic_c) do
     {
-      sex: 1,
-      gender: 4,
-      sexuality: 0,
-      religion: 0,
-      parental_status: 3,
-      disability: 1,
-      ethnic_group: 19
+      sex: StaffSurvey.sexes[:woman],
+      gender: StaffSurvey.genders[:non_binary],
+      sexuality: StaffSurvey.sexualities[:lgbq],
+      religion: StaffSurvey.religions[:none],
+      parental_status: StaffSurvey.parental_statuses[:none],
+      disability: StaffSurvey.disabilities[:no],
+      ethnic_group: StaffSurvey.ethnic_groups[:asian_or_asian_british],
+      age: StaffSurvey.ages[:prefer_not_to_say]
     }
   end
 
   # 2021 Intersex (will disagree)
   let(:demographic_d) do
     {
-      sex: 3,
-      gender: 4,
-      sexuality: 0,
-      religion: 0,
-      parental_status: 3,
-      disability: 1,
-      ethnic_group: 19
+      sex: StaffSurvey.sexes[:intersex],
+      gender: StaffSurvey.genders[:non_binary],
+      sexuality: StaffSurvey.sexualities[:lgbq],
+      religion: StaffSurvey.religions[:none],
+      parental_status: StaffSurvey.parental_statuses[:none],
+      disability: StaffSurvey.disabilities[:no],
+      ethnic_group: StaffSurvey.ethnic_groups[:asian_or_asian_british],
+      age: StaffSurvey.ages[:prefer_not_to_say]
     }
   end
 
@@ -243,38 +246,48 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
           expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-100-100')
         end
 
-        # LGBQ+ answered 50:50 both years
-        within '.test-comparison-bar-index-0-sexuality-lgbq' do
-          expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
+        # All racially marginalised groups answered 50% negative in 2021, with no comparable data in 2020
+        within '.test-comparison-bar-index-0-ethnic_group-asian_or_asian_british[data-label="marginalised"]' do
+          expect(page).to have_text 'No comparable data'
         end
-        within '.test-comparison-bar-index-1-sexuality-lgbq' do
+        within '.test-comparison-bar-index-1-ethnic_group-asian_or_asian_british[data-label="marginalised"]' do
           expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
         end
 
-        # Women answered 100% negatively in 2020 and 100% positively in 2021.
-        within '.test-comparison-bar-index-0-sex-woman' do
-          expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-100-100')
+        # Asian answered 50% negative in 2021, with no comparable data in 2020
+        within '.test-comparison-bar-index-0-ethnic_group-asian_or_asian_british[data-label="asian_or_asian_british"]' do
+          expect(page).to have_text 'No comparable data'
         end
-        within '.test-comparison-bar-index-1-sex-woman' do
-          expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-0-0')
+        within '.test-comparison-bar-index-1-ethnic_group-asian_or_asian_british[data-label="asian_or_asian_british"]' do
+          expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
         end
 
         ## Test Top 3 / Bottom 3 (2020)
         click_on "Top 3 / Bottom 3 (#{assessment_1.created_at.year})"
         # As above, but now it's in the bottom 3.
         # Not a perfect test I guess.
-        within '.test-comparison-bar-index-0-sex-woman' do
-          expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-100-100')
-        end
-        within '.test-comparison-bar-index-1-sex-woman' do
-          expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-0-0')
-        end
 
-        # Man (as a gender) isn't in 2021.
-        within '.test-comparison-bar-index-0-gender-man' do
+        # Not parents
+        within '.test-comparison-bar-index-0-parental_status-none' do
           expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
         end
-        within '.test-comparison-bar-index-1-gender-man' do
+        within '.test-comparison-bar-index-1-parental_status-none' do
+          expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
+        end
+
+        # White isn't in 2021.
+        within '.test-comparison-bar-index-0-ethnic_group-white_any' do
+          expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
+        end
+        within '.test-comparison-bar-index-1-ethnic_group-white_any' do
+          expect(page).to have_text 'No comparable data'
+        end
+
+        # Man isn't in 2021.
+        within '.test-comparison-bar-index-0-sex-man' do
+          expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-0-0')
+        end
+        within '.test-comparison-bar-index-1-sex-man' do
           expect(page).to have_text 'No comparable data'
         end
 
@@ -323,10 +336,10 @@ RSpec.describe 'Viewing employee results', type: :feature, js: true do
 
         click_on "All (#{assessment_1.created_at.year})"
         # Should now see stuff that's just for 2020
-        within '.test-comparison-bar-index-0-gender-man' do
-          expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-50-50')
+        within '.test-comparison-bar-index-0-sex-man' do
+          expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-0-0')
         end
-        within '.test-comparison-bar-index-1-gender-man' do
+        within '.test-comparison-bar-index-1-sex-man' do
           expect(page).to have_text 'No comparable data'
         end
 
