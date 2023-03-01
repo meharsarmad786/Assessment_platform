@@ -9,7 +9,7 @@
   %b What does that mean?
 
 %p
-  The GEC Platform has two steps.
+  The GEC Platform has four steps.
 
 %p
   The first step in the process is to self-assess how your organisation is
@@ -23,9 +23,9 @@
 
 %p
   - if @token
-    = link_to "Follow this link", accept_user_invitation_url(invitation_token: @token)
+    = link_to 'Follow this link', accept_user_invitation_url(invitation_token: @token)
   - else
-    = link_to "Sign in to the GEC", new_user_session_url
+    = link_to 'Sign in to the GEC', new_user_session_url
   and complete all the questions. Please don’t worry if you can’t complete it
   all at once, we’ll save your progress so you can come back later.
 
@@ -40,15 +40,16 @@
 %p
   Once all the other locations in your organisation have completed the GEC Self
   Assessment Survey, we will award you with the GEC Membership Badge.
-  You can then complete the next step and release your GEC Staff Survey.
+  You can then complete the next step and release your GEC Staff Survey -
+  and the GEC Student add on if this has been selected.
 
 %p
   %b And after that?
 
 %p
-  Once you have chosen to close your survey, you will be able to see your
-  own data and
-  %b<>  GEC&nbsp; results
+  Once you have chosen to close your surveys, you will be able to see your
+  own data with your
+  %b GEC results and access our recommendations
   %span .
 
 %p
@@ -57,10 +58,12 @@
 %p
   We suggest you share your successes, review your gaps and look how to
   close those gaps and then take action. In order to help, we have provided you with a bespoke roadmap,
-  %b GEC Action plan
-  and full access to our&nbsp;
-  %b<> GEC Library
-  , in order for you to create confident, educated teams.
+  %b GEC Action plan (step 3)
+  and full access to our
+  %b GEC Library (step 4)
+  , in order for you to create confident, educated teams. To find out more please go to our
+  = link_to 'website', 'https://www.thegec.education'
+  %span .
 
 %p
   Happy Answering!
