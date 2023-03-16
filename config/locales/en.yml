@@ -349,8 +349,8 @@ en:
   helpers:
     label:
       assessment:
-        age_phase: What age phase is your organisation/setting?
-        cluster_is_using_gec: Are you part of a cluster of schools, Trust or LA who are using the GEC Platform this year?
+        age_phase: Which age phase do you focus on?
+        cluster_is_using_gec: Are you representing more than one educational organisation or location?
         equal_leadership:
           school: This setting's leadership is gender equal (50/50 m/f) or roughly gender equal (60/40 m/f).
         equal_management:
@@ -360,23 +360,23 @@ en:
         explainer_part_time_staff: Please answer 'whole school' or the key stages, year groups or classes you will be focussing on.
         explainer_students_on_role: This is either for your individual setting if you are signing up as one setting or for your cluster of educational settings.
         female_led: This organisation is female led i.e. it has female CEO(s) or female founder(s)
-        focusing_on_whole_setting: Will you be focusing on a whole setting approach or not this year?
+        focusing_on_whole_setting: Are you focusing on whole-organisational change this year?
         full_time_staff: Number of full-time staff
         gender_pay_gap: What is your gender pay gap?
         part_time_staff: Number of part-time staff
-        students_on_role: Number of students on role?
+        students_on_role: Numbers of students on role?
         country: What country is the organisation in?
       organisation:
-        cluster_chain_or_mat: What is the context of this setting?
-        educational_setting_type: Which type of organisation is this educational setting?
+        cluster_chain_or_mat: What else can you tell us about your organisation?
+        educational_setting_type: Which type of organisation are you representing?
         explainer_cluster_chain_or_mat: You may use recent information, for example from your website, an inspection report or MAT / cluster / chain information. Please include where you are, if you are a state/maintained setting, or private/internation.
-        explainer_represented_organisation: An organisation is a Multi Academy Trust or umbrella organisation like a local authority or a cluster of schools.
+        explainer_represented_organisation: An organisation could be a Multi-Academy Trust or umbrella organsation for a cluster of schools, youth club, an educational company or a membership group.
         owner_is_senior: I am a senior-level, named representative with responsibility for the Global Equality Collective commitments (GEC Champion)
         student_body_makeup: Is your student body mixed or single-sex?
         reason_for_signup:
-          school: Why has this educational organisation signed up to the GEC?
-        website: What is your setting's website address?
-        represented_organisation: What is the name of the organisation/setting you are representing?
+          school: Why have you signed up as a GEC Member?
+        website: What is your website address?
+        represented_organisation: What is the name of your organisation?
 
   setting:
     info: Let's add the different settings that you'd like to be able to view separately in your results.
@@ -408,3 +408,6 @@ en:
       likert_na: Likert + N/A
       progress: Progress
       tick: Tick-box
+
+  template:
+    site_title: GEC Platform

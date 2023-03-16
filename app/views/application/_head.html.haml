@@ -1,7 +1,7 @@
 %head
   %meta{:content => "text/html; charset=UTF-8", "http-equiv" => "Content-Type"}/
   %meta{content: "width=device-width,initial-scale=1", name: "viewport"}/
-  %title The GEC App
+  %title= t('template.site_title')
   = render 'application/favicon'
   = csrf_meta_tags
   = csp_meta_tag
