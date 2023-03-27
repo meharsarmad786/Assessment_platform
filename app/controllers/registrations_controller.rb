@@ -2,20 +2,60 @@ class RegistrationsController < Devise::RegistrationsController
   after_action :track_sign_up, only: :create
 
   def new
-    @num_of_respondents = params[:num_of_respondents].to_i
+    respondents_string = params[:num_of_respondents]
     @num_of_schools = params[:num_of_schools].to_i
     @school_type = params[:school_type]
+    @wants_student_surveys = ActiveModel::Type::Boolean.new.cast(params[:wants_student_surveys])
+    students_on_role_string = params[:students_on_role]
 
-    if @num_of_respondents < 1
-      # This check is to ensure that someone isn't messing with the query params
-      flash[:alert] = 'Please enter a number greater than 0 for the number of Employees'
+    # These checks are to ensure that someone isn't messing with the query params
+    if not_integer?(respondents_string)
+      flash[:alert] = 'The number of staff must be a whole number.'
       redirect_to new_membership_path
       return
     end
+
+    @num_of_respondents = respondents_string.to_i
+    if @num_of_respondents < 1
+      flash[:alert] = 'The number of staff must be 1 or greater.'
+      redirect_to new_membership_path
+      return
+    end
+
+    # Validate if a value is not a boolean
+    if @wants_student_surveys.nil?
+      flash[:alert] = 'Please select whether you wish to survey your Staff as well as Students or Staff only'
+      redirect_to new_membership_path
+      return
+    end
+
+    if @wants_student_surveys
+      if not_integer?(students_on_role_string)
+        flash[:alert] = 'The number of students must be a whole number.'
+        redirect_to new_membership_path
+        return
+      end
+
+      @students_on_role = students_on_role_string.to_i
+      if @students_on_role < 1
+        flash[:alert] = 'The number of students must be 1 or greater.'
+        redirect_to new_membership_path
+        return
+      end
+    end
+
+    # Validate number of students if the Student Survey was selected
+    if @wants_student_surveys && @students_on_role < 1
+      flash[:alert] = 'Please enter a number greater than 0 for the number of Students'
+      redirect_to new_membership_path
+      return
+    end
+
     super
   end
 
   # This method does a lot.
+  # ... Do we have a controller/request spec for it?
   # - It creates a new user.
   # - Then it creates a new organisation for that user.
   # - Finally, it creates a new assessment for that org with the number of
@@ -25,6 +65,8 @@ class RegistrationsController < Devise::RegistrationsController
     @num_of_schools = params[:num_of_schools].to_i
     @organisation_name = params[:organisation_name]
     @school_type = params[:school_type]
+    wants_student_surveys = ActiveModel::Type::Boolean.new.cast(params[:wants_student_surveys])
+    students_on_role = params[:students_on_role]
 
     ActiveRecord::Base.transaction do
       # A lot of the code below has been lifted out of Devise.
@@ -59,23 +101,28 @@ class RegistrationsController < Devise::RegistrationsController
         school_type: @school_type
       }
 
+      # Activate student surveys for an organisation
+      organisation_params.merge!(student_surveys_enabled_at: Time.now) if wants_student_surveys
+
       if @school_type == 'multi_academy_trust'
         organisation_params.merge!(has_locations: true)
       end
 
       @organisation = resource.build_owner_of(organisation_params)
-
       @organisation.save!
 
-      # Get the current active surveys for Staff and Reps.
+      # Get the current active surveys for Representatives, Staff and Students.
       active_employee_survey = ActiveSurvey.find_by(respondent_type: :employee)
       active_representative_survey = ActiveSurvey.find_by(respondent_type: :representative)
+      active_student_survey = ActiveSurvey.find_by(respondent_type: :student)
 
       @assessment = @organisation.assessments.create!(
         num_of_respondents: @num_of_respondents,
         num_of_schools: @num_of_schools,
         employee_survey: active_employee_survey.survey,
-        representative_survey: active_representative_survey.survey
+        representative_survey: active_representative_survey.survey,
+        students_on_role: students_on_role,
+        student_survey: active_student_survey.survey
       )
     end
 
@@ -104,5 +151,10 @@ class RegistrationsController < Devise::RegistrationsController
     if resource.persisted?
       MixpanelTracker.track_sign_up(resource, request.remote_ip)
     end
+  end
+
+  # Checks to see if the String argument is not an integer
+  def not_integer?(str)
+    str.to_i.to_s != str
   end
 end

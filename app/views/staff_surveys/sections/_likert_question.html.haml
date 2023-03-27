@@ -5,7 +5,6 @@
       - if question.help.present?
         = render 'components/help_popup', help: question.help, test_id: question.id
 
-
     .flex.justify-between.items-end.relative.md:px-0.py-3
       %div.flex-grow.max-w-xs
         .flex.justify-between.md:py-2
@@ -35,7 +34,6 @@
               Close
             %button.button.black.rounded-md.py-3.shadow-results.w-20.md:w-24.text-xs.md:text-sm.disabled:bg-grey{ type: 'button', data: { action: 'click->comments#submitForm'}}
               Save
-
 
         %button.md:hidden.pb-px.pl-3.opacity-50{ type: 'button', data: { action: 'click->comments#openCommentBox', target: 'comments.icon' }}
           = inline_svg_tag("icons/chat.svg", class: "object-scale-down fill-current h-6 inline")

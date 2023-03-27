@@ -18,6 +18,6 @@ class TickValue < AnswerValue
       acc[option] += 1 if answer_params_options&.include?(option)
     end
 
-    self.new(options: options)
+    new(options: options)
   end
 end

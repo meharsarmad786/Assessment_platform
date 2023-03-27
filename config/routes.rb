@@ -12,6 +12,7 @@ Rails.application.routes.draw do
 
   # Thank you shown after an employee completes their assessment.
   get '/thank_you', to: 'thank_you#show'
+  get '/thank_you_student', to: 'thank_you#show_student', as: :thank_you_student
 
   resources :staff_surveys, only: [:new, :create, :edit, :update] do
     collection do
@@ -24,6 +25,13 @@ Rails.application.routes.draw do
 
   resources :organisations, only: [:edit, :update] do
     post :data_request, on: :member
+    post :student_survey_request, on: :member
+    get '/student_surveys/start', to: 'student_surveys#new'
+  end
+
+  resources :student_surveys, only: [:create, :edit, :update] do
+    resources :sections, only: [:show], param: :number, module: 'student_surveys'
+    resources :answers, only: [:create], module: 'student_surveys'
   end
 
   resources :viewers, only: [:index] do
@@ -41,27 +49,29 @@ Rails.application.routes.draw do
       get  'start'
       post 'launch'
       post 'launch_staff_surveys'
+      post 'launch_student_surveys'
       post 'close_staff_surveys'
+      post 'close_student_surveys'
       get  'mark_information'
       %w[gold silver official_member bronze].each do |asset|
         get asset, to: "downloads##{asset}"
       end
     end
     resources :representatives, only: [:new, :create], module: 'assessments'
-    resources :employee_results, only: :index, module: 'assessments' do
+    resources :survey_results, only: :index, module: 'assessments', path: 'survey_results/:survey_type' do
       collection do
-        namespace 'comparisons', module: 'employee_results/comparisons' do
+        namespace 'comparisons', module: 'survey_results/comparisons' do
           resources :sections, only: [:show]
           resources :questions, only: [:show] do
             get 'filter_demographics', to: 'questions#filter_demographics', as: :filter_demographics
           end
         end
 
-        get 'comparisons', to: 'employee_results/comparisons/assessments#show', as: :comparison
+        get 'comparisons', to: 'survey_results/comparisons/assessments#show', as: :comparison
         # We're pretty nastily nested here (Rails recommends no more than 3
         # deep). We could unpeel it into individual routes, if this gets
         # confusing.
-        resources :sections, module: 'employee_results', only: [:show] do
+        resources :sections, module: 'survey_results', only: [:show] do
           member do
             resource :bar, module: 'sections', only: :show, as: 'section_bar' do
               collection { get :preview }
@@ -69,7 +79,7 @@ Rails.application.routes.draw do
           end
         end
 
-        resources :questions, module: 'employee_results', only: [:show] do
+        resources :questions, module: 'survey_results', only: [:show] do
           get 'filter_demographics', to: 'questions#filter_demographics', as: :filter_demographics
 
           member do
@@ -78,12 +88,14 @@ Rails.application.routes.draw do
         end
       end
     end
+
     resources :self_assessment_results, only: :index, module: 'assessments'
   end
 
   resources :memberships, only: [:new, :create] do
     collection do
-      post :calculate_cost
+      post :calculate_staff_survey_cost
+      post :calculate_staff_and_student_survey_cost
     end
   end
 

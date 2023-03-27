@@ -58,13 +58,8 @@ module ApplicationHelper
     params.permit(:assessment_id, compare: [:assessment_id, :location_id, :department_id])
   end
 
-  # A fallback-based t() that we use for demographics.
-  def fallback_t(key, suffix)
-    t "#{key}.#{suffix}", default: key.to_sym
-  end
-
-  def meets_minimum_granularity(assessment, question)
-    aggregated_answers = AggregatedAnswer.where(assessment: assessment, question: question)
+  def meets_minimum_granularity(assessment, question, aggregated_answers_scope:)
+    aggregated_answers = AggregatedAnswer.send(aggregated_answers_scope).where(assessment: assessment, question: question)
     return false unless aggregated_answers.present?
 
     # Sum number of responses

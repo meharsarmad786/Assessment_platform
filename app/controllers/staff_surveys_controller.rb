@@ -57,7 +57,7 @@ class StaffSurveysController < ApplicationController
     # Assign so we don't lose progress
     @staff_survey.attributes = staff_survey_params
 
-    unless fields_all_present?
+    unless all_required_fields_present?
       flash.now[:alert] = 'Please complete all the questions'
       render :edit
       return
@@ -81,20 +81,11 @@ class StaffSurveysController < ApplicationController
   private
 
   def staff_survey_params
-    params.require(:staff_survey).permit(StaffSurvey::ALL_DEMOGRAPHICS)
+    params.require(:staff_survey).permit(StaffSurvey.all_demographics.keys)
   end
 
-  def fields_all_present?
-    case @assessment.employee_survey.demographics_version
-    when 'v1'
-      fields = StaffSurvey.demographics_by_version('v1').keys
-    when 'v2'
-      # All demos minus optional ones
-      fields = StaffSurvey.demographics_by_version('v2').keys - StaffSurvey.optional_v2_demographics
-    else
-      raise 'Unknown demographics version'
-    end
-    fields.all? { |param| staff_survey_params[param].present? }
+  def all_required_fields_present?
+    StaffSurvey.demographics_required.keys.all? { |param| staff_survey_params[param].present? }
   end
 
   def find_staff_survey
@@ -133,7 +124,6 @@ class StaffSurveysController < ApplicationController
   end
 
   def load_demographics
-    @demographics_version = @assessment.employee_survey.demographics_version
-    @demographics = StaffSurvey.demographics_by_version(@demographics_version)
+    @demographics = StaffSurvey.all_demographics
   end
 end

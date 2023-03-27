@@ -7,7 +7,7 @@
       - demographics.take(3).each do |row|
         = render 'assessments/shared/results/demographics/label', row: row, class: 'test-bottom-3-label'
         .col-span-2.py-3
-          = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar::Bar.new(row.colour_bar_percentages)
+          = render 'assessments/survey_results/score_bar/bar', colour_bar: ColourBar::Bar.new(row.colour_bar_percentages)
 
     .font-semibold.text-grey-cta.md:text-sm.text-xs.mt-3
       Groups who responded most positively:
@@ -16,7 +16,7 @@
       - demographics.last(3).each do |row|
         = render 'assessments/shared/results/demographics/label', row: row, class: 'test-top-3-label'
         .col-span-2.py-3
-          = render 'assessments/employee_results/score_bar/bar', colour_bar: ColourBar::Bar.new(row.colour_bar_percentages)
+          = render 'assessments/survey_results/score_bar/bar', colour_bar: ColourBar::Bar.new(row.colour_bar_percentages)
 - else
   .mx-6.xl:mx-0
     = render 'assessments/shared/results/demographics/not_enough_data'

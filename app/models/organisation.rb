@@ -5,6 +5,7 @@ class Organisation < ApplicationRecord
 
   has_many :assessments, dependent: :destroy
   has_many :employees, dependent: :destroy
+  has_many :students, dependent: :destroy
   has_one :current_assessment,
     ->(organisation) { organisation.assessments.order(created_at: :desc) },
     class_name: 'Assessment'
@@ -17,6 +18,18 @@ class Organisation < ApplicationRecord
   validates :owner_is_senior, inclusion: { in: [true, nil] }
 
   validates :permitted_domains, presence: true
+
+  def student_surveys_enabled?
+    student_surveys_enabled_at.present? && student_surveys_enabled_at <= Time.now
+  end
+
+  def enable_student_surveys!
+    update!(student_surveys_enabled_at: Time.now)
+  end
+
+  def disable_student_surveys!
+    update!(student_surveys_enabled_at: nil)
+  end
 
   def users
     owner = User.where(owner_of: self)
@@ -37,6 +50,10 @@ class Organisation < ApplicationRecord
     current_assessment&.departments || Department.none
   end
 
+  def mat?
+    school_type == 'multi_academy_trust'
+  end
+
   def most_recent_employee_assessment
     assessments
       .in_state('employee_assessment_processed')
@@ -52,6 +69,10 @@ class Organisation < ApplicationRecord
       )
       .order(created_at: :desc)
       .first
+  end
+
+  def latest_assessment_state
+    current_assessment&.latest_state
   end
 
   # For friendly landing pages. By putting the ID at the start, it'll always

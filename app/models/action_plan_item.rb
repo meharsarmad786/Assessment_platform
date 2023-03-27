@@ -49,4 +49,8 @@ class ActionPlanItem < ApplicationRecord
   def creator
     created_by.name
   end
+
+  def survey_type
+    recommendation&.survey_type
+  end
 end

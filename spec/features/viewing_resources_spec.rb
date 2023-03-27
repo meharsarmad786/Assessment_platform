@@ -84,6 +84,7 @@ RSpec.describe 'Viewing the resources' do
           expect(parsed_event_message['data']['event']).to eq('View resource')
           parsed_event_message_details = parsed_event_message['data']['properties']
           expect(parsed_event_message_details.dig('distinct_id')).to eq("user-#{user.id}")
+          expect(parsed_event_message_details.dig('Resource title')).to eq('TEST Dashboard - Education resource')
           expect(parsed_event_message_details.dig('Resource category')).to eq(['Category 2'])
           expect(parsed_event_message_details.dig('Resource media type')).to eq('Playbook')
           expect(parsed_event_message_details.dig('Resource type')).to eq('Education')

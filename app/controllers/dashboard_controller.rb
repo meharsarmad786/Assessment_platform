@@ -43,6 +43,12 @@ class DashboardController < ApplicationController
         load_employee_assessment_sections!
         load_employee_assessment_results!
 
+        # We only need to show the student survey widget if the organisation has purchased them
+        # and only once staff surveys are completed (:employee_assessment_processed)
+        load_student_surveys! if @organisation.student_surveys_enabled?
+        # Load the necessary data for student results if the survey has been launched
+        load_student_survey_sections! if @organisation.student_surveys_enabled? && @assessment.student_surveys_launched?
+
         render 'dashboard/representatives/employee_assessment_processed'
         return
       end
@@ -118,7 +124,10 @@ class DashboardController < ApplicationController
       @resources = []
     end
 
-    # Handle the various states of assessment progress
+    # Handle showing the correct widgets based on the state of the assessment.
+    # Each method below that matches a state will load the correct variables for the widgets
+    # that we need to display at that point in the assessment.
+    # Each one renders a view that in turn will render the correct widget partials.
     if respond_to?(@assessment.current_state, true)
       send(@assessment.current_state)
     end
@@ -160,8 +169,7 @@ class DashboardController < ApplicationController
   def employee_assessment_launched
     load_self_assessment_results!
     load_employee_assessment_sections!
-
-    @percentage_employees_submitted = @assessment.staff_surveys.submitted.count / @assessment.num_of_respondents.to_f
+    @percentage_submitted = @assessment.staff_surveys.submitted.count / @assessment.num_of_respondents.to_f
 
     @launch_date = @assessment.last_transition.created_at
     @new_magic_link_url = new_magic_link_url(current_user.owner_of)
@@ -185,12 +193,32 @@ class DashboardController < ApplicationController
     load_employee_assessment_sections!
     load_employee_assessment_results!
 
+    # We only need to show the student survey widget if the organisation has purchased them
+    # and only once staff surveys are completed (:employee_assessment_processed)
+    load_student_surveys! if @organisation.student_surveys_enabled?
+    # Load the necessary data for student results if the survey has been launched
+    load_student_survey_sections! if @organisation.student_surveys_enabled? && @assessment.student_surveys_launched?
+
     render 'dashboard/owners/employee_assessment_processed'
   end
 
+  def load_student_surveys!
+    number_submitted_surveys = @assessment.student_surveys.submitted.count
+    total_number_students = @assessment.students_on_role
+    # students_on_role is not a required field. In theory students_on_role will always
+    # have a value because an admin will fill it in when they enable student surveys for an organisation.
+    # At the time of writing students_on_role can still be nil so I'm handling it.
+    # In the view if this is nil then we don't show the completion rate.
+    @percentage_submitted = total_number_students.nil? ? nil : number_submitted_surveys / total_number_students.to_f
+    @launch_date = @assessment.student_survey_launched_at
+
+    # if the current user is a rep then we need to generate a link for each of their locations
+    # and send the location_id as a query param
+    @locations = current_user.representative_for
+  end
+
   def load_employee_assessment_sections!
-    # scope sections to the assessment survey and organisation type
-    # will remove line 201once we renove org type from surveys
+    # scope sections to the assessment survey
     if @assessment.present?
       @employee_assessments_sections = Section.employee.joins(:survey)
         .where(survey: { id: @assessment.employee_survey })
@@ -206,6 +234,23 @@ class DashboardController < ApplicationController
     end
   end
 
+  def load_student_survey_sections!
+    # scope sections to the assessment survey
+    if @assessment.present?
+      @student_survey_sections = Section.student.joins(:survey)
+        .where(survey: { id: @assessment.student_survey })
+        .order(number: :asc)
+    else
+      most_recent_survey = Survey.student
+        .order(created_at: :desc).first
+      @student_survey_sections = if most_recent_survey
+        most_recent_survey.sections.order(number: :asc)
+      else
+        Section.none
+      end
+    end
+  end
+
   def load_self_assessment_results!
     @self_assessments = @assessment.self_assessments.submitted
     @self_assessment_overview = SelfAssessmentOverview.new @self_assessments, @assessment
@@ -214,7 +259,7 @@ class DashboardController < ApplicationController
   end
 
   def load_employee_assessment_results!
-    @aggregated_answers = AggregatedAnswer.where(assessment_id: @assessment.id)
+    @aggregated_answers = AggregatedAnswer.staff.where(assessment_id: @assessment.id)
   end
 
   def handle_invalid_state!

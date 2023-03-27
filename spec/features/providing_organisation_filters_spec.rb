@@ -72,8 +72,8 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
       end
       fill_in placeholder: 'e.g. Setting name', with: 'The Big Apple'
       click_button 'Continue'
-      fill_in "Name", with: 'GEC'
-      fill_in "Email", with: 'test@GEC.com'
+      fill_in 'Name', with: 'GEC'
+      fill_in 'Email', with: 'test@GEC.com'
       click_button 'Final check'
       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
       expect(page).to have_content 'The Big Apple'
@@ -82,7 +82,7 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
     it "I am told if I don't provide any locations" do
       expect(page).to have_content "Let's add the different settings that you'd like to be able to view separately in your results."
       click_button 'Continue'
-      expect(page).to have_content "You need to provide the names of your settings below"
+      expect(page).to have_content 'You need to provide the names of your settings below'
       expect(page).to have_content "Let's add the different settings that you'd like to be able to view separately in your results."
     end
 
@@ -98,8 +98,8 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
       end
       first(:link, 'Delete').click
       click_button 'Continue'
-      fill_in "Name", with: 'GEC'
-      fill_in "Email", with: 'test@GEC.com'
+      fill_in 'Name', with: 'GEC'
+      fill_in 'Email', with: 'test@GEC.com'
       click_button 'Final check'
       expect(page).to have_content "Let's just check everything is correct before we launch your Self Assessment"
       expect(page).to_not have_content 'The Big Smoke'
@@ -115,7 +115,7 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
     end
 
     it 'I can provide multiple groups' do
-      expect(page).to have_content "First let's add the different groups that you'd like to be able to view separately in your results."
+      expect(page).to have_content "First let's add the different staff groups that you'd like to be able to view separately in your results."
       fill_in placeholder: 'e.g. Middle management', with: 'Finance'
       click_link 'Add'
       fill_in placeholder: 'e.g. Middle management', currently_with: '', with: 'Sales'
@@ -126,7 +126,7 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
     end
 
     it 'I cannot provide multiple groups with the same name' do
-      expect(page).to have_content "First let's add the different groups that you'd like to be able to view separately in your results."
+      expect(page).to have_content "First let's add the different staff groups that you'd like to be able to view separately in your results."
       fill_in placeholder: 'e.g. Middle management', with: 'Finance'
       click_link 'Add'
       fill_in placeholder: 'e.g. Middle management', currently_with: '', with: 'Finance'
@@ -152,10 +152,10 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
     end
 
     it "I am told if I don't provide any group" do
-      expect(page).to have_content "First let's add the different groups that you'd like to be able to view separately in your results."
+      expect(page).to have_content "First let's add the different staff groups that you'd like to be able to view separately in your results."
       click_button 'Continue'
       expect(page).to have_content "You wanted to view the results by department, but you haven't added any departments here."
-      expect(page).to have_content "First let's add the different groups that you'd like to be able to view separately in your results."
+      expect(page).to have_content "First let's add the different staff groups that you'd like to be able to view separately in your results."
     end
 
     it 'I can delete a group' do
@@ -186,7 +186,7 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
       expect(page).to have_content "Let's add the different settings that you'd like to be able to view separately in your results."
       add_two_locations
       click_button 'Continue'
-      expect(page).to have_content "First let's add the different groups that you'd like to be able to view separately in your results."
+      expect(page).to have_content "First let's add the different staff groups that you'd like to be able to view separately in your results."
       fill_in placeholder: 'e.g. Middle management', with: 'Finance'
       click_link 'Add'
       fill_in placeholder: 'e.g. Middle management', currently_with: '', with: 'Sales'
@@ -203,24 +203,23 @@ RSpec.describe 'Providing organisation filters', type: :feature, js: true do
 
   private
 
-    def add_two_locations
-      within '.dynamic-fields-container:nth-of-type(1)' do
-        fill_in placeholder: 'e.g. Setting name', with: 'The Big Smoke'
-        select country.name
-      end
-      click_link 'Add'
-      within '.dynamic-fields-container:nth-of-type(2)' do
-        fill_in placeholder: 'e.g. Setting name', currently_with: '', with: 'The Big Apple'
-        select country.name
-      end
+  def add_two_locations
+    within '.dynamic-fields-container:nth-of-type(1)' do
+      fill_in placeholder: 'e.g. Setting name', with: 'The Big Smoke'
+      select country.name
     end
-
-    def add_two_representatives
-      fill_in "locations[#{location.id}][name]", with: 'GEC'
-      fill_in "locations[#{location.id}][email]", with: 'test@GEC.com'
-
-      fill_in "locations[#{location2.id}][name]", with: 'GEC2'
-      fill_in "locations[#{location2.id}][email]", with: 'test2@GEC.com'
+    click_link 'Add'
+    within '.dynamic-fields-container:nth-of-type(2)' do
+      fill_in placeholder: 'e.g. Setting name', currently_with: '', with: 'The Big Apple'
+      select country.name
     end
+  end
 
+  def add_two_representatives
+    fill_in "locations[#{location.id}][name]", with: 'GEC'
+    fill_in "locations[#{location.id}][email]", with: 'test@GEC.com'
+
+    fill_in "locations[#{location2.id}][name]", with: 'GEC2'
+    fill_in "locations[#{location2.id}][email]", with: 'test2@GEC.com'
+  end
 end

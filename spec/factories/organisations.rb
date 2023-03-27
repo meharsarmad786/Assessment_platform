@@ -4,9 +4,18 @@ FactoryBot.define do
     name { FFaker::Company.name }
     permitted_domains { FFaker::Internet.domain_name }
     membership_active_until { 1.year.from_now }
+    school_type { 'state_school' }
+
+    trait :multi_academy_trust do
+      school_type { 'multi_academy_trust' }
+    end
+
+    trait :with_student_surveys_enabled do
+      student_surveys_enabled_at { Time.current }
+    end
 
     trait :complete_with_info do
-      reason_for_signup  { FFaker::Company.catch_phrase }
+      reason_for_signup { FFaker::Company.catch_phrase }
       educational_setting_type { 'Primary' }
       website { 'www.example.com' }
       cluster_chain_or_mat { 'no' }

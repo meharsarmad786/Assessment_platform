@@ -21,7 +21,7 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
     sign_in_and_otp organisation.owner
     complete_assessment(organisation, assessment, rep_answer, employee_answer)
 
-    visit "/assessments/#{assessment.id}/employee_results"
+    visit "/assessments/#{assessment.id}/survey_results/staff"
     el = find("#expand-section-#{employee_answer.question.section.number}-question-scores")
     page.scroll_to(el, :center)
     el.click
@@ -132,7 +132,7 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
       expect(page).not_to have_selector '.modal'
       expect(page).to have_button('Added to plan', disabled: true)
 
-      visit "/assessments/#{assessment.id}/employee_results"
+      visit "/assessments/#{assessment.id}/survey_results/staff"
       find("#expand-section-#{employee_answer.question.section.number}-question-scores")
         .scroll_to(:center)
         .click

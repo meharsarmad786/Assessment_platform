@@ -6,7 +6,6 @@ FactoryBot.define do
     sexuality { 0 }
     religion { 0 }
     parental_status { 0 }
-    disability { 0 }
     belief_in_equal_opportunities { 0 }
     ethnic_group { 0 }
 

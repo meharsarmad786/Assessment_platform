@@ -2,9 +2,6 @@
 # important and because at least one demographic scored > x% negative for
 # that question (or the question overall was > x% negative).
 class ImportantQuestions
-  # TODO: Maybe pull this elsewhere when we add new demographics, especially
-  # as it's needed elsewhere
-  ALL_DEMOGRAPHICS = StaffSurvey::FILTERABLE_DEMOGRAPHICS
   THRESHOLD = 30
 
   # Wrapper around result row
@@ -14,14 +11,16 @@ class ImportantQuestions
     end
 
     def question_id
-      @row["question_id"]
+      @row['question_id']
     end
   end
 
   attr_reader :demographic_results, :overall_results
 
-  def initialize(assessment)
+  def initialize(assessment, demographics, aggregated_answers_scope:)
     @assessment = assessment
+    @demographics = demographics
+    @aggregated_answers_scope = aggregated_answers_scope
     @demographic_results = demographic_results!
     @overall_results = overall_results!
   end
@@ -48,6 +47,21 @@ class ImportantQuestions
 
   private
 
+  def respondent_type
+    scope = @aggregated_answers_scope.to_s
+    if scope == 'staff'
+      'employee'
+    else
+      scope
+    end
+  end
+
+  def respondent_type_num
+    Survey.respondent_types[respondent_type]
+  rescue StandardError
+    Rollbar.error('Invalid scope for AggregatedAnswer', @aggregated_answers_scope)
+  end
+
   # Find all instances of a question where > x% of people responded negatively.
   # This is needed on top of demographic results because small demographic sets
   # under our threshold are excluded from demographic_results.
@@ -60,7 +74,10 @@ class ImportantQuestions
             SUM(num_of_responses) AS negative
           FROM aggregated_answers
             INNER JOIN questions q ON aggregated_answers.question_id = q.id
+            JOIN sections ON q.section_id = sections.id
+            JOIN surveys ON sections.survey_id = surveys.id
           WHERE assessment_id = #{@assessment.id}
+            AND surveys.respondent_type = #{respondent_type_num}
             /* Only likert/l+na questions */
             AND q.response_type IN (0, 3)
             /* Handle reverse scores */
@@ -78,7 +95,10 @@ class ImportantQuestions
             SUM(num_of_responses) AS not_negative
           FROM aggregated_answers
             INNER JOIN questions q ON aggregated_answers.question_id = q.id
+            JOIN sections ON q.section_id = sections.id
+            JOIN surveys ON sections.survey_id = surveys.id
           WHERE assessment_id = #{@assessment.id}
+            AND surveys.respondent_type = #{respondent_type_num}
             AND q.response_type IN (0, 3)
             AND CASE
                   WHEN q.reverse_score IS FALSE THEN
@@ -135,12 +155,15 @@ class ImportantQuestions
         negative_answers AS (
           SELECT
             question_id,
-            #{ALL_DEMOGRAPHICS.join(", ")},
+            #{@demographics.join(", ")},
             SUM(num_of_responses) AS negative
 
           FROM aggregated_answers
             INNER JOIN questions q ON aggregated_answers.question_id = q.id
+            JOIN sections ON q.section_id = sections.id
+            JOIN surveys ON sections.survey_id = surveys.id
           WHERE assessment_id = #{@assessment.id}
+            AND surveys.respondent_type = #{respondent_type_num}
             /* Only likert/l+na questions */
             AND q.response_type IN (0, 3)
             /* Handle reverse scores */
@@ -156,12 +179,15 @@ class ImportantQuestions
         not_negative_answers AS (
           SELECT
             question_id,
-            #{ALL_DEMOGRAPHICS.join(", ")},
+            #{@demographics.join(", ")},
             SUM(num_of_responses) AS not_negative
 
           FROM aggregated_answers
             INNER JOIN questions q ON aggregated_answers.question_id = q.id
+            JOIN sections ON q.section_id = sections.id
+            JOIN surveys ON sections.survey_id = surveys.id
           WHERE assessment_id = #{@assessment.id}
+            AND surveys.respondent_type = #{respondent_type_num}
             AND q.response_type IN (0, 3)
             AND CASE
                   WHEN q.reverse_score IS FALSE THEN
@@ -210,7 +236,7 @@ class ImportantQuestions
   end
 
   def demographics_join_clause
-    ALL_DEMOGRAPHICS.map { |d| demographic_join_phrase(d) }.join(" AND ")
+    @demographics.map { |d| demographic_join_phrase(d) }.join(' AND ')
   end
 
   # Note the use of NULL-safe `IS NOT DISTINCT FROM` because we specifically
@@ -221,20 +247,19 @@ class ImportantQuestions
 
   # Generate the GROUPING SETS clause
   def grouping_sets_clause
-    "GROUPING SETS (#{ALL_DEMOGRAPHICS.map { |d| "(#{d})" }.join(",")})".freeze
+    "GROUPING SETS (#{@demographics.map { |d| "(#{d})" }.join(",")})".freeze
   end
 
   # Snippet of SQL that refers to the demographics we don't want to group
   # up e.g. 'prefer not to say'.
   def excluded_demographics(table)
-    <<~SQL.squish.freeze
-      ((#{table}.gender IS NULL OR #{table}.gender != 5)
-      AND (#{table}.sex IS NULL OR #{table}.sex != 2)
-      AND (#{table}.sexuality IS NULL OR #{table}.sexuality != 2)
-      AND (#{table}.religion IS NULL OR #{table}.religion != 6)
-      AND (#{table}.parental_status IS NULL OR #{table}.parental_status != 4)
-      AND (#{table}.disability IS NULL OR #{table}.disability != 2)
-      AND (#{table}.ethnic_group IS NULL OR #{table}.ethnic_group != 18))
-    SQL
+    case @aggregated_answers_scope
+    when :staff
+      StaffSurvey.excluded_demographics_sql(table)
+    when :student
+      StudentSurvey.excluded_demographics_sql(table)
+    else
+      Rollbar.error('Invalid scope for AggregatedAnswer', @aggregated_answers_scope)
+    end
   end
 end

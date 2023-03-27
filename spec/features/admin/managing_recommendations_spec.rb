@@ -27,6 +27,7 @@ RSpec.describe 'When managing recommendations', type: :feature do
 
     context 'if a recommendation already exists' do
       let!(:recommendation) { create :recommendation, question: question }
+
       it 'errors if the position has been taken' do
         visit new_admins_question_recommendation_path(question)
         fill_in 'recommendation_title', with: 'Recommendation title'

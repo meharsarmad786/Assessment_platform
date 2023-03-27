@@ -1,0 +1,6 @@
+-# May need to move to something more sophisticated like active_link_to
+-# Enable by default but allow it to be false if `enabled: false` is passed as a locale
+- is_enabled = defined?(enabled) ? enabled : true
+.flex.flex-col.justify-center.border-t-4{class: current_page?(path) ? "border-black" : 'border-transparent'}
+  %div{ class: is_enabled ? 'mt-[-4px]' : 'mt-[-4px] text-grey-2' }
+    = link_to_if is_enabled, text, path, args

@@ -6,6 +6,12 @@ class AggregatedAnswer < ApplicationRecord
   belongs_to :question
   belongs_to :location, optional: true
   belongs_to :department, optional: true
+  has_one :survey, through: :question
+
+  scope :staff, -> { joins(:survey).where(survey: { respondent_type: :employee }) }
+  scope :student, -> { joins(:survey).where(survey: { respondent_type: :student }) }
+
+  SCOPES = [:staff, :student].freeze
 
   def self.comments
     where.not(comments: nil)

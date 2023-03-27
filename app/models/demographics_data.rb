@@ -1,19 +1,22 @@
 # Filters out unwanted demographics and sorts the demographic data from worst performing to best.
 # Data is stored as a collection of DemographicsData::Rows
 class DemographicsData
-  DEMOGRAPHIC_NAMES = [
-    'gender', 'religion', 'sex', 'ethnic_group', 'sexuality',
-    'parental_status', 'disability', 'belief_in_equal_opportunities',
-    'disability_declared', 'identifies_disability_as', 'age',
-    'single_parent', 'pregnancy', 'socio_economic_status'
-  ].freeze
+  DEMOGRAPHIC_NAMES = (StaffSurvey.all_demographics.keys | StudentSurvey.all_demographics.keys).map(&:to_s).freeze
 
   attr_reader :rows, :assessment
 
   # Intializes an instance of DemographicsData and returns the rows.
-  def self.all(assessment, question, options = {})
+  def self.all(assessment, question, selected_demographics, options = {})
     filters = options[:filters] || []
-    new(assessment, question, options[:location], options[:department], filters)
+    new(
+      assessment: assessment,
+      question: question,
+      selected_demographics: selected_demographics,
+      aggregated_answers_scope: options[:aggregated_answers_scope],
+      location: options[:location],
+      department: options[:department],
+      filters: filters
+    )
   end
 
   # Pass a demographic object, which you can get from another row by calling
@@ -30,13 +33,27 @@ class DemographicsData
   # NOTE: You probably want DemographicsData.all().
   # Builds an instance of DemographicsData by fetching and filtering all the
   # demographic data for an assessment and question.
-  def initialize(assessment, question, location, department, filters)
-    sanitized_filters = (filters & StaffSurvey::ALL_DEMOGRAPHICS.map(&:to_s)) || []
+  def initialize(
+    assessment:,
+    question:,
+    selected_demographics:,
+    aggregated_answers_scope:,
+    location:,
+    department:,
+    filters:
+  )
+    if aggregated_answers_scope && AggregatedAnswer::SCOPES.include?(aggregated_answers_scope)
+      @aggregated_answers_scope = aggregated_answers_scope
+    else
+      Rollbar.error('Invalid scope for AggregatedAnswer', aggregated_answers_scope)
+    end
+
+    sanitized_filters = (filters & selected_demographics.map(&:to_s)) || []
     @rows = []
     @assessment = assessment
     @question = question
-    demographics = sanitized_filters.present? ? sanitized_filters : StaffSurvey::ALL_DEMOGRAPHICS
-    grouping_sets = sanitized_filters.present? ? filtered_groupings(demographics) : default_groupings
+    demographics = sanitized_filters.present? ? sanitized_filters : selected_demographics
+    grouping_sets = sanitized_filters.present? ? filtered_groupings(demographics) : default_groupings(selected_demographics)
 
     return self unless aggregated_answers_present?(assessment, question)
     query = <<-SQL.squish
@@ -75,7 +92,7 @@ class DemographicsData
     # This query has potential to take too long with multiple possible demographic combinations.
     # If we notice issues we can limit the number of filters that can be applied at once.
     all_rows = ActiveRecord::Base.connection.exec_query(query)
-      .map { |r| Row.new(r.compact_blank) }
+      .map { |r| Row.new(r.compact_blank, @aggregated_answers_scope) }
 
     # A side effect of grouping sets is that we end up with some data values where there is no key that
     # matches the demographic data. This code removes those data points.
@@ -85,10 +102,10 @@ class DemographicsData
       includes_key && !ignored?(row) && valid_combination?(row, sanitized_filters)
     end
 
-    # Calculate groupings if using V2 demographics unless there's more than 1 filter selected.
+    # Calculate groupings if using staff or student demographics unless there's more than 1 filter selected.
     # Groups can't handle being combined with other demographics yet.
-    if assessment.employee_survey.v2_demographics? && sanitized_filters.length <= 1
-      groups = Group.from_data @rows
+    if calculate_groupings?(sanitized_filters)
+      groups = Group.from_data(@rows, @aggregated_answers_scope)
       # And place them in @rows.
       @rows = (@rows + groups)
     end
@@ -104,12 +121,19 @@ class DemographicsData
     @rows.sort!
   end
 
+  def calculate_groupings?(sanitized_filters)
+    return sanitized_filters.length <= 1 if [:staff, :student].include?(@aggregated_answers_scope)
+
+    false
+  end
+
   def aggregated_answers_present?(assessment, question)
     # We can't find demographics data for a question / assessment that doesn't
     # exist
     return false unless assessment && question
 
-    AggregatedAnswer.where(assessment_id: assessment.id, question_id: question.id).exists?
+    AggregatedAnswer.send(@aggregated_answers_scope)
+      .where(assessment_id: assessment.id, question_id: question.id).exists?
   end
 
   def too_small?(row)
@@ -119,15 +143,19 @@ class DemographicsData
   # If any of the row's demographics meet one of these conditions we should ignore the whole row.
   def ignored?(row)
     # These demographic groups are ignored in results.
+    # TODO: This is a bit of a hack, we should be able to do something more intelligent here.
     ignored_keys = ['disability_declared', 'identifies_disability_as', 'belief_in_equal_opportunities']
     return true if (row.label_keys & ignored_keys).any?
 
     # These labels are ignored in every demographic group.
+    # TODO: This is a bit of a hack, we should be able to do something more intelligent here.
     ignored_labels = ['prefer_not_to_say', 'not_listed', 'other_other']
     return true if (row.labels & ignored_labels).any?
 
     # These demographic groups ignore the label - 'none'.
+    # TODO: This is a bit of a hack, we should be able to do something more intelligent here.
     ignore_none_label_for_these_keys = ['sex', 'gender', 'sexuality']
+
     return true if row.label_keys.any? { |key| ignore_none_label_for_these_keys.include?(key) && row.get_label(key) == 'none' }
 
     false
@@ -148,8 +176,7 @@ class DemographicsData
     row.label_keys.length == filters.length
   end
 
-  def default_groupings
-    demographics = StaffSurvey::ALL_DEMOGRAPHICS
+  def default_groupings(demographics)
     demographics.map { |demographic| "(#{demographic})" }.join(',')
   end
 

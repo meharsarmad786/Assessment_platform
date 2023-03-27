@@ -1,0 +1,5 @@
+-# May need to move to something more sophisticated like active_link_to
+.flex.flex-col.justify-center.border-t-4{ class: current_page?(path) ? "border-black" : 'border-transparent' }
+  %div{ class: 'mt-[-4px]' }
+    = link_to path, args do
+      = yield

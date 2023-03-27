@@ -1,6 +1,0 @@
--# Employee score bar for a section.
-.relative.font-semibold{class: local_assigns[:height] ? local_assigns[:height] : 'h-9'}
-  - colour_bar.colours.each do |colour|
-    = render 'assessments/employee_results/score_bar/single_score', colour: colour, width: colour_bar.send("#{colour}_width"), score: colour_bar.send("#{colour}_score")
-
-  .hidden.test-colour-bar #{colour_bar.grey_width}-#{colour_bar.green_width}-#{colour_bar.amber_width}-#{colour_bar.red_width}

@@ -32,10 +32,7 @@ class ActionPlanItemsController < ApplicationController
       )
     end
 
-    return if current_admin
-
-    item_type = @action_plan_item.recommendation.present? ? 'Suggested' : 'Custom'
-    MixpanelTracker.track_add_action_plan_item(current_user, @action_plan_item, item_type, request.remote_ip)
+    track_creating_action_plan(@action_plan_item)
   end
 
   def update
@@ -78,9 +75,24 @@ class ActionPlanItemsController < ApplicationController
 
   def track_state_change(action_plan_item)
     return if current_admin
+
     completed = ActiveModel::Type::Boolean.new.cast(plan_item_params.dig(:completed))
     action_plan_item_state = completed ? 'Complete' : 'Incomplete'
     MixpanelTracker.track_action_plan_item_state(current_user, action_plan_item, action_plan_item_state, request.remote_ip)
+  end
+
+  def track_creating_action_plan(action_plan_item)
+    return if current_admin
+
+    properties = {
+      user: current_user,
+      action_plan_item: action_plan_item,
+      item_type: action_plan_item.recommendation.present? ? 'Suggested' : 'Custom',
+      item_source: action_plan_item.survey_type&.titleize || 'Custom',
+      remote_ip: request.remote_ip
+    }
+
+    MixpanelTracker.track_add_action_plan_item(properties)
   end
 
   def find_organisation!

@@ -1,0 +1,4 @@
+%div{data: {controller: 'tooltip'}}
+  = render "assessments/shared/results/#{flag_type}_flag"
+  = render 'assessments/shared/results/flag_tooltip' do
+    = t "assessments.survey_results.flag.#{flag_type}_tooltip"

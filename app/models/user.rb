@@ -31,6 +31,10 @@ class User < ApplicationRecord
     foreign_key: :created_by_id,
     dependent: :destroy
 
+  def owner_of?(organisation)
+    owner_of && owner_of == organisation
+  end
+
   def assoc_with_another_org?(other_org)
     organisation != other_org
   end
@@ -84,6 +88,10 @@ class User < ApplicationRecord
     !(owner_of.present? || representative_for.any?)
   end
 
+  def owner?
+    type == :owner
+  end
+
   def type
     if owner_of.present?
       :owner
@@ -103,5 +111,17 @@ class User < ApplicationRecord
   # not accepted their invite email.
   def unaccepted_rep?
     type == :representative && !invitation_accepted?
+  end
+
+  def mixpanel_user_role
+    if type == :permitted_viewer
+      'Viewer'
+    else
+      type.to_s.capitalize
+    end
+  end
+
+  def mixpanel_user_id
+    "user-#{id}"
   end
 end
