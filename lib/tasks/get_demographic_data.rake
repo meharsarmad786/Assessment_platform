@@ -65,10 +65,12 @@ private
 def list_assessments(assessments)
   puts 'Assessments:'
   assessments.each_with_index do |assessment, index|
+    state = assessment.assessment_transitions&.last&.to_state&.upcase || 'UNKNOWN'
+
     line_output = [
       "#{index + 1})",
       "(Date: #{assessment.created_at.strftime("%m/%d/%Y")})",
-      "(State: #{assessment.assessment_transitions.last.to_state.upcase})",
+      "(State: #{state})",
       "(Respondents: #{assessment.num_of_respondents})"
     ]
     puts line_output.join(' ')

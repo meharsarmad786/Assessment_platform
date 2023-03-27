@@ -1,5 +1,4 @@
 require 'rails_helper'
-
 RSpec.describe Recommendation, type: :model do
   context 'with a staff likert question' do
     let(:question) { create :question, :likert }

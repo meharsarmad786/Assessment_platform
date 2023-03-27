@@ -247,7 +247,7 @@ module Development
 
     # Students don't have emails, so we can identify them with their IDs
     def participant_ref(participant)
-      participant.respond_to? :email ? participant.email : participant.id
+      participant.respond_to?(:email) ? participant.email : participant.id
     end
   end
 end
