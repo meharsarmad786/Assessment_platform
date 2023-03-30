@@ -64,9 +64,20 @@ within the app, and otherwise everything is in encrypted credentials. But
 we do use environment variables on Heroku. You can find out about all the
 available environment variables inside `app.json`.
 
-```
+```bash
 bundle
 yarn
+```
+
+If you want your database to be a copy of the database in staging, run:
+
+```bash
+./sync_development_db.sh
+```
+
+Otherwise, run:
+
+```bash
 rake db:create db:migrate
 ```
 
