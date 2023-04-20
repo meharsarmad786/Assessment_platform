@@ -55,14 +55,14 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
       # Capybara might decide it's a mobile and hide it inside a burger menu.
       resize_to 1920, 2400 do
         click_link 'Action Plan'
-      end
-      find('.summary-arrow').click
+        find('.summary-arrow').click
 
-      # Check for the new
-      expect(page).to have_content recommendation.title
-      expect(page).to have_content 'Low'
-      expect(page).to have_content notes
-      expect(page).to have_content Date.tomorrow.strftime('%d %b %y')
+        # Check for the new
+        expect(page).to have_content recommendation.title
+        expect(page).to have_content 'Low'
+        expect(page).to have_content notes
+        expect(page).to have_content Date.tomorrow.strftime('%d %b %y')
+      end
     end
 
     it 'sends an event to Mixpanel with correct data' do
