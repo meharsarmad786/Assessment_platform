@@ -17,7 +17,7 @@ blocks:
           commands:
             - checkout
 
-            - sem-version ruby 2.7.6
+            - sem-version ruby 2.7.8
             - sem-version node 14.17.2
 
             - cache restore
@@ -52,7 +52,7 @@ blocks:
       prologue:
         commands:
           - checkout
-          - sem-version ruby 2.7.6
+          - sem-version ruby 2.7.8
           - sem-version node 14.17.2
           - cache restore
 

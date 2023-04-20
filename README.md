@@ -41,13 +41,13 @@ You'll also need to set up a Stripe account, webhook etc.
 
 ## Requirements
 
-* Rails 6
-* Ruby 2.7.6
-* [Stripe CLI](https://stripe.com/docs/stripe-cli)
-* A copy of `config/credentials/development.key`, `config/master.key` and
+- Rails 6
+- Ruby 2.7.8
+- [Stripe CLI](https://stripe.com/docs/stripe-cli)
+- A copy of `config/credentials/development.key`, `config/master.key` and
   `config/credentials/test.key` from a developer.
-* Chromedriver.
-* Redis (`brew install redis`)
+- Chromedriver.
+- Redis (`brew install redis`)
 
 New to the GEC? You may want to watch [the user types lunch & learn][user-types]
 (link requires a Pixie Labs Zoom account) which goes through the signup and how the different user types work
