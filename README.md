@@ -7,20 +7,23 @@
 ---
 
 ## Pivotal Tracker
+
 [The GEC Pivotal Tracker](https://www.pivotaltracker.com/n/projects/2452871)
 
 ---
 
 ## URLs
-| Environment | URL |
-| --- | --- |
-| Local | localhost:5000 |
-| Staging | https://staging.app.thegec.education |
-| Production | https://app.thegec.education |
+
+| Environment | URL                                  |
+| ----------- | ------------------------------------ |
+| Local       | localhost:5000                       |
+| Staging     | https://staging.app.thegec.education |
+| Production  | https://app.thegec.education         |
 
 ---
 
 ## Deployments
+
 [The GEC is deployed using Heroku](https://dashboard.heroku.com/teams/the-gec/apps)
 
 ### Deploying to a phresh environment
@@ -108,6 +111,7 @@ Admins can impersonate representatives and organisation owners allowing them
 to snoop on the state of an assessment.
 
 To create an admin, locally or in production, run
+
 ```
 rake setup:create_admin
 ```
@@ -130,6 +134,7 @@ be configured as well.
 
 Finally, you will need to add the webhook signing secret from the same page to
 the Rails credentials for the production/staging environment.
+
 ```
 EDITOR=vim rails credentials:edit
 ```
@@ -172,11 +177,12 @@ heroku local
 ```
 bin/rspec
 ```
+
 If changes are made in DatoCMS, and you would like to test them:
 you need to uncomment `app/models/resource.rb:159` and comment out `app/models/resource.rb:160` the first time you test.
 Once tests are passing, undo the changes made in line above.
 
- ---
+---
 
 ## Committing
 
@@ -195,6 +201,5 @@ $ bundle exec overcommit --sign
 You can configure overcommit using `.overcommit.yml`. If you or another
 developer changes it, you'll need to run `overcommit --sign` again
 after validating the changes (it's a security thing).
-
 
 [user-types]: https://us02web.zoom.us/rec/share/3g8ZPepdkZyoXMIPvh0l3R4_lELSGMd_RO_QmdBTMwlgAq9dypEVEGKvoY9iZW0.txm6NEWdQM60Bef6?startTime=1649073844000

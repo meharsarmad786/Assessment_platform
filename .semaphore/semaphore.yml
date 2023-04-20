@@ -18,7 +18,7 @@ blocks:
             - checkout
 
             - sem-version ruby 2.7.8
-            - sem-version node 14.17.2
+            - sem-version node 16.18.1
 
             - cache restore
             - yarn install
@@ -53,7 +53,7 @@ blocks:
         commands:
           - checkout
           - sem-version ruby 2.7.8
-          - sem-version node 14.17.2
+          - sem-version node 16.18.1
           - cache restore
 
           # Restore our precompiled assets from earlier (don't wanna compile
