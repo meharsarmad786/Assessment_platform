@@ -43,7 +43,7 @@
         %button.hidden.md:block.ml-3.lg:ml-5.py-3.mr-4.opacity-50{ type: 'button', data: { action: 'click->comments#openCommentBox', target: 'comments.icon' }}
           = inline_svg_tag("icons/chat.svg", class: "object-scale-down fill-current h-6 inline")
       - else
-        %button.pb-px.pl-3.lg:ml-3.lg:ml-5.lg:py-3.lg:mr-4.opacity-0
+        %button.pb-px.pl-3.md:py-3.md:mr-4.lg:ml-5.opacity-0
           = inline_svg_tag("icons/chat.svg", class: "object-scale-down fill-current h-6 inline")
 
   - if question.has_child_question
