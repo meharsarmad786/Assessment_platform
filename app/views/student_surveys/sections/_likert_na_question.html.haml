@@ -33,28 +33,32 @@
                 .items-center.h-full.hidden.selector
                   .w-5.h-5.md:w-4.md:h-4.lg:w-5.lg:h-5.bg-white.rounded-full.mx-auto.shadow-radio
 
-      %div
-        .z-10.hidden.absolute.bg-white.px-2.md:px-4.md:pt-3.pb-3.md:pb-4.mt-8.md:mt-0.top-0.right-0.shadow-comment.rounded-md{ data: { target: 'comments.commentBox' }, class: 'w-full'}
-          .flex.mt-2.md:mt-1
-            %div
-              %p.leading-tight.mt-3.mr-8.text-sm.lg:text-base.font-medium
-                Let us know if there's anything you would like to add to this
-                question to clarify your answer
-            %div.md:mt-px.lg:mt-1
-              = inline_svg_tag("icons/chat.svg", class: "object-scale-down fill-current h-6 inline")
-          = text_area_tag "answers[#{question.id}][comment]", question.comment, class: 'border-2 rounded w-full h-32 mt-2 md:mt-4 md:mb-2 p-1', data: { target: 'comments.comment' }
-          .flex.justify-between
-            %button.button.grey.rounded-md.py-3.shadow-results.w-20.md:w-24.text-xs.md:text-sm{ type: 'button', data: { action: 'click->comments#closeCommentBox'}}
-              Close
-            %button.button.black.rounded-md.py-3.shadow-results.w-20.md:w-24.text-xs.md:text-sm.disabled:bg-grey{ type: 'button', data: { action: 'click->comments#submitForm'}}
-              Save
+      -# Comment box
+      - if (question.has_comments? && !question.survey.representative?)
+        %div
+          .z-10.hidden.absolute.bg-white.px-2.md:px-4.md:pt-3.pb-3.md:pb-4.mt-8.md:mt-0.top-0.right-0.shadow-comment.rounded-md{ data: { target: 'comments.commentBox' }, class: 'w-full'}
+            .flex.mt-2.md:mt-1
+              %div
+                %p.leading-tight.mt-3.mr-8.text-sm.lg:text-base.font-medium
+                  Let us know if there's anything you would like to add to this
+                  question to clarify your answer
+              %div.md:mt-px.lg:mt-1
+                = inline_svg_tag("icons/chat.svg", class: "object-scale-down fill-current h-6 inline")
+            = text_area_tag "answers[#{question.id}][comment]", question.comment, class: 'border-2 rounded w-full h-32 mt-2 md:mt-4 md:mb-2 p-1', data: { target: 'comments.comment' }
+            .flex.justify-between
+              %button.button.grey.rounded-md.py-3.shadow-results.w-20.md:w-24.text-xs.md:text-sm{ type: 'button', data: { action: 'click->comments#closeCommentBox'}}
+                Close
+              %button.button.black.rounded-md.py-3.shadow-results.w-20.md:w-24.text-xs.md:text-sm.disabled:bg-grey{ type: 'button', data: { action: 'click->comments#submitForm'}}
+                Save
 
+          %button.md:hidden.pb-px.pl-3.opacity-50{ type: 'button', data: { action: 'click->comments#openCommentBox', target: 'comments.icon' }}
+            = inline_svg_tag("icons/chat.svg", class: "object-scale-down fill-current h-6 inline")
 
-        %button.md:hidden.pb-px.pl-3.opacity-50{ type: 'button', data: { action: 'click->comments#openCommentBox', target: 'comments.icon' }}
+        %button.hidden.md:block.ml-3.lg:ml-5.py-3.mr-4.opacity-50{ type: 'button', data: { action: 'click->comments#openCommentBox', target: 'comments.icon' }}
           = inline_svg_tag("icons/chat.svg", class: "object-scale-down fill-current h-6 inline")
-
-      %button.hidden.md:block.ml-3.lg:ml-5.py-3.mr-4.opacity-50{ type: 'button', data: { action: 'click->comments#openCommentBox', target: 'comments.icon' }}
-        = inline_svg_tag("icons/chat.svg", class: "object-scale-down fill-current h-6 inline")
+      - else
+        %button.pb-px.pl-3.lg:ml-3.lg:ml-5.lg:py-3.lg:mr-4.opacity-0
+          = inline_svg_tag("icons/chat.svg", class: "object-scale-down fill-current h-6 inline")
 
   - if question.has_child_question
     %div.hidden{ id: "unfolding_question_#{question.id}", data: { unfolding_questions_target: "childQuestionContainer" } }
