@@ -19,7 +19,7 @@
     %button.md:hidden.pb-px.pl-3.opacity-50{ type: 'button', data: { action: 'click->comments#openCommentBox', target: 'comments.icon' }}
       = inline_svg_tag("icons/chat.svg", class: "object-scale-down fill-current h-6 inline")
 
-  %button.hidden.md:block.ml-3.lg:ml-5.py-3.mr-4.opacity-50{ type: 'button', data: { action: 'click->comments#openCommentBox', target: 'comments.icon' }}
+  %button.hidden.md:block.ml-3.lg:ml-5.py-3.mr-4.opacity-50{ type: 'button', id: "answers_#{question.id}_comment_box", data: { action: 'click->comments#openCommentBox', target: 'comments.icon' }}
     = inline_svg_tag("icons/chat.svg", class: "object-scale-down fill-current h-6 inline")
 - else
   %button.pb-px.pl-3.md:py-3.md:mr-4.lg:ml-5.opacity-0

@@ -39,7 +39,7 @@ class StudentSurveys::AnswersController < ApplicationController
 
     # Remove any leftover answers e.g. if they've un-answered an unfolding
     # question by un-exposing & re-exposing it.
-    question_ids = params[:answers].select do |_, answer|
+    question_ids = (params[:answers] || {}).select do |_, answer|
       %w(value options comment).any? { |k| answer[k].present? }
     end
     @student_survey.answers
