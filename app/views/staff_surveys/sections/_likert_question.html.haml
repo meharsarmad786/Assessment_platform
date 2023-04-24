@@ -20,7 +20,7 @@
                 .w-5.h-5.md:w-4.md:h-4.lg:w-5.lg:h-5.bg-white.rounded-full.mx-auto.shadow-radio
 
       -# Comment box
-      - if (question.has_comments? && !question.survey.representative?)
+      - if question.has_comments?
         %div
           .z-10.hidden.absolute.bg-white.px-2.md:px-4.md:pt-3.pb-3.md:pb-4.mt-8.md:mt-0.top-0.right-0.shadow-comment.rounded-md{ data: { target: 'comments.commentBox' }, class: 'w-full'}
             .flex.mt-2.md:mt-1
