@@ -64,6 +64,7 @@ class MembershipsController < ApplicationController
     respondents_string = params[:num_of_respondents]
     students_on_role_string = params[:students_on_role]
     wants_student_surveys = ActiveModel::Type::Boolean.new.cast(params[:wants_student_surveys])
+    num_of_schools = params[:num_of_schools]
 
     if not_integer?(respondents_string)
       flash[:alert] = 'The number of staff must be a whole number.'
@@ -87,7 +88,9 @@ class MembershipsController < ApplicationController
       num_of_respondents: respondents,
       employee_survey: active_employee_survey.survey,
       representative_survey: active_representative_survey.survey,
-      student_survey: active_student_survey.survey
+      student_survey: active_student_survey.survey,
+      num_of_schools: num_of_schools
+
     }
 
     # If owner selected student surveys as an option
