@@ -44,8 +44,9 @@ You'll also need to set up a Stripe account, webhook etc.
 
 ## Requirements
 
-- Rails 6
+- Rails 6.1.7
 - Ruby 2.7.8
+- Node.js 16.18.1 
 - [Stripe CLI](https://stripe.com/docs/stripe-cli)
 - A copy of `config/credentials/development.key`, `config/master.key` and
   `config/credentials/test.key` from a developer.
@@ -72,11 +73,13 @@ bundle
 yarn
 ```
 
-If you want your database to be a copy of the database in staging, run:
+If you want your database to be a copy of the database in staging run:
 
 ```bash
+rake db:create
 ./sync_development_db.sh
 ```
+*Note: admin access to Heroku application is required to copy the database in staging.*
 
 Otherwise, run:
 
