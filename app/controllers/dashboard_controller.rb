@@ -32,7 +32,14 @@ class DashboardController < ApplicationController
     # which lets them complete their self assessments
     if current_user.non_owner_rep?
       @organisation = current_user.organisation
-      @assessment = @organisation.current_assessment
+      # Orient ourselves around the most recent assessment the champion is
+      # a champion for.
+      @assessment = Assessment
+        .where(organisation: @organisation)
+        .joins(:locations)
+        .where(locations: { id: current_user.representative_for })
+        .order('assessments.created_at DESC')
+        .first
       @new_library_magic_link = new_library_magic_link_url(@organisation)
 
       if @assessment.in_state? :employee_assessment_processed
@@ -215,6 +222,10 @@ class DashboardController < ApplicationController
     # if the current user is a rep then we need to generate a link for each of their locations
     # and send the location_id as a query param
     @locations = current_user.representative_for
+    # Filter any locations that aren't part of the current assessment; for
+    # example if they are a rep for last year's assessment but not this
+    # year's.
+    @locations &= @assessment.locations
   end
 
   def load_employee_assessment_sections!
