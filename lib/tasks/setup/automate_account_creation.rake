@@ -78,10 +78,10 @@ namespace :setup do
   # example:
   #
   # with groups:
-  # rails setup:complete_employee_surveys COUNT=20 OWNER_EMAIL=owner@example.com LOCATION=London GROUP=Management EMAIL_PREFIX=london-management
+  # rails setup:complete_employee_surveys COUNT=20 OWNER_EMAIL=owner@example.com LOCATION=London GROUP=Management EMAIL_PREFIX=london-management DRY_RUN=false
   #
   # without groups:
-  # rails setup:complete_employee_surveys COUNT=20 OWNER_EMAIL=owner@example.com LOCATION=London EMAIL_PREFIX=london
+  # rails setup:complete_employee_surveys COUNT=20 OWNER_EMAIL=owner@example.com LOCATION=London EMAIL_PREFIX=london DRY_RUN=false
   desc 'Automatically complete a bunch of staff surveys'
   task complete_employee_surveys: :environment do
     Development::SurveyResponsesGenerator.new(
@@ -98,7 +98,7 @@ namespace :setup do
   end
 
   # example:
-  # rails setup:complete_student_surveys COUNT=20 OWNER_EMAIL=owner@example.com LOCATION=London EMAIL_PREFIX=london
+  # rails setup:complete_student_surveys COUNT=20 OWNER_EMAIL=owner@example.com LOCATION=London EMAIL_PREFIX=london DRY_RUN=false
   desc 'Automatically complete a bunch of student surveys'
   task complete_student_surveys: :environment do
     Development::SurveyResponsesGenerator.new(
