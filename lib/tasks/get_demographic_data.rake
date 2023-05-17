@@ -26,8 +26,8 @@ task get_demographic_data: :environment do
   org_demos = demographics.deep_transform_values { 0 }
   # get the survey for the assessment
   survey = org_assessment.surveys.where(respondent_type: 'employee').first
-  # Get the first question
-  question = survey.questions.first
+  # Get the first required question
+  question = survey.questions.where(required: true).first
   # get the aggregated answers for the assessment
   aggregated_answers = AggregatedAnswer.send(aggregated_answers_scope).where(assessment_id: org_assessment.id)
   # get the aggregated answers for the first question
