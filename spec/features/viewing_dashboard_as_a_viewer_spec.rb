@@ -35,10 +35,8 @@ RSpec.describe 'Viewing dashboard as a viewer', type: :feature do
 
       context 'before the self assessment is complete' do
         it 'shows the sample results' do
-          expect(page).to have_text 'Your results will appear here once you '\
-                                    'have closed the assessments'
-          expect(page).to have_text 'Your results will appear here once you '\
-                                    'have completed your assessments'
+          expect(page).to have_content 'Your staff results will appear here once you have closed the surveys'
+          expect(page).to have_content 'Your results will appear here once you have completed your surveys'
         end
       end
 
@@ -60,8 +58,7 @@ RSpec.describe 'Viewing dashboard as a viewer', type: :feature do
         end
 
         it 'shows the self assessment and the employee assessment placeholder' do
-          expect(page).to have_text 'Your results will appear here once you have '\
-                                    'closed the assessments'
+          expect(page).to have_text 'Your staff results will appear here once you have closed the surveys'
           expect(page).to have_text 'Here are your Self Assessment results'
         end
 
@@ -81,7 +78,7 @@ RSpec.describe 'Viewing dashboard as a viewer', type: :feature do
           # Regression test; employee assessments were wrongly being used to
           # decide whether to show a rep the CTA to complete their assessment
           context "with an incomplete employee assessment for the rep's location" do
-            let!(:employee_assessment) { create :employee_assessment }
+            let!(:employee_assessment) { create :staff_survey }
 
             before do
               assessment.transition_to! :employee_assessment_launched

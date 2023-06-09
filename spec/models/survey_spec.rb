@@ -1,16 +1,41 @@
 require 'rails_helper'
 
 RSpec.describe Survey, type: :model do
-  it 'is valid' do
-    new_survey = FactoryBot.build :survey
-    expect(new_survey).to be_valid
-    expect(new_survey.draft).to eq(true)
+  context 'an representative survey' do
+    let(:survey) { build :survey, :representative }
+
+    it 'is valid' do
+      expect(survey).to be_valid
+      expect(survey.draft).to eq(true)
+    end
   end
 
-  context "an employee survey without a demographics_version" do
-    it 'is not valid' do
-      new_survey = FactoryBot.build :survey, :employee, demographics_version: nil
-      expect(new_survey).not_to be_valid
+  context 'a student survey' do
+    let(:survey) { build :survey, :student }
+
+    it 'is valid' do
+      expect(survey).to be_valid
+      expect(survey.draft).to eq(true)
+    end
+  end
+
+  context 'a staff survey' do
+    let(:survey) { build :survey, :employee }
+
+    it 'is valid' do
+      expect(survey).to be_valid
+      expect(survey.draft).to eq(true)
+    end
+
+    describe '#copy!' do
+      it 'works' do
+        survey.update(draft: false)
+        duplicate = survey.copy!
+
+        expect(duplicate.name).to eq("#{survey.name} - (COPY)")
+        expect(duplicate.respondent_type).to eq(survey.respondent_type)
+        expect(duplicate.draft).to eq(true)
+      end
     end
   end
 end

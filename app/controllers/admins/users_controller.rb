@@ -132,7 +132,9 @@ class Admins::UsersController < Admins::BaseController
 
   # Method to fetch and filter all the users from the DB.
   def fetch_users!
-    @users = User.all.order(created_at: :desc)
+    @users = User.includes(:owner_of, representative_for: { assessment: :organisation })
+      .all
+      .order(created_at: :desc)
 
     if params[:q].present?
       @query_params = params[:q].downcase.strip

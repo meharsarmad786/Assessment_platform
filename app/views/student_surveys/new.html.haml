@@ -1,0 +1,20 @@
+.text-center.max-w-md.lg:max-w-lg.mx-auto
+  %h1.font-bold.text-3xl.lg:text-4xl.mb-4
+    Welcome!
+
+  %h2.font-medium.text-xl.lg:text-2xl.mb-4
+    Congratulations! You have been invited to answer the GEC Student Survey
+
+  %p.mb-4
+    The GEC Student Survey will ask you questions all about you! We want to know what makes you ‘you’ and what we can do to make things better.
+
+  %p.mb-4
+    Sounds good, right?
+
+  %p.mb-4
+    By clicking the button below, you are telling us that you are happy to complete this survey.
+
+  %p.mb-4
+    Ready to get started?
+
+  = link_to "Let's go!", student_surveys_path(location_id: @location, organisation_id: @organisation), method: :post, class: 'button green'

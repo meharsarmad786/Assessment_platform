@@ -25,7 +25,6 @@ RSpec.describe DemographicsData, type: :model do
       Rails.configuration.minimum_granularity = 2
 
       assessment.employee_survey = question.section.survey
-      assessment.employee_survey.update! demographics_version: 'v2'
 
       happy_employee_answers.each do |answer|
         answer.update(question: question)
@@ -70,7 +69,7 @@ RSpec.describe DemographicsData, type: :model do
     end
 
     it 'can generate rows for every demographic' do
-      demographics_data = DemographicsData.all(assessment, question)
+      demographics_data = DemographicsData.all(assessment, question, StaffSurvey.all_demographics.keys, aggregated_answers_scope: :staff)
       labels = [], i18n_label = []
       demographics_data.each { |row| labels.push(row.label) && i18n_label.push(row.i18n_label) }
 
@@ -86,7 +85,7 @@ RSpec.describe DemographicsData, type: :model do
 
     it 'can generate rows for one demographic filter' do
       filter = ['sex']
-      demographics_data = DemographicsData.all(assessment, question, filters: filter)
+      demographics_data = DemographicsData.all(assessment, question, StaffSurvey.all_demographics.keys, filters: filter, aggregated_answers_scope: :staff)
       labels = demographics_data.map(&:i18n_label)
 
       expect(labels).to include('Men', 'Women')
@@ -98,7 +97,7 @@ RSpec.describe DemographicsData, type: :model do
 
     it 'can generate rows for two demographic filters' do
       filter = ['sex', 'age']
-      demographics_data = DemographicsData.all(assessment, question, filters: filter)
+      demographics_data = DemographicsData.all(assessment, question, StaffSurvey.all_demographics.keys, filters: filter, aggregated_answers_scope: :staff)
       labels = demographics_data.map(&:i18n_label)
 
       expect(labels).to include('Men, 30 - 39', 'Women, 30 - 39')
@@ -107,13 +106,13 @@ RSpec.describe DemographicsData, type: :model do
 
     it 'can sanitize demographic filters' do
       filter = [' or 1=1;', 'sex']
-      demographics_data = DemographicsData.all(assessment, question, filters: filter)
+      demographics_data = DemographicsData.all(assessment, question, StaffSurvey.all_demographics.keys, filters: filter, aggregated_answers_scope: :staff)
       # should not error & should ignore dodgy filter
       expect(demographics_data.map(&:label)).to include('man', 'woman')
     end
 
     it 'can generate rows for one department' do
-      demographics_data = DemographicsData.all(assessment, question, department: department1)
+      demographics_data = DemographicsData.all(assessment, question, StaffSurvey.all_demographics.keys, department: department1, aggregated_answers_scope: :staff)
       labels = demographics_data.map(&:i18n_label)
 
       # Department 1 demographic demographic profile
@@ -126,7 +125,7 @@ RSpec.describe DemographicsData, type: :model do
     end
 
     it 'can generate rows for one location' do
-      demographics_data = DemographicsData.all(assessment, question, location: location2)
+      demographics_data = DemographicsData.all(assessment, question, StaffSurvey.all_demographics.keys, location: location2, aggregated_answers_scope: :staff)
       labels = demographics_data.map(&:i18n_label)
 
       # Location 2 demographic demographic profile
@@ -155,7 +154,6 @@ RSpec.describe DemographicsData, type: :model do
       Rails.configuration.minimum_granularity = 3
 
       assessment.employee_survey = question.section.survey
-      assessment.employee_survey.update! demographics_version: 'v2'
 
       male_employee_answers.each do |answer|
         answer.update(question: question)
@@ -206,7 +204,7 @@ RSpec.describe DemographicsData, type: :model do
     it 'filters out demographics containing fewer people than the minimum granularity' do
       # minimum granularity is set to 3, there are 3 men and 2 women.
       filter = ['sex']
-      demographics_data = DemographicsData.all(assessment, question, filters: filter)
+      demographics_data = DemographicsData.all(assessment, question, StaffSurvey.all_demographics.keys, filters: filter, aggregated_answers_scope: :staff)
       labels = demographics_data.map(&:i18n_label)
 
       expect(labels).not_to include('Women')
@@ -216,7 +214,7 @@ RSpec.describe DemographicsData, type: :model do
     it 'can create groups correctly' do
       # minimum granularity is set to 3, there are 3 Asians and 2 Indigenous employees.
       filter = ['ethnic_group']
-      demographics_data = DemographicsData.all(assessment, question, filters: filter)
+      demographics_data = DemographicsData.all(assessment, question, StaffSurvey.all_demographics.keys, filters: filter, aggregated_answers_scope: :staff)
       labels = demographics_data.map(&:i18n_label)
 
       expect(labels).not_to include('Indigenous')
@@ -231,7 +229,7 @@ RSpec.describe DemographicsData, type: :model do
     it 'can filter out combined demographics correctly' do
       # minimum granularity is set to 3, there are 3 Heterosexual Men, 1 LGBTQ+ Woman & 1 Heterosexual Woman.
       filter = ['sex', 'sexuality']
-      demographics_data = DemographicsData.all(assessment, question, filters: filter)
+      demographics_data = DemographicsData.all(assessment, question, StaffSurvey.all_demographics.keys, filters: filter, aggregated_answers_scope: :staff)
       labels = demographics_data.map(&:i18n_label)
 
       expect(labels).not_to include('Women, LGBQ+')

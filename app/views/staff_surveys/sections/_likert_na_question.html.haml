@@ -1,0 +1,42 @@
+.bg-white.rounded-lg.shadow-results.mb-2.md:mx-0.md:my-4.relative{ data: { controller: "comments  #{question.has_child_question ? 'unfolding-questions' : ''}", unfolding_questions_reverse_score_value: question.reverse_score } }
+  .md:flex.md:justify-between.items-center.px-2.md:px-0
+    .md:mr-5.lg:mr-24.flex.justify-between.items-start.md:items-center.md:justify-start.pt-3.md:pb-3.md:pl-4
+      %p.font-medium.leading-tight.text-sm.md:text-base= question.title
+      - if question.help.present?
+        = render 'components/help_popup', help: question.help, test_id: question.id
+
+    .flex.justify-between.items-end.relative.md:px-0.py-3.md:py-0
+      %div.flex-grow.max-w-xs
+        .flex.justify-between.mb-2
+          = render 'likert_label', text: 'N/A'
+
+        .flex.items-center.justify-between.likert-inputs.md:py-3.px-3
+
+          - LikertNaValue.chosen_options.each do |option, value|
+            - if value == 5
+              = label_tag nil, '', class: 'w-7 h-7 md:w-6 md:h-6 lg:w-8 lg:h-8 rounded-full bg-purple-dark shadow-inner-radio mx-1 cursor-pointer' do
+                = radio_button_tag "answers[#{question.id}][value]", option, value == question.likert_na_value, class: 'opacity-0 absolute', data: { action: 'click->comments#enableIcon', comments_target: 'radioButton' }
+                .items-center.h-full.hidden.selector
+                  .w-5.h-5.md:w-4.md:h-4.lg:w-5.lg:h-5.bg-white.rounded-full.mx-auto.shadow-radio
+
+      %div.flex-grow.max-w-xs
+        .flex.justify-between.my-2
+          = render 'likert_label', text: 'Strongly disagree'
+          = render 'likert_label', text: 'Strongly agree'
+
+        .flex.items-center.justify-between.likert-inputs.md:py-3
+
+          - LikertNaValue.chosen_options.each do |option, value|
+            - unless value == 5
+              = label_tag nil, '', class: 'w-7 h-7 md:w-6 md:h-6 lg:w-8 lg:h-8 rounded-full bg-purple-dark shadow-inner-radio mx-1 cursor-pointer' do
+                = radio_button_tag "answers[#{question.id}][value]", option, value == question.likert_na_value, class: 'opacity-0 absolute', data: { action:  "click->comments#enableIcon #{question.has_child_question ? 'change->unfolding-questions#toggle' : '' }", question_id: "#{question.id}", comments_target: 'radioButton', unfolding_questions_target: question.has_child_question ? "parentQuestion" : "childQuestion" }
+                .items-center.h-full.hidden.selector
+                  .w-5.h-5.md:w-4.md:h-4.lg:w-5.lg:h-5.bg-white.rounded-full.mx-auto.shadow-radio
+
+      -# Comment box
+      = render '/assessments/shared/likert_comment_box', question: question
+
+  - if question.has_child_question
+    %div.hidden{ id: "unfolding_question_#{question.id}", data: { unfolding_questions_target: "childQuestionContainer" } }
+      %hr
+      = render 'child_question', child_questions: @questions.rewhere(parent_question: question)

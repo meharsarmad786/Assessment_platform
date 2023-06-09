@@ -5,7 +5,7 @@
     = render 'assessments/signup_header', current_step: 3
 
   .text-lg.md:text-xl.lg:text-2xl.font-semibold.leading-7.mb-4.md:mb-8.lg-mb-10
-    First let's add the different groups that you'd like to be able to view separately in your results.
+    First let's add the different staff groups that you'd like to be able to view separately in your results.
 
   = form_with url: bulk_modify_departments_url, method: 'post', data: { turbo: false }, class: ''  do |form|
     %div{data: {controller: "dynamic-fields"}}

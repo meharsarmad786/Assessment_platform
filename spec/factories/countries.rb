@@ -1,6 +1,8 @@
 FactoryBot.define do
   factory :country do
-    name { FFaker::Address.country }
+    # To avoid FFaker::UniqueUtils::RetryLimitExceeded
+    # when previously using FFaker::Address.unique.country
+    sequence(:name) { |n| FFaker::Address.country + n.to_s }
     hidden_demographics { [] }
   end
 end

@@ -1,14 +1,14 @@
 = render 'assessments/shared/results/demographics/label', row: row
 - sets.each_with_index do |set, index|
-  .fade-in{ class: "test-comparison-bar-index-#{index}-#{row.id}" }
+  .fade-in{ class: "test-comparison-bar-index-#{index}-#{row.id}", data: { label: row.label } }
     - if set == anchor_set
       -# Shortcut because we already have the row; this is the
         data we are comparing with.
-      = render 'assessments/employee_results/score_bar/bar',
+      = render 'assessments/survey_results/score_bar/bar',
         colour_bar: ColourBar::Bar.new(row.colour_bar_percentages)
     - else
       - if comparison_row = set.for_demographic(row.as_demographic)
-        = render 'assessments/employee_results/score_bar/bar',
+        = render 'assessments/survey_results/score_bar/bar',
           colour_bar: ColourBar::Bar.new(comparison_row.colour_bar_percentages)
       - else
         .flex.items-center

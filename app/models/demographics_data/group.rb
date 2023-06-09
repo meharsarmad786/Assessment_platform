@@ -36,7 +36,7 @@ class DemographicsData
 
     # Take in demographics data and produce some groups
     # Data is a list of rows.
-    def self.from_data(data)
+    def self.from_data(data, aggregated_answers_scope)
       arr = []
       GROUPS.map do |group_config|
         rows = data.select do |row|
@@ -48,7 +48,7 @@ class DemographicsData
 
         next unless rows.any?
         # Construct a new group
-        arr << Group.new(rows, group_config)
+        arr << Group.new(rows, aggregated_answers_scope, group_config)
       end
       arr
     end
@@ -59,7 +59,7 @@ class DemographicsData
 
     # A unique key we can use for each row in the views.
     def id
-      @rows.map(&:id)
+      @rows.map(&:id).join('-')
     end
 
     # An array of all of the translated demographic labels.
@@ -69,7 +69,7 @@ class DemographicsData
 
     # A comma-separated string of the translated labels.
     def i18n_label
-      I18n.t("assessments.employee_results.demographics_breakdown.labels.#{@label_key}.#{@label}")
+      I18n.t("assessments.survey_results.demographics_breakdown.#{@aggregated_answers_scope}.#{@label_key}.#{@label}")
     end
 
     # Param is needed in a row but is unused here.
@@ -112,11 +112,12 @@ class DemographicsData
     private
 
     # You probably want #from_data
-    def initialize(rows, group_config)
+    def initialize(rows, aggregated_answers_scope, group_config)
       @rows = rows
       @labels = group_config[:contains]
       @label_key = group_config[:demographic]
       @label = group_config[:label]
+      @aggregated_answers_scope = aggregated_answers_scope
       @length = rows.length
     end
   end

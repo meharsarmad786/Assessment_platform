@@ -13,7 +13,6 @@ RSpec.describe 'Completing profiles', :js, :visual, type: :feature do
       sign_in_and_otp organisation.owner
       visit '/'
       click_link 'Complete profile'
-      fill_in 'organisation_urn', with: '111111'
       page.percy_snapshot page, name: 'Completing a school profile'
     end
   end

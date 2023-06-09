@@ -1,0 +1,24 @@
+.text-center.max-w-md.lg:max-w-lg.mx-auto
+  %h1.font-bold.text-3xl.lg:text-4xl.mb-4
+    Welcome!
+
+  %h2.font-medium.text-xl.lg:text-2xl.mb-4
+    You have been invited by your organisation to answer the GEC Staff Survey.
+
+  %p.mb-4
+    It should take around 20 - 30 minutes of your time.
+    %br
+    You can save your progress, so you can come back later if you can't do it all now.
+
+  %p.mb-4
+    You can
+    = succeed "." do
+      = link_to 'learn more about the GEC here', 'https://www.thegec.education', class: 'underline text-purple-dark hover:text-purple-darker', target: "_blank"
+
+  %p.mb-4
+    Ready to get started?
+  - if @locations.any? || @departments.any?
+    = link_to "Let's do this!", new_staff_survey_path, class: 'button green'
+  - else
+    -# Skip ahead
+    = link_to "Let's do this!", staff_surveys_path, method: :post, class: 'button green'

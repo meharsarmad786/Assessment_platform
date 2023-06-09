@@ -32,7 +32,7 @@ class Country < ApplicationRecord
 
   # Internal: Ensure all hidden demographics are real demographics.
   def hidden_demographics_are_valid
-    all_demographics = EmployeeAssessment::ALL_DEMOGRAPHICS.map(&:to_s)
+    all_demographics = DemographicsData::DEMOGRAPHIC_NAMES
     unless hidden_demographics.all? { |demographic| demographic.in?(all_demographics) }
       errors.add(:hidden_demographics, 'must be a list of valid demographics')
     end

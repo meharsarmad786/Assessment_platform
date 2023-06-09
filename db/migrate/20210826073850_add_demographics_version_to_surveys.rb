@@ -1,7 +1,16 @@
+class MigrationSurvey < ActiveRecord::Base
+  self.table_name = 'surveys'
+
+  enum demographics_version: { v1: 0, v2: 1 }, _suffix: 'demographics'
+
+  validates :demographics_version, presence: true,
+    if: proc { |s| s.employee? }
+end
+
 class AddDemographicsVersionToSurveys < ActiveRecord::Migration[6.1]
   def up
     add_column :surveys, :demographics_version, :integer
-    Survey.where(respondent_type: :employee).update_all(demographics_version: :v1)
+    MigrationSurvey.where(respondent_type: :employee).update_all(demographics_version: :v1)
   end
 
   def down

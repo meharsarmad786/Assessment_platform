@@ -1,0 +1,7 @@
+- if @departments.any?
+  = render 'dashboard/utility/card_container' do
+    %h2.font-semibold.text-xl Staff Survey responses per group:
+    - @departments.each do |department|
+      .flex.justify-between.border-dotted.border-gray.border-b-2
+        .py-2= department.name
+        .py-2= department.submissions.where.not(submitted_at: nil).where(result_type: 'StaffSurvey').count

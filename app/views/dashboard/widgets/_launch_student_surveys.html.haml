@@ -1,0 +1,28 @@
+- if @assessment.student_surveys_enabled? && !@assessment.student_surveys_processed?
+  - if @assessment.student_surveys_launched?
+    %div
+      - if @percentage_submitted && @percentage_submitted > 0
+        = render 'dashboard/widgets/student_surveys/engagement_thermometer',
+          engagement_as_percent: @percentage_submitted,
+          launch_date: @launch_date,
+          locations: @locations
+
+      - else
+        = render 'dashboard/widgets/student_surveys/engagement_thermometer_sample',
+          locations: @locations
+
+  - elsif current_user.owner_of?(@assessment.organisation)
+    %div
+      = render 'dashboard/utility/card_container', classes: "#{@assessment.student_surveys_launchable? ? 'bg-gradient-blue' : 'grey'}" do
+        %h2.title.text-2xl.md:text-3xl Launch Student Survey
+        - if @assessment.student_surveys_launchable?
+          .text-center.md:text-left
+            = link_to launch_student_surveys_assessment_path(@assessment), method: :post, class: 'button white shadow-emboss-light-bg' do
+              Launch Survey
+        - else
+          %p.mb-8.text-black
+            You will be able to launch your Student Survey once you have
+            closed your Staff Assessments.
+          .text-center.md:text-left
+            %button.button.white.capitalize.opacity-50{disabled: true}
+              Launch Survey

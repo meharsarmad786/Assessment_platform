@@ -47,6 +47,14 @@ class OrganisationsController < ApplicationController
     redirect_to root_path and return
   end
 
+  def student_survey_request
+    return if @organisation.student_surveys_enabled_at
+
+    SupportMailer.request_student_survey(@organisation.id).deliver_later
+    flash[:notice] = 'Thanks for registering your interest in student surveys. One of our team will be in touch soon!'
+    redirect_to root_path and return
+  end
+
   private
 
   def find_organisation_and_assessment
@@ -63,7 +71,7 @@ class OrganisationsController < ApplicationController
 
   def organisation_params
     params.require(:organisation).permit(
-      :reason_for_signup, :urn, :educational_setting_type, :website,
+      :reason_for_signup, :educational_setting_type, :website,
       :cluster_chain_or_mat, :student_body_makeup, :owner_is_senior,
       :represented_organisation
     )

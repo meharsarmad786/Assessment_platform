@@ -29,7 +29,7 @@ RSpec.feature 'When managing action plan items as a rep', type: :feature, js: tr
 
     # size the screen so that question_element is always rendered in view.
     resize_to 1920, 2400 do
-      visit "/assessments/#{assessment.id}/employee_results"
+      visit "/assessments/#{assessment.id}/survey_results/staff"
       el = find("#expand-section-#{employee_answer.question.section.number}-question-scores")
       page.scroll_to(el, :center)
       el.click
@@ -126,7 +126,7 @@ RSpec.feature 'When managing action plan items as a rep', type: :feature, js: tr
       expect(page).not_to have_selector '.modal'
       expect(page).to have_button('Added to plan', disabled: true)
 
-      visit "/assessments/#{assessment.id}/employee_results"
+      visit "/assessments/#{assessment.id}/survey_results/staff"
       expect(page).to have_content 'Your staff are finished.'
       find("#expand-section-#{employee_answer.question.section.number}-question-scores")
         .scroll_to(:center)

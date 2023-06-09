@@ -1,0 +1,2 @@
+= turbo_frame_tag "bar-section-#{@section.id}" do
+  = render 'assessments/survey_results/score_bar/bar', colour_bar: ColourBar::Summary.with_answers(@aggregated_answers), height: 'h-10'

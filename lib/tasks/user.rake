@@ -52,9 +52,16 @@ namespace :user do
       abort "\nCould not create Organisation: \n#{organisation.errors.full_messages}"
     end
 
-    rep_survey = ActiveSurvey.find_by(respondent_type: :representative).survey
-    empl_survey = ActiveSurvey.find_by(respondent_type: :employee).survey
-    assessment = organisation.assessments.new(num_of_respondents: num_respondents, representative_survey: rep_survey, employee_survey: empl_survey)
+    rep_survey = ActiveSurvey.find_by(respondent_type: :representative)
+    empl_survey = ActiveSurvey.find_by(respondent_type: :employee)
+    student_survey = ActiveSurvey.find_by(respondent_type: :student)
+
+    assessment = organisation.assessments.new(
+      num_of_respondents: num_respondents,
+      representative_survey: rep_survey&.survey,
+      employee_survey: empl_survey&.survey,
+      student_survey: student_survey&.survey
+    )
 
     if assessment.save
       puts 'Assessment created.'
@@ -122,7 +129,6 @@ def complete_organisation_profile(organisation, assessment)
   assessment.transition_to! :self_assessment_launched
 
   organisation.update!(
-    urn: '1234',
     educational_setting_type: 'Primary',
     website: 'www.example.com',
     cluster_chain_or_mat: 'no',

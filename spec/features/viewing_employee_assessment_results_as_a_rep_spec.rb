@@ -73,19 +73,21 @@ RSpec.describe 'Viewing staff results', type: :feature, js: true do
 
     # add demographic data to reponses
     demographic_data_1 = {
-      gender: :woman,
-      ethnic_group: :white_british,
+      sex: :woman,
+      gender: :matches_assignment_at_birth,
+      ethnic_group: :white_any,
       sexuality: :heterosexual,
     }
-    likert_answer_1.submission.result.update(demographic_data_1)
-    tick_answer_1.submission.result.update(demographic_data_1)
+    likert_answer_1.submission.result.update!(demographic_data_1)
+    tick_answer_1.submission.result.update!(demographic_data_1)
     demographic_data_2 = {
-      gender: :man,
-      ethnic_group: :white_irish,
+      sex: :man,
+      gender: :matches_assignment_at_birth,
+      ethnic_group: :asian_or_asian_british,
       sexuality: :lgbq,
     }
-    likert_answer_2.submission.result.update(demographic_data_2)
-    tick_answer_2.submission.result.update(demographic_data_2)
+    likert_answer_2.submission.result.update!(demographic_data_2)
+    tick_answer_2.submission.result.update!(demographic_data_2)
 
     sign_in_and_otp user
     visit '/'
@@ -120,7 +122,7 @@ RSpec.describe 'Viewing staff results', type: :feature, js: true do
       expect(parsed_event_message_details.dig('distinct_id')).to eq("user-#{rep.id}")
       expect(parsed_event_message_details.dig('User role')).to eq('Representative')
       expect(parsed_event_message_details.dig('$email')).to eq(rep.email)
-      expect(parsed_event_message_details.dig('Results type')).to eq('Employee assessment')
+      expect(parsed_event_message_details.dig('Results type')).to eq('Staff survey')
       expect(parsed_event_message_details.dig('Organisation name')).to eq(user.organisation.name)
 
       # Check whether profile properties are right
@@ -176,7 +178,7 @@ RSpec.describe 'Viewing staff results', type: :feature, js: true do
         end
 
         # Comments are scoped to setting
-        find('.text-center', text: 'Staff comments (1)').click
+        find('.text-center', text: 'Their comments (1)').click
         expect(page).to have_content(comment_1)
         expect(page).to_not have_content(comment_2)
 
@@ -220,7 +222,7 @@ RSpec.describe 'Viewing staff results', type: :feature, js: true do
         end
 
         # Comments are scoped to settings
-        find('.text-center', text: 'Staff comments (1)').click
+        find('.text-center', text: 'Their comments (1)').click
         expect(page).to have_content(comment_2)
         expect(page).to_not have_content(comment_1)
 
@@ -253,16 +255,16 @@ RSpec.describe 'Viewing staff results', type: :feature, js: true do
         # Expect the demographic results to scoped to settings
         within "#test-question-#{likert_answer_2.question.id}-demodata" do
           # Check the gender filter
-          find('label', text: 'Gender').click
-          expect(page).to have_content('Woman')
+          find('label', text: 'Sex').click
+          expect(page).to have_content('Women')
           expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-0-0')
           expect(page).not_to have_content('Men')
 
           # Check the sex filter
           find('label', text: 'Race / Ethnicity').click
-          expect(page).to have_content('White British')
+          expect(page).to have_content('White')
           expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-0-0')
-          expect(page).not_to have_content('White Irish')
+          expect(page).not_to have_content('Asian')
 
           # Check the sex filter
           find('label', text: 'Orientation').click
@@ -292,16 +294,16 @@ RSpec.describe 'Viewing staff results', type: :feature, js: true do
         # Expect the demographic results to scoped to settings
         within "#test-question-#{likert_answer_2.question.id}-demodata" do
           # Check the gender filter
-          find('label', text: 'Gender').click
+          find('label', text: 'Sex').click
           expect(page).to have_content('Men')
           expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-100-100')
-          expect(page).not_to have_content('Woman')
+          expect(page).not_to have_content('Women')
 
           # Check the sex filter
           find('label', text: 'Race / Ethnicity').click
-          expect(page).to have_content('White Irish')
+          expect(page).to have_content('Asian')
           expect(page).to have_css('.test-colour-bar', visible: :hidden, text: '100-100-100-100')
-          expect(page).not_to have_content('White British')
+          expect(page).not_to have_content('White')
 
           # Check the sex filter
           find('label', text: 'Orientation').click

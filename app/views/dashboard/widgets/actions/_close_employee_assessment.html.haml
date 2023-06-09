@@ -1,8 +1,8 @@
 = render 'dashboard/utility/card_container' do
   %h2.title.text-2xl.md:text-3xl Finished?
   %p.font-medium.text-grey-text.lg:text-lg
-    Once your staff have completed and submitted their assessments, hit 'Close Assessment' to view the full results.
+    Once your staff have completed and submitted their assessments, hit 'Close Survey' to view the full results.
 
-  = link_to close_employee_assessments_assessment_path(@assessment), method: :post, class: 'button red mt-8 lg:text-base' do
-    Close Assessment
+  = link_to close_staff_surveys_assessment_path(@assessment), method: :post, class: 'button red mt-8 lg:text-base' do
+    Close Survey
     = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")

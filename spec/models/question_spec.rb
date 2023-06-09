@@ -7,10 +7,34 @@ RSpec.describe Question, type: :model do
   let!(:likert_question) { create :question, :likert }
   let!(:progress_question) { create :question, :progress }
   let!(:tick_question) { create :question, :tick }
+  let!(:student_question) { create :question, :student_likert }
 
   it 'is valid' do
     expect(build(:question, :likert)).to be_valid
     expect(build(:question, :progress)).to be_valid
+  end
+
+  it 'returns the correct survey type' do
+    expect(tick_question.survey_type).to eq('staff')
+    expect(student_question.survey_type).to eq('student')
+  end
+
+  it 'can be copied to a different section' do
+    survey = Survey.new(name: 'Test survey', respondent_type: 'employee')
+    section = Section.new(survey: survey, title: 'Test section', lead: 'My section', number: 1)
+
+    question = create(:question, :likert, :with_child_question, :with_recommendations)
+    duplicate = question.deep_copy_to!(section)
+
+    expect(duplicate.title).to eq(question.title)
+    expect(duplicate.section).to eq(section)
+    expect(duplicate.child_questions.first.section).to eq(section)
+    expect(duplicate.child_questions.pluck(:title)).to match_array(question.child_questions.pluck(:title))
+    expect(duplicate.recommendations.pluck(:title)).to match_array(question.recommendations.pluck(:title))
+
+    expect(duplicate.section).to_not eq(question.section)
+    expect(duplicate.child_questions.pluck(:id)).not_to match_array(question.child_questions.pluck(:id))
+    expect(duplicate.recommendations.pluck(:id)).not_to match_array(question.recommendations.pluck(:id))
   end
 
   context 'old_question mappings' do
@@ -129,7 +153,7 @@ RSpec.describe Question, type: :model do
         )
 
         @assessment = Assessment.first
-        # Make sure the questions are all part of the employee survey
+        # Make sure the questions are all part of the staff survey
         Section.update_all(survey_id: @assessment.employee_survey.id)
 
         @visible_question = Question.first

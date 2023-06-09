@@ -1,3 +1,9 @@
+# This worker takes an assessment id and will process the staff survey
+# for that assessment. We aggregate all of the answers and create
+# AggregatedAnswers using the demographic data.
+# This worker is very similar to the ProcessStudentSurveyWorker which does the
+# same but for student surveys.
+# TODO: Can we refactor these 2 workers to share methods?
 class ProcessAssessmentWorker
   include Sidekiq::Worker
 
@@ -5,20 +11,14 @@ class ProcessAssessmentWorker
     @assessment = Assessment.find assessment_id
     ActiveRecord::Base.transaction do
       # Clear 'em out, in case this is being run twice for some reason
-      @assessment.aggregated_answers.delete_all
+      @assessment.aggregated_answers.staff.delete_all
 
       aggregate_likert_answers!
       aggregate_likert_na_answers!
       aggregate_tick_answers!
       AssessmentMarker.new(@assessment.id).mark!
-      # nil all the demographic data
-      nullifying_hash = {
-        employee_id: nil
-      }
-      EmployeeAssessment::ALL_DEMOGRAPHICS.each_with_object(nullifying_hash) do |d, h|
-        h[d] = nil
-      end
-      @assessment.employee_assessments.update_all nullifying_hash
+
+      @assessment.staff_surveys.update_all nullifying_hash
       # ... then change the state of the assessment
       @assessment.transition_to! :employee_assessment_processed
     end
@@ -62,8 +62,8 @@ class ProcessAssessmentWorker
             COUNT(*)
           FROM
             submissions
-            JOIN employee_assessments
-                 ON submissions.result_id = employee_assessments.id
+            JOIN staff_surveys
+                 ON submissions.result_id = staff_surveys.id
             JOIN answers ON submissions.id = answers.submission_id
             JOIN questions ON answers.question_id = questions.id
             JOIN tick_values ON answers.answer_value_id = tick_values.id
@@ -88,8 +88,8 @@ class ProcessAssessmentWorker
           FROM
             answers
             JOIN submissions on answers.submission_id = submissions.id
-            JOIN employee_assessments
-                 ON submissions.result_id = employee_assessments.id
+            JOIN staff_surveys
+                 ON submissions.result_id = staff_surveys.id
             JOIN questions ON answers.question_id = questions.id
             JOIN sections ON questions.section_id = sections.id
             JOIN surveys ON sections.survey_id = surveys.id
@@ -166,7 +166,7 @@ class ProcessAssessmentWorker
         COUNT(*) AS num_of_responses,
         array_agg(comment) FILTER (WHERE comment IS NOT NULL)
       FROM submissions
-      JOIN employee_assessments ON submissions.result_id = employee_assessments.id
+      JOIN staff_surveys ON submissions.result_id = staff_surveys.id
       JOIN answers ON submissions.id = answers.submission_id
       JOIN questions ON answers.question_id = questions.id
       JOIN likert_values ON answers.answer_value_id = likert_values.id
@@ -206,7 +206,7 @@ class ProcessAssessmentWorker
         COUNT(*) AS num_of_responses,
         array_agg(comment) FILTER (WHERE comment IS NOT NULL)
       FROM submissions
-      JOIN employee_assessments ON submissions.result_id = employee_assessments.id
+      JOIN staff_surveys ON submissions.result_id = staff_surveys.id
       JOIN answers ON submissions.id = answers.submission_id
       JOIN questions ON answers.question_id = questions.id
       JOIN likert_na_values ON answers.answer_value_id = likert_na_values.id
@@ -233,22 +233,33 @@ class ProcessAssessmentWorker
 
   # A string comparing demographics between table 1 and table 2
   def demographics_equal_between(table_1, table_2)
-    EmployeeAssessment::ALL_DEMOGRAPHICS.map do |demographic|
+    StaffSurvey.all_demographics.keys.map do |demographic|
       "#{table_1}.#{demographic} IS NOT DISTINCT FROM #{table_2}.#{demographic}"
     end.join(' AND ')
   end
 
   # Use to refer to all the demographics in the context of the
-  # employee_assessments table.
+  # staff_surveys table.
   def demographics_table_str
     @demographics_table_str =
-      EmployeeAssessment::ALL_DEMOGRAPHICS.map do |demographic|
-        "employee_assessments.#{demographic}"
+      StaffSurvey.all_demographics.keys.map do |demographic|
+        "staff_surveys.#{demographic}"
       end.join(', ')
   end
 
   # All demographic columns with commas in between.
   def demographics_str
-    @demographics_str ||= EmployeeAssessment::ALL_DEMOGRAPHICS.join(', ')
+    @demographics_str ||= StaffSurvey.all_demographics.keys.join(', ')
+  end
+
+  # Hash of attributes to nullify on the staff surveys
+  def nullifying_hash
+    # first nullify the employee_id
+    null_attributes_hash = { employee_id: nil }
+    # then nullify all of the demographic columns
+    StaffSurvey.all_demographics.keys.each_with_object(null_attributes_hash) do |d, h|
+      h[d] = nil
+    end
+    null_attributes_hash
   end
 end

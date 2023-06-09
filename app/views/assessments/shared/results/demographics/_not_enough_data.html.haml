@@ -2,4 +2,4 @@
   .flex.gap-3.text-xs
     .flex.items-center
       = render 'icons/info_circle'
-    Demographic groups representing fewer than #{Rails.configuration.minimum_granularity} staff cannot be displayed, as to protect their anonymity.
+    Demographic groups representing fewer than #{Rails.configuration.minimum_granularity} #{@survey_type.to_s.pluralize} cannot be displayed, as to protect their anonymity.

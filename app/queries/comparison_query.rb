@@ -3,17 +3,18 @@ class ComparisonQuery
   class Comparison
     attr_reader :organisation, :filters, :location, :department, :assessment
 
-    def initialize(organisation, filters = {})
+    def initialize(organisation, aggregated_answers_scope:, filters: filters = {})
       @organisation = organisation
       @filters = filters
 
       @location = filters[:location]
       @department = filters[:department]
       @assessment = filters[:assessment]
+      @aggregated_answers_scope = aggregated_answers_scope
     end
 
     def aggregated_answers
-      @aggregated_answers ||= AggregatedAnswer.where(@filters)
+      @aggregated_answers ||= AggregatedAnswer.send(@aggregated_answers_scope).where(@filters)
     end
 
     def data_for_section(section)
@@ -59,34 +60,36 @@ class ComparisonQuery
     end
 
     def responded?
-      assessment.employee_assessments.any?
+      assessment.staff_surveys.any?
     end
 
-    def as_demographic_data_for(question, demographic_filters = [])
+    def as_demographic_data_for(question, demographic_filters = [], aggregated_answers_scope:)
       options = {
         department: department,
         location: location,
-        filters: demographic_filters
+        filters: demographic_filters,
+        aggregated_answers_scope: aggregated_answers_scope
       }
 
       # Is the question part of our assessment? If not, assume we want old
       # question.
-      unless assessment.employee_survey.questions.where(id: question.id).exists?
+      survey_result = SurveyResult.new(assessment, aggregated_answers_scope)
+      unless survey_result.survey.questions.where(id: question.id).exists?
         question = question.old_question
       end
 
       # It's possible the old question doesn't exist either e.g. if the question
       # isn't mapped. DemographicsData will handle that for us by returning an
       # empty set of data when we inspect it.
-      DemographicsData.all(assessment, question, options)
+      DemographicsData.all(assessment, question, survey_result.all_demographics.keys, options)
     end
   end
 
   # comparison_options should be an array of { location, department, assessment }
   #
   # This is a bit overly abstracted but will probably be useful
-  def self.for(organisation, comparison_options)
-    comparisons = comparison_options.map { |comparison_option| Comparison.new organisation, comparison_option }
+  def self.for(organisation, aggregated_answers_scope:, comparison_options:)
+    comparisons = comparison_options.map { |comparison_option| Comparison.new organisation, filters: comparison_option, aggregated_answers_scope: aggregated_answers_scope }
     comparisons.sort_by { |comparison| comparison.assessment.created_at }
   end
 end

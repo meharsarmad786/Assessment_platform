@@ -10,7 +10,7 @@ en:
       desktop: Stop impersonating this user
       mobile: Stop impersonating
     user_signed_in: You cannot visit the Admin page while impersonating a User.
-    visit_dashboard : Visit dashboard
+    visit_dashboard: Visit dashboard
     sign_out: Sign out of admin
     manage_active_surveys: Manage Active Surveys
     create_new_survey: Create New Survey
@@ -48,13 +48,14 @@ en:
           updated: "Question updated"
     users:
       index:
-        representative: 'Champion'
+        representative: "Champion"
 
   activerecord:
     attributes:
+      location:
+        country_id: Demographics
       organisation:
         cluster_chain_or_mat: Cluster, chain of organisations or MAT
-        urn: URN
         owner_is_senior: "GEC Champion:"
       question:
         help: Help text
@@ -67,7 +68,7 @@ en:
         location:
           attributes:
             country:
-              required: 'must be chosen from the list'
+              required: "must be chosen from the list"
 
   assessment:
     shared:
@@ -88,14 +89,15 @@ en:
             disability: Disability / Additional Needs
             religion: Religion
             age: Age
+            age_group: Age Group
             parental_status: Parent / Carer
             socio_economic_status: Socio-Econ. Status
-    employee_results:
+    survey_results:
       flag:
         important_tooltip: This question had a least one demographic with a significant negative response.
         achievement_tooltip: For this question, all demographic groups had 100% positive responses.
       demographics_breakdown:
-        labels:
+        staff:
           sex:
             man: Men
             woman: Women
@@ -134,15 +136,15 @@ en:
             # Group
             parents_and_carers: Parents, guardians and carers
           disability:
-            'yes': Disabled
-            'no': Not disabled nor add. needs
+            "yes": Disabled
+            "no": Not disabled nor add. needs
             additional_needs: Additional needs
             both: Both disabled & add. needs
             # Group
             disabled_or_additional_needs: Disabled or additional needs
           belief_in_equal_opportunities:
-            'yes': 'Yes'
-            'no': 'No'
+            "yes": "Yes"
+            "no": "No"
           ethnic_group:
             white_british: White British
             white_irish: White Irish
@@ -152,7 +154,7 @@ en:
             mixed_white_and_black_caribbean: Mixed White and Black Carribean
             mixed_white_and_black_african: Mixed White and Black African
             mixed_white_and_asian: Mixed White and Asian
-            mixed_other: Mixed ethnicity
+            mixed_other: Mixed or multiple ethnic groups
             asian_indian: Asian Indian
             asian_pakistani: Asian Pakistani
             asian_bangladeshi: Asian Bangladeshi
@@ -175,13 +177,68 @@ en:
             "50_59": 50 - 59
             60_plus: 60+
           single_parent:
-            'yes': Single parents
-            'no': Not single parents
+            "yes": Single parents
+            "no": Not single parents
           pregnancy:
-            'yes': Been pregnant here
-            'no': Not been pregnant here
+            "yes": Been pregnant here
+            "no": Not been pregnant here
           socio_economic_status:
             never_lower: Not low SES
+            currently_lower: Current low SES
+            previously_lower: Previously low SES
+        student:
+          sex:
+            intersex: Intersex
+            girl: Girl
+            boy: Boy
+            not_listed: Something other than above
+            none: Neither a boy or a girl
+          ethnic_group:
+            other_arab: Arab
+            asian_or_asian_british: Asian
+            black_african_caribbean_or_black_british: Black
+            indigenous: Indigenous
+            mixed_other: Mixed or multiple ethnic groups
+            white_any: White
+            other_other: I identify as a race or ethnicity that is not listed here
+            marginalised: Religiously marginalised groups
+          identifies_disability_as:
+            physical: Physical Disability
+            invisible: Invisible Disability
+            chronic: Chronic illness/pain
+            neurodivergence: Neurodivergence
+            learning: Additional learning Needs
+            mental_health: Well-being and mental health needs
+            other: Something else
+            none: No disability/additional needs
+          religion:
+            none: No religion
+            muslim: Muslim
+            hindu: Hindu
+            buddhist: Buddhist
+            christian: Christian
+            jewish: Jewish
+            other: Other religion
+            sikh: Sikh
+            marginalised: Religiously marginalised groups
+          age_group:
+            group_a: Early Years
+            group_b: KS1
+            group_c: KS2
+            group_d: KS3
+            group_e: KS4
+            group_f: KS5
+            group_g: 18+
+          parental_status:
+            carer: Carer
+            none: Not parent nor guardian nor carer
+            parent_or_guardian: Parent / guardian
+            parents_and_carers: Parents, guardians and carers
+          single_parent:
+            'yes': One adult
+            'no': Multiple adults
+          socio_economic_status:
+            never_lower: Not lower SES
             currently_lower: Current low SES
             previously_lower: Previously low SES
 
@@ -200,17 +257,75 @@ en:
         one: Champion is still yet to start the assessment
         other: Champions are still yet to start the assessment
 
-  employee_assessment:
+  student_survey:
+    sex:
+      boy: Boy
+      girl: Girl
+      intersex: Both a girl and a boy
+      not_listed: Something other than above
+      none: Neither a boy nor a girl
+      prefer_not_to_say: I'd prefer not to say
+    ethnic_group:
+      other_arab: Arab
+      asian_or_asian_british: Asian
+      black_african_caribbean_or_black_british: African
+      indigenous: Indigenous
+      mixed_other: Mixed or multiple ethnic groups
+      white_any: White
+      other_other: I identify as a race or ethnicity that is not listed here
+    identifies_disability_as:
+      physical: Physical disability
+      invisible: Invisible disability
+      chronic: Chronic illness/ pain
+      neurodivergence: Neurodivergence
+      learning: Additional learning needs
+      mental_health: Well-being and mental health needs
+      other: Something else
+      prefer_not_to_say: I'd prefer not to say
+      none: I do not have a disability or additional learning needs
+    religion:
+      buddhist: Buddhist
+      christian: Christian
+      hindu: Hindu
+      jewish: Jewish
+      muslim: Muslim
+      sikh: Sikh
+      none: No religion
+      other: Other religion
+      prefer_not_to_say: I'd prefer not to say
+    age_group:
+      group_a: Early Years
+      group_b: Key stage 1
+      group_c: Key stage 2
+      group_d: Key stage 3
+      group_e: Key stage 4
+      group_f: Key stage 5
+      group_g: 18+
+      prefer_not_to_say: I'd prefer not to say
+    parental_status:
+      carer: A carer
+      none: Someone other than parent, guardian or carer
+      parent_or_guardian: A parent or guardian
+      prefer_not_to_say: I'd prefer not to say
+    single_parent:
+      "yes": One
+      "no": More than one
+      prefer_not_to_say: I'd prefer not to say
+    socio_economic_status:
+      never_lower: I'm not at the bottom of the ladder
+      currently_lower: I think I am at the bottom part of the ladder
+      previously_lower: I think I might have been at the bottom part of the ladder
+      prefer_not_to_say: I'd prefer not to say
+
+  survey_results:
     belief_in_equal_opportunities:
-      'no': 'No'
+      "no": "No"
       prefer_not_to_say: I'd prefer not to say
-      'yes': 'Yes'
+      "yes": "Yes"
     disability:
-      'no': 'No'
+      "no": "No"
       prefer_not_to_say: I'd prefer not to say
-      'yes':
-        v1: 'Yes'
-        v2: 'I have a disability'
+      'yes': 'I have a disability'
       'additional_needs': I have additional needs
       both: I have both a disability and additional needs
     ethnic_group:
@@ -231,16 +346,12 @@ en:
       black_caribbean: Caribbean
       black_other: Any other Black / African / Caribbean background
       indigenous: Indigenous (including Native American, Alaska Native, Native Hawaiian, Pacific Islander, Aboriginal, First Nations etc)
-      mixed_other:
-        v1: Any other Mixed / Multiple ethnic background
-        v2: Mixed or Multiple ethnic groups
+      mixed_other: Mixed or Multiple ethnic groups
       mixed_white_and_black_caribbean: White and Black Caribbean
       mixed_white_and_black_african: White and Black African
       mixed_white_and_asian: White and Asian
       other_arab: Arab (including Arab British, Arab American etc)
-      other_other:
-        v1: Any other ethnic group
-        v2: I identify as a race or ethnicity that's not listed here
+      other_other: I identify as a race or ethnicity that's not listed here
       prefer_not_to_say: I'd prefer not to say
       white_british: English / Welsh / Scottish / Northern Irish / British
       white_irish: Irish
@@ -250,9 +361,7 @@ en:
     gender:
       man: Man
       matches_assignment_at_birth: My gender identity matches the sex I was assigned at birth
-      non_binary:
-        v1: Gender non-binary or gender non-conforming
-        v2: Non-binary / gender variant
+      non_binary: Non-binary / gender variant
       none: I do not identify as having a gender
       prefer_not_to_say: I'd prefer not to say
       trans_man: Trans-man
@@ -268,13 +377,9 @@ en:
       trans_woman: trans-women
       woman: women
     parental_status:
-      carer:
-        v1: Carer
-        v2: I'm a carer
+      carer: I'm a carer
       guardian: Guardian
-      none:
-        v1: Not a parent
-        v2: I'm not a parent
+      none: I'm not a parent
       parent: Parent
       parent_or_guardian: I'm a parent or guardian
       prefer_not_to_say: I'd prefer not to say
@@ -290,30 +395,22 @@ en:
       sikh: Sikh
     sex:
       intersex: Intersex
-      man:
-        v1: Male
-        v2: Man
+      man: Man
       none: I do not identify as having a sex
       not_listed: I identify my sex as something that isn’t listed here
       prefer_not_to_say: I'd prefer not to say
       trans_man: Trans man
       trans_woman: Trans woman
-      woman:
-        v1: Female
-        v2: Woman
+      woman: Woman
     sexuality:
-      heterosexual:
-        v1: Straight/Heterosexual
-        v2: Heterosexual
-      lgbq:
-        v1: LGBQ+
-        v2: LGBQ+ (Lesbian, Gay, Bisexual, Queer, Pansexual, Asexual+)
+      heterosexual: Heterosexual
+      lgbq: LGBQ+ (Lesbian, Gay, Bisexual, Queer, Pansexual, Asexual+)
       none: I don’t identify as having a sexuality or sexual orientation
       prefer_not_to_say: I'd prefer not to say
     disability_declared:
-      'no': 'No'
+      "no": "No"
       prefer_not_to_say: I'd prefer not to say
-      'yes': 'Yes'
+      "yes": "Yes"
     identifies_disability_as:
       physical: Physical Disability
       invisible: Invisible Disability
@@ -332,13 +429,13 @@ en:
       60_plus: 60+
       prefer_not_to_say: I'd prefer not to say
     single_parent:
-      'no': 'No'
+      "no": "No"
       prefer_not_to_say: I'd prefer not to say
-      'yes': 'Yes'
+      "yes": "Yes"
     pregnancy:
-      'no': 'No'
+      "no": "No"
       prefer_not_to_say: I'd prefer not to say
-      'yes': 'Yes'
+      "yes": "Yes"
     socio_economic_status:
       never_lower: I'm not currently (or previously) at a lower socio-economic status
       currently_lower: I'm currently at a lower socio-economic status
@@ -348,35 +445,34 @@ en:
   helpers:
     label:
       assessment:
-        age_phase: What age phase is your organisation/setting?
-        cluster_is_using_gec: Are you part of a cluster of schools, Trust or LA who are using the GEC App this year?
+        age_phase: Which age phase do you focus on?
+        cluster_is_using_gec: Are you representing more than one educational organisation or location?
         equal_leadership:
           school: This setting's leadership is gender equal (50/50 m/f) or roughly gender equal (60/40 m/f).
         equal_management:
           school: This setting's management is gender equal (50/50 m/f) or roughly gender equal (60/40 m/f).
-        existing_equalities_policy: Do you have an existing Equalities policy?
+        existing_equalities_policy: Do you have an existing diversity and inclusion policy?
         explainer_gender_pay_gap: Your gender pay gap is the percentage difference between the average hourly earnings of the males and females in your organisation.
         explainer_part_time_staff: Please answer 'whole school' or the key stages, year groups or classes you will be focussing on.
         explainer_students_on_role: This is either for your individual setting if you are signing up as one setting or for your cluster of educational settings.
         female_led: This organisation is female led i.e. it has female CEO(s) or female founder(s)
-        focusing_on_whole_setting: Will you be focusing on a whole setting approach or not this year?
+        focusing_on_whole_setting: Are you focusing on whole-organisational change this year?
         full_time_staff: Number of full-time staff
         gender_pay_gap: What is your gender pay gap?
         part_time_staff: Number of part-time staff
-        students_on_role: Number of students on role?
+        students_on_role: Numbers of students on role?
         country: What country is the organisation in?
       organisation:
-        cluster_chain_or_mat: What is the context of this setting?
-        educational_setting_type: Which type of organisation is this educational setting?
+        cluster_chain_or_mat: What else can you tell us about your organisation?
+        educational_setting_type: Which type of organisation are you representing?
         explainer_cluster_chain_or_mat: You may use recent information, for example from your website, an inspection report or MAT / cluster / chain information. Please include where you are, if you are a state/maintained setting, or private/internation.
-        explainer_represented_organisation: An organisation is a Multi Academy Trust or umbrella organisation like a local authority or a cluster of schools.
+        explainer_represented_organisation: An organisation could be a Multi-Academy Trust or umbrella organsation for a cluster of schools, youth club, an educational company or a membership group.
         owner_is_senior: I am a senior-level, named representative with responsibility for the Global Equality Collective commitments (GEC Champion)
         student_body_makeup: Is your student body mixed or single-sex?
-        urn: What is your URN?
         reason_for_signup:
-          school: Why has this educational organisation signed up to the GEC?
-        website: What is your setting's website address?
-        represented_organisation: What is the name of the organisation/setting you are representing?
+          school: Why have you signed up as a GEC Member?
+        website: What is your website address?
+        represented_organisation: What is the name of your organisation?
 
   setting:
     info: Let's add the different settings that you'd like to be able to view separately in your results.
@@ -399,8 +495,8 @@ en:
     chosen_option:
       dont_know: I don't know
       in_progress: In progress
-      'no': 'No'
-      'yes': 'Yes'
+      "no": "No"
+      "yes": "Yes"
 
   question:
     response_types:
@@ -408,3 +504,6 @@ en:
       likert_na: Likert + N/A
       progress: Progress
       tick: Tick-box
+
+  template:
+    site_title: GEC Platform

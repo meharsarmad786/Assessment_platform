@@ -15,11 +15,18 @@ FactoryBot.define do
     existing_equalities_policy { false }
     age_phase { 'All through' }
 
-    # An ssessment must have surveys associated with it at the point of
+    # An assessment must have surveys associated with it at the point of
     # creation.
     before(:create) do |assessment, _|
       assessment.representative_survey ||= FactoryBot.create :survey, :representative
       assessment.employee_survey ||= FactoryBot.create :survey, :employee
+      assessment.student_survey ||= FactoryBot.create :survey, :student
+    end
+
+    trait :with_student_survey do
+      before(:create) do |assessment, _|
+        assessment.student_survey ||= FactoryBot.create :survey, :student
+      end
     end
 
     # Once assessments have been paid for, they are in setting up mode.
@@ -54,6 +61,10 @@ FactoryBot.define do
         assessment.transition_to! :employee_assessment_closed
         assessment.transition_to! :employee_assessment_processed
       end
+    end
+
+    trait :with_country do
+      country { create(:country) }
     end
   end
 end

@@ -111,15 +111,23 @@ class AssessmentsController < ApplicationController
     redirect_to assessment_path(@assessment)
   end
 
-  def launch_employee_assessments
+  def launch_staff_surveys
     @assessment.transition_to! :employee_assessment_launched
     redirect_to root_path
   end
 
+  def launch_student_surveys
+    if @assessment.launch_student_survey!
+      redirect_to root_path
+    else
+      redirect_to root_path, alert: @assessment.errors.full_messages.first
+    end
+  end
+
   # Transitions the assessment to an `employee_assessment_closed` state
-  def close_employee_assessments
+  def close_staff_surveys
     # Redirect the user if their employees have not responded.
-    if @assessment.employee_assessments.none?
+    if @assessment.staff_surveys.none?
       flash[:alert] = 'You cannot close the assessment. No employees have responded yet.'
       redirect_to root_path
       return
@@ -130,6 +138,23 @@ class AssessmentsController < ApplicationController
 
       ProcessAssessmentWorker.perform_async(@assessment.id)
     end
+    redirect_to root_path
+  rescue => e
+    Rollbar.error e, "Error closing assessment #{@assessment.id}"
+    flash[:alert] = 'Oops, something went wrong. Please try again.'
+
+    redirect_to root_path
+  end
+
+  def close_student_surveys
+    # Redirect the user if their students have not responded.
+    if @assessment.student_surveys.submitted.none?
+      flash[:alert] = 'You cannot close the assessment. No students have responded yet.'
+      redirect_to root_path
+      return
+    end
+
+    @assessment.close_student_survey!
     redirect_to root_path
   rescue => e
     Rollbar.error e, "Error closing assessment #{@assessment.id}"

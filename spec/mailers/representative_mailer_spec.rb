@@ -1,4 +1,4 @@
-require "rails_helper"
+require 'rails_helper'
 
 RSpec.describe RepresentativeMailer, type: :mailer do
   let!(:location) { FactoryBot.create :location, :with_representative }
@@ -24,5 +24,4 @@ RSpec.describe RepresentativeMailer, type: :mailer do
       }.by(1)
     end
   end
-
 end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_12_19_154149) do
+ActiveRecord::Schema.define(version: 2023_02_16_193509) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -116,6 +116,7 @@ ActiveRecord::Schema.define(version: 2022_12_19_154149) do
     t.integer "single_parent"
     t.integer "pregnancy"
     t.integer "socio_economic_status"
+    t.integer "age_group"
     t.index ["assessment_id"], name: "index_aggregated_answers_on_assessment_id"
     t.index ["department_id"], name: "index_aggregated_answers_on_department_id"
     t.index ["location_id"], name: "index_aggregated_answers_on_location_id"
@@ -177,6 +178,9 @@ ActiveRecord::Schema.define(version: 2022_12_19_154149) do
     t.boolean "cluster_is_using_gec"
     t.boolean "existing_equalities_policy"
     t.bigint "country_id"
+    t.datetime "student_survey_launched_at"
+    t.datetime "student_survey_closed_at"
+    t.datetime "student_survey_processed_at"
     t.index ["country_id"], name: "index_assessments_on_country_id"
     t.index ["organisation_id"], name: "index_assessments_on_organisation_id"
   end
@@ -196,27 +200,6 @@ ActiveRecord::Schema.define(version: 2022_12_19_154149) do
     t.datetime "updated_at", precision: 6, null: false
     t.bigint "assessment_id"
     t.index ["assessment_id"], name: "index_departments_on_assessment_id"
-  end
-
-  create_table "employee_assessments", force: :cascade do |t|
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.integer "employee_id"
-    t.integer "sex"
-    t.integer "gender"
-    t.integer "sexuality"
-    t.integer "religion"
-    t.integer "parental_status"
-    t.integer "disability"
-    t.integer "belief_in_equal_opportunities"
-    t.integer "ethnic_group"
-    t.integer "disability_declared"
-    t.integer "identifies_disability_as"
-    t.integer "age"
-    t.integer "single_parent"
-    t.integer "pregnancy"
-    t.integer "socio_economic_status"
-    t.index ["employee_id"], name: "index_employee_assessments_on_employee_id"
   end
 
   create_table "employees", force: :cascade do |t|
@@ -264,7 +247,6 @@ ActiveRecord::Schema.define(version: 2022_12_19_154149) do
     t.datetime "updated_at", precision: 6, null: false
     t.boolean "has_locations", default: false
     t.boolean "has_departments"
-    t.string "urn"
     t.string "educational_setting_type"
     t.string "website"
     t.string "cluster_chain_or_mat"
@@ -274,6 +256,7 @@ ActiveRecord::Schema.define(version: 2022_12_19_154149) do
     t.string "school_type"
     t.boolean "owner_is_senior"
     t.string "represented_organisation"
+    t.datetime "student_surveys_enabled_at"
     t.index ["owner_id"], name: "index_organisations_on_owner_id"
   end
 
@@ -342,6 +325,49 @@ ActiveRecord::Schema.define(version: 2022_12_19_154149) do
     t.index ["updated_at"], name: "index_sessions_on_updated_at"
   end
 
+  create_table "staff_surveys", force: :cascade do |t|
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.integer "employee_id"
+    t.integer "sex"
+    t.integer "gender"
+    t.integer "sexuality"
+    t.integer "religion"
+    t.integer "parental_status"
+    t.integer "disability"
+    t.integer "belief_in_equal_opportunities"
+    t.integer "ethnic_group"
+    t.integer "disability_declared"
+    t.integer "identifies_disability_as"
+    t.integer "age"
+    t.integer "single_parent"
+    t.integer "pregnancy"
+    t.integer "socio_economic_status"
+    t.index ["employee_id"], name: "index_staff_surveys_on_employee_id"
+  end
+
+  create_table "student_surveys", force: :cascade do |t|
+    t.bigint "student_id"
+    t.integer "sex"
+    t.integer "ethnic_group"
+    t.integer "identifies_disability_as"
+    t.integer "religion"
+    t.integer "age_group"
+    t.integer "parental_status"
+    t.integer "single_parent"
+    t.integer "socio_economic_status"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["student_id"], name: "index_student_surveys_on_student_id"
+  end
+
+  create_table "students", force: :cascade do |t|
+    t.bigint "organisation_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["organisation_id"], name: "index_students_on_organisation_id"
+  end
+
   create_table "submissions", force: :cascade do |t|
     t.datetime "submitted_at"
     t.integer "result_id"
@@ -363,7 +389,6 @@ ActiveRecord::Schema.define(version: 2022_12_19_154149) do
     t.integer "respondent_type", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.integer "demographics_version"
   end
 
   create_table "tick_values", force: :cascade do |t|
@@ -425,7 +450,6 @@ ActiveRecord::Schema.define(version: 2022_12_19_154149) do
   add_foreign_key "assessment_surveys", "surveys"
   add_foreign_key "assessment_transitions", "assessments"
   add_foreign_key "departments", "assessments"
-  add_foreign_key "employee_assessments", "employees"
   add_foreign_key "employees", "organisations"
   add_foreign_key "locations", "assessments"
   add_foreign_key "locations", "users", column: "representative_id"
@@ -435,6 +459,9 @@ ActiveRecord::Schema.define(version: 2022_12_19_154149) do
   add_foreign_key "recommendations", "questions"
   add_foreign_key "sections", "surveys"
   add_foreign_key "self_assessments", "users"
+  add_foreign_key "staff_surveys", "employees"
+  add_foreign_key "student_surveys", "students"
+  add_foreign_key "students", "organisations"
   add_foreign_key "submissions", "departments"
   add_foreign_key "submissions", "locations"
   add_foreign_key "users", "organisations", column: "viewable_organisation_id"

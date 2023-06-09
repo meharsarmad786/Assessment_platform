@@ -21,7 +21,7 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
     sign_in_and_otp organisation.owner
     complete_assessment(organisation, assessment, rep_answer, employee_answer)
 
-    visit "/assessments/#{assessment.id}/employee_results"
+    visit "/assessments/#{assessment.id}/survey_results/staff"
     el = find("#expand-section-#{employee_answer.question.section.number}-question-scores")
     page.scroll_to(el, :center)
     el.click
@@ -55,14 +55,14 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
       # Capybara might decide it's a mobile and hide it inside a burger menu.
       resize_to 1920, 2400 do
         click_link 'Action Plan'
-      end
-      find('.summary-arrow').click
+        find('.summary-arrow').click
 
-      # Check for the new
-      expect(page).to have_content recommendation.title
-      expect(page).to have_content 'Low'
-      expect(page).to have_content notes
-      expect(page).to have_content Date.tomorrow.strftime('%d %b %y')
+        # Check for the new
+        expect(page).to have_content recommendation.title
+        expect(page).to have_content 'Low'
+        expect(page).to have_content notes
+        expect(page).to have_content Date.tomorrow.strftime('%d %b %y')
+      end
     end
 
     it 'sends an event to Mixpanel with correct data' do
@@ -132,7 +132,7 @@ RSpec.feature 'When managing action plan items', type: :feature, js: true do
       expect(page).not_to have_selector '.modal'
       expect(page).to have_button('Added to plan', disabled: true)
 
-      visit "/assessments/#{assessment.id}/employee_results"
+      visit "/assessments/#{assessment.id}/survey_results/staff"
       find("#expand-section-#{employee_answer.question.section.number}-question-scores")
         .scroll_to(:center)
         .click

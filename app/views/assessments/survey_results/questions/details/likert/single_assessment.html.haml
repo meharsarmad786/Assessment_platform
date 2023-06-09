@@ -1,0 +1,71 @@
+= turbo_frame_tag "question-show-#{@question.id}" do
+  .xl:px-8.xl:py-4{
+    data: {
+      controller: 'demographics',
+      demographics: {
+        active_assessment_year_value: @assessment.created_at.year,
+        assessment_value: @assessment.id,
+        comparison_value: 'single',
+        url_value: assessment_question_filter_demographics_url(@assessment, @survey_type, @question, filterable_params)
+      }
+    }
+  }
+    -# Mobile and tablet
+    .block.xl:hidden
+      .rounded.mt-4.h-full
+        .flex.flex-col.h-full{"data-controller" => "tabs", "data-tabs-active-tab" => "border-b-2 border-grey-cta text-grey-cta font-semibold pb-3", "data-tabs-active-index" => "2"}
+          .border-b.border-grey-5
+            %ul.flex-none.border-b.border-grey-5.text-grey-1.flex.md:text-sm.text-xs
+              %li.cursor-pointer.p-2.flex.justify-center{ class: "w-1/3", "data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
+                %a.text-center{href: '#'} Why this is important
+              %li.cursor-pointer.p-2.flex.justify-center{ class: "w-1/3", "data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
+                %a.text-center{href: '#'} Their comments (#{@aggregated_answers.comments_for(@question).count})
+              %li.cursor-pointer.p-2.flex.justify-center{ class: "w-1/3", "data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
+                %a.text-center{href: '#'} Demographic breakdown
+          .hidden{ class: 'max-h-[490px]', "data-tabs-target" => "panel"}
+            = render 'assessments/shared/results/why_this_is_important', question: @question
+          .hidden{ class: 'max-h-[490px]', "data-tabs-target" => "panel"}
+            - if @aggregated_answers && @aggregated_answers.comments_for(@question).any?
+              .my-3.md:my-4.pb-6.mr-2
+                = render 'assessments/shared/results/comments', comments: @aggregated_answers.comments_for(@question), question: @question
+            - else
+              .p-6 There are no comments for this question.
+          .hidden.fade-in{ data: { demographics: { target: 'dataContainer' }, tabs: { target: 'panel' } } }
+            = render 'assessments/survey_results/questions/demographics_data_single',
+                     demographics_data: @demographics_data,
+                     comparison_type: 'single',
+                     selected_filters: ['all']
+
+    -# Desktop
+    .hidden.xl:block.xl:flex.xl:justify-between
+      .bg-white.rounded.mt-4.xl:py-5{class: 'xl:w-2/5'}
+        .flex.flex-col{"data-controller" => "tabs", "data-tabs-active-tab" => "border-b-2 border-grey-cta text-grey-cta font-semibold pb-3"}
+          .border-b.border-grey-5
+            %ul.flex-none.border-b.border-grey-5.text-grey-1.flex.md:text-sm.text-xs
+              %li.cursor-pointer.p-2.flex.justify-center{ class: "w-1/2", "data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
+                %a.text-center{href: '#'} Why this is important
+              %li.cursor-pointer.p-2.flex.justify-center{ class: "w-1/2", "data-action" => "click->tabs#change", "data-tabs-target" => "tab"}
+                %a.text-center{href: '#'} Their comments (#{@aggregated_answers.comments_for(@question).count})
+          .hidden{"data-tabs-target" => "panel"}
+            = render 'assessments/shared/results/why_this_is_important', question: @question
+          .hidden{"data-tabs-target" => "panel"}
+            - if @aggregated_answers && @aggregated_answers.comments_for(@question).any?
+              .lg:my-6.pb-6
+                = render 'assessments/shared/results/comments', comments: @aggregated_answers.comments_for(@question), question: @question
+            - else
+              .p-6 There are no comments for this question.
+      .bg-white.mt-4.p-2.xl:p-5{class: 'xl:w-7/12'}
+        .p-1.lg:p-5
+          %h3.font-semibold.text-2xl.my-5
+            Demographic breakdown
+          .fade-in{ data: { demographics: { target: 'dataContainer' } } }
+            = render 'assessments/survey_results/questions/demographics_data_single', comparison_type: 'single', selected_filters: ['all']
+
+    - if (@question.recommendations.none? && @question.has_recommended_resources?)
+      .p-2.md:px-4.md:bg-white
+        .my-3.md:my-4.md:mb-6.lg:mt-6.lg:mb-8
+          .my-3.md:my-4.lg:my-6.mr-2
+            = render 'assessments/shared/results/recommended_resources', resources: @resources
+
+    - if @recommendations.any?
+      = render 'assessments/survey_results/recommendations', recommendations: @recommendations

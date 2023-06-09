@@ -11,7 +11,7 @@
 
   .text-center.md:text-left
     - if local_assigns[:active]
-      = link_to launch_employee_assessments_assessment_path(@assessment), method: :post, class: 'button white shadow-emboss-light-bg' do
+      = link_to launch_staff_surveys_assessment_path(@assessment), method: :post, class: 'button white shadow-emboss-light-bg' do
         Launch Assessment
     - else
       %button.button.white.capitalize.opacity-50{disabled: true}

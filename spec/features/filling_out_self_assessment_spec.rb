@@ -109,7 +109,7 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
     end
 
     context 'with locations' do
-      let(:locations) { FactoryBot.build_list :location, 5, :with_representative, assessment: assessment }
+      let(:locations) { FactoryBot.create_list :location, 5, :with_representative, assessment: assessment }
 
       context 'as a rep' do
         before do
@@ -125,7 +125,6 @@ RSpec.describe 'Filling out a self-assessment', type: :feature do
           before do
             # Doesn't need a country assigned; we have locations
             assessment.organisation.update!(
-              urn: '1234',
               educational_setting_type: 'Primary',
               website: 'www.example.com',
               cluster_chain_or_mat: 'no',

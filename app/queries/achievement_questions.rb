@@ -1,9 +1,6 @@
 # Calculates and returns questions where no single demographic group
 # has < 80% positive responses (incl < 6 groups)
 class AchievementQuestions
-  # TODO: Maybe pull this elsewhere when we add new demographics, especially
-  # as it's needed elsewhere
-  ALL_DEMOGRAPHICS = EmployeeAssessment::FILTERABLE_DEMOGRAPHICS
   THRESHOLD = 80
 
   # Wrapper around result row
@@ -19,8 +16,9 @@ class AchievementQuestions
 
   attr_reader :demographic_results
 
-  def initialize(assessment)
+  def initialize(assessment, demographics)
     @assessment = assessment
+    @demographics = demographics
     @demographic_results = demographic_results!
   end
 
@@ -53,7 +51,7 @@ class AchievementQuestions
           positive_answers AS (
             SELECT
               question_id,
-              #{ALL_DEMOGRAPHICS.join(", ")},
+              #{@demographics.join(", ")},
               SUM(num_of_responses) AS positive
 
             FROM aggregated_answers
@@ -74,7 +72,7 @@ class AchievementQuestions
           not_positive_answers AS (
             SELECT
               question_id,
-              #{ALL_DEMOGRAPHICS.join(", ")},
+              #{@demographics.join(", ")},
               SUM(num_of_responses) AS not_positive
 
             FROM aggregated_answers
@@ -131,7 +129,7 @@ class AchievementQuestions
   end
 
   def demographics_join_clause
-    ALL_DEMOGRAPHICS.map { |d| demographic_join_phrase(d) }.join(' AND ')
+    @demographics.map { |d| demographic_join_phrase(d) }.join(' AND ')
   end
 
   # Note the use of NULL-safe `IS NOT DISTINCT FROM` because we specifically
@@ -142,6 +140,6 @@ class AchievementQuestions
 
   # Generate the GROUPING SETS clause
   def grouping_sets_clause
-    "GROUPING SETS (#{ALL_DEMOGRAPHICS.map { |d| "(#{d})" }.join(",")})".freeze
+    "GROUPING SETS (#{@demographics.map { |d| "(#{d})" }.join(",")})".freeze
   end
 end

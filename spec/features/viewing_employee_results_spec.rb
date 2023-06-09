@@ -36,8 +36,8 @@ RSpec.describe 'Viewing employee results', type: :feature do
     end
 
     it 'trying to view the results redirects with a nice flash message' do
-      visit "/assessments/#{assessment.id}/employee_results"
-      expect(page).to have_content 'You cannot view the assessment results. No employees have responded yet.'
+      visit "/assessments/#{assessment.id}/survey_results/staff"
+      expect(page).to have_content 'You cannot view the survey results, there are no responses yet.'
       expect(page).to have_content 'You have launched your Staff Surveys'
     end
   end
@@ -68,12 +68,12 @@ RSpec.describe 'Viewing employee results', type: :feature do
       visit '/'
     end
 
-    it 'shows the Close assessment widget' do
-      expect(page).to have_content 'Close Assessment'
+    it 'shows the Close survey widget' do
+      expect(page).to have_content 'Close Survey'
     end
 
     it 'closing the assessment displays the "Assessment Processing" widget' do
-      click_link 'Close Assessment'
+      click_link 'Close Survey'
       expect(page).to have_content 'Your Staff Survey is being processed.'
     end
 
@@ -107,10 +107,10 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
       it 'the user is redirected to the dashboard with an error message' do
         Sidekiq::Testing.inline! do
-          click_link 'Close Assessment'
+          click_link 'Close Survey'
           expect(page).to have_content 'Oops, something went wrong. Please try again.'
         end
-        expect(page).to have_content 'Close Assessment'
+        expect(page).to have_content 'Close Survey'
       end
     end
 
@@ -132,7 +132,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
         end
 
         # Visit the Results page
-        visit "/assessments/#{assessment.id}/employee_results"
+        visit "/assessments/#{assessment.id}/survey_results/staff"
         colour_ratios_on_results_page = find_colour_ratios
 
         # Visit the dashboard
@@ -149,7 +149,6 @@ RSpec.describe 'Viewing employee results', type: :feature do
       before do
         close_assessment!
         employee_answer.submission.assessment.organisation.update(
-          urn: '1234',
           educational_setting_type: EducationalSettingType.names.sample,
           website: FFaker::Internet.http_url,
           cluster_chain_or_mat: 'no',
@@ -166,7 +165,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
           employee_answer.question.update(resource_one: resource_id)
           employee_answer.question.update(why_important: why_important)
           employee_answer.question.update(resource_one: resource_id)
-          visit "/assessments/#{assessment.id}/employee_results"
+          visit "/assessments/#{assessment.id}/survey_results/staff"
         end
 
         it 'can view recommended resources for a question' do
@@ -204,7 +203,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
       context 'for a question without resources' do
         before do
-          visit "/assessments/#{assessment.id}/employee_results"
+          visit "/assessments/#{assessment.id}/survey_results/staff"
           expect(page).to have_content 'Your staff are finished'
           find("#expand-section-#{section_number}-question-scores").click
           el = find("#expand-#{employee_answer.question.id}")
@@ -236,7 +235,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
         before do
           employee_answer.question.update(resource_one: resource_id)
-          visit "/assessments/#{assessment.id}/employee_results"
+          visit "/assessments/#{assessment.id}/survey_results/staff"
         end
 
         it 'can only view the recommendations not the resources', js: true do
@@ -261,7 +260,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
         it 'does not show the question', js: true do
           close_assessment!
-          visit "/assessments/#{assessment.id}/employee_results"
+          visit "/assessments/#{assessment.id}/survey_results/staff"
           find("#expand-section-#{section_number}-question-scores").click
           # Wait for it to load
           expect(page).to have_text employee_answer.question.title
@@ -292,7 +291,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
         context 'if there are not enough answers' do
           it 'does not show the question' do
             close_assessment!
-            visit "/assessments/#{assessment.id}/employee_results"
+            visit "/assessments/#{assessment.id}/survey_results/staff"
             find("#expand-section-#{section_number}-question-scores").click
             # Wait for it to load
             expect(page).to have_text employee_answer.question.title
@@ -308,7 +307,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
           it 'does show the question' do
             close_assessment!
-            visit "/assessments/#{assessment.id}/employee_results"
+            visit "/assessments/#{assessment.id}/survey_results/staff"
             find("#expand-section-#{section_number}-question-scores").click
             # Wait for it to load
             expect(page).to have_text employee_answer.question.title
@@ -331,7 +330,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
           Rails.configuration.minimum_granularity = 6
           close_assessment!
-          visit "/assessments/#{assessment.id}/employee_results"
+          visit "/assessments/#{assessment.id}/survey_results/staff"
         end
 
         after do
@@ -347,9 +346,9 @@ RSpec.describe 'Viewing employee results', type: :feature do
           find("#expand-section-#{employee_answer.question.section.number}-question-scores").click
           # Check for the flag & tooltip
           within "#test-question-#{employee_answer.question.id}" do
-            expect(page).to_not have_text(I18n.t('assessments.employee_results.flag.important_tooltip'))
+            expect(page).to_not have_text(I18n.t('assessments.survey_results.flag.important_tooltip'))
             find("[data-target='tooltip.trigger']").click
-            expect(page).to have_text(I18n.t('assessments.employee_results.flag.important_tooltip'))
+            expect(page).to have_text(I18n.t('assessments.survey_results.flag.important_tooltip'))
           end
         end
       end
@@ -359,7 +358,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
           before do
             employee_answer.answer_value.update!(chosen_option: 0)
             close_assessment!
-            visit "/assessments/#{assessment.id}/employee_results"
+            visit "/assessments/#{assessment.id}/survey_results/staff"
           end
 
           it 'shows a flag for the section, with a number' do
@@ -374,9 +373,9 @@ RSpec.describe 'Viewing employee results', type: :feature do
             find("#expand-section-#{employee_answer.question.section.number}-question-scores").click
             # Check for the flag & tooltip
             within "#test-question-#{employee_answer.question.id}" do
-              expect(page).to_not have_text(I18n.t('assessments.employee_results.flag.important_tooltip'))
+              expect(page).to_not have_text(I18n.t('assessments.survey_results.flag.important_tooltip'))
               find("[data-target='tooltip.trigger']").click
-              expect(page).to have_text(I18n.t('assessments.employee_results.flag.important_tooltip'))
+              expect(page).to have_text(I18n.t('assessments.survey_results.flag.important_tooltip'))
             end
           end
         end
@@ -386,7 +385,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
             employee_answer.question.update reverse_score: true
             employee_answer.answer_value.update!(chosen_option: 4)
             close_assessment!
-            visit "/assessments/#{assessment.id}/employee_results"
+            visit "/assessments/#{assessment.id}/survey_results/staff"
           end
 
           it 'shows a flag for the section, with a number' do
@@ -401,9 +400,9 @@ RSpec.describe 'Viewing employee results', type: :feature do
             find("#expand-section-#{employee_answer.question.section.number}-question-scores").click
             # Check for the flag & tooltip
             within "#test-question-#{employee_answer.question.id}" do
-              expect(page).to_not have_text(I18n.t('assessments.employee_results.flag.important_tooltip'))
+              expect(page).to_not have_text(I18n.t('assessments.survey_results.flag.important_tooltip'))
               find("[data-target='tooltip.trigger']").click
-              expect(page).to have_text(I18n.t('assessments.employee_results.flag.important_tooltip'))
+              expect(page).to have_text(I18n.t('assessments.survey_results.flag.important_tooltip'))
             end
           end
         end
@@ -414,7 +413,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
           before do
             employee_answer.answer_value.update!(chosen_option: 4)
             close_assessment!
-            visit "/assessments/#{assessment.id}/employee_results"
+            visit "/assessments/#{assessment.id}/survey_results/staff"
           end
 
           it 'does not show a flag' do
@@ -427,7 +426,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
             employee_answer.question.update reverse_score: true
             employee_answer.answer_value.update!(chosen_option: 0)
             close_assessment!
-            visit "/assessments/#{assessment.id}/employee_results"
+            visit "/assessments/#{assessment.id}/survey_results/staff"
           end
 
           it 'does not show a flag' do
@@ -452,7 +451,7 @@ RSpec.describe 'Viewing employee results', type: :feature do
         employee_answer.submission.result.update(demographic_data)
         employee_answer2.submission.result.update(demographic_data)
         close_assessment!
-        visit "/assessments/#{assessment.id}/employee_results"
+        visit "/assessments/#{assessment.id}/survey_results/staff"
       end
     end
   end
@@ -560,12 +559,11 @@ RSpec.describe 'Viewing employee results', type: :feature do
       end
     end
 
-    context 'V2 survey with two dissimilar employees' do
+    context 'staff survey with two dissimilar employees' do
       let!(:employee_answer3) { create(:answer, :reverse_likert) }
       let!(:employee_answer4) { create(:answer, :reverse_likert, question: employee_answer3.question) }
       before do
         assessment.employee_survey = employee_answer3.question.section.survey
-        assessment.employee_survey.update!(demographics_version: 'v2')
 
         # Pair the self assessment answers with the employee answers.
         # (Representative questions have corresponding employee assessment questions)
@@ -654,8 +652,6 @@ RSpec.describe 'Viewing employee results', type: :feature do
 
     before do
       assessment.employee_survey = question.section.survey
-      # It's a V2 survey
-      assessment.employee_survey.update! demographics_version: 'v2'
       # Pair the self assessment answers with the employee answers.
       # (Representative questions have corresponding employee assessment questions)
       question.update!(number: answer.question.number)
@@ -673,7 +669,6 @@ RSpec.describe 'Viewing employee results', type: :feature do
         answer.update!(question: question)
 
         # Set the employee demographics
-        # (These are v2 demographics)
         answer.submission.result.update!({
           sex: :woman,
           gender: :matches_assignment_at_birth,
@@ -699,7 +694,6 @@ RSpec.describe 'Viewing employee results', type: :feature do
         answer.update!(question: question)
 
         # Set the employee demographics
-        # (as above, are v2)
         answer.submission.result.update!({
           sex: :man,
           gender: :matches_assignment_at_birth,
