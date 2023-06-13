@@ -75,6 +75,9 @@ RSpec.describe 'Answering likert questions' do
       first_question.update(required: true)
       first_question.reload
 
+      # required questions have red asterisks
+      expect(page).to have_content "#{first_question.title} *"
+
       # Answer a question
       option = "answers_#{first_question.id}_value_agree"
       page.choose(option)
@@ -91,6 +94,9 @@ RSpec.describe 'Answering likert questions' do
       first_question = section.questions.first
       first_question.update(response_type: 'likert_na', required: true)
       first_question.reload
+
+      # required questions have red asterisks
+      expect(page).to have_content "#{first_question.title} *"
 
       # Answer a question
       option = "answers_#{first_question.id}_value_agree"

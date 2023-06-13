@@ -69,6 +69,8 @@ RSpec.describe 'Filling out student survey', js: true, type: :feature do
                 end
 
                 it 'they are prompted to complete all the questions first' do
+                  # required questions have red asterisks
+                  expect(page).to have_content "#{section.questions.first.title} *"
                   expect(page).to have_content 'Please complete all the questions'
                 end
 
@@ -294,6 +296,8 @@ RSpec.describe 'Filling out student survey', js: true, type: :feature do
                   end
 
                   it 'they are prompted to complete all the questions first' do
+                    # required questions have red asterisks
+                    expect(page).to have_content "#{section.questions.first.title} *"
                     expect(page).to have_content 'Please complete all the questions'
                   end
 
