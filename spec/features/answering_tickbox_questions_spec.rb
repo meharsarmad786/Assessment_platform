@@ -84,6 +84,8 @@ RSpec.describe 'Answering tickbox questions' do
 
       fill_in "answers_#{first_question.id}_comment", with: 'Comment!'
       click_button 'Continue'
+      # required questions have red asterisks
+      expect(page).to have_content "#{first_question.title} *"
       expect(page).to_not have_content 'Please complete all the questions'
     end
 
