@@ -104,6 +104,9 @@ RSpec.describe 'Completing the Employee Assessment' do
 
       context "if the user doesn't complete the form" do
         scenario 'the user is prompted to complete the form' do
+
+          # required questions have red asterisks
+          expect(page).to have_content "#{section.questions.first.title} *"
           click_button 'Continue'
           expect(page).to have_content 'Please complete all the questions'
         end
@@ -114,7 +117,8 @@ RSpec.describe 'Completing the Employee Assessment' do
           expect(page).to have_content section.questions.first.title
           page.choose("answers_#{section.questions.first.id}_value_agree")
           click_button 'Continue'
-          expect(page).to have_content section.questions.first.title
+          # required questions have red asterisks
+          expect(page).to have_content "#{section.questions.first.title} *"
           expect(page).to have_content 'Please complete all the questions'
         end
       end
