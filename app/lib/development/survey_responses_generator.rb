@@ -11,6 +11,7 @@ module Development
       count:,
       owner_email:,
       location:,
+      group: nil,
       survey_response_type:,
       email_prefix: nil,
       dry_run: true
@@ -43,6 +44,9 @@ module Development
       raise "Tell me which LOCATION (this rake task doesn't support accounts with no locations)" if @organisation.locations.any? && location.blank?
       @location = @assessment.locations.find_by_name location
       @dry_run = dry_run == true
+
+      # groups are optional
+      @group = @assessment.departments&.find_by_name group
     end
 
     def call
@@ -73,6 +77,7 @@ module Development
           submission = Submission.create! do |s|
             s.result = survey
             s.location = @location
+            s.department = @group
             s.assessment = @assessment
           end
 
@@ -247,7 +252,7 @@ module Development
 
     # Students don't have emails, so we can identify them with their IDs
     def participant_ref(participant)
-      participant.respond_to? :email ? participant.email : participant.id
+      participant.respond_to?(:email) ? participant.email : participant.id
     end
   end
 end

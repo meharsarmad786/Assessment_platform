@@ -1,4 +1,6 @@
 namespace :setup do
+  # example:
+  # rails setup:complete_representative_survey EMAIL='representative_email' DRY_RUN=false
   desc 'Automatically complete a representative survey.'
   task complete_representative_survey: :environment do
     abort 'Pass EMAIL' unless ENV['EMAIL']
@@ -74,13 +76,19 @@ namespace :setup do
   end
 
   # example:
-  # rails setup:complete_employee_surveys COUNT=20 OWNER_EMAIL=owner@example.com LOCATION=London EMAIL_PREFIX=london
+  #
+  # with groups:
+  # rails setup:complete_employee_surveys COUNT=20 OWNER_EMAIL=owner@example.com LOCATION=London GROUP=Management EMAIL_PREFIX=london-management DRY_RUN=false
+  #
+  # without groups:
+  # rails setup:complete_employee_surveys COUNT=20 OWNER_EMAIL=owner@example.com LOCATION=London EMAIL_PREFIX=london DRY_RUN=false
   desc 'Automatically complete a bunch of staff surveys'
   task complete_employee_surveys: :environment do
     Development::SurveyResponsesGenerator.new(
       count: ENV['COUNT'],
       owner_email: ENV['OWNER_EMAIL'],
       location: ENV['LOCATION'],
+      group: ENV['GROUP'],
       survey_response_type: 'staff',
       email_prefix: ENV['EMAIL_PREFIX'],
       dry_run: ENV['DRY_RUN'] != 'false'
@@ -90,7 +98,7 @@ namespace :setup do
   end
 
   # example:
-  # rails setup:complete_student_surveys COUNT=20 OWNER_EMAIL=owner@example.com LOCATION=London EMAIL_PREFIX=london
+  # rails setup:complete_student_surveys COUNT=20 OWNER_EMAIL=owner@example.com LOCATION=London EMAIL_PREFIX=london DRY_RUN=false
   desc 'Automatically complete a bunch of student surveys'
   task complete_student_surveys: :environment do
     Development::SurveyResponsesGenerator.new(
