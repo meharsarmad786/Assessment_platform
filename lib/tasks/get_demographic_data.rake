@@ -4,13 +4,14 @@ task get_demographic_data: :environment do
   aggregated_answers_scope = ENV.fetch('AGGREGATED_ANSWERS_SCOPE')
 
   org_id = ENV.fetch('ORG_ID')
+  select_assessment = ENV.fetch('SELECT_ASSESSMENT', false) == true
   org = Organisation.find_by!(id: org_id)
 
   # get all available assessments for the organisation
   assessments = org.assessments
 
   # if there are many assessments, select one
-  if assessments.count > 0
+  if select_assessment && assessments.count > 0
     # list the assessment dates and ask for the number they want to process for
     list_assessments(assessments)
     # get their choice
@@ -26,8 +27,8 @@ task get_demographic_data: :environment do
   org_demos = demographics.deep_transform_values { 0 }
   # get the survey for the assessment
   survey = org_assessment.surveys.where(respondent_type: 'employee').first
-  # Get the first question
-  question = survey.questions.first
+  # Get the first required question
+  question = survey.questions.where(required: true).first
   # get the aggregated answers for the assessment
   aggregated_answers = AggregatedAnswer.send(aggregated_answers_scope).where(assessment_id: org_assessment.id)
   # get the aggregated answers for the first question

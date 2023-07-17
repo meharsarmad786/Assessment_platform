@@ -1,7 +1,10 @@
 .bg-white.rounded-lg.shadow-results.mb-2.md:mx-0.md:my-4.relative{ data: { controller: "comments #{question.has_child_question ? 'unfolding-questions' : ''}", unfolding_questions_reverse_score_value: question.reverse_score } }
   .md:flex.md:justify-between.items-center.px-2.md:px-0
     .md:mr-5.lg:mr-24.flex.justify-between.items-start.md:items-center.md:justify-start.pt-3.md:pb-3.md:pl-4
-      %p.font-medium.leading-tight.text-sm.md:text-base.mr-2.md:mr-4= question.title
+      %p.font-medium.leading-tight.text-sm.md:text-base.mr-2.md:mr-4
+        = question.title
+        - if question.required?
+          = render 'student_surveys/required'
       - if question.help.present?
         = render 'components/help_popup', help: question.help, test_id: question.id
 
