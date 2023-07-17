@@ -19,6 +19,7 @@ def reset_organisation_assessment(organisation_name)
   current_assessment = organisation.current_assessment
 
   num_of_respondents = current_assessment.num_of_respondents
+  students_on_role = current_assessment.students_on_role
   current_assessment.destroy
 
   active_employee_survey = ActiveSurvey.find_by!(respondent_type: :employee)
@@ -29,6 +30,7 @@ def reset_organisation_assessment(organisation_name)
     num_of_respondents: num_of_respondents,
     employee_survey: active_employee_survey.survey,
     representative_survey: active_representative_survey.survey,
+    students_on_role: students_on_role,
     student_survey: active_student_survey.survey
   )
 
