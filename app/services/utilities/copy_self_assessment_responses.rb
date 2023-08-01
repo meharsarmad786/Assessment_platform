@@ -11,6 +11,7 @@ module Utilities
         assessment_from.submissions.where(result_type: 'SelfAssessment').each do |submission|
           new_submission = submission.dup
           new_submission.assessment = assessment_to
+          new_submission.result = submission.result.dup
 
           submission.answers.each do |answer|
             new_answer = answer.dup

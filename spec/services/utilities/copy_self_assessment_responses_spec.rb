@@ -49,7 +49,7 @@ RSpec.describe Utilities::CopySelfAssessmentResponses, type: :service do
 
       expect(
         new_submission.result
-      ).not_to be(self_assessment)
+      ).not_to be(submission.result)
 
       expect(
         new_submission.answers
