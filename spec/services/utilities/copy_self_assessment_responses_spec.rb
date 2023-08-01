@@ -8,7 +8,9 @@ RSpec.describe Utilities::CopySelfAssessmentResponses, type: :service do
     let!(:assessment_from) { FactoryBot.create :assessment, organisation: organisation }
     let!(:assessment_to) { FactoryBot.create :assessment, organisation: organisation }
     let!(:submission) { FactoryBot.create :submission, assessment: assessment_from, result: self_assessment }
-    let!(:self_assessment) { FactoryBot.create :self_assessment }
+    let!(:self_assessment) { FactoryBot.create :self_assessment}
+    let!(:question) { FactoryBot.create :question, :progress, section: create(:section) }
+    let!(:answer) { FactoryBot.create :answer, submission: submission, question: question }
 
     before(:each) do
       assessment_to.transition_to! :setting_up
@@ -23,7 +25,8 @@ RSpec.describe Utilities::CopySelfAssessmentResponses, type: :service do
       expect{ subject }.not_to raise_error
     end
 
-    it "transitions assessment to :self_assessment_launched" do
+
+    it "transitions assessment to :self_assessment_closed" do
       expect {
         subject
       }.to change { Assessment.find(assessment_to.id).current_state }.from('self_assessment_launched').to('self_assessment_closed')
@@ -33,6 +36,24 @@ RSpec.describe Utilities::CopySelfAssessmentResponses, type: :service do
       expect {
         subject
       }.to change { Assessment.find(assessment_to.id).submissions.count }.by(1)
+    end
+
+    it "creates new submissions, results, and answers for the new assessment" do
+      subject
+
+      new_submission = assessment_to.reload.submissions.last
+
+      expect(
+        new_submission
+      ).not_to be(submission)
+
+      expect(
+        new_submission.result
+      ).not_to be(self_assessment)
+
+      expect(
+        new_submission.answers
+      ).not_to include(answer)
     end
 
     context "organisations are different" do

@@ -1,7 +1,5 @@
 module Utilities
   class CopySelfAssessmentResponses
-    def initialize; end
-
     def self.call(assessment_from_id, assessment_to_id)
       ActiveRecord::Base.transaction do
         assessment_from = Assessment.find(assessment_from_id)
@@ -13,6 +11,13 @@ module Utilities
         assessment_from.submissions.where(result_type: 'SelfAssessment').each do |submission|
           new_submission = submission.dup
           new_submission.assessment = assessment_to
+
+          submission.answers.each do |answer|
+            new_answer = answer.dup
+            new_answer.submission = new_submission
+            new_answer.save
+          end
+
           new_submission.save
         end
 
