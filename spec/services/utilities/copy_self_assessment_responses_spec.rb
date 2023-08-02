@@ -52,8 +52,16 @@ RSpec.describe Utilities::CopySelfAssessmentResponses, type: :service do
       ).not_to be(submission.result)
 
       expect(
+        new_submission.result
+      ).to be_present
+
+      expect(
         new_submission.answers
       ).not_to include(answer)
+
+      expect(
+        new_submission.answers.count
+      ).to be(submission.answers.count)
     end
 
     context "organisations are different" do
