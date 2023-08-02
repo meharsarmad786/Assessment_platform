@@ -38,7 +38,7 @@ RSpec.describe Utilities::CopySelfAssessmentResponses, type: :service do
       }.to change { Assessment.find(assessment_to.id).submissions.count }.by(1)
     end
 
-    it "creates new submissions, results, and answers for the new assessment" do
+    it "creates new submissions for the new assessment" do
       subject
 
       new_submission = assessment_to.reload.submissions.last
@@ -48,12 +48,40 @@ RSpec.describe Utilities::CopySelfAssessmentResponses, type: :service do
       ).not_to be(submission)
 
       expect(
+        new_submission.answers
+      ).not_to include(answer)
+
+      expect(
+        new_submission.answers.count
+      ).to be(submission.answers.count)
+    end
+
+    it "creates new results on the new submission" do
+      subject
+
+      new_submission = assessment_to.reload.submissions.last
+
+      expect(
         new_submission.result
       ).not_to be(submission.result)
 
       expect(
+        new_submission.result
+      ).to be_present
+    end
+
+    it "creates new answers for the new submission" do
+      subject
+
+      new_submission = assessment_to.reload.submissions.last
+
+      expect(
         new_submission.answers
       ).not_to include(answer)
+
+      expect(
+        new_submission.answers.count
+      ).to be(submission.answers.count)
     end
 
     context "organisations are different" do
