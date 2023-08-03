@@ -16,6 +16,10 @@ module Utilities
           submission.answers.each do |answer|
             new_answer = answer.dup
             new_answer.submission = new_submission
+
+            new_answer_value = new_answer.answer_value.dup
+            new_answer.answer_value = new_answer_value
+
             new_answer.save
           end
 
