@@ -10,7 +10,7 @@ RSpec.describe Utilities::CopySelfAssessmentResponses, type: :service do
     let!(:submission) { FactoryBot.create :submission, assessment: assessment_from, result: self_assessment }
     let!(:self_assessment) { FactoryBot.create :self_assessment}
     let!(:question) { FactoryBot.create :question, :progress, section: create(:section) }
-    let!(:answer) { FactoryBot.create :answer, submission: submission, question: question }
+    let!(:answer) { FactoryBot.create :answer, :likert, submission: submission, question: question }
 
     before(:each) do
       assessment_to.transition_to! :setting_up
@@ -82,6 +82,20 @@ RSpec.describe Utilities::CopySelfAssessmentResponses, type: :service do
       expect(
         new_submission.answers.count
       ).to be(submission.answers.count)
+    end
+
+    it "creates new answer values for the new submission" do
+      subject
+
+      new_submission = assessment_to.reload.submissions.last
+
+      expect(
+        new_submission.answers.map(&:answer_value)
+      ).not_to include(answer.answer_value)
+
+      expect(
+        new_submission.answers.map(&:answer_value).count
+      ).to be(submission.answers.map(&:answer_value).count)
     end
 
     context "organisations are different" do
