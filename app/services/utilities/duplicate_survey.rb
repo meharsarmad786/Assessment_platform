@@ -23,25 +23,7 @@ module Utilities
     private
 
     def self.duplicate!(survey)
-      new_survey = survey.copy!
-
-      survey.sections.each do |original_section|
-        new_section = original_section.copy_to(new_survey)
-        new_section.save
-
-        original_section.questions.each do |original_question|
-          # don't copy child questions twice.
-          next if original_question.parent_question_id.present?
-          # copy questions, any child questions, and recommendations
-          new_question = original_question.deep_clone include: [:child_questions, :new_questions]
-
-          new_question.section = new_section
-          new_question.why_important = original_question.why_important.dup
-
-          new_question.save
-        end
-      end
-
+      new_survey = survey.deep_clone include: [sections: [questions: [:child_questions, :new_questions, :rich_text_why_important]]]
       new_survey.save
       new_survey
     end
