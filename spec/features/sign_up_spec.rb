@@ -87,15 +87,15 @@ RSpec.describe 'Signup', type: :feature, js: true do
         fill_in 'students_on_role', with: 12
         click_link 'Calculate'
         expect(page).to have_content '£450'
-        expect(page).to have_content '£350'
-        expect(page).to have_content '£800'
+        expect(page).to have_content '£12'
+        expect(page).to have_content '£462'
 
         fill_in 'num_of_respondents', with: 120
         fill_in 'students_on_role', with: 120
         click_link 'Calculate'
         expect(page).to have_content '£450'
-        expect(page).to have_content '£350'
-        expect(page).to have_content '£800'
+        expect(page).to have_content '£120'
+        expect(page).to have_content '£570'
       end
 
       it 'works for a non-maintained/international school' do
@@ -104,15 +104,15 @@ RSpec.describe 'Signup', type: :feature, js: true do
         fill_in 'students_on_role', with: 12
         click_link 'Calculate'
         expect(page).to have_content '£900'
-        expect(page).to have_content '£700'
-        expect(page).to have_content '£1600'
+        expect(page).to have_content '£24'
+        expect(page).to have_content '£924'
 
         fill_in 'num_of_respondents', with: 120
         fill_in 'students_on_role', with: 120
         click_link 'Calculate'
         expect(page).to have_content '£900'
-        expect(page).to have_content '£700'
-        expect(page).to have_content '£1600'
+        expect(page).to have_content '£240'
+        expect(page).to have_content '£1140'
       end
 
       it 'works for a multi academy trust/ LAs' do
@@ -122,16 +122,16 @@ RSpec.describe 'Signup', type: :feature, js: true do
         fill_in 'students_on_role', with: 12
         click_link 'Calculate'
         expect(page).to have_content '£900'
-        expect(page).to have_content '£700'
-        expect(page).to have_content '£1600'
+        expect(page).to have_content '£12'
+        expect(page).to have_content '£912'
 
         fill_in 'Number of settings', with: 3
         fill_in 'num_of_respondents', with: 120
-        fill_in 'students_on_role', with: 12
+        fill_in 'students_on_role', with: 120
         click_link 'Calculate'
         expect(page).to have_content '£1350'
-        expect(page).to have_content '£1050'
-        expect(page).to have_content '£2400'
+        expect(page).to have_content '£120'
+        expect(page).to have_content '£1470'
       end
 
       it "doesn't let me use a weak password" do
@@ -188,11 +188,13 @@ RSpec.describe 'Signup', type: :feature, js: true do
     context 'with Staff & Student Surveys selected' do
       let!(:number_of_trusts) { 2 }
       let(:student_surveys_selected) { true }
+      let!(:number_of_students) { 120 }
+
       let!(:expected_price) do
         format(
           '%.2f',
           PriceCalculator
-            .total_cost(number_of_trusts, 'multi_academy_trust', student_surveys_selected)
+            .total_cost(number_of_trusts, 'multi_academy_trust', student_surveys_selected, number_of_students)
             .fdiv(100)
         )
       end
@@ -204,7 +206,7 @@ RSpec.describe 'Signup', type: :feature, js: true do
         choose('Staff & Students')
         fill_in 'num_of_schools', with: number_of_trusts
         fill_in 'num_of_respondents', with: 2
-        fill_in 'students_on_role', with: 12
+        fill_in 'students_on_role', with: number_of_students
 
         click_link 'Calculate'
         click_button 'Continue'
@@ -235,12 +237,14 @@ RSpec.describe 'Signup', type: :feature, js: true do
     # And test it for another organisation type
     context 'with Staff & Student Surveys selected' do
       let!(:number_of_trusts) { 2 }
+      let!(:number_of_students) { 120 }
       let(:student_surveys_selected) { true }
+
       let!(:expected_price) do
         format(
           '%.2f',
           PriceCalculator
-            .total_cost(number_of_trusts, 'non_maintained_school', student_surveys_selected)
+            .total_cost(number_of_trusts, 'non_maintained_school', student_surveys_selected, number_of_students)
             .fdiv(100)
         )
       end
@@ -252,7 +256,7 @@ RSpec.describe 'Signup', type: :feature, js: true do
         choose('Staff & Students')
         fill_in 'num_of_schools', with: number_of_trusts
         fill_in 'num_of_respondents', with: 25
-        fill_in 'students_on_role', with: 25
+        fill_in 'students_on_role', with: number_of_students
         click_link 'Calculate'
         click_button 'Continue'
         expect(page).to have_content 'Great!'

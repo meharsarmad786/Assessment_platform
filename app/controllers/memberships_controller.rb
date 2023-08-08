@@ -90,7 +90,6 @@ class MembershipsController < ApplicationController
       representative_survey: active_representative_survey.survey,
       student_survey: active_student_survey.survey,
       num_of_schools: num_of_schools
-
     }
 
     # If owner selected student surveys as an option
@@ -135,9 +134,10 @@ class MembershipsController < ApplicationController
 
   def calculate_staff_and_student_survey_cost
     number_of_trusts = params[:num_of_schools].to_i
+    number_of_students = params[:students_on_role].to_i
     school_type = params[:school_type]
     staff_cost = PriceCalculator.staff_survey_cost(number_of_trusts, school_type)
-    student_cost = PriceCalculator.student_survey_cost(number_of_trusts, school_type)
+    student_cost = PriceCalculator.student_survey_cost(school_type, number_of_students)
     render json: {
       staffCost: staff_cost,
       studentCost: student_cost
