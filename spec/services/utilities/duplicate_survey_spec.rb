@@ -1,12 +1,9 @@
 require 'rails_helper'
 
 RSpec.describe Utilities::DuplicateSurvey, type: :service do
-  let(:why_important) { FFaker::Lorem.phrase }
   let!(:survey) { create(:survey) }
   let!(:section) { create(:section, survey: survey) }
-  let!(:question) { create(:question, :likert, :with_answers, section: section, why_important: why_important, old_question: old_question) }
-  let!(:old_question) { create(:question, :likert, :with_answers) }
-  let!(:recommendation) { create(:recommendation, question: question) }
+  let!(:question) { create(:question, :likert, :with_answers, section: section, why_important: FFaker::Lorem.phrase) }
 
   subject {
     Utilities::DuplicateSurvey.call(survey.id)
@@ -30,27 +27,15 @@ RSpec.describe Utilities::DuplicateSurvey, type: :service do
     }.to change(Question, :count)
   end
 
-  it 'has a why_important field on it' do
-    expect(
-      subject.questions.first.why_important
-    ).to be_present
-  end
-
-  it 'has a why_important field on it' do
-    expect(
-      subject.questions.first.why_important
-    ).to be_present
-  end
-
-  it 'clones recomendations of question' do
+  it 'clones why_important field of question' do
     expect {
       subject
-    }.to change(Recommendation, :count).by(1)
+    }.to change(ActionText::RichText, :count).by(1)
   end
 
   it 'has a why_important field on it' do
     expect(
-      subject.questions.first.recommendations
+      subject.questions.first.why_important
     ).to be_present
   end
 end

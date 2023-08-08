@@ -5,7 +5,8 @@ module Utilities
         # NOTE: this task will abort here with a clear error message if Survey is not found.
         original_survey = Survey.find(survey_id)
 
-        new_survey = duplicate!(original_survey)
+        new_survey = original_survey.deep_clone include: [sections: [questions: [:child_questions, :new_questions, :rich_text_why_important]]]
+        new_survey.save
 
         #---------------------------------------
         puts 'New survey ready for editing:'
@@ -16,25 +17,6 @@ module Utilities
 
         new_survey
       end
-    end
-
-    def self.duplicate!(survey)
-      new_survey = survey.copy!
-
-      survey.sections.each do |original_section|
-        new_section = original_section.copy_to(new_survey)
-        new_section.save
-
-        original_section.questions.each do |original_question|
-          # don't copy child questions twice.
-          next if original_question.parent_question_id.present?
-          # copy questions, any child questions, and recommendations
-          original_question.deep_copy_to!(new_section)
-        end
-      end
-
-      new_survey.save
-      new_survey
     end
   end
 end
