@@ -15,7 +15,7 @@ module Utilities
         #---------------------------------------
         abort 'Not committing without DRY_RUN=false' unless dry_run == false
 
-        return new_survey
+        new_survey
       end
     end
   end
