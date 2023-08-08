@@ -108,6 +108,8 @@ GEM
     crass (1.0.6)
     dalli (3.2.3)
     debug_inspector (1.1.0)
+    deep_cloneable (3.2.0)
+      activerecord (>= 3.1.0, < 8)
     devise (4.8.1)
       bcrypt (~> 3.0)
       orm_adapter (~> 0.1)
@@ -462,6 +464,7 @@ DEPENDENCIES
   capybara-screenshot
   codecov
   dalli
+  deep_cloneable (~> 3.2.0)
   devise
   devise_invitable (~> 2.0.0)
   devise_zxcvbn
