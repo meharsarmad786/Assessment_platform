@@ -62,7 +62,6 @@ export default class extends Controller {
     this.hideAllErrors();
     this.resetAllNumbers();
     this.disableSubmitButton();
-    this.hidePerSetting();
   };
 
   onClickNonMaintainedSchool(event) {
@@ -71,7 +70,6 @@ export default class extends Controller {
     this.hideAllErrors();
     this.resetAllNumbers();
     this.disableSubmitButton();
-    this.hidePricePerSetting();
   };
 
   onClickMultiAcademyTrust(event) {
@@ -80,7 +78,6 @@ export default class extends Controller {
     this.hideAllErrors();
     this.resetAllNumbers();
     this.disableSubmitButton();
-    this.showPricePerSetting();
   };
 
   // Non Maintained / International Schools pay double the price per subscription than the
@@ -365,13 +362,5 @@ export default class extends Controller {
 
     // For total cost
     this.totalCostTarget.innerHTML = '';
-  }
-
-  showPricePerSetting() {
-    this.multiAcademyTrustPerSettingTarget.classList.remove('hidden')
-  }
-
-  hidePricePerSetting() {
-    this.multiAcademyTrustPerSettingTarget.classList.add('hidden')
   }
 }
