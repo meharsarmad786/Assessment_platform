@@ -63,10 +63,11 @@
       -# Staff
       .text-center.md:text-right{ data: { target: 'membership-school-cost.labelContainerStaff'} }
         .font-semibold Number of Staff
-        .text-sm Flat rate fee of
-        %span{ class: 'text-sm', data: { target: 'membership-school-cost.maintainedSchoolCost' } } £450
-        %span{ class: 'text-sm hidden', data: { target: 'membership-school-cost.nonMaintainedSchoolCost' } } £900
-        %span.text-sm per setting
+        .text-sm
+          Flat rate fee of
+          %span{ class: 'text-sm', data: { target: 'membership-school-cost.maintainedSchoolCost' } } £450
+          %span{ class: 'text-sm hidden', data: { target: 'membership-school-cost.nonMaintainedSchoolCost' } } £900
+        %span{class: 'text-sm hidden', data: { target: 'membership-school-cost.multiAcademyTrustCost'}} £450 per setting
 
       -# Students
       .text-center.md:text-right{ data: { target: 'membership-school-cost.labelContainerStudents'} }
