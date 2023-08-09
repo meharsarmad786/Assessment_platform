@@ -112,14 +112,17 @@ class MembershipsController < ApplicationController
       )
     end
 
-    @assessment = @organisation.assessments.create!(assessment_params)
     new_membership_date = @organisation.membership_active_until < Date.today ? 1.year.from_now : (@organisation.membership_active_until + 1.year)
+    new_student_surveys_enabled_date = wants_student_surveys ? Time.now : nil
 
-    organisation_update_params = { membership_active_until: new_membership_date }
+    organisation_update_params = {
+      membership_active_until: new_membership_date,
+      student_surveys_enabled_at: new_student_surveys_enabled_date
+    }
 
-    # Activate new membership and enable student surveys if selected
-    organisation_update_params.merge!(student_surveys_enabled_at: Time.now) if wants_student_surveys
     @organisation.update!(organisation_update_params)
+
+    @assessment = @organisation.assessments.create!(assessment_params)
 
     redirect_to new_payment_path
   end
