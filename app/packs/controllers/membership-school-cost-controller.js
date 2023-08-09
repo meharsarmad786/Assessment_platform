@@ -26,6 +26,7 @@ export default class extends Controller {
     'labelContainerStudents',
     'maintainedSchoolCost',
     'nonMaintainedSchoolCost',
+    'multiAcademyTrustCost',
     'maintainedStudentSurveyCost',
     'nonMaintainedStudentSurveyCost',
 
@@ -57,41 +58,53 @@ export default class extends Controller {
 
   onClickStateSchool(event) {
     event.preventDefault();
-    this.toggleNonMaintainedSchoolPrice(false);
+    this.toggleSchoolPrice('maintained-school');
     this.hideAllErrors();
     this.resetAllNumbers();
     this.disableSubmitButton();
+    this.hidePerSetting();
   };
 
   onClickNonMaintainedSchool(event) {
     event.preventDefault();
-    this.toggleNonMaintainedSchoolPrice(true);
+    this.toggleSchoolPrice('non-maintained-school');
     this.hideAllErrors();
     this.resetAllNumbers();
     this.disableSubmitButton();
+    this.hidePricePerSetting();
   };
 
   onClickMultiAcademyTrust(event) {
     event.preventDefault();
-    this.toggleNonMaintainedSchoolPrice(false);
+    this.toggleSchoolPrice('multi-academy-trust');
     this.hideAllErrors();
     this.resetAllNumbers();
     this.disableSubmitButton();
+    this.showPricePerSetting();
   };
 
   // Non Maintained / International Schools pay double the price per subscription than the
   // Maintained schools / each MAT setting
   // This function is to toggle the price in the "Labels for Enrolments"
-  toggleNonMaintainedSchoolPrice(nonMaintainedSchool) {
-    if (nonMaintainedSchool) {
+  toggleSchoolPrice(schoolType) {
+    if (schoolType == 'non-maintained-school') {
       this.nonMaintainedSchoolCostTarget.classList.remove('hidden');
       this.maintainedSchoolCostTarget.classList.add('hidden');
+      this.multiAcademyTrustCostTarget.classList.add('hidden');
 
       this.nonMaintainedStudentSurveyCostTarget.classList.remove('hidden');
       this.maintainedStudentSurveyCostTarget.classList.add('hidden');
-    } else {
+    } else if ( schoolType == 'maintained-school' )  {
       this.nonMaintainedSchoolCostTarget.classList.add('hidden');
       this.maintainedSchoolCostTarget.classList.remove('hidden');
+      this.multiAcademyTrustCostTarget.classList.add('hidden');
+
+      this.nonMaintainedStudentSurveyCostTarget.classList.add('hidden');
+      this.maintainedStudentSurveyCostTarget.classList.remove('hidden');
+    } else {
+      this.nonMaintainedSchoolCostTarget.classList.add('hidden');
+      this.maintainedSchoolCostTarget.classList.add('hidden');
+      this.multiAcademyTrustCostTarget.classList.remove('hidden');
 
       this.nonMaintainedStudentSurveyCostTarget.classList.add('hidden');
       this.maintainedStudentSurveyCostTarget.classList.remove('hidden');
@@ -352,5 +365,13 @@ export default class extends Controller {
 
     // For total cost
     this.totalCostTarget.innerHTML = '';
+  }
+
+  showPricePerSetting() {
+    this.multiAcademyTrustPerSettingTarget.classList.remove('hidden')
+  }
+
+  hidePricePerSetting() {
+    this.multiAcademyTrustPerSettingTarget.classList.add('hidden')
   }
 }
