@@ -89,11 +89,13 @@ RSpec.describe 'Viewing staff results', type: :feature, js: true do
     likert_answer_2.submission.result.update!(demographic_data_2)
     tick_answer_2.submission.result.update!(demographic_data_2)
 
-    sign_in_and_otp user
-    visit '/'
-    close_assessment!
-    sign_out user
-    visit '/'
+    using_session 'organization admin' do
+      sign_in_and_otp user
+      visit '/'
+      close_assessment!
+      sign_out user
+      visit '/'
+    end
   end
 
   context 'Mixpanel tracks ' do
