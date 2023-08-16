@@ -7,7 +7,7 @@ class DownloadsController < ApplicationController
   def official_member
     check_assessment and return
     MixpanelTracker.track_download_mark(current_user, 'Member', request.remote_ip) unless current_admin
-    download 'official_member.zip'
+    download 'official-member.png'
   end
 
   def bronze
