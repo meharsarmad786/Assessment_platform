@@ -417,7 +417,7 @@ GEM
     statesman (9.0.0)
     stimulus-rails (0.2.3)
       rails (>= 6.0.0)
-    stripe (7.1.0)
+    stripe (9.2.0)
     temple (0.9.1)
     thor (1.2.1)
     tilt (2.0.11)
