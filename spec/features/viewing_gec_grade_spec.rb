@@ -35,7 +35,7 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
 
       it 'the dashboard shows the Membership widget' do
         expect(page).to_not have_content('Your GEC Badge will appear here')
-        expect(page).to have_content("You can now display your GEC Membership Badge for #{Date.today.year}")
+        expect(page).to have_content('You can now display your GEC Membership Badge')
       end
 
       it 'the user can visit the Mark information page and download assets' do
@@ -76,7 +76,7 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
 
       it 'the dashboard shows the Membership widget' do
         expect(page).to_not have_content('Your GEC Badge will appear here')
-        expect(page).to have_content("You can now display your GEC Membership Badge for #{Date.today.year}")
+        expect(page).to have_content('You can now display your GEC Membership Badge')
       end
 
       it 'the user can visit the Mark information page and download assets' do
@@ -118,7 +118,7 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
         end
 
         it 'the dashboard shows the GEC GOLD widget' do
-          expect(page).to_not have_content("You can now display your GEC Membership Badge for #{Date.today.year}")
+          expect(page).to_not have_content('You can now display your GEC Membership Badge')
           expect(page).to have_content("You have been awarded GOLD for #{Date.today.year}")
         end
 
@@ -176,7 +176,7 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
         end
 
         it 'the dashboard shows the GEC SILVER widget' do
-          expect(page).to_not have_content("You can now display your GEC Membership Badge for #{Date.today.year}")
+          expect(page).to_not have_content('You can now display your GEC Membership Badge')
           expect(page).to have_content("You have been awarded SILVER for #{Date.today.year}")
         end
 
@@ -232,7 +232,7 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
         end
 
         it 'the dashboard shows the GEC BRONZE widget' do
-          expect(page).to_not have_content("You can now display your GEC Membership Badge for #{Date.today.year}")
+          expect(page).to_not have_content('You can now display your GEC Membership Badge')
           expect(page).to have_content("You have been awarded BRONZE for #{Date.today.year}")
         end
 
@@ -285,7 +285,7 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
         end
 
         it 'the dashboard shows the Membership widget' do
-          expect(page).to have_content("You can now display your GEC Membership Badge for #{Date.today.year}")
+          expect(page).to have_content('You can now display your GEC Membership Badge')
         end
 
         it 'the user can visit the Mark information page and download assets' do
@@ -344,7 +344,7 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
             click_link 'Your Badge explained'
             expect(page).to have_content mark_license_copy
             expect(page).to_not have_link 'Download Assets', href: official_member_assessment_path(old_assessment)
-            expect(page).to_not have_content("You can now display your GEC Membership Badge for #{Date.today.year}")
+            expect(page).to_not have_content('You can now display your GEC Membership Badge')
             expect(page).to_not have_content("You have been awarded GOLD for #{Date.today.year}")
           end
 
