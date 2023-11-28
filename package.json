@@ -56,5 +56,8 @@
   },
   "browserslist": [
     "defaults"
-  ]
+  ],
+  "engines": {
+    "node": "16.18.1"
+  }
 }
