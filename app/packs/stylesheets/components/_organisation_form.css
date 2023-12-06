@@ -1,5 +1,5 @@
 .organisation-form {
-  @apply rounded-sm bg-purple-dark shadow-emboss;
+  @apply rounded-sm bg-khaki-dark shadow-emboss;
 
   .header-container {
     @apply px-2 md:px-5 lg:px-10 pt-4 lg:pt-6;
@@ -14,7 +14,7 @@
   }
 
   .asterisk {
-    @apply text-purple-dark font-bold text-lg;
+    @apply text-khaki-dark font-bold text-lg;
   }
 
   .confirm-button {

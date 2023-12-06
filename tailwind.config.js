@@ -84,9 +84,7 @@ module.exports = {
           'highlighted-copy': '#002BFB'
         },
         purple: {
-          'light': '#9f74d9',
-          'dark': '#9063cd',
-          'darker': '#674792'
+          'light': '#9f74d9'
         },
         khaki: {
           'dark': '#485B3F',

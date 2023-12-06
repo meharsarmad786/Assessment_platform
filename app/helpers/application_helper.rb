@@ -10,7 +10,7 @@ module ApplicationHelper
       { background: 'white', icon: 'black' },
       { background: 'pink', icon: 'red' },
       { background: 'yellow-dark', icon: 'green' },
-      { background: 'blue-light-pastel', icon: 'purple-dark' },
+      { background: 'blue-light-pastel', icon: 'khaki-dark' },
       { background: 'orange-dark', icon: 'pink' },
       { background: 'green', icon: 'blue-light-pastel' },
       { background: 'red', icon: 'pink' },
@@ -23,7 +23,7 @@ module ApplicationHelper
       { background: 'white', icon: 'black' },
       { background: 'pink', icon: 'red' },
       { background: 'yellow-dark', icon: 'green' },
-      { background: 'blue-light-pastel', icon: 'purple-dark' },
+      { background: 'blue-light-pastel', icon: 'khaki-dark' },
       { background: 'orange-dark', icon: 'pink' },
       { background: 'green', icon: 'blue-light-pastel' },
     ]
@@ -32,7 +32,7 @@ module ApplicationHelper
   DATO_COLOUR_MAP = {
     'dark blue' => { text: 'text-blue-dark-sky', background: 'bg-blue-dark-sky' },
     'light blue' => { text: 'text-blue-light-pastel', background: 'bg-blue-light-pastel' },
-    'purple' => { text: 'text-purple-dark', background: 'bg-purple-dark' },
+    'purple' => { text: 'text-khaki-dark', background: 'bg-khaki-dark' },
     'yellow' => { text: 'text-yellow-dark', background: 'bg-yellow-dark' },
     'orange' => { text: 'text-orange-dark', background: 'bg-orange-dark' },
     'red' => { text: 'text-red', background: 'bg-red' },
