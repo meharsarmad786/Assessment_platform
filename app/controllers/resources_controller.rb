@@ -16,7 +16,12 @@ class ResourcesController < ApplicationController
 
   def show
     @only_show_top_nav = true
-    @resource = Resource.fetch_by_id params[:id]
+    @resource = begin
+      Resource.fetch_by_id params[:id]
+    rescue Graphlient::Errors::GraphQLError => error
+      Rollbar.error(error)
+      nil
+    end
     user = current_employee.present? ? current_employee : current_user
 
     unless @resource
