@@ -38,7 +38,6 @@ module.exports = {
           'main': '#cecece',
           'main-bg': '#F9FAFB',
           'medium-bg': '#e1e5e6',
-          'nav': '#efefef',
           'signup-steps-bg': '#c8d0d5',
           'signup-steps-text': '#9caab2',
           'text': '#727070',
@@ -78,13 +77,9 @@ module.exports = {
           'light-sky': '#38b0ee',
           'dark-sky': '#002BFB',
           'light-pastel': '#00CFFF',
-          'dark-pastel': '#8bcddc',
           'score': '#00CFFF',
           'highlight': '#e5f0ff',
           'highlighted-copy': '#002BFB'
-        },
-        purple: {
-          'light': '#9f74d9'
         },
         khaki: {
           'dark': '#485B3F',
