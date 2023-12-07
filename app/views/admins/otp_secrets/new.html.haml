@@ -2,7 +2,7 @@
   %h1.title.large Set up an OTP for your Admin account
   %p
     You’ll need a two-factor authenticator app on your phone. If you don’t have one, or you aren’t sure, we recommend Microsoft Authenticator. You can download it free on the Apple App Store for iPhone, or Google Play Store for Android. Please grab your phone, search the store, and install it now.
-    = link_to 'Learn more', 'https://thegec.org/setting-up-2-factor-authentication', class: 'whitespace-nowrap font-medium text-purple-dark hover:underline'
+    = link_to 'Learn more', 'https://thegec.org/setting-up-2-factor-authentication', class: 'whitespace-nowrap font-medium text-khaki-dark hover:underline'
 
   = form_with url: admins_otp_secrets_path, data: { turbo: false }, html: { autocomplete: 'off' } do |f|
     = hidden_field_tag :otp_secret, @otp_secret

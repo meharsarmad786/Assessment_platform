@@ -31,10 +31,10 @@
         .flex.items-center
           .mr-4
             I agree to the Global Equality Collective
-            = link_to 'Terms of use', 'https://www.thegec.education/terms', target: "_blank", class: 'text-purple-dark hover:underline hover:text-purple-darker'
+            = link_to 'Terms of use', 'https://www.thegec.education/terms', target: "_blank", class: 'text-khaki-dark hover:underline hover:text-khaki-darker'
             and
             = succeed "." do
-              = link_to 'Privacy Policy', 'https://www.thegec.education/privacy-policy', target: "_blank", class: 'text-purple-dark hover:underline hover:text-purple-darker'
+              = link_to 'Privacy Policy', 'https://www.thegec.education/privacy-policy', target: "_blank", class: 'text-khaki-dark hover:underline hover:text-khaki-darker'
           = label_tag :terms_and_privacy do
             .swanky-switch
               = check_box_tag :terms_and_privacy, nil, false, class: 'opacity-0 absolute', required: true

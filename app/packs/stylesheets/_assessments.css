@@ -4,7 +4,7 @@
 .grey-radio-button {
   input[type="radio"]:checked, input[type='checkbox']:checked {
     + label, + .radio-checked-purple {
-      @apply bg-purple-dark shadow-inner-radio;
+      @apply bg-khaki-dark shadow-inner-radio;
     }
   }
 
@@ -16,7 +16,7 @@
 
   input[type="radio"]:checked:focus, input[type="checkbox"]:checked:focus {
     + label, + .radio-checked-purple {
-      @apply bg-purple-darker;
+      @apply bg-khaki-darker;
     }
   }
 
@@ -38,7 +38,7 @@
 
   input[type="checkbox"], input[type="radio"] {
     &:checked + .switch {
-      @apply bg-purple-dark;
+      @apply bg-khaki-dark;
 
       div {
         /* Magic number! Using 'left' positioning here rather than flex so that we
@@ -52,7 +52,7 @@
     }
 
     &:checked:focus + .switch {
-      @apply bg-purple-darker;
+      @apply bg-khaki-darker;
     }
   }
 }
@@ -75,13 +75,13 @@
   }
 
   label:focus-within, label:hover {
-    @apply bg-purple-darker;
+    @apply bg-khaki-darker;
   }
 }
 
 .about-the-organisation {
   input, select, textarea {
-    @apply text-purple-dark font-semibold;
+    @apply text-khaki-dark font-semibold;
   }
 }
 
@@ -113,11 +113,11 @@
     @apply hidden;
   }
   .active {
-    @apply bg-purple-dark text-white leading-none;
+    @apply bg-khaki-dark text-white leading-none;
     .group-inner {
       @apply hidden;
       .option:hover {
-        @apply bg-white text-purple-dark font-medium;
+        @apply bg-white text-khaki-dark font-medium;
       }
     }
     .selection {
@@ -132,7 +132,7 @@
   }
 
   input[type="radio"]:focus + p {
-    @apply text-purple-dark;
+    @apply text-khaki-dark;
   }
 }
 
