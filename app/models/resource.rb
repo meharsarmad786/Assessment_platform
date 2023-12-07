@@ -87,7 +87,7 @@ class Resource
   def self.fetch_by_id(id)
     data = query <<~GRAPHQL
       {
-        resource: resource(filter: { id: { eq: #{id}}}) #{content_query_snippet}
+        resource: resource(filter: { id: { eq: "#{id}"}}) #{content_query_snippet}
       }
     GRAPHQL
 
@@ -97,7 +97,7 @@ class Resource
   def self.category(id)
     data = query <<~GRAPHQL
       {
-        category(filter: {id: {eq: #{id}}}) {
+        category(filter: {id: {eq: "#{id}"}}) {
           name
           id
         }
