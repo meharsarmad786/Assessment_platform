@@ -18,16 +18,16 @@ class ColourBar::Bar
       text: 'text-grey'
     },
     'green' => {
-      bg: 'bg-green',
-      text: 'text-green'
+      bg: 'bg-green-score',
+      text: 'text-green-score'
     },
     'amber' => {
-      bg: 'bg-orange-dark',
-      text: 'text-orange-dark'
+      bg: 'bg-orange-score',
+      text: 'text-orange-score'
     },
     'red' => {
-      bg: 'bg-red',
-      text: 'text-red'
+      bg: 'bg-red-score',
+      text: 'text-red-score'
     }
   }
 

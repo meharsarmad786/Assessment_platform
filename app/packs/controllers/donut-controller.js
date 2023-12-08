@@ -21,10 +21,14 @@ export default class extends Controller {
     const totalComplete = this.categoriesValue.reduce((acc, c) => acc + c.completed_count, 0);
 
     // these are the colours used for the arc segments
-    const collaboration_blue = "#AFDAE6";
-    const communication_pink = "#F1C9DC";
-    const education_green = "#C8DCD0";
-    const practice_and_policy_yellow = "#F9DD4B";
+    // Same as Tailwind light-score
+    const collaboration_blue = "#00CFFF";
+    // Same as Tailwind pink (DEFAULT)
+    const communication_pink = "#FB1ADE";
+    // Same as Tailwind green (DEFAULT)
+    const education_green = "#73FA9C";
+    // Same as Tailwind yellow (DEFAULT)
+    const practice_and_policy_yellow = "#F9EB00";
 
     // Set up the area. Use preserveAspectRatio to make it responsive.
     const svg = d3.select(this.chartTarget)
