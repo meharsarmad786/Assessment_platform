@@ -30,16 +30,28 @@ module ApplicationHelper
   end
 
   DATO_COLOUR_MAP = {
+    # Unchanged colours
+    'white' => { text: 'text-white', background: 'bg-white' },
+    'pink' => { text: 'text-pink', background: 'bg-pink' },
+    'black' => { text: 'text-black', background: 'bg-black' },
+
+    # TODO: Old colours to be removed
     'dark blue' => { text: 'text-blue-dark-sky', background: 'bg-blue-dark-sky' },
     'light blue' => { text: 'text-blue-light-pastel', background: 'bg-blue-light-pastel' },
     'purple' => { text: 'text-khaki-dark', background: 'bg-khaki-dark' },
     'yellow' => { text: 'text-yellow-dark', background: 'bg-yellow-dark' },
     'orange' => { text: 'text-orange-dark', background: 'bg-orange-dark' },
     'red' => { text: 'text-red', background: 'bg-red' },
-    'white' => { text: 'text-white', background: 'bg-white' },
-    'pink' => { text: 'text-pink', background: 'bg-pink' },
-    'black' => { text: 'text-black', background: 'bg-black' },
-    'green' => { text: 'text-green', background: 'bg-green' }
+    'green' => { text: 'text-green', background: 'bg-green' },
+
+    # New colours
+    'klein' => { text: 'text-blue-dark-sky', background: 'bg-blue-dark-sky' },
+    'sky' => { text: 'text-blue-light-pastel', background: 'bg-blue-light-pastel' },
+    'khaki' => { text: 'text-khaki-dark', background: 'bg-khaki-dark' },
+    'sun' => { text: 'text-yellow-dark', background: 'bg-yellow-dark' },
+    'coral' => { text: 'text-orange-dark', background: 'bg-orange-dark' },
+    'scarlet' => { text: 'text-red', background: 'bg-red' },
+    'mint' => { text: 'text-green', background: 'bg-green' }
   }
 
   # Takes a colour from a Dato resource and returns the matching Tailwind theme
