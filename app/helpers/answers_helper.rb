@@ -13,11 +13,11 @@ module AnswersHelper
   def colour_for_tick_bar(percentage)
     case percentage
     when 0..33
-      'bg-gradient-light-purple text-black'
+      'bg-gradient-light-khaki text-black'
     when 33..66
-      'bg-gradient-mid-purple text-black'
+      'bg-gradient-mid-khaki text-black'
     when 66..100
-      'bg-gradient-purple text-white'
+      'bg-gradient-khaki text-white'
     end
   end
 end
