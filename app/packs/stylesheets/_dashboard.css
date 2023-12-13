@@ -9,7 +9,7 @@
   }
 
   &.yellow {
-    background-image: linear-gradient(theme('colors.yellow.light'), theme('colors.yellow.dark'));
+    background-image: linear-gradient(#ffaf7f, #FF8C48);
   }
 
   &.blue {
