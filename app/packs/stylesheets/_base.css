@@ -103,7 +103,7 @@
 }
 
 .bg-gradient-orange-dark {
-  background-image: linear-gradient(#fba54b, #ff8301);
+  background-image: linear-gradient(#ffaf7f, #FF8C48);
 }
 
 .bg-gradient-red {
@@ -111,19 +111,19 @@
 }
 
 .bg-gradient-blue {
-  background-image: linear-gradient(#a2dbe8, #50c2dc);
+  background-image: linear-gradient(#80e7ff, #00cfff);
 }
 
 .bg-gradient-purple {
-  background-image: linear-gradient(#9f74d9, #674792);
+  background-image: linear-gradient(#6D7C65, #32402C);
 }
 
 .bg-gradient-mid-purple {
-  background-image: linear-gradient(#C8AFE9, #9475BD);
+  background-image: linear-gradient(#919D8C, #5A6B52);
 }
 
 .bg-gradient-light-purple {
-  background-image: linear-gradient(#E9DEF7, #B59FD1);
+  background-image: linear-gradient(#DADED9, #7F8C79);
 }
 
 .bg-gradient-grey {
