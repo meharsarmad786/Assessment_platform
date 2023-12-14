@@ -41,7 +41,7 @@ RSpec.describe 'Signup', type: :feature, js: true do
       end
 
       it 'works for a non-maintained/international school' do
-        choose('A Non-Maintained/ International School')
+        choose('Individual non-maintained/ international school')
         fill_in 'num_of_respondents', with: 12
         click_link 'Calculate'
         expect(page).to have_content '£900'
@@ -51,7 +51,7 @@ RSpec.describe 'Signup', type: :feature, js: true do
       end
 
       it 'works for a multi academy trust/ LAs' do
-        choose('Multi-academy trust (MAT)/ LAs')
+        choose('School cluster/ Multi-Academy Trust/ LA/ region/ group')
         fill_in 'Number of settings', with: 2
         fill_in 'num_of_respondents', with: 12
         click_link 'Calculate'
@@ -99,7 +99,7 @@ RSpec.describe 'Signup', type: :feature, js: true do
       end
 
       it 'works for a non-maintained/international school' do
-        choose('A Non-Maintained/ International School')
+        choose('Individual non-maintained/ international school')
         fill_in 'num_of_respondents', with: 12
         fill_in 'students_on_role', with: 12
         click_link 'Calculate'
@@ -116,7 +116,7 @@ RSpec.describe 'Signup', type: :feature, js: true do
       end
 
       it 'works for a multi academy trust/ LAs' do
-        choose('Multi-academy trust (MAT)/ LAs')
+        choose('School cluster/ Multi-Academy Trust/ LA/ region/ group')
         fill_in 'Number of settings', with: 2
         fill_in 'num_of_respondents', with: 12
         fill_in 'students_on_role', with: 12
@@ -202,7 +202,7 @@ RSpec.describe 'Signup', type: :feature, js: true do
       it 'payment journey is smooth' do
         visit '/'
         click_link 'Start Membership'
-        choose('Multi-academy trust (MAT)/ LAs')
+        choose('School cluster/ Multi-Academy Trust/ LA/ region/ group')
         choose('Staff & Students')
         fill_in 'num_of_schools', with: number_of_trusts
         fill_in 'num_of_respondents', with: 2
@@ -252,7 +252,7 @@ RSpec.describe 'Signup', type: :feature, js: true do
       it 'payment journey is smooth' do
         visit '/'
         click_link 'Start Membership'
-        choose('A Non-Maintained/ International School')
+        choose('Individual non-maintained/ international school')
         choose('Staff & Students')
         fill_in 'num_of_schools', with: number_of_trusts
         fill_in 'num_of_respondents', with: 25

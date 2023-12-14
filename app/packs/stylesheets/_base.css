@@ -32,6 +32,9 @@
   .rainbow-layout & {
     @apply bg-black text-white shadow-emboss-dark-bg;
   }
+  &.blue-klein {
+    @apply bg-blue-klein text-white;
+  }
 }
 
 /* QR code */
