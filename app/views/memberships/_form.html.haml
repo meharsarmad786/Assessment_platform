@@ -6,15 +6,15 @@
     .radio.col-span-2.mb-2
       %label
         %input{ name: "school_type", type: "radio", value: "state_school", checked: (school_type == nil || school_type == 'state_school'), data: { target: 'membership-school-cost.stateSchool', action: 'membership-school-cost#onClickStateSchool' } }
-        A State/ Maintained School
+        Individual state/ maintained school
     .radio.col-span-2.mb-2
       %label
         %input{name: "school_type", type: "radio", value: "non_maintained_school", data: {target: 'membership-school-cost.nonMaintainedSchool', action: 'membership-school-cost#onClickNonMaintainedSchool'}, checked: school_type == 'non_maintained_school'}
-        A Non-Maintained/ International School
+        Individual non-maintained/ international school
     .radio.mb-2
       %label
         %input{name: "school_type", type: "radio", value: "multi_academy_trust", data: {target: 'membership-school-cost.multiAcademyTrust', action: 'membership-school-cost#onClickMultiAcademyTrust'}, checked: school_type == 'multi_academy_trust'}
-        Multi-academy trust (MAT)/ LAs
+        School cluster/ Multi-Academy Trust/ LA/ region/ group
 
     -# ----------------------------------------------------------------
     -# MAT Number and Error
