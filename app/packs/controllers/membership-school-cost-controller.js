@@ -336,7 +336,7 @@ export default class extends Controller {
     // Change the styling
     const classList = button.classList;
     classList.remove('bg-grey-medium-bg');
-    classList.add('green');
+    classList.add('blue-klein');
   }
 
   disableSubmitButton() {
@@ -346,7 +346,7 @@ export default class extends Controller {
     // Change the styling
     const classList = button.classList;
     classList.add('bg-grey-medium-bg');
-    classList.remove('green');
+    classList.remove('blue-klein');
   }
 
   // Reverts the HTML and CSS to the orginal content and styles
