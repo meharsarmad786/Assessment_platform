@@ -3,8 +3,8 @@
 <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
 	 viewBox="0 0 421.2 527.4" style="enable-background:new 0 0 421.2 527.4;" xml:space="preserve">
 <g>
-	<rect x="35.4" y="37.3" class="st0" width="351" height="92"/>
-	<rect x="35.4" y="399" class="st0" width="351" height="92"/>
-	<rect x="35.4" y="218.2" class="st0" width="351" height="92"/>
+	<rect x="35.4" y="37.3" style="fill: white;" width="351" height="92"/>
+	<rect x="35.4" y="399" style="fill: white;" width="351" height="92"/>
+	<rect x="35.4" y="218.2" style="fill: white;" width="351" height="92"/>
 </g>
 </svg>
