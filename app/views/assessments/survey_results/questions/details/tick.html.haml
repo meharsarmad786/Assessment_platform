@@ -24,7 +24,8 @@
               .bg-grey-main-bg.px-4.py-3.flex.my-1{id: "test-question-#{@question.id}-option-#{index}"}
                 .w-28.sm:w-48.lg:w-96.mr-5.font-semibold.mr-4.flex-none.text-sm= option
                 .w-52.flex-none.flex.items-center.justify-start.text-grey-2
-                  .w-6.h-6.inline-block.mr-2.rounded-sm{style: "background-color: rgba(138, 103, 199, #{@table.percentage_for(option, @question) || 0.01})"}
+                  -# Background-colour same as khaki-dark
+                  .w-6.h-6.inline-block.mr-2.rounded-sm{style: "background-color: rgba(72, 91, 63, #{@table.percentage_for(option, @question) || 0.01})"}
                   - if @table.percentage_for option, @question
                     %span><
                       = (@table.percentage_for(option, @question)*100).round

@@ -83,7 +83,7 @@ module.exports = {
         },
         khaki: {
           'dark': '#485B3F',
-          'darker': '#485B3F'
+          'darker': '#32402C'
         },
         pink: {
           DEFAULT: '#FB1ADE',
