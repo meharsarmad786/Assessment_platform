@@ -61,6 +61,6 @@
         %p.mb-1.text-sm.border-dotted.border-gray-400.border-b-2.py-1 Number of respondents
         %p.font-semibold#test-num-of-respondents= @assessment.num_of_respondents
 
-  = link_to launch_assessment_path(assessment_id: @assessment.id), method: :post, class: "button green px-8 mt-4 text-base" do
+  = link_to launch_assessment_path(assessment_id: @assessment.id), method: :post, class: "button blue-klein px-8 mt-4 text-base" do
     Confirm
     = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
