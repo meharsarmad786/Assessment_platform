@@ -18,7 +18,7 @@
   }
 
   .confirm-button {
-    @apply inline-block px-6 md:px-12 py-3 md:py-5 my-5 rounded-md bg-green capitalize shadow-emboss text-white text-base md:text-lg font-medium;
+    @apply inline-block px-6 md:px-12 py-3 md:py-5 my-5 rounded-md bg-blue-klein capitalize shadow-emboss text-white text-base md:text-lg font-medium;
   }
 
   .confirm-button-arrow {

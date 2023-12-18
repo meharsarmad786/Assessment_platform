@@ -15,4 +15,4 @@
         options_for_select(option_text_and_values(@student_surveys), @active_student.survey_id), { prompt: "Select a survey" }, { required: true, class: "bg-transparent h-full w-full py-2 px-1 md:px-4 text-left" }
 
       %div.text-right
-        = f.submit 'Submit', class: 'button green mt-6', data: { confirm: 'Are you sure you want to change the active surveys?' }
+        = f.submit 'Submit', class: 'button blue-klein mt-6', data: { confirm: 'Are you sure you want to change the active surveys?' }

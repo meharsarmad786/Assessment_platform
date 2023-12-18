@@ -18,7 +18,7 @@
   %p.mb-4
     Ready to get started?
   - if @locations.any? || @departments.any?
-    = link_to "Let's do this!", new_staff_survey_path, class: 'button green'
+    = link_to "Let's do this!", new_staff_survey_path, class: 'button blue-klein'
   - else
     -# Skip ahead
-    = link_to "Let's do this!", staff_surveys_path, method: :post, class: 'button green'
+    = link_to "Let's do this!", staff_surveys_path, method: :post, class: 'button blue-klein'
