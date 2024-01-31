@@ -3,9 +3,9 @@ module PriceCalculator
   # All constants are in pence
 
   # Default school cost for A State/ Maintained School OR for each trust of Multi-academy trust (MAT)/ LAs
-  SCHOOL_COST = 450 * 100
+  SCHOOL_COST = 1000 * 100
   # Default school cost for Non-Maintained/ International School
-  NON_MAINTAINED_SCHOOL_COST = 900 * 100
+  NON_MAINTAINED_SCHOOL_COST = 2000 * 100
 
   # Default cost per student for A State/Maintained school, OR for students in an MAT/LA
   PER_STUDENT_COST = 1 * 100

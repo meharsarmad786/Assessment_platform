@@ -34,20 +34,20 @@ RSpec.describe 'Signup', type: :feature, js: true do
       it 'works for a state school' do
         fill_in 'num_of_respondents', with: 12
         click_link 'Calculate'
-        expect(page).to have_content '£450'
+        expect(page).to have_content '£1000'
         fill_in 'num_of_respondents', with: 120
         click_link 'Calculate'
-        expect(page).to have_content '£450'
+        expect(page).to have_content "£#{PriceCalculator::SCHOOL_COST / 100}"
       end
 
       it 'works for a non-maintained/international school' do
         choose('Individual non-maintained/ international school')
         fill_in 'num_of_respondents', with: 12
         click_link 'Calculate'
-        expect(page).to have_content '£900'
+        expect(page).to have_content '£2000'
         fill_in 'num_of_respondents', with: 120
         click_link 'Calculate'
-        expect(page).to have_content '£900'
+        expect(page).to have_content "£#{PriceCalculator::NON_MAINTAINED_SCHOOL_COST / 100}"
       end
 
       it 'works for a multi academy trust/ LAs' do
@@ -55,11 +55,11 @@ RSpec.describe 'Signup', type: :feature, js: true do
         fill_in 'Number of settings', with: 2
         fill_in 'num_of_respondents', with: 12
         click_link 'Calculate'
-        expect(page).to have_content '£900'
+        expect(page).to have_content '£2000'
         fill_in 'Number of settings', with: 3
         fill_in 'num_of_respondents', with: 120
         click_link 'Calculate'
-        expect(page).to have_content '£1350'
+        expect(page).to have_content "£#{PriceCalculator::SCHOOL_COST * 3 / 100}"
       end
 
       it "doesn't let me use a weak password" do
@@ -86,16 +86,16 @@ RSpec.describe 'Signup', type: :feature, js: true do
         fill_in 'num_of_respondents', with: 12
         fill_in 'students_on_role', with: 12
         click_link 'Calculate'
-        expect(page).to have_content '£450'
+        expect(page).to have_content '£1000'
         expect(page).to have_content '£12'
-        expect(page).to have_content '£462'
+        expect(page).to have_content '£1012'
 
         fill_in 'num_of_respondents', with: 120
         fill_in 'students_on_role', with: 120
         click_link 'Calculate'
-        expect(page).to have_content '£450'
+        expect(page).to have_content '£1000'
         expect(page).to have_content '£120'
-        expect(page).to have_content '£570'
+        expect(page).to have_content "£#{(PriceCalculator::SCHOOL_COST / 100) + (PriceCalculator::PER_STUDENT_COST * 120 / 100)}"
       end
 
       it 'works for a non-maintained/international school' do
@@ -103,16 +103,16 @@ RSpec.describe 'Signup', type: :feature, js: true do
         fill_in 'num_of_respondents', with: 12
         fill_in 'students_on_role', with: 12
         click_link 'Calculate'
-        expect(page).to have_content '£900'
+        expect(page).to have_content '£2000'
         expect(page).to have_content '£24'
-        expect(page).to have_content '£924'
+        expect(page).to have_content '£2024'
 
         fill_in 'num_of_respondents', with: 120
         fill_in 'students_on_role', with: 120
         click_link 'Calculate'
-        expect(page).to have_content '£900'
+        expect(page).to have_content '£2000'
         expect(page).to have_content '£240'
-        expect(page).to have_content '£1140'
+        expect(page).to have_content "£#{(PriceCalculator::NON_MAINTAINED_SCHOOL_COST / 100) + (PriceCalculator::NON_MAINTAINED_PER_STUDENT_COST * 120 / 100)}"
       end
 
       it 'works for a multi academy trust/ LAs' do
@@ -121,17 +121,24 @@ RSpec.describe 'Signup', type: :feature, js: true do
         fill_in 'num_of_respondents', with: 12
         fill_in 'students_on_role', with: 12
         click_link 'Calculate'
-        expect(page).to have_content '£900'
+        expect(page).to have_content '£2000'
         expect(page).to have_content '£12'
-        expect(page).to have_content '£912'
+        expect(page).to have_content '£2012'
 
-        fill_in 'Number of settings', with: 3
-        fill_in 'num_of_respondents', with: 120
-        fill_in 'students_on_role', with: 120
+        number_of_settings = 3
+        number_of_staff = 120
+        number_of_students = 120
+        settings_cost = PriceCalculator::SCHOOL_COST * number_of_settings / 100
+        staff_cost = PriceCalculator::PER_STUDENT_COST * number_of_staff / 100
+        student_cost = PriceCalculator::PER_STUDENT_COST * number_of_students / 100
+
+        fill_in 'Number of settings', with: number_of_settings
+        fill_in 'num_of_respondents', with: number_of_staff
+        fill_in 'students_on_role', with: number_of_students
         click_link 'Calculate'
-        expect(page).to have_content '£1350'
-        expect(page).to have_content '£120'
-        expect(page).to have_content '£1470'
+        expect(page).to have_content "£#{settings_cost}"
+        expect(page).to have_content "£#{staff_cost}"
+        expect(page).to have_content "£#{settings_cost + student_cost}"
       end
 
       it "doesn't let me use a weak password" do
@@ -175,7 +182,9 @@ RSpec.describe 'Signup', type: :feature, js: true do
         visit_in_email 'Confirm my account'
         expect(page).to have_content('Upgrade your security')
         setup_otp
-        expect(page).to have_css('#ProductSummary-totalAmount', text: '£450', wait: 15)
+        # The comma thousands separator here is unique to this payment page.
+        # It's not replicated anywhere else as far as I know.
+        expect(page).to have_css('#ProductSummary-totalAmount', text: '£1,000.00', wait: 15)
         expect(page).to have_content(email)
         mock_stripe_checkout
         expect(page).to have_content('Thank you for your payment', wait: 15)
