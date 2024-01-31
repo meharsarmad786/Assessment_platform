@@ -182,6 +182,8 @@ RSpec.describe 'Signup', type: :feature, js: true do
         visit_in_email 'Confirm my account'
         expect(page).to have_content('Upgrade your security')
         setup_otp
+        # The comma thousands separator here is unique to this payment page.
+        # It's not replicated anywhere else as far as I know.
         expect(page).to have_css('#ProductSummary-totalAmount', text: '£1,000.00', wait: 15)
         expect(page).to have_content(email)
         mock_stripe_checkout
