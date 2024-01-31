@@ -182,7 +182,7 @@ RSpec.describe 'Signup', type: :feature, js: true do
         visit_in_email 'Confirm my account'
         expect(page).to have_content('Upgrade your security')
         setup_otp
-        expect(page).to have_css('#ProductSummary-totalAmount', text: '£1,000', wait: 15)
+        expect(page).to have_css('#ProductSummary-totalAmount', text: '£1,000.00', wait: 15)
         expect(page).to have_content(email)
         mock_stripe_checkout
         expect(page).to have_content('Thank you for your payment', wait: 15)
