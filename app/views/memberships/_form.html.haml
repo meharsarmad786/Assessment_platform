@@ -6,15 +6,15 @@
     .radio.col-span-2.mb-2
       %label
         %input{ name: "school_type", type: "radio", value: "state_school", checked: (school_type == nil || school_type == 'state_school'), data: { target: 'membership-school-cost.stateSchool', action: 'membership-school-cost#onClickStateSchool' } }
-        A State/ Maintained School
+        Individual state/ maintained school
     .radio.col-span-2.mb-2
       %label
         %input{name: "school_type", type: "radio", value: "non_maintained_school", data: {target: 'membership-school-cost.nonMaintainedSchool', action: 'membership-school-cost#onClickNonMaintainedSchool'}, checked: school_type == 'non_maintained_school'}
-        A Non-Maintained/ International School
+        Individual non-maintained/ international school
     .radio.mb-2
       %label
         %input{name: "school_type", type: "radio", value: "multi_academy_trust", data: {target: 'membership-school-cost.multiAcademyTrust', action: 'membership-school-cost#onClickMultiAcademyTrust'}, checked: school_type == 'multi_academy_trust'}
-        Multi-academy trust (MAT)/ LAs
+        School cluster/ Multi-Academy Trust/ LA/ region/ group
 
     -# ----------------------------------------------------------------
     -# MAT Number and Error
@@ -63,18 +63,17 @@
       -# Staff
       .text-center.md:text-right{ data: { target: 'membership-school-cost.labelContainerStaff'} }
         .font-semibold Number of Staff
-        .text-sm Flat rate fee of
-        %span{ class: 'text-sm', data: { target: 'membership-school-cost.maintainedSchoolCost' } } £450
-        %span{ class: 'text-sm hidden', data: { target: 'membership-school-cost.nonMaintainedSchoolCost' } } £900
-        %span.text-sm per setting
+        .text-sm
+          Flat rate fee of
+          %span{ class: 'text-sm', data: { target: 'membership-school-cost.maintainedSchoolCost' } } £1000
+          %span{ class: 'text-sm hidden', data: { target: 'membership-school-cost.nonMaintainedSchoolCost' } } £2000
+        %span{class: 'text-sm hidden', data: { target: 'membership-school-cost.multiAcademyTrustCost'}} £1000 per setting
 
       -# Students
       .text-center.md:text-right{ data: { target: 'membership-school-cost.labelContainerStudents'} }
         .font-semibold Number of Students
-        .text-sm Flat rate fee of
-        %span{ class: 'text-sm', data: { target: 'membership-school-cost.maintainedStudentSurveyCost' } } £350
-        %span{ class: 'text-sm hidden', data: { target: 'membership-school-cost.nonMaintainedStudentSurveyCost' } } £700
-        %span.text-sm per setting
+        %span{ class: 'text-sm', data: { target: 'membership-school-cost.maintainedStudentSurveyCost' } } £1 per student
+        %span{ class: 'text-sm hidden', data: { target: 'membership-school-cost.nonMaintainedStudentSurveyCost' } } £2 per student
     .flex.flex-col.md:flex-row{ class: 'md:w-2/3' }
 
 
@@ -94,7 +93,7 @@
       -# Calculate
       -# ----------------------------------------------------------------
       %div{ class: 'm-auto md:mx-2' }
-        = link_to "#", data: {action: "membership-school-cost#onClickCalculateCostButton", target: 'membership-school-cost.calculateCostButton'}, class: 'col-span-2 button mx-auto bg-purple-dark px-4 text-base text-white mb-3' do
+        = link_to "#", data: {action: "membership-school-cost#onClickCalculateCostButton", target: 'membership-school-cost.calculateCostButton'}, class: 'col-span-2 button mx-auto bg-khaki-dark px-4 text-base text-white mb-3' do
           .block.h-full.w-full.flex.items-center.justify-center.px-2.py-1.md:p-0
             .my-auto
               Calculate

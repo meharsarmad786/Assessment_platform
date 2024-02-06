@@ -8,7 +8,7 @@
 .flex.mt-4.justify-center
   = paginator.render do
     %nav.pagination
-      .bg-green.text-white.text-lg.rounded.px-4.py-1{ style: 'width: fit-content' }
+      .bg-blue-klein.text-white.text-lg.rounded.px-4.py-1{ style: 'width: fit-content' }
         = first_page_tag unless current_page.first?
         = prev_page_tag unless current_page.first?
         - each_page do |page|

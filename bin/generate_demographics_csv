@@ -1,0 +1,42 @@
+#!/usr/bin/env ruby
+
+require 'open3'
+
+# Generate demographic data CSV for an organisation
+org_id = ARGV[0] #'ORG_ID'
+org_name = ARGV[1]&.gsub(/\W+/, ' ')&.strip # remove non-word characters from 'ORG_NAME'
+heroku_app_name = ARGV[2] # HEROKU_APP_NAME
+aggregated_answers_scope = ARGV[3]
+
+unless org_id && org_name && heroku_app_name
+  raise 'Missing environment variable(s). Please set ORG_ID, ORG_NAME, HEROKU_APP_NAME and AGGREGATED_ANSWERS_SCOPE.'
+end
+
+# Run the Heroku rake task to generate the CSV file
+output, status = Open3.capture2e(
+  "heroku run -x rails get_demographic_data ORG_ID=#{org_id} AGGREGATED_ANSWERS_SCOPE=#{aggregated_answers_scope} -a #{heroku_app_name}"
+)
+
+if status.success?
+  # Remove everything preceding the first line with "Demographic," in the CSV file
+  csv_output = output.sub(/\A.*?(?=Demographic,)/m, '')
+
+  # Generate a filename for the CSV file
+  filename = "#{Time.now.strftime("%Y-%m-%d")} #{org_name} Demographic Data [SENSITIVE].csv"
+
+  # Write the CSV data to a file
+  File.write(filename, csv_output)
+
+  # Print the filename of the generated CSV file
+  puts "CSV file generated: #{filename}"
+
+  # Open the current folder in Finder
+  puts 'Opening the current directory...'
+  %x(open .)
+else
+  # Print the stderr output if the Heroku command failed
+  STDERR.puts output
+
+  # Raise an error with the command's exit status
+  raise "Command failed with status #{status.exitstatus}"
+end

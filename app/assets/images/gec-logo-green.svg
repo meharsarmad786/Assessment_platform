@@ -13,18 +13,15 @@
 <svg version="1.1" id="Layer_1" xmlns:x="&ns_extend;" xmlns:i="&ns_ai;" xmlns:graph="&ns_graphs;"
 	 xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 470.96 300.71"
 	 style="enable-background:new 0 0 470.96 300.71;" xml:space="preserve">
-<style type="text/css">
-	.st0{fill:#FFFFFF;}
-</style>
 <switch>
 	<foreignObject requiredExtensions="&ns_ai;" x="0" y="0" width="1" height="1">
 		<i:aipgfRef  xlink:href="#adobe_illustrator_pgf">
 		</i:aipgfRef>
 	</foreignObject>
 	<g i:extraneous="self">
-		<rect x="42.6" y="37.05" class="st0" width="390.32" height="70.71"/>
-		<rect x="42.6" y="115.62" class="st0" width="390.32" height="70.71"/>
-		<rect x="42.6" y="194.19" class="st0" width="390.32" height="70.71"/>
+		<rect x="42.6" y="37.05" style="fill:#73FA9C;" width="390.32" height="70.71"/>
+		<rect x="42.6" y="115.62" style="fill:#73FA9C;" width="390.32" height="70.71"/>
+		<rect x="42.6" y="194.19" style="fill:#73FA9C;" width="390.32" height="70.71"/>
 		<g>
 			<g>
 				<path d="M98.42,73.25c0,4.94-1.24,9.14-3.77,12.85c-4.2,6.12-11.25,9.82-18.72,9.82c-6.49,0-11.99-2.41-16.31-6.98

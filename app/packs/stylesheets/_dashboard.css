@@ -15,6 +15,10 @@
   &.blue {
     background-image: linear-gradient(theme('colors.blue.dark-sky'), theme('colors.blue.light-sky'));
   }
+
+  &.green {
+    @apply bg-green;
+  }
 }
 
 .wizard {

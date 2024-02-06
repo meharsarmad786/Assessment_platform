@@ -38,7 +38,6 @@ module.exports = {
           'main': '#cecece',
           'main-bg': '#F9FAFB',
           'medium-bg': '#e1e5e6',
-          'nav': '#efefef',
           'signup-steps-bg': '#c8d0d5',
           'signup-steps-text': '#9caab2',
           'text': '#727070',
@@ -56,40 +55,38 @@ module.exports = {
           'side-nav-bg': '#0D0D0D'
         },
         red: {
-          DEFAULT: '#FF3B30',
+          DEFAULT: '#FE1D12',
           'score': '#f9423a'
         },
         orange: {
           'light-pastel': '#fff8f3',
           'light': '#fba54b',
-          'dark': '#ff9500',
+          'dark': '#ff8C48',
           'score': '#ff8200',
-          'severity': '#f8903c'
+          'severity': '#ff8C48'
         },
         yellow: {
-          'light': '#fde85d',
-          'dark': '#fedd00',
+          'light': '#F9EB00',
+          'dark': '#F9EB00',
         },
         green: {
-          DEFAULT: '#5baf7f',
+          DEFAULT: '#73FA9C',
           'score': '#5baf7f'
         },
         blue: {
           'light-sky': '#38b0ee',
-          'dark-sky': '#0085ca',
-          'light-pastel': '#a4dbe8',
-          'dark-pastel': '#8bcddc',
+          'dark-sky': '#002BFB',
+          'light-pastel': '#00CFFF',
           'score': '#a4dbe8',
           'highlight': '#e5f0ff',
-          'highlighted-copy': '#0066ff'
+          'klein': '#002BFB'
         },
-        purple: {
-          'light': '#9f74d9',
-          'dark': '#9063cd',
-          'darker': '#674792'
+        khaki: {
+          'dark': '#485B3F',
+          'darker': '#32402C'
         },
         pink: {
-          DEFAULT: '#f8c7dd',
+          DEFAULT: '#FB1ADE',
         }
       },
       fontFamily: {

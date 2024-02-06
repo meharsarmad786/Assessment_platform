@@ -7,3 +7,8 @@ github_checks:
 coverage:
   status:
     project: off
+
+# Disable checking the coverage for anything inside the support directory
+# because it's not part of the application code
+ignore:
+  - "support/**/*"

@@ -2,10 +2,10 @@
 
 = form_for(resource, as: resource_name, url: session_path(resource_name), data: { turbo: false }) do |f|
   .field.my-5
-    = f.email_field :email, autofocus: true, autocomplete: "email", placeholder: 'Email', class: 'rounded-lg text-purple-dark p-2'
+    = f.email_field :email, autofocus: true, autocomplete: "email", placeholder: 'Email', class: 'rounded-lg text-khaki-dark p-2'
 
   .field.my-5
-    = f.password_field :password, autocomplete: "current-password", placeholder: 'Password', class: 'rounded-lg text-purple-dark p-2'
+    = f.password_field :password, autocomplete: "current-password", placeholder: 'Password', class: 'rounded-lg text-khaki-dark p-2'
 
   - if devise_mapping.rememberable?
     .field.my-5
