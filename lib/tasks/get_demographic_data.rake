@@ -18,15 +18,21 @@ task get_demographic_data: :environment do
     org_assessment = select_assessment(assessments)
   else
     # take the only assessment available
-    org_assessment = assessments.first
+    org_assessment = assessments.last
   end
 
   # set demographics
-  demographics = StaffSurvey.all_demographics
+  demographics = if aggregated_answers_scope == 'staff'
+    StaffSurvey.all_demographics
+  else
+    StudentSurvey.all_demographics
+  end
   # create a new hash and remove values. this is to count number of each demographic
   org_demos = demographics.deep_transform_values { 0 }
   # get the survey for the assessment
-  survey = org_assessment.surveys.where(respondent_type: 'employee').first
+  survey = org_assessment.surveys.where(
+    respondent_type: aggregated_answers_scope == 'staff' ? 'employee' : 'student'
+  ).first
   # Get the first required question
   question = survey.questions.where(required: true).first
   # get the aggregated answers for the assessment
@@ -47,6 +53,7 @@ task get_demographic_data: :environment do
 
   # Transform to CSV. Headers are Demographic, Demographic Answer, Count of Responses
   csv = []
+  # TODO: student i18n keys are not all correct
   csv << ['Demographic', 'Answer', 'Count of responses']
   org_demos.each do |demographic, answers|
     answers.each do |answer, count|
