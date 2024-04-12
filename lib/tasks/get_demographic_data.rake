@@ -55,7 +55,6 @@ task get_demographic_data: :environment do
 
   # Transform to CSV. Headers are Demographic, Demographic Answer, Count of Responses
   csv = []
-  # TODO: student i18n keys are not all correct
   csv << ['Demographic', 'Answer', 'Count of responses']
   org_demos.each do |demographic, answers|
     answers.each do |answer, count|
