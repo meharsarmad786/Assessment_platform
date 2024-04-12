@@ -4,12 +4,14 @@ task get_demographic_data: :environment do
   aggregated_answers_scope = ENV.fetch('AGGREGATED_ANSWERS_SCOPE')
 
   org_id = ENV.fetch('ORG_ID')
-  select_assessment = ENV.fetch('SELECT_ASSESSMENT', false) == true
+  select_assessment = ENV.fetch('SELECT_ASSESSMENT', false) == 'true'
   org = Organisation.find_by!(id: org_id)
 
   # get all available assessments for the organisation
   assessments = org.assessments
 
+  # TODO: this "feature" is not easily accessible via the generate_demographics_csv script
+  # FWIW, it's usually going to be acceptable to take the most recent assessment
   # if there are many assessments, select one
   if select_assessment && assessments.count > 0
     # list the assessment dates and ask for the number they want to process for
@@ -17,8 +19,8 @@ task get_demographic_data: :environment do
     # get their choice
     org_assessment = select_assessment(assessments)
   else
-    # take the only assessment available
-    org_assessment = assessments.last
+    # take newest assessment
+    org_assessment = assessments.order(created_at: :desc).first
   end
 
   # set demographics
