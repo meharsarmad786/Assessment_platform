@@ -64,3 +64,6 @@ spec/examples.txt
 
 # Don't track development DB dumps
 gec_assessment_platform_development-*.sql
+
+# Don't track demographics data
+/*.csv

@@ -394,6 +394,8 @@ en:
       prefer_not_to_say: I'd prefer not to say
       sikh: Sikh
     sex:
+      girl: Girl
+      boy: Boy
       intersex: Intersex
       man: Man
       none: I do not identify as having a sex
@@ -420,6 +422,7 @@ en:
       mental_health: Mental Health Condition
       other: Something else
       prefer_not_to_say: I'd prefer not to say
+      none: I do not have a disability or additional learning needs
     age:
       "16_19": 16 - 19
       "20_39": 20 - 29
@@ -440,6 +443,15 @@ en:
       never_lower: I'm not currently (or previously) at a lower socio-economic status
       currently_lower: I'm currently at a lower socio-economic status
       previously_lower: I've previously been at a lower socio-economic status
+      prefer_not_to_say: I'd prefer not to say
+    age_group:
+      group_a: Early Years
+      group_b: KS1
+      group_c: KS2
+      group_d: KS3
+      group_e: KS4
+      group_f: KS5
+      group_g: 18+
       prefer_not_to_say: I'd prefer not to say
 
   helpers:

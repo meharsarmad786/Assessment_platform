@@ -4,12 +4,14 @@ task get_demographic_data: :environment do
   aggregated_answers_scope = ENV.fetch('AGGREGATED_ANSWERS_SCOPE')
 
   org_id = ENV.fetch('ORG_ID')
-  select_assessment = ENV.fetch('SELECT_ASSESSMENT', false) == true
+  select_assessment = ENV.fetch('SELECT_ASSESSMENT', false) == 'true'
   org = Organisation.find_by!(id: org_id)
 
   # get all available assessments for the organisation
   assessments = org.assessments
 
+  # TODO: this "feature" is not easily accessible via the generate_demographics_csv script
+  # FWIW, it's usually going to be acceptable to take the most recent assessment
   # if there are many assessments, select one
   if select_assessment && assessments.count > 0
     # list the assessment dates and ask for the number they want to process for
@@ -17,16 +19,22 @@ task get_demographic_data: :environment do
     # get their choice
     org_assessment = select_assessment(assessments)
   else
-    # take the only assessment available
-    org_assessment = assessments.first
+    # take newest assessment
+    org_assessment = assessments.order(created_at: :desc).first
   end
 
   # set demographics
-  demographics = StaffSurvey.all_demographics
+  demographics = if aggregated_answers_scope == 'staff'
+    StaffSurvey.all_demographics
+  else
+    StudentSurvey.all_demographics
+  end
   # create a new hash and remove values. this is to count number of each demographic
   org_demos = demographics.deep_transform_values { 0 }
   # get the survey for the assessment
-  survey = org_assessment.surveys.where(respondent_type: 'employee').first
+  survey = org_assessment.surveys.where(
+    respondent_type: aggregated_answers_scope == 'staff' ? 'employee' : 'student'
+  ).first
   # Get the first required question
   question = survey.questions.where(required: true).first
   # get the aggregated answers for the assessment
@@ -59,29 +67,29 @@ task get_demographic_data: :environment do
     end
   end
   puts csv.map(&:to_csv)
-end
 
-private
+  private
 
-def list_assessments(assessments)
-  puts 'Assessments:'
-  assessments.each_with_index do |assessment, index|
-    state = assessment.assessment_transitions&.last&.to_state&.upcase || 'UNKNOWN'
+  def list_assessments(assessments)
+    puts 'Assessments:'
+    assessments.each_with_index do |assessment, index|
+      state = assessment.assessment_transitions&.last&.to_state&.upcase || 'UNKNOWN'
 
-    line_output = [
-      "#{index + 1})",
-      "(Date: #{assessment.created_at.strftime("%m/%d/%Y")})",
-      "(State: #{state})",
-      "(Respondents: #{assessment.num_of_respondents})"
-    ]
-    puts line_output.join(' ')
+      line_output = [
+        "#{index + 1})",
+        "(Date: #{assessment.created_at.strftime("%m/%d/%Y")})",
+        "(State: #{state})",
+        "(Respondents: #{assessment.num_of_respondents})"
+      ]
+      puts line_output.join(' ')
+    end
   end
-end
 
-def select_assessment(assessments)
-  puts 'Please select the assessment you would like to get demographic data for (enter the item number):'
-  index = STDIN.gets.to_i - 1
-  assessments[index]
-rescue
-  abort 'Invalid assessment number.'
+  def select_assessment(assessments)
+    puts 'Please select the assessment you would like to get demographic data for (enter the item number):'
+    index = STDIN.gets.to_i - 1
+    assessments[index]
+  rescue
+    abort 'Invalid assessment number.'
+  end
 end
