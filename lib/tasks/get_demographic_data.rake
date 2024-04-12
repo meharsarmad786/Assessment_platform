@@ -68,29 +68,29 @@ task get_demographic_data: :environment do
     end
   end
   puts csv.map(&:to_csv)
-end
 
-private
+  private
 
-def list_assessments(assessments)
-  puts 'Assessments:'
-  assessments.each_with_index do |assessment, index|
-    state = assessment.assessment_transitions&.last&.to_state&.upcase || 'UNKNOWN'
+  def list_assessments(assessments)
+    puts 'Assessments:'
+    assessments.each_with_index do |assessment, index|
+      state = assessment.assessment_transitions&.last&.to_state&.upcase || 'UNKNOWN'
 
-    line_output = [
-      "#{index + 1})",
-      "(Date: #{assessment.created_at.strftime("%m/%d/%Y")})",
-      "(State: #{state})",
-      "(Respondents: #{assessment.num_of_respondents})"
-    ]
-    puts line_output.join(' ')
+      line_output = [
+        "#{index + 1})",
+        "(Date: #{assessment.created_at.strftime("%m/%d/%Y")})",
+        "(State: #{state})",
+        "(Respondents: #{assessment.num_of_respondents})"
+      ]
+      puts line_output.join(' ')
+    end
   end
-end
 
-def select_assessment(assessments)
-  puts 'Please select the assessment you would like to get demographic data for (enter the item number):'
-  index = STDIN.gets.to_i - 1
-  assessments[index]
-rescue
-  abort 'Invalid assessment number.'
+  def select_assessment(assessments)
+    puts 'Please select the assessment you would like to get demographic data for (enter the item number):'
+    index = STDIN.gets.to_i - 1
+    assessments[index]
+  rescue
+    abort 'Invalid assessment number.'
+  end
 end
