@@ -46,6 +46,8 @@ class Admins::OrganisationsController < Admins::BaseController
         owner: new_owner,
         student_surveys_enabled_at: student_surveys_enabled_at,
         wonde_id: organisation_params[:wonde_id],
+        wonde_enabled: organisation_params[:wonde_enabled],
+        postcode: organisation_params[:postcode],
       )
 
       if student_surveys_enabled_at.present?
@@ -93,6 +95,8 @@ class Admins::OrganisationsController < Admins::BaseController
       :student_surveys_enabled,
       :students_on_role,
       :wonde_id,
+      :wonde_enabled,
+      :postcode,
     )
   end
 end

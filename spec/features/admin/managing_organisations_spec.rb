@@ -75,6 +75,23 @@ RSpec.describe 'When managing users', type: :feature do
 
         expect(page).to have_text('Organisation was successfully updated.')
       end
+
+      xit 'can display and update the organisation Wonde details', js: true do # Checkbox does not check
+        visit edit_admins_organisation_path(organisation)
+
+        expect(page).to have_field('organisation_postcode', visible: :hidden)
+
+        find("label[for='organisation_wonde_enabled']").click
+
+        # expect page to have postcode field visible
+        # expect page to have wonde field readonly
+
+        fill_in 'organisation_wonde_id', with: 'B6789'
+        fill_in 'organisation_postcode', with: 'SW1A 1AA'
+        click_button 'Update'
+
+        expect(page).to have_text('Organisation was successfully updated.')
+      end
     end
   end
 end

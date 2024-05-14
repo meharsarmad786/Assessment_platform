@@ -26,5 +26,11 @@ FactoryBot.define do
       represented_organisation { FFaker::Company.name }
       owner_is_senior { true }
     end
+
+    trait :with_wonde_enabled do
+      wonde_id { FFaker::Guid.guid }
+      wonde_enabled { true }
+      postcode { FFaker::AddressUK.postcode }
+    end
   end
 end

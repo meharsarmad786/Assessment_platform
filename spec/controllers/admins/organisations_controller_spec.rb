@@ -215,12 +215,24 @@ RSpec.describe Admins::OrganisationsController do
       end
 
       context 'when updating wonde' do
-        it 'it updates the organisation with the new params' do
-          patch :update, params: { id: organisation.id, organisation: { owner_id: owner.id, wonde_id: '12345' } }
+        context 'when it is valid' do
+          it 'it updates the organisation with the new params' do
+            patch :update, params: { id: organisation.id, organisation: { owner_id: owner.id, wonde_id: '12345', wonde_enabled: '1', postcode: 'E1 4EJ' } }
 
-          expect(response).to redirect_to(admins_organisations_path)
-          expect(flash[:notice]).to eq('Organisation was successfully updated.')
-          expect(organisation.reload.wonde_id).to eq('12345')
+            expect(response).to redirect_to(admins_organisations_path)
+            expect(flash[:notice]).to eq('Organisation was successfully updated.')
+            expect(organisation.reload.wonde_id).to eq('12345')
+            expect(organisation.reload.wonde_enabled).to eq(true)
+            expect(organisation.reload.postcode).to eq('E1 4EJ')
+          end
+        end
+
+        context 'when wonde is enabled but no wonde_id is provided' do
+          it 'is unprocessable' do
+            patch :update, params: { id: organisation.id, organisation: { owner_id: owner.id, wonde_id: '', wonde_enabled: '1', postcode: 'E1 4EJ' } }
+
+            expect(response).to have_http_status(422)
+          end
         end
       end
     end

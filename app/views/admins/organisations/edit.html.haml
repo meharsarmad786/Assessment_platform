@@ -14,10 +14,18 @@
         = form.label :owner_id, class: 'form-label'
         %p.text-sm.text-red.ml-2.mb-1 Important: Updating the owner will bump the current owner to a permitted viewer.
         = form.select :owner_id, options_from_collection_for_select(@organisation.users, 'id', 'email', @organisation.owner.id), {}, class: 'form-field'
-      .field
-        = form.label :wonde_id, class: 'form-label'
-        %p.text-sm.text-red.ml-2.mb-1 Important: THINK ABOUT WHAT TO WRITE HERE
-        = form.text_field :wonde_id, value: @organisation.wonde_id, class: 'form-field'
+      %div{ data: { controller: 'wonde-enabled' } }
+        .field
+          = form.label :wonde_id, class: 'form-label'
+          %p.text-sm.text-red.ml-2.mb-1 Important: THINK ABOUT WHAT TO WRITE HERE
+          = form.text_field :wonde_id, value: @organisation.wonde_id, class: 'form-field', readonly: @organisation.wonde_enabled?, data: { 'wonde-enabled-target': 'wondeId' }
+          .field
+            = form.label :wonde_enabled, class: 'form-label' do
+              = form.check_box :wonde_enabled, { data: { action: 'wonde-enabled#toggle' }, checked: @organisation.wonde_enabled? }
+              %span.text-sm.font-extralight.antialiased Wonde integration enabled?
+          .field{ data: { 'wonde-enabled-target': 'wondeFields' }, class: @organisation.wonde_enabled? ? nil : 'hidden' }
+            = form.label :postcode, class: 'form-label'
+            = form.text_field :postcode, class: 'form-field', required: @organisation.wonde_enabled?, value: @organisation.postcode
       %div{ data: { controller: 'student-surveys-enabled' } }
         .field
           = form.label :student_surveys_enabled, class: 'form-label' do

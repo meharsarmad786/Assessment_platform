@@ -19,6 +19,7 @@ class Organisation < ApplicationRecord
 
   validates :permitted_domains, presence: true
   validates :wonde_id, uniqueness: true, allow_nil: true
+  validates :wonde_id, presence: true, if: :wonde_enabled?
 
   def student_surveys_enabled?
     student_surveys_enabled_at.present? && student_surveys_enabled_at <= Time.now

@@ -5,6 +5,18 @@ RSpec.describe Organisation, type: :model do
 
   it { is_expected.to validate_uniqueness_of(:wonde_id).allow_nil }
 
+  context 'when wonde_enabled? is true' do
+    subject { FactoryBot.build :organisation, :with_wonde_enabled }
+
+    it { is_expected.to validate_presence_of(:wonde_id) }
+  end
+
+  context 'when wonde_enabled? is false' do
+    subject { FactoryBot.build :organisation }
+
+    it { is_expected.not_to validate_presence_of(:wonde_id) }
+  end
+
   context 'a school' do
     let(:school) { FactoryBot.build :organisation }
 
