@@ -98,6 +98,9 @@ gem 'mixpanel-ruby'
 # For duplicating models with nested associations
 gem 'deep_cloneable', '~> 3.2.0'
 
+# For integration with Wonde
+gem 'wondeclient'
+
 group :development, :test do
   # For loading ENV variables
   gem 'dotenv-rails'
