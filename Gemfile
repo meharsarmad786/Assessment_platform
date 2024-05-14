@@ -144,19 +144,21 @@ group :test do
   gem 'capybara'
   gem 'selenium-webdriver'
   # Automatically open HTML saved with `save_and_open_page`
-  gem 'launchy'
+  gem 'launchy', '~> 2.5'
   # Code coverage reporting to codecov.io
   gem 'codecov', require: false
   gem 'factory_bot_rails'
   gem 'ffaker'
   # For nicer email matchers than accessing ActionMailer by hand
-  gem 'email_spec'
+  gem 'email_spec', '~> 2.2'
   # For visual testing
   gem 'percy-capybara'
   # For communicating with our memcache server to cache DatoCMS calls
   gem 'dalli'
   # For managing session cookies in tests
   gem 'show_me_the_cookies'
+  # For testing common rails functionality
+  gem 'shoulda-matchers', '~> 5.3'
   # Get screenshots of failures
   gem 'capybara-screenshot'
   # For stubbing and setting expectations on HTTP requests
