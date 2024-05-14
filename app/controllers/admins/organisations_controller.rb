@@ -45,6 +45,7 @@ class Admins::OrganisationsController < Admins::BaseController
       @organisation.update!(
         owner: new_owner,
         student_surveys_enabled_at: student_surveys_enabled_at,
+        wonde_id: organisation_params[:wonde_id],
       )
 
       if student_surveys_enabled_at.present?
@@ -53,7 +54,7 @@ class Admins::OrganisationsController < Admins::BaseController
 
           @organisation.current_assessment.update!(
             student_survey: active_student_survey.survey,
-            students_on_role: organisation_params[:students_on_role]&.to_i
+            students_on_role: organisation_params[:students_on_role]&.to_i,
           )
         rescue ActiveRecord::RecordInvalid => e
           @organisation.errors.add(:base, e.message)
@@ -90,7 +91,8 @@ class Admins::OrganisationsController < Admins::BaseController
     params.require(:organisation).permit(
       :owner_id,
       :student_surveys_enabled,
-      :students_on_role
+      :students_on_role,
+      :wonde_id,
     )
   end
 end

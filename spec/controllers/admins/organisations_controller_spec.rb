@@ -213,6 +213,16 @@ RSpec.describe Admins::OrganisationsController do
           travel_back
         end
       end
+
+      context 'when updating wonde' do
+        it 'it updates the organisation with the new params' do
+          patch :update, params: { id: organisation.id, organisation: { owner_id: owner.id, wonde_id: '12345' } }
+
+          expect(response).to redirect_to(admins_organisations_path)
+          expect(flash[:notice]).to eq('Organisation was successfully updated.')
+          expect(organisation.reload.wonde_id).to eq('12345')
+        end
+      end
     end
   end
 

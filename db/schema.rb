@@ -258,7 +258,7 @@ ActiveRecord::Schema.define(version: 2024_05_14_100057) do
     t.boolean "owner_is_senior"
     t.string "represented_organisation"
     t.datetime "student_surveys_enabled_at"
-    t.bigint "wonde_id"
+    t.string "wonde_id"
     t.boolean "wonde_enabled", default: false
     t.string "postcode"
     t.index ["owner_id"], name: "index_organisations_on_owner_id"
