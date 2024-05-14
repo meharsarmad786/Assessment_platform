@@ -18,6 +18,7 @@ class Organisation < ApplicationRecord
   validates :owner_is_senior, inclusion: { in: [true, nil] }
 
   validates :permitted_domains, presence: true
+  validates :wonde_id, uniqueness: true, allow_nil: true
 
   def student_surveys_enabled?
     student_surveys_enabled_at.present? && student_surveys_enabled_at <= Time.now
@@ -64,8 +65,10 @@ class Organisation < ApplicationRecord
   def most_recent_self_assessment
     assessments
       .in_state(
-        'self_assessment_closed', 'employee_assessment_launched',
-        'employee_assessment_closed', 'employee_assessment_processed'
+        'self_assessment_closed',
+        'employee_assessment_launched',
+        'employee_assessment_closed',
+        'employee_assessment_processed',
       )
       .order(created_at: :desc)
       .first
@@ -79,6 +82,7 @@ class Organisation < ApplicationRecord
   # get converted to just an ID when looking up by ID.
   def to_param
     return "#{id}-#{name.parameterize}" if name.present?
+
     super
   end
 

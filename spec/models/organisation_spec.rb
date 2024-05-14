@@ -1,6 +1,10 @@
 require 'rails_helper'
 
 RSpec.describe Organisation, type: :model do
+  subject { FactoryBot.build :organisation }
+
+  it { is_expected.to validate_uniqueness_of(:wonde_id).allow_nil }
+
   context 'a school' do
     let(:school) { FactoryBot.build :organisation }
 

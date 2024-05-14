@@ -5,6 +5,9 @@ FactoryBot.define do
     permitted_domains { FFaker::Internet.domain_name }
     membership_active_until { 1.year.from_now }
     school_type { 'state_school' }
+    wonde_id { nil }
+    wonde_enabled { false }
+    postcode { nil }
 
     trait :multi_academy_trust do
       school_type { 'multi_academy_trust' }

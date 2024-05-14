@@ -10,9 +10,10 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2023_02_16_193509) do
+ActiveRecord::Schema.define(version: 2024_05_14_100057) do
 
   # These are extensions that must be enabled in order to support this database
+  enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
 
   create_table "action_plan_items", force: :cascade do |t|
@@ -257,6 +258,9 @@ ActiveRecord::Schema.define(version: 2023_02_16_193509) do
     t.boolean "owner_is_senior"
     t.string "represented_organisation"
     t.datetime "student_surveys_enabled_at"
+    t.bigint "wonde_id"
+    t.boolean "wonde_enabled", default: false
+    t.string "postcode"
     t.index ["owner_id"], name: "index_organisations_on_owner_id"
   end
 
