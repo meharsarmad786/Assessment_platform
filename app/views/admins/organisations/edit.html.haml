@@ -1,6 +1,6 @@
 .w-full.mb-5
   %h1.title.large Edit organisation
-  .bg-white.border.rounded-lg.p-5
+  .bg-white.border.rounded-lg.p-5{ data: { controller: 'wonde-enabled' } }
     = form_with(url: admins_organisation_path(@organisation), model: @organisation) do |form|
       - if @organisation.errors.any?
         %div
@@ -14,11 +14,12 @@
         = form.label :owner_id, class: 'form-label'
         %p.text-sm.text-red.ml-2.mb-1 Important: Updating the owner will bump the current owner to a permitted viewer.
         = form.select :owner_id, options_from_collection_for_select(@organisation.users, 'id', 'email', @organisation.owner.id), {}, class: 'form-field'
-      %div{ data: { controller: 'wonde-enabled' } }
+      %div
         .field
           = form.label :wonde_id, class: 'form-label'
           %p.text-sm.text-red.ml-2.mb-1 Important: THINK ABOUT WHAT TO WRITE HERE
-          = form.text_field :wonde_id, value: @organisation.wonde_id, class: 'form-field', readonly: @organisation.wonde_enabled?, data: { 'wonde-enabled-target': 'wondeId' }
+          -# = form.text_field :wonde_id, value: @organisation.wonde_id, class: 'form-field', readonly: @organisation.wonde_enabled?, data: { 'wonde-enabled-target': 'wondeId' }
+          = form.text_field :wonde_id, value: @organisation.wonde_id, class: 'form-field'
           .field
             = form.label :wonde_enabled, class: 'form-label' do
               = form.check_box :wonde_enabled, { data: { action: 'wonde-enabled#toggle' }, checked: @organisation.wonde_enabled? }
@@ -36,5 +37,6 @@
             Number of students
           = form.text_field :students_on_role, class: 'form-field', type: 'number', min: 0, required: @organisation.student_surveys_enabled?, data: { 'student-surveys-enabled-target': 'numberOfStudentsInput' }, value: @students_on_role
 
-      .text-right
-        = form.submit 'Update', class: 'button blue-klein mt-6', data: { confirm: 'Are you sure you want to change the owner?' }
+      .flex.justify-between
+        = form.submit 'Sync with Wonde', { data: { 'wonde-enabled-target': 'syncButton' }, class: "button blue-klein mt-6 #{@organisation.wonde_enabled? ? nil : 'hidden'}" }
+        = form.submit 'Update', class: 'button blue-klein mt-6 m1-auto', data: { confirm: 'Are you sure you want to change the owner?' }

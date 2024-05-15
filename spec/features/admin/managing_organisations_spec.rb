@@ -76,6 +76,14 @@ RSpec.describe 'When managing users', type: :feature do
         expect(page).to have_text('Organisation was successfully updated.')
       end
 
+      xcontext 'when Wonde is enabled' do
+        it 'displays the postcode field' do
+        end
+
+        it 'displays the sync with wonde button' do
+        end
+      end
+
       xit 'can display and update the organisation Wonde details', js: true do # Checkbox does not check
         visit edit_admins_organisation_path(organisation)
 
