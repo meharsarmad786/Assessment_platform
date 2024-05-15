@@ -1,7 +1,7 @@
 .w-full.mb-5
   %h1.title.large Edit organisation
   .bg-white.border.rounded-lg.p-5{ data: { controller: 'wonde-enabled' } }
-    = form_with(url: admins_organisation_path(@organisation), model: @organisation) do |form|
+    = form_with(url: sync_with_wonde_admins_organisation_path(@organisation), method: :get, model: @organisation) do |form|
       - if @organisation.errors.any?
         %div
           %h2= "#{pluralize(@organisation.errors.count, "error")} prohibited this organisation from being saved:"
@@ -39,4 +39,4 @@
 
       .flex.justify-between
         = form.submit 'Sync with Wonde', { data: { 'wonde-enabled-target': 'syncButton' }, class: "button blue-klein mt-6 #{@organisation.wonde_enabled? ? nil : 'hidden'}" }
-        = form.submit 'Update', class: 'button blue-klein mt-6 m1-auto', data: { confirm: 'Are you sure you want to change the owner?' }
+        -# = form.submit 'Update', class: 'button blue-klein mt-6 m1-auto', data: { confirm: 'Are you sure you want to change the owner?' }

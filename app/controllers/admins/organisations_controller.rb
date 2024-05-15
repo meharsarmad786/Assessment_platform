@@ -80,7 +80,14 @@ class Admins::OrganisationsController < Admins::BaseController
   # GET admins/organisations/:id/sync_with_wonde
   # Currently used to sync the organisation with Wonde and retrieve the postcode. Possible to extend.
   def sync_with_wonde
-    puts 'sync_with_wonde'
+    result = Utilities::SyncWithWonde.new(organisation_params, @organisation).call
+
+    if result[:success]
+      redirect_to edit_admins_organisation_path(@organisation), notice: 'Organisation was successfully synced with Wonde.'
+    else
+      flash.now[:alert] = result[:error]
+      render :edit, status: :unprocessable_entity
+    end
   end
 
   private

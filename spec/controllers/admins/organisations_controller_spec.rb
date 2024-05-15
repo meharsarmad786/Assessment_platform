@@ -238,24 +238,26 @@ RSpec.describe Admins::OrganisationsController do
     end
 
     describe '#sync_with_wonde' do
-      context 'when the wonde_id is valid' do
-        # it 'syncs the organisation with Wonde and retrieves the postcode' do
+      context 'when the organisation is successfully synced with Wonde' do
+        it 'redirects to the edit page with a notice' do
+          allow_any_instance_of(Utilities::SyncWithWonde).to receive(:call).and_return({ success: true })
+
+          get :sync_with_wonde, params: { id: organisation.id, organisation: { wonde_id: '12345' } }
+
+          expect(response).to redirect_to(edit_admins_organisation_path(organisation))
+          expect(flash[:notice]).to eq('Organisation was successfully synced with Wonde.')
+        end
       end
 
-      context 'when the wonde_id is nil' do
-        # it 'does not sync the organisation with Wonde and returns an error' do
-      end
+      context 'when the organisation is not successfully synced with Wonde' do
+        it 'renders the edit page with an alert' do
+          allow_any_instance_of(Utilities::SyncWithWonde).to receive(:call).and_return({ success: false, error: 'Error: 404 - Not Found' })
 
-      context 'when the wonde_id is present but wonde is not enabled' do
-        # it 'does not sync the organisation with Wonde and returns an error' do
-      end
+          get :sync_with_wonde, params: { id: organisation.id, organisation: { wonde_id: '' } }
 
-      context 'when the wonde_id is invalid' do
-        # it 'does not sync the organisation with Wonde and returns an error' do
-      end
-
-      context 'when the wonde_id cannot be found' do
-        # it 'does not sync the organisation with Wonde and returns an error' do
+          expect(response).to have_http_status(422)
+          expect(flash[:alert]).to eq('Error: 404 - Not Found')
+        end
       end
     end
   end

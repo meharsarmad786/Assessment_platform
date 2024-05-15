@@ -98,8 +98,8 @@ gem 'mixpanel-ruby'
 # For duplicating models with nested associations
 gem 'deep_cloneable', '~> 3.2.0'
 
-# For integration with Wonde
-gem 'wondeclient'
+# handle HTTP requests
+gem 'httparty'
 
 group :development, :test do
   # For loading ENV variables
