@@ -236,6 +236,28 @@ RSpec.describe Admins::OrganisationsController do
         end
       end
     end
+
+    describe '#sync_with_wonde' do
+      context 'when the wonde_id is valid' do
+        # it 'syncs the organisation with Wonde and retrieves the postcode' do
+      end
+
+      context 'when the wonde_id is nil' do
+        # it 'does not sync the organisation with Wonde and returns an error' do
+      end
+
+      context 'when the wonde_id is present but wonde is not enabled' do
+        # it 'does not sync the organisation with Wonde and returns an error' do
+      end
+
+      context 'when the wonde_id is invalid' do
+        # it 'does not sync the organisation with Wonde and returns an error' do
+      end
+
+      context 'when the wonde_id cannot be found' do
+        # it 'does not sync the organisation with Wonde and returns an error' do
+      end
+    end
   end
 
   context 'when a non-admin user is signed in' do

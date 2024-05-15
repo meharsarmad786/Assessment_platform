@@ -77,6 +77,12 @@ class Admins::OrganisationsController < Admins::BaseController
     end
   end
 
+  # GET admins/organisations/:id/sync_with_wonde
+  # Currently used to sync the organisation with Wonde and retrieve the postcode. Possible to extend.
+  def sync_with_wonde
+    puts 'sync_with_wonde'
+  end
+
   private
 
   def set_organisation

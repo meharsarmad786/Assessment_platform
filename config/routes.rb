@@ -175,7 +175,9 @@ Rails.application.routes.draw do
 
   namespace :admins do
     resources :users, only: [:index, :edit, :update, :destroy]
-    resources :organisations, only: [:index, :edit, :update]
+    resources :organisations, only: [:index, :edit, :update] do
+      get :sync_with_wonde, on: :member
+    end
     resources :otp_secrets, only: [:new, :create]
     resources :surveys, only: [:index, :new, :edit, :create, :update, :show] do
       resources :sections, except: [:show], module: 'surveys'
