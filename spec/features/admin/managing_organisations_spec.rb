@@ -75,6 +75,9 @@ RSpec.describe 'When managing users', type: :feature do
         expect(page).to have_text('Organisation was successfully updated.')
       end
 
+      # TODO: Fix this test
+      # Uncaught Error: Module build failed (from ./node_modules/@rails/webpacker/node_modules/babel-loader/lib/index.js):
+      # Error: error:0308010C:digital envelope routines::unsupported
       xcontext 'when Wonde is enabled' do
         before do
           # organisation.update!(wonde_enabled: true, wonde_id: 'A12345')
@@ -82,9 +85,7 @@ RSpec.describe 'When managing users', type: :feature do
         end
 
         it 'displays the postcode field', js: true do
-          sleep 5
           check 'organisation_wonde_enabled'
-          sleep 5
 
           expect(page).to have_field('organisation_postcode', readonly: true)
         end
