@@ -67,7 +67,6 @@ RSpec.describe 'When managing users', type: :feature do
 
         visit edit_admins_organisation_path(organisation)
 
-        expect(page).to have_text('Important: THINK ABOUT WHAT TO WRITE HERE')
         expect(page).to have_field('organisation_wonde_id', with: 'A12345')
 
         fill_in 'organisation_wonde_id', with: 'B6789'
@@ -77,10 +76,21 @@ RSpec.describe 'When managing users', type: :feature do
       end
 
       xcontext 'when Wonde is enabled' do
-        it 'displays the postcode field' do
+        before do
+          # organisation.update!(wonde_enabled: true, wonde_id: 'A12345')
+          visit edit_admins_organisation_path(organisation)
+        end
+
+        it 'displays the postcode field', js: true do
+          sleep 5
+          check 'organisation_wonde_enabled'
+          sleep 5
+
+          expect(page).to have_field('organisation_postcode', readonly: true)
         end
 
         it 'displays the sync with wonde button' do
+          expect(page).to have_button('Sync with Wonde')
         end
       end
 
@@ -91,11 +101,7 @@ RSpec.describe 'When managing users', type: :feature do
 
         find("label[for='organisation_wonde_enabled']").click
 
-        # expect page to have postcode field visible
-        # expect page to have wonde field readonly
-
         fill_in 'organisation_wonde_id', with: 'B6789'
-        fill_in 'organisation_postcode', with: 'SW1A 1AA'
         click_button 'Update'
 
         expect(page).to have_text('Organisation was successfully updated.')
