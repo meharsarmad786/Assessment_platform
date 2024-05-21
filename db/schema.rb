@@ -13,7 +13,6 @@
 ActiveRecord::Schema.define(version: 2024_05_14_100057) do
 
   # These are extensions that must be enabled in order to support this database
-  enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
 
   create_table "action_plan_items", force: :cascade do |t|

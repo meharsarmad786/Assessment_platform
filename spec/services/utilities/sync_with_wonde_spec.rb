@@ -26,7 +26,7 @@ RSpec.describe Utilities::SyncWithWonde, type: :service do
       end
 
       it 'updates the organisation with the wonde data' do
-        expect(organisation).to receive(:update).with(
+        expect(organisation).to receive(:update!).with(
           wonde_id: '123',
           wonde_enabled: true,
           postcode: 'SW1A 1AA',
@@ -36,7 +36,7 @@ RSpec.describe Utilities::SyncWithWonde, type: :service do
       end
 
       it 'returns a success hash' do
-        expect(subject.call).to eq({ success: true })
+        expect(subject.call).to eq({ success: true, message: 'Organisation was successfully synced with Wonde.' })
       end
     end
 
@@ -62,7 +62,13 @@ RSpec.describe Utilities::SyncWithWonde, type: :service do
       end
 
       it 'returns an error hash' do
-        expect(subject.call).to eq({ success: false, error: 'Error: 400 - {"body":"Bad Request"}' })
+        expect(subject.call).to eq({ success: false, message: 'Error: 400 - {"body":"Bad Request"}' })
+      end
+
+      it 'logs the error' do
+        expect(Rails.logger).to receive(:error).with('Error: 400 - {"body":"Bad Request"}')
+
+        subject.call
       end
     end
   end

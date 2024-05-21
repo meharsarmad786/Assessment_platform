@@ -1,9 +1,14 @@
 require 'httparty'
 
+# Service to sync the organisation with Wonde and retrieve the postcode.
+# It is used in the Admins::OrganisationsController.
+# Makes a call using HTTParty to the Wonde API. Retrieves the postcode and updates the organisation.
 module Utilities
   class SyncWithWonde
     include HTTParty
     base_uri 'https://api.wonde.com/v1.0'
+
+    attr_reader :params, :organisation, :options
 
     def initialize(params, organisation)
       @params = params
@@ -16,8 +21,12 @@ module Utilities
       }
     end
 
+    # GET /schools/:wonde_id
+    # returns a Hash{} from #parse_response
+    #         :success - Boolean
+    #         :message - String describing the result
     def call
-      response = self.class.get("/schools/#{@params[:wonde_id]}", @options)
+      response = self.class.get("/schools/#{params[:wonde_id]}", options)
       parse_response(response)
     end
 
@@ -26,21 +35,22 @@ module Utilities
     def parse_response(response)
       case response.code
       when 200, 201
-        update_organisation_with_wonde_data(response)
-        { success: true }
+        update_organisation_with_wonde_data!(response)
+        { success: true, message: 'Organisation was successfully synced with Wonde.' }
       else
-        { success: false, error: "Error: #{response.code} - #{response.body}" }
+        Rails.logger.error "Error: #{response.code} - #{response.body}"
+        { success: false, message: "Error: #{response.code} - #{response.body}" }
       end
     end
 
-    def update_organisation_with_wonde_data(response)
-      @organisation.update(wonde_hash(response))
+    def update_organisation_with_wonde_data!(response)
+      organisation.update!(wonde_hash(response))
     end
 
     def wonde_hash(response)
       {
-        wonde_id: @params[:wonde_id],
-        wonde_enabled: @params[:wonde_enabled],
+        wonde_id: params[:wonde_id],
+        wonde_enabled: params[:wonde_enabled],
         postcode: response['data']['address']['address_postcode'],
       }
     end

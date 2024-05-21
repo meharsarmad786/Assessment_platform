@@ -83,10 +83,10 @@ class Admins::OrganisationsController < Admins::BaseController
     result = Utilities::SyncWithWonde.new(organisation_params, @organisation).call
 
     if result[:success]
-      redirect_to edit_admins_organisation_path(@organisation), notice: 'Organisation was successfully synced with Wonde.'
+      redirect_to edit_admins_organisation_path(@organisation), notice: result[:message]
     else
-      flash.now[:alert] = result[:error]
-      render :edit, status: :unprocessable_entity
+      flash.now[:alert] = result[:message]
+      render :edit, status: 502 # bad gateway
     end
   end
 
