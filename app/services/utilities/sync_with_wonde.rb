@@ -8,8 +8,6 @@ module Utilities
     include HTTParty
     base_uri 'https://api.wonde.com/v1.0'
 
-    attr_reader :params, :organisation, :options
-
     def initialize(params, organisation)
       @params = params
       @organisation = organisation
@@ -31,6 +29,8 @@ module Utilities
     end
 
     private
+
+    attr_reader :params, :organisation, :options
 
     def parse_response(response)
       case response.code
