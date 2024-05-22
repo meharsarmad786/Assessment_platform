@@ -45,6 +45,6 @@
       .relative.py-10
         .absolute.bottom-0.left-0
           - if @organisation.wonde_enabled?
-            = form.submit 'Sync with Wonde', formaction: sync_with_wonde_admins_organisation_path(@organisation), formmethod: :get, class: "button blue-klein mt-6"
+            = form.submit 'Sync with Wonde', formaction: sync_with_wonde_admins_organisation_path(@organisation), class: "button blue-klein mt-6"
         .absolute.bottom-0.right-0
           = form.submit 'Update', class: 'button blue-klein mt-6', data: { confirm: 'Are you sure you want to change the owner?' }

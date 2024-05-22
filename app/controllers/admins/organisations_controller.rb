@@ -84,7 +84,7 @@ class Admins::OrganisationsController < Admins::BaseController
       redirect_back(fallback_location: edit_admins_organisation_path(@organisation), notice: result[:message])
     else
       flash.now[:alert] = result[:message]
-      render :edit, status: 502 # bad gateway
+      render :edit, status: 502 # Bad Gateway
     end
   end
 
