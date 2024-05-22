@@ -1,4 +1,4 @@
-.w-full.mb-5
+.w-full.mb-5{ data: { controller: 'wonde-enabled' } }
   %h1.title.large= "Edit #{@organisation.name}"
   .bg-white.border.rounded-lg.p-5
     = form_with(url: admins_organisation_path(@organisation), model: @organisation) do |form|
@@ -23,7 +23,7 @@
           = form.label :students_on_role, class: 'form-label' do
             Number of students
           = form.text_field :students_on_role, class: 'form-field', type: 'number', min: 0, required: @organisation.student_surveys_enabled?, data: { 'student-surveys-enabled-target': 'numberOfStudentsInput' }, value: @students_on_role
-      %div{ data: { controller: 'wonde-enabled' } }
+      %div
         .field
           = form.label :wonde_enabled, class: 'form-label' do
             = form.check_box :wonde_enabled, { data: { action: 'wonde-enabled#toggle', 'wonde-enabled-target': 'wondeToggle' }, checked: @organisation.wonde_enabled? }
@@ -43,8 +43,7 @@
             %p.text-sm.text-red.ml-2.mb-1 This data is updated when you sync with Wonde.
 
       .relative.py-10
-        .absolute.bottom-0.left-0
-          - if @organisation.wonde_enabled?
-            = form.submit 'Sync with Wonde', formaction: sync_with_wonde_admins_organisation_path(@organisation), class: "button blue-klein mt-6"
+        .absolute.bottom-0.left-0{ data: { 'wonde-enabled-target': 'syncButton' }, class: @organisation.wonde_enabled? ? nil : 'hidden' }
+          = form.submit 'Sync with Wonde', formaction: sync_with_wonde_admins_organisation_path(@organisation), class: "button blue-klein mt-6 #{@organisation.wonde_enabled? ? nil : 'opacity-50 cursor-not-allowed pointer-events-none' }"
         .absolute.bottom-0.right-0
           = form.submit 'Update', class: 'button blue-klein mt-6', data: { confirm: 'Are you sure you want to change the owner?' }
