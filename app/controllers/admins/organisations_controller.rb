@@ -45,9 +45,7 @@ class Admins::OrganisationsController < Admins::BaseController
       @organisation.update!(
         owner: new_owner,
         student_surveys_enabled_at: student_surveys_enabled_at,
-        wonde_id: organisation_params[:wonde_id],
-        wonde_enabled: organisation_params[:wonde_enabled],
-        postcode: organisation_params[:postcode],
+        **wonde_params,
       )
 
       if student_surveys_enabled_at.present?
@@ -71,7 +69,7 @@ class Admins::OrganisationsController < Admins::BaseController
         new_owner.send_reset_password_instructions
       end
 
-      redirect_to admins_organisations_path, notice: 'Organisation was successfully updated.'
+      redirect_back(fallback_location: admins_organisations_path, notice: 'Organisation was successfully updated.')
     rescue ActiveRecord::RecordInvalid
       render :edit, status: :unprocessable_entity
     end
@@ -83,7 +81,7 @@ class Admins::OrganisationsController < Admins::BaseController
     result = Utilities::SyncWithWonde.new(organisation_params, @organisation).call
 
     if result[:success]
-      redirect_to edit_admins_organisation_path(@organisation), notice: result[:message]
+      redirect_back(fallback_location: edit_admins_organisation_path(@organisation), notice: result[:message])
     else
       flash.now[:alert] = result[:message]
       render :edit, status: 502 # bad gateway
@@ -110,6 +108,18 @@ class Admins::OrganisationsController < Admins::BaseController
       :wonde_id,
       :wonde_enabled,
       :postcode,
+      :local_authority_code,
     )
+  end
+
+  # If wonde_enabled is unchecked and the form submitted, then the wonde params are set to nil.
+  def wonde_params
+    params.require(:organisation).permit(:wonde_id, :wonde_enabled, :postcode).tap do |params|
+      if params[:wonde_enabled] == '0'
+        params[:wonde_id] = nil
+        params[:postcode] = nil
+        params[:local_authority_code] = nil
+      end
+    end
   end
 end
