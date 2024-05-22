@@ -42,17 +42,17 @@ RSpec.describe Utilities::SyncWithWonde, type: :service do
       end
     end
 
-    context 'when the response is not successful' do
+    shared_examples 'a failed response' do |status_code, error_message|
       let(:params) { { wonde_id: '123', wonde_enabled: true } }
       let(:response) do
         {
-          'body' => 'Bad Request'
+          'body' => error_message
         }
       end
 
       before do
         stub_request(:get, 'https://api.wonde.com/v1.0/schools/123').to_return_json(
-          status: 400,
+          status: status_code,
           body: response,
         )
       end
@@ -67,15 +67,21 @@ RSpec.describe Utilities::SyncWithWonde, type: :service do
         expect(subject.call).to eq(
           {
             success: false,
-            message: 'Sync unsuccessful : Bad Request - Something was wrong with the request. Make sure you have to correct Wonde ID or contact your administrator.'
+            message: "Sync unsuccessful : #{error_message}"
           },
         )
       end
 
       it 'logs the error' do
-        expect(Rails.logger).to receive(:error).with('Error: 400 - {"body":"Bad Request"}')
+        expect(Rails.logger).to receive(:error).with("Error: #{status_code} - {\"body\":\"#{error_message}\"}")
 
         subject.call
+      end
+    end
+
+    Utilities::SyncWithWonde::ERROR_MESSAGES.each do |status_code, error_message|
+      context "when the response is not successful with status code #{status_code}" do
+        it_behaves_like 'a failed response', status_code, error_message
       end
     end
   end
