@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2024_05_14_100057) do
+ActiveRecord::Schema.define(version: 2024_05_22_100935) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -260,6 +260,7 @@ ActiveRecord::Schema.define(version: 2024_05_14_100057) do
     t.string "wonde_id"
     t.boolean "wonde_enabled", default: false
     t.string "postcode"
+    t.string "local_authority_code"
     t.index ["owner_id"], name: "index_organisations_on_owner_id"
   end
 

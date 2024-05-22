@@ -3,9 +3,9 @@ import { Controller } from "stimulus";
 export default class extends Controller {
   static targets = [
     "wondeFields",
-    "syncButton",
     "wondeId",
-    "wondeToggle"
+    "wondeToggle",
+    "syncButton",
   ];
 
   toggle(event) {
