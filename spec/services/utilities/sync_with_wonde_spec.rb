@@ -11,6 +11,7 @@ RSpec.describe Utilities::SyncWithWonde, type: :service do
       let(:response) do
         {
           'data' => {
+            'la_code' => '808',
             'address' => {
               'address_postcode' => 'SW1A 1AA'
             }
@@ -30,6 +31,7 @@ RSpec.describe Utilities::SyncWithWonde, type: :service do
           wonde_id: '123',
           wonde_enabled: true,
           postcode: 'SW1A 1AA',
+          local_authority_code: '808',
         )
 
         subject.call
@@ -61,8 +63,13 @@ RSpec.describe Utilities::SyncWithWonde, type: :service do
         subject.call
       end
 
-      it 'returns an error hash' do
-        expect(subject.call).to eq({ success: false, message: 'Error: 400 - {"body":"Bad Request"}' })
+      it 'returns a user friendly error message in the error hash' do
+        expect(subject.call).to eq(
+          {
+            success: false,
+            message: 'Sync unsuccessful : Bad Request - Something was wrong with the request. Make sure you have to correct Wonde ID or contact your administrator.'
+          },
+        )
       end
 
       it 'logs the error' do

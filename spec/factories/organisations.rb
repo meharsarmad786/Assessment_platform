@@ -8,6 +8,7 @@ FactoryBot.define do
     wonde_id { nil }
     wonde_enabled { false }
     postcode { nil }
+    local_authority_code { nil }
 
     trait :multi_academy_trust do
       school_type { 'multi_academy_trust' }
@@ -31,6 +32,7 @@ FactoryBot.define do
       wonde_id { FFaker::Guid.guid }
       wonde_enabled { true }
       postcode { FFaker::AddressUK.postcode }
+      local_authority_code { FFaker::PhoneNumber.area_code } # 3 digit number
     end
   end
 end
