@@ -213,6 +213,52 @@ RSpec.describe Admins::OrganisationsController do
           travel_back
         end
       end
+
+      context 'when updating wonde' do
+        context 'when it is valid' do
+          it 'it updates the organisation with the new params' do
+            patch :update, params: { id: organisation.id, organisation: { owner_id: owner.id, wonde_id: '12345', wonde_enabled: '1', postcode: 'E1 4EJ' } }
+
+            expect(response).to redirect_to(admins_organisations_path)
+            expect(flash[:notice]).to eq('Organisation was successfully updated.')
+            expect(organisation.reload.wonde_id).to eq('12345')
+            expect(organisation.reload.wonde_enabled).to eq(true)
+            expect(organisation.reload.postcode).to eq('E1 4EJ')
+          end
+        end
+
+        context 'when wonde is enabled but no wonde_id is provided' do
+          it 'is unprocessable' do
+            patch :update, params: { id: organisation.id, organisation: { owner_id: owner.id, wonde_id: '', wonde_enabled: '1', postcode: 'E1 4EJ' } }
+
+            expect(response).to have_http_status(422)
+          end
+        end
+      end
+    end
+
+    describe '#sync_with_wonde' do
+      context 'when the organisation is successfully synced with Wonde' do
+        it 'redirects to the edit page with a notice' do
+          allow_any_instance_of(Utilities::SyncWithWonde).to receive(:call).and_return({ success: true, message: 'Organisation was successfully synced with Wonde.' })
+
+          get :sync_with_wonde, params: { id: organisation.id, organisation: { wonde_id: '12345' } }
+
+          expect(response).to redirect_to(edit_admins_organisation_path(organisation))
+          expect(flash[:notice]).to eq('Organisation was successfully synced with Wonde.')
+        end
+      end
+
+      context 'when the organisation is not successfully synced with Wonde' do
+        it 'renders the edit page with an alert' do
+          allow_any_instance_of(Utilities::SyncWithWonde).to receive(:call).and_return({ success: false, message: 'Error: 404 - Not Found' })
+
+          get :sync_with_wonde, params: { id: organisation.id, organisation: { wonde_id: '' } }
+
+          expect(response).to have_http_status(502)
+          expect(flash[:alert]).to eq('Error: 404 - Not Found')
+        end
+      end
     end
   end
 

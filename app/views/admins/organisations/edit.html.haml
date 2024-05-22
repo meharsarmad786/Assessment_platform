@@ -1,6 +1,6 @@
 .w-full.mb-5
   %h1.title.large Edit organisation
-  .bg-white.border.rounded-lg.p-5
+  .bg-white.border.rounded-lg.p-5{ data: { controller: 'wonde-enabled' } }
     = form_with(url: admins_organisation_path(@organisation), model: @organisation) do |form|
       - if @organisation.errors.any?
         %div
@@ -14,6 +14,18 @@
         = form.label :owner_id, class: 'form-label'
         %p.text-sm.text-red.ml-2.mb-1 Important: Updating the owner will bump the current owner to a permitted viewer.
         = form.select :owner_id, options_from_collection_for_select(@organisation.users, 'id', 'email', @organisation.owner.id), {}, class: 'form-field'
+      %div
+        .field
+          = form.label :wonde_id, class: 'form-label'
+          = form.text_field :wonde_id, value: @organisation.wonde_id, class: 'form-field', data: { action: 'change->wonde-enabled#disableWonde', 'wonde-enabled-target': 'wondeId' }
+          .field
+            = form.label :wonde_enabled, class: 'form-label' do
+              = form.check_box :wonde_enabled, { data: { action: 'wonde-enabled#toggle', 'wonde-enabled-target': 'wondeToggle' }, checked: @organisation.wonde_enabled? }
+              %span.text-sm.font-extralight.antialiased Wonde integration enabled?
+          .field{ data: { 'wonde-enabled-target': 'wondeFields' }, class: @organisation.wonde_enabled? ? nil : 'hidden' }
+            = form.label :postcode, class: 'form-label'
+            = form.text_field :postcode, class: 'form-field', required: @organisation.wonde_enabled?, value: @organisation.postcode, readonly: true
+            %p.text-sm.text-red.ml-2.mb-1 You can only update this data by Synching with Wonde
       %div{ data: { controller: 'student-surveys-enabled' } }
         .field
           = form.label :student_surveys_enabled, class: 'form-label' do
@@ -24,5 +36,8 @@
             Number of students
           = form.text_field :students_on_role, class: 'form-field', type: 'number', min: 0, required: @organisation.student_surveys_enabled?, data: { 'student-surveys-enabled-target': 'numberOfStudentsInput' }, value: @students_on_role
 
-      .text-right
-        = form.submit 'Update', class: 'button blue-klein mt-6', data: { confirm: 'Are you sure you want to change the owner?' }
+      .relative.py-10
+        .absolute.bottom-0.left-0
+          = form.submit 'Sync with Wonde', formaction: sync_with_wonde_admins_organisation_path(@organisation), formmethod: :get, data: { 'wonde-enabled-target': 'syncButton' }, class: "button blue-klein mt-6 #{@organisation.wonde_enabled? ? nil : 'hidden' }"
+        .absolute.bottom-0.right-0
+          = form.submit 'Update', class: 'button blue-klein mt-6', data: { confirm: 'Are you sure you want to change the owner?' }
