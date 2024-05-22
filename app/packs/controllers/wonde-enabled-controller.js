@@ -3,7 +3,6 @@ import { Controller } from "stimulus";
 export default class extends Controller {
   static targets = [
     "wondeFields",
-    "syncButton",
     "wondeId",
     "wondeToggle"
   ];
@@ -13,7 +12,6 @@ export default class extends Controller {
 
     this.wondeIdTarget.required = isWondeEnabled;
     this.wondeFieldsTarget.classList.toggle("hidden");
-    this.syncButtonTarget.classList.toggle("hidden");
   }
 
   disableWonde(event) {
