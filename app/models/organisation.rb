@@ -18,7 +18,7 @@ class Organisation < ApplicationRecord
   validates :owner_is_senior, inclusion: { in: [true, nil] }
 
   validates :permitted_domains, presence: true
-  validates :wonde_id, uniqueness: true, allow_blank: true
+  validates :wonde_id, uniqueness: { message: I18n.t('activerecord.errors.models.organisation.attributes.wonde_id.uniqueness') }, allow_blank: true
   validates :wonde_id, presence: true, if: :wonde_enabled?
 
   def student_surveys_enabled?

@@ -250,12 +250,12 @@ RSpec.describe Admins::OrganisationsController do
       end
 
       context 'when the organisation is not successfully synced with Wonde' do
-        it 'renders the edit page with an alert' do
+        it 'redirects to the edit page with an alert' do
           allow_any_instance_of(Utilities::SyncWithWonde).to receive(:call).and_return({ success: false, message: 'Error: 404 - Not Found' })
 
           get :sync_with_wonde, params: { id: organisation.id, organisation: { wonde_id: '' } }
 
-          expect(response).to have_http_status(502)
+          expect(response).to have_http_status(302)
           expect(flash[:alert]).to eq('Error: 404 - Not Found')
         end
       end

@@ -1,5 +1,6 @@
 class Admins::OrganisationsController < Admins::BaseController
   before_action :set_organisation, except: :index
+  before_action :set_students_on_role, only: [:edit, :update, :sync_with_wonde]
 
   # GET admins/organisations
   def index
@@ -14,9 +15,7 @@ class Admins::OrganisationsController < Admins::BaseController
   end
 
   # GET admins/organisations/:id/edit
-  def edit
-    @students_on_role = @organisation.current_assessment.students_on_role
-  end
+  def edit; end
 
   # PATCH/PUT admins/organisations/:id
   # Currently used for updating the organisation owner. Possible to extend.
@@ -81,10 +80,9 @@ class Admins::OrganisationsController < Admins::BaseController
     result = Utilities::SyncWithWonde.new(organisation_params, @organisation).call
 
     if result[:success]
-      redirect_back(fallback_location: edit_admins_organisation_path(@organisation), notice: result[:message])
+      redirect_to edit_admins_organisation_path(@organisation), notice: result[:message]
     else
-      flash.now[:alert] = result[:message]
-      render :edit, status: 502 # Bad Gateway
+      redirect_back(fallback_location: admins_organisations_path, alert: result[:message])
     end
   end
 
@@ -92,6 +90,10 @@ class Admins::OrganisationsController < Admins::BaseController
 
   def set_organisation
     @organisation = Organisation.find(params[:id])
+  end
+
+  def set_students_on_role
+    @students_on_role = @organisation.current_assessment.students_on_role
   end
 
   def student_surveys_enabled_at
