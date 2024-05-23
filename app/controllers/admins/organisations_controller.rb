@@ -83,7 +83,9 @@ class Admins::OrganisationsController < Admins::BaseController
     if result[:success]
       redirect_to edit_admins_organisation_path(@organisation), notice: result[:message]
     else
-      redirect_back(fallback_location: admins_organisation_path, alert: result[:message])
+      flash.now[:alert] = result[:message]
+      @students_on_role = @organisation.current_assessment.students_on_role
+      render :edit, status: 502 # Bad Gateway
     end
   end
 
