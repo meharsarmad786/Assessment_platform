@@ -1,7 +1,7 @@
 #!/bin/bash
 
 readonly DB_NAME="gec_assessment_platform_development"
-readonly DB_URL_VARIABLE="HEROKU_POSTGRESQL_ONYX_URL"
+readonly DB_URL_VARIABLE="HEROKU_POSTGRESQL_AMBER_URL" # e.g. check `heroku config --app gec-assessment-staging | grep POSTGRESQL`
 readonly HEROKU_APP_NAME="gec-assessment-staging"
 
 # end early if there's a mistake somewhere or if any of the commands run fail
