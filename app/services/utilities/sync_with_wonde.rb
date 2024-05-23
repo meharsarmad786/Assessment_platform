@@ -13,7 +13,7 @@ module Utilities
       400 => 'Bad Request - Something was wrong with the request. Make sure you have to correct Wonde ID or contact your administrator.',
       401 => 'Unauthorized - API key is invalid. Contact your administrator.',
       403 => 'Forbidden - You do not have the correct permissions to view this school.',
-      404 => 'Not Found - The school could not be found. Make sure you have the correct Wonde ID.',
+      404 => 'School not found. Ensure you’re using the correct Wonde ID.',
       422 => 'Unprocessable Entity - Invalid data has been supplied, Make sure you have the correct Wonde ID or contact your admninistrator.',
       429 => 'Too many requests. Try again later.',
       500 => 'Internal Server Error - We had a problem with our server. Try again later.',
@@ -48,10 +48,10 @@ module Utilities
       case response.code
       when 200, 201
         update_organisation_with_wonde_data!(response)
-        { success: true, message: 'Organisation was successfully synced with Wonde.' }
+        { success: true, message: 'Organisation data successfully synced from Wonde.' }
       else
         Rails.logger.error "Error: #{response.code} - #{response.body}"
-        { success: false, message: "Sync unsuccessful : #{ERROR_MESSAGES[response.code]}" }
+        { success: false, message: "Sync unsuccessful: #{ERROR_MESSAGES[response.code]}" }
       end
     end
 

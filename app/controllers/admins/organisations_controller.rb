@@ -81,10 +81,9 @@ class Admins::OrganisationsController < Admins::BaseController
     result = Utilities::SyncWithWonde.new(organisation_params, @organisation).call
 
     if result[:success]
-      redirect_back(fallback_location: edit_admins_organisation_path(@organisation), notice: result[:message])
+      redirect_to edit_admins_organisation_path(@organisation), notice: result[:message]
     else
-      flash.now[:alert] = result[:message]
-      render :edit, status: 502 # Bad Gateway
+      redirect_back(fallback_location: admins_organisation_path, alert: result[:message])
     end
   end
 

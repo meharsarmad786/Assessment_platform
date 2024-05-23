@@ -3,7 +3,11 @@ require 'rails_helper'
 RSpec.describe Organisation, type: :model do
   subject { FactoryBot.build :organisation }
 
-  it { is_expected.to validate_uniqueness_of(:wonde_id).allow_blank }
+  it do
+    is_expected.to validate_uniqueness_of(:wonde_id).with_message(
+      I18n.t('activerecord.errors.models.organisation.attributes.wonde_id.uniqueness'),
+    ).allow_blank
+  end
 
   context 'when wonde_enabled? is true' do
     subject { FactoryBot.build :organisation, :with_wonde_enabled }

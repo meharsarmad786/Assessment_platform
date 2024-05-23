@@ -65,6 +65,8 @@ en:
           attributes:
             owner_is_senior:
               inclusion: "Please accept responsibility for GEC commitments"
+            wonde_id:
+              uniqueness: "Unable to save: Wonde ID must be unique and is already associated with another school."
         location:
           attributes:
             country:

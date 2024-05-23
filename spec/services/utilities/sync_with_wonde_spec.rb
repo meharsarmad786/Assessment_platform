@@ -38,7 +38,7 @@ RSpec.describe Utilities::SyncWithWonde, type: :service do
       end
 
       it 'returns a success hash' do
-        expect(subject.call).to eq({ success: true, message: 'Organisation was successfully synced with Wonde.' })
+        expect(subject.call).to eq({ success: true, message: 'Organisation data successfully synced from Wonde.' })
       end
     end
 
@@ -67,7 +67,7 @@ RSpec.describe Utilities::SyncWithWonde, type: :service do
         expect(subject.call).to eq(
           {
             success: false,
-            message: "Sync unsuccessful : #{error_message}"
+            message: "Sync unsuccessful: #{error_message}"
           },
         )
       end
