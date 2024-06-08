@@ -40,7 +40,7 @@ select
     	when 1 then 'progress'
     	when 2 then 'tick'
     	when 3 then 'likert_na'
-    end as question_type, --todo: stringify
+    end as question_type,
     
     
     -- aggregate responses
