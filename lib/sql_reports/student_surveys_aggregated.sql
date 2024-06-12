@@ -1,11 +1,11 @@
 -- This query is used to extract the aggregated student survey data
 
-select 
-	-- school and survey metadata
-	schools.name as school_name,
-	surveys.name as survey_name,
-	
-	-- assessment metadata
+select
+    -- school and survey metadata
+    schools.name as school_name,
+    surveys.name as survey_name,
+
+    -- assessment metadata
     assays.student_survey_launched_at as assessment_student_survey_launched_at,
     assays.num_of_respondents as assessment_num_of_respondents,
     assays.gender_pay_gap as assessment_gender_pay_gap,
@@ -15,65 +15,53 @@ select
     assays.mark as assessment_mark,
     assays.age_phase as assessment_age_phase,
     assays.students_on_role as assessment_students_on_role,
-    assays.full_time_staff as assessment_full_time_staff,
-    assays.part_time_staff as assessment_part_time_staff,
-    assays.focusing_on_whole_setting as assessment_focusing_on_whole_setting,
-    assays.existing_equalities_policy as assessment_existing_equalities_policy,
-    case 
-        when ass.respondent_type = 0 then 'employee'
-        when ass.respondent_type = 1 then 'representative'
-        when ass.respondent_type = 2 then 'student'
-    end as assessment_survey_respondent_type,
-    
+
+--    assays.full_time_staff as assessment_full_time_staff,
+--    assays.part_time_staff as assessment_part_time_staff,
+--    assays.focusing_on_whole_setting as assessment_focusing_on_whole_setting,
+--    assays.existing_equalities_policy as assessment_existing_equalities_policy,
+
     -- section and question metadata
     sections.title as section_title,
-    
-  	case 
-		when pq.number is null then sections.number || '.' || q.number::text
-		else sections.number || '.' || pq.number::text || '.' || q.number::text
-	end as question_number,
+
+    case
+        when pq.number is null then sections.number || '.' || q.number::text
+        else sections.number || '.' || pq.number::text || '.' || q.number::text
+    end as question_number,
 
     q.title as question_title,
 
     case q.response_type
-    	when 0 then 'likert'
-    	when 1 then 'progress'
-    	when 2 then 'tick'
-    	when 3 then 'likert_na'
+        when 0 then 'likert'
+        when 2 then 'tick'
+        when 3 then 'likert_na'
     end as question_type,
-    
-    
+
+
     -- aggregate responses
 
     aans.num_of_responses as responses_count,
-    
-    case 
-    	when q.response_type in (0, 3) -- likert, likert_na
-  
-		  then case answer_value_chosen_option::text
-			  when '0' then 'strongly_disagree'
-			  when '1' then 'disagree'
-			  when '2' then 'neutral'
-			  when '3' then 'agree'
-			  when '4' then 'strongly_agree'
-			  when '5' then 'na'
-		  end
-	
-	    when q.response_type = 1 -- progress
-			then case answer_value_chosen_option::text
-		    	when '0' then 'yes'
-      			when '1' then 'in_progress'
-      			when '2' then 'no'
-      			when '3' then 'dont_know'
-      		end
 
-	    when q.response_type = 2 -- tick
-	  		then 'NOT_SHOWN'
-	  	
-	end as responses_chosen_option,
-	
---	aggregated demographic data
+    case
+        when q.response_type in (0, 3) -- likert, likert_na
+
+        then 
+            case answer_value_chosen_option::text
+                when '0' then 'strongly_disagree'
+                when '1' then 'disagree'
+                when '2' then 'neutral'
+                when '3' then 'agree'
+                when '4' then 'strongly_agree'
+                when '5' then 'na'
+            end
+
+        when q.response_type = 2 -- tick
+        then 'NOT_SHOWN'
     
+    end as responses_chosen_option,
+
+    --	aggregated demographic data
+
     case aans.sex
         when 0 then 'boy'
         when 1 then 'girl'
@@ -148,27 +136,21 @@ select
         when 2 then 'previously_lower'
         when 3 then 'prefer_not_to_say'
     end as aggregated_socio_economic_status,
-    
+
     aans.comments as aggregated_comments
-	
-	
+
 from aggregated_answers aans
 
 inner join assessments assays on aans.assessment_id = assays.id
-inner join assessment_surveys ass on ass.assessment_id = assays.id and ass.respondent_type = 2 -- filter on students
 inner join organisations schools on schools.id = assays.organisation_id
-
 inner join questions q on q.id = aans.question_id
-left outer join questions pq on pq.id = q.parent_question_id
-
 inner join sections on sections.id = q.section_id
-inner join surveys on surveys.id = sections.survey_id and surveys.respondent_type = 2 -- filter on students. For some reason we need this filter here again. Implies a bug somewhere.
+inner join surveys on surveys.id = sections.survey_id and surveys.respondent_type = 2
+left join questions pq on q.parent_question_id = pq.id
 
-where 1=1
-
-order by 
-	school_name,
-	assays.id,
-	question_number,
-	aans.num_of_responses desc
+order by
+    school_name,
+    assays.id,
+    question_number,
+    aans.num_of_responses desc
 ;
