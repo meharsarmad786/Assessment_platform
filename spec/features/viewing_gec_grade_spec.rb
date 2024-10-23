@@ -150,7 +150,7 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
           click_link 'Your Badge explained'
           expect(page).to have_content mark_license_copy
           within('#default-mark-test') do
-            expect(page).to_not have_link(nil, { href: gold_assessment_path(assessment) })
+            expect(page).to_not have_link(href: gold_assessment_path(assessment))
           end
         end
       end
@@ -208,7 +208,7 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
           click_link 'Your Badge explained'
           expect(page).to have_content mark_license_copy
           within('#default-mark-test') do
-            expect(page).to_not have_link(nil, { href: silver_assessment_path(assessment) })
+            expect(page).to_not have_link(href: silver_assessment_path(assessment))
           end
         end
       end
@@ -264,7 +264,7 @@ RSpec.describe 'Viewing GEC mark', type: :feature do
           click_link 'Your Badge explained'
           expect(page).to have_content mark_license_copy
           within('#default-mark-test') do
-            expect(page).to_not have_link(nil, { href: bronze_assessment_path(assessment) })
+            expect(page).to_not have_link(href: bronze_assessment_path(assessment))
           end
         end
       end

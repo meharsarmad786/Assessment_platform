@@ -45,7 +45,7 @@ You'll also need to set up a Stripe account, webhook etc.
 ## Requirements
 
 - Rails 6.1.7
-- Ruby 2.7.8
+- Ruby 3.1.4
 - Node.js 16.18.1 
 - [Stripe CLI](https://stripe.com/docs/stripe-cli)
 - A copy of `config/credentials/development.key`, `config/master.key` and

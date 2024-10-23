@@ -92,7 +92,7 @@ class ActionPlanItemsController < ApplicationController
       remote_ip: request.remote_ip
     }
 
-    MixpanelTracker.track_add_action_plan_item(properties)
+    MixpanelTracker.track_add_action_plan_item(**properties)
   end
 
   def find_organisation!
