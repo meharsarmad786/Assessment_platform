@@ -15,7 +15,7 @@
     "@rails/actiontext": "^6.1.7",
     "@rails/activestorage": "^6.1.7",
     "@rails/ujs": "^6.1.7",
-    "@rails/webpacker": "^6.0.0-rc.6",
+    "shakapacker": "^6.0.0-rc.6",
     "@stripe/stripe-js": "^1.20.3",
     "@tailwindcss/aspect-ratio": "^0.3.0",
     "@tailwindcss/line-clamp": "^0.2.1",
@@ -53,7 +53,7 @@
   },
   "babel": {
     "presets": [
-      "./node_modules/@rails/webpacker/package/babel/preset.js"
+      "./node_modules/shakapacker/package/babel/preset.js"
     ]
   },
   "browserslist": [
