@@ -140,17 +140,6 @@ module Admins
       def assign_question_mapping!
         section_num, question_num = *params[:old_question].split(".")
         
-        # Show all possible matches for debugging
-        all_potential_matches = Question.joins(section: :survey)
-          .where(
-            "surveys.id = ? AND sections.number = ?",
-            params[:old_question_survey], section_num
-          )
-        
-        all_potential_matches.each do |q|
-          mapping_logger.debug "  - #{q.number}. #{q.id}: #{q.title}"
-        end
-        
         # Get exact match by number
         old_question = Question.joins(section: :survey)
           .find_by(
