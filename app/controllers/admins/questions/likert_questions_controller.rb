@@ -139,12 +139,48 @@ module Admins
 
       def assign_question_mapping!
         section_num, question_num = *params[:old_question].split(".")
+        
+        # Show all possible matches for debugging
+        all_potential_matches = Question.joins(section: :survey)
+          .where(
+            "surveys.id = ? AND sections.number = ?",
+            params[:old_question_survey], section_num
+          )
+        
+        all_potential_matches.each do |q|
+          mapping_logger.debug "  - #{q.number}. #{q.id}: #{q.title}"
+        end
+        
+        # Get exact match by number
         old_question = Question.joins(section: :survey)
           .find_by(
             "surveys.id = ? AND sections.number = ? AND questions.number = ?",
             params[:old_question_survey], section_num, question_num
           )
-
+        
+        # If we need to match by title as well
+        current_title = @question.title
+        if old_question && current_title.present?
+          # Look for questions with similar titles
+          similar_title_questions = Question.joins(section: :survey)
+            .where("surveys.id = ? AND LOWER(questions.title) LIKE ?", 
+                   params[:old_question_survey], "%#{current_title.downcase.first(20)}%")
+          
+          if similar_title_questions.any?
+            similar_title_questions.each do |q|
+            end
+            
+            # If we found a better match by title in the same section
+            better_match = similar_title_questions.find do |q| 
+              q.section.number.to_s == section_num && q.title.downcase.include?(current_title.downcase.first(20))
+            end
+            
+            if better_match
+              old_question = better_match
+            end
+          end
+        end
+        
         @question.old_question = old_question
       end
 
