@@ -125,7 +125,6 @@ class StaffSurvey < Result
   }, _prefix: true
 
   demographics_unfilterable! :disability_declared,
-    :identifies_disability_as,
     :belief_in_equal_opportunities,
     :socio_economic_status
 
