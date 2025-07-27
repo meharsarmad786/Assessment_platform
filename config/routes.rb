@@ -195,6 +195,12 @@ Rails.application.routes.draw do
       resources :recommendations, except: [:show], module: 'questions'
     end
     resources :active_surveys, only: [:index]
+    resources :survey_year_management, only: [:index, :destroy] do
+      collection do
+        post :duplicate_for_new_year
+        post :activate_surveys
+      end
+    end
     # Destroy is the same for all question types
     resources :questions, only: [:destroy]
     resources :countries, except: [:show]
