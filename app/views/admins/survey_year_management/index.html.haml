@@ -1,0 +1,73 @@
+.w-full.mb-5
+  %h1.title.large Survey Year Management
+  %p.text-sm.md:text-lg.font-normal.inline-block.my-4
+    Manage survey duplication and activation for the new school year
+
+.bg-white.border.rounded-sm.p-5.mb-8
+  %h2.text-base.md:text-lg.font-semibold.my-4 Current Active Surveys
+  - if @current_active_surveys.any?
+    .space-y-4
+      - @current_active_surveys.each do |active_survey|
+        - can_delete = active_survey.survey.assessment_surveys.empty? && !active_survey.survey.questions.joins(:answers).any?
+        .flex.items-center.justify-between.p-4.bg-gray-50.rounded{class: can_delete ? '' : 'bg-red-50'}
+          .flex-1
+            %h3.font-semibold= active_survey.survey.name
+            %p.text-sm.text-gray-600= survey_type_display_name(active_survey.respondent_type)
+            - unless can_delete
+              %p.text-xs.text-red-600.mt-1 Cannot delete - survey has responses or is in use
+          .flex.items-center.gap-4
+            %span.text-sm.text-gray-500
+              = active_survey.survey.draft ? 'Draft' : 'Published'
+            - if can_delete
+              = link_to 'Delete', admins_survey_year_management_path(active_survey.survey), 
+                method: :delete, 
+                data: { confirm: "Are you sure you want to delete '#{active_survey.survey.name}'? This survey is currently active and will be deactivated." }, 
+                class: 'button red text-sm'
+            - else
+              %span.text-sm.text-gray-400.opacity-50 Delete
+  - else
+    %p.text-gray-600 No active surveys found.
+
+.bg-white.border.rounded-sm.p-5.mb-8
+  %h2.text-base.md:text-lg.font-semibold.my-4 Duplicate Surveys for New Year
+  %p.text-sm.text-gray-600.mb-4
+    This will create copies of all currently active surveys for the new school year.
+  
+  = form_with url: duplicate_for_new_year_admins_survey_year_management_index_path, method: :post, local: true do |f|
+    .flex.items-center.gap-4.mb-4
+      = f.label :target_year, 'Target Year:', class: 'font-medium'
+      = f.number_field :target_year, value: Date.current.year + 1, min: Date.current.year, class: 'border rounded px-3 py-2'
+      %span.text-sm.text-gray-600 (e.g., 2025 for 2025/2026 school year)
+    
+    = f.submit 'Duplicate Surveys', class: 'button blue-klein', data: { confirm: 'Are you sure you want to duplicate all active surveys?' }
+
+.bg-white.border.rounded-sm.p-5
+  %h2.text-base.md:text-lg.font-semibold.my-4 All Surveys
+  %p.text-sm.text-gray-600.mb-4
+    Select surveys to activate for the new school year.
+  
+  = form_with url: activate_surveys_admins_survey_year_management_index_path, method: :post, local: true do |f|
+    .space-y-4
+      - @all_surveys.each do |survey|
+        - can_delete = survey.assessment_surveys.empty? && !survey.questions.joins(:answers).any?
+        .flex.items-center.justify-between.p-4.border.rounded{class: can_delete ? '' : 'bg-gray-50'}
+          .flex-1
+            %h3.font-semibold= survey.name
+            %p.text-sm.text-gray-600= survey_type_display_name(survey.respondent_type)
+            - unless can_delete
+              %p.text-xs.text-red-600.mt-1 Cannot delete - survey has responses or is in use
+          .flex.items-center.gap-4
+            %span.text-sm{class: survey.draft ? 'text-orange-600' : 'text-green-600'}
+              = survey.draft ? 'Draft' : 'Published'
+            = f.check_box "survey_ids[]", { multiple: true }, survey.id, nil
+            = f.label "survey_ids_#{survey.id}", 'Select', class: 'sr-only'
+            - if can_delete
+              = link_to 'Delete', admins_survey_year_management_path(survey), 
+                method: :delete, 
+                data: { confirm: "Are you sure you want to delete '#{survey.name}'? This action cannot be undone." }, 
+                class: 'button red text-sm'
+            - else
+              %span.text-sm.text-gray-400.opacity-50 Delete
+    
+    .mt-6
+      = f.submit 'Activate Selected Surveys', class: 'button blue-klein', data: { confirm: 'Are you sure you want to activate the selected surveys? This will deactivate all currently active surveys.' } 
