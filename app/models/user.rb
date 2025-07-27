@@ -45,7 +45,7 @@ class User < ApplicationRecord
 
   # Use this to enable certain features for devs (like rack-mini-profiler)
   def developer?
-    email.ends_with?('@pixielabs.io')
+    email.ends_with?('@thegec.education')
   end
 
   def current_assessment

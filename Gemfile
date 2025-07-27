@@ -110,7 +110,7 @@ group :development, :test do
   # For reporting to Semaphore
   gem 'rspec_junit_formatter'
   # Parallel tests
-  gem 'knapsack_pro'
+  gem 'knapsack_pro', '~> 7.14.0'
   gem 'guard'
   gem 'guard-rspec'
   gem 'spring-commands-rspec'

@@ -133,8 +133,8 @@ RSpec.describe OrganisationsController do
 
             email = ActionMailer::Base.deliveries.last
             # check the recipient
-            # Unless the app is running in Production, this email is sent to dev@pixielabs.io
-            expect(email.to).to include('dev@pixielabs.io')
+            # Unless the app is running in Production, this email is sent to techsupport@thegec.education
+            expect(email.to).to include('techsupport@thegec.education')
             # check the subject
             expect(email.subject).to eq("#{organisation.name} is interested in purchasing student surveys")
             # check the body

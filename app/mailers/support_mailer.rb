@@ -3,8 +3,8 @@ class SupportMailer < ApplicationMailer
   def request_demographic_data(organisation_id)
     @organisation = Organisation.find organisation_id
     # In production we want to send the email to Gem at the GEC (office@thegec.education).
-    # In all other cases we want to send the email to dev@pixielabs.io
-    email = ENV['SUPPORT_EMAIL_ADDRESS'].presence || 'dev@pixielabs.io'
+    # In all other cases we want to send the email to techsupport@thegec.education
+    email = ENV['SUPPORT_EMAIL_ADDRESS'].presence || 'techsupport@thegec.education'
 
     mail(
       to: email,
@@ -16,8 +16,8 @@ class SupportMailer < ApplicationMailer
   def request_student_survey(organisation_id)
     @organisation = Organisation.find organisation_id
     # In production we want to send the email to Gem at the GEC (office@thegec.education).
-    # In all other cases we want to send the email to dev@pixielabs.io
-    email = ENV['SUPPORT_EMAIL_ADDRESS'].presence || 'dev@pixielabs.io'
+    # In all other cases we want to send the email to techsupport@thegec.education
+    email = ENV['SUPPORT_EMAIL_ADDRESS'].presence || 'techsupport@thegec.education'
 
     mail(
       to: email,

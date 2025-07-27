@@ -19,8 +19,8 @@ RSpec.describe 'Requesting demographic data', type: :feature, js: true do
     end
 
     # Unless the app is running in Production, this email is sent
-    # to dev@pixielabs.io
-    email = 'dev@pixielabs.io'
+    # to techsupport@thegec.education
+    email = 'techsupport@thegec.education'
     organisation = assessment.organisation
     subject = "#{organisation.name} (#{organisation.id}) has requested their demographic data"
     open_email(email, with_subject: subject)
