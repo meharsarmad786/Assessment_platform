@@ -144,7 +144,7 @@ class DemographicsData
   def ignored?(row)
     # These demographic groups are ignored in results.
     # TODO: This is a bit of a hack, we should be able to do something more intelligent here.
-    ignored_keys = ['disability_declared', 'identifies_disability_as', 'belief_in_equal_opportunities']
+    ignored_keys = ['disability_declared', 'belief_in_equal_opportunities']
     return true if (row.label_keys & ignored_keys).any?
 
     # These labels are ignored in every demographic group.

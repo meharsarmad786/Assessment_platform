@@ -33,7 +33,7 @@ class StudentSurvey < Result
     never_lower: 0, currently_lower: 1, previously_lower: 2, prefer_not_to_say: 3
   }, _prefix: true
 
-  demographics_unfilterable! :identifies_disability_as
+  # demographics_unfilterable! :identifies_disability_as
 
   # Returns which country this submission is for. It'll either be the submission's location or the whole assessment location.
   def country
