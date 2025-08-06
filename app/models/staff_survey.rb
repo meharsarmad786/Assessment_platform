@@ -68,7 +68,6 @@ class StaffSurvey < Result
     physical: 0,
     invisible: 1,
     chronic: 2,
-    neurodivergence: 3,
     learning: 4,
     mental_health: 5,
     other: 6,
@@ -124,15 +123,98 @@ class StaffSurvey < Result
     _prefer_not_to_say: 2 # deprecated
   }, _prefix: true
 
+  # New demographic enums for enhanced framework
+  demographic_enum mental_health_experience: {
+    yes: 0,
+    no: 1,
+    prefer_not_to_say: 2
+  }, _prefix: true
+
+  demographic_enum neurodiversity_experience: {
+    yes: 0,
+    no: 1,
+    prefer_not_to_say: 2
+  }, _prefix: true
+
+  demographic_enum disability_experience: {
+    yes: 0,
+    no: 1,
+    prefer_not_to_say: 2
+  }, _prefix: true
+
+  demographic_enum lived_care_experience: {
+    yes: 0,
+    no: 1,
+    prefer_not_to_say: 2
+  }, _prefix: true
+
+  demographic_enum menopause_status: {
+    not_applicable: 0,
+    pre_menopause: 1,
+    peri_menopause: 2,
+    post_menopause: 3,
+    prefer_not_to_say: 4
+  }, _prefix: true
+
+  demographic_enum menopause_support_needed: {
+    yes: 0,
+    no: 1,
+    prefer_not_to_say: 2
+  }, _prefix: true
+
+  demographic_enum pregnancy_status: {
+    yes: 0,
+    no: 1,
+    prefer_not_to_say: 2
+  }, _prefix: true
+
+  demographic_enum migration_background: {
+    yes: 0,
+    no: 1,
+    prefer_not_to_say: 2
+  }, _prefix: true
+
+  demographic_enum migration_type: {
+    first_generation: 0,
+    second_generation: 1,
+    refugee: 2,
+    asylum_seeker: 3,
+    other: 4,
+    prefer_not_to_say: 5
+  }, _prefix: true
+
   demographics_unfilterable! :disability_declared,
     :belief_in_equal_opportunities,
-    :socio_economic_status
+    :socio_economic_status,
+    :mental_health_conditions,
+    :neurodiversity_conditions,
+    :disability_conditions,
+    :lived_care_types,
+    :caring_responsibilities,
+    :languages_spoken,
+    :nationality
 
   demographics_optional! :disability_declared,
     :identifies_disability_as,
     :pregnancy,
     :single_parent,
-    :belief_in_equal_opportunities
+    :belief_in_equal_opportunities,
+    :mental_health_experience,
+    :mental_health_conditions,
+    :neurodiversity_experience,
+    :neurodiversity_conditions,
+    :disability_experience,
+    :disability_conditions,
+    :lived_care_experience,
+    :lived_care_types,
+    :menopause_status,
+    :menopause_support_needed,
+    :pregnancy_status,
+    :caring_responsibilities,
+    :nationality,
+    :languages_spoken,
+    :migration_background,
+    :migration_type
 
   belongs_to :employee
 
@@ -143,7 +225,16 @@ class StaffSurvey < Result
     [:religion, :prefer_not_to_say],
     [:parental_status, :prefer_not_to_say],
     [:disability, :prefer_not_to_say],
-    [:ethnic_group, :prefer_not_to_say]
+    [:ethnic_group, :prefer_not_to_say],
+    [:mental_health_experience, :prefer_not_to_say],
+    [:neurodiversity_experience, :prefer_not_to_say],
+    [:disability_experience, :prefer_not_to_say],
+    [:lived_care_experience, :prefer_not_to_say],
+    [:menopause_status, :prefer_not_to_say],
+    [:menopause_support_needed, :prefer_not_to_say],
+    [:pregnancy_status, :prefer_not_to_say],
+    [:migration_background, :prefer_not_to_say],
+    [:migration_type, :prefer_not_to_say]
   ].freeze
 
   # Snippet of SQL that refers to the demographics we don't want to group

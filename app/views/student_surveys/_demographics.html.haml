@@ -77,3 +77,150 @@
       Where am I on my local ladder?
     - @demographics[:socio_economic_status].each do |key, value|
       = render 'radio_button', form: form, field: :socio_economic_status, value: key, label:  t("student_survey.socio_economic_status.#{key}"), is_required: true
+
+-# New Mental Health Section (Age-appropriate)
+- if hidden_demographics.include? 'mental_health_experience'
+  = render 'hidden_demographic', form: form, field: :mental_health_experience
+- else
+  %div{data: {controller: 'unfolding-demographics'}}
+    .mb-7.lg:mb-10
+      = render 'field_label' do
+        Do you sometimes feel worried or sad?
+      - @demographics[:mental_health_experience].each do |key, value|
+        = render 'radio_button',
+          form: form,
+          field: :mental_health_experience,
+          value: key,
+          label: t("student_survey.mental_health_experience.#{key}"),
+          is_required: false,
+          unfold_if_selected: key == 'yes'
+
+    %div{data: {unfolding_demographics_target: 'unfolding'}}
+      .mb-7.lg:mb-10
+        = render 'field_label' do
+          What feelings do you have? (You can pick more than one)
+        - mental_health_options = ['worry', 'sadness', 'anger', 'fear', 'loneliness', 'stress', 'other']
+        - mental_health_options.each do |option|
+          = render 'checkbox',
+            form: form,
+            field: :mental_health_conditions,
+            value: option,
+            label: t("student_survey.mental_health_conditions.#{option}")
+          
+
+-# New Neurodiversity Section (Age-appropriate)
+- if hidden_demographics.include? 'neurodiversity_experience'
+  = render 'hidden_demographic', form: form, field: :neurodiversity_experience
+- else
+  %div{data: {controller: 'unfolding-demographics'}}
+    .mb-7.lg:mb-10
+      = render 'field_label' do
+        Do you think differently to other people?
+      - @demographics[:neurodiversity_experience].each do |key, value|
+        = render 'radio_button',
+          form: form,
+          field: :neurodiversity_experience,
+          value: key,
+          label: t("student_survey.neurodiversity_experience.#{key}"),
+          is_required: false,
+          unfold_if_selected: key == 'yes'
+
+    %div{data: {unfolding_demographics_target: 'unfolding'}}
+      .mb-7.lg:mb-10
+        = render 'field_label' do
+          How do you think differently? (You can pick more than one)
+        - neurodiversity_options = ['autism', 'adhd', 'dyslexia', 'dyspraxia', 'dyscalculia', 'other']
+        - neurodiversity_options.each do |option|
+          = render 'checkbox',
+            form: form,
+            field: :neurodiversity_conditions,
+            value: option,
+            label: t("student_survey.neurodiversity_conditions.#{option}")
+          
+
+-# New Lived Care Experience Section (Safeguarding-conscious)
+- if hidden_demographics.include? 'lived_care_experience'
+  = render 'hidden_demographic', form: form, field: :lived_care_experience
+- else
+  %div{data: {controller: 'unfolding-demographics'}}
+    .mb-7.lg:mb-10
+      = render 'field_label' do
+        Have you ever lived with someone who is not your birth family?
+      - @demographics[:lived_care_experience].each do |key, value|
+        = render 'radio_button',
+          form: form,
+          field: :lived_care_experience,
+          value: key,
+          label: t("student_survey.lived_care_experience.#{key}"),
+          is_required: false,
+          unfold_if_selected: key == 'yes'
+
+    %div{data: {unfolding_demographics_target: 'unfolding'}}
+      .mb-7.lg:mb-10
+        = render 'field_label' do
+          Who did you live with? (You can pick more than one)
+        - care_types = ['foster_carers', 'adoptive_family', 'residential_care', 'kinship_carers', 'other']
+        - care_types.each do |option|
+          = render 'checkbox',
+            form: form,
+            field: :lived_care_types,
+            value: option,
+            label: t("student_survey.lived_care_types.#{option}")
+          
+
+-# New Young Carer Status Section (Safeguarding-conscious)
+- if hidden_demographics.include? 'young_carer_status'
+  = render 'hidden_demographic', form: form, field: :young_carer_status
+- else
+  .mb-7.lg:mb-10
+    = render 'field_label' do
+      Do you help someone at home?
+    - @demographics[:young_carer_status].each do |key, value|
+      = render 'radio_button', form: form, field: :young_carer_status, value: key, label: t("student_survey.young_carer_status.#{key}"), is_required: false
+
+-# New Nationality Section
+.mb-7.lg:mb-10
+  = render 'field_label' do
+    What country am I from?
+  .nationality-select
+    = form.select :nationality, 
+      options_for_select(@nationalities, form.object.nationality),
+      { prompt: 'Choose your country' },
+      { class: 'form-select', data: { controller: 'searchable-select' } }
+
+-# New Languages Section (Age-appropriate)
+.mb-7.lg:mb-10
+  = render 'field_label' do
+    What languages do I speak? (You can pick more than one)
+  - language_options = ['english', 'welsh', 'scottish_gaelic', 'irish', 'french', 'german', 'spanish', 'italian', 'portuguese', 'polish', 'urdu', 'punjabi', 'bengali', 'arabic', 'mandarin', 'cantonese', 'other']
+  - language_options.each do |option|
+    = render 'checkbox',
+      form: form,
+      field: :languages_spoken,
+      value: option,
+      label: t("student_survey.languages_spoken.#{option}")
+
+
+-# New Migration Background Section (Age-appropriate)
+- if hidden_demographics.include? 'migration_background'
+  = render 'hidden_demographic', form: form, field: :migration_background
+- else
+  %div{data: {controller: 'unfolding-demographics'}}
+    .mb-7.lg:mb-10
+      = render 'field_label' do
+        Did my family come from another country?
+      - @demographics[:migration_background].each do |key, value|
+        = render 'radio_button',
+          form: form,
+          field: :migration_background,
+          value: key,
+          label: t("student_survey.migration_background.#{key}"),
+          is_required: false,
+          unfold_if_selected: key == 'yes'
+
+    %div{data: {unfolding_demographics_target: 'unfolding'}}
+      .mb-7.lg:mb-10
+        = render 'field_label' do
+          How did my family come to this country?
+        - @demographics[:migration_type].each do |key, value|
+          = render 'radio_button', form: form, field: :migration_type, value: key, label: t("student_survey.migration_type.#{key}"), is_required: false

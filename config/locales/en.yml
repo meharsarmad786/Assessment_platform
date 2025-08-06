@@ -218,7 +218,6 @@ en:
             physical: Physical Disability
             invisible: Invisible Disability
             chronic: Chronic illness/pain
-            neurodivergence: Neurodivergence
             learning: Additional learning Needs
             mental_health: Well-being and mental health needs
             other: Something else
@@ -289,7 +288,6 @@ en:
       physical: Physical disability
       invisible: Invisible disability
       chronic: Chronic illness/ pain
-      neurodivergence: Neurodivergence
       learning: Additional learning needs
       mental_health: Well-being and mental health needs
       other: Something else
@@ -465,6 +463,200 @@ en:
       group_f: KS5
       group_g: 18+
       prefer_not_to_say: I'd prefer not to say
+
+  # New Staff Survey Demographics
+  mental_health_experience:
+    yes: "Yes, I experience mental health challenges"
+    no: "No, I don't experience mental health challenges"
+    prefer_not_to_say: "I'd prefer not to say"
+
+  mental_health_conditions:
+    anxiety: "Anxiety"
+    depression: "Depression"
+    bipolar: "Bipolar disorder"
+    ptsd: "Post-traumatic stress disorder (PTSD)"
+    ocd: "Obsessive-compulsive disorder (OCD)"
+    eating_disorder: "Eating disorder"
+    other: "Other"
+
+  neurodiversity_experience:
+    yes: "Yes, I identify as neurodivergent"
+    no: "No, I don't identify as neurodivergent"
+    prefer_not_to_say: "I'd prefer not to say"
+
+  neurodiversity_conditions:
+    autism: "Autism"
+    adhd: "Attention deficit hyperactivity disorder (ADHD)"
+    dyslexia: "Dyslexia"
+    dyspraxia: "Dyspraxia"
+    dyscalculia: "Dyscalculia"
+    tourette_syndrome: "Tourette syndrome"
+    other: "Other"
+
+  disability_experience:
+    yes: "Yes, I have a disability or long-term condition"
+    no: "No, I don't have a disability or long-term condition"
+    prefer_not_to_say: "I'd prefer not to say"
+
+  disability_conditions:
+    mobility: "Mobility impairment"
+    visual: "Visual impairment"
+    hearing: "Hearing impairment"
+    speech: "Speech impairment"
+    cognitive: "Cognitive impairment"
+    chronic_pain: "Chronic pain"
+    chronic_illness: "Chronic illness"
+    other: "Other"
+
+  lived_care_experience:
+    yes: "Yes, I have lived experience of care"
+    no: "No, I don't have lived experience of care"
+    prefer_not_to_say: "I'd prefer not to say"
+
+  lived_care_types:
+    foster_care: "Foster care"
+    adoption: "Adoption"
+    residential_care: "Residential care"
+    kinship_care: "Kinship care"
+    supported_living: "Supported living"
+    other: "Other"
+
+  menopause_status:
+    not_applicable: "Not applicable"
+    pre_menopause: "Pre-menopause"
+    peri_menopause: "Peri-menopause"
+    post_menopause: "Post-menopause"
+    prefer_not_to_say: "I'd prefer not to say"
+
+  menopause_support_needed:
+    yes: "Yes, I need workplace support"
+    no: "No, I don't need workplace support"
+    prefer_not_to_say: "I'd prefer not to say"
+
+  pregnancy_status:
+    yes: "Yes, I am currently pregnant or planning to become pregnant"
+    no: "No, I am not currently pregnant or planning to become pregnant"
+    prefer_not_to_say: "I'd prefer not to say"
+
+  caring_responsibilities:
+    children: "Children"
+    elderly_parents: "Elderly parents"
+    disabled_family_member: "Disabled family member"
+    partner: "Partner"
+    other_family: "Other family member"
+    other: "Other"
+
+  languages_spoken:
+    english: "English"
+    welsh: "Welsh"
+    scottish_gaelic: "Scottish Gaelic"
+    irish: "Irish"
+    french: "French"
+    german: "German"
+    spanish: "Spanish"
+    italian: "Italian"
+    portuguese: "Portuguese"
+    polish: "Polish"
+    urdu: "Urdu"
+    punjabi: "Punjabi"
+    bengali: "Bengali"
+    arabic: "Arabic"
+    mandarin: "Mandarin Chinese"
+    cantonese: "Cantonese Chinese"
+    other: "Other"
+
+  migration_background:
+    yes: "Yes, I have a migration or refugee background"
+    no: "No, I don't have a migration or refugee background"
+    prefer_not_to_say: "I'd prefer not to say"
+
+  migration_type:
+    first_generation: "First generation (I migrated)"
+    second_generation: "Second generation (my parents migrated)"
+    refugee: "Refugee"
+    asylum_seeker: "Asylum seeker"
+    other: "Other"
+    prefer_not_to_say: "I'd prefer not to say"
+
+  student_survey:
+    # ... existing translations ...
+    
+    # New Student Survey Demographics (Age-appropriate)
+    mental_health_experience:
+      yes: "Yes, I sometimes feel worried or sad"
+      no: "No, I don't feel worried or sad"
+      prefer_not_to_say: "I'd prefer not to say"
+    
+    mental_health_conditions:
+      worry: "Worry"
+      sadness: "Sadness"
+      anger: "Anger"
+      fear: "Fear"
+      loneliness: "Loneliness"
+      stress: "Stress"
+      other: "Other"
+    
+    neurodiversity_experience:
+      yes: "Yes, I think differently to other people"
+      no: "No, I don't think differently to other people"
+      prefer_not_to_say: "I'd prefer not to say"
+    
+    neurodiversity_conditions:
+      autism: "Autism"
+      adhd: "ADHD"
+      dyslexia: "Dyslexia"
+      dyspraxia: "Dyspraxia"
+      dyscalculia: "Dyscalculia"
+      other: "Other"
+    
+    lived_care_experience:
+      yes: "Yes, I have lived with someone who is not my birth family"
+      no: "No, I haven't lived with someone who is not my birth family"
+      prefer_not_to_say: "I'd prefer not to say"
+    
+    lived_care_types:
+      foster_carers: "Foster carers"
+      adoptive_family: "Adoptive family"
+      residential_care: "Residential care"
+      kinship_carers: "Kinship carers"
+      other: "Other"
+    
+    young_carer_status:
+      yes: "Yes, I help someone at home"
+      no: "No, I don't help someone at home"
+      prefer_not_to_say: "I'd prefer not to say"
+    
+    languages_spoken:
+      english: "English"
+      welsh: "Welsh"
+      scottish_gaelic: "Scottish Gaelic"
+      irish: "Irish"
+      french: "French"
+      german: "German"
+      spanish: "Spanish"
+      italian: "Italian"
+      portuguese: "Portuguese"
+      polish: "Polish"
+      urdu: "Urdu"
+      punjabi: "Punjabi"
+      bengali: "Bengali"
+      arabic: "Arabic"
+      mandarin: "Mandarin Chinese"
+      cantonese: "Cantonese Chinese"
+      other: "Other"
+    
+    migration_background:
+      yes: "Yes, my family came from another country"
+      no: "No, my family didn't come from another country"
+      prefer_not_to_say: "I'd prefer not to say"
+    
+    migration_type:
+      first_generation: "My family came to this country"
+      second_generation: "My parents came to this country"
+      refugee: "My family came as refugees"
+      asylum_seeker: "My family came as asylum seekers"
+      other: "Other"
+      prefer_not_to_say: "I'd prefer not to say"
 
   helpers:
     label:

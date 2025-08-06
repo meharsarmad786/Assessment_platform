@@ -33,7 +33,64 @@ class StudentSurvey < Result
     never_lower: 0, currently_lower: 1, previously_lower: 2, prefer_not_to_say: 3
   }, _prefix: true
 
-  # demographics_unfilterable! :identifies_disability_as
+  # New demographic enums for enhanced student framework (age-appropriate)
+  demographic_enum mental_health_experience: {
+    yes: 0,
+    no: 1,
+    prefer_not_to_say: 2
+  }, _prefix: true
+
+  demographic_enum neurodiversity_experience: {
+    yes: 0,
+    no: 1,
+    prefer_not_to_say: 2
+  }, _prefix: true
+
+  demographic_enum lived_care_experience: {
+    yes: 0,
+    no: 1,
+    prefer_not_to_say: 2
+  }, _prefix: true
+
+  demographic_enum young_carer_status: {
+    yes: 0,
+    no: 1,
+    prefer_not_to_say: 2
+  }, _prefix: true
+
+  demographic_enum migration_background: {
+    yes: 0,
+    no: 1,
+    prefer_not_to_say: 2
+  }, _prefix: true
+
+  demographic_enum migration_type: {
+    first_generation: 0,
+    second_generation: 1,
+    refugee: 2,
+    asylum_seeker: 3,
+    other: 4,
+    prefer_not_to_say: 5
+  }, _prefix: true
+
+  demographics_unfilterable! :identifies_disability_as,
+    :mental_health_conditions,
+    :neurodiversity_conditions,
+    :lived_care_types,
+    :languages_spoken,
+    :nationality
+
+  demographics_optional! :mental_health_experience,
+    :mental_health_conditions,
+    :neurodiversity_experience,
+    :neurodiversity_conditions,
+    :lived_care_experience,
+    :lived_care_types,
+    :young_carer_status,
+    :nationality,
+    :languages_spoken,
+    :migration_background,
+    :migration_type
 
   # Returns which country this submission is for. It'll either be the submission's location or the whole assessment location.
   def country
@@ -50,7 +107,13 @@ class StudentSurvey < Result
     [:religion, :prefer_not_to_say],
     [:age_group, :prefer_not_to_say],
     [:parental_status, :prefer_not_to_say],
-    [:socio_economic_status, :prefer_not_to_say]
+    [:socio_economic_status, :prefer_not_to_say],
+    [:mental_health_experience, :prefer_not_to_say],
+    [:neurodiversity_experience, :prefer_not_to_say],
+    [:lived_care_experience, :prefer_not_to_say],
+    [:young_carer_status, :prefer_not_to_say],
+    [:migration_background, :prefer_not_to_say],
+    [:migration_type, :prefer_not_to_say]
   ].freeze
 
   def survey_type

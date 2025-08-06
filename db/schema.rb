@@ -10,9 +10,10 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2024_05_22_100935) do
+ActiveRecord::Schema.define(version: 2025_08_06_222525) do
 
   # These are extensions that must be enabled in order to support this database
+  enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
 
   create_table "action_plan_items", force: :cascade do |t|
@@ -117,6 +118,23 @@ ActiveRecord::Schema.define(version: 2024_05_22_100935) do
     t.integer "pregnancy"
     t.integer "socio_economic_status"
     t.integer "age_group"
+    t.integer "mental_health_experience"
+    t.json "mental_health_conditions"
+    t.integer "neurodiversity_experience"
+    t.json "neurodiversity_conditions"
+    t.integer "disability_experience"
+    t.json "disability_conditions"
+    t.integer "lived_care_experience"
+    t.json "lived_care_types"
+    t.integer "menopause_status"
+    t.integer "menopause_support_needed"
+    t.integer "pregnancy_status"
+    t.json "caring_responsibilities"
+    t.string "nationality"
+    t.json "languages_spoken"
+    t.integer "migration_background"
+    t.integer "migration_type"
+    t.integer "young_carer_status"
     t.index ["assessment_id"], name: "index_aggregated_answers_on_assessment_id"
     t.index ["department_id"], name: "index_aggregated_answers_on_department_id"
     t.index ["location_id"], name: "index_aggregated_answers_on_location_id"
@@ -239,6 +257,19 @@ ActiveRecord::Schema.define(version: 2024_05_22_100935) do
     t.index ["representative_id"], name: "index_locations_on_representative_id"
   end
 
+  create_table "nationalities", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "code", null: false
+    t.boolean "active", default: true
+    t.integer "sort_order", default: 0
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["active"], name: "index_nationalities_on_active"
+    t.index ["code"], name: "index_nationalities_on_code", unique: true
+    t.index ["name"], name: "index_nationalities_on_name", unique: true
+    t.index ["sort_order"], name: "index_nationalities_on_sort_order"
+  end
+
   create_table "organisations", force: :cascade do |t|
     t.string "name"
     t.text "reason_for_signup"
@@ -347,6 +378,22 @@ ActiveRecord::Schema.define(version: 2024_05_22_100935) do
     t.integer "single_parent"
     t.integer "pregnancy"
     t.integer "socio_economic_status"
+    t.integer "mental_health_experience"
+    t.json "mental_health_conditions"
+    t.integer "neurodiversity_experience"
+    t.json "neurodiversity_conditions"
+    t.integer "disability_experience"
+    t.json "disability_conditions"
+    t.integer "lived_care_experience"
+    t.json "lived_care_types"
+    t.integer "menopause_status"
+    t.integer "menopause_support_needed"
+    t.integer "pregnancy_status"
+    t.json "caring_responsibilities"
+    t.string "nationality"
+    t.json "languages_spoken"
+    t.integer "migration_background"
+    t.integer "migration_type"
     t.index ["employee_id"], name: "index_staff_surveys_on_employee_id"
   end
 
@@ -362,6 +409,16 @@ ActiveRecord::Schema.define(version: 2024_05_22_100935) do
     t.integer "socio_economic_status"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.integer "mental_health_experience"
+    t.integer "neurodiversity_experience"
+    t.json "neurodiversity_conditions"
+    t.integer "lived_care_experience"
+    t.string "nationality"
+    t.json "languages_spoken"
+    t.integer "migration_background"
+    t.integer "young_carer_status"
+    t.json "mental_health_conditions"
+    t.json "lived_care_types"
     t.index ["student_id"], name: "index_student_surveys_on_student_id"
   end
 
