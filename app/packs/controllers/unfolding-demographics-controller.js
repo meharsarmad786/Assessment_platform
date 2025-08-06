@@ -38,7 +38,7 @@ export default class extends Controller {
     // Uncheck everything within the unfolding answers so they don't
     // accidentally get submitted. It also feels weird if it folds & then
     // unfolds again and your answers are still there.
-    const inputs = this.unfoldingTarget.querySelectorAll('input[type=radio]');
+    const inputs = this.unfoldingTarget.querySelectorAll('input[type=radio], input[type=checkbox]');
     inputs.forEach((input) => input.checked = false);
   }
 
