@@ -89,6 +89,7 @@ en:
             sexuality: Orientation
             ethnic_group: Race / Ethnicity
             disability: Disability / Additional Needs
+            identifies_disability_as: Disability Type
             religion: Religion
             age: Age
             age_group: Age Group
@@ -144,6 +145,15 @@ en:
             both: Both disabled & add. needs
             # Group
             disabled_or_additional_needs: Disabled or additional needs
+          identifies_disability_as:
+            physical: Physical Disability
+            invisible: Invisible Disability
+            chronic: Chronic illness/pain
+            neurodivergence: Neurodivergence
+            learning: Additional learning Needs
+            mental_health: Well-being and mental health needs
+            other: Something else
+            none: No disability/additional needs
           belief_in_equal_opportunities:
             "yes": "Yes"
             "no": "No"
