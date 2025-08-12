@@ -408,9 +408,9 @@ en:
       boy: Boy
       intersex: Intersex
       man: Man
-      none: I do not identify as having a sex
-      not_listed: I identify my sex as something that isn’t listed here
-      prefer_not_to_say: I'd prefer not to say
+      none: None
+      not_listed: Not Listed (please specify)
+      prefer_not_to_say: Prefer Not To Say
       trans_man: Trans man
       trans_woman: Trans woman
       woman: Woman

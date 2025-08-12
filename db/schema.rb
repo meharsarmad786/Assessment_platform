@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2025_08_06_222525) do
+ActiveRecord::Schema.define(version: 2025_08_12_233300) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -394,6 +394,7 @@ ActiveRecord::Schema.define(version: 2025_08_06_222525) do
     t.json "languages_spoken"
     t.integer "migration_background"
     t.integer "migration_type"
+    t.string "sex_not_listed_text"
     t.index ["employee_id"], name: "index_staff_surveys_on_employee_id"
   end
 

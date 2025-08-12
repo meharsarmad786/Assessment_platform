@@ -89,7 +89,8 @@ class StaffSurveysController < ApplicationController
       :lived_care_types,
       :caring_responsibilities,
       :languages_spoken,
-      :nationality
+      :nationality,
+      :sex_not_listed_text
     ]
     
     # Permit the fields and also permit arrays for JSON fields
