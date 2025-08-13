@@ -355,18 +355,20 @@ en:
       black_african_caribbean_or_black_british: Black, African, Caribbean (including Black British, African American etc)
       black_caribbean: Caribbean
       black_other: Any other Black / African / Caribbean background
-      indigenous: Indigenous (including Native American, Alaska Native, Native Hawaiian, Pacific Islander, Aboriginal, First Nations etc)
-      mixed_other: Mixed or Multiple ethnic groups
+      indigenous: Indigenous (including Native American, Alaska Native, Native Hawaiian, Pacific Islander, Aboriginal, First Nations, Torres Strait Islander, Māori)
+      gypsy_roma_traveller: Gypsy, Roma, Traveller (including Showman/Showwoman)
+      mixed_other: Mixed or Multiple ethnic groups (please specify if you wish)
       mixed_white_and_black_caribbean: White and Black Caribbean
       mixed_white_and_black_african: White and Black African
       mixed_white_and_asian: White and Asian
+      arab: Arab (including Arab British, Arab American, Other Arab)
       other_arab: Arab (including Arab British, Arab American etc)
       other_other: I identify as a race or ethnicity that's not listed here
       prefer_not_to_say: I'd prefer not to say
       white_british: English / Welsh / Scottish / Northern Irish / British
       white_irish: Irish
       white_other: Any other White background
-      white_any: White
+      white_any: White (including White British, White Irish, White Australian, White European, White Other)
       white_traveller: Gypsy or Irish Traveller
     gender:
       man: Man
@@ -414,6 +416,15 @@ en:
       trans_man: Trans man
       trans_woman: Trans woman
       woman: Woman
+    pronouns:
+      he_him: He / Him
+      she_her: She / Her
+      they_them: They / Them
+      he_they: He / They
+      she_they: She / They
+      it_its: It / Its
+      other: Other (please specify)
+      prefer_not_to_say: Prefer Not To Say
     sexuality:
       heterosexual: Heterosexual
       lgbq: LGBQ+ (Lesbian, Gay, Bisexual, Queer, Pansexual, Asexual+)
@@ -577,6 +588,85 @@ en:
     asylum_seeker: "Asylum seeker"
     other: "Other"
     prefer_not_to_say: "I'd prefer not to say"
+
+  # New Student Survey Demographics (Age-appropriate)
+  mental_health_experience:
+    yes: "Yes"
+    sometimes: "Sometimes"
+    no: "No"
+    prefer_not_to_say: "Prefer Not To Say"
+
+  mental_health_conditions:
+    anxiety: "Anxiety"
+    depression: "Depression"
+    bipolar: "Bipolar disorder"
+    ptsd: "Post-traumatic stress disorder (PTSD)"
+    ocd: "Obsessive-compulsive disorder (OCD)"
+    eating_disorder: "Eating disorder"
+    other: "Other"
+
+  neurodiversity_experience:
+    yes: "Yes"
+    no: "No"
+    prefer_not_to_say: "Prefer Not To Say"
+
+  neurodiversity_conditions:
+    autism: "Autism"
+    adhd: "ADHD"
+    dyslexia: "Dyslexia"
+    dyspraxia: "Dyspraxia"
+    dyscalculia: "Dyscalculia"
+    tourette_syndrome: "Tourette Syndrome"
+    sensory_processing: "Sensory Processing Differences"
+    auditory_processing: "Auditory Processing Disorder"
+    pda: "PDA (Pathological Demand Avoidance)"
+    other: "Other"
+
+  disability_experience:
+    yes: "Yes"
+    no: "No"
+    prefer_not_to_say: "Prefer Not To Say"
+
+  disability_conditions:
+    mobility: "Mobility"
+    visual: "Visual"
+    hearing: "Hearing"
+    speech: "Speech"
+    cognitive: "Cognitive"
+    chronic_pain: "Chronic Pain"
+    chronic_illness: "Chronic Illness"
+    other: "Other"
+
+  lived_care_experience:
+    yes: "Yes"
+    no: "No"
+    prefer_not_to_say: "Prefer Not To Say"
+
+  lived_care_types:
+    foster_care: "Foster Care"
+    adoption: "Adoption"
+    residential_care: "Residential Care / Boarding School"
+    kinship_care: "Kinship Care (being cared for by relatives or family friends)"
+    supported_living: "Supported Living"
+    other: "Other"
+
+  young_carer_status:
+    yes: "Yes"
+    no: "No"
+    prefer_not_to_say: "Prefer Not To Say"
+
+  caring_responsibilities:
+    older_than_me: "Someone older than me"
+    younger_than_me: "Someone younger than me"
+    someone_ill: "Someone who is ill"
+    someone_disabled: "Someone who is disabled"
+    someone_unable_to_care: "Someone unable to care for themselves"
+    other: "Other"
+
+  migration_background:
+    yes: "Yes"
+    no: "No"
+    prefer_not_to_say: "Prefer Not To Say"
 
   student_survey:
     # ... existing translations ...

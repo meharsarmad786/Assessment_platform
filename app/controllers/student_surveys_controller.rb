@@ -44,6 +44,25 @@ class StudentSurveysController < ApplicationController
     ActiveRecord::Base.transaction do
       @student_survey.update!(student_survey_params)
 
+      # Sync ethnic_group_json to ethnic_group for backward compatibility
+      if @student_survey.ethnic_group_json.present? && @student_survey.ethnic_group_json.any?
+        # Convert first selected option back to integer for backward compatibility
+        first_option = @student_survey.ethnic_group_json.first
+        ethnic_group_mapping = {
+          'arab' => 0,
+          'asian_or_asian_british' => 1,
+          'black_african_caribbean_or_black_british' => 2,
+          'indigenous' => 3,
+          'gypsy_roma_traveller' => 4,
+          'jewish' => 5,
+          'mixed_other' => 6,
+          'white_any' => 7,
+          'other_other' => 8,
+          'prefer_not_to_say' => 9
+        }
+        @student_survey.update_column(:ethnic_group, ethnic_group_mapping[first_option])
+      end
+
       # Mark the submission as submitted
       @student_survey.submission.update!(submitted_at: Time.now)
     end
@@ -105,34 +124,53 @@ class StudentSurveysController < ApplicationController
     Nationality.for_select
   end
 
+
+
+  def fields_all_present?
+    # Only check required fields, not optional ones
+    required_fields = StudentSurvey.demographics_required.keys
+    required_fields.all? { |param| student_survey_params[param].present? }
+  end
+
   def student_survey_params
     # Include all demographic enum fields plus JSON multi-select fields
-    permitted_keys = StudentSurvey.all_demographics.keys + [
-      :mental_health_conditions,
-      :neurodiversity_conditions,
-      :disability_conditions,
-      :lived_care_types,
-      :caring_responsibilities,
-      :languages_spoken,
+    # Remove :ethnic_group here because the form now posts it as an array; we'll
+    # explicitly permit it as an array below and map it to ethnic_group_json.
+    permitted_keys = (StudentSurvey.all_demographics.keys - [:ethnic_group]) + [
+      :sex_not_listed_text,
+      :pronouns_other_text,
+      :ethnic_group_other_text,
       :nationality
     ]
     
-    # Permit the fields and also permit arrays for JSON fields
-    permitted_params = params.require(:student_survey).permit(permitted_keys)
+    # Also permit old field names that might still be in the form
+    permitted_keys += [
+      :neurodiversity_experience,
+      :identifies_disability_as
+    ]
     
-    # Handle JSON array fields specifically
-    json_fields = [:mental_health_conditions, :neurodiversity_conditions, :disability_conditions, :lived_care_types, :caring_responsibilities, :languages_spoken]
-    json_fields.each do |field|
-      if params[:student_survey][field].present?
-        permitted_params[field] = params[:student_survey][field]
-      end
-    end
-    
-    permitted_params
-  end
+    # Permit all fields including arrays in a single call
+    permitted = params.require(:student_survey).permit(
+      permitted_keys,
+      mental_health_conditions: [],
+      disability_conditions: [],
+      neurodiversity_conditions: [],
+      lived_care_types: [],
+      caring_responsibilities: [],
+      languages_spoken: [],
+      ethnic_group_json: [],
+      # Accept the multi-select ethnic_group checkboxes from the form
+      ethnic_group: []
+    )
 
-  def fields_all_present?
-    fields = StudentSurvey.all_demographics.keys
-    fields.all? { |param| student_survey_params[param].present? }
+    # Map ethnic_group[] (from the checkboxes) to ethnic_group_json for storage
+    if permitted.key?(:ethnic_group) && permitted[:ethnic_group].present?
+      permitted[:ethnic_group_json] = permitted.delete(:ethnic_group)
+    else
+      # Ensure we do not attempt to assign an empty array to the integer column
+      permitted.delete(:ethnic_group)
+    end
+
+    permitted
   end
 end

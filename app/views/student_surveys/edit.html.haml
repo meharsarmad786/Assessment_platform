@@ -16,7 +16,7 @@
 
       = render 'demographics',
         form: f,
-        hidden_demographics: @student_survey.country.hidden_demographics
+        hidden_demographics: @student_survey.country&.hidden_demographics || []
 
       = render 'components/submit_button' do
         Confirm and submit assessment
