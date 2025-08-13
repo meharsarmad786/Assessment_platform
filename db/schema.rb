@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2025_08_13_142302) do
+ActiveRecord::Schema.define(version: 2025_08_13_212535) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -382,7 +382,6 @@ ActiveRecord::Schema.define(version: 2025_08_13_142302) do
     t.json "mental_health_conditions"
     t.integer "neurodiversity_experience"
     t.json "neurodiversity_conditions"
-    t.integer "disability_experience"
     t.json "disability_conditions"
     t.integer "lived_care_experience"
     t.json "lived_care_types"

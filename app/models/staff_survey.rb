@@ -136,12 +136,6 @@ class StaffSurvey < Result
     prefer_not_to_say: 2
   }, _prefix: true
 
-  demographic_enum disability_experience: {
-    yes: 0,
-    no: 1,
-    prefer_not_to_say: 2
-  }, _prefix: true
-
   demographic_enum lived_care_experience: {
     yes: 0,
     no: 1,
@@ -203,7 +197,6 @@ class StaffSurvey < Result
     :mental_health_conditions,
     :neurodiversity_experience,
     :neurodiversity_conditions,
-    :disability_experience,
     :disability_conditions,
     :lived_care_experience,
     :lived_care_types,
@@ -228,7 +221,6 @@ class StaffSurvey < Result
     [:ethnic_group, :prefer_not_to_say],
     [:mental_health_experience, :prefer_not_to_say],
     [:neurodiversity_experience, :prefer_not_to_say],
-    [:disability_experience, :prefer_not_to_say],
     [:lived_care_experience, :prefer_not_to_say],
     [:menopause_status, :prefer_not_to_say],
     [:menopause_support_needed, :prefer_not_to_say],
