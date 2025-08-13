@@ -5,15 +5,17 @@ class StudentSurvey < Result
   delegate :organisation, to: :student
 
   demographic_enum sex: {
-    boy: 0, girl: 1, intersex: 2, prefer_not_to_say: 3, not_listed: 4, none: 5
+    boy: 0, girl: 1, intersex: 2, not_listed: 3, none: 4, prefer_not_to_say: 5
   }, _prefix: true
   demographic_enum ethnic_group: {
-    other_arab: 0, asian_or_asian_british: 1, black_african_caribbean_or_black_british: 2,
-    indigenous: 3, mixed_other: 4, white_any: 5, other_other: 6, prefer_not_to_say: 7
+    arab: 0, asian_or_asian_british: 1, black_african_caribbean_or_black_british: 2,
+    indigenous: 3, gypsy_roma_traveller: 4, jewish: 5, mixed_other: 6, white_any: 7, other_other: 8, prefer_not_to_say: 9
   }, _prefix: true
+
   demographic_enum identifies_disability_as: {
-    physical: 0, invisible: 1, chronic: 2, neurodivergence: 3, learning: 4,
-    mental_health: 5, other: 6, prefer_not_to_say: 7, none: 8
+    yes: 0,
+    no: 1,
+    prefer_not_to_say: 2
   }, _prefix: true
   demographic_enum religion: {
     none: 0, muslim: 1, hindu: 2, buddhist: 3, christian: 4, jewish: 5,
@@ -23,12 +25,7 @@ class StudentSurvey < Result
     group_a: 0, group_b: 1, group_c: 2, group_d: 3, group_e: 4,
     group_f: 5, prefer_not_to_say: 6, group_g: 7
   }, _prefix: true
-  demographic_enum parental_status: {
-    carer: 0, none: 1, prefer_not_to_say: 2, parent_or_guardian: 3
-  }, _prefix: true
-  demographic_enum single_parent: {
-    yes: 0, no: 1, prefer_not_to_say: 2
-  }, _prefix: true
+
   demographic_enum socio_economic_status: {
     never_lower: 0, currently_lower: 1, previously_lower: 2, prefer_not_to_say: 3
   }, _prefix: true
@@ -41,6 +38,12 @@ class StudentSurvey < Result
   }, _prefix: true
 
   demographic_enum neurodiversity_experience: {
+    yes: 0,
+    no: 1,
+    prefer_not_to_say: 2
+  }, _prefix: true
+
+  demographic_enum disability_experience: {
     yes: 0,
     no: 1,
     prefer_not_to_say: 2
@@ -73,24 +76,43 @@ class StudentSurvey < Result
     prefer_not_to_say: 5
   }, _prefix: true
 
+  demographic_enum pronouns: {
+    he_him: 0,
+    she_her: 1,
+    they_them: 2,
+    he_they: 3,
+    she_they: 4,
+    it_its: 5,
+    other: 6,
+    prefer_not_to_say: 7
+  }, _prefix: true
+
+
+
   demographics_unfilterable! :identifies_disability_as,
     :mental_health_conditions,
     :neurodiversity_conditions,
+    :disability_conditions,
     :lived_care_types,
+    :caring_responsibilities,
     :languages_spoken,
     :nationality
 
-  demographics_optional! :mental_health_experience,
+  demographics_optional! :ethnic_group,
+    :mental_health_experience,
     :mental_health_conditions,
     :neurodiversity_experience,
     :neurodiversity_conditions,
+    :disability_experience,
     :lived_care_experience,
     :lived_care_types,
+    :caring_responsibilities,
     :young_carer_status,
     :nationality,
     :languages_spoken,
     :migration_background,
-    :migration_type
+    :migration_type,
+    :pronouns
 
   # Returns which country this submission is for. It'll either be the submission's location or the whole assessment location.
   def country
@@ -109,7 +131,7 @@ class StudentSurvey < Result
     [:parental_status, :prefer_not_to_say],
     [:socio_economic_status, :prefer_not_to_say],
     [:mental_health_experience, :prefer_not_to_say],
-    [:neurodiversity_experience, :prefer_not_to_say],
+    [:disability_experience, :prefer_not_to_say],
     [:lived_care_experience, :prefer_not_to_say],
     [:young_carer_status, :prefer_not_to_say],
     [:migration_background, :prefer_not_to_say],
@@ -118,6 +140,26 @@ class StudentSurvey < Result
 
   def survey_type
     :student
+  end
+
+  # Convert integer enum value to string for display
+  def ethnic_group_text
+    return nil unless ethnic_group.present?
+    
+    ethnic_group_mapping = {
+      0 => 'arab',
+      1 => 'asian_or_asian_british',
+      2 => 'black_african_caribbean_or_black_british',
+      3 => 'indigenous',
+      4 => 'gypsy_roma_traveller',
+      5 => 'jewish',
+      6 => 'mixed_other',
+      7 => 'white_any',
+      8 => 'other_other',
+      9 => 'prefer_not_to_say'
+    }
+    
+    ethnic_group_mapping[ethnic_group]
   end
 
   # Snippet of SQL that refers to the demographics we don't want to group

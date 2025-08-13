@@ -1,12 +1,25 @@
 - if hidden_demographics.include? 'sex'
   = render 'hidden_demographic', form: form, field: :sex
 - else
-  .mb-7.lg:mb-10
-    = render 'field_label' do
-      = render 'required'
-      Your sex:
-    - @demographics[:sex].each do |key, value|
-      = render 'radio_button', form: form, field: :sex, value: key, label: t("survey_results.sex.#{key}"), is_required: true
+  %div{data: {controller: 'unfolding-demographics'}}
+    .mb-7.lg:mb-10
+      = render 'field_label' do
+        = render 'required'
+        I was born as:
+      - %w[man woman intersex not_listed none prefer_not_to_say].each do |key|
+        = render 'radio_button',
+          form: form,
+          field: :sex,
+          value: key,
+          label: t("survey_results.sex.#{key}"),
+          is_required: true,
+          unfold_if_selected: key == 'not_listed'
+
+    %div{data: {unfolding_demographics_target: 'unfolding'}}
+      .mb-7.lg:mb-10
+        = render 'field_label' do
+          Please specify:
+        = form.text_field :sex_not_listed_text, class: 'form-input w-full', placeholder: 'Write your answer'
 
 - if hidden_demographics.include? 'gender'
   = render 'hidden_demographic', form: form, field: :gender
@@ -15,7 +28,7 @@
     = render 'field_label' do
       = render 'required'
       Your gender identity:
-    - @demographics[:gender].each do |key, value|
+    - %w[matches_assignment_at_birth non_binary none prefer_not_to_say].each do |key|
       = render 'radio_button', form: form, field: :gender, value: key, label:  t("survey_results.gender.#{key}"), is_required: true
 
 - if hidden_demographics.include? 'sexuality'
@@ -25,7 +38,7 @@
     = render 'field_label' do
       = render 'required'
       Your sexuality:
-    - @demographics[:sexuality].each do |key, value|
+    - %w[heterosexual lgbq none prefer_not_to_say].each do |key|
       = render 'radio_button', form: form, field: :sexuality, value: key, label:  t("survey_results.sexuality.#{key}"), is_required: true
 
 - if hidden_demographics.include? 'ethnic_group'
@@ -34,38 +47,774 @@
   .mb-7.lg:mb-10
     = render 'field_label' do
       = render 'required'
-      Your ethnicity:
-    - @demographics[:ethnic_group].each do |key, value|
+      Your ethnicity
+    - %w[other_arab asian_or_asian_british black_african_caribbean_or_black_british indigenous mixed_other white_any other_other prefer_not_to_say].each do |key|
+      - next unless StaffSurvey.ethnic_groups.key?(key)
       = render 'radio_button', form: form, field: :ethnic_group, value: key, label: t("survey_results.ethnic_group.#{key}"), is_required: true
 
-- if hidden_demographics.include? 'disability'
-  = render 'hidden_demographic', form: form, field: :disability
-- else
-  %div{data: {controller: 'unfolding-demographics'}}
-    .mb-7.lg:mb-10
-      = render 'field_label' do
-        Do you consider yourself to have a disability or additional needs?
-      - @demographics[:disability].each do |key, value|
-        = render 'radio_button',
-          form: form,
-          field: :disability,
-          value: key,
-          label: t("survey_results.disability.#{key}"),
-          is_required: true,
-          unfold_if_selected: ['yes', 'additional_needs', 'both'].include?(key)
+  -# New Nationality Section (5)
+  .mb-7.lg:mb-10
+    = render 'field_label' do
+      What is your nationality?
+    .nationality-select
+      = form.select :nationality, 
+        options_for_select(@nationalities, form.object.nationality),
+        { prompt: 'Select your nationality' },
+        { class: 'form-select', data: { controller: 'searchable-select' } }
+
+  -# New Languages Section (6) - Searchable multi-select
+  .mb-7.lg:mb-10
+    = render 'field_label' do
+      What languages do you speak? (Select all that apply)
+    - selected_languages = Array(form.object.languages_spoken)
+    .searchable-multi-select{ data: { controller: 'searchable-multi-select', 'searchable-multi-select-param-name': 'staff_survey[languages_spoken][]', 'searchable-multi-select-selected': selected_languages.to_json } }
+      / The controller will render the input, dropdown and selected chips, and append hidden inputs
+
+  -# New Migration Background Section (7)
+  - if hidden_demographics.include? 'migration_background'
+    = render 'hidden_demographic', form: form, field: :migration_background
+  - else
+    %div{data: {controller: 'unfolding-demographics'}}
+      .mb-7.lg:mb-10
+        = render 'field_label' do
+          Do you have a migration or refugee background?
+        - @demographics[:migration_background].each do |key, value|
+          = render 'radio_button',
+            form: form,
+            field: :migration_background,
+            value: key,
+            label: t("survey_results.migration_background.#{key}"),
+            is_required: false,
+            unfold_if_selected: key == 'yes'
 
     %div{data: {unfolding_demographics_target: 'unfolding'}}
       .mb-7.lg:mb-10
         = render 'field_label' do
-          Have you officially declared your disability at work?
-        - @demographics[:disability_declared].each do |key, value|
-          = render 'radio_button', form: form, field: :disability_declared, value: key, label:  t("survey_results.disability_declared.#{key}"), is_required: false
+          What type of migration background do you have?
+        - @demographics[:migration_type].each do |key, value|
+          = render 'radio_button', form: form, field: :migration_type, value: key, label: t("survey_results.migration_type.#{key}"), is_required: false
 
-      .mb-7.lg:mb-10
-        = render 'field_label' do
-          How would you identify your disability or additional needs?
-        - @demographics[:identifies_disability_as].each do |key, value|
-          = render 'radio_button', form: form, field: :identifies_disability_as, value: key, label:  t("survey_results.identifies_disability_as.#{key}"), is_required: false
+  
+  
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
 
 - if hidden_demographics.include? 'religion'
   = render 'hidden_demographic', form: form, field: :religion
@@ -86,6 +835,124 @@
       Age bracket:
     - @demographics[:age].each do |key, value|
       = render 'radio_button', form: form, field: :age, value: key, label: t("survey_results.age.#{key}"), is_required: true
+
+-# Reordered sections start here (after Age): Mental health → Neurodiversity → Disability → Lived care
+
+-# New Mental Health Section (8, 9)
+- if hidden_demographics.include? 'mental_health_experience'
+  = render 'hidden_demographic', form: form, field: :mental_health_experience
+- else
+  %div{data: {controller: 'unfolding-demographics'}}
+    .mb-7.lg:mb-10
+      = render 'field_label' do
+        Do you experience mental health challenges?
+      - @demographics[:mental_health_experience].each do |key, value|
+        = render 'radio_button',
+          form: form,
+          field: :mental_health_experience,
+          value: key,
+          label: t("survey_results.mental_health_experience.#{key}"),
+          is_required: false,
+          unfold_if_selected: key == 'yes'
+
+    %div{data: {unfolding_demographics_target: 'unfolding'}}
+      .mb-7.lg:mb-10
+        = render 'field_label' do
+          If Yes, what mental health conditions do you experience? (Select all that apply)
+        - mental_health_options = ['anxiety', 'depression', 'bipolar', 'ptsd', 'ocd', 'eating_disorder', 'other']
+        - mental_health_options.each do |option|
+          = render 'checkbox',
+            form: form,
+            field: :mental_health_conditions,
+            value: option,
+            label: t("survey_results.mental_health_conditions.#{option}")
+
+-# New Neurodiversity Section (10, 11)
+- if hidden_demographics.include? 'neurodiversity_experience'
+  = render 'hidden_demographic', form: form, field: :neurodiversity_experience
+- else
+  %div{data: {controller: 'unfolding-demographics'}}
+    .mb-7.lg:mb-10
+      = render 'field_label' do
+        Do you identify as neurodivergent?
+      - @demographics[:neurodiversity_experience].each do |key, value|
+        = render 'radio_button',
+          form: form,
+          field: :neurodiversity_experience,
+          value: key,
+          label: t("survey_results.neurodiversity_experience.#{key}"),
+          is_required: false,
+          unfold_if_selected: key == 'yes'
+
+    %div{data: {unfolding_demographics_target: 'unfolding'}}
+      .mb-7.lg:mb-10
+        = render 'field_label' do
+          If Yes, which neurodivergent experiences do you have? (Select all that apply)
+        - neurodiversity_options = ['autism', 'adhd', 'dyslexia', 'dyspraxia', 'dyscalculia', 'tourette_syndrome', 'other']
+        - neurodiversity_options.each do |option|
+          = render 'checkbox',
+            form: form,
+            field: :neurodiversity_conditions,
+            value: option,
+            label: t("survey_results.neurodiversity_conditions.#{option}")
+
+-# New Disability Section (12, 13)
+- if hidden_demographics.include? 'disability'
+  = render 'hidden_demographic', form: form, field: :disability
+- else
+  %div{data: {controller: 'unfolding-demographics'}}
+    .mb-7.lg:mb-10
+      = render 'field_label' do
+        Do you have a disability or long-term condition?
+      - @demographics[:disability].each do |key, value|
+        = render 'radio_button',
+          form: form,
+          field: :disability,
+          value: key,
+          label: t("survey_results.disability.#{key}"),
+          is_required: false,
+          unfold_if_selected: key == 'yes'
+
+    %div{data: {unfolding_demographics_target: 'unfolding'}}
+      .mb-7.lg:mb-10
+        = render 'field_label' do
+          If Yes, what disabilities or conditions do you have? (Select all that apply)
+        - disability_options = ['mobility', 'visual', 'hearing', 'speech', 'cognitive', 'chronic_pain', 'chronic_illness', 'other']
+        - disability_options.each do |option|
+          = render 'checkbox',
+            form: form,
+            field: :disability_conditions,
+            value: option,
+            label: t("survey_results.disability_conditions.#{option}")
+
+-# New Lived Care Experience Section (14, 15)
+- if hidden_demographics.include? 'lived_care_experience'
+  = render 'hidden_demographic', form: form, field: :lived_care_experience
+- else
+  %div{data: {controller: 'unfolding-demographics'}}
+    .mb-7.lg:mb-10
+      = render 'field_label' do
+        Do you have lived experience of being in care or the care system?
+      - @demographics[:lived_care_experience].each do |key, value|
+        = render 'radio_button',
+          form: form,
+          field: :lived_care_experience,
+          value: key,
+          label: t("survey_results.lived_care_experience.#{key}"),
+          is_required: false,
+          unfold_if_selected: key == 'yes'
+
+    %div{data: {unfolding_demographics_target: 'unfolding'}}
+      .mb-7.lg:mb-10
+        = render 'field_label' do
+          If Yes, what type of care experience do you have? (Select all that apply)
+        - care_types = ['foster_care', 'adoption', 'residential_care', 'kinship_care', 'supported_living', 'other']
+        - care_types.each do |option|
+          = render 'checkbox',
+            form: form,
+            field: :lived_care_types,
+            value: option,
+            label: t("survey_results.lived_care_types.#{option}")
 
 - if hidden_demographics.include? 'parental_status'
   = render 'hidden_demographic', form: form, field: :parental_status
@@ -122,139 +989,19 @@
     = render 'field_label' do
       I have been pregnant whilst at this organisation
     - @demographics[:pregnancy].each do |key, value|
-      = render 'radio_button', form: form, field: :pregnancy, value: key, label:  t("survey_results.pregnancy.#{key}"), is_required: false
+      = render 'radio_button', form: form, field: :pregnancy, value: key, label: t("survey_results.pregnancy.#{key}"), is_required: false
 
-- if hidden_demographics.include? 'socio_economic_status'
-  = render 'hidden_demographic', form: form, field: :socio_economic_status
+-# New Pregnancy Status Section (19)
+- if hidden_demographics.include? 'pregnancy_status'
+  = render 'hidden_demographic', form: form, field: :pregnancy_status
 - else
   .mb-7.lg:mb-10
     = render 'field_label' do
-      = render 'required'
-      Socio-economic status:
-    - @demographics[:socio_economic_status].each do |key, value|
-      = render 'radio_button', form: form, field: :socio_economic_status, value: key, label: t("survey_results.socio_economic_status.#{key}"), is_required: true
+      Are you currently pregnant or planning to become pregnant?
+    - @demographics[:pregnancy_status].each do |key, value|
+      = render 'radio_button', form: form, field: :pregnancy_status, value: key, label: t("survey_results.pregnancy_status.#{key}"), is_required: false
 
--# New Mental Health Section
-- if hidden_demographics.include? 'mental_health_experience'
-  = render 'hidden_demographic', form: form, field: :mental_health_experience
-- else
-  %div{data: {controller: 'unfolding-demographics'}}
-    .mb-7.lg:mb-10
-      = render 'field_label' do
-        Do you experience mental health challenges?
-      - @demographics[:mental_health_experience].each do |key, value|
-        = render 'radio_button',
-          form: form,
-          field: :mental_health_experience,
-          value: key,
-          label: t("survey_results.mental_health_experience.#{key}"),
-          is_required: false,
-          unfold_if_selected: key == 'yes'
-
-    %div{data: {unfolding_demographics_target: 'unfolding'}}
-      .mb-7.lg:mb-10
-        = render 'field_label' do
-          What mental health conditions do you experience? (Select all that apply)
-        - mental_health_options = ['anxiety', 'depression', 'bipolar', 'ptsd', 'ocd', 'eating_disorder', 'other']
-        - mental_health_options.each do |option|
-          = render 'checkbox',
-            form: form,
-            field: :mental_health_conditions,
-            value: option,
-            label: t("survey_results.mental_health_conditions.#{option}")
-
-
--# New Neurodiversity Section
-- if hidden_demographics.include? 'neurodiversity_experience'
-  = render 'hidden_demographic', form: form, field: :neurodiversity_experience
-- else
-  %div{data: {controller: 'unfolding-demographics'}}
-    .mb-7.lg:mb-10
-      = render 'field_label' do
-        Do you identify as neurodivergent?
-      - @demographics[:neurodiversity_experience].each do |key, value|
-        = render 'radio_button',
-          form: form,
-          field: :neurodiversity_experience,
-          value: key,
-          label: t("survey_results.neurodiversity_experience.#{key}"),
-          is_required: false,
-          unfold_if_selected: key == 'yes'
-
-    %div{data: {unfolding_demographics_target: 'unfolding'}}
-      .mb-7.lg:mb-10
-        = render 'field_label' do
-          What neurodivergent conditions do you identify with? (Select all that apply)
-        - neurodiversity_options = ['autism', 'adhd', 'dyslexia', 'dyspraxia', 'dyscalculia', 'tourette_syndrome', 'other']
-        - neurodiversity_options.each do |option|
-          = render 'checkbox',
-            form: form,
-            field: :neurodiversity_conditions,
-            value: option,
-            label: t("survey_results.neurodiversity_conditions.#{option}")
-
-
--# New Disability Section (Enhanced)
-- if hidden_demographics.include? 'disability_experience'
-  = render 'hidden_demographic', form: form, field: :disability_experience
-- else
-  %div{data: {controller: 'unfolding-demographics'}}
-    .mb-7.lg:mb-10
-      = render 'field_label' do
-        Do you have a disability or long-term condition?
-      - @demographics[:disability_experience].each do |key, value|
-        = render 'radio_button',
-          form: form,
-          field: :disability_experience,
-          value: key,
-          label: t("survey_results.disability_experience.#{key}"),
-          is_required: false,
-          unfold_if_selected: key == 'yes'
-
-    %div{data: {unfolding_demographics_target: 'unfolding'}}
-      .mb-7.lg:mb-10
-        = render 'field_label' do
-          What disabilities or conditions do you have? (Select all that apply)
-        - disability_options = ['mobility', 'visual', 'hearing', 'speech', 'cognitive', 'chronic_pain', 'chronic_illness', 'other']
-        - disability_options.each do |option|
-          = render 'checkbox',
-            form: form,
-            field: :disability_conditions,
-            value: option,
-            label: t("survey_results.disability_conditions.#{option}")
-
-
--# New Lived Care Experience Section
-- if hidden_demographics.include? 'lived_care_experience'
-  = render 'hidden_demographic', form: form, field: :lived_care_experience
-- else
-  %div{data: {controller: 'unfolding-demographics'}}
-    .mb-7.lg:mb-10
-      = render 'field_label' do
-        Do you have lived experience of being in care or the care system?
-      - @demographics[:lived_care_experience].each do |key, value|
-        = render 'radio_button',
-          form: form,
-          field: :lived_care_experience,
-          value: key,
-          label: t("survey_results.lived_care_experience.#{key}"),
-          is_required: false,
-          unfold_if_selected: key == 'yes'
-
-    %div{data: {unfolding_demographics_target: 'unfolding'}}
-      .mb-7.lg:mb-10
-        = render 'field_label' do
-          What type of care experience do you have? (Select all that apply)
-        - care_types = ['foster_care', 'adoption', 'residential_care', 'kinship_care', 'supported_living', 'other']
-        - care_types.each do |option|
-          = render 'checkbox',
-            form: form,
-            field: :lived_care_types,
-            value: option,
-            label: t("survey_results.lived_care_types.#{option}")
-
-
--# New Menopause Section
+-# New Menopause Section (20)
 - if hidden_demographics.include? 'menopause_status'
   = render 'hidden_demographic', form: form, field: :menopause_status
 - else
@@ -278,17 +1025,7 @@
         - @demographics[:menopause_support_needed].each do |key, value|
           = render 'radio_button', form: form, field: :menopause_support_needed, value: key, label: t("survey_results.menopause_support_needed.#{key}"), is_required: false
 
--# New Pregnancy Status Section
-- if hidden_demographics.include? 'pregnancy_status'
-  = render 'hidden_demographic', form: form, field: :pregnancy_status
-- else
-  .mb-7.lg:mb-10
-    = render 'field_label' do
-      Are you currently pregnant or planning to become pregnant?
-    - @demographics[:pregnancy_status].each do |key, value|
-      = render 'radio_button', form: form, field: :pregnancy_status, value: key, label: t("survey_results.pregnancy_status.#{key}"), is_required: false
-
--# New Caring Responsibilities Section
+-# New Caring Responsibilities Section (21)
 .mb-7.lg:mb-10
   = render 'field_label' do
     What caring responsibilities do you have? (Select all that apply)
@@ -299,51 +1036,16 @@
       field: :caring_responsibilities,
       value: option,
       label: t("survey_results.caring_responsibilities.#{option}")
-  
 
--# New Nationality Section
-.mb-7.lg:mb-10
-  = render 'field_label' do
-    What is your nationality?
-  .nationality-select
-    = form.select :nationality, 
-      options_for_select(@nationalities, form.object.nationality),
-      { prompt: 'Select your nationality' },
-      { class: 'form-select', data: { controller: 'searchable-select' } }
-
--# New Languages Section
-.mb-7.lg:mb-10
-  = render 'field_label' do
-    What languages do you speak? (Select all that apply)
-  - language_options = ['english', 'welsh', 'scottish_gaelic', 'irish', 'french', 'german', 'spanish', 'italian', 'portuguese', 'polish', 'urdu', 'punjabi', 'bengali', 'arabic', 'mandarin', 'cantonese', 'other']
-  - language_options.each do |option|
-    = render 'checkbox',
-      form: form,
-      field: :languages_spoken,
-      value: option,
-      label: t("survey_results.languages_spoken.#{option}")
-  
-
--# New Migration Background Section
-- if hidden_demographics.include? 'migration_background'
-  = render 'hidden_demographic', form: form, field: :migration_background
+- if hidden_demographics.include? 'socio_economic_status'
+  = render 'hidden_demographic', form: form, field: :socio_economic_status
 - else
-  %div{data: {controller: 'unfolding-demographics'}}
-    .mb-7.lg:mb-10
-      = render 'field_label' do
-        Do you have a migration or refugee background?
-      - @demographics[:migration_background].each do |key, value|
-        = render 'radio_button',
-          form: form,
-          field: :migration_background,
-          value: key,
-          label: t("survey_results.migration_background.#{key}"),
-          is_required: false,
-          unfold_if_selected: key == 'yes'
+  .mb-7.lg:mb-10
+    = render 'field_label' do
+      = render 'required'
+      Socio-economic status:
+    - @demographics[:socio_economic_status].each do |key, value|
+      = render 'radio_button', form: form, field: :socio_economic_status, value: key, label: t("survey_results.socio_economic_status.#{key}"), is_required: true
 
-    %div{data: {unfolding_demographics_target: 'unfolding'}}
-      .mb-7.lg:mb-10
-        = render 'field_label' do
-          What type of migration background do you have?
-        - @demographics[:migration_type].each do |key, value|
-          = render 'radio_button', form: form, field: :migration_type, value: key, label: t("survey_results.migration_type.#{key}"), is_required: false
+
+

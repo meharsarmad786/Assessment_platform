@@ -81,29 +81,22 @@ class StaffSurveysController < ApplicationController
   private
 
   def staff_survey_params
-    # Include all demographic enum fields plus JSON multi-select fields
+    # Permit enums and scalar fields
     permitted_keys = StaffSurvey.all_demographics.keys + [
-      :mental_health_conditions,
-      :neurodiversity_conditions,
-      :disability_conditions,
-      :lived_care_types,
-      :caring_responsibilities,
-      :languages_spoken,
-      :nationality
+      :nationality,
+      :sex_not_listed_text
     ]
-    
-    # Permit the fields and also permit arrays for JSON fields
-    permitted_params = params.require(:staff_survey).permit(permitted_keys)
-    
-    # Handle JSON array fields specifically
-    json_fields = [:mental_health_conditions, :neurodiversity_conditions, :disability_conditions, :lived_care_types, :caring_responsibilities, :languages_spoken]
-    json_fields.each do |field|
-      if params[:staff_survey][field].present?
-        permitted_params[field] = params[:staff_survey][field]
-      end
-    end
-    
-    permitted_params
+
+    # Permit array JSON fields explicitly using strong parameters
+    params.require(:staff_survey).permit(
+      permitted_keys,
+      mental_health_conditions: [],
+      neurodiversity_conditions: [],
+      disability_conditions: [],
+      lived_care_types: [],
+      caring_responsibilities: [],
+      languages_spoken: []
+    )
   end
 
   def all_required_fields_present?

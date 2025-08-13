@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2025_08_06_222525) do
+ActiveRecord::Schema.define(version: 2025_08_13_142302) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -394,13 +394,13 @@ ActiveRecord::Schema.define(version: 2025_08_06_222525) do
     t.json "languages_spoken"
     t.integer "migration_background"
     t.integer "migration_type"
+    t.string "sex_not_listed_text"
     t.index ["employee_id"], name: "index_staff_surveys_on_employee_id"
   end
 
   create_table "student_surveys", force: :cascade do |t|
     t.bigint "student_id"
     t.integer "sex"
-    t.integer "ethnic_group"
     t.integer "identifies_disability_as"
     t.integer "religion"
     t.integer "age_group"
@@ -410,8 +410,8 @@ ActiveRecord::Schema.define(version: 2025_08_06_222525) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.integer "mental_health_experience"
-    t.integer "neurodiversity_experience"
-    t.json "neurodiversity_conditions"
+    t.integer "disability_experience"
+    t.json "disability_conditions"
     t.integer "lived_care_experience"
     t.string "nationality"
     t.json "languages_spoken"
@@ -419,6 +419,15 @@ ActiveRecord::Schema.define(version: 2025_08_06_222525) do
     t.integer "young_carer_status"
     t.json "mental_health_conditions"
     t.json "lived_care_types"
+    t.string "sex_not_listed_text"
+    t.string "pronouns_other_text"
+    t.string "ethnic_group_other_text"
+    t.integer "pronouns"
+    t.json "caring_responsibilities"
+    t.integer "ethnic_group"
+    t.json "ethnic_group_json"
+    t.integer "neurodiversity_experience"
+    t.json "neurodiversity_conditions"
     t.index ["student_id"], name: "index_student_surveys_on_student_id"
   end
 

@@ -70,5 +70,8 @@ gec_assessment_platform_development-*.sql
 
 # Don't track deployment guides (local documentation)
 HEROKU_STAGING_DEPLOYMENT.md
-HEROKU_DATABASE_BACKUP_GUIDE.md
 STAGING_DEPLOYMENT_GUIDE.md
+HEROKU_STAGING_DEPLOYMENT.md
+HEROKU_DATABASE_BACKUP_GUIDE.md
+STAGING_TESTING_GUIDE.md
+
