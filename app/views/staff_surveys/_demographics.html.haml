@@ -904,7 +904,7 @@
     .mb-7.lg:mb-10
       = render 'field_label' do
         Do you have a disability or long-term condition?
-      - @demographics[:disability].each do |key, value|
+      - %w[yes no prefer_not_to_say].each do |key|
         = render 'radio_button',
           form: form,
           field: :disability,
@@ -933,7 +933,7 @@
     .mb-7.lg:mb-10
       = render 'field_label' do
         Do you have lived experience of being in care or the care system?
-      - @demographics[:lived_care_experience].each do |key, value|
+      - %w[yes no prefer_not_to_say].each do |key|
         = render 'radio_button',
           form: form,
           field: :lived_care_experience,
