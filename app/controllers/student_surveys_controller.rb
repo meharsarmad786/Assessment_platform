@@ -140,6 +140,7 @@ class StudentSurveysController < ApplicationController
       :sex_not_listed_text,
       :pronouns_other_text,
       :ethnic_group_other_text,
+      :caring_responsibilities_other_text,
       :nationality
     ]
     

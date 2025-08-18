@@ -87,12 +87,12 @@
             is_required: false,
             unfold_if_selected: key == 'yes'
 
-    %div{data: {unfolding_demographics_target: 'unfolding'}}
-      .mb-7.lg:mb-10
-        = render 'field_label' do
-          What type of migration background do you have?
-        - @demographics[:migration_type].each do |key, value|
-          = render 'radio_button', form: form, field: :migration_type, value: key, label: t("survey_results.migration_type.#{key}"), is_required: false
+      %div{data: {unfolding_demographics_target: 'unfolding'}}
+        .mb-7.lg:mb-10
+          = render 'field_label' do
+            What type of migration background do you have?
+          - @demographics[:migration_type].each do |key, value|
+            = render 'radio_button', form: form, field: :migration_type, value: key, label: t("survey_results.migration_type.#{key}"), is_required: false
 
   
   
@@ -888,7 +888,7 @@
       .mb-7.lg:mb-10
         = render 'field_label' do
           If Yes, which neurodivergent experiences do you have? (Select all that apply)
-        - neurodiversity_options = ['autism', 'adhd', 'dyslexia', 'dyspraxia', 'dyscalculia', 'tourette_syndrome', 'other']
+        - neurodiversity_options = ['autism', 'adhd', 'dyslexia', 'dyspraxia', 'dyscalculia', 'tourette_syndrome', 'sensory_processing', 'auditory_processing', 'pda', 'other']
         - neurodiversity_options.each do |option|
           = render 'checkbox',
             form: form,
@@ -1029,7 +1029,7 @@
 .mb-7.lg:mb-10
   = render 'field_label' do
     What caring responsibilities do you have? (Select all that apply)
-  - caring_options = ['children', 'elderly_parents', 'disabled_family_member', 'partner', 'other_family', 'other']
+  - caring_options = ['children', 'elderly_parents', 'disabled_family_member', 'partner', 'other_family', 'not_applicable', 'other']
   - caring_options.each do |option|
     = render 'checkbox',
       form: form,

@@ -109,7 +109,8 @@ class StaffSurvey < Result
   demographic_enum pregnancy: {
     yes: 0,
     no: 1,
-    prefer_not_to_say: 2
+    not_applicable: 2,
+    prefer_not_to_say: 3
   }, _prefix: true
   demographic_enum socio_economic_status: {
     never_lower: 0,
@@ -159,7 +160,8 @@ class StaffSurvey < Result
   demographic_enum pregnancy_status: {
     yes: 0,
     no: 1,
-    prefer_not_to_say: 2
+    not_applicable: 2,
+    prefer_not_to_say: 3
   }, _prefix: true
 
   demographic_enum migration_background: {
