@@ -170,4 +170,44 @@ class StudentSurvey < Result
     end
     "(#{conditions.join(" AND ")})"
   end
+
+  # Helper methods for enhanced demographic data handling
+
+  # Returns effective ethnic groups, prioritizing the new JSON field over the old enum
+  def effective_ethnic_groups
+    ethnic_group_json.presence || [ethnic_group].compact
+  end
+
+  # Returns effective disability conditions, prioritizing the new JSON field over the old enum
+  def effective_disability_conditions
+    disability_conditions.presence || [identifies_disability_as].compact
+  end
+
+  # Returns effective sex information, including custom text if provided
+  def effective_sex_info
+    if sex_not_listed_text.present?
+      "#{sex} (#{sex_not_listed_text})"
+    else
+      sex.to_s
+    end
+  end
+
+  # Returns effective pronouns information, including custom text if provided
+  def effective_pronouns_info
+    if pronouns_other_text.present?
+      "#{pronouns} (#{pronouns_other_text})"
+    else
+      pronouns.to_s
+    end
+  end
+
+  # Returns effective ethnic group information, including custom text if provided
+  def effective_ethnic_group_info
+    groups = effective_ethnic_groups
+    if ethnic_group_other_text.present?
+      groups + [ethnic_group_other_text]
+    else
+      groups
+    end
+  end
 end

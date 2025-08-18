@@ -252,4 +252,20 @@ class StaffSurvey < Result
   def survey_type
     :employee
   end
+
+  # Helper methods for enhanced demographic data handling
+
+  # Returns effective disability conditions, prioritizing the new JSON field over the old enum
+  def effective_disability_conditions
+    disability_conditions.presence || [identifies_disability_as].compact
+  end
+
+  # Returns effective sex information, including custom text if provided
+  def effective_sex_info
+    if sex_not_listed_text.present?
+      "#{sex} (#{sex_not_listed_text})"
+    else
+      sex.to_s
+    end
+  end
 end

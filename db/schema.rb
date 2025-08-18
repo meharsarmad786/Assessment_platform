@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2025_08_18_072635) do
+ActiveRecord::Schema.define(version: 2025_08_18_201832) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -135,6 +135,11 @@ ActiveRecord::Schema.define(version: 2025_08_18_072635) do
     t.integer "migration_background"
     t.integer "migration_type"
     t.integer "young_carer_status"
+    t.integer "pronouns"
+    t.json "ethnic_group_json"
+    t.string "sex_not_listed_text"
+    t.string "pronouns_other_text"
+    t.string "ethnic_group_other_text"
     t.index ["assessment_id"], name: "index_aggregated_answers_on_assessment_id"
     t.index ["department_id"], name: "index_aggregated_answers_on_department_id"
     t.index ["location_id"], name: "index_aggregated_answers_on_location_id"
@@ -428,6 +433,7 @@ ActiveRecord::Schema.define(version: 2025_08_18_072635) do
     t.integer "neurodiversity_experience"
     t.json "neurodiversity_conditions"
     t.string "caring_responsibilities_other_text"
+    t.integer "migration_type"
     t.index ["student_id"], name: "index_student_surveys_on_student_id"
   end
 

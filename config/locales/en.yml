@@ -194,6 +194,7 @@ en:
           pregnancy:
             "yes": Been pregnant here
             "no": Not been pregnant here
+            "not_applicable": Not applicable
           socio_economic_status:
             never_lower: Not low SES
             currently_lower: Current low SES
