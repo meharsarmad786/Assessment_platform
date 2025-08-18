@@ -285,25 +285,47 @@
       .mb-7.lg:mb-10
         = render 'field_label' do
           If Yes, who do you help? (Select all that apply)
-        - carer_options = ['older_than_me', 'younger_than_me', 'someone_ill', 'someone_disabled', 'someone_unable_to_care', 'other']
+        - carer_options = ['older_than_me', 'younger_than_me', 'someone_ill', 'someone_disabled', 'someone_unable_to_care', 'not_applicable', 'other']
         - carer_options.each do |option|
           = render 'checkbox',
             form: form,
             field: :caring_responsibilities,
             value: option,
-            label: t("survey_results.caring_responsibilities.#{option}")
+            label: t("survey_results.caring_responsibilities.#{option}"),
+            unfold_if_selected: option == 'other'
+
+        %div{data: {unfolding_demographics_target: 'unfolding'}}
+          .mb-7.lg:mb-10
+            = form.text_field :caring_responsibilities_other_text, class: 'form-input w-full', placeholder: 'Write your answer'
+        
+
 
 -# 14. Do you have a migration or refugee background?
 - if hidden_demographics.include? 'migration_background'
   = render 'hidden_demographic', form: form, field: :migration_background
 - else
-  .mb-7.lg:mb-10
-    = render 'field_label' do
-      Do you have a migration or refugee background?
-    - %w[yes no prefer_not_to_say].each do |key|
-      = render 'radio_button',
-        form: form,
-        field: :migration_background,
-        value: key,
-        label: t("survey_results.migration_background.#{key}"),
-        is_required: false
+  %div{data: {controller: 'unfolding-demographics'}}
+    .mb-7.lg:mb-10
+      = render 'field_label' do
+        Do you have a migration or refugee background?
+      - %w[yes no prefer_not_to_say].each do |key|
+        = render 'radio_button',
+          form: form,
+          field: :migration_background,
+          value: key,
+          label: t("survey_results.migration_background.#{key}"),
+          is_required: false,
+          unfold_if_selected: key == 'yes'
+
+    %div{data: {unfolding_demographics_target: 'unfolding'}}
+      .mb-7.lg:mb-10
+        = render 'field_label' do
+          What type of migration background do you have?
+        - %w[first_generation second_generation refugee asylum_seeker other prefer_not_to_say].each do |key|
+          = render 'radio_button',
+            form: form,
+            field: :migration_type,
+            value: key,
+            label: t("survey_results.migration_type.#{key}"),
+            is_required: false
+    

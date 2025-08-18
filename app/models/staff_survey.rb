@@ -109,7 +109,8 @@ class StaffSurvey < Result
   demographic_enum pregnancy: {
     yes: 0,
     no: 1,
-    prefer_not_to_say: 2
+    not_applicable: 2,
+    prefer_not_to_say: 3
   }, _prefix: true
   demographic_enum socio_economic_status: {
     never_lower: 0,
@@ -159,7 +160,8 @@ class StaffSurvey < Result
   demographic_enum pregnancy_status: {
     yes: 0,
     no: 1,
-    prefer_not_to_say: 2
+    not_applicable: 2,
+    prefer_not_to_say: 3
   }, _prefix: true
 
   demographic_enum migration_background: {
@@ -249,5 +251,21 @@ class StaffSurvey < Result
 
   def survey_type
     :employee
+  end
+
+  # Helper methods for enhanced demographic data handling
+
+  # Returns effective disability conditions, prioritizing the new JSON field over the old enum
+  def effective_disability_conditions
+    disability_conditions.presence || [identifies_disability_as].compact
+  end
+
+  # Returns effective sex information, including custom text if provided
+  def effective_sex_info
+    if sex_not_listed_text.present?
+      "#{sex} (#{sex_not_listed_text})"
+    else
+      sex.to_s
+    end
   end
 end

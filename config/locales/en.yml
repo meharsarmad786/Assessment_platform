@@ -194,6 +194,7 @@ en:
           pregnancy:
             "yes": Been pregnant here
             "no": Not been pregnant here
+            "not_applicable": Not applicable
           socio_economic_status:
             never_lower: Not low SES
             currently_lower: Current low SES
@@ -357,7 +358,7 @@ en:
       black_other: Any other Black / African / Caribbean background
       indigenous: Indigenous (including Native American, Alaska Native, Native Hawaiian, Pacific Islander, Aboriginal, First Nations, Torres Strait Islander, Māori)
       gypsy_roma_traveller: Gypsy, Roma, Traveller (including Showman/Showwoman)
-      mixed_other: Mixed or Multiple ethnic groups (please specify if you wish)
+      mixed_other: Mixed or Multiple ethnic groups
       mixed_white_and_black_caribbean: White and Black Caribbean
       mixed_white_and_black_african: White and Black African
       mixed_white_and_asian: White and Asian
@@ -422,6 +423,25 @@ en:
       they_them: They / Them
       he_they: He / They
       she_they: She / They
+    neurodiversity_conditions:
+      autism: "Autism"
+      adhd: "ADHD"
+      dyslexia: "Dyslexia"
+      dyspraxia: "Dyspraxia"
+      dyscalculia: "Dyscalculia"
+      tourette_syndrome: "Tourette Syndrome"
+      sensory_processing: "Sensory Processing"
+      auditory_processing: "Auditory Processing"
+      pda: "PDA"
+      other: "Other"
+    caring_responsibilities:
+      older_than_me: "Someone older than me"
+      younger_than_me: "Someone younger than me"
+      someone_ill: "Someone who is ill"
+      someone_disabled: "Someone who is disabled"
+      someone_unable_to_care: "Someone who is disabled"
+      not_applicable: "Not applicable"
+      other: "Someone else (please tell us who)"
       it_its: It / Its
       other: Other (please specify)
       prefer_not_to_say: Prefer Not To Say
@@ -458,6 +478,7 @@ en:
       "yes": "Yes"
     pregnancy:
       "no": "No"
+      not_applicable: "Not applicable"
       prefer_not_to_say: I'd prefer not to say
       "yes": "Yes"
     socio_economic_status:
@@ -497,12 +518,15 @@ en:
 
   neurodiversity_conditions:
     autism: "Autism"
-    adhd: "Attention deficit hyperactivity disorder (ADHD)"
+    adhd: "ADHD (Attention Deficit Hyperactivity Disorder)"
     dyslexia: "Dyslexia"
     dyspraxia: "Dyspraxia"
     dyscalculia: "Dyscalculia"
-    tourette_syndrome: "Tourette syndrome"
-    other: "Other"
+    tourette_syndrome: "Tourette Syndrome"
+    sensory_processing: "Sensory Processing Differences"
+    auditory_processing: "Auditory Processing Disorder"
+    pda: "PDA (Pathological Demand Avoidance)"
+    other: "Other (please specify)"
 
   disability_experience:
     yes: "Yes, I have a disability or long-term condition"
@@ -547,15 +571,17 @@ en:
   pregnancy_status:
     yes: "Yes, I am currently pregnant or planning to become pregnant"
     no: "No, I am not currently pregnant or planning to become pregnant"
+    not_applicable: "Not applicable"
     prefer_not_to_say: "I'd prefer not to say"
 
   caring_responsibilities:
-    children: "Children"
-    elderly_parents: "Elderly parents"
-    disabled_family_member: "Disabled family member"
-    partner: "Partner"
-    other_family: "Other family member"
-    other: "Other"
+    older_than_me: "Someone older than me"
+    younger_than_me: "Someone younger than me"
+    someone_ill: "Someone who is ill"
+    someone_disabled: "Someone who is disabled"
+    someone_unable_to_care: "Someone who is disabled"
+    not_applicable: "Not applicable"
+    other: "Someone else (please tell us who)"
 
   languages_spoken:
     english: "English"
@@ -660,8 +686,9 @@ en:
     younger_than_me: "Someone younger than me"
     someone_ill: "Someone who is ill"
     someone_disabled: "Someone who is disabled"
-    someone_unable_to_care: "Someone unable to care for themselves"
-    other: "Other"
+    someone_unable_to_care: "Someone who is disabled"
+    not_applicable: "Not applicable"
+    other: "Someone else (please tell us who)"
 
   migration_background:
     yes: "Yes"
@@ -697,7 +724,11 @@ en:
       dyslexia: "Dyslexia"
       dyspraxia: "Dyspraxia"
       dyscalculia: "Dyscalculia"
-      other: "Other"
+      tourette_syndrome: "Tourette Syndrome"
+      sensory_processing: "Sensory Processing Differences"
+      auditory_processing: "Auditory Processing Disorder"
+      pda: "PDA (Pathological Demand Avoidance)"
+      other: "Other (please specify)"
     
     lived_care_experience:
       yes: "Yes, I have lived with someone who is not my birth family"
