@@ -147,30 +147,73 @@ module Admins
             params[:old_question_survey], section_num, question_num
           )
         
-        # If we need to match by title as well
-        current_title = @question.title
-        if old_question && current_title.present?
-          # Look for questions with similar titles
+        # Only use title matching if no exact number match was found AND titles are 90%+ similar
+        if old_question.nil? && @question.title.present?
+          # Look for questions with very similar titles (90%+ similarity)
           similar_title_questions = Question.joins(section: :survey)
-            .where("surveys.id = ? AND LOWER(questions.title) LIKE ?", 
-                   params[:old_question_survey], "%#{current_title.downcase.first(20)}%")
+            .where("surveys.id = ?", params[:old_question_survey])
           
-          if similar_title_questions.any?
-            similar_title_questions.each do |q|
+          best_match = nil
+          best_similarity = 0
+          
+          similar_title_questions.each do |q|
+            similarity = calculate_title_similarity(@question.title, q.title)
+            if similarity > best_similarity && similarity >= 0.9
+              best_similarity = similarity
+              best_match = q
             end
-            
-            # If we found a better match by title in the same section
-            better_match = similar_title_questions.find do |q| 
-              q.section.number.to_s == section_num && q.title.downcase.include?(current_title.downcase.first(20))
-            end
-            
-            if better_match
-              old_question = better_match
-            end
+          end
+          
+          if best_match
+            old_question = best_match
           end
         end
         
         @question.old_question = old_question
+      end
+
+      def calculate_title_similarity(title1, title2)
+        return 0 if title1.blank? || title2.blank?
+        
+        # Normalize titles for comparison
+        t1 = title1.downcase.strip
+        t2 = title2.downcase.strip
+        
+        # If titles are identical, return 1.0
+        return 1.0 if t1 == t2
+        
+        # Calculate Levenshtein distance
+        distance = levenshtein_distance(t1, t2)
+        max_length = [t1.length, t2.length].max
+        
+        # Convert to similarity score (0.0 to 1.0)
+        similarity = 1.0 - (distance.to_f / max_length)
+        
+        similarity
+      end
+
+      def levenshtein_distance(str1, str2)
+        # Simple Levenshtein distance implementation
+        matrix = Array.new(str1.length + 1) { Array.new(str2.length + 1) }
+        
+        (0..str1.length).each { |i| matrix[i][0] = i }
+        (0..str2.length).each { |j| matrix[0][j] = j }
+        
+        (1..str1.length).each do |i|
+          (1..str2.length).each do |j|
+            if str1[i-1] == str2[j-1]
+              matrix[i][j] = matrix[i-1][j-1]
+            else
+              matrix[i][j] = [
+                matrix[i-1][j] + 1,    # deletion
+                matrix[i][j-1] + 1,    # insertion
+                matrix[i-1][j-1] + 1   # substitution
+              ].min
+            end
+          end
+        end
+        
+        matrix[str1.length][str2.length]
       end
 
       def mapping_params_provided?
