@@ -9,7 +9,7 @@ RSpec.describe 'Managing student surveys', type: :feature, js: true do
       sign_in_and_otp user
     end
 
-    it 'Student Results link is not displayed' do
+    it 'Student Index link is not displayed' do
       # We have two navbars: one for desktop and another for mobile (a burger menu).
       # Here we're just making sure that we see a desktop layout.
       resize_to 1920, 1200 do
@@ -45,14 +45,14 @@ RSpec.describe 'Managing student surveys', type: :feature, js: true do
         assessment.organisation.enable_student_surveys!
       end
 
-      it 'clicking a Student Results link is disabled' do
+      it 'clicking a Student Index link is disabled' do
         # We have two navbars: one for desktop and another for mobile (a burger menu).
         # Here we're just making sure that we see a desktop layout.
         resize_to 1920, 1200 do
           visit '/'
 
           # link_to_if helper compiles it into a simple div instead of a link if not meeting the condition
-          expect(page).to_not have_link('Student Results')
+          expect(page).to_not have_link('Student Index')
         end
       end
     end
@@ -64,12 +64,12 @@ RSpec.describe 'Managing student surveys', type: :feature, js: true do
         assessment.transition_to! :employee_assessment_processed
       end
 
-      it 'Student Results link is visible but disabled' do
+      it 'Student Index link is visible but disabled' do
         # We have two navbars: one for desktop and another for mobile (a burger menu).
         # Here we're just making sure that we see a desktop layout.
         resize_to 1920, 1200 do
           visit '/'
-          disabled_link = find('div', text: 'Student Results', class: 'text-grey-2', visible: true)
+          disabled_link = find('div', text: 'Student Index', class: 'text-grey-2', visible: true)
 
           expect(disabled_link).to be_present
         end
@@ -93,13 +93,13 @@ RSpec.describe 'Managing student surveys', type: :feature, js: true do
         end
       end
 
-      it 'Student Results link is visible and enabled' do
+      it 'Student Index link is visible and enabled' do
         # We have two navbars: one for desktop and another for mobile (a burger menu).
         # Here we're just making sure that we see a desktop layout.
         resize_to 1920, 1200 do
           visit '/'
 
-          expect(page).to have_link('Student Results')
+          expect(page).to have_link('Student Index')
         end
       end
     end
