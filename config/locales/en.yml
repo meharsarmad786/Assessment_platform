@@ -195,6 +195,36 @@ en:
             "yes": Been pregnant here
             "no": Not been pregnant here
             "not_applicable": Not applicable
+          pregnancy_status:
+            "yes": Currently pregnant or planning
+            "no": Not pregnant or planning
+            "not_applicable": Not applicable
+          lived_care_experience:
+            "yes": With lived care experience
+            "no": Without lived care experience
+          menopause_support_needed:
+            "yes": Need menopause support
+            "no": Don't need menopause support
+          menopause_status:
+            not_applicable: Not applicable
+            pre_menopause: Pre-menopause
+            peri_menopause: Peri-menopause
+            post_menopause: Post-menopause
+          mental_health_experience:
+            "yes": Experience mental health challenges
+            "no": Don't experience mental health challenges
+          migration_background:
+            "yes": Migration or refugee background
+            "no": No migration or refugee background
+          migration_type:
+            first_generation: First generation immigrants
+            second_generation: Second generation immigrants
+            refugee: Refugees
+            asylum_seeker: Asylum seekers
+            other: Other migration background
+          neurodiversity_experience:
+            "yes": Identify as neurodivergent
+            "no": Don't identify as neurodivergent
           socio_economic_status:
             never_lower: Not low SES
             currently_lower: Current low SES
@@ -441,7 +471,6 @@ en:
       someone_disabled: "Someone who is disabled"
       someone_unable_to_care: "Someone who is disabled"
       not_applicable: "Not applicable"
-      other: "Someone else (please tell us who)"
       it_its: It / Its
       other: Other (please specify)
       prefer_not_to_say: Prefer Not To Say

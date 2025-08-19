@@ -15,8 +15,8 @@ RSpec.describe 'Signing in with a library magic link' do
       fill_in 'email', with: email
       click_button 'Send me a link'
       open_email(email)
-      visit_in_email('Login to the GEC Library')
-      expect(page).to have_text('GEC Library')
+      visit_in_email('Login to the Champion Hub')
+      expect(page).to have_text('Champion Hub')
       expect(page).to have_text('TEST Category-1 Dashboard - Education resource')
     end
 
@@ -26,7 +26,7 @@ RSpec.describe 'Signing in with a library magic link' do
       click_button 'Send me a link'
       open_email(email)
       expect {
-        visit_in_email('Login to the GEC Library')
+        visit_in_email('Login to the Champion Hub')
       }.to change {
         $tracker_log.length
       }.by 4
@@ -37,7 +37,7 @@ RSpec.describe 'Signing in with a library magic link' do
       fill_in 'email', with: email
       click_button 'Send me a link'
       open_email(email)
-      visit_in_email('Login to the GEC Library')
+      visit_in_email('Login to the Champion Hub')
 
       employee = organisation.employees.find_or_create_by!(email: email)
 
@@ -70,7 +70,7 @@ RSpec.describe 'Signing in with a library magic link' do
       fill_in 'email', with: email
       click_button 'Send me a link'
       open_email(email)
-      visit_in_email('Login to the GEC Library')
+      visit_in_email('Login to the Champion Hub')
 
       parsed_profile_message = parse_mixpanel_message(:profile_update, '"$set"')
     end
@@ -90,7 +90,7 @@ RSpec.describe 'Signing in with a library magic link' do
         # We want to test the link, not the membership expiry.
         extended_membership = Date.today + 3.years
         organisation.update!(membership_active_until: extended_membership)
-        expect { visit_in_email('Login to the GEC Library') }.to change {
+        expect { visit_in_email('Login to the Champion Hub') }.to change {
           $tracker_log.length
         }.by 4
       end
@@ -101,7 +101,7 @@ RSpec.describe 'Signing in with a library magic link' do
           fill_in 'email', with: email
           click_button 'Send me a link'
           open_email(email)
-          visit_in_email('Login to the GEC Library')
+          visit_in_email('Login to the Champion Hub')
 
           # This is the best I could come up with for simulating closing the
           # browser, i.e. getting rid of the session cookies but keeping the
@@ -147,8 +147,8 @@ RSpec.describe 'Signing in with a library magic link' do
         fill_in 'email', with: email
         click_button 'Send me a link'
         open_email(email)
-        visit_in_email('Login to the GEC Library')
-        expect(page).to have_text('GEC Library')
+        visit_in_email('Login to the Champion Hub')
+        expect(page).to have_text('Champion Hub')
         expect(page).to have_text('TEST Category-1 Dashboard - Education resource')
       end
 
@@ -162,8 +162,8 @@ RSpec.describe 'Signing in with a library magic link' do
           fill_in 'email', with: email
           click_button 'Send me a link'
           open_email(email)
-          visit_in_email('Login to the GEC Library')
-          expect(page).to have_text('GEC Library')
+          visit_in_email('Login to the Champion Hub')
+          expect(page).to have_text('Champion Hub')
           expect(page).to have_text('TEST Category-1 Dashboard - Education resource')
         end
       end
@@ -187,7 +187,7 @@ RSpec.describe 'Signing in with a library magic link' do
         click_button 'Send me a link'
         open_email(email)
         travel(1.day) do
-          visit_in_email('Login to the GEC Library')
+          visit_in_email('Login to the Champion Hub')
           expect(page).to have_text('valid or has expired')
         end
 
@@ -297,7 +297,7 @@ RSpec.describe 'Signing in with a library magic link' do
             otp = totp.now
             fill_in 'otp_attempt', with: otp
             click_button 'Verify'
-            click_link 'GEC Library'
+            click_link 'Champion Hub'
             # Link opens new window
             page.switch_to_window(page.windows[1])
             # Library page

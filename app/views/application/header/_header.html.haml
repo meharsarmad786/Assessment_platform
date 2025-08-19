@@ -8,24 +8,24 @@
       - if @show_dashboard_link
         = render 'application/header/links/header', text: 'Dashboard', path: "/", args: nil
       - if @show_employee_results_link
-        = render 'application/header/links/header', text: 'Staff Results', path: assessment_survey_results_url(current_user.organisation.most_recent_employee_assessment.id, 'staff'), args: nil
+        = render 'application/header/links/header', text: 'Staff Index', path: assessment_survey_results_url(current_user.organisation.most_recent_employee_assessment.id, 'staff'), args: nil
       - if @show_self_assessment_results_link
-        = render 'application/header/links/header', text: 'Self Assessment Results', path: assessment_self_assessment_results_path(current_user.organisation.most_recent_self_assessment), args: nil
+        = render 'application/header/links/header', text: 'Champion Audit', path: assessment_self_assessment_results_path(current_user.organisation.most_recent_self_assessment), args: nil
       - if @show_request_student_survey_link
         = render 'application/header/links/header_with_icon', path: student_survey_request_organisation_path(current_user.organisation), args: ({ method: :post, class: 'flex items-center mt-[-2px] text-grey-2 test-student-surveys', data: { confirm: 'Would you like someone to contact you to get access to GEC Students?' } }) do
           .text-center
             = inline_svg_tag("icons/lock-chameleon.svg", class: "h-4 mx-auto")
-            Student Results
+            Student Index
             .text-xs
               New! Click to find out more
 
       - if @show_student_results_link
-        = render 'application/header/links/header', text: 'Student Results', path: assessment_survey_results_url(current_user.organisation.current_assessment, :student), args: nil, enabled: @student_results_link_enabled
+        = render 'application/header/links/header', text: 'Student Index', path: assessment_survey_results_url(current_user.organisation.current_assessment, :student), args: nil, enabled: @student_results_link_enabled
 
       - if @show_action_plan_link
         = render 'application/header/links/header', text: 'Action Plan', path: action_plan_path, args: nil
       - if @show_training_hub_link
-        = render 'application/header/links/header', text: 'GEC Library', path: resources_path, args: ({ target: '_blank' })
+        = render 'application/header/links/header', text: 'Champion Hub', path: resources_path, args: ({ target: '_blank' })
 
     -# Desktop RHS icons
     .hidden.lg:flex.gap-6.my-5.items-center
