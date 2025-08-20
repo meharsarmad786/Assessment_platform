@@ -7,10 +7,10 @@
     .hidden.lg:flex.gap-8.font-semibold.antialiased.items-stretch
       - if @show_dashboard_link
         = render 'application/header/links/header', text: 'Dashboard', path: "/", args: nil
-      - if @show_employee_results_link
-        = render 'application/header/links/header', text: 'Staff Index', path: assessment_survey_results_url(current_user.organisation.most_recent_employee_assessment.id, 'staff'), args: nil
       - if @show_self_assessment_results_link
         = render 'application/header/links/header', text: 'Champion Audit', path: assessment_self_assessment_results_path(current_user.organisation.most_recent_self_assessment), args: nil
+      - if @show_employee_results_link
+        = render 'application/header/links/header', text: 'Staff Index', path: assessment_survey_results_url(current_user.organisation.most_recent_employee_assessment.id, 'staff'), args: nil
       - if @show_request_student_survey_link
         = render 'application/header/links/header_with_icon', path: student_survey_request_organisation_path(current_user.organisation), args: ({ method: :post, class: 'flex items-center mt-[-2px] text-grey-2 test-student-surveys', data: { confirm: 'Would you like someone to contact you to get access to GEC Students?' } }) do
           .text-center
