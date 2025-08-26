@@ -3,7 +3,7 @@ require 'rails_helper'
 RSpec.describe Assessments::SurveyResultsController do
   let(:unauthorised_user) { FactoryBot.create :user, :confirmed }
 
-  context 'Staff Results' do
+  context 'Staff Index' do
     let!(:answer) { create(:answer, :likert) }
     let!(:question) { answer.question }
     let!(:assessment) { answer.submission.assessment }
@@ -52,7 +52,7 @@ RSpec.describe Assessments::SurveyResultsController do
     end
   end
 
-  context 'Student Results' do
+  context 'Student Index' do
     let!(:answer) { create(:answer, :student_likert) }
     let!(:assessment) { answer.submission.assessment }
     let!(:survey) { answer.question.section.survey }

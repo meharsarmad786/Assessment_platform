@@ -1,5 +1,5 @@
 = render 'dashboard/utility/card_container' do
-  %h2.title.text-xl.xl:text-2xl Here are your Self Assessment results
+  %h2.title.text-xl.xl:text-2xl Here are your Champion Audit results
   %p.mb-8.leading-5.text-sm.md:text-base
     Whilst your staff are completing
     their assessment take a look at your setting's results
@@ -12,6 +12,6 @@
               answer: answer,
               score: @self_assessment_overview.overall_score_for(section, enum_value)
 
-  = link_to assessment_self_assessment_results_path(@assessment), title: 'View full Self Assessment results', class: 'button black mt-8 text-md' do
+  = link_to assessment_self_assessment_results_path(@assessment), title: 'View full Champion Audit results', class: 'button black mt-8 text-md' do
     View full results
     = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")

@@ -21,7 +21,7 @@ RSpec.feature 'Viewing the dashboard as a rep', type: :feature, js: true do
     end
 
     it 'can see the sample resources widget on the dashboard' do
-      expect(page).to have_content 'GEC Library'
+      expect(page).to have_content 'Champion Hub'
     end
 
     context 'completing the self assessment' do
@@ -43,7 +43,7 @@ RSpec.feature 'Viewing the dashboard as a rep', type: :feature, js: true do
 
       context 'viewing resources' do
         it 'can see the resources widget on the dashboard' do
-          expect(page).to have_content 'GEC Library'
+          expect(page).to have_content 'Champion Hub'
           expect(page).to have_link 'View all resources'
         end
 

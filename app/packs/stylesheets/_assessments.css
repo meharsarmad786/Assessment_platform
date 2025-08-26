@@ -28,6 +28,11 @@
       @apply bg-grey-main;
     }
   }
+
+  /* Hide the actual checkbox/radio button */
+  input[type="radio"], input[type="checkbox"] {
+    @apply opacity-0 absolute;
+  }
 }
 
 /* Swanky sliding switches. */

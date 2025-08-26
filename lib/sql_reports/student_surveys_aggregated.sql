@@ -71,16 +71,21 @@ select
         when 5 then 'none'
     end as aggregated_sex,
 
-    case aans.ethnic_group
-        when 0 then 'other_arab'
-        when 1 then 'asian_or_asian_british'
-        when 2 then 'black_african_caribbean_or_black_british'
-        when 3 then 'indigenous'
-        when 4 then 'mixed_other'
-        when 5 then 'white_any'
-        when 6 then 'other_other'
-        when 7 then 'prefer_not_to_say'
-    end as aggregated_ethnic_group,
+    CASE 
+        WHEN aans.ethnic_group_json IS NOT NULL THEN 
+            array_to_string(aans.ethnic_group_json, ', ')
+        ELSE
+            CASE aans.ethnic_group
+                when 0 then 'other_arab'
+                when 1 then 'asian_or_asian_british'
+                when 2 then 'black_african_caribbean_or_black_british'
+                when 3 then 'indigenous'
+                when 4 then 'mixed_other'
+                when 5 then 'white_any'
+                when 6 then 'other_other'
+                when 7 then 'prefer_not_to_say'
+            END
+    END as aggregated_ethnic_group,
 
     case aans.identifies_disability_as
         when 0 then 'physical'
@@ -137,7 +142,14 @@ select
         when 3 then 'prefer_not_to_say'
     end as aggregated_socio_economic_status,
 
-    aans.comments as aggregated_comments
+    aans.comments as aggregated_comments,
+
+    -- New enhanced demographic fields
+    aans.ethnic_group_json as aggregated_ethnic_group_json,
+    aans.disability_conditions as aggregated_disability_conditions,
+    aans.sex_not_listed_text as aggregated_sex_not_listed_text,
+    aans.pronouns_other_text as aggregated_pronouns_other_text,
+    aans.ethnic_group_other_text as aggregated_ethnic_group_other_text
 
 from aggregated_answers aans
 

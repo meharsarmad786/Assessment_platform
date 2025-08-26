@@ -17,6 +17,9 @@ class ProcessStudentSurveyWorker
       aggregate_likert_answers!
       aggregate_likert_na_answers!
       aggregate_tick_answers!
+      
+      # Handle enhanced demographic data aggregation
+      aggregate_enhanced_demographics!
 
       # nullify assessment's student surveys demographic data for anonymity
       @assessment.student_surveys.update_all(nullifying_hash)
@@ -232,6 +235,19 @@ class ProcessStudentSurveyWorker
 
   private
 
+  # All demographic columns with commas in between.
+  def demographics_str
+    @demographics_str ||= StudentSurvey.all_demographics.keys.join(', ')
+  end
+
+  # Use to refer to all the demographics in the context of the
+  # student_surveys table.
+  def demographics_table_str
+    @demographics_table_str ||= StudentSurvey.all_demographics.keys.map do |demographic|
+      "student_surveys.#{demographic}"
+    end.join(', ')
+  end
+
   # A string comparing demographics between table 1 and table 2
   def demographics_equal_between(table_1, table_2)
     StudentSurvey.all_demographics.keys.map do |demographic|
@@ -239,28 +255,94 @@ class ProcessStudentSurveyWorker
     end.join(' AND ')
   end
 
-  # Use to refer to all the demographics in the context of the
-  # student_surveys table.
-  def demographics_table_str
-    @demographics_table_str =
-      StudentSurvey.all_demographics.keys.map do |demographic|
-        "student_surveys.#{demographic}"
-      end.join(', ')
-  end
-
-  # All demographic columns with commas in between.
-  def demographics_str
-    @demographics_str ||= StudentSurvey.all_demographics.keys.join(', ')
-  end
-
   # Hash of attributes to nullify on the student surveys
   def nullifying_hash
     # first nullify the student_id
     null_attributes_hash = { student_id: nil }
-    # then nullify all of the demographic columns
-    StudentSurvey.all_demographics.keys.each_with_object(null_attributes_hash) do |d, h|
+    # then nullify all of the demographic columns (including enhanced fields)
+    (StudentSurvey.all_demographics.keys + [
+      'ethnic_group_json', 'disability_conditions', 'sex_not_listed_text',
+      'pronouns_other_text', 'ethnic_group_other_text'
+    ]).each_with_object(null_attributes_hash) do |d, h|
       h[d] = nil
     end
     null_attributes_hash
+  end
+
+  # Enhanced demographic fields that need special handling
+  def enhanced_demographics
+    ['ethnic_group_json', 'disability_conditions', 'sex_not_listed_text', 'pronouns_other_text', 'ethnic_group_other_text']
+  end
+
+  # Aggregate enhanced demographic data separately from the main aggregation
+  def aggregate_enhanced_demographics!
+    enhanced_demographics.each do |field|
+      aggregate_enhanced_demographic_field!(field)
+    end
+  end
+
+  # Aggregate a single enhanced demographic field
+  def aggregate_enhanced_demographic_field!(field)
+    if field == 'ethnic_group_json' || field == 'disability_conditions'
+      # Handle JSON fields differently
+      aggregate_json_demographic_field!(field)
+    else
+      # Handle text fields normally
+      aggregate_text_demographic_field!(field)
+    end
+  end
+
+  # Aggregate JSON demographic fields
+  def aggregate_json_demographic_field!(field)
+    # For JSON fields, we need to handle them differently since PostgreSQL can't do DISTINCT on JSON
+    surveys_with_data = @assessment.student_surveys.where.not(field => nil)
+    
+    # Group by the JSON value (as string) to get unique values and counts
+    grouped_data = surveys_with_data.group_by { |survey| survey.send(field).to_json }
+    
+    grouped_data.each do |json_value, surveys|
+      count = surveys.count
+      # Parse the JSON back to get the actual value
+      value = JSON.parse(json_value)
+      create_enhanced_demographic_aggregations!(field, value, count)
+    end
+  end
+
+  # Aggregate text demographic fields
+  def aggregate_text_demographic_field!(field)
+    # Get all unique values for this field from student surveys
+    unique_values = @assessment.student_surveys
+                               .where.not(field => nil)
+                               .distinct
+                               .pluck(field)
+                               .compact
+
+    unique_values.each do |value|
+      # Count how many student surveys have this value
+      count = @assessment.student_surveys.where(field => value).count
+      
+      # Create aggregated answer records for this demographic value
+      create_enhanced_demographic_aggregations!(field, value, count)
+    end
+  end
+
+  # Create aggregated answer records for enhanced demographic data
+  def create_enhanced_demographic_aggregations!(field, value, count)
+    # Get all questions for this assessment
+    questions = @assessment.student_survey.questions
+    
+    questions.each do |question|
+      # Create an aggregated answer record for this question and demographic value
+      AggregatedAnswer.create!(
+        assessment: @assessment,
+        question: question,
+        answer_value_chosen_option: nil, # Not applicable for demographic aggregation
+        location_id: nil,
+        department_id: nil,
+        num_of_responses: count,
+        comments: [],
+        field => value # Set the enhanced demographic field
+      )
+    end
   end
 end

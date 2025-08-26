@@ -11,7 +11,7 @@ RSpec.describe 'Resources', :js, :visual, type: :feature do
     scenario 'is visually consistent' do
       sign_in_and_otp assessment.organisation.owner
       visit '/resources'
-      expect(page).to have_content 'GEC Library'
+      expect(page).to have_content 'Champion Hub'
       page.percy_snapshot page, name: 'Education resources hub'
       resource_link = all("##{dashboard_education_resource_title.parameterize}").first
       resource_link.click

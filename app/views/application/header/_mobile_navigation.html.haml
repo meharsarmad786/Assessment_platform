@@ -9,25 +9,25 @@
 
     - if @show_dashboard_link
       = render 'application/header/links/mobile', text: 'Dashboard', path: '/'
-    - if @show_employee_results_link
-      = render 'application/header/links/mobile', text: 'Staff Results', path: assessment_survey_results_url(current_user.organisation.most_recent_employee_assessment.id, 'staff')
     - if @show_self_assessment_results_link
-      = render 'application/header/links/mobile', text: 'Self Assessment', path: assessment_self_assessment_results_path(current_user.organisation.most_recent_self_assessment)
+      = render 'application/header/links/mobile', text: 'Champion Audit', path: assessment_self_assessment_results_path(current_user.organisation.most_recent_self_assessment)
+    - if @show_employee_results_link
+      = render 'application/header/links/mobile', text: 'Staff Index', path: assessment_survey_results_url(current_user.organisation.most_recent_employee_assessment.id, 'staff')
 
     - if @show_request_student_survey_link
       = render 'application/header/links/header_with_icon', path: student_survey_request_organisation_path(current_user.organisation), args: ({ method: :post, class: 'test-student-surveys', data: { confirm: 'Would you like someone to contact you to get access to GEC Students?' } }) do
         = inline_svg_tag('icons/lock-chameleon.svg', class: 'h-4 w-4 inline')
-        Student Results
+        Student Index
         .text-xs
           New! Click to find out more
 
     - if @show_student_results_link
-      = render 'application/header/links/mobile', text: 'Student Results', path: assessment_survey_results_url(current_user.organisation.current_assessment, :student), args: nil, enabled: @student_results_link_enabled
+      = render 'application/header/links/mobile', text: 'Student Index', path: assessment_survey_results_url(current_user.organisation.current_assessment, :student), args: nil, enabled: @student_results_link_enabled
 
     - if @show_action_plan_link
       = render 'application/header/links/mobile', text: 'Action Plan', path: action_plan_path
     - if @show_training_hub_link
-      = render 'application/header/links/mobile', text: 'GEC Library', path: resources_path, link_to_args: { target: '_blank' }
+      = render 'application/header/links/mobile', text: 'Champion Hub', path: resources_path, link_to_args: { target: '_blank' }
 
     - if user_signed_in?
       = render 'application/header/links/mobile', text: 'Your Account', path: edit_user_registration_path
