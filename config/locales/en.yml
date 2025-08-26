@@ -237,15 +237,20 @@ en:
             not_listed: Something other than above
             none: Neither a boy or a girl
           ethnic_group:
+            arab: Arab
             other_arab: Arab
             asian_or_asian_british: Asian
             black_african_caribbean_or_black_british: Black
             indigenous: Indigenous
+            gypsy_roma_traveller: Gypsy, Roma or Traveller
+            jewish: Jewish
             mixed_other: Mixed or multiple ethnic groups
             white_any: White
             other_other: I identify as a race or ethnicity that is not listed here
             marginalised: All racially marginalised groups
           identifies_disability_as:
+            "yes": Has disability/additional needs
+            "no": No disability/additional needs
             physical: Physical Disability
             invisible: Invisible Disability
             chronic: Chronic illness/pain
