@@ -29,9 +29,19 @@ RSpec.describe StaffSurvey, type: :model do
     end
 
     describe 'disability demographics' do
-      it 'can set disability experience' do
-        staff_survey.disability_experience = :yes
-        expect(staff_survey.disability_experience).to eq('yes')
+      it 'can set disability status' do
+        staff_survey.disability = :yes
+        expect(staff_survey.disability).to eq('yes')
+      end
+
+      it 'can set disability declared' do
+        staff_survey.disability_declared = :yes
+        expect(staff_survey.disability_declared).to eq('yes')
+      end
+
+      it 'can set identifies disability as' do
+        staff_survey.identifies_disability_as = :physical
+        expect(staff_survey.identifies_disability_as).to eq('physical')
       end
 
       it 'can set disability conditions as array' do
@@ -54,8 +64,8 @@ RSpec.describe StaffSurvey, type: :model do
 
     describe 'menopause demographics' do
       it 'can set menopause status' do
-        staff_survey.menopause_status = :perimenopause
-        expect(staff_survey.menopause_status).to eq('perimenopause')
+        staff_survey.menopause_status = :peri_menopause
+        expect(staff_survey.menopause_status).to eq('peri_menopause')
       end
 
       it 'can set menopause support needed' do
