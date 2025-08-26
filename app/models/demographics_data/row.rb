@@ -71,12 +71,69 @@ class DemographicsData
       key = label_key.pluralize # 'genders'
       demo_group = demographic_group(key) # Hash
       value = @data[label_key] # 0
+      
+      # Fallback logic: if new demographic field is empty, check old field
+      if value.nil?
+        value = get_fallback_value(label_key)
+      end
+      
       demo_group.key(value) # "man"
     end
 
     # An array of all of the label keys e.g. ['gender', 'religion']
     def label_keys
       @data.keys.select { |key| DEMOGRAPHIC_NAMES.include?(key) }
+    end
+
+    # Fallback mapping from new demographic fields to old fields
+    # when new fields are empty (for backward compatibility)
+    def get_fallback_value(new_field)
+      fallback_mapping = {
+        'disability_experience' => 'identifies_disability_as',
+        'mental_health_experience' => nil, # No old equivalent
+        'neurodiversity_experience' => nil, # No old equivalent
+        'lived_care_experience' => nil, # No old equivalent
+        'young_carer_status' => nil, # No old equivalent
+        'migration_background' => nil, # No old equivalent
+        'migration_type' => nil, # No old equivalent
+        'pregnancy_status' => 'pregnancy', # Maps to old pregnancy field (staff only)
+        'menopause_status' => nil, # No old equivalent
+        'pronouns' => nil # No old equivalent
+      }
+      
+      old_field = fallback_mapping[new_field]
+      return nil unless old_field
+      
+      old_value = @data[old_field]
+      return nil if old_value.nil?
+      
+      # Handle enum value mapping for fields that changed their enum structure
+      map_old_enum_value(new_field, old_field, old_value)
+    end
+
+    # Maps old enum values to new enum values for fields that changed structure
+    def map_old_enum_value(new_field, old_field, old_value)
+      case new_field
+      when 'disability_experience'
+        # Old identifies_disability_as had more values (0-8), new disability_experience uses yes/no/prefer_not_to_say
+        # Map old complex disability categories to simple experience question
+        case old_value
+        when 0, 1 # yes, no -> keep same mapping
+          old_value
+        when 2 # prefer_not_to_say -> keep same  
+          old_value
+        when 3, 4, 5, 6, 7, 8 # old specific disability types -> map to "yes" (has experience)
+          0 # yes
+        else
+          old_value
+        end
+      when 'pregnancy_status'
+        # Direct mapping, pregnancy enum likely unchanged
+        old_value
+      else
+        # No special mapping needed, use value as-is
+        old_value
+      end
     end
 
     def colour_bar_percentages
