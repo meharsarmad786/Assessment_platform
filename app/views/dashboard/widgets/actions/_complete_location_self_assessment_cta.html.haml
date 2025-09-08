@@ -1,9 +1,9 @@
 = render 'dashboard/utility/card_container', classes: 'bg-gradient-orange-dark' do
   %div{id: "test-self-assessment-#{location.id}"}
-    %h2.title.text-2xl.md:text-3xl #{location.name} Champion Audit
+    %h2.title.text-2xl.md:text-3xl #{location.name} Inclusion Audit
     %p.mb-8
-      You have been nominated to complete the Champion Audit for #{location.name}
+      You have been nominated to complete the Inclusion Audit for #{location.name}
     .text-center.md:text-left
       = link_to self_assessments_path(location_id: location.id, assessment_id: location.assessment.id), method: :post, class: 'button white text-base py-4 shadow-emboss-dark-bg' do
-        Complete Champion Audit
+        Complete Inclusion Audit
         = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")

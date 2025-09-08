@@ -67,7 +67,7 @@ gec_assessment_platform_development-*.sql
 
 # Don't track demographics data
 /*.csv
-
+gec-metabase
 # Don't track deployment guides (local documentation)
 HEROKU_STAGING_DEPLOYMENT.md
 STAGING_DEPLOYMENT_GUIDE.md

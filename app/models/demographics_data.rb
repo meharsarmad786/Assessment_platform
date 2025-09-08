@@ -70,7 +70,7 @@ class DemographicsData
           ELSE answer_value_chosen_option IN ('0'::jsonb, '1'::jsonb)
         END) AS positive,
         SUM(num_of_responses) FILTER (WHERE answer_value_chosen_option = '5'::jsonb) AS na,
-        SUM(num_of_responses) AS total#{demographics.any? ? ", #{demographics.join(',')}" : ""}
+        SUM(num_of_responses) AS total, #{demographics.join(",")}
         FROM aggregated_answers
         JOIN questions q ON aggregated_answers.question_id = q.id
           WHERE question_id = #{question.id}
