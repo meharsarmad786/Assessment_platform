@@ -3,9 +3,11 @@
     = render 'dashboard/widgets/renew_membership'
 
   %div
-    %h1.title.text-3xl Your Dashboard
+    %h1.title.text-3xl.mb-6 Your Dashboard
 
-  .grid.md:grid-cols-2.gap-6.lg:gap-8.mt-6
+  = render 'dashboard/widgets/hero_image'
+
+  .grid.md:grid-cols-2.gap-6.lg:gap-8.mt-4
     = yield
 
 = render template: "layouts/application"
