@@ -1,3 +1,5 @@
+= render 'dashboard/widgets/hero_image'
+
 %div
   - if @assessment&.in_state?(:employee_assessment_processed)
     = render 'dashboard/widgets/employee_assessment_results'

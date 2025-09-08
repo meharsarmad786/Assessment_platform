@@ -10,7 +10,7 @@
     - if @show_dashboard_link
       = render 'application/header/links/mobile', text: 'Dashboard', path: '/'
     - if @show_self_assessment_results_link
-      = render 'application/header/links/mobile', text: 'Champion Audit', path: assessment_self_assessment_results_path(current_user.organisation.most_recent_self_assessment)
+      = render 'application/header/links/mobile', text: 'Inclusion Audit', path: assessment_self_assessment_results_path(current_user.organisation.most_recent_self_assessment)
     - if @show_employee_results_link
       = render 'application/header/links/mobile', text: 'Staff Index', path: assessment_survey_results_url(current_user.organisation.most_recent_employee_assessment.id, 'staff')
 

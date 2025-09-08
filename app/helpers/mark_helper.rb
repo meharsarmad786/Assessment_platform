@@ -31,7 +31,7 @@ module MarkHelper
   # Returns the award text on the mark widget.
   def mark_award_text_for(assessment)
     unless assessment.grade
-      return 'You can now display your GEC Membership Badge'
+      return 'You can now display your GEC Champion Badge'
     end
 
     "You have been awarded #{assessment.grade.upcase} for #{Date.today.year}"
