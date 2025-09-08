@@ -1,3 +1,5 @@
+= render 'dashboard/widgets/hero_image'
+
 %div
   - if !(@organisation.about_information_complete? && @assessment.additional_information_complete?)
     = render 'dashboard/widgets/actions/complete_profile'
