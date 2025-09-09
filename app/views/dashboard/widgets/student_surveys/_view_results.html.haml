@@ -1,7 +1,7 @@
 - if @organisation.student_surveys_enabled? && @assessment.student_surveys_launched?
   - if @assessment.student_surveys_processed?
     = render 'dashboard/utility/card_container' do
-      %h2.title.text-xl.xl:text-2xl Here are your Student results
+      %h2.title.text-xl.xl:text-2xl Here is your Student Index
       %p.mb-8.leading-5.text-sm.md:text-base
         Your Student Survey results
         are ready to view.

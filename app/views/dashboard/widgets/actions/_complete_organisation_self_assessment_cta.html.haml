@@ -1,9 +1,9 @@
 = render 'dashboard/utility/card_container', classes: 'bg-gradient-orange-dark' do
-  %h2.title.text-2xl.md:text-3xl Setting Champion Audit
+  %h2.title.text-2xl.md:text-3xl Setting Inclusion Audit
   %p.mb-8
-    Take the Champion Audit to understand how you're performing in each of the
+    Take the Inclusion Audit to understand how you're performing in each of the
     key areas and what you can do to improve.
   .text-center.md:text-left
     = link_to self_assessments_path(assessment_id: @assessment.id), method: :post, class: 'button white text-base py-4 shadow-emboss-dark-bg' do
-      Complete Champion Audit
+      Complete Inclusion Audit
       = inline_svg_tag("icons/arrow-right.svg", class: "object-scale-down fill-current h-4 inline ml-2")
