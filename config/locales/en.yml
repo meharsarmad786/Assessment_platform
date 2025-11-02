@@ -199,32 +199,40 @@ en:
             "yes": Currently pregnant or planning
             "no": Not pregnant or planning
             "not_applicable": Not applicable
+            prefer_not_to_say: I'd prefer not to say
           lived_care_experience:
             "yes": With lived care experience
             "no": Without lived care experience
+            prefer_not_to_say: I'd prefer not to say
           menopause_support_needed:
             "yes": Need menopause support
             "no": Don't need menopause support
+            prefer_not_to_say: I'd prefer not to say
           menopause_status:
             not_applicable: Not applicable
             pre_menopause: Pre-menopause
             peri_menopause: Peri-menopause
             post_menopause: Post-menopause
+            prefer_not_to_say: I'd prefer not to say
           mental_health_experience:
             "yes": Experience mental health challenges
             "no": Don't experience mental health challenges
+            prefer_not_to_say: I'd prefer not to say
           migration_background:
             "yes": Migration or refugee background
             "no": No migration or refugee background
+            prefer_not_to_say: I'd prefer not to say
           migration_type:
             first_generation: First generation immigrants
             second_generation: Second generation immigrants
             refugee: Refugees
             asylum_seeker: Asylum seekers
             other: Other migration background
+            prefer_not_to_say: I'd prefer not to say
           neurodiversity_experience:
             "yes": Identify as neurodivergent
             "no": Don't identify as neurodivergent
+            prefer_not_to_say: I'd prefer not to say
           socio_economic_status:
             never_lower: Not low SES
             currently_lower: Current low SES
@@ -528,6 +536,44 @@ en:
       group_e: KS4
       group_f: KS5
       group_g: 18+
+      prefer_not_to_say: I'd prefer not to say
+    mental_health_experience:
+      "yes": Experience mental health challenges
+      "no": Don't experience mental health challenges
+      prefer_not_to_say: I'd prefer not to say
+    neurodiversity_experience:
+      "yes": Identify as neurodivergent
+      "no": Don't identify as neurodivergent
+      prefer_not_to_say: I'd prefer not to say
+    lived_care_experience:
+      "yes": With lived care experience
+      "no": Without lived care experience
+      prefer_not_to_say: I'd prefer not to say
+    menopause_status:
+      not_applicable: Not applicable
+      pre_menopause: Pre-menopause
+      peri_menopause: Peri-menopause
+      post_menopause: Post-menopause
+      prefer_not_to_say: I'd prefer not to say
+    menopause_support_needed:
+      "yes": Need menopause support
+      "no": Don't need menopause support
+      prefer_not_to_say: I'd prefer not to say
+    pregnancy_status:
+      "yes": Currently pregnant or planning
+      "no": Not pregnant or planning
+      not_applicable: Not applicable
+      prefer_not_to_say: I'd prefer not to say
+    migration_background:
+      "yes": Migration or refugee background
+      "no": No migration or refugee background
+      prefer_not_to_say: I'd prefer not to say
+    migration_type:
+      first_generation: First generation immigrants
+      second_generation: Second generation immigrants
+      refugee: Refugees
+      asylum_seeker: Asylum seekers
+      other: Other migration background
       prefer_not_to_say: I'd prefer not to say
 
   # New Staff Survey Demographics
