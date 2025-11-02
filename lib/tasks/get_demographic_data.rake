@@ -59,9 +59,31 @@ task get_demographic_data: :environment do
   org_demos.each do |demographic, answers|
     answers.each do |answer, count|
       answer_i18n_key_base = "survey_results.#{demographic}.#{answer}"
+      # Also try without survey_results prefix as fallback (for newer demographics)
+      fallback_key = "#{demographic}.#{answer}"
+      
+      translated_answer = begin
+        # Try the primary translation key first
+        translation = I18n.t(answer_i18n_key_base, default: nil, raise: false)
+        # Check if translation is missing
+        if translation.nil? || translation.to_s.start_with?('Translation missing')
+          # Try the fallback key without survey_results prefix
+          translation = I18n.t(fallback_key, default: nil, raise: false)
+          if translation.nil? || translation.to_s.start_with?('Translation missing')
+            'No data'
+          else
+            translation
+          end
+        else
+          translation
+        end
+      rescue I18n::MissingTranslationData, I18n::MissingInterpolationArgument
+        'No data'
+      end
+      
       csv << [
         demographic.to_s.humanize,
-        I18n.t(answer_i18n_key_base, default: answer_i18n_key_base.to_sym),
+        translated_answer,
         count
       ]
     end
