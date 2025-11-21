@@ -41,38 +41,72 @@ class StudentSurveysController < ApplicationController
       return
     end
 
-    ActiveRecord::Base.transaction do
-      @student_survey.update!(student_survey_params)
+    begin
+      ActiveRecord::Base.transaction do
+        # Try to update demographics - this might fail
+        @student_survey.update!(student_survey_params)
 
-      # Sync ethnic_group_json to ethnic_group for backward compatibility
-      if @student_survey.ethnic_group_json.present? && @student_survey.ethnic_group_json.any?
-        # Convert first selected option back to integer for backward compatibility
-        first_option = @student_survey.ethnic_group_json.first
-        ethnic_group_mapping = {
-          'arab' => 0,
-          'asian_or_asian_british' => 1,
-          'black_african_caribbean_or_black_british' => 2,
-          'indigenous' => 3,
-          'gypsy_roma_traveller' => 4,
-          'jewish' => 5,
-          'mixed_other' => 6,
-          'white_any' => 7,
-          'other_other' => 8,
-          'prefer_not_to_say' => 9
-        }
-        @student_survey.update_column(:ethnic_group, ethnic_group_mapping[first_option])
+        # Sync ethnic_group_json to ethnic_group for backward compatibility
+        if @student_survey.ethnic_group_json.present? && @student_survey.ethnic_group_json.any?
+          # Convert first selected option back to integer for backward compatibility
+          first_option = @student_survey.ethnic_group_json.first
+          ethnic_group_mapping = {
+            'arab' => 0,
+            'asian_or_asian_british' => 1,
+            'black_african_caribbean_or_black_british' => 2,
+            'indigenous' => 3,
+            'gypsy_roma_traveller' => 4,
+            'jewish' => 5,
+            'mixed_other' => 6,
+            'white_any' => 7,
+            'other_other' => 8,
+            'prefer_not_to_say' => 9
+          }
+          # Only update if the mapping exists - prevent nil assignment
+          if ethnic_group_mapping.key?(first_option)
+            @student_survey.update_column(:ethnic_group, ethnic_group_mapping[first_option])
+          end
+        end
+
+        # Mark the submission as submitted - use update_column to bypass validations
+        @student_survey.submission.update_column(:submitted_at, Time.now)
       end
 
-      # Mark the submission as submitted
-      @student_survey.submission.update!(submitted_at: Time.now)
+      redirect_to thank_you_student_path
+
+    rescue ActiveRecord::RecordInvalid => e
+      # Log the validation errors for debugging
+      Rollbar.error e, 
+        "Error submitting Student Survey #{@student_survey.id} - Validation failed",
+        student_survey_id: @student_survey.id,
+        errors: @student_survey.errors.full_messages,
+        params_keys: student_survey_params.keys,
+        params_present: student_survey_params.select { |k, v| v.present? }
+      flash.now[:alert] = 'Oops! Something went wrong submitting your assessment. Please try again.'
+      render :edit
+
+    rescue NoMethodError => e
+      # Handle missing submission or other method errors
+      Rollbar.error e, 
+        "Error submitting Student Survey #{@student_survey.id} - NoMethodError",
+        student_survey_id: @student_survey.id,
+        submission_present: @student_survey.submission.present?,
+        error_message: e.message,
+        backtrace: e.backtrace&.first(10)
+      flash.now[:alert] = 'Oops! Something went wrong submitting your assessment. Please try again.'
+      render :edit
+
+    rescue StandardError => e
+      # Catch-all for any other errors
+      Rollbar.error e, 
+        "Error submitting Student Survey #{@student_survey.id} - Unexpected error",
+        student_survey_id: @student_survey.id,
+        error_class: e.class.name,
+        error_message: e.message,
+        backtrace: e.backtrace&.first(10)
+      flash.now[:alert] = 'Oops! Something went wrong submitting your assessment. Please try again.'
+      render :edit
     end
-
-    redirect_to thank_you_student_path
-
-  rescue ActiveRecord::RecordInvalid => e
-    Rollbar.error e, "Error submitting Student Survey #{@student_survey.id}"
-    flash.now[:alert] = 'Oops! Something went wrong submitting your assessment. Please try again.'
-    render :edit
   end
 
   private
