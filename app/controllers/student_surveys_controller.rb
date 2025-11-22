@@ -32,16 +32,16 @@ class StudentSurveysController < ApplicationController
   def edit; end
 
   def update
-    # Assign so we don't lose progress
-    @student_survey.attributes = student_survey_params
-
-    unless fields_all_present?
-      flash.now[:alert] = 'Please complete all the questions'
-      render :edit
-      return
-    end
-
     begin
+      # Assign so we don't lose progress
+      @student_survey.attributes = student_survey_params
+
+      unless fields_all_present?
+        flash.now[:alert] = 'Please complete all the questions'
+        render :edit
+        return
+      end
+
       ActiveRecord::Base.transaction do
         # Try to update demographics - this might fail
         @student_survey.update!(student_survey_params)
@@ -74,23 +74,44 @@ class StudentSurveysController < ApplicationController
 
       redirect_to thank_you_student_path
 
+    rescue ActionController::ParameterMissing => e
+      # Handle missing params - this can happen when student_survey_params is called
+      Rollbar.error e,
+        "Error submitting Student Survey - ParameterMissing",
+        student_survey_id: @student_survey&.id,
+        params_keys: params.keys,
+        error_message: e.message
+      flash.now[:alert] = 'Oops! Something went wrong submitting your assessment. Please try again.'
+      render :edit
+
+    rescue ActiveRecord::RecordNotFound => e
+      # Handle missing records (from before_actions or elsewhere)
+      Rollbar.error e,
+        "Error submitting Student Survey - RecordNotFound",
+        student_survey_id: @student_survey&.id,
+        params_id: params[:id],
+        error_message: e.message
+      flash.now[:alert] = 'Oops! Something went wrong submitting your assessment. Please try again.'
+      render :edit
+
     rescue ActiveRecord::RecordInvalid => e
       # Log the validation errors for debugging
+      # Don't call student_survey_params here as it might have been the cause of the error
       Rollbar.error e, 
-        "Error submitting Student Survey #{@student_survey.id} - Validation failed",
-        student_survey_id: @student_survey.id,
-        errors: @student_survey.errors.full_messages,
-        params_keys: student_survey_params.keys,
-        params_present: student_survey_params.select { |k, v| v.present? }
+        "Error submitting Student Survey #{@student_survey&.id} - Validation failed",
+        student_survey_id: @student_survey&.id,
+        errors: @student_survey&.errors&.full_messages,
+        params_keys: params[:student_survey]&.keys,
+        params_present: params[:student_survey]&.select { |k, v| v.present? } rescue {}
       flash.now[:alert] = 'Oops! Something went wrong submitting your assessment. Please try again.'
       render :edit
 
     rescue NoMethodError => e
       # Handle missing submission or other method errors
       Rollbar.error e, 
-        "Error submitting Student Survey #{@student_survey.id} - NoMethodError",
-        student_survey_id: @student_survey.id,
-        submission_present: @student_survey.submission.present?,
+        "Error submitting Student Survey #{@student_survey&.id} - NoMethodError",
+        student_survey_id: @student_survey&.id,
+        submission_present: @student_survey&.submission&.present?,
         error_message: e.message,
         backtrace: e.backtrace&.first(10)
       flash.now[:alert] = 'Oops! Something went wrong submitting your assessment. Please try again.'
@@ -99,11 +120,12 @@ class StudentSurveysController < ApplicationController
     rescue StandardError => e
       # Catch-all for any other errors
       Rollbar.error e, 
-        "Error submitting Student Survey #{@student_survey.id} - Unexpected error",
-        student_survey_id: @student_survey.id,
+        "Error submitting Student Survey #{@student_survey&.id} - Unexpected error",
+        student_survey_id: @student_survey&.id,
         error_class: e.class.name,
         error_message: e.message,
-        backtrace: e.backtrace&.first(10)
+        backtrace: e.backtrace&.first(10),
+        params_keys: params.keys rescue []
       flash.now[:alert] = 'Oops! Something went wrong submitting your assessment. Please try again.'
       render :edit
     end
