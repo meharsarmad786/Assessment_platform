@@ -33,6 +33,7 @@ class StudentSurvey < Result
   # New demographic enums for enhanced student framework (age-appropriate)
   demographic_enum mental_health_experience: {
     yes: 0,
+    sometimes: 3, 
     no: 1,
     prefer_not_to_say: 2
   }, _prefix: true
