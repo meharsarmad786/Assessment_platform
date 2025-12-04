@@ -13,7 +13,10 @@ class StaffSurveys::AnswersController < ApplicationController
     # answers even if they don't all save e.g. if they miss one.
     (params[:answers] || {}).each do |question_id, answer|
       question = section.questions.find question_id
-      current_answer = @staff_survey.answers.find_or_initialize_by(
+      # Use @submission.answers instead of @staff_survey.answers to ensure
+      # submission_id is properly set and avoid race conditions with
+      # has_many :through associations
+      current_answer = @submission.answers.find_or_initialize_by(
         question: question
       )
 
@@ -28,10 +31,23 @@ class StaffSurveys::AnswersController < ApplicationController
       # If there's an answer, or a comment, save, otherwise delete if it's
       # been saved before.
       if current_answer.comment.present? || current_answer.answer_value.present?
-        # TODO: One day we probably need to handle these errors properly, but
-        # for now we'll just silently ignore it because you have to complete
-        # all the questions anyway.
-        current_answer.save
+        begin
+          current_answer.save
+        rescue ActiveRecord::RecordNotUnique => e
+          # Handle race condition: if another request created this answer
+          # between find_or_initialize_by and save, reload and try again
+          current_answer = @submission.answers.find_by(question: question)
+          if current_answer
+            AnswerValueCreators::AnswerValueCreator.new(question, answer, current_answer).call
+            current_answer.comment = if current_answer.answer_value.present? && !current_answer.answer_value.destroyed?
+              answer['comment'].presence
+            end
+            current_answer.save
+          else
+            # If we still can't find it, re-raise the error
+            raise e
+          end
+        end
       elsif current_answer.persisted?
         current_answer.destroy
       end
@@ -42,7 +58,7 @@ class StaffSurveys::AnswersController < ApplicationController
     question_ids = (params[:answers] || {}).select do |_, answer|
       %w(value options comment).any? { |k| answer[k].present? }
     end
-    @staff_survey.answers
+    @submission.answers
       .joins(question: :section)
       .where(sections: { id: section })
       .where.not(question_id: question_ids)

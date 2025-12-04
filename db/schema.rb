@@ -13,7 +13,6 @@
 ActiveRecord::Schema.define(version: 2025_08_18_201832) do
 
   # These are extensions that must be enabled in order to support this database
-  enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
 
   create_table "action_plan_items", force: :cascade do |t|
@@ -405,6 +404,7 @@ ActiveRecord::Schema.define(version: 2025_08_18_201832) do
   create_table "student_surveys", force: :cascade do |t|
     t.bigint "student_id"
     t.integer "sex"
+    t.integer "ethnic_group"
     t.integer "identifies_disability_as"
     t.integer "religion"
     t.integer "age_group"
@@ -428,7 +428,6 @@ ActiveRecord::Schema.define(version: 2025_08_18_201832) do
     t.string "ethnic_group_other_text"
     t.integer "pronouns"
     t.json "caring_responsibilities"
-    t.integer "ethnic_group"
     t.json "ethnic_group_json"
     t.integer "neurodiversity_experience"
     t.json "neurodiversity_conditions"
