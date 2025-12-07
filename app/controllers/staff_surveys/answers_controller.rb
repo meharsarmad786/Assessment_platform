@@ -93,6 +93,15 @@ class StaffSurveys::AnswersController < ApplicationController
   def find_staff_survey_and_submission!
     @staff_survey = current_employee.staff_surveys.find params[:staff_survey_id]
     @submission = @staff_survey.submission
+    
+    # Safety check: submission should always exist, but handle edge case
+    unless @submission
+      Rollbar.error "Submission missing for StaffSurvey #{@staff_survey.id}",
+        staff_survey_id: @staff_survey.id,
+        employee_id: current_employee.id
+      redirect_to root_path, alert: 'Sorry, there was an error loading your survey. Please try again.'
+      return
+    end
   end
 
   def ensure_assessment_launched!

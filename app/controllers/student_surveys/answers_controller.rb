@@ -87,6 +87,14 @@ class StudentSurveys::AnswersController < ApplicationController
   def find_student_survey_and_submission!
     @student_survey = StudentSurvey.find params[:student_survey_id]
     @submission = @student_survey.submission
+    
+    # Safety check: submission should always exist, but handle edge case
+    unless @submission
+      Rollbar.error "Submission missing for StudentSurvey #{@student_survey.id}",
+        student_survey_id: @student_survey.id
+      redirect_to root_path, alert: 'Sorry, there was an error loading your survey. Please try again.'
+      return
+    end
   end
 
   def ensure_student_survey_launched!
